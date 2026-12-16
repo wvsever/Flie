@@ -1,0 +1,627 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-883a22178c7de68e96c5cc05",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-883a-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:25Z",
+  "completedAt": "2026-12-16T11:03:27Z",
+  "assigned": [
+    "lk-239ef910-a276-42d1-b3d0-3e7ecca437af",
+    "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+    "lk-58ca35b1-d8ef-4aee-bdc6-06310b9170c4",
+    "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+    "lk-5c095a4f-c905-4744-905b-68863fbc7e0e",
+    "lk-5ffdc8d9-7af6-4c84-8ce8-3cdef3925155",
+    "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
+    "lk-72bdc899-757e-42dc-acfe-8dafe5f8f375",
+    "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+    "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-239ef910-a276-42d1-b3d0-3e7ecca437af",
+      "inputSha256": "0139204fcf1a50948a38f8e4e08ee41660ae1ed74586b8826c09ac311e176377",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The communication timing rests only on RVA leaflet E29 although the binding text is archived: art. 50, third paragraph, of the Employment Contracts Act (employment-contracts-act-1978) requires the first day of actual suspension to be communicated in each calendar month, and art. 1bis of the royal decree of 14 November 2011 (rva-communications-royal-decree-2011) sets the deadline (that first day or the next working day, or the preceding working day if the employer is certain). The limitation calls these rules unread, which is stale; the binding text must lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Cite art. 50, third paragraph, of the Act and art. 1bis of the royal decree of 14 November 2011 as lead evidence for the monthly communication and its window; keep the one-month validity and the guaranteed-wage-day sending as RVA practice derived from those texts; correct the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action joins the guaranteed daily wage for an interrupted day (art. 27 of the Act, derogated for construction by arts. 1bis and 2 of the royal decree of 16 December 1981, which allow half wage for unworked hours if the subsistence fund pays the complement) with the communication timing. The wage rule is covered elsewhere.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop the wage duty from the action or state it only as the trigger, pointing to the royal decree of 16 December 1981 records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0139204fcf1a50948a38f8e4e08ee41660ae1ed74586b8826c09ac311e176377",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Art. 50 of the Act and art. 1bis of the RD of 14 Nov 2011 confirm the monthly communication and its window; the leaflet's wording is consistent with them but must not lead."
+    },
+    {
+      "propositionId": "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+      "inputSha256": "87cec10c140ea9145cd19c5ba9c0f2a7faa090a5f8f3b18444b499a156140f31",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 50, first paragraph, of the Employment Contracts Act (archived) makes suspension for bad weather depend on two conditions: the work becomes impossible and the worker was warned not to report for work. The record omits the warning condition and states the leaflet as the definition, while saying the statute was not read. Art. 1bis, 5° to 7°, of the royal decree of 14 November 2011 requires the communication to state the nature of the bad weather, the work in progress and why it is impossible, which is the binding basis of the leaflet's 'shown in the communication'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Lead with art. 50, first paragraph (work impossible and worker warned not to report), and art. 1bis, 5°-7°, of the royal decree of 14 November 2011; add the warning condition; keep the direct-causal-link test and the force-majeure example as RVA guidance; note that whether the King has defined bad weather under art. 50, second paragraph, is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ee73e4e6a6b4cb7f9a309bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4db2647c73d9e8a612fd5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any royal decree defining bad weather under art. 50, second paragraph, of the Employment Contracts Act"
+      ],
+      "attestation": {
+        "propositionSha256": "87cec10c140ea9145cd19c5ba9c0f2a7faa090a5f8f3b18444b499a156140f31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Binding art. 50 adds a warning condition missing from the record."
+    },
+    {
+      "propositionId": "lk-58ca35b1-d8ef-4aee-bdc6-06310b9170c4",
+      "inputSha256": "2acc20543077886acebdb49f79917aabd866dadd0642afa63ef28be9c25ec06b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The construction-specific duty (fill in the card every month even without temporary unemployment) is evidenced only by the leaflet (e3), but it is binding law in archived art. 71, fifth paragraph, of the unemployment royal decree of 25 November 1991 (workers of an employer under joint committee 124 must always comply with art. 71, first paragraph, whether or not a suspension under arts. 49, 50, 51 or 77/4 occurred). Art. 71, third paragraph (1° and 5° not applicable to electronic users) and art. 71ter, § 4, second paragraph (§ 2, second paragraph, excluded for the temporarily unemployed) also bear on the listed duties. The limitation says art. 71 was not re-read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e11"],
+          "proposedCorrection": "Add art. 71, first and fifth paragraphs, and art. 71ter, § 4, of the royal decree of 25 November 1991 as lead evidence for the worker's duties; keep the leaflet for the practical description; update the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record combines the worker's electronic card duty, the employer's paper-card rule, the sending condition and a legislative history paragraph placed under conditions. The legislative history is not a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e13"],
+          "proposedCorrection": "Move the legislative history to limitations or timing; consider separate records for the worker's duty and the employer's paper-card rule.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ffb5255801e443eb5c5b9d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abafb40a2209717c34271210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fdcdf90640109a55df1fce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3d3f651e9cf1d40bd62d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498ce041f338fe5296ad8de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9bb41f7d2dc08ffc6be9322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6189440733cb90049faa1a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022aee4de900ae6d242bb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61292c06fad2226bc6f4697f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e098df50599688f92a6bead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d48b25fa138422896be386c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2acc20543077886acebdb49f79917aabd866dadd0642afa63ef28be9c25ec06b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Conflict 47 of Q-e694eb3e on temporary revocation for the temporarily unemployed remains open and is correctly labelled as guidance; art. 71ter, § 1, third paragraph, confirms the revocation is worded for the fully unemployed."
+    },
+    {
+      "propositionId": "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+      "inputSha256": "89c2d3a41c8b18e385181b5fa2515b8c56b830ccc1a4d16ba75f46208328865d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All three categories rest only on the leaflet although binding texts are archived: the guaranteed wage for an interrupted day (art. 27 of the Employment Contracts Act and arts. 1bis-2 of the royal decree of 16 December 1981 for construction), wage for public holidays falling in temporary unemployment under arts. 49-51 (art. 13, § 1, of the royal decree of 18 April 1974, royal-decree-1974-04-18), and the wage owed after a late or missing communication (art. 50, last paragraph, of the Act and the royal decree of 3 May 1999 on normal wage). The limitations call these unread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite the binding provisions as lead evidence for each excluded day; keep the usual inactivity day as RVA practice; update the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The 'exception' is not an exception to the prohibition: holidays still may not be declared. Art. 13, § 2, of the royal decree of 18 April 1974 limits the employer's holiday wage to gross wage minus social-security contributions for one to nine holidays from the 26th, 51st, ... day of temporary unemployment in the calendar year (31st, 61st, ... for a six-day week); it is a separate wage rule, now archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move to limitations as a related rule citing art. 13, § 2, of the royal decree of 18 April 1974, or a separate record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "89c2d3a41c8b18e385181b5fa2515b8c56b830ccc1a4d16ba75f46208328865d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Claims are consistent with the binding texts, which must lead."
+    },
+    {
+      "propositionId": "lk-5c095a4f-c905-4744-905b-68863fbc7e0e",
+      "inputSha256": "45b7214806e7b7d0e5acf32c84bde985175c78c04df2361907d1efd2c91ab94d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The worker's registration duty is binding law in archived art. 34 of the ministerial decree of 26 November 1991 (unemployment-ministerial-decree-1991), first sentence amended by art. 197 of the Programme Act of 18 July 2025 from 1 March 2026: a worker temporarily unemployed under the Act of 3 July 1978 must be registered with the competent regional employment service after the first three months; two consecutive weeks of full resumption interrupt ('stuit') the three months. The record still cites only the leaflet; the limitation notes the article but the evidence does not. The claim 'previously such workers were exempt' rests on the leaflet alone while art. 34 shows a provision in force since 1 September 2022 whose earlier wording is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Cite art. 34 of the ministerial decree (and art. 35 on active cooperation if kept) as lead evidence with the 1 March 2026 start; state the former exemption as the leaflet's statement, unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-498ce041f338fe5296ad8de3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9bb41f7d2dc08ffc6be9322",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3885de1362b61c73ddb90346",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Wording of art. 34 of the ministerial decree of 26 November 1991 before 1 March 2026 (earlier Justel versions)"
+      ],
+      "attestation": {
+        "propositionSha256": "45b7214806e7b7d0e5acf32c84bde985175c78c04df2361907d1efd2c91ab94d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Art. 34 MD confirms the 3-month duty from 1 March 2026."
+    },
+    {
+      "propositionId": "lk-5ffdc8d9-7af6-4c84-8ce8-3cdef3925155",
+      "inputSha256": "66a14853a19dab563083301b5a10ecaa4e16d126d377be8fbe5c7f033fdfdbc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The sector winter-training regime is in chapter 3 (arts. 41-42) of the PC 124 agreement of 26 June 2023 on training and employment schemes (pc124-cao-2023-06-26-training-employment), extended until 31 December 2026 by the agreement of 5 February 2026 (binding royal decree, pc124-training-extension-cao-2026-02-05-binding-2026-08-27). It does not contain the 4-week, 1 December-31 March or benefit rules, which stay guidance-only; but the regime's expiry on 31 December 2026 falls inside the current winter period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that the sector regime runs until 31 December 2026 and that the unemployment-law basis for benefits during winter training was not found in the archive.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f5931b4d355a7a1ea494416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Unemployment-law basis for bad-weather benefits during programmed winter training (not found in legal-sources)"
+      ],
+      "attestation": {
+        "propositionSha256": "66a14853a19dab563083301b5a10ecaa4e16d126d377be8fbe5c7f033fdfdbc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Guidance-only record correctly labelled; the binding unemployment-law basis is not archived."
+    },
+    {
+      "propositionId": "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
+      "inputSha256": "c7f45da0f6b94cc6f127fd67257d2ccc80b48bc0fe159c788b36a748082e24d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action states the RVA practice (acceptance from the working day before sending; wage until the day before that date) as the employer's duty, while the archived binding text reads differently: art. 50, last paragraph, of the Employment Contracts Act limits the wage duty after a late communication to the period preceding the communication. The record notes the difference only in a limitation; the binding text must lead and the leaflet's version be stated as RVA practice. The 7-day normal wage then capped wage is binding in the archived royal decree of 3 May 1999 fixing the normal wage for art. 50, last paragraph (normal-wage-bad-weather-royal-decree-1999-05-03, art. 1), which is not cited; the limitation wrongly suggests no royal decree supports it. The lateness test follows from art. 1bis of the royal decree of 14 November 2011.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Lead with art. 50, last paragraph, of the Act (wage for the period preceding the communication), art. 1 of the royal decree of 3 May 1999 (normal wage for 7 days, then capped at the unemployment-benefit ceiling) and art. 1bis of the royal decree of 14 November 2011; keep the RVA's acceptance date as guidance and record the difference under D-047877e9 if Flie behaviour ever depends on it.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e076038a353ee8d1ba96128b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b650332081dddd908632581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ffb5255801e443eb5c5b9d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c7f45da0f6b94cc6f127fd67257d2ccc80b48bc0fe159c788b36a748082e24d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Binding Act and RD 3 May 1999 archived; the leaflet's acceptance-date rule differs in wording from the Act."
+    },
+    {
+      "propositionId": "lk-72bdc899-757e-42dc-acfe-8dafe5f8f375",
+      "inputSha256": "ac46f847fe007966c03d57574cf209d9d9e435633142c3e7f85f68c546a91324",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Art. 51bis of the Employment Contracts Act is archived and is the binding rule: suspension under arts. 49, 50 and 51 is possible only once the worker has been granted all full days of compensatory rest due under arts. 16 and 26bis of the Labour Act and art. 11 of the Public Holidays Act, and must be postponed while, under art. 20bis of the Labour Act, performance exceeds the average weekly working time (the employer may grant full rest days). The record still cites only the leaflet; the follow-up note compares but does not cite it, and the first limitation still calls the statute unread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Cite art. 51bis (both paragraphs) as lead evidence; restate the flexible-arrangement condition in the Act's terms (postponement); keep the working-time-reduction exemption as RVA guidance only; update the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac46f847fe007966c03d57574cf209d9d9e435633142c3e7f85f68c546a91324",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Art. 51bis confirms the core rule; the working-time-reduction exemption is guidance only."
+    },
+    {
+      "propositionId": "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+      "inputSha256": "ad2b78dbb3a282c3bfa56010794af0f68d06afdae9daf8b4ff1afcf75608ac66",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The rule rests only on the leaflet although the governing texts are archived: art. 50, first paragraph, of the Employment Contracts Act (suspension only if the work becomes impossible and the worker was warned not to report) and, for construction, arts. 1bis and 2 of the royal decree of 16 December 1981 (a worker who started and had to stop because of bad weather keeps the day's wage; the employer may pay half for unworked hours if the subsistence fund pays the complement). These explain why the rest of an interrupted day cannot be suspension. The limitation calls the statute unread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 50, first paragraph, and arts. 1bis-2 of the royal decree of 16 December 1981 as lead evidence for the interrupted-day case; keep the 'full working day only' formulation as RVA practice unless a binding text is found.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ad2b78dbb3a282c3bfa56010794af0f68d06afdae9daf8b4ff1afcf75608ac66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Consistent with art. 50 and the RD of 16 Dec 1981, which must lead."
+    },
+    {
+      "propositionId": "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+      "inputSha256": "d6356d79478d99a331327c2171290a1a642c234fddc4d1e2a44ea9349cc2d930",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The monthly employer obligation rests only on leaflets E29/T79, but art. 137, § 1, 2°, b), of the unemployment royal decree of 25 November 1991 (archived) requires the employer, on its own initiative, to give a worker whose performance is suspended under arts. 49, 50, 51 or 77/4 a 'certificate of temporary unemployment' stating the hours of unemployment after the month ends. That is the binding basis; the electronic ASR scenario 5 channel, the code 5.2 and 'one ASR per month' are RVA/social-security instructions whose legal basis for electronic replacement was not found archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Lead with art. 137, § 1, 2°, b), of the royal decree of 25 November 1991; state ASR scenario 5, code 5.2 and the one-per-month practice as guidance; list the unarchived electronic-declaration rules as unread.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d0583eb0d463241ceed67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ed32f6dd14c9cd6dd0c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea09e9f3f7c411ac05b9cfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Rules replacing the paper certificate of temporary unemployment by the electronic social-risk declaration (ASR scenario 5)"
+      ],
+      "attestation": {
+        "propositionSha256": "d6356d79478d99a331327c2171290a1a642c234fddc4d1e2a44ea9349cc2d930",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather temporary unemployment under art. 50 of the Employment Contracts Act applies to manual workers of Belgian construction employers under joint committee 124.",
+        "blind": true
+      },
+      "notes": "Art. 137 RD 1991 is the archived binding basis."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

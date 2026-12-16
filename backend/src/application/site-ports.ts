@@ -9,6 +9,7 @@ import type {
   SiteRegion,
   SiteRole,
   Worker,
+  WorkerCategory,
   Worksite,
 } from '../domain/sites';
 
@@ -102,6 +103,14 @@ export interface SiteStore {
     actorId: string,
     id: string,
     posting: { readonly status: string; readonly note: string | null },
+    version: number,
+    now: string,
+  ): Promise<boolean>;
+  /** Manual or not (BC29, ADR 0050 amendment); false when the stored version no longer matches. */
+  setEngagementCategory(
+    actorId: string,
+    id: string,
+    category: WorkerCategory,
     version: number,
     now: string,
   ): Promise<boolean>;

@@ -262,6 +262,8 @@ def federal_budget(previous, day):
 def failure_state(previous, key, day):
     old = previous.get(key, {})
     if old.get("nextAttempt") and old["nextAttempt"] > day:
+        if old.get("outcome") == "DOWNLOADED_UNREVIEWED":
+            return "CANDIDATE_AWAITING_REVIEW"
         return "RETRY_DEFERRED"
     if old.get("permanent"):
         return "MANUAL_FAILURE_REVIEW"
@@ -303,7 +305,7 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
                 and entry.get("activeRejected") and entry["priority"] in {"P0", "P1"}}
         # A reused ID with different manifestation is not safe for automatic
         # replacement or repeated downloads. A reviewer can assign a distinct ID.
-        other_manifestations = [(r["id"], archive_state(root, r, indexed, reviewed))
+        other_manifestations = [(r["id"], archive_state(root, r, indexed, reviewed), r)
                                 for sid in ids for r in by_id[sid] if identity(r) != key]
         other_manifestations = [x for x in other_manifestations if x[1] not in {"ARCHIVE_MISSING", "ARCHIVE_INVALID"}]
         fetches = [r for r in rows if r.get("mode") == "fetch" and r.get("authority") == "LEGISLATION"
@@ -335,7 +337,9 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
                        "historicalP0P1ConstructionLeadCount": len(high),
                        "historicalP0P1ConstructionLeadIds": sorted(high),
                        "historicalAffectedPropositionIds": sorted(historical),
-                       "otherManifestations": [{"id": sid, "state": state} for sid, state in other_manifestations],
+                       "otherManifestations": [{"id": sid, "state": state, "sha256": r.get("sha256"),
+                                                "url": r.get("url"), "identity": list(identity(r))}
+                                               for sid, state, r in other_manifestations],
                        "criticalDependency": bool(set(ids) & critical), "status": status,
                        "candidates": alternatives or fetches})
     report.sort(key=lambda r: (-r["historicalP0P1ConstructionLeadCount"], -r["constructionFindingCount"],

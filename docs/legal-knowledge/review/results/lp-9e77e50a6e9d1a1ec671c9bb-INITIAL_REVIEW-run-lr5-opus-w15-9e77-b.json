@@ -1,0 +1,816 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e77e50a6e9d1a1ec671c9bb",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-9e77-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:28Z",
+  "completedAt": "2026-12-16T12:46:26Z",
+  "assigned": [
+    "lk-1379d6f1-b7a5-4889-89c4-7e758404d2af",
+    "lk-3f775134-dcf6-4787-8cf4-d1fb863163e4",
+    "lk-aa7e2664-c016-42f2-bcfd-b9c71bdb9524",
+    "lk-bbad4485-bf29-4399-bd96-ea200047f577",
+    "lk-c6759173-97d9-4c97-9921-50997b765daf",
+    "lk-e3ea6334-05be-4c8f-aad9-3c11a99cb930",
+    "lk-ee8c998e-b53d-482a-b09a-e4e1713bdd9a",
+    "lk-f1b73b2c-49c0-480e-b11e-b46c1d59cf46",
+    "lk-f8965cd4-f1a5-4b97-a3fb-f7dbce9189f0",
+    "lk-fec0c2b8-a81c-4fb9-8938-0a900c0476b7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1379d6f1-b7a5-4889-89c4-7e758404d2af",
+      "inputSha256": "f6a8d764dad79bbf04bde49a6c83f890d39b4d675394bc32a2ea0b43e514b4ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-773fac9bd20bf4bbeb911b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f6a8d764dad79bbf04bde49a6c83f890d39b4d675394bc32a2ea0b43e514b4ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that uses a substance below 1 tonne per year outside a communicated exposure scenario is a downstream user relying on 37(4)(c); bounded as PARTIAL in the record.",
+        "blind": true
+      },
+      "notes": "Art. 37(6) read with 37(4)(c) (per year), 37(5), 38(1)(b) in the archived Dutch consolidation of 22 June 2026. Core assessment/risk-management duty is entailed; the disputed SDS qualifier is bounded in limitations and not automated. No MAJOR finding."
+    },
+    {
+      "propositionId": "lk-3f775134-dcf6-4787-8cf4-d1fb863163e4",
+      "inputSha256": "4c552d77bc37869b0df75a09cd51fddbfe05b041b0d118cd25c8ffcfe2f95a02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-847365c0b6b7cf4bcbbe2c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-127c37fec4b6ef97ddaf44bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-445f1858b1bc87a4159a881d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4c552d77bc37869b0df75a09cd51fddbfe05b041b0d118cd25c8ffcfe2f95a02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Supplier-side SDS content duty; for a construction company it applies only where it supplies an SDS, otherwise a document check, as the record says.",
+        "blind": true
+      },
+      "notes": "Annex II point 1.4 (as replaced by Regulation (EU) 2020/878, consolidated 22 June 2026) matches the action; the official advisory body number 'must be stated and may suffice'. Actor correctly the SDS supplier; recipient role bounded."
+    },
+    {
+      "propositionId": "lk-aa7e2664-c016-42f2-bcfd-b9c71bdb9524",
+      "inputSha256": "da5fe2cc7cd4150b840118988795a1986816dd6c9470063fdfd21c92f3164673",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The archived Justel Codex consolidation already contains Book VI titles 3 and 4 as amended by the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) and the Welfare Act art. 6bis is archived (welfare-act-1996). Under the wave rule, where binding text exists in legal-sources/ it must lead; this record rests only on the FPS FAQ (INSTRUCTION) and states a legal duty ('must') from it, saying the Codex was not read. Binding text: Welfare Act art. 6bis (employer must use an accredited undertaking for demolition/removal that can release significant quantities of asbestos; an employer carrying out such works must be accredited), Codex VI.3-1 (title 3 also applies to accredited undertakings and to undertakings on the VI.4-23 list), VI.3-50 (removal only by accredited undertakings; simple handling also by listed undertakings and by employers under VI.4-20 second paragraph) and VI.4-20. None of these expressly addresses a self-employed person without staff; the extension to such persons where workers are or may later be exposed, and the private-home example, is the FPS's interpretation and must be presented as such, with the binding provisions leading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Lead with Welfare Act art. 6bis and Codex VI.3-1, VI.3-50 and VI.4-20 (version in force from 22 December 2025) as the binding rule for undertakings; state the self-employed-without-staff reading and the examples as FPS guidance (MODALITY: guidance, not a statutory 'must'); keep the record's 'guidance, not law' label and set authorityType accordingly.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Directive (EU) 2023/2668 is archived (eu-asbestos-directive-2023-2668); its art. 15 (inserted in Directive 2009/148/EC) requires undertakings to hold a permit before demolition or asbestos removal works, which the FAQ cites. The record says the directive was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Cite the archived directive's art. 15 as context (not directly applicable to undertakings; transposed by the RD of 19 December 2025)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "da5fe2cc7cd4150b840118988795a1986816dd6c9470063fdfd21c92f3164673",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Not confirmed: binding provisions in the archive were not used by the record.",
+        "blind": true
+      },
+      "notes": "FAQ wording is reported accurately, but the archived binding Codex and Welfare Act art. 6bis must lead and the self-employed extension must be labelled as FPS interpretation."
+    },
+    {
+      "propositionId": "lk-bbad4485-bf29-4399-bd96-ea200047f577",
+      "inputSha256": "c78bcda42fa8cef31f153214e6871fa44cab0b69dc7784595c350c028922532b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The archived Justel Codex consolidation already contains Book VI titles 3 and 4 as amended by the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) and the Welfare Act art. 6bis is archived (welfare-act-1996). Under the wave rule, where binding text exists in legal-sources/ it must lead; this record rests only on the FPS FAQ (INSTRUCTION) and states a legal duty ('must') from it, saying the Codex was not read. Binding text: Codex VI.3-50 and VI.4-20 (simple handling only by accredited undertakings or undertakings on the VI.4-23 list), VI.4-21 (eleven conditions for listing, among them technical ability to follow the referential of annex VI.4-2, durable cooperation, basic and annual training under VI.3-67 to VI.3-72, no posted/agency workers for the works, subcontractors also listed or accredited, validation of work methods within two years), VI.4-23 (notification to the general directorate HUA with the FPS form; listing with the material types of annex VI.4-3) and VI.4-24 (removal from the list).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Lead with Codex VI.3-50, VI.4-20, VI.4-21 and VI.4-23 (in force 22 December 2025); keep the FAQ's processing times and the 'no formal quality system' remark as FPS guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Codex VI.4-20 second paragraph (and VI.3-50 second paragraph) lets an employer that only carries out simple-handling removal within its own undertaking do so without being listed, if it meets the section 2 conditions and notifies the general directorate HUA; it may not work for third parties and is not put on the list. The record's exceptions array is empty, so it implies listing is always required for simple handling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the own-undertaking derogation of Codex VI.4-20, second paragraph, as an exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition given (no formal quality system) is a FAQ remark; the binding listing conditions are the eleven items of VI.4-21, which the record omits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "List or reference the VI.4-21 conditions; keep the quality-system remark as guidance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec0b8f29cb693b5bb88e870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c78bcda42fa8cef31f153214e6871fa44cab0b69dc7784595c350c028922532b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Not confirmed: binding provisions in the archive were not used by the record.",
+        "blind": true
+      },
+      "notes": "FAQ reported accurately; binding Codex title 4 chapter II (in force 22 December 2025) must lead and its own-undertaking derogation is missing."
+    },
+    {
+      "propositionId": "lk-c6759173-97d9-4c97-9921-50997b765daf",
+      "inputSha256": "2f9b92dcdeaf53eed9df53f1bf99aa71ef4d67aefe194cbfaf7bfe03d9d1e16e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-96a7ad840974dd4311b3d5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b7d5d067e659e4a83ca8807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bd50b8d2ba24ae9a01b9f17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2f9b92dcdeaf53eed9df53f1bf99aa71ef4d67aefe194cbfaf7bfe03d9d1e16e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Supplier-side SDS content duty; construction recipient role bounded in limitations.",
+        "blind": true
+      },
+      "notes": "Annex II point 4.2 text matches; actor and recipient limits correct. No MAJOR finding."
+    },
+    {
+      "propositionId": "lk-e3ea6334-05be-4c8f-aad9-3c11a99cb930",
+      "inputSha256": "85c2bc1e1b6a9041d2ffc1978587be6c7d608595dab11bafe3e000e242cf177f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The Member-State derogation is partly archived: reach-clp-implementation-royal-decree-2010-02-11 (implementing art. 31 REACH) art. 14 replaced art. 12 of the royal decree of 11 January 1993 so that the SDS is drawn up in the language(s) of the language area where the dangerous substances or mixtures are offered for sale. Whether that provision is still in force (or replaced by the royal decree of 7 September 2012 the record cites) was not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Mention the archived RD of 11 February 2010 art. 14 as the archived national language-area rule, with its current force marked unknown, alongside the unarchived RD of 7 September 2012."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 7 September 2012 (NUMAC 2012024402), not archived"],
+      "attestation": {
+        "propositionSha256": "85c2bc1e1b6a9041d2ffc1978587be6c7d608595dab11bafe3e000e242cf177f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Supplier duty on SDS language; relevant to construction companies as SDS recipients for procurement checks.",
+        "blind": true
+      },
+      "notes": "Art. 31(5) wording entailed; exception for Member State provision kept; national rule bounded as unverified."
+    },
+    {
+      "propositionId": "lk-ee8c998e-b53d-482a-b09a-e4e1713bdd9a",
+      "inputSha256": "3cfd608f7ebedb1f71aab075ac43d96f5675fe9ad374dc6d86bbae14617123ca",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines independent rules: the general scope of simple handling, the screwed-sheet condition with risk-analysis proof, the duty to keep fibre release as low as technically possible, simple handling of vinyl tiles without asbestos glue, and the hermetic-zone requirement for tiles laid with asbestos bituminous glue and the glue itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into at least: simple-handling scope (VI.3-54 / annex VI.3-2 A), screwed asbestos-cement sheets, vinyl tiles and asbestos bituminous glue; keep the composite as SPLIT with successor edges."
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The archived Justel Codex consolidation already contains Book VI titles 3 and 4 as amended by the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) and the Welfare Act art. 6bis is archived (welfare-act-1996). Under the wave rule, where binding text exists in legal-sources/ it must lead; this record rests only on the FPS FAQ (INSTRUCTION) and states a legal duty ('must') from it, saying the Codex was not read. Binding text available: Codex VI.3-53 (three techniques, chosen according to the state of the asbestos, after advice of the prevention advisers), VI.3-54 (simple handling only for the cases of annex VI.3-2 A, always with the annex VI.3-2 B measures), VI.3-50 and VI.4-20 (who may use it). Annex VI.3-2 A itself is not in the archived consolidation, so the FAQ's paraphrase of its point 1° cannot be verified and must be shown as unverified guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Lead with VI.3-53 and VI.3-54; mark annex VI.3-2 A content as not archived (unknown) and the screw, vinyl-tile and bituminous-glue positions as FPS guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-459aa907fe6f9766ab7b8b13",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Codex annex VI.3-2 (point A) on simple handling: not in the archived consolidation"
+      ],
+      "attestation": {
+        "propositionSha256": "3cfd608f7ebedb1f71aab075ac43d96f5675fe9ad374dc6d86bbae14617123ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Not confirmed: compound guidance record.",
+        "blind": true
+      },
+      "notes": "FAQ quotes are accurate; the record is compound and does not use the archived Codex articles."
+    },
+    {
+      "propositionId": "lk-f1b73b2c-49c0-480e-b11e-b46c1d59cf46",
+      "inputSha256": "2a3498db74984f3fb0ebbade4ada3048cf84e853a93c6e64222c110045d8d7bd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record presents 'do not clean and re-coat; remove' as following from Codex VI.3-11. The archived VI.3-11 § 2 (as amended by the RD of 19 December 2025, in force 22 December 2025) gives priority to removal but expressly allows other measures, including fixing, encapsulating, maintaining or repairing, temporarily where the risk analysis of VI.3-15 shows they protect better pending removal and do not make later removal harder. The FAQ's 'zeker niet ... opnieuw in te kapselen' is stricter than the binding text and the exception is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Lead with VI.3-11 § 2 including the temporary encapsulation exception; present the FAQ's advice against cleaning/re-coating and moss removal as FPS guidance; cite VI.3-14 (ban on high-pressure water cleaners and similar tools for cleaning asbestos-containing surfaces) as the binding prohibition relevant to roof cleaning.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Combines the moss/cleaning advice with separate employer duties (inventory VI.3-4, annual visual inspection in the management programme VI.3-11 § 2 1°, worker information) for undamaged roofs; different triggers and actors (contractor cleaning a roof vs employer owning a building).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split the moss/cleaning guidance from the management-programme duties, the latter based on Codex VI.3-4 and VI.3-11."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2a3498db74984f3fb0ebbade4ada3048cf84e853a93c6e64222c110045d8d7bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Not confirmed: binding provisions in the archive were not used by the record.",
+        "blind": true
+      },
+      "notes": "FAQ accurately quoted, but the binding VI.3-11 allows temporary encapsulation under conditions and must lead; compound record."
+    },
+    {
+      "propositionId": "lk-f8965cd4-f1a5-4b97-a3fb-f7dbce9189f0",
+      "inputSha256": "58af367cd84123cebe813c28f5fea8f68bd060fb711ea3e23fd2318f262bb808",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Indoor glove-bag condition follows the FAQ ('better guarantees than a hermetically sealed zone'). The binding Codex VI.3-55 § 2 (in force 22 December 2025) requires that the risk analysis of VI.3-15 and VI.3-16 shows better guarantees 'dan de toepassing van enige andere methode' (than any other method) and that the derogation is stated and fully motivated in the VI.3-27 notification, with the measures foreseen for an incident. § 1 also sets eight cumulative outdoor conditions (pipe diameter up to 60 cm, single accessible pipe, temperature up to 30 °C, ambient concentration not above one tenth of the limit value, etc.).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the VI.3-55 conditions from the Codex, including the notification and motivation requirement for indoor use; keep the FAQ's 'open air' explanation as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The archived Justel Codex consolidation already contains Book VI titles 3 and 4 as amended by the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) and the Welfare Act art. 6bis is archived (welfare-act-1996). Under the wave rule, where binding text exists in legal-sources/ it must lead; this record rests only on the FPS FAQ (INSTRUCTION) and states a legal duty ('must') from it, saying the Codex was not read. The three techniques are in Codex VI.3-53, and the airtight enclosure with mechanical extraction for repair or maintenance in enclosed spaces is in VI.3-45 (as amended in 2025) within chapter IX (VI.3-41).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Lead with VI.3-53, VI.3-55 and VI.3-45; keep the 'semi-hermetic zone' position as FPS guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Techniques list, glove-bag use and repair/maintenance enclosure are separate rules with different triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Split the repair/maintenance enclosure (VI.3-45) from the removal-technique rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "58af367cd84123cebe813c28f5fea8f68bd060fb711ea3e23fd2318f262bb808",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Not confirmed: binding provisions in the archive were not used by the record.",
+        "blind": true
+      },
+      "notes": "FAQ reported accurately, but the indoor glove-bag condition is narrower in the binding VI.3-55 § 2, which must lead."
+    },
+    {
+      "propositionId": "lk-fec0c2b8-a81c-4fb9-8938-0a900c0476b7",
+      "inputSha256": "d91b4258d9c4ee68b937e1c2a3639fad9e773e45f5e1c8f2f137c496bbf5d8d2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles five independently amendable rules of art. 125 with different actors and triggers: § 1 civil immunity of the liable third party, § 2 intentional-fault exception (with the deemed-intent rule for ignored authority orders), § 3 Fedris subrogation, § 4 victim's information duty and prior approval of settlements, and § 5 five-year limitation (added 2019). § 2 belongs with § 1 as its exception; §§ 3 to 5 are separate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep §§ 1-2 (immunity and exception) in this record; move § 3 subrogation, § 4 information/approval duty and § 5 limitation to their own records with EXCEPTION_TO/DEPENDS_ON edges; mark the composite as SPLIT."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Justel text is updated to 4 June 2024. A search of later archived acts (programme acts 2025 and 2026, various-tax act of 18 December 2025, criminal-code harmonisation acts of 30 March 2026) found no amendment to art. 125, but this is not a full currency check.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Record the currency check date and that no later amendment to art. 125 was found in the archive."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2163bc961b200e72a322c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594726961c785fbd621c63cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f270eaaad1fea31639de6219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-472a2ccd2024f1135fcdf2ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eb9273cb1e0f77eceb10bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ba5f9348e25dfce5f5cbd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8954a23cc0a1ee68446066d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bac065fbe729e301c8e44de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-388c5aaf4a48d1356a23f2d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4d3825a15536d288a25d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfe67c539d9f183c87f254e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2dbcb058f53c9fc2bac54e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-107c6ef775e8b22128f44cc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65abb1275e684a1b8fd347c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caa341a217bbd77353f137e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4d10f29ac3302e06ae61b5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64b9a7ea280b2fc2c05d056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372108f96545e2a6aa90df35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2bc776ecde7af0812ef8dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f12e5ea84ae8ee23aaef5bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185ba680613de663cbdf2262",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84dc1cf6774fc94efa56cc26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2002e37510ea41d615262ed3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89fd18dcaef7123967f7e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da2f6f67fb7892c56a8fec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a55103f0725ac439226b10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d33d5be9c1e4193480c6f80d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e370cd319394e575dc218a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935522626776296f8dbdb1ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ad89dea984236ab168b6bbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46fbb268d75e1061241e4ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3576f68cf1d051ff1f44c828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5eb7adaff869176daa3635",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7799fb00585e1f50f43c0fec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b28dc6df286a6ef844dc4b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caec3aed608f1bd84f8b41f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8036b3d5de5251e38c25d724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-619a6f9554ede8d2bad4aeb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc4aa68fa56ead541dafdd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0a0a73c3bd1decebe3b923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc02f48cf3bcca175db3c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81afdc9f0fc83d6b6fadb971",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c9f8e34d452e9040d8fe563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96ac2ff7e611dac40160f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dd9c27de4bef45ee72ceaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1a42c2bdbbf1bfed7caf39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa8af1e6c989865d38304370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae2767822700b647e2719ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd4bbc5a51931458d87d04f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99b110bec8d7c1674099f2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37a19ec5316b4816b86e4f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e68c8141a79e39d63ed8434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea592b9d514c4d12326f7f94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c02ddbc4ac395659dd465de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ee6d05e88ee4137e0b069e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89253eb9b608b809d754831f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf22525f564b1ff1b4f9cd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb0c3a6c1ff0aae8c980371",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d91b4258d9c4ee68b937e1c2a3639fad9e773e45f5e1c8f2f137c496bbf5d8d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers liable to the Asbestos Fund contribution are the protected third parties; the ignored-authority-order rule matters for asbestos work.",
+        "blind": true
+      },
+      "notes": "Art. 125 §§ 1-5 text, 1 April 2007 entry into force (RD 11 May 2007 art. 19) and § 5 (in force 1 June 2019) verified; language divergence and stale cross-reference are well documented as documentation only. Parliamentary documents serve only as interpretive context. Compound record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -20,6 +20,7 @@ import { WeekCorrections } from './week-corrections';
 import { WorkingTimeNotes } from './working-time-notes';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import { arrangementsFor, totalsNotes, type Arrangement } from '../shared/working-time';
+import { arrangementsWithWorkRules } from '../shared/work-rules';
 
 /** Weekly review for supervisors (their sites) and administrators (everyone). */
 @Component({
@@ -243,6 +244,9 @@ import { arrangementsFor, totalsNotes, type Arrangement } from '../shared/workin
             <a routerLink="/yearly-hours">{{ i18n.t('timesheets.yearlyLink') }}</a>
           </p>
         }
+        <p class="small">
+          <a routerLink="/economic-unemployment">{{ i18n.t('timesheets.economicDaysLink') }}</a>
+        </p>
       </header>
 
       <div class="sheet-toolbar">
@@ -469,9 +473,9 @@ export class Timesheets implements OnInit {
     void this.load();
     // The company's arrangements word the summary (a 9-hour day, the normal week); read once,
     // and without them the summary counts against the Act alone.
-    void this.api
-      .get<{ arrangements: Arrangement[] }>('/working-time/arrangements')
-      .then(({ arrangements }) => {
+    // The work rules' normal weekly hours count as the company's normal week (BC41, ADR 0063).
+    void arrangementsWithWorkRules(this.api)
+      .then((arrangements) => {
         this.arrangements.set(arrangements);
       })
       .catch(() => undefined);

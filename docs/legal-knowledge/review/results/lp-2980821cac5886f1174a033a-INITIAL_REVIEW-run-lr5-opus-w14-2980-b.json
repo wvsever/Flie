@@ -1,0 +1,656 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2980821cac5886f1174a033a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-2980-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:27Z",
+  "completedAt": "2026-12-16T11:02:38Z",
+  "assigned": [
+    "lk-4b347b4e-7760-4daf-8164-6a42cb0ef0c6",
+    "lk-86a0cd96-3bd7-43dc-b47a-7d686bb9c8d5",
+    "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+    "lk-9f43e14c-0c87-4a61-b94c-bbe1cb3eb8c7",
+    "lk-a3d5adf2-e7da-41ae-bc18-5b277cfe6d57",
+    "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+    "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+    "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+    "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180",
+    "lk-e723b887-29ed-403b-a23e-b5db1349fd5f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4b347b4e-7760-4daf-8164-6a42cb0ef0c6",
+      "inputSha256": "e45f3f42d8174f5054703c8c4f226a8e00aa401a3167beeead04293f0f552931",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Collective Agreements Act of 5 December 1968, art. 32 (archived): a generally binding royal decree takes effect from the agreement's entry into force but never more than one year before its publication. The royal decree of 22 October 2026 was published on 12 November 2026, so the generally binding (erga omnes) effect runs from 12 November 2025, not 1 October 2025; before that the agreement bound only the signatory organisations and their members (art. 19). The limitation says this was not analysed although the Act is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21", "e22"],
+          "proposedCorrection": "Add to timing or limitations: 'Generally binding by royal decree of 22 October 2026 (Gazette 12 November 2026) with effect from 12 November 2025 (Collective Agreements Act art. 32, one-year retroactivity limit) until 30 September 2027; from 1 October to 11 November 2025 binding only on employers bound under art. 19 of that Act.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-508541dfef0bcab145f74053",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2061dc798424c68dab4aea1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-927acc6d06ba78886a452eaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9c2f6a1c2229f14cca7c263",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b6100036b3d0d1d1c13fd7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671451bbcf20e727765a0dca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477f740024154757ab82286e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40242da123239211dac8adde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Collective agreement of 26 June 2023 (181715/CO/124), replaced, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e45f3f42d8174f5054703c8c4f226a8e00aa401a3167beeead04293f0f552931",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral collective agreement on temporary-unemployment allowances, scope art. 1 covers employers under the Joint Committee for construction and their manual workers, so it applies to Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 15 §§ 1-3 checked against the deposited text and the Gazette annex of the binding royal decree of 22 October 2026: thresholds, frost exclusion, card-holder and non-card-holder recovery scales and the EUR 15/30 surcharges match. One recovery mechanism with its scales; not split. Generally binding effect date added as MINOR."
+    },
+    {
+      "propositionId": "lk-86a0cd96-3bd7-43dc-b47a-7d686bb9c8d5",
+      "inputSha256": "1808d92f9157abcdd17f056f5b85d41fb894665352a2d75f96c9be730c764dab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Collective Agreements Act of 5 December 1968, art. 32 (archived): a generally binding royal decree takes effect from the agreement's entry into force but never more than one year before its publication. The royal decree of 22 October 2026 (frost allowance) was published on 12 November 2026, so the generally binding (erga omnes) effect runs from 12 November 2025, not 1 October 2025; before that the agreement bound only the signatory organisations and their members (art. 19). The limitation says this was not analysed although the Act is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add to timing or limitations: 'Generally binding by royal decree of 22 October 2026 (Gazette 12 November 2026) with effect from 12 November 2025 (Collective Agreements Act art. 32, one-year retroactivity limit) until 30 September 2027; from 1 October to 11 November 2025 binding only on employers bound under art. 19 of that Act.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b1428bbf1c69602091b7986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e1db03494adaa063b2dca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a02a4815d61f398db12bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fa60e8017073ad929b1ace2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff743263432eb3e2ae791e43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1808d92f9157abcdd17f056f5b85d41fb894665352a2d75f96c9be730c764dab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral collective agreement on the special supplementary frost allowance, scope art. 1 covers employers under the Joint Committee for construction and their manual workers, so it applies to Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 1-4 and 7 match the deposited text and the Gazette annex (EUR 6.00 gross, 6-day week, June 2026/June 2027, EUR 15 minimum, abrogation of 181716/CO/124). The odd winter dates are correctly stated as written and flagged. Fund payment, not an employer obligation; relevance limited to explaining worker income."
+    },
+    {
+      "propositionId": "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+      "inputSha256": "a4c88106ce9daa8e997406479231057d92a8c66de4d1394b5f8a9961691ef31f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the current wording of art. 51 § 7 was not verified, but the consolidated Act is archived (employment-contracts-act-1978). It confirms that § 7 third paragraph (non-compliance with the monthly first-day report of § 3quater, normal wage for actually suspended days, late report limits it to the period before the report) and fourth paragraph (combined failure, seven days normal wage then an amount set by the King) are still in force with the 1999 wording, so the decree still applies. Art. 77/4 § 6 also applies this definition to white-collar economic suspension.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'not verified' sentence with the current content of art. 51 § 7, third and fourth paragraphs, cite them as context, and note the reference in art. 77/4 § 6 of the Act.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c6b76ed41ce718d7db95f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad04da36f1ab1ed76026bcbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7efe7040072c97d8690e0a87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f335ebb50353caef4f52e16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a4c88106ce9daa8e997406479231057d92a8c66de4d1394b5f8a9961691ef31f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding royal decree on employer pay when a manual worker's contract is suspended for economic reasons under art. 51 of the Employment Contracts Act; applies to construction employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Decree text (Justel, no amendments listed) matches: art. 1 seven days full art. 56 normal wage then capped at the unemployment wage ceiling; art. 2 7+7+capped scale for non-compliance with the provisions of § 7 first and third paragraphs; in force 1 October 1999."
+    },
+    {
+      "propositionId": "lk-9f43e14c-0c87-4a61-b94c-bbe1cb3eb8c7",
+      "inputSha256": "e6e294660a1911e294162c79cadff5eccad4cc83cba12827729e9dddfaaa920a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The statutory supplement is archived: art. 51 § 8 of the Act of 3 July 1978 sets the minimum supplement at EUR 2 per day not worked, payable by the employer unless a generally binding agreement puts it on the subsistence fund, and also due for arts. 49 and 50. The doubled minimum when no training is given (inserted by the Act of 27 December 2012) has entry into force 'onbepaald' and is therefore not in force. The limitation wrongly says this was not read or is not available.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State the statutory basis from art. 51 § 8 (EUR 2 minimum, employer liable unless a generally binding agreement charges the fund, also due for arts. 49 and 50) and note that the doubling paragraph has no entry into force.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Collective Agreements Act of 5 December 1968, art. 32 (archived): a generally binding royal decree takes effect from the agreement's entry into force but never more than one year before its publication. The royal decree of 22 October 2026 was published on 12 November 2026, so the generally binding (erga omnes) effect runs from 12 November 2025, not 1 October 2025; before that the agreement bound only the signatory organisations and their members (art. 19). The limitation says this was not analysed although the Act is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Add to timing or limitations: 'Generally binding by royal decree of 22 October 2026 (Gazette 12 November 2026) with effect from 12 November 2025 (Collective Agreements Act art. 32, one-year retroactivity limit) until 30 September 2027; from 1 October to 11 November 2025 binding only on employers bound under art. 19 of that Act.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-797736335d705e6b4d1521e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05d5d9a728afb4c1fb637acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c33c3569ca843015e7de4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9746cc2ea87a082b13778d73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-508541dfef0bcab145f74053",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2061dc798424c68dab4aea1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477f740024154757ab82286e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40242da123239211dac8adde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Collective agreement of 26 June 2023 (181715/CO/124), replaced, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e6e294660a1911e294162c79cadff5eccad4cc83cba12827729e9dddfaaa920a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral collective agreement on temporary-unemployment allowances, scope art. 1 covers employers under the Joint Committee for construction and their manual workers, so it applies to Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 14 c matches deposited text and Gazette annex: employer pays the legal indemnity (minimum EUR 2 per day) for days on which Constructiv grants nothing, on the worker's attestation, until the end of the service year. Consistent with art. 51 § 8 of the Act."
+    },
+    {
+      "propositionId": "lk-a3d5adf2-e7da-41ae-bc18-5b277cfe6d57",
+      "inputSha256": "736981fddf2dffc326f9b0307f5a3921e6e645299f58526b63e9d90fc6c12d49",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Collective Agreements Act of 5 December 1968, art. 32 (archived): a generally binding royal decree takes effect from the agreement's entry into force but never more than one year before its publication. The royal decree of 22 October 2026 was published on 12 November 2026, so the generally binding (erga omnes) effect runs from 12 November 2025, not 1 October 2025; before that the agreement bound only the signatory organisations and their members (art. 19). The limitation says this was not analysed although the Act is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20", "e21"],
+          "proposedCorrection": "Add to timing or limitations: 'Generally binding by royal decree of 22 October 2026 (Gazette 12 November 2026) with effect from 12 November 2025 (Collective Agreements Act art. 32, one-year retroactivity limit) until 30 September 2027; from 1 October to 11 November 2025 binding only on employers bound under art. 19 of that Act.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 5 § 2: construction allowances paid during planned winter training are not deducted from the 60 credit days. The condition on 60 credit days omits this derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the 60-credit-day condition: 'construction allowances paid during planned winter training do not count against the credit days (art. 5 § 2)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2948dc404ba31f41886950e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5453c2c5112bc2f5c7b45822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ea898163a1e40d7fa3afd09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d16a56faadbf462865fda424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e6e0c103d353545e4f57ec3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e67d877084703633e9a4f6b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff1364b00a66687dc78d3fbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6d6708cf524a0cd8bde090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e74cbfa4c9ad384e4bfda26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-797736335d705e6b4d1521e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05d5d9a728afb4c1fb637acb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477f740024154757ab82286e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40242da123239211dac8adde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Collective agreement of 26 June 2023 (181715/CO/124), replaced, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "736981fddf2dffc326f9b0307f5a3921e6e645299f58526b63e9d90fc6c12d49",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral collective agreement on temporary-unemployment allowances, scope art. 1 covers employers under the Joint Committee for construction and their manual workers, so it applies to Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 12 §§ 1-3 match the deposited text and the Gazette annex (which reads '60ste dag' where the OCR reads 'so='): recovery of construction allowances above 24 days per category up to the 60th day, with EUR 15/30 surcharges for economic days 36-44 and 45-60. Distinct from art. 15 (legal indemnity recovery), not a duplicate."
+    },
+    {
+      "propositionId": "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+      "inputSha256": "f4ba292db707805d0cabd5f99c5d0870259fec5700461674b3377ec84ce29795",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 50 of the archived consolidated Act shows the trigger: the last paragraph obliges the employer that does not comply with the third paragraph (immediate electronic report to the RVA of the first day of actual bad-weather suspension in each calendar month) to pay the normal wage for the days actually suspended; if the report is late, only for the period before it. The limitation describes the trigger only as a 'bad-weather notice' read from the register and says the wording was not verified although it is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the limitation with the trigger from art. 50, third and last paragraphs (monthly first-day electronic report; late report limits the wage to the period before the report), citing the Act as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d58d48e9283405b15862a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7bf94eeb64e80ef78a8dd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24ed7b704ece09c4bf9986e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f4ba292db707805d0cabd5f99c5d0870259fec5700461674b3377ec84ce29795",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding royal decree on employer pay for bad-weather suspension of manual workers under art. 50 of the Employment Contracts Act; directly relevant to construction employers.",
+        "blind": true
+      },
+      "notes": "Decree text (Justel, no amendments listed) matches: seven days full art. 56 normal wage, then capped at the unemployment wage ceiling; retroactive entry into force 1 January 1999. Art. 50 last paragraph is still in force and still refers to the King's definition."
+    },
+    {
+      "propositionId": "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+      "inputSha256": "1c141e5cc36d3f8aabedbd19e875612b79f2c787b7c216960fac79c86d204d9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The training-plan sentence (Act of 27 December 2012, art. 49) has entry into force 'onbepaald' in the consolidated text, as do art. 77/8 and art. 51ter; no implementing date is archived, so it is not in force. Listing it under conditions, even with a caveat, invites treating it as a current requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Move the training-plan sentence from conditions to limitations as 'inserted by the Act of 27 December 2012 but not in force (entry into force undetermined)'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees on the electronic RVA communication channel (art. 51) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1c141e5cc36d3f8aabedbd19e875612b79f2c787b7c216960fac79c86d204d9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "White-collar crisis regime (arts. 77/1-77/7) applies to employees of construction companies that meet art. 77/1 conditions; the actor 'employer applying article 77/4' carries that scope.",
+        "blind": true
+      },
+      "notes": "Art. 77/4 § 1/1 (in force 1 October 2012) matches: immediate electronic report of the first day of actual suspension in each calendar month. Sanction is in § 6 (separate record)."
+    },
+    {
+      "propositionId": "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+      "inputSha256": "ad5cbf2363fc343860369822fe8ba1b38c9f547cf79c9567f9ee8f5ff7875b40",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The actor and conditions present white-collar economic suspension as available whenever there is lack of work for economic causes. The archived Act limits the regime: art. 77/1 § 2 restricts it to undertakings in difficulty (art. 77/1 § 4: 10% fall in turnover, production or orders, 10% economic temporary unemployment of manual workers, or ministerial recognition) bound by a sector or company collective agreement or an approved company plan; art. 77/2 repeats this for section 2; art. 77/3 requires the registered notice to the RVA at least fourteen days before art. 77/4 can be applied; art. 77/7 caps full suspension at 16 and partial work at 26 calendar weeks per calendar year (within the periods of the agreement or plan) and requires each notice to cover whole calendar weeks; art. 77/5 requires catch-up rest to be granted first. Without these, the record suggests any employer can suspend white-collar employees on seven days' notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate the actor as 'employer whose undertaking is in difficulty (art. 77/1 § 4) and is bound by a collective agreement or approved company plan under art. 77/1 § 2, after the art. 77/3 notice' and add conditions for the art. 77/7 maximum durations and calendar-week notices and the art. 77/5 catch-up rest, citing arts. 77/1, 77/2, 77/3, 77/5 and 77/7.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record bundles the employee notice (§ 1, second to fourth paragraphs), the same-day RVA communication (§ 1, fifth paragraph), the works-council communication (§ 2) and the repeat duty (§ 4). They share one trigger, so a split is not required, but the works-council duty has a different addressee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Either keep as one notice procedure with an explicit non-split justification, or move the § 2 works-council communication to its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees on the electronic RVA communication channel (art. 51) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ad5cbf2363fc343860369822fe8ba1b38c9f547cf79c9567f9ee8f5ff7875b40",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "White-collar crisis regime applies to construction companies' employees only when art. 77/1 conditions are met; the record omits that restriction.",
+        "blind": true
+      },
+      "notes": "Text of art. 77/4 §§ 1, 2 and 4 matches the quotes; the defect is the missing scope and prerequisites in arts. 77/1-77/3, 77/5 and 77/7."
+    },
+    {
+      "propositionId": "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180",
+      "inputSha256": "84023200e531010ec93ef69c3075c0df93b806a871d65742e6c4ec45e82acd69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84023200e531010ec93ef69c3075c0df93b806a871d65742e6c4ec45e82acd69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Prerequisite notice for the white-collar crisis regime, which construction companies may use for their employees when art. 77/1 conditions are met.",
+        "blind": true
+      },
+      "notes": "Art. 77/3 (in force 1 January 2012) matches: ministerial-model form by registered letter to the RVA unemployment office at least fourteen days before applying art. 77/4, proof of art. 77/1 conditions, VAT returns for the turnover/production criterion, same-day copy to works council or union delegation."
+    },
+    {
+      "propositionId": "lk-e723b887-29ed-403b-a23e-b5db1349fd5f",
+      "inputSha256": "9e0165bc76645580e9ef106e5ef7dae378c10f20be4c79e668494689cf6da23c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "For a missing or late monthly report (§ 1/1) art. 77/4 § 6, third paragraph, says the normal wage is the one defined by the King for art. 51 § 7, third paragraph, i.e. the royal decree of 3 May 1999 (NUMAC 1999012341, archived): seven days full normal wage, then capped at the unemployment wage ceiling. The condition states 'normal wage' without that definition, and the limitation says the decree was not read although it is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the § 1/1 condition: 'normal wage as defined for art. 51 § 7, third paragraph (royal decree of 3 May 1999: seven days full, then capped at the unemployment wage ceiling)', citing that decree.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The duration limits are those of art. 77/7 (16 calendar weeks full suspension, 26 partial work per calendar year, within the periods of the agreement or company plan) or the duration notified by the employer; the record does not say where the limits come from.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 'limits of art. 77/7 or of the employer's notice' to the duration condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9e0165bc76645580e9ef106e5ef7dae378c10f20be4c79e668494689cf6da23c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Sanction under the white-collar crisis regime, relevant to construction companies' employees when that regime is used.",
+        "blind": true
+      },
+      "notes": "Art. 77/4 § 6 paragraphs 1-4 match the quotes. One sanction provision with alternative triggers; not split."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

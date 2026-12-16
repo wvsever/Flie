@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9fa2f91cd47299f1236fbad3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-874a-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f55d3abbdea3fb1c2471cbaf5d0aee9cd848d4ad",
+  "startedAt": "2026-12-16T08:56:16Z",
+  "completedAt": "2026-12-16T08:59:28Z",
+  "assigned": ["lk-14e15a24-80f2-46ad-8d37-bff91e133bfd"],
+  "items": [
+    {
+      "propositionId": "lk-14e15a24-80f2-46ad-8d37-bff91e133bfd",
+      "inputSha256": "6aa22f3ae0256754d5fadb5efda752f94c87e26ee466c82fa2fff0abfb0b3ecb",
+      "outputSha256": "de4a64b60b667cff52757b6e367924823caf96dfbb6aecd8bb3137128e03d5c0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus fa f1] The record joins two actors with different triggers and consequences: the occupational physician's derogations of art. I.4-32, §§ 2 and 3 (after an unusual interim result, or for specific situations, each motivated in a signed document) and the medical social inspector's power under § 4, which also covers adapting the content and timing of complementary acts, a consequence that is not a frequency derogation.",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Split § 4 into its own record with an EXCEPTION_TO edge to lk-31b3de92; keep §§ 2 and 3 here, or split them by trigger.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in archived art. I.4-32 (KB 14 May 2019, in force 21 June 2019): §§ 2, 3 and 4 have different triggers and § 4 a different actor and an extra power. Split by trigger into lk-a4f76d5c (§ 2), lk-714ff63e (§ 3) and lk-4e7d799b (§ 4, inspector, incl. adapting content and timing), each with the I.4-1 § 1 scope, timing and an EXCEPTION_TO edge to lk-31b3de92; original marked SPLIT.",
+          "resolutionEvidence": ["p-0cdaf297960b780ba2c8398b", "p-1c91bbd6631bd448a4cfb83a"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus fb f1] The record joins three derogations with two actors and different triggers: § 2 (physician, unusual interim result), § 3 (physician, specific situations) and § 4 (medical social inspector, who may also adapt the content and timing of complementary acts).",
+          "evidenceIds": ["e1", "e4", "e7"],
+          "proposedCorrection": "Optionally split § 4 (inspector) from §§ 2-3 (physician), or keep and state in the title that the exception is a disjunction of three independent triggers.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into one successor per paragraph (§§ 2, 3, 4).",
+          "resolutionEvidence": ["p-0cdaf297960b780ba2c8398b", "p-1c91bbd6631bd448a4cfb83a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798c4ca1882e30c6326a06cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d91a586090a13282ae8e79e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983": "91d5d7750a94587a0545e83df6a50e40853c581a3365d1335183ce96be1aa8b9"
+      },
+      "unreadSources": [],
+      "notes": "Split by paragraph of art. I.4-32: § 2 -> lk-a4f76d5c, § 3 -> lk-714ff63e, § 4 -> lk-4e7d799b. Successor digests: lk-a4f76d5c-8d22-40d6-be65-998fd13f8940=135ad68eab074936348d59708b76f8c58ab74259e2adb866b95b063f6b85a673, lk-714ff63e-61b5-4d85-b3f1-59f8f896d18d=f48519fb7826f03238a63cdba9df3da53491b6e65bfe0d85bbec8c4fa3a6e18a, lk-4e7d799b-c34e-4eda-a0b1-d1ad905e1f47=0a7632d41d5455549cb4f7895a361def2e417913fa45770758c4ec75532ffc50. No other record has a typed edge to the original besides its own parent lk-000ce0a7 (successor list).",
+      "successorIds": [
+        "lk-a4f76d5c-8d22-40d6-be65-998fd13f8940",
+        "lk-714ff63e-61b5-4d85-b3f1-59f8f896d18d",
+        "lk-4e7d799b-c34e-4eda-a0b1-d1ad905e1f47"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-fix/run-lr5-opus-w13-874a-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

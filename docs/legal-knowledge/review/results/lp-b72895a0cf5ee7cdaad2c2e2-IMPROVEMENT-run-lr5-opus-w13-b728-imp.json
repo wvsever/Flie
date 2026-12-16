@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b72895a0cf5ee7cdaad2c2e2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-b728-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6b963f0648b0bee510f7d5fe94d3ba97b39fbf66",
+  "startedAt": "2026-12-16T08:23:07Z",
+  "completedAt": "2026-12-16T08:36:55Z",
+  "assigned": [
+    "lk-38cf0f3c-6ea5-4d9f-ba25-6357660b7059",
+    "lk-9d209dad-1ddd-4eb4-9aa2-0dd775f88bd8",
+    "lk-cff172e2-abb3-4b0d-b08c-8d51a9719f61",
+    "lk-de112538-ae54-4ca6-b5eb-a4967b4fc480",
+    "lk-eb12383d-ec40-4de4-ba39-55bdb01eaeef",
+    "lk-f7d6b631-6ac4-474f-8ac6-eda3389e37af"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-38cf0f3c-6ea5-4d9f-ba25-6357660b7059",
+      "inputSha256": "4f2a5a8a7a4bd2b0b9f93bf0febc154cd4991bc23f5d1b7541604571b8be57bd",
+      "outputSha256": "f1d5fcc309d53eca08739cee8ab1fb34fceafa8bf95f92be30178f8ee4dd3ae6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] A definition of who falls under the Limosa duty is led only by an RSZ web page although the binding definition is archived: Programme Act (I) 2006 art. 137, 2° (employees working in Belgium temporarily or partially AND either habitually working abroad or recruited abroad) and art. 138 (scope; exclusions by royal decree of 20 March 2007, arts. 1-3). The guidance restatement adds criteria that are not in the Act ('by a non-Belgian employer', 'in principle not subject to Belgian social security') and its first sentence drops the cumulative 'temporarily or partially' condition, so the record can over- or under-include workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Lead with art. 137, 2° and art. 138 of the Programme Act (I) 2006 (archived source programme-act-2006-12-27, p-32fb0c4d6e5f9900838228e4, p-fbb20b225562a202705bfb59) and the royal-decree exclusions; keep the RSZ wording only as a labelled explanation, stating that 'non-Belgian employer' and 'not subject to Belgian social security' are RSZ simplifications, not statutory criteria; or reclassify as a reference record pointing to the law-led records.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 137, 2° requires temporary or partial work in Belgium and either habitual work abroad or recruitment abroad, with no foreign-employer or social-security criterion. The record now leads with arts. 137, 1°-3° and 138 and the royal decree art. 1 exclusions; the RSZ wording stays only as a labelled guidance condition naming the two added criteria as administrative simplifications.",
+          "resolutionEvidence": [
+            "p-32fb0c4d6e5f9900838228e4",
+            "p-fbb20b225562a202705bfb59",
+            "p-d4495f87122afadeb081cf88"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] A definition record is led entirely by an RSZ web page while the binding definition is archived: Programme Act (I) 27 December 2006 art. 137, 2 defines posted workers as persons who temporarily or partially work in Belgium and either habitually work in another country or were recruited abroad, and art. 138 makes the chapter apply to them and their employers, subject to royal-decree exclusions. The guidance adds conditions the Act does not contain ('by a non-Belgian employer', 'in principle not subject to Belgian social security'), so the record can mis-scope who must be declared.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Re-anchor the definition on art. 137, 2 and 3 and art. 138 of the Programme Act (programme-act-2006-12-27), with the art. 2 exemptions of the royal decree of 20 March 2007 as exceptions; keep the RSZ wording only as labelled guidance and state that its extra conditions are not in the Act.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as a/f1: re-anchored on art. 137, 1°-3° and art. 138 with the royal decree art. 1 exclusions as exceptions (art. 1, 2° not applicable to construction); RSZ extra conditions labelled as not in the Act.",
+          "resolutionEvidence": [
+            "p-32fb0c4d6e5f9900838228e4",
+            "p-fbb20b225562a202705bfb59",
+            "p-d4495f87122afadeb081cf88"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Actor 'employees employed in Belgium' is the object of the definition; the declaration duty lies on the employer (art. 139).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the defined category (posted worker) and name the employer as duty holder by reference to the art. 139 record.",
+          "resolutionNote": "Actor now states the category the chapter applies to (posted employees and their employers, art. 137, 3° and art. 138) and leaves the declaration duty to the art. 139 records.",
+          "resolutionEvidence": ["p-32fb0c4d6e5f9900838228e4", "p-fbb20b225562a202705bfb59"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9103f23f00efb2d14bf2e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20cc3da9dc6f9642bc5e67f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: re-anchored on the archived binding text; guidance kept as labelled explanation."
+    },
+    {
+      "propositionId": "lk-9d209dad-1ddd-4eb4-9aa2-0dd775f88bd8",
+      "inputSha256": "3bcfce58539cfe340a56837559069f667fb112019de1d5158267e9d5013a43a8",
+      "outputSha256": "5cd845dbce3913f73816b1b5ecb35af80b08cc0e2d8a0732961a12c12c357a4d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus a f1] Recorded as an obligation although every duty comes from an RSZ web page: the 'must be printed' and 'must be able to show it to inspection services' duties have no traced legal basis (the Programme Act (I) 2006 art. 139, fourth paragraph, and art. 141, second paragraph, only provide that the declarant receives a receipt under art. 3 of the Act of 24 February 2003; the Limosa royal decree of 20 March 2007 contains no printing or showing duty). An obligation record led by guidance can be taken downstream as a legal record-keeping duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Reclassify as a reference record of RSZ guidance (or SUPERSEDE in favour of the law-led art. 139 and art. 141 records), cite art. 139, fourth paragraph, and art. 141, second paragraph, for the receipt itself, and state that printing and showing are RSZ practice without a located legal basis.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 139 (paragraph beginning 'Zodra de melding') and art. 141, second paragraph, only provide that a receipt is issued; no printing or showing duty was found in the Act or in the archived royal decree. Split into two reference records that lead with the Act and keep printing (lk-ac62d8f1) and showing to inspectors (lk-a92e5842) as RSZ guidance without obligation modality.",
+          "resolutionEvidence": [
+            "p-aeeef0ced697c0a0d1007aa8",
+            "p-53f4d577d01610752fb647a8",
+            "p-13461db86d1b0f1c0c8a5cf2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Two actors and two documents (declarant's Limosa-1 and the client's own report receipt) in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep them apart when reclassifying.",
+          "resolutionNote": "Split by actor and document: declarant's Limosa-1 receipt (lk-ac62d8f1) and client's report receipt (lk-a92e5842).",
+          "resolutionEvidence": ["p-aeeef0ced697c0a0d1007aa8", "p-53f4d577d01610752fb647a8"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] An obligation record is led by an RSZ web page although the binding text is archived: Programme Act (I) 27 December 2006 art. 139, third paragraph (declarant receives a receipt under art. 3 of the Act of 24 February 2003) and art. 141, second paragraph (the client who reports receives a receipt). The printing requirement and the duty to show the client's receipt to inspectors are guidance only and must not be stated as obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Base the receipt rules on arts. 139 and 141 of the Programme Act; keep 'must be printed' and 'must be able to show to inspectors' only as labelled RSZ guidance without obligation modality.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as a/f1: receipts based on arts. 139 and 141; printing and showing to inspectors labelled as guidance.",
+          "resolutionEvidence": ["p-aeeef0ced697c0a0d1007aa8", "p-53f4d577d01610752fb647a8"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Two actors and two independently amendable rules are combined: the declarant's Limosa-1 receipt (art. 139) and the client's own report receipt (art. 141).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into a declarant-receipt record (art. 139) and a client-report-receipt record (art. 141).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-ac62d8f1 (art. 139) and lk-a92e5842 (art. 141).",
+          "resolutionEvidence": ["p-aeeef0ced697c0a0d1007aa8", "p-53f4d577d01610752fb647a8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-677b5347d45df1aa48182103",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3767af5c3abf2bdb193647fd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-ac62d8f1-0f1d-4d50-a821-7defe8eb2be3, lk-a92e5842-ff92-49bf-8046-8a300c596757.",
+      "successorIds": [
+        "lk-ac62d8f1-0f1d-4d50-a821-7defe8eb2be3",
+        "lk-a92e5842-ff92-49bf-8046-8a300c596757"
+      ]
+    },
+    {
+      "propositionId": "lk-cff172e2-abb3-4b0d-b08c-8d51a9719f61",
+      "inputSha256": "3a68fe01734cd60d92ba28d92331cfb9517cbed85d363ca7b7ac41e0777590a4",
+      "outputSha256": "a495b7bd5c1acb98fbd1795c7a69b7869d28f198f1aac6e0528619dede2489b2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Four independently amendable rules with different actors are combined: art. 18 (benefits in kind during a stay in the competent state, frontier workers' family members), art. 19 (medically necessary benefits during a stay elsewhere), art. 20 (prior authorisation for planned treatment) and art. 21 (cash benefits). Regulation (EU) 2026/2359 already amends only art. 19(1) and art. 20(1), from 2 November 2028, leaving arts. 18 and 21 unchanged, so the composite carries mixed application dates in one digest.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e16", "e17"],
+          "proposedCorrection": "Split into separate records for art. 19 (stay), art. 20 (authorisation) and art. 21 (cash benefits), with art. 18 either its own record or limitations; each with its own timing.",
+          "resolutionNote": "Verified arts. 18-21 and Regulation (EU) 2026/2359 (amends only art. 19(1) and art. 20(1), new art. 91 point 2(g)-(h), from 2 November 2028). Split into one record per article, each with the chapter scope (arts. 2, 3(1)(a), 3(5)), its own timing and art. 87 ter(1) and (5).",
+          "resolutionEvidence": [
+            "p-13c26cfb7d8e0e8960474c7f",
+            "p-60f0698ffd2944d0e88f6e44",
+            "p-3ba9a3fc7521a5a4a06e0629",
+            "p-896059878f26463354cbd02d",
+            "p-89b8f846dd7351a78b7854d0",
+            "p-034fb49fbb5afc681e00ff96",
+            "p-3777ca83369a0e86a1515a9e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] Art. 18(2) (frontier workers' family members in the competent state) is not an exception to art. 19-21; it is a separate entitlement, and art. 18(1) (insured persons residing elsewhere receive benefits in kind during a stay in the competent state) is omitted although the title covers art. 18.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e20"],
+          "proposedCorrection": "Restate art. 18 as its own rule including art. 18(1).",
+          "resolutionNote": "Art. 18 successor states art. 18(1) and states art. 18(2) as its own entitlement, with the Annex III limit and the 1 November 2026 Annex III deletions.",
+          "resolutionEvidence": ["p-13c26cfb7d8e0e8960474c7f", "p-a9221db06ad0fa9561d6780c"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f3] Entitlements of insured persons are recorded as kind 'obligation'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Use an entitlement/right classification where the schema allows.",
+          "resolutionNote": "The schema has no entitlement kind; 'obligation' is kept for the institutions' duty to provide or pay, and each successor says so in a limitation.",
+          "resolutionEvidence": ["p-60f0698ffd2944d0e88f6e44", "p-896059878f26463354cbd02d"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Four independently amendable rules with different triggers and actors are combined: art. 18 (stay in the competent state, frontier workers' family members), art. 19 (necessary benefits in kind during a stay elsewhere), art. 20 (prior authorisation for travel to receive treatment) and art. 21 (cash benefits by the competent institution). Regulation 2026/2359 amends arts. 19(1) and 20(1) but not 18 and 21, which shows they are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into separate records for art. 19 (entitlement during a stay), art. 20 (authorised treatment), art. 21 (cash benefits) and art. 18 (stay in the competent state), each with its own timing.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into arts. 18, 19, 20 and 21 successors with their own timing.",
+          "resolutionEvidence": [
+            "p-13c26cfb7d8e0e8960474c7f",
+            "p-60f0698ffd2944d0e88f6e44",
+            "p-3ba9a3fc7521a5a4a06e0629",
+            "p-896059878f26463354cbd02d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] Art. 18(2) on frontier workers' family members is not an exception to art. 19; it is a separate rule on stays in the competent state. The record is also typed 'obligation' while it states entitlements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e20"],
+          "proposedCorrection": "Treat art. 18(2) in its own record and use an entitlement kind for the art. 19 and 21 rules.",
+          "resolutionNote": "Art. 18(2) now in the art. 18 successor as its own rule; kind kept as obligation with a limitation because the schema has no entitlement kind.",
+          "resolutionEvidence": ["p-13c26cfb7d8e0e8960474c7f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60f0698ffd2944d0e88f6e44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-896059878f26463354cbd02d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c26cfb7d8e0e8960474c7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c42a6d7b67f3a66b58ab11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6124462938c9af618f3c2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89b8f846dd7351a78b7854d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-034fb49fbb5afc681e00ff96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-4c3c47b2-37d1-44b5-92a7-dcaa7b459145, lk-87d865ed-0a45-47f6-a9d7-33fd0e817353, lk-f527677e-ecec-4094-9425-aa5b5fbc3cc0, lk-8e7cb628-5b5f-466b-851d-ebbd0fdc9dd2.",
+      "successorIds": [
+        "lk-4c3c47b2-37d1-44b5-92a7-dcaa7b459145",
+        "lk-87d865ed-0a45-47f6-a9d7-33fd0e817353",
+        "lk-f527677e-ecec-4094-9425-aa5b5fbc3cc0",
+        "lk-8e7cb628-5b5f-466b-851d-ebbd0fdc9dd2"
+      ]
+    },
+    {
+      "propositionId": "lk-de112538-ae54-4ca6-b5eb-a4967b4fc480",
+      "inputSha256": "0403f963741c812d58d537ef6f9cd63e995ad99fedce27e191f37cb90e4ff088",
+      "outputSha256": "885aecf679dbb58844bc543f0879bc84a4ba67a5744eb326ab50cad5723469c5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] An obligation record of the Belgian client is led only by an RSZ web page while the binding duty is archived: Programme Act (I) 2006 art. 141 requires every person at whose place or for whom posted employees work, directly or through subcontracting, to report electronically to RSZ BEFORE the start of their employment the identity data of those who cannot present the art. 139 receipt. The guidance's 'report immediately' ('meteen') and 'ask for it' are not the statutory wording; the statutory deadline (before employment starts) is not stated. Law-led records of art. 141 exist (e.g. lk-f6ab9fb8, lk-1ba03ece).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e7", "e8"],
+          "proposedCorrection": "Lead with art. 141 (programme-act-2006-12-27, p-53f4d577d01610752fb647a8) and its prior-to-start timing, or reclassify as a guidance reference attached to the law-led art. 141 record; label 'ask for' and 'immediately' as RSZ practice.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified art. 141: report electronically to RSZ before the start of employment the identity data of posted employees who cannot present the art. 139 receipt. Record reclassified as a reference to the RSZ page that states the binding rule and the statutory timing first, labels 'ask for' and 'immediately' as guidance wording and points to the law-led art. 141 records lk-1ba03ece and lk-f6ab9fb8.",
+          "resolutionEvidence": ["p-53f4d577d01610752fb647a8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The exemptions are said to be 'not archived here', but the Limosa royal decree of 20 March 2007 is archived (source limosa-royal-decree-2007-03-20): it lists the exempted categories of posted employees and self-employed persons, and its art. 8 exempts from the art. 141/155 report every natural person for whom the posted persons work for strictly private purposes. The record therefore leaves known binding exemptions as unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Cite the royal decree's exemption articles (or link the existing record lk-334d47ca) and state the art. 8 strictly-private-purposes exemption; keep the RSZ sentence only as explanation.",
+          "resolutionNote": "Verified royal decree of 20 March 2007 art. 8 (strictly private purposes exemption) and art. 1 exclusions (2° not applicable to construction); both added as exceptions with evidence, replacing 'not archived here'.",
+          "resolutionEvidence": ["p-13461db86d1b0f1c0c8a5cf2", "p-d4495f87122afadeb081cf88"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] Self-employed persons in risk sectors are reported to RSVZ under art. 155, not under the RSZ art. 141 procedure; the guidance sentence merges both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Separate the employee (art. 141, RSZ) and self-employed (art. 155, RSVZ) duties.",
+          "resolutionNote": "Condition now separates the art. 141 RSZ duty for posted employees from the parallel art. 155 report to RSVZ for posted self-employed persons, which is not covered.",
+          "resolutionEvidence": ["p-2609d9a6aa28741b18f1bf4b"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] An obligation record is led entirely by an RSZ web page although the binding rule is archived: Programme Act (I) 27 December 2006 art. 141 (employees) and art. 155 (self-employed) oblige every person at or for whom posted persons work, directly or through subcontracting, to report electronically to the RSZ, before the start of their employment, the identity of those who cannot show the receipt. The guidance timing 'immediately' differs from the statutory 'before the start of the employment', and the duty to ask for the receipt is guidance wording only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e7", "e8"],
+          "proposedCorrection": "Re-anchor the obligation on arts. 141 and 155 of the Programme Act with the statutory timing (before the start of the employment); keep the RSZ 'ask for the Limosa-1' and 'immediately' wording only as labelled guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as a/f1; art. 155 is named as the separate self-employed duty (RSVZ), not merged.",
+          "resolutionEvidence": ["p-53f4d577d01610752fb647a8", "p-2609d9a6aa28741b18f1bf4b"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The archived royal decree of 20 March 2007 art. 8 exempts any natural person employing posted workers or self-employed persons for strictly private purposes from the art. 141/155 reporting duty, and the art. 2 exemptions remove categories from the chapter; the record leaves exemptions as unspecified guidance 'not archived'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the royal decree art. 8 private-purpose exemption and refer to the art. 2 exemptions (limosa-royal-decree-2007-03-20) as exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f2: art. 8 private-purpose exemption and art. 1 exclusions added as exceptions.",
+          "resolutionEvidence": ["p-13461db86d1b0f1c0c8a5cf2", "p-d4495f87122afadeb081cf88"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8c3069e398f709c3c694cea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a39f2f928d81b2b8f180cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb7d8c1167a8125b44cc9850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd63dc9dc4bae9bb5bf82092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2118fa043de1507f68af22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585543c02d3c242254ad06b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36f226717bf9dac966336ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: re-anchored on the archived binding text; guidance kept as labelled explanation."
+    },
+    {
+      "propositionId": "lk-eb12383d-ec40-4de4-ba39-55bdb01eaeef",
+      "inputSha256": "d9f827985553915d26be24684c777d0bb93aaf9552a6713f967a9b72dc62cbe7",
+      "outputSha256": "aa9ec6d3039be0571e231951db1a3bb2aa8fd5b713ba7f36f7d32223d067c62d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action applies 'wholly unemployed -> state of residence benefits' to every unemployed person who resided outside the competent state, but current art. 65(2) second sentence and second subparagraph and art. 65(5)(b) treat non-frontier workers differently: they may also (or, if not returning, must) register in the state of last activity, and a non-frontier worker who received benefits there first receives benefits under art. 64 on return, with the residence-state right suspended. The actor explicitly covers persons who are not frontier workers, so the rule is overgeneralised.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e9"],
+          "proposedCorrection": "Limit the 'state of residence' rule to frontier workers or add the art. 65(2) second sentence/second subparagraph and art. 65(5)(b) alternatives for other workers.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified current art. 65(2) second and third sentences and art. 65(5)(b). The wholly-unemployed successor lk-a4a19770 states the state-of-residence rule with the additional registration in the state of last activity, the non-frontier worker who does not return, art. 65(5)(b) and art. 65 bis.",
+          "resolutionEvidence": ["p-982b17d48e7c0eaa396f3d53", "p-dd1dc295ae6c1ddbd42b21de"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Three independently amendable rules with different actors are combined: the unemployed person's availability and entitlement (art. 65(1)-(5)), the calculation basis applied by the competent institution (art. 62) and the reimbursement between institutions (art. 65(6)-(8)), the last of which disappears in the replaced art. 65 from 2 November 2028.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e7"],
+          "proposedCorrection": "Split into an art. 65 entitlement record (partial vs whole unemployment), an art. 62 calculation record and an inter-institution reimbursement record (or move reimbursement to limitations).",
+          "resolutionNote": "Split into art. 65(1) (lk-1de4a6f3), art. 65(2)-(5) (lk-a4a19770), art. 62 (lk-2646977a) and art. 65(6)-(8) reimbursement (lk-12dc6a1c), each with the 2 November 2028 replacement, art. 87 ter(1) and (6) and, for art. 65, the Luxembourg transition.",
+          "resolutionEvidence": [
+            "p-982b17d48e7c0eaa396f3d53",
+            "p-fa26442a76c3dac2a4166ca1",
+            "p-17ff80bf562dfcd8e73f753b",
+            "p-d0fbb15eae4c83b62c105642",
+            "p-3777ca83369a0e86a1515a9e",
+            "p-e23a302db7edf9755ea9d8bc"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] Equating Belgian temporary unemployment with 'partially or intermittently unemployed' is a reading for Flie (stated in limitations) but appears in the action text as the Regulation's example.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the example in the action as Flie's reading.",
+          "resolutionNote": "The temporary-unemployment example moved from the action to a limitation as Flie's reading (lk-1de4a6f3).",
+          "resolutionEvidence": ["p-982b17d48e7c0eaa396f3d53"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Several independently amendable rules with different actors are combined: art. 65(1) partially unemployed persons, art. 65(2)-(5) wholly unemployed persons, art. 65(6)-(7) reimbursement between institutions and art. 62 benefit calculation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e7"],
+          "proposedCorrection": "Split into records for art. 65(1), art. 65(2)/(5), art. 65(6)-(7) reimbursement and art. 62 calculation, each with its 2 November 2028 timing.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f2.",
+          "resolutionEvidence": ["p-982b17d48e7c0eaa396f3d53", "p-fa26442a76c3dac2a4166ca1"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Art. 62(3) derogates from art. 62(1)-(2): for wholly unemployed persons under art. 65(5)(a) the institution of the place of residence takes into account the pay received in the member state of the last activity. The title ('benefits based only on pay for the last activity') and the condition omit this, so the rule is wrong for the very frontier workers the record targets.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e4"],
+          "proposedCorrection": "Add art. 62(3) as an exception to the calculation rule and adjust the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 62(3) (current) and its 2028 replacement; the art. 62 successor lk-2646977a states it as an exception, and the title no longer says 'only pay for the last activity' without it.",
+          "resolutionEvidence": ["p-fa26442a76c3dac2a4166ca1", "p-d0fbb15eae4c83b62c105642"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa26442a76c3dac2a4166ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac15830d76dc2fd49eb069c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17ff80bf562dfcd8e73f753b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a947aef1f48fd79d4c8d9e56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c5c3c371febfc1f4adbe4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46b3f486f30f6833307a1cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e23a302db7edf9755ea9d8bc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Administrative Commission decision U3 on partial unemployment (not archived)",
+        "Regulation (EC) 987/2009 arts. 54-70 (unemployment implementing rules, including reimbursement) not read"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-1de4a6f3-a099-4d0e-a02c-aace94e5bfe2, lk-a4a19770-d05e-44f3-8790-c314dec5cebe, lk-2646977a-1cdb-4e05-8db6-c77c208930b4, lk-12dc6a1c-92fd-41cc-b34a-381b22dddaf6.",
+      "successorIds": [
+        "lk-1de4a6f3-a099-4d0e-a02c-aace94e5bfe2",
+        "lk-a4a19770-d05e-44f3-8790-c314dec5cebe",
+        "lk-2646977a-1cdb-4e05-8db6-c77c208930b4",
+        "lk-12dc6a1c-92fd-41cc-b34a-381b22dddaf6"
+      ]
+    },
+    {
+      "propositionId": "lk-f7d6b631-6ac4-474f-8ac6-eda3389e37af",
+      "inputSha256": "aaa83bf0df63e8fffae81df818c71ea0fae7a6b6e459f3db97fd2a0bdc69ec58",
+      "outputSha256": "6418d11d5b563d60aba4717803f898e0f2a39488919b77c6119b37972d675071",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Five rules with different actors and consequences are combined: mutual information and cooperation duty (art. 76(4) first subparagraph), institutions' duty to answer (art. 76(4) second), persons' duty to report changes with national proportionate measures (art. 76(4) third and (5)), language rule (art. 76(7)), tax/fee and legalisation exemptions (art. 80) and admissibility of filings in another member state (art. 81). The record presents the language and exemption rules as 'exceptions' to the information duty, which they are not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e9"],
+          "proposedCorrection": "Split into at least: art. 76(4)-(5) persons' duty to report changes; art. 76(7) and art. 80 document acceptance (language, legalisation, fee exemptions); art. 81 filing in another member state. Do not label them exceptions.",
+          "resolutionNote": "Verified arts. 76, 80 and 81 (not amended by Regulation (EU) 2026/2359). Split into six records: art. 76(4) first subparagraph, second subparagraph, third subparagraph with (5), art. 76(7), art. 80 and art. 81; none is labelled an exception to the information duty.",
+          "resolutionEvidence": [
+            "p-4d2d83056b6b62f29313c4d2",
+            "p-42919a0984a34f964820bc19",
+            "p-7ea5fe659eb119c649a05efe"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] At least five independently amendable rules with different actors are combined: the mutual information and cooperation duty and the persons' duty to report changes (art. 76(4)-(5)), institutions' duty to answer within a reasonable time (art. 76(4) second subparagraph), the language rule (art. 76(7)), exemptions from fees and legalisation (art. 80) and admissibility of claims filed in another member state (art. 81).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into records for art. 76(4)-(5) reporting duty of persons, art. 76(7) language rule, art. 80 exemptions and art. 81 filing rule.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": [
+            "p-4d2d83056b6b62f29313c4d2",
+            "p-42919a0984a34f964820bc19",
+            "p-7ea5fe659eb119c649a05efe"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The language rule and the fee and legalisation exemptions are not exceptions to the information duty; they are separate rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e9"],
+          "proposedCorrection": "Place them in their own records after the split.",
+          "resolutionNote": "Language rule (lk-1fec24a6) and fee and legalisation exemptions (lk-52623a1f) are now separate records.",
+          "resolutionEvidence": ["p-4d2d83056b6b62f29313c4d2", "p-42919a0984a34f964820bc19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d2d83056b6b62f29313c4d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42919a0984a34f964820bc19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ea5fe659eb119c649a05efe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-f0eaf433-c721-4ebb-8ffc-5c361f9dc595, lk-8aef5f6f-8af5-43f1-b96a-41123eb3a851, lk-4ed9d4d3-8904-49dc-8d93-e8e6a0df7d5b, lk-1fec24a6-1876-4835-8022-4d4bb9481312, lk-52623a1f-433d-4556-9f22-8659bbf4eab2, lk-add9a36b-6088-4fa1-b6bd-2e85b68046a4.",
+      "successorIds": [
+        "lk-f0eaf433-c721-4ebb-8ffc-5c361f9dc595",
+        "lk-8aef5f6f-8af5-43f1-b96a-41123eb3a851",
+        "lk-4ed9d4d3-8904-49dc-8d93-e8e6a0df7d5b",
+        "lk-1fec24a6-1876-4835-8022-4d4bb9481312",
+        "lk-52623a1f-433d-4556-9f22-8659bbf4eab2",
+        "lk-add9a36b-6088-4fa1-b6bd-2e85b68046a4"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8007 propositions; no error, no warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8007 records, 1664 edges: 0 errors, 17 warnings, 0 cycles; none involves the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-imp/run-lr5-opus-w13-b728-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

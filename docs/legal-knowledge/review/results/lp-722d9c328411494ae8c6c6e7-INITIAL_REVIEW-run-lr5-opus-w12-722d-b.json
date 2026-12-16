@@ -1,0 +1,568 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-722d9c328411494ae8c6c6e7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-722d-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:53Z",
+  "completedAt": "2026-12-16T07:04:27Z",
+  "assigned": [
+    "lk-11dc8418-077c-4f9c-9db6-a45460f0712c",
+    "lk-1ba03ece-a18f-4b53-ba04-6ee971a44f32",
+    "lk-88bfb069-9fc6-4654-89cf-681963ecfae8",
+    "lk-99b7f10a-841d-49bc-8c25-5127eca62621",
+    "lk-9e090a82-f863-4b13-b302-12c5aa2e9160",
+    "lk-b5fd6e9b-9860-4351-823a-9b48f0683885",
+    "lk-bf2d3057-78d6-42a9-af4b-28b21dd8ed4d",
+    "lk-d2e06824-c770-4fa7-b0c5-45f93ca6e68b",
+    "lk-e538e99d-32a1-400a-b9d1-b32695636658",
+    "lk-f77164ce-01a4-4c8a-b8c7-1229f386296f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11dc8418-077c-4f9c-9db6-a45460f0712c",
+      "inputSha256": "fdebfe8ac06a17a704e31b65483c84b7c422ec56287bb91637645a25929e4c8a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8174f568efdd6658a75468e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d55d420710716a0d0c421861",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adb76ae8f8ec1f969ccfd62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97dc47d99811f203827c9e39",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fdebfe8ac06a17a704e31b65483c84b7c422ec56287bb91637645a25929e4c8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign suppliers' installation crews on Belgian sites fall in art. 6 § 2, so the construction carve-out matters to a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 6 §§ 1-2 of the Posting Act and art. 4 of the royal decree of 1 April 2007 read in the archived consolidated versions; no later amendment marker on art. 6; carve-out correctly stated as removing the exemption for construction work."
+    },
+    {
+      "propositionId": "lk-1ba03ece-a18f-4b53-ba04-6ee971a44f32",
+      "inputSha256": "4447d5a325dd60494551e805d6ed311fda1d00a8cbfa747131a031a196327497",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record is an obligation built only on the RSZ instructions page although the binding text is archived: Programme Act 2006 art. 141 (as amended by the Act of 11 November 2013, in force 1 July 2013) obliges every person at whose place or for whom posted employees work, directly or through subcontracting, to report electronically to RSZ, before the employment starts, the identity data of those who cannot present the art. 139 receipt; the King may exempt persons (royal decree of 20 March 2007 art. 8: natural persons for strictly private purposes; data per art. 7). The binding text leads nowhere in the evidence, and the page's statement that making the report 'releases the Belgian client from its liability' is presented as an exception although no binding text read says so. Per the protocol an obligation is not inferred from guidance alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Rebase the duty on Programme Act art. 141 (and RD 20 March 2007 arts. 7-8) as leading evidence, or merge into the existing art. 141 record lk-3c848726-9eb3-4028-9c32-4d22393f8743; keep the RSZ page only as INSTRUCTION context, move the liability-release and portal wording into limitations as the administration's reading, and add the art. 8 private-purposes exemption and the art. 1 exclusions of categories of posted workers as exceptions.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The client duty for posted self-employed persons is a separate binding duty to RSVZ (art. 155), not covered by this RSZ page; the record should say it concerns posted employees only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the record concerns posted employees (art. 137, 2°) and point to the art. 155 record for self-employed."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a3eb47bda410e62fa685d9e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c902560a335b7780f859e945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0c8fa771e742de80797eabf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4447d5a325dd60494551e805d6ed311fda1d00a8cbfa747131a031a196327497",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as principal or main contractor of foreign subcontractors is a Belgian client under Programme Act art. 141.",
+        "blind": true
+      },
+      "notes": "Binding text (Programme Act 2006 art. 141, RD 20 March 2007 arts. 7-8) is archived and was read; the record leads with guidance only."
+    },
+    {
+      "propositionId": "lk-88bfb069-9fc6-4654-89cf-681963ecfae8",
+      "inputSha256": "3821305a61add8260a96b9b8ad72429c227c204372c4fdac3d853bb937081e78",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The binding definition (RD 20 March 2007 art. 3, 1°, replaced by RD 21 December 2018, in force 1 January 2019, read with Programme Act art. 137, 6° and 8°) limits construction to works of art. 20 § 2 of VAT royal decree no. 1 'voor zover' they also fall within one of four joint-committee competence provisions (cumulative). The record, following the RSVZ page, lists the VAT-type works as sufficient on their own, so it overstates the scope of the self-employed declaration duty. The second-reader limitation calling the page 'consistent' with the royal decree is not accurate: the page presents the joint-committee activities as additional, alternative categories.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Lead with RD art. 3, 1° (or depend on lk-f77164ce-01a4-4c8a-b8c7-1229f386296f) and state the cumulative condition; keep the RSVZ list as guidance in limitations; remove the outdated limitation that the Act and decree were not read.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exempt categories of posted self-employed are in RD 20 March 2007 art. 2 (archived), including 1° assembly/installation up to eight days which does not apply to construction, 2° urgent repair or maintenance of own-supplied machines up to 5 days per calendar month, 8° business people and 9° company directors up to 5 days per calendar month. The record says they are not listed and leaves them unknown although the binding text is available.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Cite RD art. 2 for the exempt categories (or link the record covering it) and note that the eight-day assembly exemption does not apply to construction.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "A 'definition' record whose action states a declaration duty mixes definition and obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the record a definition of construction activities and leave the declaration duty to the art. 153 record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c41a43178fc2395faf43920f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-53842c8bcdb0f7bdad3c42a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd6b4a2a1c64ba2b4b311d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a84955b8042414a50b59d682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323a791b6bcaf57be3bb7829",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 (joint-committee competences) and VAT royal decree no. 1 art. 20 § 2"
+      ],
+      "attestation": {
+        "propositionSha256": "3821305a61add8260a96b9b8ad72429c227c204372c4fdac3d853bb937081e78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign self-employed subcontractors on Belgian construction sites are in the construction risk sector of RD art. 3, 1°.",
+        "blind": true
+      },
+      "notes": "RSVZ page read in full; binding RD art. 2-3 and Programme Act arts. 137, 153 read in the archived consolidated texts."
+    },
+    {
+      "propositionId": "lk-99b7f10a-841d-49bc-8c25-5127eca62621",
+      "inputSha256": "2167e656a7bcb368b91aa97718e1617e3ec44f2733b452bbaca5ee574243c557",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record is an obligation resting only on the RSZ instructions page although Programme Act 2006 art. 139 is archived: before employment the employer 'or an appointee or agent' must make an electronic declaration to RSZ (fax or letter if electronic filing is impossible), receives a receipt, and must make a new declaration before the end of the declared period if the posting is extended; the categories in RD 20 March 2007 art. 1 are excluded. The stated duty to present the L-1 to the Belgian user 'before every employment' has no basis in the binding texts read (art. 141 only obliges the client to report persons who cannot present the receipt), so a guidance statement is recorded as a duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Lead with Programme Act art. 139 (or merge into lk-13331255-48a8-434a-a8c1-879138db2b42), name the declarant as employer, appointee or agent, add the RD art. 1 exclusions as exceptions, and keep the presentation-before-every-employment and inspection wording as the administration's reading in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Declaration duty, receipt, presentation to the user and inspectors' right to ask are four claims in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep only the declaration duty here; the receipt and client check are covered by other records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b01a8a3cdb4f439a53616c0e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c07c3d1593030d3d80ca59ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e33ee074e269df14883c70d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2167e656a7bcb368b91aa97718e1617e3ec44f2733b452bbaca5ee574243c557",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign subcontractors posting employees to a Belgian construction company's sites must declare them, and the company relies on the L-1.",
+        "blind": true
+      },
+      "notes": "Programme Act art. 139 and RD art. 1 read in the archived consolidated texts."
+    },
+    {
+      "propositionId": "lk-9e090a82-f863-4b13-b302-12c5aa2e9160",
+      "inputSha256": "968dd617a86861eaa06f494234a4ea5c523368e1dffecc0dcfff9256e0c1b07a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-33a20ccffeca2ab946a4ff73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13461db86d1b0f1c0c8a5cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce913fdb589965d704d949f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0108df35d890517257c9833b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71e843405b5cd9a0d9ceb032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f43cefe037edfcc55114da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7d16981eebc241ba015071",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2a5c0c2bc4b28d30523abd03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ffd55601f7032a03044719",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "968dd617a86861eaa06f494234a4ea5c523368e1dffecc0dcfff9256e0c1b07a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Confirms that a construction company acting in its business never falls under the private-purposes exemption, so the client duty applies to it.",
+        "blind": true
+      },
+      "notes": "RD art. 8 read in the consolidated version (no amendment marker); exemption also covers art. 155; public-authority point rests on the report to the King and on the article's wording, correctly labelled as explanatory."
+    },
+    {
+      "propositionId": "lk-b5fd6e9b-9860-4351-823a-9b48f0683885",
+      "inputSha256": "718b6a9d636061630bbaa4d5cf99dd5a7d81cacb6199eb395ee2f40997bb0f80",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record presents activities of the joint committees for woodworking, metal and electricians as additional construction-sector activities (e.g. manufacturing wooden objects, metal processing, wholesale of electrical appliances). Under the binding RD 20 March 2007 art. 3, 1° (in force 1 January 2019) joint-committee competence is a cumulative limit on works of art. 20 § 2 of VAT royal decree no. 1, not an independent category: activities that are not such works (manufacturing, trade) are not construction risk-sector activities. The record thus overstates the scope, and its second-reader limitation wrongly calls the page consistent with the decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Restate as guidance that conflicts with or over-reads RD art. 3, 1°, lead with the decree (lk-f77164ce-01a4-4c8a-b8c7-1229f386296f), state that a joint-committee activity counts only if it is also a VAT art. 20 § 2 work, or merge into lk-88bfb069-9fc6-4654-89cf-681963ecfae8 after correction; remove the outdated 'not read' limitation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53842c8bcdb0f7bdad3c42a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd6b4a2a1c64ba2b4b311d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a84955b8042414a50b59d682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323a791b6bcaf57be3bb7829",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 (joint-committee competences) and VAT royal decree no. 1 art. 20 § 2"
+      ],
+      "attestation": {
+        "propositionSha256": "718b6a9d636061630bbaa4d5cf99dd5a7d81cacb6199eb395ee2f40997bb0f80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns which foreign self-employed working with construction companies must file Limosa.",
+        "blind": true
+      },
+      "notes": "RSVZ page and RD art. 3 read; the 1973/1975/1978/1985 joint-committee decrees are not archived and stay unknown."
+    },
+    {
+      "propositionId": "lk-bf2d3057-78d6-42a9-af4b-28b21dd8ed4d",
+      "inputSha256": "e1b959fafd08e9733725e0e7b7b37f1161af5473f1643c473fd3ecde669d1f3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b43b63788e420f6c6a4a32e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33a20ccffeca2ab946a4ff73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e1b959fafd08e9733725e0e7b7b37f1161af5473f1643c473fd3ecde669d1f3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign subcontractors' declarations for construction sites must be cancelled if the posting does not happen.",
+        "blind": true
+      },
+      "notes": "RD art. 6 (inserted 2013, in force 1 July 2013) read; no deadline stated; Programme Act arts. 139 and 153 leave the cancellation period to the King."
+    },
+    {
+      "propositionId": "lk-d2e06824-c770-4fa7-b0c5-45f93ca6e68b",
+      "inputSha256": "47009f556af5c58e501661d9e3ea730adfd9339110c69e4fa453dd649b364b46",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Six independently amendable exclusions of RD 20 March 2007 art. 1 (6° public-service employees, 7° international public-law institutions, 8° diplomatic and consular missions, 9° sports, 10° artists, 11° researchers) with different actors and different duration limits are combined in one record. Each item also has its own conditions that the compressed action drops (9° and 11°: residing abroad and employed by an employer or institution established abroad; 10° stay needed for the activities).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into one exception record per item of art. 1, 6° to 11°, each with its full conditions and quantity, keeping the report-to-the-King explanations as limitations; retain this record with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fb2897352be7e2694df91f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996dc1f1c82782c86f683ee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa5b45c810cb34419c25e370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f03460ee95b20ffd096c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76e9ff358ad7a842bb5fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b95e96d8f0993975ce40994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71f79254c3060f412fc1f81b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53995a46f10b0dfbb4fe4711",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "47009f556af5c58e501661d9e3ea730adfd9339110c69e4fa453dd649b364b46",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "These categories (public services, diplomats, sports, artists, researchers) rarely concern a construction company's posted workers.",
+        "blind": true
+      },
+      "notes": "RD art. 1 read in the consolidated version; latest amendment of art. 1 is RD 30 July 2022 on 1° only."
+    },
+    {
+      "propositionId": "lk-e538e99d-32a1-400a-b9d1-b32695636658",
+      "inputSha256": "faa62ea2e9fb50ddab1dbaf513a4f6525041026ae83440b5d98688aa006ff606",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The gloss 'in principle not subject to Belgian social security' is the page's summary and not part of the binding definition in Programme Act art. 137, 2°, which only requires temporary or partial work in Belgium and habitual work abroad or recruitment abroad; the record should mark it as the page's summary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Mark the social-security gloss as the page's summary and cite art. 137, 2° and arts. 139/153 for the RSZ/RSVZ split."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee5b35669ece242756771454",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-70b52691d590240346e5a911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0701f0359e0523dd56c60d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "faa62ea2e9fb50ddab1dbaf513a4f6525041026ae83440b5d98688aa006ff606",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Gives background on the Limosa register relevant to construction companies using foreign workers.",
+        "blind": true
+      },
+      "notes": "Reference record labelled as guidance; consistent with Programme Act arts. 137, 139 and 153 read in the archived consolidated text."
+    },
+    {
+      "propositionId": "lk-f77164ce-01a4-4c8a-b8c7-1229f386296f",
+      "inputSha256": "c6f4f252bcee77c99d234bf75a00498ebd45dd82fcc2d6e88f3839cf3f071d83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e0a93c2735a945a8df770a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 (joint-committee competences) and VAT royal decree no. 1 art. 20 § 2"
+      ],
+      "attestation": {
+        "propositionSha256": "c6f4f252bcee77c99d234bf75a00498ebd45dd82fcc2d6e88f3839cf3f071d83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the construction risk sector that triggers the Limosa duty for foreign self-employed on construction sites.",
+        "blind": true
+      },
+      "notes": "RD art. 3 (replaced by RD 21 December 2018, in force 1 January 2019) read in full; cumulative VAT-works and joint-committee condition correctly stated; unarchived joint-committee decrees left unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

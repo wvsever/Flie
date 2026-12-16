@@ -1,0 +1,750 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a2b2d4083bdac9df3c94193a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-fin2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b9286a4ba9188f640df80c5647109d1720c54371",
+  "startedAt": "2026-12-16T07:50:13Z",
+  "completedAt": "2026-12-16T07:57:38Z",
+  "assigned": [
+    "lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0",
+    "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+    "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+    "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+    "lk-6bccbf7d-2890-4358-8016-26daeeaeece4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0",
+      "inputSha256": "a0a3b1ce74b4b16683a374ff15df520436f95cb32d9e386f5eb11810de328503",
+      "outputSha256": "e5bc4fb9afd8605e2f3947ca0a4003af8f3b2a5b04b11db9ae2999b4c6d09344",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[fa f1] CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "evidenceIds": ["e16", "e17", "e19"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Dismissed on the archived text. Art. 1, third paragraph, of the Act of 5 March 1952 (added by art. 2 of the Act of 16 March 2026, in force 1 September 2026; Justel note '(3)<W 2026-03-16/16, art. 2, 012; Inwerkingtreding : 01-09-2026>') reads 'Voor de bijzondere wetten en reglementen die geen strafniveau bepalen, is artikel 78, § 1, tweede lid, van het Strafwetboek van 29 februari 2024 van toepassing.', and art. 78, § 1, second paragraph, of the Criminal Code reads 'bestaat het minimale en maximale bedrag van de geldboete uit het bedrag dat in de bijzondere strafwet respectievelijk is bepaald, vermenigvuldigd met 8'. These special laws set no penalty level, so the 1952 Act itself sends them to the multiplication by 8; the x10 (8 x 1.25) is the reading of the explanatory memorandum (Chamber 56-1373/001), not law, as closed in open question 49 (docs/open-questions-details.md, 10 December 2026). The record now cites art. 1, third paragraph, as the basis of x8 and states that the x10 reading is not law; the surcharges for earlier facts are kept.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[fa f2] One record joins three offences of Walloon art. 12 with different penalties (§1 illegal stay, §2 residence-check duties, limited to third-country nationals, with 'afschrift of de gegevens', and §3 permit/card offences). Acceptable as a penalty schedule but the §2 limitation to third-country nationals and the copy-or-data alternative are not stated.",
+          "evidenceIds": ["e2", "e4", "e6"],
+          "proposedCorrection": "State that §2 concerns third-country nationals and the copy or the data of the permit, or split §§1-2 and §3.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on the archived Walloon art. 12 (p-c4241f98c545c711df590188, p-66ac7d49da23267eabb7c862, p-572192016d78b82a09153180): §§ 1 and 2 carry six months to three years and/or EUR 600-6,000 or an administrative fine of EUR 300-3,000, § 3 a criminal fine of EUR 100-1,000 or an administrative fine of EUR 50-500, and §§ 5-6 name only §§ 1, 2 and 4, with § 8 limiting the measures for § 3. Split into lk-c48bbb15-d70e-41e8-9c09-71df020b3b32 (§ 1, level 2), lk-24e3a3e8-e539-47f7-9341-dda506ab58ba (§ 2, level 2: third-country nationals, copy or data of the permit kept available, start/end declaration, forged-document rule) and lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932 (§ 3, level 1, fines x8 EUR 800-8,000; § 8 limit and the unclear reach of §§ 5-6 stated); each successor carries SPLIT_FROM and cites art. 1, third paragraph, of the 1952 Act.",
+          "resolutionEvidence": [
+            "p-c4241f98c545c711df590188",
+            "p-66ac7d49da23267eabb7c862",
+            "p-572192016d78b82a09153180",
+            "p-2c025f9cf55afa75c207eb8e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[fb f1] The record joins three separately sanctioned offences of the Walloon art. 12: § 1 (employing a foreign national not allowed to stay more than three months), § 2 (failing, for a third-country national, to check the residence permit beforehand, keep a copy available and declare start and end; with the forged-document rule) and § 3 (employing without a work permit or card, beyond its limits, duration or after withdrawal, or not handing over the permit). They have distinct triggers and independently amendable penalties (§§ 1-2: six months to three years and/or EUR 600-6,000 or an administrative fine of EUR 300-3,000, read as level 2; § 3: fine only EUR 100-1,000 or EUR 50-500, read as level 1), and the court bans and closures of §§ 5-6 apply only to §§ 1, 2 and 4, with § 8 limiting them for § 3. The Flemish twins are separate records per offence.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e8", "e11"],
+          "proposedCorrection": "Split into successors for § 1 (illegal-stay employment), § 2 (residence-check, copy and declaration duties with the forged-document exception) and § 3 (permit and card offences), each with its own statutory penalty, its art. 78 level reading (level 2 for §§ 1-2, level 1 for § 3), the per-worker multiplication and the §§ 5-8 court measures as they apply to it; keep this record as SPLIT with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on the archived Walloon art. 12 (p-c4241f98c545c711df590188, p-66ac7d49da23267eabb7c862, p-572192016d78b82a09153180): §§ 1 and 2 carry six months to three years and/or EUR 600-6,000 or an administrative fine of EUR 300-3,000, § 3 a criminal fine of EUR 100-1,000 or an administrative fine of EUR 50-500, and §§ 5-6 name only §§ 1, 2 and 4, with § 8 limiting the measures for § 3. Split into lk-c48bbb15-d70e-41e8-9c09-71df020b3b32 (§ 1, level 2), lk-24e3a3e8-e539-47f7-9341-dda506ab58ba (§ 2, level 2: third-country nationals, copy or data of the permit kept available, start/end declaration, forged-document rule) and lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932 (§ 3, level 1, fines x8 EUR 800-8,000; § 8 limit and the unclear reach of §§ 5-6 stated); each successor carries SPLIT_FROM and cites art. 1, third paragraph, of the 1952 Act.",
+          "resolutionEvidence": [
+            "p-c4241f98c545c711df590188",
+            "p-66ac7d49da23267eabb7c862",
+            "p-572192016d78b82a09153180",
+            "p-2c025f9cf55afa75c207eb8e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[fb f2] From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "evidenceIds": ["e16", "e19"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved: the record now cites art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) as the basis of the multiplication by 8 for facts from that date, links open question 49 and states that the x10 reading of the explanatory memorandum (Chamber 56-1373/001) is a parliamentary reading, not law.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4241f98c545c711df590188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66ac7d49da23267eabb7c862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3187ceea5465f99c66eb51f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dab5007acdd555dfc8cf9560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22e3b59151beee3b2beeb62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee2c052d595af96a99dce4a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Walloon amendments after the archived Justel copy (9 July 2026)",
+        "Walloon decree of 28 February 2019 (administrative fines, possible exceptions)",
+        "Walloon decree of 28 February 2019 (chapter 9, administrative fines; possible Walloon exceptions to Book I)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-c48bbb15-d70e-41e8-9c09-71df020b3b32, lk-24e3a3e8-e539-47f7-9341-dda506ab58ba, lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932 (Walloon art. 12, §§ 1, 2 and 3, one offence and penalty level each); the fa surcharge MAJOR dismissed on art. 1, third paragraph, of the 1952 Act and open question 49.",
+      "successorIds": [
+        "lk-c48bbb15-d70e-41e8-9c09-71df020b3b32",
+        "lk-24e3a3e8-e539-47f7-9341-dda506ab58ba",
+        "lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932"
+      ]
+    },
+    {
+      "propositionId": "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+      "inputSha256": "f226046d52e48cff18f0eea048eb6f82d4255f3939abf797bdb5d197062e6bda",
+      "outputSha256": "f9e377924f10cccc556e835b7f57b6d7b331b33e07111eeb457d2f45887c6066",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[fa f1] CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "evidenceIds": ["e11", "e12", "e14"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Dismissed on the archived text. Art. 1, third paragraph, of the Act of 5 March 1952 (added by art. 2 of the Act of 16 March 2026, in force 1 September 2026; Justel note '(3)<W 2026-03-16/16, art. 2, 012; Inwerkingtreding : 01-09-2026>') reads 'Voor de bijzondere wetten en reglementen die geen strafniveau bepalen, is artikel 78, § 1, tweede lid, van het Strafwetboek van 29 februari 2024 van toepassing.', and art. 78, § 1, second paragraph, of the Criminal Code reads 'bestaat het minimale en maximale bedrag van de geldboete uit het bedrag dat in de bijzondere strafwet respectievelijk is bepaald, vermenigvuldigd met 8'. These special laws set no penalty level, so the 1952 Act itself sends them to the multiplication by 8; the x10 (8 x 1.25) is the reading of the explanatory memorandum (Chamber 56-1373/001), not law, as closed in open question 49 (docs/open-questions-details.md, 10 December 2026). The record now cites art. 1, third paragraph, as the basis of x8 and states that the x10 reading is not law; the surcharges for earlier facts are kept.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[fb f1] From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved: the record now cites art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) as the basis of the multiplication by 8 for facts from that date, links open question 49 and states that the x10 reading of the explanatory memorandum (Chamber 56-1373/001) is a parliamentary reading, not law.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-343c942157cccce7dcb8b0ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (amending art. 12/4; known only through the Justel consolidation)",
+        "Flemish decree of 27 June 2025 (known only through the Justel consolidation)",
+        "Flemish decree of 30 April 2004 (possible administrative-fine alternative)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: cited art. 1, third paragraph, of the Act of 5 March 1952 as the basis of x8 and recorded the x10 memorandum reading as not law (open question 49); fa surcharge MAJOR dismissed with quoted evidence."
+    },
+    {
+      "propositionId": "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+      "inputSha256": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc",
+      "outputSha256": "af458bc23fa19bffd2980f9af408b372a49c2473cbb71a354b0081b6d103d06b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[fa f1] CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "evidenceIds": ["e27", "e28", "e30"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Dismissed on the archived text. Art. 1, third paragraph, of the Act of 5 March 1952 (added by art. 2 of the Act of 16 March 2026, in force 1 September 2026; Justel note '(3)<W 2026-03-16/16, art. 2, 012; Inwerkingtreding : 01-09-2026>') reads 'Voor de bijzondere wetten en reglementen die geen strafniveau bepalen, is artikel 78, § 1, tweede lid, van het Strafwetboek van 29 februari 2024 van toepassing.', and art. 78, § 1, second paragraph, of the Criminal Code reads 'bestaat het minimale en maximale bedrag van de geldboete uit het bedrag dat in de bijzondere strafwet respectievelijk is bepaald, vermenigvuldigd met 8'. These special laws set no penalty level, so the 1952 Act itself sends them to the multiplication by 8; the x10 (8 x 1.25) is the reading of the explanatory memorandum (Chamber 56-1373/001), not law, as closed in open question 49 (docs/open-questions-details.md, 10 December 2026). The record now cites art. 1, third paragraph, as the basis of x8 and states that the x10 reading is not law; the surcharges for earlier facts are kept.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[fb f1] Art. 12/4, § 1, third and sixth paragraphs define how the due-diligence condition is met (having the direct (sub)contractor provide identification data and data on its foreign workers' residence and employment; asking for missing data and informing the social-law inspectors when it does not respond). The record states due diligence only as 'appropriate due diligence' and mentions the sixth-paragraph steps in passing.",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Add a sentence (or a link to the record that states it) that due diligence is met through the data of § 1, third paragraph, and the request-and-notify steps of the sixth paragraph, with the details set by the Flemish Government in art. 79/1 of the 2018 decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added a condition stating how due diligence is met under art. 12/4, § 1, third, fourth and sixth paragraphs: the data the direct (sub)contractor provides, the Flemish Government's power to set them, the request for missing data and the notification of the inspectors (worded for the contractor and intermediate contractor); art. 79/1 of the 2018 decree is named but not stated.",
+          "resolutionEvidence": ["p-8c702c801b37e52b62548619", "p-17de30dafa592b7fe1c5fd10"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[fb f2] From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "evidenceIds": ["e27", "e28"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved: the record now cites art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) as the basis of the multiplication by 8 for facts from that date, links open question 49 and states that the x10 reading of the explanatory memorandum (Chamber 56-1373/001) is a parliamentary reading, not law.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09067feb4c0bcbacd3f64e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f544342d50d21fece20ff34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc7e09db768841fb7e6fe44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (amending art. 12/4; known only through the Justel consolidation)",
+        "Flemish decree of 27 June 2025 (known only through the Justel consolidation)",
+        "Flemish decree of 30 April 2004 (possible administrative-fine alternative)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: cited art. 1, third paragraph, of the Act of 5 March 1952 as the basis of x8 and recorded the x10 memorandum reading as not law (open question 49); fa surcharge MAJOR dismissed with quoted evidence. Added the due-diligence data and request steps of § 1, third, fourth and sixth paragraphs."
+    },
+    {
+      "propositionId": "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+      "inputSha256": "be42130d2d765ffbbab2f423b8cbc420eb5691d30f282d16d0cba04d8c804f67",
+      "outputSha256": "431f11087b4e58e248e7b22675cb7c2c42076545cf378d6df4a7c4a53da965f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[fa f1] CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "evidenceIds": ["e9", "e10", "e12"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Dismissed on the archived text. Art. 1, third paragraph, of the Act of 5 March 1952 (added by art. 2 of the Act of 16 March 2026, in force 1 September 2026; Justel note '(3)<W 2026-03-16/16, art. 2, 012; Inwerkingtreding : 01-09-2026>') reads 'Voor de bijzondere wetten en reglementen die geen strafniveau bepalen, is artikel 78, § 1, tweede lid, van het Strafwetboek van 29 februari 2024 van toepassing.', and art. 78, § 1, second paragraph, of the Criminal Code reads 'bestaat het minimale en maximale bedrag van de geldboete uit het bedrag dat in de bijzondere strafwet respectievelijk is bepaald, vermenigvuldigd met 8'. These special laws set no penalty level, so the 1952 Act itself sends them to the multiplication by 8; the x10 (8 x 1.25) is the reading of the explanatory memorandum (Chamber 56-1373/001), not law, as closed in open question 49 (docs/open-questions-details.md, 10 December 2026). The record now cites art. 1, third paragraph, as the basis of x8 and states that the x10 reading is not law; the surcharges for earlier facts are kept.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[fb f1] From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved: the record now cites art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) as the basis of the multiplication by 8 for facts from that date, links open question 49 and states that the x10 reading of the explanatory memorandum (Chamber 56-1373/001) is a parliamentary reading, not law.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e275a8584fc15f557e39f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee2c052d595af96a99dce4a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Criminal Code arts. 269-274 (reserved by art. 12/3)"],
+      "notes": "LR5 improvement 2026-12-16: cited art. 1, third paragraph, of the Act of 5 March 1952 as the basis of x8 and recorded the x10 memorandum reading as not law (open question 49); fa surcharge MAJOR dismissed with quoted evidence."
+    },
+    {
+      "propositionId": "lk-6bccbf7d-2890-4358-8016-26daeeaeece4",
+      "inputSha256": "2a93ba15e62c9ee8b1983dd674c0e965944444b827906cd13fb5147a395eb800",
+      "outputSha256": "13dc5221c80bdccc533f7b94bb369e2c301d8a8f3a1479b50c07ee7e292f52bc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[fa f1] CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "evidenceIds": ["e13", "e14", "e16"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Dismissed on the archived text. Art. 1, third paragraph, of the Act of 5 March 1952 (added by art. 2 of the Act of 16 March 2026, in force 1 September 2026; Justel note '(3)<W 2026-03-16/16, art. 2, 012; Inwerkingtreding : 01-09-2026>') reads 'Voor de bijzondere wetten en reglementen die geen strafniveau bepalen, is artikel 78, § 1, tweede lid, van het Strafwetboek van 29 februari 2024 van toepassing.', and art. 78, § 1, second paragraph, of the Criminal Code reads 'bestaat het minimale en maximale bedrag van de geldboete uit het bedrag dat in de bijzondere strafwet respectievelijk is bepaald, vermenigvuldigd met 8'. These special laws set no penalty level, so the 1952 Act itself sends them to the multiplication by 8; the x10 (8 x 1.25) is the reading of the explanatory memorandum (Chamber 56-1373/001), not law, as closed in open question 49 (docs/open-questions-details.md, 10 December 2026). The record now cites art. 1, third paragraph, as the basis of x8 and states that the x10 reading is not law; the surcharges for earlier facts are kept.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[fb f1] From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved: the record now cites art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) as the basis of the multiplication by 8 for facts from that date, links open question 49 and states that the x10 reading of the explanatory memorandum (Chamber 56-1373/001) is a parliamentary reading, not law.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494", "p-2c025f9cf55afa75c207eb8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (amending art. 12/4; known only through the Justel consolidation)",
+        "Flemish decree of 27 June 2025 (known only through the Justel consolidation)",
+        "Flemish decree of 30 April 2004 (possible administrative-fine alternative)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: cited art. 1, third paragraph, of the Act of 5 March 1952 as the basis of x8 and recorded the x10 memorandum reading as not law (open question 49); fa surcharge MAJOR dismissed with quoted evidence."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only, none for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w12/stage-fix/run-lr5-opus-w12-fin2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

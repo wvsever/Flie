@@ -1,0 +1,677 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7e7b4176090b164ab966c075",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-7e7b-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:42:59Z",
+  "completedAt": "2026-12-16T12:46:29Z",
+  "assigned": [
+    "lk-6ed06e9e-ebb8-4ee9-a708-ac393040338b",
+    "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+    "lk-ad9687e8-ce70-4159-9fb9-dda3eeb6f16b",
+    "lk-c164663d-c2a2-4d51-8e31-41daa4c64d78",
+    "lk-ca4d676b-10f0-4cda-a787-e1b6fc23dae1",
+    "lk-dbbc5a2e-2c53-44a9-894d-827a16e2d914",
+    "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+    "lk-e49a8c7c-febb-443c-9f8c-b3232db75b2c",
+    "lk-ed72e3c0-17ba-4287-8ffe-4640003633c3",
+    "lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6ed06e9e-ebb8-4ee9-a708-ac393040338b",
+      "inputSha256": "c5d59092397bad0423d104c3b4155c5bea73323385f8fc1f7bab1a1a6f5e2af4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 28 § 2 is an alternative route to full-time status (assimilation), not an additional condition of § 1; listing it under conditions could be read cumulatively.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the § 2 assimilation to a note or a separate record, or word it explicitly as an alternative to § 1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77552b50fdb7796780024d7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-332ed8e7de355e7016f93c8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d781c37cbb6ac87f6a2e5aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a71af94c932a92db69df341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c37c50a1004146795235031a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5fe6eb4244821b0ae9f4aa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "unemployment-ministerial-decree-1991 (reference monthly wage under art. 28 § 2, not looked up)"
+      ],
+      "attestation": {
+        "propositionSha256": "c5d59092397bad0423d104c3b4155c5bea73323385f8fc1f7bab1a1a6f5e2af4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 28 of the unemployment royal decree applies to all workers claiming benefits, including construction workers on temporary unemployment.",
+        "blind": true
+      },
+      "notes": "Art. 28 § 1 read in the archived consolidation (updated 14 October 2026); definition and derogation from art. 9 of the RD of 10 June 2001 correctly stated; E14 guidance labelled as such."
+    },
+    {
+      "propositionId": "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+      "inputSha256": "9dbd73d50a5eac6860ac30f42bbaec02d0fed622e782f3b88a5066b5bdf3eb12",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines two independently amendable statutory payments with different actors, scope and amounts: the art. 51 § 8 supplement (manual workers, arts. 49, 50, 51, minimum EUR 2, no wage threshold) and the art. 29 allowance (all workers on temporary unemployment except force majeure, EUR 5 indexed to the pivot index, EUR 4,000 threshold indexed under art. 131, 27th-day rule, CAO percentage exception), and adds the white-collar art. 77/4 § 7 amounts in quantities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15", "e17", "e18", "e19", "e20"],
+          "proposedCorrection": "Split into one record for art. 51 § 8 (and arts. 49/50 by its fifth paragraph) and one for art. 29; drop or move the art. 77/4 § 7 employee amounts to their own record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title, actor and action are led by the RVA T66 guidance sheet although the binding text (arts. 29, 51 § 8 and 131 of the Act of 3 July 1978) is archived and read; the Act must lead and the guidance may only corroborate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e14", "e19"],
+          "proposedCorrection": "Rewrite each successor record with the Act as leading evidence for actor, action and conditions; cite T66 only as consistent guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The conclusion that the employer pays the art. 29 allowance in PC 124 rests on an empty search of one sector agreement; state it as 'no saved generally binding agreement charges it to the fund' rather than as a conclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26", "e17"],
+          "proposedCorrection": "Reword as unknown beyond the saved agreement."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a11205bdfa64dbc42859f72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab474cfd3cc8fbfc187a0722",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decrees raising the art. 51 § 8 minimum (art. 51 § 8, fourth paragraph), not searched"
+      ],
+      "attestation": {
+        "propositionSha256": "9dbd73d50a5eac6860ac30f42bbaec02d0fed622e782f3b88a5066b5bdf3eb12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Both supplements apply to construction manual workers on temporary unemployment for technical disruption, bad weather or economic reasons.",
+        "blind": true
+      },
+      "notes": "Amounts, thresholds and exceptions match arts. 29 and 51 § 8 in the archived consolidation; defects are structure and authority."
+    },
+    {
+      "propositionId": "lk-ad9687e8-ce70-4159-9fb9-dda3eeb6f16b",
+      "inputSha256": "1df1391872fa247d4e22cbc56bf5b9c82547a161909d3fef2ec415973338424a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5cfdc82619ad4317e3ff7653",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1df1391872fa247d4e22cbc56bf5b9c82547a161909d3fef2ec415973338424a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The portal manual step applies to any employer, including construction employers, entering an economic prior communication by division.",
+        "blind": true
+      },
+      "notes": "Checked in the full PDF text: the division step sits in the economic prior-communication flow. Portal procedure with no binding counterpart; correctly labelled as manual guidance."
+    },
+    {
+      "propositionId": "lk-c164663d-c2a2-4d51-8e31-41daa4c64d78",
+      "inputSha256": "66f3c99b5e1ead461c4d5b8bae3233d6272e70aa7b1844d0ba990a53c2fb114c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record bundles three different statutory consequences (art. 49: six days' normal wage; art. 50: normal wage for all suspended days, or until the late communication; art. 51: seven days' normal wage then a capped wage), a strike/lock-out guidance page and the E21 construction guidance with its own cap and premature-communication rule; each has a different trigger and consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10", "e12", "e15", "e16", "e18"],
+          "proposedCorrection": "Split per article (49, 50, 51) with the Act and the royal decree of 14 November 2011 as leading evidence; keep guidance only as corroboration in the matching record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title and action state the portal guidance's framing ('communication is a condition of a valid suspension; otherwise wages are owed') while the binding text is archived: arts. 49 § 1 fourth-seventh paragraphs and § 2, 50 third and last paragraphs and 51 § 3quater/§ 7 of the Act and arts. 1-1ter of the royal decree of 14 November 2011 set the communication duties and express the consequence as a wage duty for defined periods, which the record itself notes. The binding text must lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e8", "e9", "e10"],
+          "proposedCorrection": "Lead each successor with the statutory communication duty and its wage consequence; record the portal's 'valid suspension' wording only as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The force-majeure 'no communication obligation' exception rests on one guidance page that the record itself says conflicts with E53; it is stated without attribution in the exception text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Attribute the exception to the portal guidance and mark the statutory position as unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b1e199092d29a1b4b1fdea4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba19dab183b29b6ad449355b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-104bd539ef6d24f38d7d4ef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d0b03a3991d1bc442f3c23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ee66f311fac8a7411bf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e38df261b1a3e9acf84d46ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15646291b41d4a0fc3a6de8c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Statutory basis of any force-majeure communication duty (not located in the archived RD of 14 November 2011)",
+        "normal-wage royal decrees of 3 May 1999 (capped wage), not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "66f3c99b5e1ead461c4d5b8bae3233d6272e70aa7b1844d0ba990a53c2fb114c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers suspend manual workers' contracts under arts. 49-51 and are bound by the communication duties.",
+        "blind": true
+      },
+      "notes": "Statutory statements on arts. 49, 50 and 51 were checked against the archived consolidation and are accurate; the defects are compounding and guidance leading where binding text exists."
+    },
+    {
+      "propositionId": "lk-ca4d676b-10f0-4cda-a787-e1b6fc23dae1",
+      "inputSha256": "02c5cb5d0340ed0e3d2835bb08b5adf735aa880f06aaefd171c649c1e6f67a41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 49 § 1 fourth and fifth paragraphs (communication at the latest the first working day after the disruption, worker list within six days) and art. 1 of the royal decree of 14 November 2011 (first actual suspension day after the seven days) are the statutory timing context and could be cross-referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a cross-reference to the statutory communication deadlines (or the record that holds them)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c26d4f6009ac29ab25356482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "02c5cb5d0340ed0e3d2835bb08b5adf735aa880f06aaefd171c649c1e6f67a41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers use technical-disruption temporary unemployment under art. 49 for manual workers.",
+        "blind": true
+      },
+      "notes": "Day arithmetic (day of disruption = day 1, unemployment from day 8 = date + 7) matches art. 49 § 1; portal validation labelled as manual guidance."
+    },
+    {
+      "propositionId": "lk-dbbc5a2e-2c53-44a9-894d-827a16e2d914",
+      "inputSha256": "74be7190751ed92f4754c4115b2fc5fca182b118d97a6c92a57c6e9f9b5df7c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Since 1 January 2025 art. 71ter § 4 of the unemployment royal decree makes the electronic application compulsory for the temporarily unemployed and does not apply the § 1 opt-in; the E74 'declaration on honour' is therefore an application step, not a legal choice. A note would avoid reading it as an opt-in.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a note that the decree makes the eC3.2 compulsory (art. 71ter § 4) and that the declaration is the RVA's procedural step."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e59aa0dc51ba6fe1a6eb107",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dec282236dca0338731f468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db7d8eed270a7e58add3e50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42714a041a551cf6a4d2ad9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74be7190751ed92f4754c4115b2fc5fca182b118d97a6c92a57c6e9f9b5df7c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on temporary unemployment must use the eC3.2 and access it as described.",
+        "blind": true
+      },
+      "notes": "Access and login methods match T71 and E74; reference record of guidance, correctly labelled."
+    },
+    {
+      "propositionId": "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+      "inputSha256": "d822a33c670920007f9b2322dc3a00818d3ccc74feb881fbb397f9747dd052fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The binding basis (art. 71, fifth paragraph, and art. 71ter § 4 of the royal decree of 25 November 1991) is archived and cited but appears only in a condition; the title and action lead with T71/E74 wording ('from the first day of the month').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Lead the title and action with the decree's 'always, whether or not an actual suspension took place' and keep the guidance wording as corroboration."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cd5947e6f01650e5ff5693a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e3a6e073025ba1f164f7af0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf28b6890aed4fea64569d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f237b016298533304eb7da0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d822a33c670920007f9b2322dc3a00818d3ccc74feb881fbb397f9747dd052fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 71, fifth paragraph, applies specifically to workers of employers under the joint committee for construction.",
+        "blind": true
+      },
+      "notes": "Decree text, PC 327 exclusion (art. 6 RD 9 July 2024) and the transitional rules of art. 7 checked against the archived texts."
+    },
+    {
+      "propositionId": "lk-e49a8c7c-febb-443c-9f8c-b3232db75b2c",
+      "inputSha256": "ebd316f2354d757094e35f001be3af8e8c113446f11690eeea08b560108f2c60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9795537045e276047761d39e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a967b8e678de7cb3281afc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d94799db35ee37b904b49da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a37dbb0a673040fe8c8af5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7579e1d3b1daae3be5aba9c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da013f70d83c1382d2b85ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57c0a891852b94224a06f74e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1fd36ed27485b2790a3661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebd46ddcfa2914e89b42847",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ebd316f2354d757094e35f001be3af8e8c113446f11690eeea08b560108f2c60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers entering temporary-unemployment communications use the same portal worker-selection step.",
+        "blind": true
+      },
+      "notes": "Checked against the full PDF text of the manual; portal procedure with no binding counterpart, labelled as guidance; unknown NISS structure kept unknown."
+    },
+    {
+      "propositionId": "lk-ed72e3c0-17ba-4287-8ffe-4640003633c3",
+      "inputSha256": "8247a7110d148fd13778dcc8d4260c43c02c489ce2dfc60f18132037c59882d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The deadline rests only on E29/T79 guidance and the record says the underlying rules were not read, but the binding text is archived: art. 92 § 2 of the ministerial decree of 26 November 1991 (unemployment-ministerial-decree-1991) requires the dossier to reach the unemployment office within two months from the first day of the month following the month for which benefits are claimed, six months for strike or lock-out, three years for applications under art. 133 § 1, 4°, b) or d) of the royal decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Cite art. 92 § 2 of the ministerial decree as leading evidence for the deadline and its two derogations; keep E29/T79 as corroborating guidance and examples.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Under art. 87 the worker submits the application to the payment institution, and under art. 92 § 1 it is the payment institution that files the dossier with the unemployment office within the deadline; the record makes the worker the actor of a deadline that binds the filing by the payment institution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Name the payment institution as the actor of the filing deadline and the worker as the actor of the application to the payment institution (separate records if needed)."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 92 § 5 of the ministerial decree extends the filing deadline by one month where the payment institution, within the deadline, notifies the office of the worker's identity and the start date of the claim; the record omits this extension.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the § 5 one-month extension as an exception."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action mixes worker formalities (keep the ASR copy, contact the payment institution, form C3.2-WERKNEMER) with the filing deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep the record to the deadline; move the worker formalities to their own record or a note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a3d3f651e9cf1d40bd62d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8247a7110d148fd13778dcc8d4260c43c02c489ce2dfc60f18132037c59882d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on bad-weather or other temporary unemployment apply for benefits under this deadline.",
+        "blind": true
+      },
+      "notes": "Art. 92 of the ministerial decree read in the archived consolidation; one paragraph of § 2 was repealed by the Act of 18 July 2025 from 1 March 2026 (content not shown), which does not affect the rules above."
+    },
+    {
+      "propositionId": "lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d",
+      "inputSha256": "48cda1fbb2266d80bbaf30eb68891056f60deb7cd77de4a1ba7cb3715ef39d72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and first timing entry state the E74 guidance's 'confirmed and sent from the last working day' and the record says 'neither reading is chosen', whereas art. 71ter § 2, third paragraph (applied by § 4) of the royal decree in force sets the earliest confirmation on the penultimate working day, with two earlier cases. Under D-047877e9 the instrument in force is the default and guidance cannot change it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "State the decree's penultimate-working-day rule as the default in title and timing, and record E74's 'last working day' only as differing guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Calendar codes (guidance on how to fill the card) and the confirmation moment (a decree rule) are distinct rules; consider moving the timing to its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e13"],
+          "proposedCorrection": "Split the confirmation timing into a separate record led by art. 71ter § 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-001420276765516297a54309",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-221e6275612d7c3de7ea4c07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-730bad239d409ecdf62d129c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540f28978f40d473df150ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375385b05e317f4b351f0904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ee79c9930714bcdd50b08ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df7c6eec26e0db214d29c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "48cda1fbb2266d80bbaf30eb68891056f60deb7cd77de4a1ba7cb3715ef39d72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers complete the eC3.2 every month under art. 71, fifth paragraph, so the calendar and confirmation rules apply to them.",
+        "blind": true
+      },
+      "notes": "Calendar codes rest on T71/E74 guidance (no binding counterpart in arts. 71, 71ter or the ministerial decree); confirmation timing checked against art. 71ter § 2 and § 4."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

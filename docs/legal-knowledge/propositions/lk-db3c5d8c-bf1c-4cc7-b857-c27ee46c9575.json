@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-db3c5d8c-bf1c-4cc7-b857-c27ee46c9575",
   "kind": "obligation",
   "title": "Codex on well-being at work arts. V.4-14 to V.4-17: workers in hyperbaric work are under health surveillance (prior, periodic and, where relevant, return-to-work assessments); no worker is actually put to hyperbaric work before a health assessment including targeted examinations (lungs, ear-nose-throat with audiometry, blood, X-ray of limbs repeated every five years where justified); after each periodic assessment the occupational physician proposes measures, which may include a ban on hyperbaric work",
@@ -172,7 +172,8 @@
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "Text as amended by the royal decree of 14 May 2019 (in force 21 June 2019).",
     "Medical content is the occupational physician's matter; Flie stores no medical data.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w13-6765-imp): split into lk-1ad38ebb-7120-4138-98c0-64ebd0766974 (employer: surveillance and pre-work assessment, V.4-14 and V.4-15), lk-20793e53-65af-453b-845d-dddfaaa87cdf (periodic assessment and five-yearly limb X-ray, V.4-16) and lk-7766aee0-29b2-44b9-a49a-fcfc1db80bda (occupational physician's proposal of measures, possibly a ban, V.4-17). Each successor states the title V.4 scope and exclusions (arts. V.4-1, V.4-2, 2°), which this record omitted. Do not rely on this original."
   ],
   "secondOpinions": [
     {
@@ -182,14 +183,14 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "88d6e94dc56e09946937643d5e297054922de7ecc0144fc31340f3558fb4f665",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. V.4-14 to V.4-17 of the Codex were read in full; the assessments and targeted examinations are quoted and the ban is kept as a possibility; it applies only to a company doing caisson or diving work."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the employer's health-surveillance and pre-work assessment duty (arts. V.4-14, V.4-15), the content of the periodic assessment with its five-yearly limb X-ray (art. V.4-16) and the occupational physician's proposal of measures (art. V.4-17, a different actor stated as a condition); two blind Opus initial reviews (run-lr5-opus-w13-6765-a and -b, 16 December 2026) required a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-1ad38ebb-7120-4138-98c0-64ebd0766974",
+      "lk-20793e53-65af-453b-845d-dddfaaa87cdf",
+      "lk-7766aee0-29b2-44b9-a49a-fcfc1db80bda"
+    ]
   }
 }

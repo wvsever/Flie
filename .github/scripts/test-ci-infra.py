@@ -2,6 +2,9 @@
 import contextlib
 import importlib.util
 import io
+import json
+import re
+import subprocess
 import pathlib
 import tempfile
 import unittest
@@ -134,6 +137,38 @@ class AptSources(unittest.TestCase):
             self.assertNotIn("AllowInsecure", conf)
             # Idempotent.
             self.assertEqual(apt.restrict(root), [])
+
+
+class DeploymentGate(unittest.TestCase):
+    def test_workflows_require_full_ci_from_one_trusted_suite(self):
+        # Exercise the actual jq expressions, not a separately implemented predicate.
+        predicates = []
+        for filename in ("demo-refresh.yml", "deploy.yml"):
+            workflow = (HERE.parent / "workflows" / filename).read_text()
+            predicates.extend(re.findall(r"--jq '([^'\n]*group_by\(\.check_suite\.id\)[^'\n]*)'", workflow))
+        self.assertEqual(len(predicates), 3)
+        self.assertEqual(len(set(predicates)), 1)
+        names = ("Lint, test, build, smoke and browser tests",
+                 "Static and repository checks", "Build, smoke and operational rehearsals")
+
+        def check(name, suite=1, app=15368, conclusion="success"):
+            return {"name": name, "app": {"id": app}, "conclusion": conclusion,
+                    "check_suite": {"id": suite}}
+
+        good = [check(name) for name in names]
+        cases = [
+            (good, "success"),
+            (good[:2] + [check(names[2], conclusion="skipped")], "missing"),
+            (good[:2] + [check(names[2], suite=2)], "missing"),
+            (good[:2] + [check(names[2], app=999)], "missing"),
+            (good[:2] + [check(names[2], conclusion="failure")], "missing"),
+            ([], "missing"),
+        ]
+        for predicate in predicates:
+            for checks, expected in cases:
+                actual = subprocess.check_output(
+                    ["jq", "-r", predicate], input=json.dumps({"check_runs": checks}), text=True).strip()
+                self.assertEqual(actual, expected)
 
 
 if __name__ == "__main__":
