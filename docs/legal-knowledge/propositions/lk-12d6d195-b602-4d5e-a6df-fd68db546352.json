@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-12d6d195-b602-4d5e-a6df-fd68db546352",
   "kind": "deadline",
   "title": "Brussels Planning Code arts. 156 § 2 and 178 § 2: the college of mayor and aldermen must notify its permit decision within 75 days of the acknowledgement of a complete file (90 days with the delegated official's involvement or special publicity measures, 160 days with both); the delegated official within 75 days (160 with special publicity measures, 450 with an impact study), with a possible 30-day extension around the summer holidays",
@@ -132,6 +132,7 @@
     "The text of art. 156 § 2, 1°-4° is partly struck through and amended in brackets in the Justel consolidation; the reading above follows the bracketed (current) amounts. The consequences of a missed period (referral to the delegated official under art. 156/1, art. 178/1 deemed refusal) are outside these passages. Mixed projects (art. 176/1) and the solar and heat-pump procedure (arts. 197/19-197/22) have their own periods.",
     "Periods are counted under art. 12/1.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "LR5 improvement 2026-12-16: split into lk-f05a9841-9a3f-4582-b02b-e2929113c545, lk-6ceff5ed-2137-4126-a87a-ece2d342a23f because two blind Opus initial reviews (run-lr5-opus-w20-d51c-a and -b) found it bundled the college's periods (art. 156 § 2) and the delegated official's periods (art. 178 § 2), with different actors and consequences of default (package lp-d51c468f27996c4bd92aa56e). This record keeps its original text and history and is no longer the active statement of these rules.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -142,14 +143,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "c044093d2e497f873847574578a3697a46fc60a4d41b8a9e71f232ec55eeaa2b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 156 and 178 CoBAT still support the decision periods; main's quotes (e7 to e9) support counting from the sending of the acknowledgement or expiry of its period, and the summer extension by both the college and the delegated official."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; two blind Opus initial reviews (run-lr5-opus-w20-d51c-a and -b) found it bundled the college's periods (art. 156 § 2) and the delegated official's periods (art. 178 § 2), with different actors and consequences of default. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+      "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f"
+    ]
   }
 }

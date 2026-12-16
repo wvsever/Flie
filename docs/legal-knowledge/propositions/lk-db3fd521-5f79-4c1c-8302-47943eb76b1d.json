@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-db3fd521-5f79-4c1c-8302-47943eb76b1d",
   "kind": "obligation",
-  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 194 § 1: every access point linked to a connection is metered to determine the active or reactive energy taken or injected, and a building used as housing by natural persons must have individual metering equipment per dwelling, save exceptions in the applicable legislation",
+  "title": "HISTORICAL (repealed from 1 April 2024 by Brugel decision 259): Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 194 § 1: every access point linked to a connection is metered to determine the active or reactive energy taken or injected, and a building used as housing by natural persons must have individual metering equipment per dwelling, save exceptions in the applicable legislation",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -25,6 +25,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Un bâtiment qui sert d’habitation à des personnes physiques, doit être équipé d’un équipements de\ncomptage individuel par logement, sauf exceptions prévues par la législation applicable."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2 : D’abroger toutes les précédentes versions des règlements techniques et de les\nremplacer par celui-ci dès son entrée en vigueur ;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 3 : Que le règlement technique entre en vigueur le 1er avril 2024 ;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-7a95581f99253ed223ead086",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La présente décision entre en vigueur le 1er janvier 2019, à l’exception de l’article 267ter du\nrèglement technique électricité, qui entrera en vigueur à une date décidée par BRUGEL."
     }
   ],
   "actor": {
@@ -47,12 +77,19 @@
       "evidenceIds": ["e2"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Applied from 1 January 2019 until 31 March 2024: repealed and replaced from 1 April 2024 by the electricity technical regulation approved by Brugel decision 259 (decision arts. 2-3).",
+      "evidenceIds": ["e3", "e4", "e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Historical wording. Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 (e5). Brugel decision 259 of 21 February 2024 (archived as decision text only) repeals all previous versions of the technical regulations and replaces them by the new electricity technical regulation from 1 April 2024 (e3, e4). The 2024 regulation is archived only as the Gazette PDF of 18 March 2024 (brussels-electricity-technical-regulation-2024-gazette) without a usable text layer, so its binding wording is UNKNOWN here; Sibelga's coordinated text at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01) is an unofficial secondary source and is not stated as law. Whether Brugel decision 136 of 17 June 2020 (which approved some articles of a Sibelga amendment proposal without listing them in the archived decision) or other amendments changed this article between 2020 and 31 March 2024 was not established. Authority INSTRUCTION: a technical regulation approved by the regulator Brugel under art. 9ter of the Brussels electricity ordinance of 19 July 2001 (quoted in decision 259, p-e8062a6e17f381b469812c0f); the ordinance itself is not archived.",
+    "Successor rule (unofficial, not law): in Sibelga's unofficial coordinated text at 1 April 2026 the per-dwelling metering rule appears as art. 5.8, worded for 'a building or part of a building' used as housing, with the metering equipment remaining DSO property and a procedure (DSO invitation to request a meter within six months, then formal notice with three months). That wording could not be checked against the binding Gazette text and stays UNKNOWN; no successor proposition is recorded.",
     "Flat-rate metering without a meter (art. 194 § 2) is a separate proposition. The 'applicable legislation' providing exceptions was not identified.",
-    "For conversions of a house into apartments, the per-dwelling meter and the art. 163bis EAN rules go together.",
+    "Under the 2018 wording, for conversions of a house into apartments the per-dwelling meter and the art. 163bis EAN rules went together; the current rules are not stated here.",
+    "LR5 improvement 2026-12-16: made historical after both blind Opus initial reviews of package lp-874112277439f9c54183729c (run-lr5-opus-w20-8741-a and -b, finding f1 CURRENCY) found that Brugel decision 259 arts. 2-3 repealed the 2018 electricity technical regulation from 1 April 2024; added decision 259 arts. 2-3 (e3, e4) and the decision 80 entry into force (e5), legalValidity (until 2024-04-01, exclusive) and the HISTORICAL lifecycle. Original quotations e1-e2 kept. Per the wave decision no successor stating the 2024 rule is created, because its binding text cannot be quoted from the archive.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -63,5 +100,24 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e5"],
+      "note": "Brugel decision 80 enters into force on 1 January 2019 (except art. 267ter of the electricity regulation)."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2024-04-01",
+      "evidenceIds": ["e3", "e4"],
+      "note": "Exclusive. Brugel decision 259 of 21 February 2024 repeals all previous versions of the technical regulations and replaces them by the new electricity technical regulation from its entry into force on 1 April 2024 (decision arts. 2-3)."
+    },
+    "verifiedOn": "2026-12-16"
+  },
+  "lifecycle": {
+    "state": "HISTORICAL",
+    "reason": "Repealed from 1 April 2024 by Brugel decision 259 arts. 2-3 (all previous versions of the technical regulations replaced by the new electricity technical regulation). The successor rule is art. 5.8 as seen in Sibelga's unofficial coordinated text at 1 April 2026 (unofficial, not law); the 2024 binding wording stays UNKNOWN until an authoritative text version is archived, so no successor proposition is recorded."
+  }
 }
