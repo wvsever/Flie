@@ -44,7 +44,7 @@ CAO = re.compile(r"\b(?:cao|cct|collectieve arbeidsovereenkomst|convention colle
                  r"\s+(?:n(?:r|o|°)\.?\s*)?(\d+(?:bis|ter)?)\b", re.I)
 PROVISION = re.compile(r"\b(art(?:ikel(?:en)?|icles?|\.?)|annex(?:e|es)?|bijlage[n]?|anhang)\s+"
                        r"([IVXLCDM]+(?:\.\d+)?|\d+(?:[./-]\d+)*(?:bis|ter|quater|[a-z])?)"
-                       r"(?:\s*(§\s*\d+(?:er|bis)?))?(?![\w./-])", re.I)
+                       r"(?:\s*(§\s*\d+(?:er|bis)?))?(?![\w/-]|\.[\w])", re.I)
 CUES = {
     "AMENDS": r"wijzig\w*|modifi\w*|amend\w*|änder\w*",
     "REPLACES": r"vervang\w*|remplac\w*|replac\w*|ersetz\w*",
