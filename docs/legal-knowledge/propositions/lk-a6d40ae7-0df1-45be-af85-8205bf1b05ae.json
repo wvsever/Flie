@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
   "kind": "obligation",
-  "title": "Price reduction for non-performance (Civil Code art. 5.97): where a non-performance is not serious enough to justify termination, the creditor may claim a price reduction in court or apply it by written notice stating the reason; the reduction is proportional to the difference, at the time of contracting, between the value of the performance received and of the performance agreed; the creditor cannot also claim damages for that value difference but can for any other damage",
+  "title": "Price reduction for non-performance (Civil Code arts. 5.97 and 5.83): unless the parties agreed otherwise, where an attributable non-performance is not serious enough to justify termination, the creditor may, after a notice of default (arts. 5.231 to 5.233), claim a price reduction in court or apply it by written notice stating the reason; the reduction is proportional to the difference, at the time of contracting, between the value of the performance received and of the performance agreed; the creditor cannot also claim damages for that value difference but can for any other damage",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-600e2dda-9c52-4d23-9743-554e20fddcca"],
   "evidence": [
@@ -45,11 +45,81 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De schuldeiser die de prijsvermindering verkrijgt, kan geen herstel eisen ter compensatie van dat waardeverschil. Hij kan dat wel eisen voor elke andere schade."
+    },
+    {
+      "id": "e5",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-7bd549d26cbb47506caeef00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tenzij partijen anders overeengekomen zijn, beschikt de schuldeiser over de volgende sancties bij een toerekenbare niet-nakoming van de schuldenaar:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-7bd549d26cbb47506caeef00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het recht op prijsvermindering;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-7bd549d26cbb47506caeef00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in werking stelling van de sancties bedoeld in het eerste lid, 1"
+    },
+    {
+      "id": "e8",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-7bd549d26cbb47506caeef00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet worden voorafgegaan door een ingebrekestelling, overeenkomstig de artikelen 5.231 tot 5.233."
+    },
+    {
+      "id": "e9",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-6201eacb2b16d6ec7715a24d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De niet-nakoming is toerekenbaar aan de schuldenaar in de zin van artikel 5.225."
+    },
+    {
+      "id": "e10",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-ca68629469110d8b7ac66a5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De niet-nakoming is aan de schuldenaar slechts toerekenbaar, indien hem een fout kan worden verweten of indien hij hiervoor krachtens de wet of een rechtshandeling moet instaan."
+    },
+    {
+      "id": "e11",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De ingebrekestelling is niet vereist wanneer zij geen nut meer heeft."
     }
   ],
   "actor": {
-    "text": "A creditor (for example a client) facing a non-performance not serious enough to justify termination.",
-    "evidenceIds": ["e1"]
+    "text": "A creditor (for example a client) facing an attributable non-performance by its debtor that is not serious enough to justify termination.",
+    "evidenceIds": ["e1", "e5"]
   },
   "action": {
     "text": "May claim a price reduction in court, or apply it by a written notice to the debtor stating the reason for the reduction.",
@@ -59,9 +129,21 @@
     {
       "text": "The non-performance is not serious enough to justify termination of the contract.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The non-performance is attributable to the debtor: price reduction is one of the sanctions for attributable non-performance (art. 5.83, 4°), and non-performance is attributable only if the debtor can be blamed for a fault or must answer for it under the law or a legal act (arts. 5.82 and 5.225).",
+      "evidenceIds": ["e5", "e6", "e9", "e10"]
+    },
+    {
+      "text": "The price reduction must be preceded by a notice of default in accordance with arts. 5.231 to 5.233 (art. 5.83, last paragraph; see lk-024a2515-e0e7-4a41-9f64-a4b7bad78aef); under art. 5.233 a notice is not required where it no longer serves a purpose.",
+      "evidenceIds": ["e7", "e8", "e11"]
     }
   ],
   "exceptions": [
+    {
+      "text": "The parties may agree otherwise on the sanctions available for attributable non-performance (art. 5.83, first paragraph).",
+      "evidenceIds": ["e5"]
+    },
     {
       "text": "A creditor that obtains a price reduction cannot also claim damages for the same value difference, but can claim damages for any other loss.",
       "evidenceIds": ["e4"]
@@ -76,9 +158,9 @@
   ],
   "limitations": [
     "Research package rq-7beb1e43648eb0863f0f036b5d0731cf (civil-code-book-5-obligations-2022). Assigned passage p-70f891a83b44955bf235944d.",
-    "Source: Civil Code Book 5 'Obligations' (Act of 28 April 2022, civil-code-book-5-obligations-2022), Justel consolidated Dutch text as archived (header: in force 1 January 2023, text updated to 1 July 2024). The extracted text replaces accented characters and the section sign with a replacement character, so some quotes stop mid-sentence. Not the Official Gazette text; force on 9 December 2026 and later amendments were not verified.",
+    "Source: Civil Code Book 5 'Obligations' (Act of 28 April 2022, civil-code-book-5-obligations-2022), Justel consolidated Dutch text as archived (header: in force 1 January 2023, text updated to 1 July 2024). The extracted text replaces accented characters and the section and degree signs with a replacement character, so some quotes stop mid-sentence. Not the Official Gazette text. Currency checked on 16 December 2026: the archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 5 to 9) amends Book 5 only in arts. 5.11, 5.74, 5.80, 5.89 and 5.160, so arts. 5.82, 5.83, 5.97, 5.225 and 5.231 to 5.233 are not amended by it; any other amendment after 1 July 2024 is unknown (not archived).",
     "9 December 2026 follow-up: under art. 64 of the Act of 28 April 2022 (in force 1 January 2023), Book 5 governs legal acts and facts after that date, but unless the parties agreed otherwise the old Civil Code still governs the future effects of earlier acts and facts, and later acts and facts concerning an obligation that arose from them (lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d). Book 5 is supplementary law unless its text or scope shows a mandatory or public-order character (art. 5.3, p-865b9439c1c2416206e9c3d6), so contract terms may displace many of these rules.",
-    "Art. 5.83 requires a formal notice before a price reduction (see the separate proposition of this batch); how the two steps combine was not researched.",
+    "LR5 improvement 2026-12-16: following blind Opus initial reviews (run-lr5-opus-w8-8490-a and -b), the attributability condition and the prior notice of default of art. 5.83 (p-7bd549d26cbb47506caeef00), with the exception of art. 5.233, and the parties' freedom to agree otherwise are now stated as conditions and an exception; the earlier note that the combination with art. 5.83 was not researched is withdrawn. From 1 September 2027, Book 7 of the Civil Code (archived Act of 22 July 2026, transitional art. 49) derogates from art. 5.97 for consumer sales (art. 7.2.57, para. 2: price reduction even for a sufficiently serious lack of conformity, p-1d0d7be70e3c4138c56aacae) and for settlement agreements (art. 7.7.16: no price reduction by notice, p-3e0b1cbc6f6c2cbf470b0069); no derogation for works or service contracts was identified, which is not proof that none exists.",
     "For Flie: a customer's written notice of a price reduction for incomplete or defective work could be attached to the work order with its date and stated reason, for the office to handle; Flie must not compute or accept the reduction.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
@@ -90,14 +172,5 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "e09eb7611a7f19b7d93e0bc72368eb2c80537fe028d8262551bed705b250fc36",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.97 was read in full with arts. 5.3, 5.83 and 5.231 and art. 64 of the Act of 28 April 2022; every claim has a quote that says it. The change list of the archived Book 5 page and arts. 5 to 9 and 50 of the Act of 22 July 2026 were read: art. 5.97 is not amended (Book 7 arts. 7.2.57 and 7.7.16 derogate from it from 1 September 2027 for consumer sales and settlements). It applies to a company whose customer reduces the price, or that reduces a supplier's price."
-  }
+  "review": null
 }

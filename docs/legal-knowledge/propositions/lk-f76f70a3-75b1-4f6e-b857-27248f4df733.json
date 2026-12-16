@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f76f70a3-75b1-4f6e-b857-27248f4df733",
   "kind": "prohibition",
   "title": "Personal data on criminal convictions and offences may be processed only in the listed cases, such as managing one's own disputes or with explicit written consent for specified purposes, with an access-category list and confidentiality duty (Privacy Act art. 10)",
@@ -142,6 +142,7 @@
     "Research package rq-d8e848a2b5a78f5531fae854da8b8d30 (p-73580544296c7dd00f07dcc2).",
     "Archived Justel consolidated text of the Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (privacy-act-2018, LEGISLATION; Justel header: published 5 September 2018, text updated to 2 April 2026). Regulation (EU) 2016/679 (GDPR), to which the Act refers, was not read for this proposition. The extraction replaces some characters with placeholders.",
     "9 December 2026 follow-up: art. 10 GDPR (gdpr-2016-679) was read and is quoted: 'only' in the title describes this article's list, and processing authorised by another Union or Belgian law with appropriate safeguards is also possible. Whether an employer may ask for a certificate of good conduct (extract from the criminal record) for particular construction roles is not settled by a saved text; it would need a specific law. For Flie: Flie has no field for criminal data and should not gain one without a recorded legal basis. Not legal advice. Whether a particular Flie feature meets the GDPR and this Act is for the company as controller and its advisor to assess.",
+    "LR5 improvement 2026-12-16: split into lk-4498f97d-836d-4a61-a001-8927131cf47c (permitted cases, art. 10, § 1, with the necessity qualifier of case 1°) and lk-7d1bc145-bbaf-46e6-b04c-1f9c52ba88ef (access-category list and confidentiality duty, art. 10, § 2) after blind Opus reviews run-lr5-opus-w8-3adb-a and -b; this original drops the necessity qualifier of case 1° and states § 2 as a condition. Its text is kept for history and must not be used.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -158,14 +159,13 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "31ebb47e7ed2a3bcbc67f76f3c8448c5c2b18ef1549902a832b8537fa886479e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Privacy act provision quoted and read correctly."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the closed list of permitted cases of Privacy Act art. 10, § 1 with the separate controller duty of art. 10, § 2, stated as a condition of the permission; blind Opus initial review run-lr5-opus-w8-3adb-b (SPLIT), 16 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-4498f97d-836d-4a61-a001-8927131cf47c",
+      "lk-7d1bc145-bbaf-46e6-b04c-1f9c52ba88ef"
+    ]
   }
 }
