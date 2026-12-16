@@ -50,6 +50,7 @@ IMMUTABLE_CACHE_MISSES = 0
 TELEMETRY_API_CALLS = 0
 TELEMETRY_RATE_LIMIT_FAILURES = 0
 TELEMETRY_API_FAMILIES = {}
+RECONCILE_PHASES = {}
 
 
 def api_family(request):
@@ -139,7 +140,24 @@ SYNC_CI_GRACE_SECONDS = 180
 # causes another sync plus stale CI. Default to one current-base sync per selected publication.
 SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
 BATCH_SIZE = setting("BATCH_SIZE", 1, 1, 8)
+# Optional preparation is not an admitted integration. Do not reserve main indefinitely for it.
+BATCH_PREPARE_RESERVATION_SECONDS = setting("BATCH_PREPARE_RESERVATION_SECONDS", 120, 0, 600)
 RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
+
+
+def phase_call(name, function, *args, **kwargs):
+    """Measure serialized work and deliberate waiting separately; never change the decision."""
+    started = monotonic()
+    try:
+        return function(*args, **kwargs)
+    finally:
+        elapsed = max(0, monotonic() - started)
+        data = RECONCILE_PHASES.setdefault(name, {"calls": 0, "seconds": 0.0, "maxSeconds": 0.0})
+        data["calls"] += 1
+        data["seconds"] += elapsed
+        data["maxSeconds"] = max(data["maxSeconds"], elapsed)
+        if elapsed >= 10 and name != "poll_wait":
+            notice(f"Reconciliation phase {name}: {elapsed:.2f}s")
 
 
 def now():
@@ -1043,7 +1061,19 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         # runs have not started and must not delay synchronization. A bounded grace
         # allows progress even if the previous validation is stuck.
         running = ci_runs(head)
-        if ci_state(running, head, branch) == "pending":
+        stale_ci = ci_state(running, head, branch)
+        if "queue:blocked" in labels(pr) and stale_ci == "failed":
+            failed_run = latest_run(running, head, branch)
+            kind, why = run_failure(failed_run)
+            if kind == "validation":
+                # Advancing main does not repair a known-red source. Repeated updates create
+                # new red CI runs and reserve the queue ahead of healthy work.
+                mark(pr, "queue:blocked", f"Exact-head CI still fails ({why}); push a fix, re-run CI "
+                     "successfully or explicitly remove queue:blocked to retry synchronization", enabled)
+                if sync_blocked is not None:
+                    sync_blocked.add(blocked_key)
+                return "skip"
+        if stale_ci == "pending":
             active = latest_run(running, head, branch)
             if (now() - parse_time(active["created_at"])).total_seconds() < SYNC_CI_GRACE_SECONDS:
                 mark(pr, "queue:waiting", "Recent exact-head CI running; defer synchronization", enabled)
@@ -1269,6 +1299,7 @@ def main(continuous=False):
     global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
     TELEMETRY_API_CALLS = TELEMETRY_RATE_LIMIT_FAILURES = 0
     DECISIONS.clear()
+    RECONCILE_PHASES.clear()
     reset_immutable_cache()
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
     print("Queue writes enabled" if enabled else "Read-only dry run")
@@ -1303,13 +1334,22 @@ def summary(enabled):
     notice("Queue telemetry v1: " + json.dumps({"apiCalls": TELEMETRY_API_CALLS,
         "rateLimitFailures": TELEMETRY_RATE_LIMIT_FAILURES, "batchSize": BATCH_SIZE,
         "apiFamilies": dict(sorted(TELEMETRY_API_FAMILIES.items())),
-        "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES}, sort_keys=True))
+        "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES,
+        "reconcilePhases": {name: {"calls": data["calls"], "seconds": round(data["seconds"], 3),
+                                   "maxSeconds": round(data["maxSeconds"], 3)}
+                            for name, data in RECONCILE_PHASES.items()}}, sort_keys=True))
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
     lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", "",
              f"Immutable API reads: {IMMUTABLE_CACHE_HITS} cache hit(s), {IMMUTABLE_CACHE_MISSES} miss(es).",
              "Live head, checks, rules and reviews are never cached.", ""]
+    if RECONCILE_PHASES:
+        lines += ["### Reconciliation phase timings", "", "| Phase | Calls | Total seconds | Max seconds |",
+                  "| --- | ---: | ---: | ---: |"]
+        lines += [f"| {name} | {data['calls']} | {data['seconds']:.2f} | {data['maxSeconds']:.2f} |"
+                  for name, data in sorted(RECONCILE_PHASES.items())]
+        lines.append("")
     if DECISIONS:
         lines += ["| PR | State | Reason |", "| --- | --- | --- |"]
         lines += [f"| #{n} | `{s}` | {r.replace('|', '/')} |" for n, s, r in DECISIONS]
@@ -1338,14 +1378,20 @@ def in_flight_first(pulls):
     ranked = []
     for index, pr in enumerate(pulls):
         try:
+            head, branch = pr["head"]["sha"], pr["head"]["ref"]
+            if "queue:blocked" in labels(pr) and ci_state(ci_runs(head), head, branch) == "failed":
+                # Only a still-red exact head is demoted. A repaired head (or a new
+                # pending run) retains its ordinary effective priority automatically.
+                ranked.append((2, index, pr))
+                continue
             if not same_repo(pr):
                 flight = False
             else:
-                behind = api("GET", f"/compare/{base}...{pr['head']['sha']}?per_page=1")["behind_by"]
+                behind = api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"]
                 flight = behind == 0 or pending_sync(pr, base)
         except Exception:  # noqa: BLE001 - consider() reports the error for this PR
             flight = False
-        ranked.append((not flight, index, pr))
+        ranked.append((0 if flight else 1, index, pr))
     return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
 
 
@@ -1480,6 +1526,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     cleanup_state = {}
     failures = 0
     verified_policy = {}
+    preparation_started = None
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
         spec = importlib.util.spec_from_file_location(
@@ -1487,7 +1534,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         batch = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(batch)
         try:
-            recovery.cleanup(sys.modules[__name__], batch)
+            phase_call("recovery_cleanup", recovery.cleanup, sys.modules[__name__], batch)
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             recovery.diagnostic(notice, "CLEANUP_REFS", error)
     while monotonic() < deadline:
@@ -1496,28 +1543,43 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
             return failures
         if batch is not None:
             try:
-                result = batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE)
+                allow_prepare = (BATCH_PREPARE_RESERVATION_SECONDS > 0 and
+                                 (preparation_started is None or
+                                  monotonic() - preparation_started < BATCH_PREPARE_RESERVATION_SECONDS))
+                result = phase_call("batch_reconcile", batch.step, sys.modules[__name__], owner, owner_token,
+                                    BATCH_SIZE, allow_prepare=allow_prepare)
             except Exception as error:  # noqa: BLE001 - never merge past an uncertain active group
                 notice(f"Merge group reconciliation failed: {type(error).__name__}: {error}")
                 request_followup(True)
                 return 1
             if result == "merged":
                 cleanup_state.clear()  # integration members may have closed with labels
+                preparation_started = None
                 continue
+            if result == "preparing":
+                if preparation_started is None:
+                    preparation_started = monotonic()
+                remaining = BATCH_PREPARE_RESERVATION_SECONDS - (monotonic() - preparation_started)
+                if remaining > 0:
+                    phase_call("poll_wait", sleep, min(POLL_SECONDS, remaining, max(0, deadline - monotonic())))
+                    continue
+                notice("Optional batch preparation reservation expired; ordinary queue may advance")
             if result == "busy":
-                sleep(min(POLL_SECONDS, max(0, deadline - monotonic())))
+                phase_call("poll_wait", sleep, min(POLL_SECONDS, max(0, deadline - monotonic())))
                 continue
         progress = {}
-        failures |= sweep(owner, owner_token, True, progress, prefiles, sync_blocked, cleanup_state)
+        failures |= phase_call("ordinary_sweep", sweep, owner, owner_token, True, progress, prefiles,
+                               sync_blocked, cleanup_state)
         if progress.get("merged"):
             if batch is not None and result == "fallback" and progress.get("mergedNumber"):
                 notice(f"Batch fallback merged #{progress['mergedNumber']}")
+            preparation_started = None
             continue  # main changed: recompute queue order immediately
         number = progress.get("busy")
         if not number and not progress.get("retry"):
             return failures
         if not number:
-            sleep(min(POLL_SECONDS, max(0, deadline - monotonic())))
+            phase_call("poll_wait", sleep, min(POLL_SECONDS, max(0, deadline - monotonic())))
             continue
         # Reserve this head until it merges, fails, is withdrawn or stops holding
         # the queue. Do not let a speculative sync overtake it within this run.
@@ -1547,7 +1609,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 remaining = deadline - monotonic()
                 if remaining <= 0:
                     break
-                sleep(min(POLL_SECONDS, remaining))
+                phase_call("poll_wait", sleep, min(POLL_SECONDS, remaining))
                 if monotonic() >= deadline:
                     break
                 fresh = api("GET", f"/pulls/{number}")
@@ -1561,8 +1623,10 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                     return failures
                 try_batch = (lambda n, h, b: batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE,
                                                         reserved=(n, h, b))) if batch is not None else None
-                outcome = consider(fresh, owner, owner_token, True, None, prefiles, sync_blocked,
-                                   try_batch=try_batch, observed_base=observed_base)
+                outcome = phase_call("reserved_head_poll", consider, fresh, owner, owner_token, True, None,
+                                     prefiles, sync_blocked, try_batch=try_batch, observed_base=observed_base)
+                if outcome == "merged":
+                    preparation_started = None
                 if outcome == "merged" and batch is not None and result == "fallback":
                     notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":
