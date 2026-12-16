@@ -1,0 +1,940 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-49b4cfa7f8a1f6d5b8b1913b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-r3-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T22:28:18Z",
+  "completedAt": "2026-12-16T22:31:53Z",
+  "assigned": [
+    "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+    "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+    "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+    "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+    "lk-1a2fe61d-a2a0-4838-bffe-1439139ebcde",
+    "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f",
+    "lk-582adf48-2868-4479-8889-d0ddd9e9845c",
+    "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
+    "lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4",
+    "lk-2a4e8cf3-4d84-4e10-a033-a884be733b1a",
+    "lk-3952a88c-5694-4e8d-ad71-0283ff75b183"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+      "inputSha256": "7308271a990412bc746731e0204287c2f672d5b1efd786ae7ac518e6f922033b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5c928854f6467cff483cde3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4f3c2973f443fad94c2528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403b7522f838e92730c09802",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7308271a990412bc746731e0204287c2f672d5b1efd786ae7ac518e6f922033b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor working on the Brussels public road relies on this definition to start urgent works without an execution permit.",
+        "blind": true
+      },
+      "notes": "Art. 2, 14° re-read in the archived Dutch text: the five risk limbs (alternative), the confirmation and environment conditions and the cumulative 'without delay and without interruption' limb with the five-day repaving rule are rendered correctly; art. 11, § 2, 1°, art. 49, 1° and art. 51 checked as context. No other ACTIVE record defines art. 2, 14°."
+    },
+    {
+      "propositionId": "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+      "inputSha256": "b6b29c20ca2df48505e452f95f11ca770e45b21d797339f8b185a8edcfec4e32",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The trigger of the art. 59 reporting duty is a phase with 'ernstige verstoring van de leefbaarheid' or a change in it, which art. 59 leaves to the Government. The Government defined both in art. 31 of the archived implementing decree of 4 April 2019 (brussels-road-works-implementing-decree-2019-04-04, 'Information des autorités en temps réel - Notion de perturbation significative de la viabilité'): any site intervention that diverts the route of, or prevents passage for, any category of road user (lorries, public transport, cyclists, pedestrians ...), and any change whatsoever to that disruption. The record states the definition exists but says it 'was not read', although it is archived; without it the title suggests a high 'serious' threshold, while the binding definition makes even a pedestrian diversion a reportable phase. The condition that decides when the duty applies is therefore missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote decree of 4 April 2019, art. 31, first and second paragraphs, as new evidence; state in the conditions (and briefly in the title) that a reportable phase is any site intervention that diverts or prevents passage of a category of road users (lorries, public transport vehicles, cyclists, pedestrians), and a change is any change to that disruption; drop the limitation that the definition was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation says the entry into force of each provision was not verified, while the actor now quotes decree art. 49, § 1 (e7, e8); art. 59 is not among the deferred provisions, so it is in force since 1 October 2019.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace the 'not verified' note with: in force since 1 October 2019 (decree art. 49, § 1; art. 59 not deferred).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c403d9b0444f4922ee3f232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c207ab6320f1e3fb76981340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-844eb326da04961da6ee8123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6b29c20ca2df48505e452f95f11ca770e45b21d797339f8b185a8edcfec4e32",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out a worksite on the Brussels public road is a verzoeker bound to report disruptive phases.",
+        "blind": true
+      },
+      "notes": "Art. 59 wording, actor (art. 2, 6°, arts. 54-55) and the extension to exempt sites are correct; the Government definition of the trigger in decree art. 31 is archived but missing. Fine for breach: ordinance art. 81, § 3, 4° (separate record)."
+    },
+    {
+      "propositionId": "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+      "inputSha256": "fa8c0d23da59e9972b90e2be93e23e8c025d77f2e74df254275a0c3978bba74e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 66 (release of the bank guarantee at the end of the site) is in the bundle as context passage p-fd9c9bb2368f2cc8bca39e1a; the note that it was not read is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State that art. 66 releases the guarantee at the end of the site (for a multi-year guarantee, at the end of the last site covered).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9c9bb2368f2cc8bca39e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45418a3b3e498e09103c43d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e68649fe44972cc03ca6e6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8620672785d067083bdd40c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fa8c0d23da59e9972b90e2be93e23e8c025d77f2e74df254275a0c3978bba74e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor finishing a permitted worksite on the Brussels public road is a verzoeker bound to clear it within three working days.",
+        "blind": true
+      },
+      "notes": "Art. 65 §§ 1-3 re-read: three-working-day clearing period, same-day notice, ten-working-day objection and the end of the site are correct; art. 53 scope, arts. 54-55 and the art. 81, § 2, 5° fine checked. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+      "inputSha256": "cc4828453f7e1f81b450395343636ae40a0ebb7ae288e8a9492fbfe3be1f102a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Arts. 68 to 70 are in Book III of the ordinance. Art. 53 (scope article of Book III, p-94b97f2d540930087f62017f) disapplies the Book, unless otherwise stated, to worksites exempt from both the execution permit and special execution conditions; neither art. 68 nor art. 69 states otherwise. The record states the default order and ex officio substitution regime for every verzoeker without this exclusion, so title and actor suggest a broader scope than the law (e.g. a fully exempt minor site under decree art. 10, § 1 combined with decree art. 24). The sibling records of the same Book (art. 65) state the art. 53 exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Quote art. 53 and add an exception: arts. 68-69 do not apply to worksites exempt from both the execution permit and special execution conditions, as neither article provides otherwise; reflect this in title and actor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89a4bc14346b7003d5f60f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-462c06bc4713b48df00691f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad3dd55470d3617b6beeb521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37448996c33a756b842bd569",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc4828453f7e1f81b450395343636ae40a0ebb7ae288e8a9492fbfe3be1f102a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out a worksite on the Brussels public road can face ex officio substitution at its expense.",
+        "blind": true
+      },
+      "notes": "Art. 69 wording, five-working-day period, ex officio substitution and loss of the permit's benefit are correct; the Book III scope exclusion of art. 53 is missing."
+    },
+    {
+      "propositionId": "lk-1a2fe61d-a2a0-4838-bffe-1439139ebcde",
+      "inputSha256": "4c2d0ad0384f1375a54d1e139ae7244bf428f08af5acbd078542707c6f78b368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cefe9d6c4cc1271f2fb9b163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85751883cfbf07f6cb100a2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29bb94a4656a6e71b33425b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8bc2d8ed5b3178917b3acc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60be872c9e76563170ff6942",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa223eb61b84b64f4d6b206a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b3602920b688da56e608d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be34825de552b81831c9c5c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c44ba7ecb023e84fdf00ac30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c2d0ad0384f1375a54d1e139ae7244bf428f08af5acbd078542707c6f78b368",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out a small site on the Brussels public road can rely on this authorisation exemption.",
+        "blind": true
+      },
+      "notes": "All nine cumulative conditions of decree art. 10, § 1 verified against the archived French text, including art. 38 cross-references; legal basis ordinance art. 11, § 2, 2° and remaining declaration duty (art. 47) correctly stated; § 2 is in the separate successor lk-53adc056. No duplicate ACTIVE record (lk-feb5532c is SPLIT)."
+    },
+    {
+      "propositionId": "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f",
+      "inputSha256": "1159a91ef5b1e01b88085f52b47c7db03090476a9a0803d866b5b25cda825554",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins independently amendable rules with different actors and consequences: art. 32 (when an application must be referred to the Coordination Commission, with the Government's exemption, decree arts. 20-21), art. 33 (the road manager's duty to submit a proposal within twenty working days), art. 35, § 1 (the Commission's thirty-working-day advice period with its art. 34-linked start points) and art. 35, § 2 (deemed favourable advice). Its own split note gives 'the different actors (road manager, Commission) and consequences' as the reason to split lk-2517d7ce, yet this successor keeps the road manager's and the Commission's duties together without explaining the non-split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e7"],
+          "proposedCorrection": "Split into: (1) art. 32 referral scope with the decree art. 20 exemption and annex 2 road list; (2) art. 33 road manager proposal period; (3) art. 35 Commission advice period and deemed favourable advice (art. 34 as context). Update the DEPENDS_ON edges of lk-3952a88c and lk-d8636ea6 to the art. 35 successor.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b1aa4fab69be9604e47aadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec784a5b120977c33a5740b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95eff0632513e6ed8b22875",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1159a91ef5b1e01b88085f52b47c7db03090476a9a0803d866b5b25cda825554",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor applying for a Brussels road-works execution permit is affected by when the Commission must be consulted.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 32-35 and decree arts. 20-21 verified; content correct, but compound across actors."
+    },
+    {
+      "propositionId": "lk-582adf48-2868-4479-8889-d0ddd9e9845c",
+      "inputSha256": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8620672785d067083bdd40c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b1aa4fab69be9604e47aadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45418a3b3e498e09103c43d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e68649fe44972cc03ca6e6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that files an execution permit application in Brussels receives this acknowledgement.",
+        "blind": true
+      },
+      "notes": "Art. 31 §§ 1-2 re-read; thirty working days, both acknowledgement types and the restart on completion are correct; actor limited to the aanvrager; art. 93 transitional rule checked. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
+      "inputSha256": "e9e894507891201f55b64c49668bfce6d9d8b13d1ee7549eb2eb91c83aa59c22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b81b97bd97f2c24d1ca2139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c403d9b0444f4922ee3f232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c207ab6320f1e3fb76981340",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9be9591df91abc1fd930a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c79dbb1d0ed4d455bfba8596",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d96417915507301664f0db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e9e894507891201f55b64c49668bfce6d9d8b13d1ee7549eb2eb91c83aa59c22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that is a verzoeker on a site of an institutional verzoeker shares joint liability for this fine.",
+        "blind": true
+      },
+      "notes": "Art. 81, § 5, art. 58 and decree arts. 29-30 and 44 verified; actor limited to the art. 58 institutional verzoekers with art. 81, § 9 joint liability; administrative fine, not Criminal Code art. 78; uncertainties on indexation and persons outside art. 58 stated."
+    },
+    {
+      "propositionId": "lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4",
+      "inputSha256": "6c5e87d0fea33cf73c045ee3bc1175c5eca047f7861934ab1c82f9f2b6e9afc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The second timing entry states decree art. 43, § 1 (chair designates the assessors within seven working days), which is a separate rule of another instrument already recorded in lk-563b351c; here it should be context only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the decree art. 43, § 1 period to limitations as context, pointing to lk-563b351c.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1a1697d7a5b6db1171db5f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e243e3dca1ab894e52a1958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-511d2c62939cf881e0e15ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-762ef082c06b8b4163261238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc724b7ba77b8e2727b468c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1cc26bd938ac274ea7d785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9c14daf0807501e45b8d666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-858044432f0a2192f1583ca4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1c37d8a1-e197-4268-94bd-fae2ce96723b": "18fdfbac1dee18be6734b6d99bac8d2ee3283b19c51e4f1be9f6aa8264d7763f"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6c5e87d0fea33cf73c045ee3bc1175c5eca047f7861934ab1c82f9f2b6e9afc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that requests conciliation on a road-works decision is a party heard by the Committee.",
+        "blind": true
+      },
+      "notes": "Art. 75 re-read: ten 'dagen' (not working days, uncertainty against art. 4 stated), investigation powers and confidentiality correct; Book V is not deferred. Dependency lk-1c37d8a1 bound."
+    },
+    {
+      "propositionId": "lk-2a4e8cf3-4d84-4e10-a033-a884be733b1a",
+      "inputSha256": "9933d65ed2567116c26a9773c64b08a5f71f5db40f118d9cc804dba5bc56db82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 87, § 1, second paragraph: where the Commission's advice is required and the road manager is a municipality, the part of the fee for the Commission's advice is collected by the Region. The action says the whole fee is paid to the road manager.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the Commission-advice part (20 euro) is collected by the Region where the road manager is a municipality.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0e640d8bea41d7ef94d883a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2983cd1e722c5b58c0f14ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00febc4a32d4d822fb089790",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9933d65ed2567116c26a9773c64b08a5f71f5db40f118d9cc804dba5bc56db82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that files a permit request, declaration or start notice in Brussels pays this file fee.",
+        "blind": true
+      },
+      "notes": "Art. 87 §§ 1-4 re-read: amounts, exemption, due date fallback, non-refund and indexation correct; the fee table is one financial rule."
+    },
+    {
+      "propositionId": "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+      "inputSha256": "cc055c9655334fa0b455891c190b379c53d2ff4b79b110b62fbfbd301cf54d6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The pointer to lk-5c340243 for arts. 74-75 is stale: that record is SPLIT; its successors include lk-1c37d8a1 (art. 74) and lk-d4dcefa8 (art. 75).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Point to lk-1c37d8a1 and lk-d4dcefa8.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa8870c1067fda7d15ad612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+        "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f": "1159a91ef5b1e01b88085f52b47c7db03090476a9a0803d866b5b25cda825554"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc055c9655334fa0b455891c190b379c53d2ff4b79b110b62fbfbd301cf54d6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor applying for a Brussels execution permit relies on the road manager's decision period.",
+        "blind": true
+      },
+      "notes": "Art. 36, § 1 re-read: both periods and start points correct; § 3 reasoning duty is a closely tied element. Dependencies lk-582adf48 and lk-f86f7b55 bound at their current digests."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
