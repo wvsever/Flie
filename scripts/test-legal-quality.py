@@ -59,6 +59,37 @@ class QualityTests(unittest.TestCase):
                  "missingSources":[], "findingIds":[]}
         return {k:copy.deepcopy(check) for k in ["statutoryContext","definitionsActorsResponsibilities","conditionsExceptionsExclusions","thresholdsQuantitiesUnitsDeadlines","crossReferencesDependencies","jurisdictionSectorApplicability","hierarchyForceAmendmentsTransitions","logicalCompletenessAtomicityContradictions"]}
 
+    def test_adversarial_discovery_is_deterministic_and_fail_closed(self):
+        def row(pid, priority="P0", **kw):
+            return dict({"propositionId":pid, "propositionDigest":SHA, "priority":priority,
+                         "lifecycle":"ACTIVE", "formalStatus":"RESEARCH_REVIEWED", "existingFactoryReady":True,
+                         "productRelevance":{"construction":"DIRECT"}, "assessments":[]}, **kw)
+        raw = {PID:{"kind":"obligation","conditions":["synthetic"],"exceptions":["synthetic"]}, DEP:{}}
+        rows = [row(DEP), row(PID)]
+        result = q.adversarial_candidates(rows, raw, ledger_provided=True)
+        self.assertEqual([x["propositionId"] for x in result], [PID, DEP])
+        self.assertEqual(result, q.adversarial_candidates(list(reversed(rows)), raw, ledger_provided=True))
+        self.assertTrue(all(x["eligibleForTargetedDiscovery"] for x in result))
+        self.assertTrue(all(x["legalRisk"] == "UNKNOWN" for x in result))
+        busy = q.adversarial_candidates(rows, raw, live=[PID], ledger_provided=True)
+        self.assertEqual(busy[0]["propositionId"], DEP)
+        self.assertIn("LIVE_OR_BLOCKED_CLAIM", busy[1]["reasons"])
+        self.assertFalse(any(x["eligibleForTargetedDiscovery"] for x in q.adversarial_candidates(rows, raw)))
+        unknown = row(PID, productRelevance={"construction":"UNKNOWN"}, existingFactoryReady=None)
+        reasons = q.adversarial_candidates([unknown], raw, ledger_provided=True)[0]["reasons"]
+        self.assertIn("CONSTRUCTION_SCOPE_UNKNOWN", reasons)
+        self.assertIn("READINESS_NOT_VERIFIED", reasons)
+        self.assertEqual(q.adversarial_candidates([row(PID, formalStatus="REJECTED")], raw), [])
+        current = {"adversarialReview":{"statutoryContext":"SURVIVED"}, "staleReasons":[],
+                   "temporalValidity":{"status":"VALID"}}
+        covered = q.adversarial_candidates([row(PID, assessments=[current])], raw, ledger_provided=True)[0]
+        self.assertIn("CURRENT_ADVERSARIAL_COVERAGE", covered["reasons"])
+        stale = dict(current, staleReasons=["TEMPORAL_VERIFICATION_UNKNOWN"])
+        old = q.adversarial_candidates([row(PID, assessments=[stale])], raw, ledger_provided=True)[0]
+        self.assertTrue(old["eligibleForTargetedDiscovery"])
+        self.assertEqual(old["historicalAdversarialAssessments"], 1)
+        self.assertEqual(old["currentAdversarialAssessments"], 0)
+
     def test_adversarial_checklist_is_complete_and_evidence_bound(self):
         self.a["adversarialReview"] = self.adversarial_fixture()
         self.assertEqual(self.validate(), [])

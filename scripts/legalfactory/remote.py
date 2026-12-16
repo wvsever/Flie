@@ -571,7 +571,8 @@ def op_packages_find(ex, request, given):
                                 "registerIds": REGISTER_IDS, "priorities": id_list(re.compile(r"P[0-3]|UNKNOWN"),
                                                                                   "priorities", high=5),
                                 "researchBatch": pattern(BATCH, "a research batch such as p1-002"),
-                                "withOpenFindings": boolean, "pendingFinalReview": boolean, "limit": integer(1, 200)})
+                                "withOpenFindings": boolean, "pendingFinalReview": boolean,
+                                "adversarialCandidates": boolean, "limit": integer(1, 200)})
     snap = ex.snapshot(True)
     records = snap["records"]
     wanted = set(records)
@@ -586,6 +587,24 @@ def op_packages_find(ex, request, given):
     findings = open_findings(snap)
     if p.get("withOpenFindings"):
         wanted &= set(findings)
+    if p.get("adversarialCandidates"):
+        if p.get("pendingFinalReview") or "queueRequestId" in p:
+            raise invalid("adversarialCandidates discovers current work; omit pendingFinalReview and queueRequestId")
+        from . import quality
+        now = ex.now()
+        report = quality.build(ex.root, now.date().isoformat(), ex.ledger(request).load(), now.isoformat(),
+                               evidence_cache=_quality_cache(ex))
+        if report["invalidAssessments"] or report["invalidResults"]:
+            raise Refusal("FAILED", "ADVERSARIAL_DISCOVERY_REFUSED", "invalid published assessments or results")
+        rows = [row for row in report["adversarialDiscovery"] if row["propositionId"] in wanted]
+        limit = p.get("limit", 50)
+        return ({"baseCommit": report["baseCommit"], "asOf": report["asOf"],
+                 "matchedPropositions": len(rows),
+                 "eligible": sum(row["eligibleForTargetedDiscovery"] for row in rows),
+                 "items": rows[:limit], "itemsTruncated": len(rows) > limit,
+                 "hint": "diagnostic only; not a claimable package or blind reviewer bundle"},
+                {"adversarial-candidates.json": dumps({"baseCommit": report["baseCommit"],
+                                                       "asOf": report["asOf"], "items": rows})})
     if p.get("pendingFinalReview"):
         if "queueRequestId" in p:
             raise invalid("pendingFinalReview discovers current work; omit queueRequestId")
