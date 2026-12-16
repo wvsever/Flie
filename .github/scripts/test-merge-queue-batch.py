@@ -169,7 +169,8 @@ class BatchTests(unittest.TestCase):
     def test_missing_group_ci_dispatch_is_bounded(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
                             ci_state=Mock(return_value="missing"), sleep=Mock())
-        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "failed")
+        with self.assertRaises(batch._recovery.InfrastructureFailure):
+            batch.group_ci(q, source(), "ci.yml")
         writes = [call for call in q.api.call_args_list if call.args[0] == "POST"]
         self.assertEqual(len(writes), 1)
         self.assertEqual(q.sleep.call_count, 6)
@@ -330,6 +331,34 @@ class BatchTests(unittest.TestCase):
         self.assertTrue(batch.group_needs_lr7(q, pr))
         q.pages.return_value = [{"filename": "docs/readme.md"}, {"filename": "docs/other.md"}]
         self.assertTrue(batch.group_needs_lr7(q, pr))
+
+
+    def test_duplicate_groups_are_closed_before_any_merge(self):
+        older = {"number": 99, "state": "open"}
+        newer = {"number": 100, "state": "open"}
+        q = SimpleNamespace(pages=Mock(return_value=[newer, older]),
+                            api=Mock(side_effect=[newer, older]))
+        with patch.object(batch, "group_pr", return_value=True), \
+                patch.object(batch, "parse", return_value={}), \
+                patch.object(batch, "close") as close, \
+                patch.object(batch, "reconcile_group") as reconcile:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "busy")
+        self.assertEqual(close.call_count, 1)
+        self.assertEqual(close.call_args.args[1], newer)
+        reconcile.assert_not_called()
+
+    def test_verified_combined_ci_infrastructure_retries_but_validation_does_not(self):
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_state=Mock(return_value="failed"),
+                            latest_run=Mock(return_value={"id": 99, "run_attempt": 1}),
+                            run_failure=Mock(return_value=("infrastructure", "runner lost")),
+                            INFRA_RETRIES=2)
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "busy")
+        q.api.assert_any_call("POST", "/actions/runs/99/rerun-failed-jobs")
+        q.api.reset_mock()
+        q.run_failure.return_value = ("validation", "test failure")
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "failed")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
 
     def test_disabled_or_missing_review_only_token(self):
         q = SimpleNamespace(pages=Mock())
