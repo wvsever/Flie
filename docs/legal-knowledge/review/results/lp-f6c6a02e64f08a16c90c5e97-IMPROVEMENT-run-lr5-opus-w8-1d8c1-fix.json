@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f6c6a02e64f08a16c90c5e97",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-1d8c1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "05f1947b469f2eb3dc76e31475420041242f7e46",
+  "startedAt": "2026-12-16T01:47:23Z",
+  "completedAt": "2026-12-16T01:51:27Z",
+  "assigned": ["lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055"],
+  "items": [
+    {
+      "propositionId": "lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055",
+      "inputSha256": "3842b8c0ffc216c15b245fd2be54fe3ccfccb79001a04e9551096a8674f11aea",
+      "outputSha256": "da8d810e72fdd7a6a9cd0c4ff8b2a1e31406637c69d6706bef4b674391b6cfce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/2/text",
+          "explanation": "[Opus a f1] The Breyne derogation restates the Act's scope from art. 1 only and mis-summarises it: art. 1, second paragraph, covers only a contract transferring ownership ('overeenkomst tot eigendomsovergang') in which a commitment to renovate or extend a house or apartment for housing (or housing and professional use) is made, above a royal-decree minimum and with instalments before completion; the record says 'also certain renovation or extension works above a minimum', which a construction company would read as covering ordinary renovation works contracts. It also omits the art. 2 exclusions (regional housing companies and their recognised companies, municipalities and intermunicipal associations, a buyer or client whose regular activity is building or having built dwellings for sale, and qualifying study assignments). The derogation's reach is therefore overstated for the core activity of the target users.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Rewrite the scope parenthesis: art. 1, first paragraph (contracts transferring ownership of, or committing to build, have built or provide, a house or apartment to be built or under construction intended for housing or housing and professional use, with one or more payments due before completion); art. 1, second paragraph (only contracts transferring ownership that include a commitment to renovate or extend such a dwelling, total price of the works above the minimum set by royal decree, payments due before completion of the works). Add the art. 2 exclusions with evidence from p-c3743f1c103f2d0f3757c0c3, and state that a pure works contract for renovation without transfer of ownership is outside art. 1, second paragraph.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified Breyne Act arts. 1 and 2 in the archived text: art. 1, second paragraph, covers only an 'overeenkomst tot eigendomsovergang' with a commitment to renovate or extend, total works price above a minimum set by the King, payments before completion of the works. The exception now states both paragraphs of art. 1, says a renovation or extension works contract without transfer of ownership is not covered by the second paragraph, and lists the art. 2 exclusions (regional housing companies and their recognised companies; municipalities and intermunicipal associations; buyer or client regularly building to sell; study assignments under conditions) with new evidence e23-e28.",
+          "resolutionEvidence": [
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-c3743f1c103f2d0f3757c0c3",
+            "e10",
+            "e11",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Art. 1788 (material supplied: risk on the worker until delivery) and arts. 1789-1790 (labour only: liability for fault and loss of wages before acceptance) have distinct triggers and consequences and are independently amendable (Book 7 replaces them with separate articles 7.4.24 and 7.4.25). Kept together they are alternative branches of one risk allocation, which is acceptable but should be justified in the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5", "e22"],
+          "proposedCorrection": "Either split into art. 1788 and arts. 1789-1790 successors, or add a limitation explaining the non-split as two branches of one risk-of-loss rule.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept as one record and added a limitation explaining the non-split: arts. 1788 and 1789-1790 are two branches (by who supplies the material) of one loss-before-delivery rule, repealed together by art. 45, 48°, and both covered by the Breyne art. 5 derogation; final review b judged the non-split justified.",
+          "resolutionEvidence": ["e2", "e4", "e5", "e7", "e14"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f3] Limitation 2 still says 'force on 9 December 2026 and later amendments were not verified', while timing (and limitation 3) state that the repeal by the Act of 22 July 2026 was verified and that arts. 1787-1790 are in force on 16 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e15", "e17"],
+          "proposedCorrection": "Drop the stale sentence or align it with the verified repeal and commencement on 1 September 2027.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Replaced the stale sentence: force on 16 December 2026 follows from the Act of 22 July 2026 (repeal only from 1 September 2027 with the art. 49 transition); no other amendment of arts. 1787-1790 was found in the archived texts.",
+          "resolutionEvidence": ["e13", "e14", "e15", "e17"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus b f1] The Breyne Act scope summary says the Act also covers 'certain renovation or extension works above a minimum set by the King'. Art. 1, second paragraph, covers only a contract of transfer of ownership ('overeenkomst tot eigendomsovergang') that includes a commitment to renovate or extend, with payments before completion; a pure renovation works contract is not covered. Art. 2 exclusions (regional housing companies, municipalities and intermunicipal associations, professional developer clients, certain study assignments) are not mentioned. The record says it does not decide whether a contract is in scope, so this is not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Say: 'also a contract of transfer of ownership with a commitment to renovate or extend such a house or apartment, above a minimum set by the King, with payments before completion; art. 2 excludes contracts made by regional housing companies, municipalities and intermunicipal associations, and clients who regularly build to sell, and certain study assignments.'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified Breyne Act arts. 1 and 2 in the archived text: art. 1, second paragraph, covers only an 'overeenkomst tot eigendomsovergang' with a commitment to renovate or extend, total works price above a minimum set by the King, payments before completion of the works. The exception now states both paragraphs of art. 1, says a renovation or extension works contract without transfer of ownership is not covered by the second paragraph, and lists the art. 2 exclusions (regional housing companies and their recognised companies; municipalities and intermunicipal associations; buyer or client regularly building to sell; study assignments under conditions) with new evidence e23-e28.",
+          "resolutionEvidence": [
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-c3743f1c103f2d0f3757c0c3",
+            "e10",
+            "e11",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] Limitation 2 still says 'force on 9 December 2026 and later amendments were not verified', but limitation 3 and the timing now verify the repeal by the Act of 22 July 2026 and its commencement on 1 September 2027. The two notes contradict each other.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e15", "e17"],
+          "proposedCorrection": "Replace the sentence with: 'Force on 16 December 2026 follows from the Act of 22 July 2026 (repeal only from 1 September 2027, with the art. 49 transition); no other amendment of arts. 1787-1790 was found in the archived texts.'",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Replaced the stale sentence: force on 16 December 2026 follows from the Act of 22 July 2026 (repeal only from 1 September 2027 with the art. 49 transition); no other amendment of arts. 1787-1790 was found in the archived texts.",
+          "resolutionEvidence": ["e13", "e14", "e15", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c534f81de38ea1aa72b518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d872f15e2b2628863313ef09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e21e2127e22ed8341fd425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f208910214cc3ef32e286658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9530761b156a2f24d8f3c50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e9271c25e573f8b45a5246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0549f9299589f1bf87a57022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb711a528114bb9444149a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cc5e41917dfb4da8ba2740f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70a9addc495eb6389eccae37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0aa97535dcff3ab9446455a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c26db7cc75caf9bf69ed9e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae98c82f9a537068d0a700de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51027582bc5fd5cd18d441bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd94fc2e8c3b7464c42aacc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree setting the art. 1, second paragraph, minimum amount (breyne-royal-decree-1971) not read; amount left unstated",
+        "Civil Code Book 7 arts. 7.4.24 and 7.4.25 not read; relevant only from 1 September 2027"
+      ],
+      "notes": "Breyne scope restated from arts. 1 and 2; stale currency note replaced; non-split justified in a limitation; review set to null. Not split, so no successor or relationship checks were needed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 100,
+      "detail": "exit 0; only pre-existing version-window warnings for unrelated records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}
