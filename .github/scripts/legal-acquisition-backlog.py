@@ -153,7 +153,7 @@ def load_assessments(root, candidates=(), impact=None):
     return reviewed, findings, unresolved
 
 
-def load_dependencies(path, findings):
+def load_dependencies(path, findings, candidates=(), registry_sha=None):
     """Explicit v1 adapter; unresolved and inferred edges cannot authorize fetch."""
     if not path:
         return [], set()
@@ -161,6 +161,28 @@ def load_dependencies(path, findings):
     if data.get("schemaVersion") != "1.0.0" or not isinstance(data.get("edges"), list):
         raise ValueError("unsupported dependency acquisition input")
     unresolved, critical = [], set()
+    if "registrySha256" in data:
+        if data["registrySha256"] != registry_sha:
+            return [{"code": "STALE_DEPENDENCY_REGISTRY", "registrySha256": data["registrySha256"]}], set()
+        # Native discovery output: only explicit potentially material missing-target edges.
+        # A graph hint can rank an approved candidate, never authorize one.
+        approved = {row["id"]: row for row in candidates}
+        for edge in data["edges"]:
+            target = edge.get("target", {})
+            if (edge.get("basis") != "EXPLICIT" or edge.get("confidence") not in {"HIGH", "MEDIUM"}
+                    or edge.get("materiality") != "POTENTIALLY_MATERIAL"
+                    or target.get("resolution") not in {"TARGET_NOT_IN_REGISTRY", "TARGET_NOT_ARCHIVED"}
+                    or edge.get("relationship") not in MATERIAL | {"REPLACES", "TRANSITIONAL", "IMPLEMENTING_ACT", "DELEGATED_ACT", "APPLICATION"}):
+                continue
+            sid = target.get("sourceId")
+            if sid in approved:
+                critical.add(sid)
+                continue
+            m = re.fullmatch(r"eu-(regulation|directive|decision):(\d{4})/(\d{1,4})", edge.get("targetKey") or "")
+            if m:
+                celex = "3" + m[2] + {"regulation":"R", "directive":"L", "decision":"D"}[m[1]] + m[3].zfill(4)
+                critical.update(s for s, row in approved.items() if ("CELEX", celex) in instrument_keys(row))
+        return [], critical
     for edge in data["edges"]:
         sid = edge.get("targetSourceId")
         if not sid or not ID.fullmatch(sid) or edge.get("material") is not True or edge.get("confidence") != "EXPLICIT":
@@ -288,7 +310,8 @@ def main():
                if line.strip() for r in [json.loads(line)]}
     impact = {}
     reviewed, findings, assessment_leads = load_assessments(ROOT, candidates, impact)
-    unresolved, critical = load_dependencies(args.dependencies, findings)
+    registry_sha = file_digest(ROOT / "docs/legal-knowledge/generated/sources.jsonl")
+    unresolved, critical = load_dependencies(args.dependencies, findings, candidates, registry_sha)
     # Explicit, structured manifest references are ranking hints, never legal conclusions.
     critical |= {s["id"] for s in candidates if re.search(r"\bamend(?:ment|ing|s)?\b|\brepeal\b|\bcommencement\b|\bimplementing\b|\btransitional\b", s.get("title", ""), re.I)}
     previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else {}
