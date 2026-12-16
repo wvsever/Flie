@@ -83,6 +83,13 @@ def validate_resolution_links(a, result, item, indexed):
         f = finding(old, link["originFindingId"])
         g = finding(edit, link["improvementFindingId"])
         h = finding(item, link["finalFindingId"])
+        if edit.get("findingMappings"):
+            require({
+                "observationId": "lf-" + queue.sha([origin_ref, pid, f["id"]]),
+                "originResultReference": origin_ref, "originResultSha256": queue.sha(origin),
+                "originFindingId": f["id"], "originFindingSha256": queue.sha(f),
+                "improvementFindingId": g["id"],
+            } in edit["findingMappings"], "resolution must match the published explicit improvement mapping")
         require(f["resolution"] == "OPEN" and f["severity"] in protocol.BLOCKING,
                 "origin is not an open material finding")
         require(all(x["code"] == f["code"] and x["path"] == f["path"] and

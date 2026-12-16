@@ -292,6 +292,10 @@ class Ledger:
             if exclusive_temporal:
                 claim["exclusiveTemporal"] = True
                 claim["temporalAssessmentIds"] = package["assessmentIds"]
+            if "findingTargets" in package:
+                if role != "IMPROVER":
+                    raise ConflictError("finding-bound remediation requires IMPROVER")
+                claim["findingTargets"] = package["findingTargets"]
             entry = {"at": _stamp(now), "actor": session, "from": "QUEUED", "to": "CLAIMED",
                      "reason": f"claimed as {role}", "baseCommit": base_commit}
             if self.request_id:

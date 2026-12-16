@@ -1065,6 +1065,73 @@
       "if": {
         "properties": {
           "operation": {
+            "const": "temporal.define"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "assessmentIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^qa-[a-f0-9]{64}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              }
+            },
+            "required": ["assessmentIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "submit.temporal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "packageId": {
+                "type": "string",
+                "pattern": "^lp-[a-f0-9]{24}$"
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "attestations": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                  "type": "object"
+                },
+                "description": "Reviewer-authored temporal attestations (temporal-attestation.schema.json)"
+              }
+            },
+            "required": ["packageId", "fence", "attestations"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
             "const": "validate.digests"
           }
         }
