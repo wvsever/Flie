@@ -3582,4 +3582,144 @@ export const pagesEn = {
   'invoices.refused.mutation-reused':
     'This was already sent with other details. Reload the page and try again.',
   'invoices.refused.no-change': 'Nothing changed.',
+  'plan.economicUnemploymentLink':
+    'Economic unemployment: notice days, limits and the notice to print',
+  'economic.back': 'Plan',
+  'economic.title': 'Economic unemployment (PC 124)',
+  'economic.intro':
+    'For stopping work for economic reasons: the last day to give notice, the limits, the monthly message to the RVA and a notice to print. Worked out on this device from what you type; Flie sends nothing to the RVA and keeps nothing of it when you leave the page. Advice only, not legal advice: check it with your social secretariat.',
+  'economic.planTitle': 'The planned suspension',
+  'economic.regime': 'Kind of suspension',
+  'economic.full': 'Full suspension (no work at all)',
+  'economic.partial': 'Partial work (some days without work)',
+  'economic.start': 'First day without work',
+  'economic.end': 'Last day of the period',
+  'economic.endBeforeStart': 'The last day is before the first day.',
+  'economic.patternTitle': 'Days without work',
+  'economic.patternWeekdays': 'The same weekdays every week',
+  'economic.patternDates': 'Days picked one by one',
+  'economic.weekdaysOut': 'Weekdays without work',
+  'economic.pickDay': 'Day without work',
+  'economic.addDay': 'Add the day',
+  'economic.removeDay': 'Remove {date}',
+  'economic.remove': 'Remove',
+  'economic.form': 'How the workers are told',
+  'economic.formPosting': 'A posted notice: all manual workers of the company or of one site',
+  'economic.formLetter': 'A written notice to each worker (by post to a worker who is away)',
+  'economic.place': 'Company or site address on the posted notice (optional)',
+  'economic.noticeTitle': 'Notice to the workers',
+  'economic.count.rva-e21': 'Last notice day, RVA count',
+  'economic.count.weekdays': 'Last notice day, Monday-to-Friday count',
+  'economic.count.rva-e21Source':
+    'Four working days with the notice day included, Saturday a working day and Sunday not: the RVA’s leaflet E21, guidance, not law.',
+  'economic.count.weekdaysSource':
+    'Four working days from Monday to Friday with the notice day included: the stricter reading.',
+  'economic.passed':
+    'The notice day has passed for this first day. A notice given today allows the suspension to start at the earliest on {date}. Nothing is refused.',
+  'economic.countUnknown':
+    'The royal decree of 30 July 2010 asks for notice “ten laatste vier werkdagen op voorhand” and no law text says which days are working days, so Flie does not know which count applies and your company has not recorded its own. A notice by {date} meets both counts.',
+  'economic.skipped': 'Days off not counted as working days: {days}.',
+  'economic.daysOffNote':
+    'Public holidays and the company’s days off are not counted as working days in either count: the leaflet does not say how they count, and leaving them out never gives a later day.',
+  'economic.chooseCount': 'Record the count your company applies under Company choices',
+  'economic.partialNotice': 'Last notice day: {date}',
+  'economic.practical': 'In practice, the working day before: {date}.',
+  'economic.partialSource':
+    'At least seven calendar days before, the notice day and the first day without work not counted (royal decree of 30 July 2010, art. 2; leaflet E21).',
+  'economic.rvaTitle': 'The prior communication to the RVA',
+  'economic.rvaPrior':
+    'Send it on the day of the notice itself (Employment Contracts Act, art. 51, § 1; leaflet E21: within the same term as the notice), so at the latest on {date}. Flie sends nothing.',
+  'economic.council':
+    'The same day, tell the works council or, without one, the union delegation the economic reasons (leaflet E21).',
+  'economic.limitsTitle': 'Limits',
+  'economic.fullDays': 'The period runs {days} calendar days.',
+  'economic.fullOver':
+    'Above the four-week limit from {date} (the 29th day). The normal wage is due for the days after the limit.',
+  'economic.workingWeek':
+    'A full working week is needed before a new period: seven consecutive calendar days (leaflet E21). A new period may start at the earliest on {date}.',
+  'economic.fullSource':
+    'Four weeks at most (royal decree of 30 July 2010, art. 3), counted as 28 calendar days (leaflet E21).',
+  'economic.class.light':
+    'At least three working days a week, or one working week in two: the decree sets no maximum. The RVA asks for an end date, at most twelve months on (leaflet E21).',
+  'economic.class.heavy':
+    'Fewer than three working days a week or less than one working week in two: three months at most.',
+  'economic.class.heavy-short':
+    'Less than one working week in two, with a worked week of fewer than two working days: four weeks at most.',
+  'economic.class.no-work':
+    'Every usual working day is without work: this is a full suspension, with its four days of notice and four-week limit.',
+  'economic.class.no-days': 'No day without work falls in the period.',
+  'economic.lastAllowed': 'The regime may run until {date}.',
+  'economic.partialOver':
+    'Above the limit from {date}. The normal wage is due for the days after the limit.',
+  'economic.rvaTwelve':
+    'Past the RVA’s twelve months from {date} (leaflet E21, the RVA’s practice).',
+  'economic.partialLimitSource':
+    'Royal decree of 30 July 2010, art. 4. Flie assumes the usual working days are Monday to Friday.',
+  'economic.unknownReturn':
+    'Which absences count as a return to full work for the working week (royal decree of 3 May 1999, named by leaflet E21): not worked out here.',
+  'economic.unknownHolidays':
+    'Public holidays and closures inside the period: leaflet E21 says other suspensions do not lengthen the period and a collective closure can be left out explicitly in the communication; anything else is unknown.',
+  'economic.monthlyTitle': 'The monthly message to the RVA',
+  'economic.monthlyIntro':
+    'Each calendar month, report the first actual day without work to the RVA on that day or the next working day, or at the earliest the fifth working day before (royal decree of 14 November 2011, art. 1ter, as amended in 2014). Sending it on the first day itself is in time whichever days count.',
+  'economic.monthlyLine': 'First day {first}; by {next} at the latest; at the earliest {earliest}.',
+  'economic.noDays': 'No day without work in the period.',
+  'economic.monthlySource':
+    'Working days as leaflet E21 counts them for this message: every day except Sundays, public holidays, replacement days and bridge days, so Saturday counts; Flie uses the public holidays and the company’s rest days from the calendar. The RVA’s application accepts the message from the seventh calendar day before (leaflet E21).',
+  'economic.itemsTitle': 'What the message holds (art. 1ter)',
+  'economic.item1': 'The employer: name, address and company number.',
+  'economic.item2': 'The worker: name, first name and national number (INSZ).',
+  'economic.item3': 'The first day without work that month.',
+  'economic.item4':
+    'The full address of the place where the worker would normally have worked that day.',
+  'economic.itemsNote':
+    'Flie fills in none of these and keeps none of them; you send the message yourself or through your social secretariat.',
+  'economic.moreTitle': 'Also to know',
+  'economic.controlCard':
+    'A PC 124 worker keeps the electronic control card eC3.2, compulsory since 1 January 2025 (royal decree of 25 November 1991, art. 71; decrees of 9 July 2024). Checking in with Flie is not the control card.',
+  'economic.normalWage':
+    'A missing or late notice or communication can cost the normal wage for seven days, then a wage capped at the unemployment wage limit (Employment Contracts Act, art. 51, § 7; royal decree of 3 May 1999, art. 1). Flie shows no amount.',
+  'economic.peopleTitle': 'The notice to print',
+  'economic.peopleIntro':
+    'The notice names each worker and their days without work (royal decree of 30 July 2010, art. 5; leaflet E21). The names stay on this page: printing sends nothing and Flie keeps nothing. No national number goes on it.',
+  'economic.pickWorker': 'Add a worker',
+  'economic.pickWorkerNone': 'Choose a worker',
+  'economic.typeName': 'Or type a name and first name',
+  'economic.addPerson': 'Add the name',
+  'economic.otherDays': 'Days for {name}, if different',
+  'economic.removePerson': 'Remove {name}',
+  'economic.print': 'Print the notice',
+  'economic.printNote':
+    'Your browser prints the page; save it as a PDF to keep it. The paper is the company’s own.',
+  'economic.printTitle':
+    'Notice of economic unemployment, PC 124 (royal decree of 30 July 2010, art. 2)',
+  'economic.printPeriod': 'From {from} to {to}.',
+  'economic.printPlace': 'Posted at: {place}',
+  'economic.printName': 'Name and first name',
+  'economic.printDays': 'Days without work',
+  'economic.printDayCount': '{count} days: {days}',
+  'economic.printFooter': 'Prepared with Flie; check it with your social secretariat.',
+  'economic.enterDates': 'Enter the first and last day to see the notice days and limits.',
+  'economic.companyCount':
+    'The count your company applies: its own value, recorded on {when} by {name}, not validated by Flie.',
+  'economic.companyCountAdvice':
+    'The count your company applies: its own value, recorded on {when} by {name} on the advice of its {advice}, not validated by Flie.',
+  'choices.economic.title': 'Economic unemployment: which days count for the notice',
+  'choices.economic.question':
+    'Which count of the four working days does your company apply to the notice of a full suspension?',
+  'choices.economic.unknown': 'Not recorded: show both counts',
+  'choices.economic.rva-e21': 'Monday to Saturday, as the RVA’s leaflet E21 counts',
+  'choices.economic.weekdays': 'Monday to Friday',
+  'choices.economic.advice': 'On whose advice (optional)',
+  'choices.economic.advice.none': 'Not given',
+  'choices.economic.advice.social-secretariat': 'social secretariat',
+  'choices.economic.advice.accountant': 'accountant',
+  'choices.economic.advice.lawyer': 'lawyer',
+  'choices.economic.advice.other': 'other adviser',
+  'choices.economic.own':
+    'Flie shows this as your company’s own value, not validated, next to the other count. It changes the advice on the economic-unemployment page only, refuses nothing and is sent nowhere.',
+  'choices.economic.law':
+    'The royal decree of 30 July 2010, art. 2, asks for notice “ten laatste vier werkdagen op voorhand” and does not say which days are working days. The RVA’s leaflet E21 counts Saturday and not Sunday; that is guidance, not law. A suspension from Monday 11 January 2027 gives Wednesday 6 January by E21 and Tuesday 5 January from Monday to Friday.',
+  'choices.economic.who': 'Your social secretariat, accountant or lawyer.',
+  'choices.economic.link': 'Open the economic-unemployment page',
 } as const;

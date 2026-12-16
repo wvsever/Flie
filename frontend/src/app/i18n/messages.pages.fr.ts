@@ -3687,4 +3687,146 @@ export const pagesFr: PageMessages = {
   'invoices.refused.mutation-reused':
     'Ceci a déjà été envoyé avec d’autres données. Rechargez la page et réessayez.',
   'invoices.refused.no-change': 'Rien n’a changé.',
+  'plan.economicUnemploymentLink':
+    'Chômage économique : jours de préavis, limites et l’avis à imprimer',
+  'economic.back': 'Planning',
+  'economic.title': 'Chômage économique (CP 124)',
+  'economic.intro':
+    'Pour suspendre le travail pour raisons économiques : le dernier jour pour avertir, les limites, la communication mensuelle à l’ONEM et un avis à imprimer. Calculé sur cet appareil à partir de ce que vous saisissez ; Flie n’envoie rien à l’ONEM et n’en garde rien quand vous quittez la page. Simple conseil, pas un avis juridique : vérifiez-le avec votre secrétariat social.',
+  'economic.planTitle': 'La suspension prévue',
+  'economic.regime': 'Type de suspension',
+  'economic.full': 'Suspension complète (aucun travail)',
+  'economic.partial': 'Travail à temps réduit (certains jours sans travail)',
+  'economic.start': 'Premier jour sans travail',
+  'economic.end': 'Dernier jour de la période',
+  'economic.endBeforeStart': 'Le dernier jour précède le premier jour.',
+  'economic.patternTitle': 'Jours sans travail',
+  'economic.patternWeekdays': 'Les mêmes jours chaque semaine',
+  'economic.patternDates': 'Jours choisis un par un',
+  'economic.weekdaysOut': 'Jours de la semaine sans travail',
+  'economic.pickDay': 'Jour sans travail',
+  'economic.addDay': 'Ajouter le jour',
+  'economic.removeDay': 'Retirer {date}',
+  'economic.remove': 'Retirer',
+  'economic.form': 'Comment les ouvriers sont avertis',
+  'economic.formPosting': 'Un avis affiché : tous les ouvriers de l’entreprise ou d’un chantier',
+  'economic.formLetter': 'Un écrit à chaque ouvrier (par la poste à celui qui est absent)',
+  'economic.place': 'Adresse de l’entreprise ou du chantier sur l’avis affiché (facultatif)',
+  'economic.noticeTitle': 'Avertissement aux ouvriers',
+  'economic.count.rva-e21': 'Dernier jour pour avertir, calcul de l’ONEM',
+  'economic.count.weekdays': 'Dernier jour pour avertir, calcul du lundi au vendredi',
+  'economic.count.rva-e21Source':
+    'Quatre jours ouvrables, le jour de l’avertissement compris, le samedi ouvrable et le dimanche non : feuille info E21 de l’ONEM, une indication, pas la loi.',
+  'economic.count.weekdaysSource':
+    'Quatre jours ouvrables du lundi au vendredi, le jour de l’avertissement compris : la lecture la plus stricte.',
+  'economic.passed':
+    'Le jour pour avertir est passé pour ce premier jour. Un avertissement donné aujourd’hui permet de commencer la suspension au plus tôt le {date}. Rien n’est refusé.',
+  'economic.countUnknown':
+    'L’arrêté royal du 30 juillet 2010 demande un avertissement « ten laatste vier werkdagen op voorhand » et aucun texte de loi ne dit quels jours sont ouvrables. Flie ne sait donc pas quel calcul s’applique, et votre entreprise n’a pas enregistré le sien. Un avertissement au plus tard le {date} respecte les deux calculs.',
+  'economic.skipped': 'Jours de congé non comptés comme jours ouvrables : {days}.',
+  'economic.daysOffNote':
+    'Les jours fériés et les jours de congé de l’entreprise ne comptent comme jours ouvrables dans aucun des deux calculs : la feuille info ne dit pas comment ils comptent, et les écarter ne donne jamais un jour plus tardif.',
+  'economic.chooseCount':
+    'Enregistrer le calcul de votre entreprise dans les choix de l’entreprise',
+  'economic.partialNotice': 'Dernier jour pour avertir : {date}',
+  'economic.practical': 'En pratique, le jour ouvrable précédent : {date}.',
+  'economic.partialSource':
+    'Au moins sept jours calendrier avant, le jour de l’avertissement et le premier jour de chômage non compris (arrêté royal du 30 juillet 2010, art. 2 ; feuille info E21).',
+  'economic.rvaTitle': 'La communication préalable à l’ONEM',
+  'economic.rvaPrior':
+    'Envoyez-la le jour même de l’avertissement (loi sur les contrats de travail, art. 51, § 1 ; feuille info E21 : dans le même délai que l’avertissement), donc au plus tard le {date}. Flie n’envoie rien.',
+  'economic.council':
+    'Le même jour, communiquez les raisons économiques au conseil d’entreprise ou, à défaut, à la délégation syndicale (feuille info E21).',
+  'economic.limitsTitle': 'Limites',
+  'economic.fullDays': 'La période dure {days} jours calendrier.',
+  'economic.fullOver':
+    'Au-delà de la limite de quatre semaines à partir du {date} (le 29e jour). La rémunération normale est due pour les jours après la limite.',
+  'economic.workingWeek':
+    'Une semaine complète de travail est nécessaire avant une nouvelle période : sept jours calendrier consécutifs (feuille info E21). Une nouvelle période peut commencer au plus tôt le {date}.',
+  'economic.fullSource':
+    'Quatre semaines au plus (arrêté royal du 30 juillet 2010, art. 3), comptées comme 28 jours calendrier (feuille info E21).',
+  'economic.class.light':
+    'Au moins trois jours de travail par semaine ou une semaine de travail sur deux : l’arrêté ne fixe aucun maximum. L’ONEM demande une date de fin, au plus douze mois plus tard (feuille info E21).',
+  'economic.class.heavy':
+    'Moins de trois jours de travail par semaine ou moins d’une semaine de travail sur deux : trois mois au plus.',
+  'economic.class.heavy-short':
+    'Moins d’une semaine de travail sur deux, avec une semaine travaillée de moins de deux jours : quatre semaines au plus.',
+  'economic.class.no-work':
+    'Chaque jour habituel de travail est sans travail : c’est une suspension complète, avec ses quatre jours d’avertissement et sa limite de quatre semaines.',
+  'economic.class.no-days': 'Aucun jour sans travail ne tombe dans la période.',
+  'economic.lastAllowed': 'Le régime peut durer jusqu’au {date}.',
+  'economic.partialOver':
+    'Au-delà de la limite à partir du {date}. La rémunération normale est due pour les jours après la limite.',
+  'economic.rvaTwelve':
+    'Au-delà des douze mois de l’ONEM à partir du {date} (feuille info E21, pratique de l’ONEM).',
+  'economic.partialLimitSource':
+    'Arrêté royal du 30 juillet 2010, art. 4. Flie suppose que les jours habituels de travail vont du lundi au vendredi.',
+  'economic.unknownReturn':
+    'Quelles absences valent reprise du travail pour la semaine de travail (arrêté royal du 3 mai 1999, cité par la feuille info E21) : non calculé ici.',
+  'economic.unknownHolidays':
+    'Jours fériés et fermetures dans la période : la feuille info E21 dit que d’autres suspensions ne prolongent pas la période et qu’une fermeture collective peut être exclue expressément de la communication ; tout le reste est inconnu.',
+  'economic.monthlyTitle': 'La communication mensuelle à l’ONEM',
+  'economic.monthlyIntro':
+    'Chaque mois civil, communiquez à l’ONEM le premier jour effectif sans travail ce jour-là ou le jour ouvrable suivant, ou au plus tôt le cinquième jour ouvrable avant (arrêté royal du 14 novembre 2011, art. 1ter, modifié en 2014). L’envoyer le premier jour même est à temps, quels que soient les jours qui comptent.',
+  'economic.monthlyLine': 'Premier jour {first} ; au plus tard {next} ; au plus tôt {earliest}.',
+  'economic.noDays': 'Aucun jour sans travail dans la période.',
+  'economic.monthlySource':
+    'Jours ouvrables comme la feuille info E21 les compte pour cette communication : tous les jours sauf les dimanches, jours fériés, jours de remplacement et jours de pont, donc le samedi compte ; Flie utilise les jours fériés et les jours de repos de l’entreprise du calendrier. L’application de l’ONEM accepte la communication dès le septième jour calendrier avant (feuille info E21).',
+  'economic.itemsTitle': 'Ce que contient la communication (art. 1ter)',
+  'economic.item1': 'L’employeur : nom, adresse et numéro d’entreprise.',
+  'economic.item2': 'L’ouvrier : nom, prénom et NISS.',
+  'economic.item3': 'Le premier jour sans travail de ce mois.',
+  'economic.item4':
+    'L’adresse complète du lieu où l’ouvrier aurait normalement travaillé ce jour-là.',
+  'economic.itemsNote':
+    'Flie ne remplit aucune de ces données et n’en garde aucune ; vous envoyez la communication vous-même ou par votre secrétariat social.',
+  'economic.moreTitle': 'À savoir aussi',
+  'economic.controlCard':
+    'Un ouvrier de la CP 124 tient la carte de contrôle électronique eC3.2, obligatoire depuis le 1er janvier 2025 (arrêté royal du 25 novembre 1991, art. 71 ; arrêtés du 9 juillet 2024). Le pointage dans Flie n’est pas la carte de contrôle.',
+  'economic.normalWage':
+    'Un avertissement ou une communication manquant ou tardif peut coûter la rémunération normale pendant sept jours, puis une rémunération plafonnée à la limite salariale des allocations de chômage (loi sur les contrats de travail, art. 51, § 7 ; arrêté royal du 3 mai 1999, art. 1). Flie n’affiche aucun montant.',
+  'economic.peopleTitle': 'L’avis à imprimer',
+  'economic.peopleIntro':
+    'L’avis nomme chaque ouvrier et ses jours sans travail (arrêté royal du 30 juillet 2010, art. 5 ; feuille info E21). Les noms restent sur cette page : imprimer n’envoie rien et Flie ne garde rien. Aucun NISS n’y figure.',
+  'economic.pickWorker': 'Ajouter un ouvrier',
+  'economic.pickWorkerNone': 'Choisissez un ouvrier',
+  'economic.typeName': 'Ou saisissez un nom et un prénom',
+  'economic.addPerson': 'Ajouter le nom',
+  'economic.otherDays': 'Jours pour {name}, s’ils diffèrent',
+  'economic.removePerson': 'Retirer {name}',
+  'economic.print': 'Imprimer l’avis',
+  'economic.printNote':
+    'Votre navigateur imprime la page ; enregistrez-la en PDF pour la garder. Le papier appartient à l’entreprise.',
+  'economic.printTitle':
+    'Avis de chômage économique, CP 124 (arrêté royal du 30 juillet 2010, art. 2)',
+  'economic.printPeriod': 'Du {from} au {to}.',
+  'economic.printPlace': 'Affiché à : {place}',
+  'economic.printName': 'Nom et prénom',
+  'economic.printDays': 'Jours sans travail',
+  'economic.printDayCount': '{count} jours : {days}',
+  'economic.printFooter': 'Préparé avec Flie ; vérifiez-le avec votre secrétariat social.',
+  'economic.enterDates':
+    'Saisissez le premier et le dernier jour pour voir les jours pour avertir et les limites.',
+  'economic.companyCount':
+    'Le calcul appliqué par votre entreprise : sa propre valeur, enregistrée le {when} par {name}, non validée par Flie.',
+  'economic.companyCountAdvice':
+    'Le calcul appliqué par votre entreprise : sa propre valeur, enregistrée le {when} par {name} sur l’avis de son {advice}, non validée par Flie.',
+  'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
+  'choices.economic.question':
+    'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',
+  'choices.economic.unknown': 'Non enregistré : afficher les deux calculs',
+  'choices.economic.rva-e21': 'Du lundi au samedi, comme la feuille info E21 de l’ONEM',
+  'choices.economic.weekdays': 'Du lundi au vendredi',
+  'choices.economic.advice': 'Sur l’avis de (facultatif)',
+  'choices.economic.advice.none': 'Non indiqué',
+  'choices.economic.advice.social-secretariat': 'secrétariat social',
+  'choices.economic.advice.accountant': 'comptable',
+  'choices.economic.advice.lawyer': 'avocat',
+  'choices.economic.advice.other': 'autre conseiller',
+  'choices.economic.own':
+    'Flie l’affiche comme la valeur propre de votre entreprise, non validée, à côté de l’autre calcul. Elle ne change que le conseil de la page chômage économique, ne refuse rien et n’est envoyée nulle part.',
+  'choices.economic.law':
+    'L’arrêté royal du 30 juillet 2010, art. 2, demande un avertissement « ten laatste vier werkdagen op voorhand » et ne dit pas quels jours sont ouvrables. La feuille info E21 de l’ONEM compte le samedi et pas le dimanche ; c’est une indication, pas la loi. Une suspension à partir du lundi 11 janvier 2027 donne le mercredi 6 janvier selon E21 et le mardi 5 janvier du lundi au vendredi.',
+  'choices.economic.who': 'Votre secrétariat social, comptable ou avocat.',
+  'choices.economic.link': 'Ouvrir la page chômage économique',
 };

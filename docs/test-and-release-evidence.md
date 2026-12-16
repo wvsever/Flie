@@ -30,3 +30,4 @@
 | [EV-13ca5cdf-784f-4a5d-a1b7-e550a78319cd](test-and-release-evidence-details.md#ev-13ca5cdf-784f-4a5d-a1b7-e550a78319cd) | Welcome record and workstation sheet (BC44, first slice) |
 | [EV-cef7a05c-3210-4126-918e-3e32140919b2](test-and-release-evidence-details.md#ev-cef7a05c-3210-4126-918e-3e32140919b2) | Itemised quotations (B1, first slice) |
 | [EV-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9](test-and-release-evidence-details.md#ev-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9) | Invoices: progress claims, credit notes and gap-free numbers (B3, first slice) |
+| [EV-08f9cfbe-01d9-49d9-9712-0bda7a444a51](test-and-release-evidence-details.md#ev-08f9cfbe-01d9-49d9-9712-0bda7a444a51) | Economic unemployment in PC 124: notice helper (BC42, Part A) |

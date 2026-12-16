@@ -408,6 +408,11 @@ interface Plan {
             <p class="small calendar-link">
               <a routerLink="/plan/catch-up-rest">{{ i18n.t('plan.catchUpRestLink') }}</a>
             </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/economic-unemployment">{{
+                i18n.t('plan.economicUnemploymentLink')
+              }}</a>
+            </p>
           </section>
 
           <flie-ready-check />

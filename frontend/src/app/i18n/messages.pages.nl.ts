@@ -3648,4 +3648,146 @@ export const pagesNl: PageMessages = {
   'invoices.refused.mutation-reused':
     'Dit werd al met andere gegevens verstuurd. Laad de pagina opnieuw en probeer het nog eens.',
   'invoices.refused.no-change': 'Er is niets gewijzigd.',
+  'plan.economicUnemploymentLink':
+    'Economische werkloosheid: kennisgevingsdagen, grenzen en de kennisgeving om af te drukken',
+  'economic.back': 'Planning',
+  'economic.title': 'Economische werkloosheid (PC 124)',
+  'economic.intro':
+    'Voor het stilleggen van het werk om economische redenen: de laatste dag voor de kennisgeving, de grenzen, de maandelijkse mededeling aan de RVA en een kennisgeving om af te drukken. Uitgerekend op dit toestel uit wat je invult; Flie stuurt niets naar de RVA en bewaart er niets van wanneer je de pagina verlaat. Alleen advies, geen juridisch advies: controleer het met je sociaal secretariaat.',
+  'economic.planTitle': 'De geplande schorsing',
+  'economic.regime': 'Soort schorsing',
+  'economic.full': 'Volledige schorsing (helemaal geen werk)',
+  'economic.partial': 'Gedeeltelijke arbeid (sommige dagen zonder werk)',
+  'economic.start': 'Eerste dag zonder werk',
+  'economic.end': 'Laatste dag van de periode',
+  'economic.endBeforeStart': 'De laatste dag ligt vóór de eerste dag.',
+  'economic.patternTitle': 'Dagen zonder werk',
+  'economic.patternWeekdays': 'Elke week dezelfde weekdagen',
+  'economic.patternDates': 'Dagen één voor één gekozen',
+  'economic.weekdaysOut': 'Weekdagen zonder werk',
+  'economic.pickDay': 'Dag zonder werk',
+  'economic.addDay': 'Dag toevoegen',
+  'economic.removeDay': '{date} verwijderen',
+  'economic.remove': 'Verwijderen',
+  'economic.form': 'Hoe de werknemers het horen',
+  'economic.formPosting':
+    'Een aanplakking: alle arbeiders van de onderneming of van één bouwplaats',
+  'economic.formLetter': 'Een geschrift aan elke werknemer (per post aan wie afwezig is)',
+  'economic.place': 'Adres van de onderneming of bouwplaats op de aanplakking (optioneel)',
+  'economic.noticeTitle': 'Kennisgeving aan de werknemers',
+  'economic.count.rva-e21': 'Laatste dag voor de kennisgeving, telling van de RVA',
+  'economic.count.weekdays': 'Laatste dag voor de kennisgeving, telling maandag tot vrijdag',
+  'economic.count.rva-e21Source':
+    'Vier werkdagen, de dag van de kennisgeving inbegrepen, zaterdag een werkdag en zondag niet: infoblad E21 van de RVA, richtlijn, geen wet.',
+  'economic.count.weekdaysSource':
+    'Vier werkdagen van maandag tot vrijdag, de dag van de kennisgeving inbegrepen: de strengere lezing.',
+  'economic.passed':
+    'De dag voor de kennisgeving is voorbij voor deze eerste dag. Met een kennisgeving vandaag kan de schorsing ten vroegste beginnen op {date}. Niets wordt geweigerd.',
+  'economic.countUnknown':
+    'Het koninklijk besluit van 30 juli 2010 vraagt een kennisgeving “ten laatste vier werkdagen op voorhand” en geen wettekst zegt welke dagen werkdagen zijn. Flie weet dus niet welke telling geldt, en je onderneming heeft geen eigen telling vastgelegd. Een kennisgeving uiterlijk op {date} voldoet aan beide tellingen.',
+  'economic.skipped': 'Vrije dagen niet als werkdag geteld: {days}.',
+  'economic.daysOffNote':
+    'Feestdagen en de vrije dagen van de onderneming tellen in geen van beide tellingen als werkdag: het infoblad zegt niet hoe ze tellen, en ze weglaten geeft nooit een latere dag.',
+  'economic.chooseCount': 'Leg de telling van je onderneming vast bij Keuzes van het bedrijf',
+  'economic.partialNotice': 'Laatste dag voor de kennisgeving: {date}',
+  'economic.practical': 'In de praktijk de werkdag ervoor: {date}.',
+  'economic.partialSource':
+    'Minstens zeven kalenderdagen vooraf, de dag van de kennisgeving en de eerste werkloosheidsdag niet inbegrepen (koninklijk besluit van 30 juli 2010, art. 2; infoblad E21).',
+  'economic.rvaTitle': 'De voorafgaande mededeling aan de RVA',
+  'economic.rvaPrior':
+    'Stuur ze op de dag van de kennisgeving zelf (Arbeidsovereenkomstenwet, art. 51, § 1; infoblad E21: binnen dezelfde termijn als de kennisgeving), dus uiterlijk op {date}. Flie stuurt niets.',
+  'economic.council':
+    'Deel dezelfde dag de economische redenen mee aan de ondernemingsraad of, zonder ondernemingsraad, aan de vakbondsafvaardiging (infoblad E21).',
+  'economic.limitsTitle': 'Grenzen',
+  'economic.fullDays': 'De periode loopt {days} kalenderdagen.',
+  'economic.fullOver':
+    'Boven de grens van vier weken vanaf {date} (de 29ste dag). Voor de dagen na de grens is het normale loon verschuldigd.',
+  'economic.workingWeek':
+    'Vóór een nieuwe periode is een volledige arbeidsweek nodig: zeven opeenvolgende kalenderdagen (infoblad E21). Een nieuwe periode kan ten vroegste beginnen op {date}.',
+  'economic.fullSource':
+    'Ten hoogste vier weken (koninklijk besluit van 30 juli 2010, art. 3), geteld als 28 kalenderdagen (infoblad E21).',
+  'economic.class.light':
+    'Minstens drie arbeidsdagen per week of één arbeidsweek op twee: het besluit legt geen maximum op. De RVA vraagt een einddatum, ten hoogste twaalf maanden later (infoblad E21).',
+  'economic.class.heavy':
+    'Minder dan drie arbeidsdagen per week of minder dan één arbeidsweek op twee: ten hoogste drie maanden.',
+  'economic.class.heavy-short':
+    'Minder dan één arbeidsweek op twee, met een gewerkte week van minder dan twee arbeidsdagen: ten hoogste vier weken.',
+  'economic.class.no-work':
+    'Elke gewone werkdag is zonder werk: dat is een volledige schorsing, met haar vier dagen kennisgeving en grens van vier weken.',
+  'economic.class.no-days': 'Er valt geen dag zonder werk in de periode.',
+  'economic.lastAllowed': 'De regeling mag lopen tot {date}.',
+  'economic.partialOver':
+    'Boven de grens vanaf {date}. Voor de dagen na de grens is het normale loon verschuldigd.',
+  'economic.rvaTwelve':
+    'Voorbij de twaalf maanden van de RVA vanaf {date} (infoblad E21, praktijk van de RVA).',
+  'economic.partialLimitSource':
+    'Koninklijk besluit van 30 juli 2010, art. 4. Flie gaat uit van maandag tot vrijdag als gewone werkdagen.',
+  'economic.unknownReturn':
+    'Welke afwezigheden gelden als werkhervatting voor de arbeidsweek (koninklijk besluit van 3 mei 1999, genoemd in infoblad E21): hier niet uitgerekend.',
+  'economic.unknownHolidays':
+    'Feestdagen en sluitingen binnen de periode: infoblad E21 zegt dat andere schorsingen de periode niet verlengen en dat een collectieve sluiting uitdrukkelijk uit de mededeling kan worden gelaten; al het andere is onbekend.',
+  'economic.monthlyTitle': 'De maandelijkse mededeling aan de RVA',
+  'economic.monthlyIntro':
+    'Meld elke kalendermaand de eerste werkelijke dag zonder werk aan de RVA op die dag of de werkdag erna, of op zijn vroegst de vijfde werkdag ervoor (koninklijk besluit van 14 november 2011, art. 1ter, zoals gewijzigd in 2014). Op de eerste dag zelf versturen is op tijd, welke dagen ook tellen.',
+  'economic.monthlyLine': 'Eerste dag {first}; uiterlijk {next}; op zijn vroegst {earliest}.',
+  'economic.noDays': 'Geen dag zonder werk in de periode.',
+  'economic.monthlySource':
+    'Werkdagen zoals infoblad E21 ze voor deze mededeling telt: alle dagen behalve zondagen, feestdagen, vervangende feestdagen en brugdagen, dus zaterdag telt; Flie gebruikt de feestdagen en de rustdagen van de onderneming uit de kalender. De toepassing van de RVA aanvaardt de mededeling vanaf de zevende kalenderdag ervoor (infoblad E21).',
+  'economic.itemsTitle': 'Wat de mededeling bevat (art. 1ter)',
+  'economic.item1': 'De werkgever: naam, adres en ondernemingsnummer.',
+  'economic.item2': 'De werknemer: naam, voornaam en INSZ.',
+  'economic.item3': 'De eerste dag zonder werk in die maand.',
+  'economic.item4':
+    'Het volledige adres van de plaats waar de werknemer die dag normaal zou gewerkt hebben.',
+  'economic.itemsNote':
+    'Flie vult geen van deze gegevens in en bewaart ze niet; je verstuurt de mededeling zelf of via je sociaal secretariaat.',
+  'economic.moreTitle': 'Ook goed om te weten',
+  'economic.controlCard':
+    'Een werknemer onder PC 124 houdt de elektronische controlekaart eC3.2 bij, verplicht sinds 1 januari 2025 (koninklijk besluit van 25 november 1991, art. 71; besluiten van 9 juli 2024). Inklokken in Flie is niet de controlekaart.',
+  'economic.normalWage':
+    'Een ontbrekende of laattijdige kennisgeving of mededeling kan zeven dagen normaal loon kosten, daarna een loon begrensd op de loongrens van de werkloosheidsuitkeringen (Arbeidsovereenkomstenwet, art. 51, § 7; koninklijk besluit van 3 mei 1999, art. 1). Flie toont geen bedrag.',
+  'economic.peopleTitle': 'De kennisgeving om af te drukken',
+  'economic.peopleIntro':
+    'De kennisgeving noemt elke werknemer en zijn dagen zonder werk (koninklijk besluit van 30 juli 2010, art. 5; infoblad E21). De namen blijven op deze pagina: afdrukken stuurt niets en Flie bewaart niets. Er komt geen INSZ op.',
+  'economic.pickWorker': 'Werknemer toevoegen',
+  'economic.pickWorkerNone': 'Kies een werknemer',
+  'economic.typeName': 'Of typ een naam en voornaam',
+  'economic.addPerson': 'Naam toevoegen',
+  'economic.otherDays': 'Dagen voor {name}, als ze verschillen',
+  'economic.removePerson': '{name} verwijderen',
+  'economic.print': 'Kennisgeving afdrukken',
+  'economic.printNote':
+    'Je browser drukt de pagina af; bewaar ze als pdf om ze te houden. Het papier is van de onderneming.',
+  'economic.printTitle':
+    'Kennisgeving van economische werkloosheid, PC 124 (koninklijk besluit van 30 juli 2010, art. 2)',
+  'economic.printPeriod': 'Van {from} tot {to}.',
+  'economic.printPlace': 'Aangeplakt in: {place}',
+  'economic.printName': 'Naam en voornaam',
+  'economic.printDays': 'Dagen zonder werk',
+  'economic.printDayCount': '{count} dagen: {days}',
+  'economic.printFooter': 'Opgemaakt met Flie; controleer het met je sociaal secretariaat.',
+  'economic.enterDates':
+    'Vul de eerste en de laatste dag in om de kennisgevingsdagen en grenzen te zien.',
+  'economic.companyCount':
+    'De telling die je onderneming toepast: haar eigen waarde, vastgelegd op {when} door {name}, niet gevalideerd door Flie.',
+  'economic.companyCountAdvice':
+    'De telling die je onderneming toepast: haar eigen waarde, vastgelegd op {when} door {name} op advies van haar {advice}, niet gevalideerd door Flie.',
+  'choices.economic.title': 'Economische werkloosheid: welke dagen tellen voor de kennisgeving',
+  'choices.economic.question':
+    'Welke telling van de vier werkdagen past je onderneming toe op de kennisgeving van een volledige schorsing?',
+  'choices.economic.unknown': 'Niet vastgelegd: beide tellingen tonen',
+  'choices.economic.rva-e21': 'Maandag tot zaterdag, zoals infoblad E21 van de RVA telt',
+  'choices.economic.weekdays': 'Maandag tot vrijdag',
+  'choices.economic.advice': 'Op advies van (optioneel)',
+  'choices.economic.advice.none': 'Niet opgegeven',
+  'choices.economic.advice.social-secretariat': 'sociaal secretariaat',
+  'choices.economic.advice.accountant': 'boekhouder',
+  'choices.economic.advice.lawyer': 'advocaat',
+  'choices.economic.advice.other': 'andere adviseur',
+  'choices.economic.own':
+    'Flie toont dit als de eigen, niet gevalideerde waarde van je onderneming, naast de andere telling. Ze verandert alleen het advies op de pagina economische werkloosheid, weigert niets en wordt nergens heen gestuurd.',
+  'choices.economic.law':
+    'Het koninklijk besluit van 30 juli 2010, art. 2, vraagt een kennisgeving “ten laatste vier werkdagen op voorhand” en zegt niet welke dagen werkdagen zijn. Infoblad E21 van de RVA telt zaterdag wel en zondag niet; dat is een richtlijn, geen wet. Een schorsing vanaf maandag 11 januari 2027 geeft woensdag 6 januari volgens E21 en dinsdag 5 januari van maandag tot vrijdag.',
+  'choices.economic.who': 'Je sociaal secretariaat, boekhouder of advocaat.',
+  'choices.economic.link': 'De pagina economische werkloosheid openen',
 };

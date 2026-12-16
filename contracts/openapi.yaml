@@ -6095,7 +6095,8 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for each worker-screen choice (workerExpenseReceipts and the five after it).
+        holds for each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
         content:
@@ -6124,6 +6125,12 @@ paths:
                 workerTrips: { type: boolean }
                 workerMaterials: { type: boolean }
                 workerSignature: { type: boolean }
+                economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
+                economicNoticeAdvice:
+                  {
+                    type: [string, 'null'],
+                    enum: [social-secretariat, accountant, lawyer, other, null],
+                  }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -8935,6 +8942,8 @@ components:
           workerTrips,
           workerMaterials,
           workerSignature,
+          economicNoticeCount,
+          economicNoticeAdvice,
           changes,
           version,
         ]
@@ -8969,6 +8978,18 @@ components:
         workerTrips: { type: boolean, description: Drivers record trips on the phone. }
         workerMaterials: { type: boolean, description: Workers book material on work orders. }
         workerSignature: { type: boolean, description: The customer signs on the worker's phone. }
+        economicNoticeCount:
+          type: [string, 'null']
+          enum: [rva-e21, weekdays, null]
+          description: >-
+            Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
+            suspension in PC 124 (ADR 0064 amendment): Monday to Saturday as the RVA's leaflet E21 counts, or Monday to
+            Friday. Null (the default) is unknown: no legal instrument defines the working day, so the page shows both
+            counts. The company's own, unvalidated value; it changes advice only.
+        economicNoticeAdvice:
+          type: [string, 'null']
+          enum: [social-secretariat, accountant, lawyer, other, null]
+          description: On whose advice the count was chosen, as a kind of adviser; null when not given or no count.
         changes:
           type: object
           required:
@@ -8979,6 +9000,7 @@ components:
               invoiceArchive,
               workerInvoiceFields,
               workerScreens,
+              economicNotice,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -8987,6 +9009,7 @@ components:
             invoiceArchive: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            economicNotice: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object
