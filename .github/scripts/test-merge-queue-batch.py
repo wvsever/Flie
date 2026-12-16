@@ -379,6 +379,53 @@ class SpeculativeTrainTests(unittest.TestCase):
         self.assertEqual(candidates.call_count, 1)
         self.assertFalse(any(c.args[:2] == ("POST", "/pulls") for c in self.q.api.call_args_list))
 
+    @patch.object(batch, "group_ci")
+    def test_source_ci_starts_only_newest_held_run_and_never_retries_red(self, ci):
+        src = self.sources[0]
+        self.q.ci_state.return_value = "held"
+        self.q.relevant_runs = lambda runs, sha, ref: runs
+        self.q.ci_runs.return_value = [
+            {"id": 11, "created_at": "2026-12-16T04:30:00Z", "event": "pull_request",
+             "conclusion": "action_required"},
+            {"id": 12, "created_at": "2026-12-16T04:31:00Z", "event": "pull_request",
+             "conclusion": "action_required"},
+        ]
+        original = self.q.api.side_effect
+        self.q.api.side_effect = lambda method, path, body=None: (
+            {} if (method, path) == ("POST", "/actions/runs/12/approve")
+            else original(method, path, body))
+        self.assertTrue(batch.speculative_source_ci(self.q, src))
+        self.q.api.assert_any_call("POST", "/actions/runs/12/approve")
+        self.assertFalse(any(c.args[:2] == ("POST", "/actions/runs/11/approve")
+                             for c in self.q.api.call_args_list))
+        for state in ("pending", "success", "failed"):
+            self.q.ci_state.return_value = state
+            self.assertFalse(batch.speculative_source_ci(self.q, src))
+        ci.assert_not_called()
+
+    @patch.object(batch, "group_ci")
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "expected_tree")
+    @patch.object(batch, "speculative_candidates")
+    def test_changed_source_before_persist_never_starts_ci(self, candidates, expected, eligible, ci):
+        expected.return_value = self.root
+        candidates.return_value = (self.data, self.sources, [{"path": "docs/x.md"}])
+        self.sources[0]["head"]["sha"] = OLD
+        batch.prepare_speculation(self.q, self.active, self.sources, "owner", 4)
+        self.assertEqual(self.refs, {})
+        ci.assert_not_called()
+
+    @patch.object(batch, "member_changes")
+    def test_predicts_ordered_successor_using_existing_limits(self, changes):
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [
+            {"path": f"docs/{pr['number']}.md", "mode": "100644", "type": "blob", "sha": A}]
+        prepared = batch.speculative_candidates(self.q, self.sources, "owner",
+                                                 self.predecessor, self.predicted, 4)
+        self.assertEqual(prepared[0], self.data)
+        self.assertEqual([x["path"] for x in prepared[2]], ["docs/3.md", "docs/4.md"])
+        self.assertTrue(all(c.args[3] == self.predicted and c.kwargs["preparing"]
+                            for c in changes.call_args_list))
+
     def test_successful_prediction_requires_exact_predecessor_and_tree(self):
         data = self.merged()
         self.assertTrue(batch.equivalent_speculation(self.q, data, self.tree))

@@ -709,6 +709,27 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
             selected, coalesce_changes(q, predecessor_head, changes, cache))
 
 
+def speculative_source_ci(q, source):
+    """Start at most one run for the exact source head; never retry red CI."""
+    sha, ref = source["head"]["sha"], source["head"]["ref"]
+    runs = q.ci_runs(sha)
+    state = q.ci_state(runs, sha, ref)
+    if state == "missing":
+        # Reuse the normal bounded dispatch/visibility path. It reads the live
+        # run list again before dispatching and never cancels an existing run.
+        group_ci(q, source, "ci.yml")
+        return True
+    if state != "held":
+        return False
+    pull = max((run for run in q.relevant_runs(runs, sha, ref)
+                if run["event"] == "pull_request"),
+               key=lambda run: (run["created_at"], run["id"]), default=None)
+    if pull is None or pull.get("conclusion") != "action_required":
+        return False
+    q.api("POST", f"/actions/runs/{pull['id']}/approve")
+    return True
+
+
 def prepare_speculation(q, active, listed, owner, size):
     """Prepare a predicted successor while the current group waits for CI.
 
@@ -758,7 +779,8 @@ def prepare_speculation(q, active, listed, owner, size):
              f"{len(sources)} source heads, predicted tree {tree[:12]}")
     started = 0
     for source in sources:
-        if started >= SPEC_CI_STARTS or q.main_sha() != predecessor["base"]:
+        if (started >= SPEC_CI_STARTS or q.main_sha() != predecessor["base"]
+                or rules_digest(q) != rules):
             break
         fresh = q.api("GET", f"/pulls/{source['number']}")
         sha, ref = source["head"]["sha"], source["head"]["ref"]
@@ -767,10 +789,8 @@ def prepare_speculation(q, active, listed, owner, size):
                 or q.unresolved_threads(fresh["number"])
                 or not q.owner_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{fresh['number']}/reviews")))):
             continue
-        state = q.ci_state(q.ci_runs(sha), sha, ref)
-        if state in ("held", "missing"):
+        if speculative_source_ci(q, fresh):
             started += 1
-            group_ci(q, fresh, "ci.yml")
     q.notice(f"Speculative source CI starts: {started}; no speculative combined CI or Factory sync")
 
 
@@ -800,7 +820,7 @@ def equivalent_speculation(q, data, exact_tree):
                 and prior.get("merge_commit_sha") == data["base"]
                 and prior["head"]["sha"] == parents[1] and parse(prior)["base"] == parents[0]
                 and tree_of(q, parents[1], {}) == record["baseTree"])
-    except (Ineligible, urllib.error.HTTPError, KeyError, TypeError):
+    except Exception:  # noqa: BLE001 - optional equivalence lookup cannot hold ordinary admission
         return False
 
 
