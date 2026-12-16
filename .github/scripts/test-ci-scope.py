@@ -60,8 +60,21 @@ class ScopeTests(unittest.TestCase):
         mode, manifest = scope.format_manifest("legal", changed)
         self.assertEqual(mode, "legal")
         self.assertEqual(json.loads(manifest), [report])
-        self.assertEqual(scope.format_manifest("legal", ["a" * 25000]), ("full", "[]"))
+        self.assertEqual(scope.format_manifest("legal", ["a" * 25000]), ("legal", "ALL"))
         self.assertEqual(scope.format_manifest("full", changed), ("full", "[]"))
+
+    def test_acquisition_manifests_and_timestamped_acceptance(self):
+        for path in ("docs/legal-acquisition-2026-12-16.json",
+                     "docs/legal-acquisition-retry-2026-12-16.json",
+                     "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16-0630z.json"):
+            self.assertEqual(scope.classify([path, "docs/texts-to-download.md"]), "legal")
+            self.assertEqual(scope.classify([path, "frontend/src/app/app.ts"]), "full")
+        for path in ("docs/legal-acquisition-schema.json", "docs/legal-acquisition-config.json",
+                     "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16-custom.json"):
+            self.assertEqual(scope.classify([path]), "full")
+        paths = [f"docs/legal-knowledge/review/assessments/qa-{i:064x}.json" for i in range(300)]
+        self.assertEqual(scope.classify(paths), "legal")
+        self.assertEqual(scope.format_manifest("legal", paths), ("legal", "ALL"))
 
     def test_lr7_assessment_records(self):
         # PR 374 ran all six browser shards for digest-bound assessment data.
@@ -116,6 +129,20 @@ class ScopeTests(unittest.TestCase):
                      "legal-sources/test.md", "docs/foo\nbar.md"):
             self.assertEqual(scope.classify(["README.md", path]), "full")
         self.assertEqual(scope.classify([]), "full")
+
+    def test_routing_diagnostic_names_full_paths_and_tested_base(self):
+        scope.ROUTING.clear()
+        raw = (b":100644 100644 abc def M\0docs/example.md\0"
+               b":100644 100644 abc def M\0frontend/app.ts\0")
+        with patch.object(scope, "git", return_value=raw):
+            self.assertEqual(scope.diff_mode("base"), "full")
+        data = scope.routing_diagnostic("full", "pull_request", "head", "[]")
+        self.assertEqual(data["reason"], "FULL_PATHS")
+        self.assertEqual(data["fullPaths"], ["frontend/app.ts"])
+        self.assertEqual(data["changedCount"], 2)
+        self.assertEqual(data["browserShardsSelected"], 6)
+        self.assertEqual(data["comparisonBase"], "base")
+        scope.ROUTING.clear()
 
     def test_raw_diff(self):
         event = {"pull_request": {"base": {"sha": "base"}, "head": {"sha": "head"}}}
@@ -273,6 +300,15 @@ class FormatterTests(unittest.TestCase):
             self.assertEqual(command.call_count, 1)
             with self.assertRaises(ValueError):
                 formatter.run(self.root, "[]", "b" * 40, command)
+
+    def test_large_legal_manifest_runs_full_format_on_verified_head(self):
+        with patch.object(subprocess, "run") as command:
+            command.return_value.stdout = self.head + "\n"
+            formatter.run(self.root, "ALL", self.head, command)
+            self.assertEqual(command.call_args_list[-1].args[0], ["npm", "run", "format:check"])
+            self.assertEqual(command.call_count, 3)
+            with self.assertRaises(ValueError):
+                formatter.run(self.root, "ALL", "b" * 40, command)
 
     def test_invalid_paths_fail(self):
         for manifest in ('null', '["../outside.json"]', '["missing.json"]',

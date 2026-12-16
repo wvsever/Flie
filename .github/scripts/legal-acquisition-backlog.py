@@ -262,6 +262,8 @@ def federal_budget(previous, day):
 def failure_state(previous, key, day):
     old = previous.get(key, {})
     if old.get("nextAttempt") and old["nextAttempt"] > day:
+        if old.get("outcome") == "DOWNLOADED_UNREVIEWED":
+            return "CANDIDATE_AWAITING_REVIEW"
         return "RETRY_DEFERRED"
     if old.get("permanent"):
         return "MANUAL_FAILURE_REVIEW"

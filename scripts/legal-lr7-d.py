@@ -80,6 +80,46 @@ def route(row, q):
     return "DEFER_UNVERIFIED_SECTOR_SCOPE"
 
 
+def audit_metrics(rows):
+    """Report observations, not independent legal acceptance or dispatch authority."""
+    def aggregate(group):
+        improved = [r for r in group if r["currentRevisionChangeKinds"]]
+        complete = [r for r in group if r["currentAssessments"] and not
+                    (r["missingDimensions"] or r["unknownDimensions"] or r["conflicts"])]
+        dates = collections.Counter()
+        for r in improved:
+            dates.update({h["completedAt"][:10] for h in r["publishedHistory"]
+                          if h["phase"] == "IMPROVEMENT"
+                          and h.get("item", {}).get("outputSha256") == r["propositionDigest"]
+                          and h.get("item", {}).get("inputSha256") != r["propositionDigest"]})
+        return {
+            "population": len(group),
+            "currentlyRejected": sum(r["currentlyRejected"] for r in group),
+            "historicalAssessmentCoverage": sum(bool(r["assessmentHistory"]) for r in group),
+            "historicalAssessmentCoverageOfRejected": sum(
+                bool(r["assessmentHistory"]) and r["currentlyRejected"] for r in group),
+            "currentAssessmentCoverage": sum(bool(r["currentAssessments"]) for r in group),
+            "completeCurrentDimensionCoverage": len(complete),
+            "incompleteOrAbsentCurrentDimensionCoverage": len(group) - len(complete),
+            "currentConflicts": sum(bool(r["conflicts"]) for r in group),
+            "currentRevisionImproved": len(improved),
+            "improvedWithoutCurrentDigestFinalReview": sum(
+                not r["currentDigestFinalReviewResults"] for r in improved),
+            "improvedWithCurrentDigestFinalReview": sum(
+                bool(r["currentDigestFinalReviewResults"]) for r in improved),
+            "improvedWithExistingGateReady": sum(r["readinessVerifiedByExistingGate"] for r in improved),
+            "improvementCompletionDateObservations": dict(sorted(dates.items())),
+        }
+
+    return {"total": aggregate(rows),
+            "byPriority": {p: aggregate([r for r in rows if r["priority"] == p]) for p in PRIORITIES},
+            "formalLR7Acceptance": "NOT_ATTESTED",
+            "liveClaimEligibility": "NOT_EVALUATED",
+            "notice": ("Counts of matching published current-revision records, not all historical "
+                       "improvements, merge dates or verified LR7-D attribution. A final-review result "
+                       "or existing-gate pass does not establish formal LR7 acceptance.")}
+
+
 def reconcile(inventory, projection, cohort, history, read_record):
     report = lr7c.reconcile(inventory, projection, cohort, read_record=read_record, priorities=PRIORITIES)
     inv = lr7c.index(inventory["records"])
@@ -162,6 +202,7 @@ def reconcile(inventory, projection, cohort, history, read_record):
     report["routing"] = [{"route": k, "propositionIds": sorted(v)} for k,v in sorted(actions.items())]
     # Remove LR7-C's broad suggestion list; only this report's restricted routing is offered.
     report.pop("candidateRemediationPackages")
+    s["auditMetrics"] = audit_metrics(report["records"])
     report["completion"] = "NOT_ATTESTED"
     return report
 
@@ -178,6 +219,13 @@ def markdown(report):
              f"- Stale assessments: {s['staleAssessments']}", "", "## Routing (not claims)", "",
              "| Route | Count |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in s["routes"].items()]
+    if "auditMetrics" in s:
+        lines += ["", "## Audit metrics (observations, not formal acceptance)", "",
+                  "| Priority | Rejected | Historical coverage (rejected) | Current coverage | Complete current dimensions | Improved | Awaiting final review | Existing gate ready (improved) |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for p, m in s["auditMetrics"]["byPriority"].items():
+            lines.append(f"| {p} | {m['currentlyRejected']} | {m['historicalAssessmentCoverageOfRejected']} | {m['currentAssessmentCoverage']} | {m['completeCurrentDimensionCoverage']} | {m['currentRevisionImproved']} | {m['improvedWithoutCurrentDigestFinalReview']} | {m['improvedWithExistingGateReady']} |")
+        lines += ["", s["auditMetrics"]["notice"]]
     if "sameSnapshotDateFilterComparison" in s:
         lines += ["", "## Same-snapshot temporal selection comparison (diagnostic only)", "",
                   "| Cohort | Population | Legacy exact-date coverage | Current coverage | Existing gate ready |",
