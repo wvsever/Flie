@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c961c5990e047907d6c0160a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-c961-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:05Z",
+  "completedAt": "2026-12-16T00:17:52Z",
+  "assigned": [
+    "lk-0a883273-37d9-490a-a30a-62a41e58c923",
+    "lk-0b282307-282f-4da5-b428-b11ae03f133b",
+    "lk-19a836b6-8b96-45d8-af0e-eb11ee0b91c7",
+    "lk-1a8955ac-5ba5-4e6b-b3b2-d00046b7a288",
+    "lk-25769ff8-76f7-45fd-9077-567a0a36c191",
+    "lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4",
+    "lk-41f0b5ca-dc34-4f7d-8d1b-9594722497ff",
+    "lk-4b71406f-a559-411c-ab40-e11efdfc1626",
+    "lk-545ae02c-d685-4fcb-b13c-8eb39eb0ab51",
+    "lk-b8c59b20-7de7-41e8-b508-db17001361f0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a883273-37d9-490a-a30a-62a41e58c923",
+      "inputSha256": "19fd9b00da9fb9681046a1c10820410b4c623e7ab55eb6e4571269bc59751895",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 32(3) (adherence to an approved code of conduct or certification as an element to demonstrate compliance) is a means of demonstration, not a condition of the obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the art. 32(3) statement to limitations or a note on demonstrating compliance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae2aeb2f8358322e056d7f10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "19fd9b00da9fb9681046a1c10820410b4c623e7ab55eb6e4571269bc59751895",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Art. 32(1)-(3) read in full with art. 32(4) and art. 33; one security obligation with illustrative measures, correctly stated. Art. 32(4) rightly left to a separate record."
+    },
+    {
+      "propositionId": "lk-0b282307-282f-4da5-b428-b11ae03f133b",
+      "inputSha256": "1301aa671fc12230fb9dba5dac1fb21e5b277c2c54af3e0008140ebc538e966f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles all six art. 5(1) principles (lawfulness/fairness/transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality) and the art. 5(2) accountability duty. Each is a separately enforceable requirement with its own exceptions (the art. 89(1) carve-outs attach only to (b) and (e)) and no justification for a non-split is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e11", "e12"],
+          "proposedCorrection": "Split into one record per principle (at least purpose limitation with its art. 89(1) carve-out, storage limitation with its carve-out, minimisation, accuracy, integrity/confidentiality, lawfulness/fairness/transparency) plus accountability (art. 5(2)), or keep this record as an explicitly labelled overview that links them.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The accuracy principle omits the second limb of art. 5(1)(d): every reasonable step must be taken to erase or rectify inaccurate data without delay.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the erase-or-rectify-without-delay limb with a quote from art. 5(1)(d)."
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Recital 39 statements are placed in conditions; recitals are interpretive aids and not prerequisites of the art. 5 duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Move the recital 39 text to limitations as interpretive context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13511f16c1a960ef7b5fef77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-228b43cb954c8193860f462e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7cda433e75185e5ca8c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0b074f7a3a3e81739f7cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feaed264473c5c6439e71334",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b5d18ab59c4fdd4354edd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1301aa671fc12230fb9dba5dac1fb21e5b277c2c54af3e0008140ebc538e966f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 5; the defect is granularity."
+    },
+    {
+      "propositionId": "lk-19a836b6-8b96-45d8-af0e-eb11ee0b91c7",
+      "inputSha256": "1ca8a64cf55a87ca99d45458db9da31a108f9a127127de4631fb6c089771a5bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The important-public-interest derogation (art. 49(1)(d)) is only available where that interest is recognised in EU or member-state law applicable to the controller (art. 49(4)); the record lists it without that condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the art. 49(4) recognition requirement as a condition of derogation (d)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5bf80501ed258bb3a5b56ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9fa3bd9d1048ff06e19e12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-401360cd8502a29fefb25156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f40b67a36eb483780b41f886",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ca8a64cf55a87ca99d45458db9da31a108f9a127127de4631fb6c089771a5bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Art. 49(1)-(6) read; derogations, last-resort transfer and documentation in the art. 30 record correctly stated; arts. 44-46 and adequacy decisions correctly bounded as unread."
+    },
+    {
+      "propositionId": "lk-1a8955ac-5ba5-4e6b-b3b2-d00046b7a288",
+      "inputSha256": "22b086c942453b695530181a2241df3f0804f4c6e0f1f4fa568f8ef76c75ee1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Recital 64 is placed in conditions; it is an interpretive aid, not a condition of art. 11.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move recital 64 to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f2240b8152a5e63d28971b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5348d796a151a33d4e8b3b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-685ea66d115c4026ccf20561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605adfcbd6f6729041ffc637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "22b086c942453b695530181a2241df3f0804f4c6e0f1f4fa568f8ef76c75ee1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Art. 11(1)-(2) correctly stated, including the 15-20 carve-out and its re-identification exception."
+    },
+    {
+      "propositionId": "lk-25769ff8-76f7-45fd-9077-567a0a36c191",
+      "inputSha256": "7b2b171a6348c1c1755b2edf481cea48af05449734e36b0fb0d5cd69ab7f488a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b92227810ee17702c9d9d9c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974ddbe718a738e1aba65024",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-831e9a3e36574444e45b880f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b2b171a6348c1c1755b2edf481cea48af05449734e36b0fb0d5cd69ab7f488a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Art. 19 correctly stated: notification of recipients for arts. 16, 17(1) and 18, impossibility/disproportionate-effort exception and information on request."
+    },
+    {
+      "propositionId": "lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4",
+      "inputSha256": "98b0b619b668a542c7495e9b5e506d45ee4095c0c4a69ae89ba9b16aef051f05",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 35(10) exception is stated with the open caveat \"unless member states decide otherwise\", but Belgium has so decided: art. 23 of the archived Act of 30 July 2018 (privacy-act-2018, Title 1, Chapter IV, Section 1, general provision) provides that, in execution of art. 35.10 GDPR, a specific DPIA is carried out before the processing activity even if a general DPIA was already done when the legal basis was adopted. The limitation says that act was not read, although it is archived. For a Belgian controller the exception as written is misleading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Cite privacy-act-2018 art. 23 and state that for controllers subject to Belgian law a specific DPIA is still required before processing based on art. 6(1)(c) or (e), so the art. 35(10) exemption does not relieve them; remove or correct the limitation that the Belgian act was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 35(5) (authority list of processing for which no DPIA is required) and art. 35(8) (approved codes of conduct taken into account) are not mentioned; art. 35(11) review is conditional (\"indien nodig\"), while the action states it unconditionally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Mention art. 35(5) and (8) and phrase the review as \"where necessary, at least when the risk changes\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b152b696e2d6fae2ea671dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e36b8bc3e1c39037e415844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a714daf242e10b5f34ad99a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "98b0b619b668a542c7495e9b5e506d45ee4095c0c4a69ae89ba9b16aef051f05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Art. 35 read in full with art. 36; Belgian implementing act art. 23 changes the art. 35(10) exception."
+    },
+    {
+      "propositionId": "lk-41f0b5ca-dc34-4f7d-8d1b-9594722497ff",
+      "inputSha256": "d8408e6f7a5d4d516219519033e9eacb23156786e7beccc784d6b9b60ebcd790",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d256b71d7b69a218eed64883",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d3006571ae3933897a56368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4e8e5f0dc60acd06cca0e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d8408e6f7a5d4d516219519033e9eacb23156786e7beccc784d6b9b60ebcd790",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Art. 26(1)-(3) correctly stated; the main-contractor example is properly bounded as fact-dependent."
+    },
+    {
+      "propositionId": "lk-4b71406f-a559-411c-ab40-e11efdfc1626",
+      "inputSha256": "eaf0f5a40493944be1e2e0d40e4a42fbeafdde8af0f73a6280820faa22dff231",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Besides the one-month deadline the record carries the form, free-of-charge, fee/refusal and identity-verification rules of art. 12(1), (5) and (6); acceptable as the modalities of one response to one request, but the free-of-charge and identity rules could be separate records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e9", "e13", "e14"],
+          "proposedCorrection": "Optionally split the art. 12(5) fee/refusal rule and the art. 12(6) identity rule into their own records and link them."
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Recital 59 is placed in conditions; it is interpretive, not a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move recital 59 to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5348d796a151a33d4e8b3b57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ece6a8190f5e740abea91e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b5d18ab59c4fdd4354edd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685ea66d115c4026ccf20561",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "eaf0f5a40493944be1e2e0d40e4a42fbeafdde8af0f73a6280820faa22dff231",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Art. 12(3)-(6) deadlines, extension, refusal notice and fee rules match the text."
+    },
+    {
+      "propositionId": "lk-545ae02c-d685-4fcb-b13c-8eb39eb0ab51",
+      "inputSha256": "aa8e48304ecc37348bd611b4016a318f18429fb5fef67ccab63e2a060790dbb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa7cda433e75185e5ca8c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b600878d9da485606fb7400",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce6d20ddd6225878b309727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feaed264473c5c6439e71334",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b5d18ab59c4fdd4354edd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "aa8e48304ecc37348bd611b4016a318f18429fb5fef67ccab63e2a060790dbb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly to a Belgian construction company processing its workers' personal data in Flie as controller; the archived OJ text of art. 99 gives application from 25 May 2018.",
+        "blind": true
+      },
+      "notes": "Art. 6(4) compatibility test correctly stated with its trigger (no consent or art. 23(1) law); recital 50 labelled as interpretive."
+    },
+    {
+      "propositionId": "lk-b8c59b20-7de7-41e8-b508-db17001361f0",
+      "inputSha256": "b0fb80924a0ee45c90375a646601b9524d407ee4f838cc2236eac4ec9d2cf9bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, action and timing state the Flemish government web page (INSTRUCTION, guidance) as the rule: \"retained up to five years after the project\", \"only the listed documents may be requested\". The binding text, foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST, par. 1 (as inserted by the decree of 27 October 2023, art. 6), provides that the personal data are kept for the necessary period with a maximum of ten years after the end of the subcontractor's engagement and makes the contractor, intermediate contractor and direct subcontractor controllers. The five-year figure is found in no archived binding text, and the limitation itself says so, yet the title asserts it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Restate the record from the binding art. 12/4, par. 1 text (retention for the necessary period, at most ten years after the end of the subcontractor's engagement; each party a controller), and present the page's five years after the project / after the cooperation only as government guidance in limitations, not in the title or timing.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The limitation says passing documents one level up the chain is not addressed in the archived texts read. Art. 12/4_VLAAMS_GEWEST, par. 1, third paragraph (in force version, DVR 2023-10-27/17 art. 6) does address it: to meet the due-diligence condition the contractor and intermediate contractor have their direct subcontractor bring (aanbrengen) identification and contact data and the personal, residence and employment data of its foreign workers and foreign self-employed persons; the Flemish Government sets the concrete data. The record should rest on this provision rather than on the page alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST, par. 1, third and fourth paragraphs as the legal basis for the direct subcontractor supplying data to the next level, and correct the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "The record is typed as an obligation, but the core statement is a permission (\"may pass copies\") and the due-diligence data collection is a condition for escaping chain liability, not a free-standing duty: the same page says complying with the duty of care is not mandatory but strongly recommended (p-8048b88b1fe9b1be568ec636). The informing-the-data-subject element is a recommendation. Mixing permission, recommendation and duty in one obligation misstates modality.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Type the transfer as a permission/condition of the art. 12/4 defence; keep purpose limitation and security as obligations only to the extent a binding text (GDPR art. 5, art. 12/4) states them; mark the contractual-information advice as guidance.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "One record combines a transfer permission, a purpose-limitation rule, a data-minimisation rule, a security rule, a recommendation and a retention period, with different sources and legal force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) supply of due-diligence data up one level (art. 12/4, par. 1) and (b) retention (art. 12/4, par. 1, last paragraph, maximum ten years), with the page's purpose, security and five-year statements as guidance limitations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The page and art. 12/4 concern data of foreign workers and foreign self-employed persons of the direct subcontractor, for activities in the Flemish Region; the actor and action omit the foreign-worker limit. The principal (opdrachtgever) appears in the page, but in the archived law only in the future-law version of art. 12/4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor/action to data of foreign workers and foreign self-employed persons, and mark the principal as covered only from the commencement of the future version."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4b7b768a69b020611a49cec",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-603b19c18196140366423fde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cc85a142dc2cda742bf772e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78fbcd76e7e7ca52d4a9e20e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending art. 12/4 (not archived; known only from Justel annotation)"
+      ],
+      "attestation": {
+        "propositionSha256": "b0fb80924a0ee45c90375a646601b9524d407ee4f838cc2236eac4ec9d2cf9bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian and foreign construction firms in contracting chains for activities in the Flemish Region under foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST; the retention figure in the record comes from guidance.",
+        "blind": true
+      },
+      "notes": "Binding art. 12/4_VLAAMS_GEWEST read in the current and future-law versions; guidance page drives the record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}
