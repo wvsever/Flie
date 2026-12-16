@@ -40,6 +40,7 @@ jobs:
       mode: ${{ steps.scope.outputs.mode }}
       format_paths: ${{ steps.scope.outputs.format_paths }}
       format_head: ${{ steps.scope.outputs.format_head }}
+      tested_head: ${{ steps.scope.outputs.tested_head }}
     steps:
       # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
       # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
@@ -131,7 +132,7 @@ jobs:
 
   static:
     needs: scope
-    if: needs.scope.outputs.mode == 'full'
+    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal-tooling'
     name: Static and repository checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -142,6 +143,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ needs.scope.outputs.tested_head }}
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -202,6 +204,19 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -243,6 +258,19 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -302,6 +330,19 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -368,6 +409,14 @@ jobs:
             !/scripts/legalfactory/
             !/scripts/legal-*.py
             !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -452,6 +501,19 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -482,7 +544,7 @@ jobs:
 
   legal_index:
     needs: scope
-    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal'
+    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal' || needs.scope.outputs.mode == 'legal-tooling'
     name: Legal knowledge index
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -495,6 +557,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1 # the history guard runs in scope
+          ref: ${{ needs.scope.outputs.tested_head }}
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -599,6 +662,17 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
+      - name: Legal tooling and acquisition regressions
+        if: needs.scope.outputs.mode == 'legal-tooling'
+        run: |
+          set -euo pipefail
+          for script in scripts/test-legal-factory-policy.py scripts/test-legal-lr7-c.py scripts/test-legal-lr7-d.py scripts/test-legal-lr7-source-blockers.py scripts/test-legal-quality.py scripts/test-legal-rejection-inventory.py scripts/test-legal-source-coverage.py .github/scripts/test-acquire-legal-sources-language.py .github/scripts/test-legal-acquisition-backlog.py; do
+            python3 "$script"
+          done
+          if [[ -f .github/scripts/test-import-reviewed-legal-sources.py ]]; then
+            python3 .github/scripts/test-import-reviewed-legal-sources.py
+          fi
+
       - name: Look up trusted archive validation receipt
         id: archive_reuse
         env:
@@ -682,7 +756,7 @@ jobs:
           set -euo pipefail
           [[ "$SCOPE_RESULT" == success ]] || exit 1
           case "$MODE" in
-            full|legal|markdown) ;;
+            full|legal|legal-tooling|markdown) ;;
             *) echo "Invalid CI scope: $MODE"; exit 1 ;;
           esac
           failed=0
@@ -694,7 +768,7 @@ jobs:
             result_var="${job}_RESULT"
             result="${!result_var}"
             expected=skipped
-            if [[ "$MODE" == full || ( "$MODE" == legal && "$job" == LEGAL_INDEX ) ]]; then
+            if [[ "$MODE" == full || ( "$MODE" == legal && "$job" == LEGAL_INDEX ) || ( "$MODE" == legal-tooling && ( "$job" == STATIC || "$job" == LEGAL_INDEX ) ) ]]; then
               expected=success
             fi
             printf '%s: %s (expected %s)\n' "$job" "$result" "$expected"

@@ -59,8 +59,10 @@ _recovery_spec.loader.exec_module(_recovery)
 # Admission estimates are integer seconds, not CI results or semantic proofs.
 # The shared setup is charged once; marginal work and tree construction are
 # charged for every member, including repeated shared-path writes.
-WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "full": 600}
-WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "full": 2200}
+# Legal tooling retains static checks and legal regressions but has no
+# application/browser jobs. Keep its budget conservative until sampled.
+WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "full": 600}
+WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "full": 2200}
 
 
 def nonnegative_int(value):
@@ -87,7 +89,7 @@ def observed_ci_seconds(runs, head):
 
 def workload_profile(pr, changes, runs=()):
     paths = [change["path"] for change in changes]
-    mode = _scope.classify(paths)
+    mode = _scope.classify_ci(paths)
     # Oversized legal manifests require full formatting, not full application CI.
     propositions = sum(bool(_scope.PROPOSITION.fullmatch(path)) for path in paths)
     records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path)) for path in paths)
@@ -109,7 +111,9 @@ def workload_profile(pr, changes, runs=()):
         # Keep positive, monotonic marginal costs and the hard file limit.
         marginal = (8 + (tree + 3) // 4 + propositions + records
                     + (evidence_proxy + 9) // 10 + archive * 12 + (lines + 499) // 500)
-    if mode == "full":
+    if mode == "legal-tooling":
+        marginal += 45 + 8 * code + (lines + 49) // 50
+    elif mode == "full":
         marginal += 90 + 12 * code + (lines + 9) // 10
     return {"paths": paths, "mode": mode, "marginal": marginal,
             "observed": observed_ci_seconds(runs, pr["head"]["sha"])}
@@ -135,7 +139,7 @@ def workload_capacity(q):
 
 def workload_estimate(profiles):
     paths = [path for profile in profiles for path in profile["paths"]]
-    mode = _scope.classify(paths)
+    mode = _scope.classify_ci(paths)
     _, manifest = _scope.format_manifest(mode, paths)
     # Same-directory writes and shared paths add a conflict/rework proxy.
     # Exact overlap validation remains mandatory and independent of this estimate.
@@ -319,12 +323,25 @@ def within_file_budget(count, total, added, hard_limit=None):
     return total + added <= (MAX_FILES if hard_limit is None else hard_limit) and (count < 2 or total + added <= SOFT_FILES)
 
 
+# Explicitly reviewed acquisition data processing modules; no executors,
+# workflow changes, acquisition entrypoints or changes to the legal corpus.
+ACQUISITION_BATCH_CODE = {
+    ".github/scripts/legal-acquisition-attempts.py",
+    ".github/scripts/legal-acquisition-backlog.py",
+    ".github/scripts/legal-acquisition-review-queue.py",
+    ".github/scripts/test-legal-acquisition-backlog.py",
+    ".github/scripts/test-acquire-legal-sources-language.py",
+}
+
+
 def factory_code(path):
-    # Only ordinary Python modules and their colocated regression tests.
-    # Never admit queue, workflow, dependency, runner, or remote entrypoint changes.
-    return (re.fullmatch(r"scripts/legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.py", path)
-            and not re.search(r"(?:^|/)(?:remote|cli|__main__|__init__|config|policy|validate|validation)(?:/|\.py$)", path)
-            or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
+    # Ordinary Python modules and regression tests must be in the proven
+    # legal-tooling CI closure. Continue excluding policy and entrypoints.
+    return _scope.legal_tooling_path(path) and bool(
+        path in ACQUISITION_BATCH_CODE
+        or re.fullmatch(r"scripts/legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.py", path)
+        and not re.search(r"(?:^|/)(?:remote|cli|__main__|__init__|config|policy|guard|validate|validation)(?:/|\.py$)", path)
+        or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
 
 
 def application_code(path):
@@ -342,10 +359,14 @@ def supported_paths(names):
     # Do not combine implementation/test changes with legal proposition or
     # assessment/policy records; the same trusted implementation must validate
     # legal data. Documentation can accompany code.
-    executable = any(application_code(path) or factory_code(path) for path in names)
+    application = any(application_code(path) for path in names)
+    tooling = any(factory_code(path) for path in names)
     legal_records = any(_scope.classify([path]) == "legal" and not path.endswith(".md")
                         for path in names)
-    return not (executable and legal_records)
+    # Independent tooling changes can share one legal-tooling validation,
+    # never change the validator together with the records it validates.
+    # Do not combine application changes with tooling either.
+    return not ((application or tooling) and legal_records or application and tooling)
 
 def batch_diagnostic(q, event, **details):
     q.notice("Queue batch diagnostic v1: " + json.dumps(dict(event=event, **details),
