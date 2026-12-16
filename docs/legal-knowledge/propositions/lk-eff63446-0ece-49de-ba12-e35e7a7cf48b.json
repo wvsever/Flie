@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-eff63446-0ece-49de-ba12-e35e7a7cf48b",
   "kind": "financial",
   "title": "Level-2 sanction for operating without the required KBO registration or with an unregistered establishment unit, knowingly false KBO requests and breaches of the company information duties of arts. III.74-III.77 and III.81; level 3 for continuing after refusal or deletion (Code of Economic Law arts. XV.77 and XV.78)",
@@ -174,7 +174,8 @@
     "Fine amounts are those of art. XV.70 as archived; the statutory surcharge multiplier (opdeciemen) that applies to criminal fines is not stated in the text and was not checked. Whether an administrative fine or settlement (arts. XV.60/1 ff., XV.61) is used instead was not researched.",
     "Points 4° to 6° of art. XV.77 (decisions under art. III.30, obstruction of rights under art. III.32, late modification under art. III.51) are not detailed here.",
     "For Flie: worksite or depot data might reveal establishment units; Flie does not check KBO registration and should not claim to. This is an interpretation.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into lk-aaf46c7f-2408-48af-8de0-a0e24f39813d (art. XV.77, level 2) and lk-77c6bebf-408a-40f9-b172-16d5a54fe615 (art. XV.78, level 3) after two blind Opus initial reviews (run-lr5-opus-w10-293f-a and -b, package lp-293f638e940b6c3fb7033550) found that this record joined two penalty articles and that its fine ranges omit the Criminal Code art. 78 reading (level 1, amounts multiplied by 8) for facts from 1 September 2026; the successors state that reading. This record keeps its text and history and should not be used on its own."
   ],
   "secondOpinions": [
     {
@@ -184,14 +185,13 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "88d40f1e8970eade83209ee5b2084b91e2010a17ead39d77c90befd3b87c68b6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. XV.77, XV.78, III.74, III.77 and XV.70 in full; points 1° to 3° and 7°, level 3 for art. XV.78, 1°, and the fine ranges match. It applies to a company that must register itself and its establishment units in the KBO."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the separate offences of arts. XV.77 (level 2) and XV.78 (level 3) and stating the fines without the Criminal Code art. 78 reading; two blind Opus initial reviews (run-lr5-opus-w10-293f-a and -b, 16 December 2026) found them separate. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-aaf46c7f-2408-48af-8de0-a0e24f39813d",
+      "lk-77c6bebf-408a-40f9-b172-16d5a54fe615"
+    ]
   }
 }

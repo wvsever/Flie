@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b178f6e3a90d95c2e3667d5b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-017c1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e4b5dbbcb630a52ccff241f26670eba996378a52",
+  "startedAt": "2026-12-16T03:52:24Z",
+  "completedAt": "2026-12-16T03:58:17Z",
+  "assigned": [
+    "lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53",
+    "lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53",
+      "inputSha256": "b11a9e8bf85373a3e8bd0eb5f98a0d31f65a231bd52e77df96a78903e51af0b5",
+      "outputSha256": "13011a0add3d36415e8c1edd2326872d77fb2bdcbbfdc723912070fba94984a2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "(reviewer run-lr5-opus-w10-017c1-fa f1) The record still bundles independently amendable rules with different triggers and actors: the provisional acceptance report within fifteen days of completion or of the contractor's request (§ 2), the start and one-year default length of the guarantee period (§ 2), the final acceptance report within the fifteen days before the guarantee period ends and the post-refusal acceptance (§ 3), and the seven-day summons and bad-weather rule for inspections (§ 4); no justified non-split is explained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "SPLIT into at least: provisional acceptance timing (§ 2 first and second paragraphs, with the completion and site-clearing condition of § 4), guarantee period start and default length (§ 2 last paragraph), final acceptance timing (§ 3), and the summons and weather rules for acceptance inspections (§ 4), keeping this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 92 §§ 2-4 (p-9cdc9dec807032cd80a633e6): split into five successors, one rule each: provisional acceptance report within fifteen days with the contractor's notice and the § 4 completion definition; guarantee period start and one-year default; final acceptance and post-refusal acceptance; presence or seven-day summons; bad-weather extension (EXCEPTION_TO the provisional and final records). Each successor carries the scope (arts. 5, 6), the art. 9 § 4 derogation rule with its financing-design-execution carve-out, and the amendment and transition position.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "e7",
+            "e8",
+            "e9",
+            "p-9cdc9dec807032cd80a633e6",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "(reviewer run-lr5-opus-w10-017c1-fb f1) The record bundles several independently amendable rules with different triggers and actors from art. 92 §§ 2-4: the provisional-acceptance report deadline (triggered by the set completion date or the contractor's notice), the contractor's notice-and-request duty for earlier/later completion, the start and one-year default length of the guarantee period, the final-acceptance deadline and the post-refusal procedure, the seven-day summons, the bad-weather extension and the definition of completion. No justification for keeping them together is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Retain as SPLIT and create successors at least for (a) provisional acceptance report within fifteen days (with the contractor's notice/request and the bad-weather rule), (b) guarantee period start and one-year default, (c) final acceptance or refusal and the post-refusal fifteen-day acceptance, and (d) presence/seven-day summons with the completion definition, each with the existing scope, derogation and transition limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 92 §§ 2-4 (p-9cdc9dec807032cd80a633e6): split into five successors, one rule each: provisional acceptance report within fifteen days with the contractor's notice and the § 4 completion definition; guarantee period start and one-year default; final acceptance and post-refusal acceptance; presence or seven-day summons; bad-weather extension (EXCEPTION_TO the provisional and final records). Each successor carries the scope (arts. 5, 6), the art. 9 § 4 derogation rule with its financing-design-execution carve-out, and the amendment and transition position.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "e7",
+            "e8",
+            "e9",
+            "p-9cdc9dec807032cd80a633e6",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of 22 May 2014 and 22 June 2017 (transitional provisions; not archived)"
+      ],
+      "successorIds": [
+        "lk-0f8744dc-b678-4289-b11b-e8234519240f",
+        "lk-5d5c8d71-2ec2-40de-baec-386ee4332f34",
+        "lk-2ffbee90-16b1-4e18-a033-6a3d95b63b9a",
+        "lk-904f5307-970e-4c49-b906-82299bad5f32",
+        "lk-ba2f1aa2-346b-4380-a6e3-4cfd2729be5f"
+      ],
+      "notes": "Split; successors and their digests: lk-0f8744dc-b678-4289-b11b-e8234519240f 736a74c68edf23ba341dd22dc44e040aea2aecf271b874eeadfd384dc14cb970; lk-5d5c8d71-2ec2-40de-baec-386ee4332f34 f70dd5a8786382231a1f8103cd40fa2b47afca2e54fe7680e2c1d73dfd8a5f50; lk-2ffbee90-16b1-4e18-a033-6a3d95b63b9a 8c3eef796b13433db9462b14736d7996e10e05e8c0c0183d5438f52606e2dc26; lk-904f5307-970e-4c49-b906-82299bad5f32 3b2334852e142e78647b0689144739a64a062f272345b58d944506127b47aeec; lk-ba2f1aa2-346b-4380-a6e3-4cfd2729be5f 14f969ef371f94313493a8775b72c5a79a25461c2a30e314f780e2853cc8d95c. Original keeps its meaning and history with lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a",
+      "inputSha256": "29608ca2ffc092463331afbceb48131a182c8fead971cb694c90388227ac931b",
+      "outputSha256": "e34b22264ede45eb872352fa6d240dad3f093c51f6aa97b046241cfbf576ae27",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "(reviewer run-lr5-opus-w10-017c1-fa f1) The record bundles the product/component/related-service definitions with the separate notion of manufacturer's control (art. 4(5)), which is used independently in arts. 7, 8 and 11; the title also cites art. 4(2) without stating the digital manufacturing file definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e4"],
+          "proposedCorrection": "Consider a separate definition record for manufacturer's control (art. 4(5)) and either state art. 4(2) or cite arts. 4(1) and 4(3)-(5).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 4(1)-(5) (p-8f37caf43d940d02e7878f43): split into lk-6caa7eff (product, digital manufacturing file now stated from art. 4(2), related service, component) and lk-e17b680e (manufacturer's control, art. 4(5), cross-referenced to arts. 8(1), 8(2) and 11(2) where it is used). The Book 6 comparison is labelled as comparison, not part of the definition.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e9", "p-8f37caf43d940d02e7878f43"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "(reviewer run-lr5-opus-w10-017c1-fb f1) The record combines the definition of product (art. 4(1)), related service and component (art. 4(3)-(4)) with the separate definition of the manufacturer's control (art. 4(5)), which serves other rules (arts. 8(1)(b), 11(2)) and is independently amendable; it also adds the open-source exclusion of art. 2(2) and a Book 6 comparison to the title. The title 'what counts as a product' does not cover the control definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e9"],
+          "proposedCorrection": "Keep this record for the product, component and related-service definitions (art. 4(1), (3), (4)) and move the manufacturer's control definition (art. 4(5)) to its own successor linked from the component and substantial-modification records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 4(1)-(5) (p-8f37caf43d940d02e7878f43): split into lk-6caa7eff (product, digital manufacturing file now stated from art. 4(2), related service, component) and lk-e17b680e (manufacturer's control, art. 4(5), cross-referenced to arts. 8(1), 8(2) and 11(2) where it is used). The Book 6 comparison is labelled as comparison, not part of the definition.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e9", "p-8f37caf43d940d02e7878f43"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "(reviewer run-lr5-opus-w10-017c1-fb f2) The condition that software is a product however supplied (cloud, SaaS) comes from recital 13, which is not an operative provision; the parallel exception on information is labelled interpretive but this condition is not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Label the recital 13 statement as interpretive context (or move it to limitations), as done for the information exclusion.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Recital 13 statement on software however supplied is labelled interpretive (not operative) in successor lk-6caa7eff, like the information exclusion.",
+          "resolutionEvidence": ["e5", "p-15319f30cad0af0277761bae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15319f30cad0af0277761bae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe27332304e4529be7f7d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65be69be7d06b0a1b2a4bc96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac0cc1a9efb4bac3e329aa69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e93f3d5f8561298f37b40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b8e7c0c9bc2c9c0d3f0e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a973f6abcbe609f9885a72ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7a4c65fa13fe146043a452c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (no Belgian transposing act archived; EXISTENCE_UNCONFIRMED)"
+      ],
+      "successorIds": [
+        "lk-6caa7eff-3611-453a-8b41-7523005ffb50",
+        "lk-e17b680e-ff56-436d-9e1f-96095117d11a"
+      ],
+      "notes": "Split; successors and their digests: lk-6caa7eff-3611-453a-8b41-7523005ffb50 a1b6e0a4d4e91b5bdde0f75f48058e86b890b92e994483132561804e50365d9e; lk-e17b680e-ff56-436d-9e1f-96095117d11a e37424c41121b0c03c99ac84a5176fde0251b707fc3476ce2c68f79337110a93. Original keeps its meaning and history with lifecycle SPLIT; review set to null."
+    }
+  ]
+}

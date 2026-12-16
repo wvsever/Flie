@@ -111,6 +111,26 @@ class LanguageTests(unittest.TestCase):
         self.assertEqual(result["outcome"], "NOT_DOWNLOADED")
         self.assertFalse(saved)
 
+    def test_federal_circuit_stops_after_access_denial(self):
+        source = {"id":"test","mode":"fetch","url":"https://www.ejustice.just.fgov.be/eli/wet/2023/01/01/2023001234/moniteur"}
+        eu = dict(source, id="eu", url="https://publications.europa.eu/resource/celex/32024L0869")
+        with patch.object(acquire, "acquire", side_effect=[{"outcome":"NOT_DOWNLOADED","httpStatus":403},
+                                                          {"outcome":"DOWNLOADED_UNREVIEWED"}]) as call:
+            run = acquire.federal_batch_worker(pathlib.Path("."), set())
+            self.assertEqual(run(source)["httpStatus"], 403)
+            self.assertEqual(run(source)["outcome"], "PUBLISHER_DEFERRED")
+            self.assertEqual(run(eu)["outcome"], "DOWNLOADED_UNREVIEWED")
+            self.assertEqual(call.call_count, 2)
+
+    def test_federal_circuit_after_three_transport_failures(self):
+        source = {"id":"test","mode":"fetch","url":"https://www.ejustice.just.fgov.be/eli/wet/2023/01/01/2023001234/moniteur"}
+        with patch.object(acquire, "acquire", return_value={"outcome":"NOT_DOWNLOADED","reason":"RemoteDisconnected"}) as call:
+            run = acquire.federal_batch_worker(pathlib.Path("."), set())
+            for _ in range(3):
+                self.assertEqual(run(source)["outcome"], "NOT_DOWNLOADED")
+            self.assertEqual(run(source)["outcome"], "PUBLISHER_DEFERRED")
+            self.assertEqual(call.call_count, 3)
+
 
 if __name__ == "__main__":
     unittest.main()

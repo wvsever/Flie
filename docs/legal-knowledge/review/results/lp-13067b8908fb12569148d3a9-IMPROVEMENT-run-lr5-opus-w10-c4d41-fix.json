@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-13067b8908fb12569148d3a9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-c4d41-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e4b5dbbcb630a52ccff241f26670eba996378a52",
+  "startedAt": "2026-12-16T03:52:25Z",
+  "completedAt": "2026-12-16T03:56:59Z",
+  "assigned": ["lk-6672a2c9-3886-4771-8a39-8b8b92e6c1c6"],
+  "items": [
+    {
+      "propositionId": "lk-6672a2c9-3886-4771-8a39-8b8b92e6c1c6",
+      "inputSha256": "a8ba6f17f8e607812755bbcbd28b70430cfbbeea597d7ea7a5b6a2e474b6ad6f",
+      "outputSha256": "fd73fac6c3550abbf813a182b01e864e3aa27a1142fe21eb0d100013687f2d2a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fa f1] Art. 136 § 1, third paragraph, holds two independent rules with different actors and subjects: the contracting entity's duty to state in the contract documents whether variants may only be submitted with a base tender, and the rule that options cannot be submitted without a base tender (or variant), which must be mentioned in the documents. The record files the entity's statement on variants as a condition of the option prohibition, so the Boolean logic makes the option rule depend on a statement about variants that the text does not link to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split: keep this record for the option base-tender rule (e1, e2) and move the entity's duty to state whether variants require a base tender (e3) to its own obligation record (actor: contracting entity), or at least remove it from conditions and keep it as context in limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 136 § 1, third paragraph: the first sentence is the contracting entity's duty to state whether variants may be submitted only with a base tender; the second and third sentences bar options without a base tender or variant and require a mention in the contract documents. The two rules are not linked by the text. Split into lk-8c09868f-7ce9-4c38-be67-49415adeee77 (options rule, actor tenderer, condition 0 dropped) and lk-982d1102-3c05-4ac9-a228-44a2c1baf507 (the entity's statement on variants, actor contracting entity); each keeps the arts. 94/162 scope condition and the title 3 commencement.",
+          "resolutionEvidence": [
+            "p-783b4a8e8adaef0e499da8c6",
+            "p-8d409594d3837d1cd5617de5",
+            "p-c96226db47a06e49498ca210"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fb f1] Art. 136 para 1, third paragraph, holds two rules with different actors and subjects: the contracting entity's duty to state whether variants may be submitted only together with a base tender, and the bar on submitting options without a base tender or variant (with the mention in the documents). The record files the entity's statement on variants as a condition of the tenderer's options bar, although the options bar does not depend on it, and widens the actor to tenderers submitting variants; this misstates the Boolean logic.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep this record to the options rule (options cannot be submitted without a base tender or, where applicable, a variant, and the contract documents mention this; actor: tenderer submitting options), drop condition 0 and the variant wording from title and actor, and state the entity's duty on variants (e3) in a separate record or as context in limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 136 § 1, third paragraph: the first sentence is the contracting entity's duty to state whether variants may be submitted only with a base tender; the second and third sentences bar options without a base tender or variant and require a mention in the contract documents. The two rules are not linked by the text. Split into lk-8c09868f-7ce9-4c38-be67-49415adeee77 (options rule, actor tenderer, condition 0 dropped) and lk-982d1102-3c05-4ac9-a228-44a2c1baf507 (the entity's statement on variants, actor contracting entity); each keeps the arts. 94/162 scope condition and the title 3 commencement.",
+          "resolutionEvidence": [
+            "p-783b4a8e8adaef0e499da8c6",
+            "p-8d409594d3837d1cd5617de5",
+            "p-c96226db47a06e49498ca210"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-783b4a8e8adaef0e499da8c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db8e7113e3f0575c3aa2b2d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Acts of 22 December 2023 and 8 February 2023 amending art. 162 (not archived; read only through Justel markers)"
+      ],
+      "successorIds": [
+        "lk-8c09868f-7ce9-4c38-be67-49415adeee77",
+        "lk-982d1102-3c05-4ac9-a228-44a2c1baf507"
+      ],
+      "notes": "Split; successors and digests: lk-8c09868f-7ce9-4c38-be67-49415adeee77 ad888ca9a6d10200ae1fcca552d9970260d0c57c62ce681521bdbb2898ddd153; lk-982d1102-3c05-4ac9-a228-44a2c1baf507 ccad13f50c16d113f591e7ac19e2cc208299345dd38913e7c887b167c4ab281d. Royal decree of 18 June 2017 art. 56 (options in a separate part, irregularity of required options, no surcharge on free or allowed options under price-only award) added as context in the options successor. Original keeps its meaning and history with lifecycle SPLIT; review is null. No other record has a typed relationship to the original."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no errors for the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-fix/run-lr5-opus-w10-c4d41-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

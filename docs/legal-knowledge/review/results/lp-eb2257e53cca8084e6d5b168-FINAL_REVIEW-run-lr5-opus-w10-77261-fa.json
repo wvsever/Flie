@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eb2257e53cca8084e6d5b168",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-77261-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "69728a8a34c71a69fe39c830f41813adb5e52811",
+  "startedAt": "2026-12-16T03:47:31Z",
+  "completedAt": "2026-12-16T03:50:02Z",
+  "assigned": [
+    "lk-024b6333-cf77-4f85-96ac-0b493d41357b",
+    "lk-2da367f0-4209-49c0-9a4f-238434007620",
+    "lk-32a62d3e-813a-4a86-b0ed-78239200cf75",
+    "lk-80b2e4ea-6135-40b0-b164-7d2789df0f87",
+    "lk-80dcf7fd-ca07-43ff-bebf-de2257cececa",
+    "lk-877eefb6-9bc1-4632-be70-07e0d3d89283",
+    "lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc",
+    "lk-c3bcdf68-198b-465b-a399-0f93ca31518b",
+    "lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3",
+    "lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5",
+    "lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-024b6333-cf77-4f85-96ac-0b493d41357b",
+      "inputSha256": "5e703c6d182935636805d0f87dada2e15f15f3c8571390950ef3fd7753a1db08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The Justel marker [1 ... ]1 brackets the whole last paragraph and the original 2017 text already had a third paragraph on VAT-inclusive evaluation (quoted in lk-c23b6f79), so the 2018 decree replaced that paragraph rather than inserting a new one; 'as inserted' is imprecise. The rule itself matches the binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Say 'as replaced by art. 31 of the royal decree of 15 April 2018' (or 'in the wording of'), keeping the not-archived caveat for that decree.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-558f45c8982da0e896bf2c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab40c59fc346eef1cdde755",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 15 April 2018 amending the award decree (KB 2018-04-15/01), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5e703c6d182935636805d0f87dada2e15f15f3c8571390950ef3fd7753a1db08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 29 last paragraph matches the consolidated text and 2018 marker; scope, art. 4 § 3 and Report labelling correct."
+    },
+    {
+      "propositionId": "lk-2da367f0-4209-49c0-9a4f-238434007620",
+      "inputSha256": "afa620b62f79c6ad0e5c1509aa25aad70a94456dfa66a4aace20d72a3b8d44de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 44 sits in chapter 7, whose scope article (art. 41) limits the chapter to award procedures using the electronic platforms of art. 14 § 7 of the Act; the record names art. 42 § 3 and art. 43 § 3 but not this chapter scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a condition citing art. 41 (p-b5c0e98fdb7893931b1a52a4): chapter 7 applies to procedures using the electronic platforms of art. 14 § 7 of the Act.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83a5ffc4f008b41a1c90a60",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "afa620b62f79c6ad0e5c1509aa25aad70a94456dfa66a4aace20d72a3b8d44de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 44 § 1 first paragraph and second paragraph first sentence verified; art. 42 § 3 and 43 § 3 limits correct."
+    },
+    {
+      "propositionId": "lk-32a62d3e-813a-4a86-b0ed-78239200cf75",
+      "inputSha256": "476285d5a45138aa087d9477d54a44aac780bd9ae4031eca212188bf4bb6f280",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92d13c4c80ce6eb8e79bd5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "476285d5a45138aa087d9477d54a44aac780bd9ae4031eca212188bf4bb6f280",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 67 § 3 cap, framework/DPS bases, § 5 lots and art. 93 second paragraph verified; one rule with its calculation bases."
+    },
+    {
+      "propositionId": "lk-80b2e4ea-6135-40b0-b164-7d2789df0f87",
+      "inputSha256": "805a8ed9ef20b3647dfd0af45fed7e750d5d04b20a19239a4a33731ecc1deb30",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 44 is in chapter 7 (signatures and means of communication), which art. 41 limits to procedures using the electronic platforms of art. 14 § 7 of the Act; the record does not mention this chapter scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the art. 41 chapter scope (p-b5c0e98fdb7893931b1a52a4) as a condition or limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83a5ffc4f008b41a1c90a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad56b8956771b88bc9589b23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 20 February 1939 on the architect profession (archived, not needed; the record cites it only via the Report)"
+      ],
+      "attestation": {
+        "propositionSha256": "805a8ed9ef20b3647dfd0af45fed7e750d5d04b20a19239a4a33731ecc1deb30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Joint and several liability and architect exception verified; Report point correctly labelled."
+    },
+    {
+      "propositionId": "lk-80dcf7fd-ca07-43ff-bebf-de2257cececa",
+      "inputSha256": "6b69e5e41361b658db8dea2c4f6aec5e4190ab1c299c89f0d8e9c9fca53ed7e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92d13c4c80ce6eb8e79bd5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6b69e5e41361b658db8dea2c4f6aec5e4190ab1c299c89f0d8e9c9fca53ed7e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 67 § 1 3° and § 4 first paragraph verified; no amount set by the decree."
+    },
+    {
+      "propositionId": "lk-877eefb6-9bc1-4632-be70-07e0d3d89283",
+      "inputSha256": "952cd06c66715bc646626f4ae07a65137d9a010925b0529e56208b8f674674d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0c15bc1e16f582291251d72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b200f83299dd88ae6d49d114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9afd47259458f0f20255507e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "952cd06c66715bc646626f4ae07a65137d9a010925b0529e56208b8f674674d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 65 second and third paragraphs verified; Report bank-declaration example and art. 66 draft numbering correctly explained."
+    },
+    {
+      "propositionId": "lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc",
+      "inputSha256": "f2c29ffc8a74c9d4b032d0fc3033b943e9f1223cb1ead8dfe96f8b1d4a90c953",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 44 § 2 is in chapter 7, which art. 41 limits to procedures using the electronic platforms of art. 14 § 7 of the Act; the chapter scope is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the art. 41 chapter scope (p-b5c0e98fdb7893931b1a52a4) as a condition or limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83a5ffc4f008b41a1c90a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a45b6c5197432dda2f1bfa26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f2c29ffc8a74c9d4b032d0fc3033b943e9f1223cb1ead8dfe96f8b1d4a90c953",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 44 § 2 verified in full; deposit and legal-person certificate correctly stated."
+    },
+    {
+      "propositionId": "lk-c3bcdf68-198b-465b-a399-0f93ca31518b",
+      "inputSha256": "4578ba1f0e30d44d01da01d63d69fe1d9efffc394e942b06357e86417ddd8748",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The Report to the King's remark that art. 25 applies to all procedures is placed among the conditions; it is labelled explanatory, but it is not a condition of the rule and is better kept as a limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the Report's remark from conditions to limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edc54d6c95eca764be853387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4845a401e43923c38f2d6a6a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4578ba1f0e30d44d01da01d63d69fe1d9efffc394e942b06357e86417ddd8748",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 25 verified; listed in art. 4 § 2 for annex III services."
+    },
+    {
+      "propositionId": "lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3",
+      "inputSha256": "190f5cce1a2215b2162b641dbce932c5e2b7581f930ac8d30a95370900ba932b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92d13c4c80ce6eb8e79bd5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "190f5cce1a2215b2162b641dbce932c5e2b7581f930ac8d30a95370900ba932b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 67 § 2 verified."
+    },
+    {
+      "propositionId": "lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5",
+      "inputSha256": "32cf23dfc7eb17539c1ded243d63fe4ace5bf4e57fa8415ae70945b28fbe9452",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says annex 11 is not reproduced in the archived consolidated text and that the Dutch model was not checked, but the archived Justel text does reproduce 'Bijlage 11. - MODEL BANKVERKLARING' in Dutch without an amendment marker, including 'Deze verklaring houdt geen verbintenis in van onzentwege voor de toekomst en onze bank neemt dienaangaande geen enkele verantwoordelijkheid.' The claim is right; only the limitation and evidence choice are wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Cite the Dutch annex 11 in the consolidated source public-procurement-award-royal-decree-2017-04-18 (Art. N11) as the version in force, keep the French Gazette text as a second language version, and remove the statement that the consolidated text lacks the annex.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92d13c4c80ce6eb8e79bd5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-872c958399bb790fcaebeb3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ebdaf484d626a18e1ae296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9710c9c21115f3ae82c3aec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "32cf23dfc7eb17539c1ded243d63fe4ace5bf4e57fa8415ae70945b28fbe9452",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 67 § 4 second paragraph verified; annex 11 checked in both the Dutch consolidated text and the French Gazette."
+    },
+    {
+      "propositionId": "lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820",
+      "inputSha256": "d116c46b02460817715dea7cbb894bf9dc44c9e03355686686b810f6608c7661",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce/note",
+          "explanation": "The note says the article carries no Justel amendment marker, but art. 29 carries one (KB 2018-04-15/01, art. 31, in force 28 April 2018) on its last paragraph; the first paragraph stated here is unamended, so the date 2017-06-30 is right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say that the first paragraph carries no amendment marker; the last paragraph of art. 29 was replaced from 28 April 2018.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-558f45c8982da0e896bf2c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab40c59fc346eef1cdde755",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d116c46b02460817715dea7cbb894bf9dc44c9e03355686686b810f6608c7661",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts in the classic sectors, to which this article of the award decree applies above the art. 92 low-value threshold.",
+        "blind": true
+      },
+      "notes": "Art. 29 first paragraph verified; Report point on levies at submission correctly labelled."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

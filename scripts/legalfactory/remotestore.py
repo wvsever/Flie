@@ -134,11 +134,17 @@ class Store:
         out = self.git("ls-tree", "-r", "--name-only", "-z", self.tip, "--", *sorted(names)).stdout
         return names & set(out.decode().split("\0"))
 
-    def write(self, files, message, attempts=8, *, publication=None, before_push=None):
-        """Add every file in one commit. A publication (branch, commit) is created in the SAME
-        atomic push as the response and submission markers, or neither ref changes.
-        The create-only lease forbids replacing an existing branch. No fallback to a
-        non-atomic push is allowed. AlreadyExists means nothing from this write was stored."""
+    def write(self, files, message, attempts=8, *, publication=None, before_push=None,
+              publication_expected_head=""):
+        """Add every file in one commit. A publication (branch, commit) is created or advanced
+        in the SAME atomic push as the response, or neither ref changes.
+        A create-only lease is the default; sync supplies the exact old head and must be
+        a fast-forward. Never fall back to a non-atomic push. AlreadyExists means nothing
+        from this write was stored."""
+        if publication_expected_head and (not publication or self.git(
+                "merge-base", "--is-ancestor", publication_expected_head, publication[1],
+                check=False).returncode):
+            raise LedgerError("publication sync must fast-forward its expected head")
         files = {safe_path(p): bytes(b) for p, b in files.items()}
         # Blob content never changes on CAS retry. Prepare index entries once.
         index_entries = b"".join(
@@ -167,7 +173,7 @@ class Store:
             if publication:
                 branch, published_commit = publication
                 ref = f"refs/heads/{branch}"
-                push_args += ["--atomic", f"--force-with-lease={ref}:"]
+                push_args += ["--atomic", f"--force-with-lease={ref}:{publication_expected_head}"]
                 refs.append(f"{published_commit}:{ref}")
             done = self.git(*push_args, self.remote, *refs, check=False)
             if done.returncode == 0:
@@ -184,8 +190,9 @@ class Store:
                 if not self.existing_paths(files):
                     existing = self.git("ls-remote", "--heads", self.remote,
                                         f"refs/heads/{publication[0]}").stdout
-                    if existing:
-                        raise LedgerError("publication branch appeared without matching response; retry original request")
+                    actual_head = existing.decode().split()[0] if existing else ""
+                    if actual_head != publication_expected_head:
+                        raise LedgerError("publication head changed without matching response; retry original request")
             if attempt == attempts - 1:
                 raise PushRejected("the response branch kept changing while this write ran")
             self.sleep(0.2 * (2 ** attempt) * (0.5 + random.random() / 2))
