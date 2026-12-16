@@ -66,12 +66,19 @@ class PolicyReload(unittest.TestCase):
                 ".github/scripts/merge-queue-recovery.py",
                 ".github/scripts/ci-scope.py",
                 ".github/workflows/merge-queue.yml",
+                "scripts/legalfactory/__init__.py",
+                "scripts/legalfactory/navindex.py",
+                "scripts/legalfactory/priority.py",
             }
             self.assertCountEqual(
                 [call.args[1] for call in read.call_args_list],
                 [f"/contents/{name}?ref=a" for name in expected],
             )
             self.assertFalse(q.policy_changed(verified))
+            self.assertEqual(read.call_count, len(expected))
+            with patch.object(q, "main_sha") as main_read:
+                self.assertFalse(q.policy_changed(verified, observed_base="a"))
+                main_read.assert_not_called()
             self.assertEqual(read.call_count, len(expected))
 
             def changed_git_policy(method, path):
@@ -963,6 +970,26 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.deleted_labels(), [])
         self.assertTrue(any("obsolete queue labels" in n for n in self.notices))
 
+    def test_closed_label_cleanup_has_bounded_cadence_but_open_cleanup_is_immediate(self):
+        self.gh.add(1)
+        self.pending(1)
+        self.gh.add(2, labels=("queue:stale",))
+        cleanup = {}
+        def closed_reads():
+            return sum(c[0] == "GET" and c[1].startswith("/issues?state=closed")
+                       for c in self.gh.calls)
+        with patch.object(q, "monotonic", return_value=100.0) as clock:
+            q.sweep(OWNER, "app", True, {}, cleanup_state=cleanup)
+            count = closed_reads()
+            self.assertEqual(count, len(q.QUEUE_LABELS))
+            self.gh.calls.clear()
+            q.sweep(OWNER, "app", True, {}, cleanup_state=cleanup)
+            self.assertEqual(closed_reads(), 0)
+            self.assertIn("/issues/2/labels/queue%3Astale", self.gh.deleted_labels())
+            clock.return_value += q.CLOSED_LABEL_SCAN_SECONDS
+            q.sweep(OWNER, "app", True, {}, cleanup_state=cleanup)
+            self.assertEqual(closed_reads(), count)
+
     def test_merged_pr_loses_every_queue_label(self):
         self.gh.add(1, labels=(q.READY, q.PRIORITY, "queue:waiting"))
         self.sweep()
@@ -1065,6 +1092,14 @@ class QueueSimulation(unittest.TestCase):
         callback = Mock(return_value="busy")
         self.assertEqual(q.consider(pull, OWNER, "app", True, None, try_batch=callback), "batch")
         callback.assert_called_once_with(1, "h1", self.gh.main)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_reserved_pending_poll_reuses_fresh_policy_base_without_refetch(self):
+        pull = self.gh.add(1)
+        self.pending(1)
+        self.gh.calls.clear()
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, observed_base=self.gh.main), "busy")
+        self.assertFalse(any(c[0] == "GET" and c[1] == "/git/ref/heads/main" for c in self.gh.calls))
         self.assertEqual(self.gh.merges(), [])
 
     def test_reserved_pending_head_does_not_attempt_batch(self):

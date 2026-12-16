@@ -130,6 +130,7 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+CLOSED_LABEL_SCAN_SECONDS = 120
 # Never repeatedly invalidate a recent CI run merely to update its base.
 # Bound the grace so stale work cannot starve the queue.
 SYNC_CI_GRACE_SECONDS = 180
@@ -738,15 +739,17 @@ def clear_state(pr, enabled, names=STATES):
             api("DELETE", f"/issues/{pr['number']}/labels/{urllib.parse.quote(old, safe='')}")
 
 
-def clear_obsolete(pulls, enabled):
+def clear_obsolete(pulls, enabled, scan_closed=True):
     """Remove queue labels that no longer describe a pull request: state labels on an open PR that left the queue
     (queue:ready removed, converted to draft, retargeted) and every queue label on a closed or merged PR."""
     members = {p["number"] for p in candidates(pulls)}
     stale = [(p, labels(p) & STATES) for p in pulls if p["number"] not in members and labels(p) & STATES]
-    for name in sorted(QUEUE_LABELS):
-        # The newest closed PRs first; one page per label and sweep converges on any backlog.
-        stale += [(p, labels(p) & QUEUE_LABELS) for p in api(
-            "GET", f"/issues?state=closed&labels={urllib.parse.quote(name, safe='')}&sort=updated&per_page=100") or []]
+    if scan_closed:
+        for name in sorted(QUEUE_LABELS):
+            # One page per label converges on any backlog. Closed-label cleanup
+            # is cosmetic, never a queue eligibility or merge decision.
+            stale += [(p, labels(p) & QUEUE_LABELS) for p in api(
+                "GET", f"/issues?state=closed&labels={urllib.parse.quote(name, safe='')}&sort=updated&per_page=100") or []]
     done = set()
     for pr, names in stale:
         if pr["number"] in done:
@@ -866,7 +869,8 @@ def factory_sync(pr, publication, base, enabled):
     return True
 
 
-def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=None, try_batch=None):
+def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=None, try_batch=None,
+             observed_base=None):
     """Decide one candidate. Returns 'merged', 'busy' (in flight; holds later syncs and merges), 'retry' (re-check
     soon without holding the queue) or 'skip'. busy is the number of the PR in flight at the head, or None."""
     number = pr["number"]
@@ -874,7 +878,9 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:blocked", "Fork PR requires manual maintainer handling", enabled)
         return "skip"
     head, branch = pr["head"]["sha"], pr["head"]["ref"]
-    base = main_sha()
+    # A reserved poll may supply the main SHA it just read for policy reload.
+    # The fresh pre-write and pre-merge head/base checks below are unchanged.
+    base = main_sha() if observed_base is None else observed_base
     comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
     if comparison["behind_by"] != 0:
         publication = publication_id(branch)
@@ -1182,11 +1188,17 @@ def in_flight_first(pulls):
     return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
 
 
-def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None):
+def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None, cleanup_state=None):
     busy, failures, retry = None, 0, False
     listed = list(pages("/pulls?state=open&base=main"))
     try:
-        clear_obsolete(listed, enabled)
+        # Keep open-label cleanup immediate. Closed labels are scanned at
+        # worker start, on a bounded cadence, after a group merge, and at drain.
+        scan_closed = (cleanup_state is None or not candidates(listed)
+                       or monotonic() >= cleanup_state.get("next_closed", float("-inf")))
+        clear_obsolete(listed, enabled, scan_closed=scan_closed)
+        if scan_closed and cleanup_state is not None:
+            cleanup_state["next_closed"] = monotonic() + CLOSED_LABEL_SCAN_SECONDS
     except Exception as error:  # noqa: BLE001 - label hygiene never stops the queue
         notice(f"label clean-up failed: {type(error).__name__}: {error}")
     fresh = []
@@ -1271,18 +1283,20 @@ def prefile_next(head, ordered, prefiles):
         return
 
 
-def policy_changed(verified):
+def policy_changed(verified, observed_base=None):
     """Yield to a fresh checkout after trusted queue implementation changes."""
     if os.environ.get("QUEUE_RELOAD") != "true":
         return False
-    base = main_sha()
+    base = main_sha() if observed_base is None else observed_base
     if base == verified.get("base"):
         return False
     root = Path(__file__).resolve().parents[2]
     for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
                  ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
                  ".github/scripts/merge-queue-git.py",
-                 ".github/workflows/merge-queue.yml"):
+                 ".github/workflows/merge-queue.yml",
+                 "scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
+                 "scripts/legalfactory/priority.py"):
         content = (root / name).read_bytes()
         local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
         if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
@@ -1302,6 +1316,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     deadline = monotonic() + budget_seconds
     prefiles = {}
     sync_blocked = set()
+    cleanup_state = {}
     failures = 0
     verified_policy = {}
     batch = None
@@ -1326,12 +1341,13 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 request_followup(True)
                 return 1
             if result == "merged":
+                cleanup_state.clear()  # integration members may have closed with labels
                 continue
             if result == "busy":
                 sleep(min(POLL_SECONDS, max(0, deadline - monotonic())))
                 continue
         progress = {}
-        failures |= sweep(owner, owner_token, True, progress, prefiles, sync_blocked)
+        failures |= sweep(owner, owner_token, True, progress, prefiles, sync_blocked, cleanup_state)
         if progress.get("merged"):
             if batch is not None and result == "fallback" and progress.get("mergedNumber"):
                 notice(f"Batch fallback merged #{progress['mergedNumber']}")
@@ -1347,7 +1363,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         attempted = set()
         while monotonic() < deadline:
             try:
-                if policy_changed(verified_policy):
+                if SPECULATIVE_SYNC and policy_changed(verified_policy):
                     request_followup(True)
                     return failures
                 # Without speculation, the only authoritative PR read needed
@@ -1376,10 +1392,16 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 fresh = api("GET", f"/pulls/{number}")
                 if not candidates([fresh]):
                     break
+                # Reload after waiting, against the same freshly observed
+                # main used for ancestry. Never reuse a pre-sleep ref snapshot.
+                observed_base = main_sha()
+                if policy_changed(verified_policy, observed_base=observed_base):
+                    request_followup(True)
+                    return failures
                 try_batch = (lambda n, h, b: batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE,
                                                         reserved=(n, h, b))) if batch is not None else None
                 outcome = consider(fresh, owner, owner_token, True, None, prefiles, sync_blocked,
-                                   try_batch=try_batch)
+                                   try_batch=try_batch, observed_base=observed_base)
                 if outcome == "merged" and batch is not None and result == "fallback":
                     notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":
