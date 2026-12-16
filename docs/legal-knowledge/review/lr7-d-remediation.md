@@ -102,3 +102,35 @@ Use current main and live claims, no orchestrator; never duplicate active semant
 - AUDIT-05 (LR7-G): prepare independently claimed representative positive, negative, unknown, sector, transition and conflicting-source scenarios; record denominator and residual defect rate with uncertainty. Never fabricate reviewer attestations or promote propositions from test results.
 
 The existing LR7-D reconciliation now exposes historical versus current coverage, complete versus incomplete dimension coverage, matching improvements versus final-review observations, and completion-date observations by priority. The existing quality workflow publishes retrieval counts alongside the reconciliation and logs the machine-readable summary. Neither change alters legal propositions, claims, policy or review gates. No phase completion attested by this audit.
+
+## Explicit finding-resolution attestations (same-proposition corrections)
+
+The existing append-only quality-assessment sidecar supports an optional
+`findingResolutions` array. Each entry binds an original open material finding
+to a published substantive CORRECT improvement of that exact input digest and
+to an explicit finding in the independent FINAL_REVIEW of the exact output
+digest. Both prior result references and their canonical SHA-256 digests are
+mandatory. Finding IDs are local to their result; the ledger retains its
+existing immutable observation ID and derives a resolution ID from the
+content-addressed assessment and link.
+
+The final reviewer must explicitly record the finding-specific disposition,
+rationale and resolution evidence in the existing review finding, citing
+passages actually read. The assessment binds the result, reviewed sources,
+dependencies, policy and temporal validity. A fully resolved finding requires
+a PASS with evidence/context attestation and no unread sources. A bounded or
+open finding does not close. A later contradictory finding or negative final
+review prevents current closure. Stale evidence, temporal invalidation or
+missing deterministic evidence/graph verdicts require reverification; the
+historical attestation remains visible.
+
+The existing quality sidecar validator checks these links during remote
+submission and projection. Reporting counts closure **observations**, not
+distinct legal defects or accepted propositions. No change to remediation
+authorization, claim ownership, acceptance gates, retrieval or semantic
+approval is made. The first implementation deliberately does not support
+split/merge/supersede chains, cross-proposition mappings or independent
+withdrawal of an incorrect finding; those remain unresolved until explicitly
+supported. Historical attestations are not proof that their temporal scope
+was valid at publication. No existing correction or bare final PASS is
+retroactively treated as closure.
