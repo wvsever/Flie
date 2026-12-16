@@ -198,6 +198,20 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+      - name: LR7 source-triggered reassessment discovery
+        if: steps.scope.outputs.reconcile == 'true'
+        run: |
+          python3 scripts/legal-factory.py source-rechecks --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --output "$RUNNER_TEMP/lr7-source-rechecks" >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.scope.outputs.reconcile == 'true'
+        with:
+          name: lr7-source-rechecks
+          path: ${{ runner.temp }}/lr7-source-rechecks/source-rechecks.json
+          retention-days: 30
+          if-no-files-found: error
+
       - name: LR7-E retrieval modes at the commit date
         if: steps.scope.outputs.reconcile == 'true'
         env:

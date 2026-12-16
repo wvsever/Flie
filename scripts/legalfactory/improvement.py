@@ -279,7 +279,11 @@ def plan_rejected(root, snap, package, selected, as_of, ledger, now):
     """Build authoritative, fresh inputs; do not accept caller-supplied assessments."""
     projection = quality.build(root, as_of)
     inventory = rejection_inventory.build(root, snap["baseCommit"])
+    return plan_from_reports(root, snap, package, selected, projection, inventory, ledger, now)
 
+
+def plan_from_reports(root, snap, package, selected, projection, inventory, ledger, now):
+    """Shared planner adapter; remote calls build their own reports, CI reuses its local reports."""
     def read_record(ref):
         import json
         path = (root / ref).resolve()

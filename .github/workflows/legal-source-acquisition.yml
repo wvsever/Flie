@@ -7,6 +7,7 @@ on:
       - docs/legal-acquisition-*.json
       - docs/texts-to-download.md
       - .github/scripts/*acqui*.py
+      - .github/scripts/*import-reviewed-legal-sources*.py
       - .github/workflows/legal-source-acquisition.yml
   push:
     branches: [main]
@@ -47,6 +48,7 @@ jobs:
         run: |
           python3 .github/scripts/test-acquire-legal-sources-language.py
           python3 .github/scripts/test-legal-acquisition-backlog.py
+          python3 .github/scripts/test-import-reviewed-legal-sources.py
       - name: Retrieve previous successful attempt metadata
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
