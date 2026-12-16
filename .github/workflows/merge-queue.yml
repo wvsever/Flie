@@ -34,6 +34,7 @@ jobs:
         run: |
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
+          python3 .github/scripts/test-merge-queue-recovery.py
       - name: Create restricted owner-PR merge token
         if: vars.FLIE_OWNER_MERGE_APP_CLIENT_ID != ''
         id: owner-token
@@ -55,6 +56,10 @@ jobs:
           SPECULATIVE_SYNC: ${{ vars.FLIE_MERGE_QUEUE_SPECULATIVE_SYNC }}
           # 1 disables integration batches; 2–8 bounds source PRs per protected merge.
           BATCH_SIZE: ${{ vars.FLIE_MERGE_QUEUE_BATCH_SIZE || '4' }}
+          # Local Git resource bounds; the existing soft admission budget is unchanged.
+          QUEUE_GIT_MAX_FILES: ${{ vars.FLIE_MERGE_QUEUE_GIT_MAX_FILES }}
+          QUEUE_GIT_TIMEOUT: ${{ vars.FLIE_MERGE_QUEUE_GIT_TIMEOUT }}
+          QUEUE_GIT_MAX_MIB: ${{ vars.FLIE_MERGE_QUEUE_GIT_MAX_MIB }}
           # Optional bounds (repository variables; defaults in merge-queue.py): re-runs after a verified
           # infrastructure failure (0-5, default 2), minutes before a running CI run or an unanswered Factory
           # publish.sync stops holding the queue (default 120 and 240).
@@ -66,15 +71,8 @@ jobs:
         # GitHub's schedule can lag by hours and workflow-token CI runs start no workflow_run,
         # so the worker polls in-process and dispatches a successor only when it needs
         # another job. The concurrency group keeps at most one pending run.
-        if: always() && steps.reconcile.outputs.followup == 'true'
+        if: always() && (steps.reconcile.outputs.followup == 'true' || steps.reconcile.outcome == 'failure' || steps.reconcile.outcome == 'cancelled')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Preserve an existing successor rather than replacing it with another pending run.
-          if runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/runs?per_page=100"); then
-            if jq -e 'any(.workflow_runs[]; .status == "queued" or .status == "pending" or .status == "requested" or .status == "waiting")' <<<"$runs" >/dev/null; then
-              echo "A successor is already queued."
-              exit 0
-            fi
-          fi
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/dispatches" -f ref=main
+          python3 .github/scripts/merge-queue.py --successor

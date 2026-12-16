@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bdd384a718a29349ef4e7534",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-37ac1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e4b5dbbcb630a52ccff241f26670eba996378a52",
+  "startedAt": "2026-12-16T03:52:30Z",
+  "completedAt": "2026-12-16T03:58:17Z",
+  "assigned": ["lk-c23b6f79-dd90-4c3d-972d-6ee23c450fae"],
+  "items": [
+    {
+      "propositionId": "lk-c23b6f79-dd90-4c3d-972d-6ee23c450fae",
+      "inputSha256": "dacc89df4011a4c0a539f5df3d6a6a61ecad2167fbc615e2fe93e909a26ce97b",
+      "outputSha256": "e3e791b389ed9e7f1bd6fa212ac9c1fcc3c9583dc080d4054e6556010c56d6f0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fa f1] Only the low-value exclusion of art. 4 § 3 is recorded. Art. 29 is also not among the articles art. 4 § 2 lists for Annex III social and other specific services under the simplified negotiated, negotiated without publication or sui generis procedures, and art. 4 § 4 limits lawyer-appointment contracts to art. 125; both are recorded in the sibling records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add the art. 4 § 2 and § 4 exclusions as in the sibling art. 58/76/86/89 records, citing p-75eaaf94e46e3ca9e5eb684e.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in consolidated art. 4: art. 29 is absent from the lists in § 2 1° to 3°, and § 4 limits lawyer appointments to art. 125. Each successor states the § 2 and § 4 exclusions with quotes from p-75eaaf94e46e3ca9e5eb684e.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus fa f2] Art. 29 joins price composition with the authority's evaluation of tender amounts including VAT where VAT is a cost; different actors, independently amendable (the 2018 amendment touched only the evaluation paragraph).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e11"],
+          "proposedCorrection": "Optionally split the evaluation paragraph (art. 29, last paragraph, as replaced in 2018) into its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split; the last paragraph is its own successor lk-10f4c70a-0fb4-4773-a045-1557132f8982.",
+          "resolutionEvidence": ["p-558f45c8982da0e896bf2c75"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus fb f1] The record joins three paragraphs of art. 29 with different actors, stages and consequences: levies in prices (tenderer, derogable), presentation of VAT prescribed by the authority, and evaluation including VAT where VAT is a cost (replaced in 2018, own amendment history), the last carried only in 'quantities'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e7", "e11", "e12"],
+          "proposedCorrection": "SPLIT into (a) art. 29 first paragraph, (b) second paragraph and (c) last paragraph as replaced by the royal decree of 15 April 2018, each citing p-558f45c8982da0e896bf2c75 and keeping the 2017 wording only as dated history in (c).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in consolidated art. 29: three paragraphs, only the last with a Justel amendment marker (KB 2018-04-15/01, art. 31, in force 28-04-2018). Split into lk-75b3a94f-f2d2-4e40-b823-b982a3b68211 (first paragraph), lk-367d6d64-cae2-4f65-893b-4a07c6a91633 (second paragraph) and lk-10f4c70a-0fb4-4773-a045-1557132f8982 (last paragraph, 2017 wording as dated history, no longer in 'quantities'); each quotes p-558f45c8982da0e896bf2c75 first. Original marked SPLIT, kept as history. lk-75b3a94f-f2d2-4e40-b823-b982a3b68211 and lk-10f4c70a-0fb4-4773-a045-1557132f8982 overlap existing records lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820 and lk-024b6333-cf77-4f85-96ac-0b493d41357b (not assigned here); a later merge is noted in their limitations.",
+          "resolutionEvidence": ["p-558f45c8982da0e896bf2c75", "p-f46705aa4b420b041c171e86"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fb f2] 'Unless the contract documents provide otherwise' qualifies only the first paragraph, but is applied to the whole record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Attach the derogation clause to the first-paragraph rule only.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The clause opens the first paragraph ('Behoudens andersluidende bepaling in de opdrachtdocumenten'); it is now an exception of lk-75b3a94f-f2d2-4e40-b823-b982a3b68211 only, and lk-367d6d64-cae2-4f65-893b-4a07c6a91633 says it is not applied there and derogability was not verified.",
+          "resolutionEvidence": ["p-558f45c8982da0e896bf2c75"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fb f3] The record omits art. 4 § 1, § 2 and § 4 scope limits, has no legalValidity block and refers to a check date of 9 December 2026 inconsistent with the review date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add art. 4 § 1, § 2 and § 4 scope limits, a legalValidity block (30 June 2017; last paragraph from 28 April 2018) and a consistent verification date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successors carry the art. 4 § 1 condition, § 2/§ 3/§ 4 exceptions, art. 131/133/127 timing and legalValidity (2017-06-30 for the first two, 2018-04-28 for the last, verifiedOn 2026-12-16, no 9 December date).",
+          "resolutionEvidence": [
+            "p-75eaaf94e46e3ca9e5eb684e",
+            "p-9f3d2d98d91bc5050790b0f1",
+            "p-75ea3212956a9ed9aa0a7e9b",
+            "p-c2394f7d41549179996835cd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-558f45c8982da0e896bf2c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2394f7d41549179996835cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f46705aa4b420b041c171e86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab40c59fc346eef1cdde755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 15 April 2018 amending art. 29 (not archived)",
+        "Royal decree of 18 April 2017 art. 125"
+      ],
+      "successorIds": [
+        "lk-75b3a94f-f2d2-4e40-b823-b982a3b68211",
+        "lk-367d6d64-cae2-4f65-893b-4a07c6a91633",
+        "lk-10f4c70a-0fb4-4773-a045-1557132f8982"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-75b3a94f-f2d2-4e40-b823-b982a3b68211 (a38b5330c595eedd8f5f34832dca3d678bb6ec847ea8b15e3fc1fd975d65c911), lk-367d6d64-cae2-4f65-893b-4a07c6a91633 (cf1561fc68b91635ca42ffd319ed817cb8db6683be2bb36e99cbc04b1ea8dc89), lk-10f4c70a-0fb4-4773-a045-1557132f8982 (20cd72cffea661bb1ce9308ec80459890f35d1bd84803223bc41d58e48168f96); original marked SPLIT. lk-75b3a94f-f2d2-4e40-b823-b982a3b68211 and lk-10f4c70a-0fb4-4773-a045-1557132f8982 overlap unassigned records lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820 and lk-024b6333-cf77-4f85-96ac-0b493d41357b; merge recommended."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-fix/run-lr5-opus-w10-37ac1-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

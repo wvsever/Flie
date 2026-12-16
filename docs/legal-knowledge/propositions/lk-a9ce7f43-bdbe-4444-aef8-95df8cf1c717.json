@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a9ce7f43-bdbe-4444-aef8-95df8cf1c717",
   "kind": "definition",
   "title": "Associations of co-owners whose common-part shares are at least 75% allotted to non-professional lots are treated like consumers for unfair terms and tacit renewal; associations with more than 25% professional lots fall under the B2B contract title (Code of Economic Law arts. VI.81/1, VI.90/1 and VI.91/1 § 3, from 31 March 2024)",
@@ -104,7 +104,8 @@
     "Whether other consumer chapters (information, withdrawal) also apply to such associations was not found in the passages read; it is not established here.",
     "For Flie: a customer record for an association of co-owners could hold the company's own classification (mainly residential or not) to choose the applicable contract template; Flie must not derive it automatically.",
     "Evidence is the archived Dutch Justel consolidated text of the Code of Economic Law (copy updated to 4 August 2026, saved 4 December 2026). The passages have no versionId; Justel consolidations are reading aids, so check the Belgian Official Gazette, the French text and amendments after 4 August 2026. Current force not certified (research date 8 December 2026).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus): two blind Opus initial reviews (run-lr5-opus-w10-4dfc-a and -b, package lp-4dfc75d572da257e1bc43f7f) found this record compound; it joined three separately amendable scope rules with different regimes: art. VI.81/1 (consumer unfair-terms chapter), art. VI.90/1 (tacit-renewal chapter) and art. VI.91/1 § 3 (business-to-business title), and phrased them as a duty of the enterprise and as treating associations 'like consumers'. Split into lk-47096dfb-4378-4964-9d74-22a0592bdea5, lk-a022330b-2e4e-42cc-8ede-127c68b6860f, lk-f3a2e667-6616-4dfa-9879-69300bb46639, one rule each. This record is kept unchanged as history and should no longer be relied on."
   ],
   "secondOpinions": [
     {
@@ -114,14 +115,14 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "c8ff9e15428f642ba8277af37e9fdea935765849ea9762322d7eb484384a80f0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. VI.81/1, VI.90/1 and VI.91/1 par. 3 read in full with their notes; the 75% and 25% thresholds and the 31 March 2024 date match. It applies to a company contracting with an association of co-owners."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; two blind Opus initial reviews (run-lr5-opus-w10-4dfc-a and -b, package lp-4dfc75d572da257e1bc43f7f) found that it joined three separately amendable scope rules with different regimes: art. VI.81/1 (consumer unfair-terms chapter), art. VI.90/1 (tacit-renewal chapter) and art. VI.91/1 § 3 (business-to-business title), and phrased them as a duty of the enterprise and as treating associations 'like consumers'. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-47096dfb-4378-4964-9d74-22a0592bdea5",
+      "lk-a022330b-2e4e-42cc-8ede-127c68b6860f",
+      "lk-f3a2e667-6616-4dfa-9879-69300bb46639"
+    ]
+  },
+  "review": null
 }

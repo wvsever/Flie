@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8e82886ed47836756fa00fdc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-c4d42-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e4b5dbbcb630a52ccff241f26670eba996378a52",
+  "startedAt": "2026-12-16T03:52:25Z",
+  "completedAt": "2026-12-16T03:57:22Z",
+  "assigned": [
+    "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+    "lk-b750693a-dd78-4f85-89b3-6fffb29d3487"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-fix/run-lr5-opus-w10-c4d42-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 18
+  },
+  "items": [
+    {
+      "propositionId": "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+      "inputSha256": "a855e65e70886324c1a961fb3675a0a5fe2db525e7567bcd31b6faf19f65c657",
+      "outputSha256": "6c9f4beeb7004367c0bf30c08fb6f19fcd068d7d64a31552e12b181cc37113ab",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus final fa f1] Art. 42 § 3, first paragraph, 1° (archived consolidated text, passage p-c7bd38f441d73d5ca1e2c447) provides that, unless the contract documents provide otherwise, art. 69 on optional exclusion grounds does not apply to the negotiated procedure without prior publication for contracts whose estimated value is below the relevant EU publication threshold. This cross-referenced derogation is missing, so the record overstates where the authority's power to exclude under art. 69 applies, notably for the small public works contracts most relevant to construction SMEs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. 42 § 3: unless the contract documents provide otherwise, art. 69 does not apply to the negotiated procedure without prior publication for contracts below the EU publication threshold; reflect it in the title and add the art. 42 passage as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception quoting art. 42 § 3, first paragraph, 1° (unless the contract documents provide otherwise, art. 69 does not apply to the negotiated procedure without prior publication below the relevant EU publication threshold), new evidence e21/e22, and the derogation in the title; verified that § 3 carries no Justel amendment marker.",
+          "resolutionEvidence": ["e21", "e22", "p-c7bd38f441d73d5ca1e2c447"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus final fa f2] The title says the three-year period runs since 31 May 2022 from the sanctioning decision without saying this applies only to grounds 1°, 3°, 4°, 8° and 9°; the timing entry states it correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add 'for grounds 1°, 3°, 4°, 8° and 9°' in the title.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title now limits the period from the sanctioning decision to grounds 1°, 3°, 4°, 8° and 9°, as in art. 69, third paragraph.",
+          "resolutionEvidence": ["e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd92ecc085d585d5e7f887f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2bad6f675c139df59307d7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05ef94cff7628ce3e4929b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7bd38f441d73d5ca1e2c447",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Act of 18 May 2022 amending the Public Procurement Act (not archived)"],
+      "notes": "Final review fb was PASS without findings. Art. 42 § 3 and art. 69 third paragraph re-read in the archived consolidated text."
+    },
+    {
+      "propositionId": "lk-b750693a-dd78-4f85-89b3-6fffb29d3487",
+      "inputSha256": "a81fa8bbb4c8069cf62f823e037585547e71371efa384e43c1718fe2fc269c5a",
+      "outputSha256": "1ebef5da43ca916bdb7bff8c475cebf21b447b8b70647a36797784c2ae351269",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus final fa f1] The contracting authority's separate duty to state in the contract documents whether variants may be submitted only together with a base tender (art. 56 § 2, second paragraph, first sentence) is filed as a condition of the tenderer's prohibition on submitting options without a base tender or variant. The option prohibition does not depend on that statement about variants ('Opties kunnen evenwel niet...'); it is a distinct actor's independently amendable duty, so the record joins two rules and gives the option prohibition a false prerequisite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Remove the variants statement from conditions and the title (state it in its own record or as a limitation), leaving the tenderer's prohibition on options without a base tender or variant, the mention in the contract documents and the art. 92 value exclusion.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Removed the authority's variants statement (former e3) from the conditions, evidence and title; the tenderer's prohibition (e1) no longer has a false prerequisite. Its wording is kept verbatim as context in a limitation, noting no record states it as its own rule.",
+          "resolutionEvidence": ["e1", "p-e9abcd22fc5d0bfd4073946e"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus final fb f1] The authority's duty to state whether variants may be submitted only with a base tender is a separate duty of another actor, not a prerequisite of the tenderer's prohibition on options without a base tender; filed as a condition it suggests the options rule depends on that statement. The duty to mention the options rule in the contract documents (e2) is likewise the authority's, not the tenderer's action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Move the variants statement (e3) and the authority's duty to mention the options rule (e2) to limitations or a related-duty note with the authority as actor, keeping the tenderer prohibition (e1) as the action.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Variants statement removed as above; the action now states the tenderer's prohibition and, as a separate passive sentence matching the text (no actor named), the duty to mention it in the contract documents.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cda5f74c0b8fef50791ab0ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9abcd22fc5d0bfd4073946e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94fedc8845b0b4ffbf8cc5b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Twin lk-6672a2c9 (art. 136) was not assigned to this session and still files the entity's variants statement as a condition; it needs the same fix."
+    }
+  ]
+}
