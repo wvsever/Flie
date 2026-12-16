@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cf77edfe-ac73-412e-beb4-0255c2b882e3",
   "kind": "prohibition",
   "title": "In consumer contracts, terms letting the enterprise unilaterally raise the price or change essential characteristics or the delivery term on grounds depending only on its will are unfair; a price indexation clause that is lawful and explicitly describes the adjustment method is allowed (Code of Economic Law art. VI.83 2°-5°)",
@@ -100,7 +100,8 @@
     "For Flie: a planned price-revision feature for private-customer contracts could show the contract's own explicit formula and must not apply unilateral increases; the clause itself is the company's responsibility.",
     "Applies to contracts between an enterprise and a consumer; the definitions of consumer, enterprise and product (art. I.1) and the Book VI definitions (art. I.8) were not re-read in full for this batch, so whether a given customer (for example a private homeowner acting partly for a business) is a consumer is not established.",
     "Evidence is the archived Dutch Justel consolidated text of the Code of Economic Law (copy updated to 4 August 2026, saved 4 December 2026). The passages have no versionId; Justel consolidations are reading aids, so check the Belgian Official Gazette, the French text and amendments after 4 August 2026. Current force not certified (research date 8 December 2026).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus): two blind Opus initial reviews (run-lr5-opus-w10-4dfc-a and -b, package lp-4dfc75d572da257e1bc43f7f) found this record compound; it joined the art. VI.83 2°, 3°, 4° and 5° black-list items, overstated the price rule for contracts of indefinite duration (2°) and applied the 'depending only on its will' qualifier to 4° and 5°, where the text has none. Split into lk-451e4c8f-408d-4e62-bb30-b21ad337aef9, lk-bee4e823-269e-4c17-a3d6-8029d726e33c, lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90, lk-77388d61-b5d9-4795-a027-cb7a1c99e457, one rule each. This record is kept unchanged as history and should no longer be relied on."
   ],
   "secondOpinions": [
     {
@@ -110,14 +111,15 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "49fc66e43d32e0e42d1a2549253c1675a8bbae5321bb73684c457e1499999880",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. VI.83 read in full; items 2 to 5 and the indexation exception match. It applies to price and delivery clauses in the company's contracts with private customers; whether a given revision clause is lawful is not settled here."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; two blind Opus initial reviews (run-lr5-opus-w10-4dfc-a and -b, package lp-4dfc75d572da257e1bc43f7f) found that it joined the art. VI.83 2°, 3°, 4° and 5° black-list items, overstated the price rule for contracts of indefinite duration (2°) and applied the 'depending only on its will' qualifier to 4° and 5°, where the text has none. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-451e4c8f-408d-4e62-bb30-b21ad337aef9",
+      "lk-bee4e823-269e-4c17-a3d6-8029d726e33c",
+      "lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90",
+      "lk-77388d61-b5d9-4795-a027-cb7a1c99e457"
+    ]
+  },
+  "review": null
 }

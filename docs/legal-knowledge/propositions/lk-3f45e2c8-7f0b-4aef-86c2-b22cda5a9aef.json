@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3f45e2c8-7f0b-4aef-86c2-b22cda5a9aef",
   "kind": "obligation",
   "title": "Conformity, rules of the art and detail drawings in public contracts (royal decree of 14 January 2013, arts. 34 and 36): works, supplies and services must conform in all respects to the contract documents and, even without technical specifications, to the rules of the art; the contractor prepares at its own cost all detail and working drawings it needs; the authority has thirty days to approve or refuse drawings and fifteen days for corrected drawings, and any overrun extends the performance period proportionally unless the authority proves a shorter actual delay; the authority may not reproduce the drawings and may use them only for the contract",
@@ -120,7 +120,8 @@
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
     "For Flie: no behaviour; drawings are outside Flie's scope beyond work-order attachments the company chooses to keep.",
     "The rules of art. 36 also apply to other documents and objects the contractor makes to complete the contract; the contract documents may set shorter or other terms only within art. 9. Two quotes stop at the bracketed amendment marker '[1 aanbesteder]1'.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into lk-b3c087d4-8e04-46e0-9c06-d2f27c7a06ee, lk-1fa2bbbd-860f-4a95-aac7-b4b9b1feff37, lk-c091fe34-8b56-4425-ba43-e0c627bd164d, lk-0ad56766-33fe-40e8-a5c9-000774b39f0f (art. 34, conformity and rules of the art; art. 36, drawings at the contractor's cost; art. 36, approval periods and extension; art. 36, reproduction and use ban); this record keeps its original meaning and history and is no longer the record to cite."
   ],
   "secondOpinions": [
     {
@@ -130,14 +131,15 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "04271fe401db6b1e0bfa20133b48999f97774b006efc7137a23e25bb1ef96eb9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 34 and 36 of the royal decree of 14 January 2013 were read in full with arts. 5, 6 and 9; the fifteen-day term for corrected drawings now carries its condition (no new requirements from the authority), with a quote. It applies to a company that performs public contracts within the decree's scope; the limitations state the scope, the consolidation date and that the contract documents decide what applies to a given contract."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 34 (conformity) with the separate rules of art. 36 (drawings at the contractor's cost, the authority's approval periods and extension, the authority's reproduction ban), with different actors and consequences; two blind Opus initial reviews (run-lr5-opus-w10-3952-a and -b, package lp-39527d3e18ec24aaaafe1b52) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-b3c087d4-8e04-46e0-9c06-d2f27c7a06ee",
+      "lk-1fa2bbbd-860f-4a95-aac7-b4b9b1feff37",
+      "lk-c091fe34-8b56-4425-ba43-e0c627bd164d",
+      "lk-0ad56766-33fe-40e8-a5c9-000774b39f0f"
+    ]
   }
 }

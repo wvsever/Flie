@@ -287,8 +287,8 @@ def plan_rejected(root, snap, package, selected, as_of, ledger, now):
             raise ValueError("unsafe assessment/result reference")
         return json.loads(path.read_bytes())
 
-    import hashlib
-    indexed_sources = {p.stem: hashlib.sha256(p.read_bytes()).hexdigest()
-                       for p in (root / "docs/legal-knowledge/generated/passages").glob("*.jsonl")
-                       if p.stat().st_size}
-    return remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now, indexed_sources)
+    catalog, indexed_sources = source_recheck.indexed_catalog(root, snap.get("sources", {}))
+    # Keep the canonical snapshot and all existing checks unchanged. Only the
+    # source discovery view gains exact, version-bound statutory identity hints.
+    routing_snapshot = dict(snap, sources=catalog)
+    return remediation_plan(routing_snapshot, package, selected, projection, inventory, read_record, ledger, now, indexed_sources)

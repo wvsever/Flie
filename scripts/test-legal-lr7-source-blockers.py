@@ -104,6 +104,52 @@ class SourceBlockerTests(unittest.TestCase):
         self.project(False)
         self.assertEqual(before, self.raw)
 
+    def historical(self, as_of="2026-12-16", digest=SHA):
+        return sb.historical_project(PID, self.raw, sb.Catalog(self.root), self.entries,
+                                     {REF: {"items": [self.item]}}, current_digest=digest, as_of=as_of)
+
+    def stale_entry(self):
+        self.a["asOf"] = "2026-12-14"
+        self.entries[0].update(staleReasons=["TEMPORAL_COVERAGE_UNKNOWN"],
+                               temporalValidity={"reviewCompletedOn": "2026-12-14"})
+        self.item["unreadSources"] = ["s"]
+        self.a["dimensions"]["legalForce"] = {"missingSources": [], "value": "UNKNOWN",
+                                               "evidenceRefs": ["e1"]}
+
+    def test_temporally_stale_source_leads_do_not_disappear_or_become_current(self):
+        self.stale_entry()
+        self.archive()
+        self.assertEqual(self.codes(False), set())
+        before = copy.deepcopy(self.entries)
+        rows = self.historical()
+        self.assertEqual({r["code"] for r in rows}, {"SOURCE_NOT_REVIEWED", "LEGAL_FORCE_UNVERIFIED"})
+        self.assertTrue(all(r["classificationBasis"] == "HISTORICAL_REVIEW_REPORTED"
+                            and r["assessmentId"] == "qa-test"
+                            and not r["currentBlockerConfirmed"] and not r["remediationAuthorized"]
+                            for r in rows))
+        self.assertEqual(sb.counts([{"historicalSourceBlockerObservations": rows}]),
+                         {})
+        self.assertEqual(sb.counts([{"historicalSourceBlockerObservations": rows}],
+                                   "historicalSourceBlockerObservations"),
+                         {"LEGAL_FORCE_UNVERIFIED": 1, "SOURCE_NOT_REVIEWED": 1})
+        self.assertEqual(rows, self.historical())
+        self.assertEqual(before, self.entries)
+
+    def test_historical_review_never_replays_archive_absence(self):
+        self.stale_entry()
+        self.assertEqual(self.codes(False), {"SOURCE_NOT_DOWNLOADED"})
+        self.assertNotIn("SOURCE_NOT_DOWNLOADED", {r["code"] for r in self.historical()})
+
+    def test_historical_review_excludes_future_changed_digest_and_current(self):
+        self.stale_entry()
+        self.assertEqual(self.historical(as_of="2026-12-13"), [])
+        self.assertEqual(self.historical(digest=OLD), [])
+        self.entries[0]["temporalValidity"]["reviewCompletedOn"] = "2026-12-17"
+        self.assertEqual(self.historical(), [])
+        self.entries[0]["temporalValidity"]["reviewCompletedOn"] = "2026-12-14"
+        self.entries[0]["staleReasons"] = []
+        self.assertEqual(self.historical(), [])
+
     def test_unregistered_evidence_is_not_download_absence(self):
         self.raw[PID]["evidence"][0]["sourceId"] = "unregistered"
         self.assertEqual(self.codes(), {"SOURCE_IDENTITY_UNVERIFIED"})

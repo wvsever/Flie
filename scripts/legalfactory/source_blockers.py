@@ -77,11 +77,12 @@ class Catalog:
         return " ".join(x for x in (p.get("article"), p.get("paragraph")) if x) or p.get("heading") or p.get("locator") or None
 
 
-def project(pid, raw, catalog, entries, indexed):
+def project(pid, raw, catalog, entries, indexed, *, historical=False):
     """Project direct evidence and current assessment-bound dependency/source gaps.
 
-    entries must already have passed the caller's assessment-current check.
-    Legacy free-text missingSources never prove that a source is absent.
+    Current entries must already have passed the caller's assessment-current check.
+    Historical mode emits review-reported observations only, never current archive
+    or dependency assertions. Legacy free-text missingSources never prove absence.
     """
     rows = []
     p = raw[pid]
@@ -144,10 +145,11 @@ def project(pid, raw, catalog, entries, indexed):
                                                   "path": "/evidence", "observed": "EMPTY_OR_ABSENT"}],
                 dependency=dependency)
 
-    bindings(pid)
-    for dependency in sorted({d for entry in entries for d in entry["assessment"].get("dependencyDigests", {})}):
-        if dependency != pid:
-            bindings(dependency, dependency)
+    if not historical:
+        bindings(pid)
+        for dependency in sorted({d for entry in entries for d in entry["assessment"].get("dependencyDigests", {})}):
+            if dependency != pid:
+                bindings(dependency, dependency)
     for entry in entries:
         a = entry["assessment"]
         result = indexed[a["resultReference"]]
@@ -171,7 +173,7 @@ def project(pid, raw, catalog, entries, indexed):
             if reference and not sid:
                 add("SOURCE_IDENTITY_UNVERIFIED", reference=reference, evidence=evidence, scope=scope,
                     severity=severity, basis="REVIEW_REPORTED")
-            if sid:
+            if sid and not historical:
                 inspect(sid, evidence, "; ".join(provisions) or None)
 
         for reference in item.get("unreadSources", []):
@@ -202,10 +204,38 @@ def project(pid, raw, catalog, entries, indexed):
                 review_gap(code, f.get("missingSource"), {"findingId": f["id"], "path": f["path"],
                            "explanation": f["explanation"]}, "finding", f["severity"], f.get("evidenceIds", []))
         # Explicit source bindings may refer to a source outside direct evidence.
-        for sid, digest in sorted(a.get("sourceDigests", {}).items()):
-            inspect(sid, [{**provenance, "path": "/sourceDigests", "expectedSha256": digest}], expected_hash=digest)
+        if not historical:
+            for sid, digest in sorted(a.get("sourceDigests", {}).items()):
+                inspect(sid, [{**provenance, "path": "/sourceDigests", "expectedSha256": digest}], expected_hash=digest)
     return [v for _, v in sorted({stable(r): r for r in rows}.items())]
 
 
-def counts(rows):
-    return dict(sorted(collections.Counter(b["code"] for r in rows for b in r.get("sourceBlockerDiagnostics", [])).items()))
+def historical_project(pid, raw, catalog, entries, indexed, *, current_digest, as_of):
+    """Retain stale review-reported source leads for the same proposition revision.
+
+    Entries are structurally validated by the quality projection. A stale
+    observation is not a current blocker, source verification or claim input.
+    Exclude future reviews and different proposition digests. Do not infer
+    physical archive absence or replay snapshot observations from stale data.
+    """
+    rows = []
+    for entry in entries:
+        a = entry["assessment"]
+        reasons = sorted(set(entry.get("staleReasons", [])))
+        if not reasons or a["propositionDigest"] != current_digest or a["asOf"] > as_of:
+            continue
+        temporal = entry.get("temporalValidity", {})
+        if (temporal.get("reviewCompletedOn", "9999-12-31") > as_of
+                or {"AFTER_PROJECTION_DATE", "REVIEW_AFTER_PROJECTION_DATE"} & set(reasons)):
+            continue
+        for row in project(pid, raw, catalog, [entry], indexed, historical=True):
+            rows.append({**row, "classificationBasis": "HISTORICAL_REVIEW_REPORTED",
+                         "assessmentId": entry["id"], "assessmentAsOf": a["asOf"],
+                         "assessmentStaleReasons": reasons,
+                         "currentBlockerConfirmed": False,
+                         "remediationAuthorized": False})
+    return [v for _, v in sorted({stable(r): r for r in rows}.items())]
+
+
+def counts(rows, field="sourceBlockerDiagnostics"):
+    return dict(sorted(collections.Counter(b["code"] for r in rows for b in r.get(field, [])).items()))

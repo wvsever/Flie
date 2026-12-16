@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e0904a91-7b6c-4027-b321-0b7dd601d5ca",
   "kind": "reference",
   "title": "Public contracts, corrected quantities and missing prices in the bill of quantities (royal decree of 18 April 2017 on award in the classic sectors, art. 86, original 2017 text): the contracting authority checks quantities a tenderer corrected and rectifies them by its own calculation; a quantity reduction proposed by the tenderer makes the corresponding total price a lump sum insofar as the authority accepts it; corrections of items with presumed quantities that the authority cannot verify are brought back to the original quantity; if a tenderer gives no price for an item the authority may either reject the tender as irregular or keep it, filling the gap with a formula based on the average price the other tenderers gave for that item; accepted reductions of quantities benefit only the tenderers who reported them",
@@ -223,6 +223,8 @@
     "Compared with the Justel consolidation archived as public-procurement-award-royal-decree-2017-04-18 (text updated to 14 January 2026): art. 86 §§ 1-2 read the same in passage p-aef13f29d4e06ee3940a841a as far as compared; the formulas (P = L x Y / X and S = L x Y / X) are printed on two lines and were not quoted. Whether that wording is still in force on 9 December 2026, and any amendment after the consolidation date, was not verified.",
     "Art. 79 § 2 of the same decree (passage p-1a695d057b420902c7e80a9f, read as context, not claimed): the tenderer corrects errors it finds in lump-sum quantities, errors in presumed quantities where the contract documents allow it and the proposed correction is at least ten per cent more or less than the item's quantity, and omissions in the bill of quantities or inventory, and adds a note justifying the corrections to its tender. Art. 86 §§ 3 to 5 (omissions filled by a tenderer, quantities used for the ranking, tenders taken into account) are only partly claimed here.",
     "Whether the provision applies to a given contract (procedure, estimated value, contract documents that derogate) was not verified.",
+    "Scope note (both reviews, package lp-37ac26ec640cd01d3b0f9a03): under art. 4 § 3 of the decree only arts. 6, 7 and 124 apply to low-value contracts (art. 92 of the Act of 17 June 2016: estimated value below EUR 30,000 in the consolidated text), so this article does not apply to them; the successors state this exclusion with evidence.",
+    "LR5 improvement 2026-12-16: split into atomic successors after the blind reviews of package lp-37ac26ec640cd01d3b0f9a03: lk-2143b7bb-998a-40a1-aac4-b8cfecdb0669, lk-226e218f-272b-4540-9535-1e4324b60b94, lk-6aeab10e-21cb-410a-8e4b-b60cfb86092b, stating art. 86 § 1 with § 5 (rectification of corrected quantities), § 2 (unpriced item: rejection or completion by P = L x Y / X, abnormal prices may be disregarded) and § 4 with § 5 (ranking: accepted increases for all, reductions only for the tenderers who reported them); § 3 is not recorded. This record keeps its text, evidence and history; read the successors for the current rule.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -239,14 +241,14 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "4ffeb31e265f1f7a1ed3e0dbf097ef92650625237f1b3022e2c463876392347a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 86 in full with art. 79 § 2; the check of corrected quantities, the lump-sum effect of an accepted reduction, the unpriced item and the rule on reductions are as stated; the quotes for the authority's check were added, art. 79 § 2 is now read and art. 86 placed in Title 2. The Dutch wording was compared with the Justel consolidation to 14 January 2026 and is the same. It applies to a company that tenders for public contracts in the classic sectors."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 86 § 1 (rectification of corrected quantities), § 2 (unpriced item) and § 4 (ranking effect of accepted changes); a blind review found them separate mechanisms. Original meaning kept unchanged.",
+    "successorIds": [
+      "lk-2143b7bb-998a-40a1-aac4-b8cfecdb0669",
+      "lk-226e218f-272b-4540-9535-1e4324b60b94",
+      "lk-6aeab10e-21cb-410a-8e4b-b60cfb86092b"
+    ]
+  },
+  "review": null
 }

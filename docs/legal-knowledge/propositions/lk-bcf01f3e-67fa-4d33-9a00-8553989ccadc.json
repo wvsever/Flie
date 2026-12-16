@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-bcf01f3e-67fa-4d33-9a00-8553989ccadc",
   "kind": "obligation",
   "title": "For a distance contract the enterprise confirms the concluded contract on a durable medium at the latest before performance of the service begins, and starts services during the withdrawal period only on the consumer's express request with acknowledgement of loss of the withdrawal right once fully performed (Code of Economic Law art. VI.46 §§ 7-8)",
@@ -89,7 +89,8 @@
     "For Flie: a work order for a private customer whose contract was concluded at a distance could record the date the confirmation was sent and the customer's express request to start early; Flie must not treat a recorded request as proof that the legal conditions were met.",
     "Applies to contracts between an enterprise and a consumer; the definitions of consumer, enterprise and product (art. I.1) and the Book VI definitions (art. I.8) were not re-read in full for this batch, so whether a given customer (for example a private homeowner acting partly for a business) is a consumer is not established.",
     "Evidence is the archived Dutch Justel consolidated text of the Code of Economic Law (copy updated to 4 August 2026, saved 4 December 2026). The passages have no versionId; Justel consolidations are reading aids, so check the Belgian Official Gazette, the French text and amendments after 4 August 2026. Current force not certified (research date 8 December 2026).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus): two blind Opus initial reviews (run-lr5-opus-w10-4dfc-a and -b, package lp-4dfc75d572da257e1bc43f7f) found this record compound; it joined the art. VI.46 § 7 confirmation duty with the separate § 8 express-request duty for early start, which has its own trigger and consequences. Split into lk-f2fc2792-cd1c-4de6-9a52-138532668e7b, lk-99cfb7f5-e416-4cc3-99ed-5933ade71222, one rule each. This record is kept unchanged as history and should no longer be relied on."
   ],
   "secondOpinions": [
     {
@@ -99,14 +100,13 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "e27413db93668c9f3d86eaf2895839e50c5d1b7e810163c894b3577ee34e1448",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. VI.46 read in full; paragraphs 7 and 8 match, including the payment-obligation condition. It applies to work for a private customer under a distance contract."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; two blind Opus initial reviews (run-lr5-opus-w10-4dfc-a and -b, package lp-4dfc75d572da257e1bc43f7f) found that it joined the art. VI.46 § 7 confirmation duty with the separate § 8 express-request duty for early start, which has its own trigger and consequences. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-f2fc2792-cd1c-4de6-9a52-138532668e7b",
+      "lk-99cfb7f5-e416-4cc3-99ed-5933ade71222"
+    ]
+  },
+  "review": null
 }
