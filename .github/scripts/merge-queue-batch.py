@@ -61,8 +61,8 @@ _recovery_spec.loader.exec_module(_recovery)
 # charged for every member, including repeated shared-path writes.
 # Legal tooling retains static checks and legal regressions but has no
 # application/browser jobs. Keep its budget conservative until sampled.
-WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "full": 600}
-WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "full": 2200}
+WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "queue-tooling": 180, "full": 600}
+WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "queue-tooling": 1100, "full": 2200}
 
 
 def nonnegative_int(value):
