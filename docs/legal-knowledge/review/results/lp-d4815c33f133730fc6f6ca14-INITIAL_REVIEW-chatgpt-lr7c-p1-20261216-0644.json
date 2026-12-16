@@ -1,0 +1,622 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d4815c33f133730fc6f6ca14",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-p1-20261216-0644"
+  },
+  "baseCommit": "8201944c3f02412f482c9042d58f23462b14b42b",
+  "startedAt": "2026-12-16T06:46:27Z",
+  "completedAt": "2026-12-16T06:52:46.130Z",
+  "assigned": [
+    "lk-19502389-9964-4096-aa79-87a759e5f83c",
+    "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+    "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+    "lk-84de28ce-e750-4067-979b-662591f31b3c",
+    "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+    "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+    "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+    "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+    "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+      "inputSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Section 6 requires category 3 fitting-out and closure even when a permit relaxes category 1 conditions, including financial security. All waste must meet category 3 acceptance criteria; only asbestos cement is exempt from the specified tests, while other bonded materials require procedure A. The structured exception is materially incomplete; a warning in limitations does not supply the conditions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split the category 2 and category 1-relaxation regimes; include permit, closure and test conditions and link art. 5.2.4.1.7 section 4.",
+          "evidenceIds": ["e6", "e7", "e8", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Distinct acceptance routes, operational covering and post-closure duties are combined.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate the distinct legally conditioned duties without duplicating them.",
+          "evidenceIds": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3e2f212336cc5af7e07b22e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-d19519476fa43ea7b7859d92",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-e69e5ce90cac69c18c5c68d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and complete current Flemish amendment history; full category 3 acceptance, permit and procedure A dependencies."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "inputSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "VII.1-21 point 3 requires level 3 or 4 when known or suspected necessary, with a specific ministerial lower-level derogation. The proposition gives level 2 without these qualifications.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind both qualifications and the risk analysis; do not make level 2 a universal safe minimum.",
+          "evidenceIds": ["e2", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "VII.1-23 separately requires at least level 3 only when no definitive assessment is possible AND planned use indicates serious risk. VII.1-22 also permits ministerial industrial measures. Neither general uncertainty nor mere presence is that conjunctive trigger.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate VII.1-23 from laboratory uncertainty; link ministerial industrial provisions and annex dependencies.",
+          "evidenceIds": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Isolation wards, laboratories/animal rooms and industrial processes have different actors and operative conditions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split by setting, preserving links to the common risk classification.",
+          "evidenceIds": ["e1", "e2", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-0ecf1865ee92b2d5d6d85987",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-44781ddc99bef33ea9477538",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic current annex VII.1-2 and VII.1-3 tables and amendment history; complete risk-analysis/classification dependencies. The archive contains flattened annex text, not a fully verified table."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+      "inputSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The archived article requires registered notice at latest fifteen days before cancellation takes effect, with the date. Official Justel RD 25 April 2024 arts. 1-2 establishes the new Order regime and repeal of both 2003 council statutes on 1 January 2025. It does not by itself establish the replacement recipient in article 13. Current routing is unverified.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Preserve the historical recipient and notice clock; verify statutory succession or amendment before replacing the recipient. Distinguish the quarterly electronic insurer list.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51cb3af4b6e610df2a75dd09",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic 27 March 2023 surveyor Order Act NUMAC 2023041904, current recipient/succession and complete 2019 Act amendments; verify source archive bindings for RD 25 April 2024 NUMAC 2024005013."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+      "inputSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 19/1 expressly concerns infringements by architects. Article 19/2 is in that procedure, not a generic administrative fine for every construction service provider.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Explicitly scope to the architect enforcement procedure and competent officials.",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The three-month period is the prosecutor non-decision trigger from receipt of the infringement report, not a deadline for the competent officials or ninety days. The current timing text states the trigger but its placement under a deadline-like record risks misconstruing the clock.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Make the trigger a condition; distinguish the clock owner and exact receipt event.",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The full article also covers decisions not to prosecute, propose settlement or criminal mediation; the officials decide whether to start a procedure, not whether a fine is automatically owed. The current condition refers to rather than encodes these alternatives.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Encode alternative triggers or a narrowly scoped linked proposition with full context.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64b3d5dff0545d8db522019b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Current complete 2019 Act and Economic Law Code XV.60/4; authentic Act 9 February 2024 art. 192 and subsequent amendment history."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-84de28ce-e750-4067-979b-662591f31b3c",
+      "inputSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 13 section 3 names the Federal Council in the archived wording. The official decree of 25 April 2024 repeals the council-creating 2003 statute on 1 January 2025. Neither the old contract wording nor repeal alone proves the current correct contact details.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Verify current successor and the contract-content obligation; preserve historic wording rather than substituting the Order automatically.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51cb3af4b6e610df2a75dd09",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic 27 March 2023 Order Act NUMAC 2023041904; current article 13 and successor-recipient provisions; archived binding of RD 25 April 2024 NUMAC 2024005013."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+      "inputSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 19 proportionality and article 20 identification are separate duties of inspectors.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split the two obligations and retain the actual inspector actor.",
+          "evidenceIds": ["e1", "e2", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The article 20 nondisclosure exception relates to article 42/1 discrimination investigations, not article 19 proportionality. The article 42/1 context also requires a statutory trigger and prior written prosecutor approval; the blanket combined action can misroute the exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Attach nondisclosure solely to identification, with the statutory article 42/1 conditions; retain proportionality independently.",
+          "evidenceIds": ["e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e4b5916c26f7e22be69899c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-8e32747f3e3f6c9302f61dd5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2018 and later amendment chain; complete article 42/1 including the truncated end of the available context."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+      "inputSha256": "fb4ddaaa3749f970640f037d3b6306a1f6170070ac280624084bb79a0bbbb744",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Where the authority cannot allocate contract value among members of a combination, it must report the count and aggregate value by works, supplies or services. The archived article confirms the separate aggregation path. This is absent from the operative fields, although limitations mention it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the combination-reporting rule; preserve the strictly below EUR 3000 exclusion, not a <= threshold.",
+          "evidenceIds": ["e2", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The federal digitisation service publishes compliance indicators; this is not a condition the buyer or contractor performs. The buyer submits the annual report to the art. 163 contact point.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate the publication actor from the buyer obligation; do not turn contractor identifier data into a contractor reporting duty.",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d33ff4369b92fe151669e06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 8 February 2023 art. 10; current arts. 92 and 163 section 2, implementing methodology and amendment history."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fb4ddaaa3749f970640f037d3b6306a1f6170070ac280624084bb79a0bbbb744",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+      "inputSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The paper-card rule must not be generalized to temporary unemployment. The reproduced 9 July 2024 RD arts. 1-2, 6-7 makes electronic use mandatory for temporary unemployment under arts. 106-108 from 1 January 2025, excludes the sheltered/social-workshop and custom-work joint committee, and provides conditional transitional paper use through June 2025, extendible at most through December 2025. RVA guidance corroborates. The Gazette original was not reachable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Scope this record to lawful paper-card use; link electronic and transitional regimes and do not infer a current paper entitlement.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Article 41 permits forwarding at earliest month end; the title can imply an exact deadline. Electronic confirmation is a separate article 71ter process; its full timing and exceptions need authentic verification.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State earliest paper submission, separate electronic confirmation and preserve worker-side signature responsibility.",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b98241ff51f7bb12884055a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text of RD 9 July 2024 NUMAC 2024203552 and current 1991 RD arts. 71/71ter with later amendments, including 2025-26 transitions and electronic submission timing."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+      "inputSha256": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Article 119 section 2 requires exposure in Belgium and, except for mesothelioma, additional exposure/diagnostic criteria. Article 120 section 3 requires death due to the listed disease, actual payer and no equivalent funeral allowance under listed regimes. Survivor conditions are separately detailed in section 2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the respective conditions to distinct claims; avoid a generic entitlement.",
+          "evidenceIds": ["e8", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Article 120 section 4 indexes benefits under sections 1-3. EUR 10000 and EUR 1000 are statutory base figures, not verified present amounts; article 121 separately distinguishes cumulation/reduction by disease.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate the base figures from effective indexed amounts and link implementing and cumulation rules. Do not treat the archived limitation about a missing decree as verified without checking the archive.",
+          "evidenceIds": ["e12", "e13"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The chapter begins 1 April 2007, but archived amendment notes show the mesothelioma capital and funeral costs introduced by Act 5 May 2019 art. 4 effective 1 June 2019; ovarian cancer amendments effective 19 August 2022. The chapter commencement is not the commencement of each benefit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate legal timelines for each entitlement and verify the authentic amendments.",
+          "evidenceIds": ["e12", "e16"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separate benefits, actors, application and appeal rights are bundled together.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split victim benefit, survivor capital, funeral costs and appeals; preserve contextual retrieval.",
+          "evidenceIds": ["e10", "e12", "e13", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39379c05d5e325b280478863",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-6fdc9ccd29811a01a3e27779",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-e5b33c7758c2bc53eba3362a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-03792bb698542c5cca248282",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 5 May 2019 arts. 3-5, 14 June 2022 and subsequent amendments; full indexed amount and implementing RD 11 May 2007 binding and current consolidated version."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    },
+    {
+      "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+      "inputSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Article 39 section 2 requires image-taking intended to establish a worker-wellbeing infringement AND an actual or possible accident resulting from that infringement. The wording only partly quoted in the record does not encode the full causal conjunction. The exception to image authorization does not itself waive entry authorization.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Restore the conjunctive test and link separate entry authorization.",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 39 section 1 includes lawfully made/obtained third-party images; section 2 concerns occupied spaces; section 3 gives rebuttable evidentiary value only with an article 64 report plus additional cumulative fields, including official identity, device, description and link, scale if detail, appendix and matching numbering when multiple images.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate the powers and evidentiary effect; require all applicable report conditions, not just selected examples.",
+          "evidenceIds": ["e1", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/4",
+          "explanation": "The source context indexes the continuation of article 39 under article 24 after the cross-reference to article 24 section 2. The text and article 39 sequence establish a locator/extraction error even though quote validation passes.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Repair index locator through the supported archive workflow; do not rewrite historical attestations.",
+          "evidenceIds": ["e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87bd590fedb882b5dcb8ad75",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-14e19e4fa305f7ce6439158d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the cited archived article/excerpts; full legal version and source chain not established."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 15 May 2024 art. 23 and subsequent amendments; current article 39 locator verification and full article 24 entry authorization context."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind independent reassessment of the exact digest; historical material findings retained or restated, not resolved. Existing rejection and restrictions remain."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 7.7,
+      "detail": "run by the remote factory executor at 8201944c3f02412f482c9042d58f23462b14b42b"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.6,
+      "detail": "run by the remote factory executor at 8201944c3f02412f482c9042d58f23462b14b42b"
+    }
+  ],
+  "notes": "Targeted supplemental non-blind assessment of ten original P1 cohort members. Re-read bound archived target articles and selected context, compared prior published findings; not a full independent source/version audit. Current main delta from bundle base changes only remote executor code/tests/docs, not legal inputs. Additional source checks: official Justel https://www.ejustice.just.fgov.be/eli/arrete/2024/04/25/2024005013/justel ; reproduced RD 9 July 2024 https://refli.be/nl/lex/2024203552 and RVA https://www.rva.be/burgers/tijdelijke-werkloosheid/de-elektronische-controlekaart-ec3.2 ; the official RD original was not accessible. These checks are not archived source acquisitions. No current force, full annex verification, exhaustive semantic uniqueness, PASS, or gate relaxation claimed."
+}
