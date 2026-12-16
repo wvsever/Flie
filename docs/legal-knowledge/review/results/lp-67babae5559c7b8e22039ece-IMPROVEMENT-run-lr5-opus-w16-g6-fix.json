@@ -1,0 +1,330 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-67babae5559c7b8e22039ece",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-g6-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "463869db5aa3869a67d18cf72baff7d08b21e833",
+  "startedAt": "2026-12-16T14:33:42Z",
+  "completedAt": "2026-12-16T14:41:25Z",
+  "assigned": [
+    "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+    "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+      "inputSha256": "32d695d17632ab9fe968587dce4568d90f85338f9106c89a943dd050d6c13fbe",
+      "outputSha256": "a2611e7efd222357a516a8eef55a442c22da8214c528e45f27d7c46f7f23b1e1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fa f1] Energiebesluit art. 9.3.7 (archived version 1546007, from 1 September 2026, inserted by the decree of 8 July 2022 and amended by art. 47 of the decree of 29 May 2026) provides that where a building or unit subject to the renovation obligation changes destination within six years after the authentic deed, 'in afwijking van artikel 9.3.1 en 9.3.4' other minimum levels apply: a non-residential building converted to a single-family house, collective dwelling or apartment gets the residential levels of arts. 9.3.4 and 9.3.5, and one converted to an industrial or non-residential agricultural building gets no minimum level (11°). The record lists only the art. 9.3.2 exemptions and the ministerial art. 93/1 exemption, so it would present the four measures as due for a building that is converted within the six years. No other proposition cites art. 9.3.7.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add an exception (or an EXCEPTION_TO record bound by digest) citing Energiebesluit art. 9.3.7, first subparagraph, 1°, 2° and 11° (passage p-a3e79ad7243c52a2bbc1ad26, version from 1 September 2026): on a change of destination within six years after the deed, the art. 9.3.1 measures are replaced by the levels for the new destination, or by none for an industrial or non-residential agricultural building; note the new-EPC duty of its second subparagraph and that 3° to 10° (changes into non-residential) are outside this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified Energiebesluit art. 9.3.7 (Codex version 1546007 from 1 September 2026; art. 47 of the decree of 29 May 2026 replaces 'notariële overdracht' there, in force 1 September 2026 under its art. 69). Added an exception quoting the opening words ('in afwijking van artikel 9.3.1 en 9.3.4'), 1°, 2°, 11° and the second subparagraph (new EPC for 1° to 10°); 3° to 10° and the residential levels are marked as not stated in this record.",
+          "resolutionEvidence": ["e28", "e29", "e30", "e31", "e32", "p-a3e79ad7243c52a2bbc1ad26"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fa f2] The GWP redirection limitation correctly reads annexes I, II and IV of Regulation 517/2014 as annexes I, III and VI of Regulation 2024/573 (annex X correlation table, checked), but does not note that gases in the new annex II of 2024/573 have no counterpart in the old reference; worth one sentence so the GWP basis is not overstated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e25", "e26"],
+          "proposedCorrection": "Add to the quantities or limitations that substances listed only in annex II of Regulation 2024/573 are not covered by the redirected reference and their treatment is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quantities now say that the redirected reference covers annexes I, III and VI of Regulation 2024/573 only (annex X rows quoted) and that substances listed only in its annex II (heading quoted) have no counterpart; their treatment is unknown.",
+          "resolutionEvidence": [
+            "e33",
+            "e34",
+            "p-d913c48680c2349e77097cd7",
+            "p-ce5093eb65d53d99af67a5de"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed14a6eac1d42ff9215f7963",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd898b843bd279c5965ecddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae631de0c04b79e0bda4e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eefd681904ae816f391b5ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d913c48680c2349e77097cd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce5093eb65d53d99af67a5de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit Annex XII (minimum installation requirements for renovation), not archived",
+        "Earlier versions of Energiebesluit art. 9.3.1 and the government decree of 12 December 2025, not archived"
+      ],
+      "notes": "Added the art. 9.3.7 change-of-destination derogation as an exception and the annex II gap in the redirected GWP reference; Fb found no issues (PASS)."
+    },
+    {
+      "propositionId": "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+      "inputSha256": "e5da40eaa16a40d59372d68a007a703ce2b45d9143e601165177dcd95d6f5f77",
+      "outputSha256": "9491e89a1593d6f7893ae001df011b00f2db403ec5ba0d43cadd72ef77cae696",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] The record joins three independently amendable rules of VLAREM II art. 6.8.1.2 with different triggers and consequences: (a) the prohibition on using or holding CFCs and halons for refrigeration installations and heat pumps (second subparagraph); (b) the obligation that operations before commissioning follow EN 378 or an equivalent code of good practice (third subparagraph), a pre-commissioning duty that falls in practice on the installer; and (c) the cross-application of art. 5.16.3.3, § 3, 1° to 3°, and §§ 4 to 8 (fourth subparagraph), itself a bundle of duties stated in four other records. The kind 'prohibition' does not describe (b) or (c), and the title lists all three. A change to any one (for example EN 378 replaced by another standard) would invalidate the whole record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Keep this record as the CFC/halon prohibition for non-classified stationary refrigeration installations and heat pumps (with the scope sentence and 500 W exclusion). Move the EN 378 pre-commissioning duty into its own obligation record with the same scope and exclusion. Express the cross-application of art. 5.16.3.3 as a relationship or limitation (or a separate record) that points to the four existing art. 5.16.3.3 records, adding SPLIT successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three atomic successors: lk-ab06291e-62fb-4c21-a646-8309e070764b (CFC and halon prohibition, second subparagraph), lk-7f2f0cab-1e65-4283-b610-ae50d6195315 (pre-commissioning under EN 378, third subparagraph, kind obligation) and lk-d21f2907-e579-4274-b4ee-6bf044251d45 (cross-application of art. 5.16.3.3, § 3, 1° to 3°, and §§ 4 to 8, fourth subparagraph, kind reference, pointing to the existing records of those conditions). Each keeps the section 6.8.1 scope, the 500 W chapter exclusion and the date heat pumps were added (BVR 24 June 2022, art. 39, from 26 November 2022). Original marked SPLIT with successorIds; successors carry SPLIT_FROM.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "p-9d383e2397d2f6602ebad21a",
+            "p-51bbddf11ef40c0360f1cb2d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fa f2] Art. 6.8.1.3 (from 5 September 2016) makes art. 5.16.3.3, § 3, 4°, apply as well to non-classified stationary refrigeration installations; the limitation lists only § 3, 1° to 3°, and §§ 4 to 8 from art. 6.8.1.2, which could suggest § 3, 4° does not apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation that art. 6.8.1.3 separately applies art. 5.16.3.3, § 3, 4°, to non-classified stationary refrigeration installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 6.8.1.3 (version from 5 September 2016): 'Voor niet-ingedeelde stationaire koelinstallaties gelden de voorwaarden, vermeld in artikel 5.16.3.3, § 3, 4°.' Successor lk-d21f2907-e579-4274-b4ee-6bf044251d45 now has a limitation naming it and the record lk-e4f5b18a-6b0f-467b-bdd8-a75b78f63d09 for § 3, 4°.",
+          "resolutionEvidence": ["p-361c3634d533370540abf974"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] The record joins three independently amendable consequences of art. 6.8.1.2 under kind 'prohibition': the ban on using or holding CFCs and halons, the duty to perform pre-commissioning operations under EN 378 or an equivalent code, and the cross-reference applying art. 5.16.3.3, § 3, 1° to 3°, and §§ 4 to 8 to non-classified installations. The last is already carried as conditions by the § 6 records (lk-94773bfd, lk-329ab7d4, lk-54de26cc, lk-4842f531), so restating it as an action duplicates them, and the EN 378 duty is a positive obligation, not a prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Keep this record as the CFC and halon prohibition (title, action and kind limited to e2/e8, with the section 6.8.1 scope and the 500 W hermetic exclusion). Create a separate obligation record for the EN 378 pre-commissioning duty with the same scope and exclusion, linked by SPLIT_FROM. Move the art. 5.16.3.3 cross-reference out of the action into a limitation or relationship pointing to the existing records that apply those conditions through art. 6.8.1.2.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Fa f1. The § 6 to § 8 records already name art. 6.8.1.2, but the § 3, 1° to 3°, and § 4 records do not, so the cross-application is kept as its own reference record with limitations pointing to all referred records (stale pointers to split records lk-68f85964 and lk-d3995bd6 replaced by their successors).",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-9d383e2397d2f6602ebad21a"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fb f2] Art. 6.8.1.3 (from 5 September 2016) additionally applies art. 5.16.3.3, § 3, 4° to non-classified stationary refrigeration installations; the record lists only the art. 6.8.1.2 cross-reference and does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 6.8.1.3 and the record (if any) that covers art. 5.16.3.3, § 3, 4°, or state that none exists yet.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Fa f2: limitation names art. 6.8.1.3 and lk-e4f5b18a-6b0f-467b-bdd8-a75b78f63d09.",
+          "resolutionEvidence": ["p-361c3634d533370540abf974"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e04f7371e59ac42b4124d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086da9c2894b8eb6b5934cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01afb5af31d38be8da93c559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59d3933244af80437ad06d9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25d840d888a8c364ddafb12a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-778907386ee56bb7f3ba5602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9fc0bd814ac47b5978dc66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-361c3634d533370540abf974",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EN 378 (standard, not archived)",
+        "VLAREM I classification list subrubric 16.3 (not read)",
+        "Earlier wording of VLAREM II art. 6.8.1.2 (before 26 November 2022), not archived"
+      ],
+      "notes": "Split into lk-ab06291e-62fb-4c21-a646-8309e070764b, lk-7f2f0cab-1e65-4283-b610-ae50d6195315, lk-d21f2907-e579-4274-b4ee-6bf044251d45; successor digests: lk-ab06291e-62fb-4c21-a646-8309e070764b b0274d2f2a6dd3613b194bf7db313c4f40d7b0996d84a4b3df0eef7eebf3bf87, lk-7f2f0cab-1e65-4283-b610-ae50d6195315 e5f08f4ed004b9edee6d8bcfc9023ce6cb6fd996f3a9f399270b331e252ae0df, lk-d21f2907-e579-4274-b4ee-6bf044251d45 fba7750ffd457839db0ae6c30a13a0871cdeb92936758feaa3419aa56dec72dd. No unassigned record has a typed relationship to lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd; unassigned records that name it in text: lk-3d7bce21, lk-94773bfd, lk-329ab7d4, lk-54de26cc, lk-4842f531, lk-d495f9ac, lk-f6e1e4a4, lk-eaafb8e6, lk-96ef0b55.",
+      "successorIds": [
+        "lk-ab06291e-62fb-4c21-a646-8309e070764b",
+        "lk-7f2f0cab-1e65-4283-b610-ae50d6195315",
+        "lk-d21f2907-e579-4274-b4ee-6bf044251d45"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w16/stage-fix/run-lr5-opus-w16-g6-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
