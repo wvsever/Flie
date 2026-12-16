@@ -22,7 +22,7 @@ from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from legalfactory import claims, guard, protocol, quality, queue, remote  # noqa: E402
+from legalfactory import claims, contextview, guard, protocol, quality, queue, remote  # noqa: E402
 from legalfactory.remotestore import Store  # noqa: E402
 
 REG0 = "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"  # P0
@@ -547,6 +547,66 @@ class RequestValidationTest(Fixture):
         self.assertEqual(documented, set(remote.OPERATIONS))
         response = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/response.schema.json").read_text())
         self.assertEqual(response["properties"]["status"]["enum"], list(remote.STATUSES))
+
+    def test_request_schema_index_is_exact_and_current(self):
+        folder = HERE.parent / "docs/legal-knowledge/review/remote"
+        schema = json.loads((folder / "request.schema.json").read_text(encoding="utf-8"))
+        rendered = contextview.render_request_index(schema)
+        self.assertEqual((folder / "request-schema-index.md").read_text(encoding="utf-8"), rendered)
+        lines = rendered.splitlines()
+        envelope = json.loads(lines[6])
+        self.assertEqual(envelope, {k: v for k, v in schema.items() if k != "allOf"})
+        parameters = {rule["if"]["properties"]["operation"]["const"]:
+                      rule["then"]["properties"]["parameters"] for rule in schema["allOf"]}
+        for entry in lines[7].removeprefix("operation line map: ").split(" | "):
+            operation, number = entry.split("=")
+            self.assertEqual(json.loads(lines[int(number) - 1]),
+                             {"operation": operation, "parameters": parameters[operation]})
+
+    def test_large_response_has_atomic_bounded_navigation_view(self):
+        ex = self.runner()
+        body = self.request("queue.build", {})
+        raw = json.dumps(body).encode()
+        # Exercise the actual write-once store, not only the view formatter.
+        payload = {"packages": [{"id": str(i), "detail": "synthetic " * 100} for i in range(40)],
+                   "matchedPropositions": 40}
+        with mock.patch.dict(remote.OPERATIONS, {"queue.build": (lambda *args: (payload, {}), "test")}):
+            response = ex.answer(raw, body["requestId"] + ".json", SESSION_A)
+        canonical = ex.store.read(remote.response_path(body["requestId"]))
+        sidecar = ex.store.read(contextview.response_summary_path(body["requestId"]))
+        self.assertEqual(json.loads(canonical), response)
+        self.assertEqual(response["result"], payload)
+        self.assertEqual(response["files"], [])
+        self.assertLessEqual(len(sidecar), contextview.SUMMARY_LIMIT)
+        view = json.loads(sidecar)
+        self.assertEqual(view["canonical"]["sha256"], remote.sha256(canonical))
+        self.assertEqual(view["canonical"]["bytes"], len(canonical))
+        self.assertEqual(view["resultCounts"]["packages"], 40)
+        self.assertNotIn("synthetic", sidecar.decode())
+        self.assertIsNone(ex.answer(raw, body["requestId"] + ".json", SESSION_A))
+        self.assertEqual(ex.store.read(contextview.response_summary_path(body["requestId"])), sidecar)
+
+    def test_small_response_does_not_duplicate_storage(self):
+        ex = self.runner()
+        body = self.request("queue.build", {})
+        self.send(ex, body)
+        canonical = ex.store.read(remote.response_path(body["requestId"]))
+        self.assertLessEqual(len(canonical), contextview.FULL_RESPONSE_THRESHOLD)
+        self.assertFalse(ex.store.exists(contextview.response_summary_path(body["requestId"])))
+
+    def test_large_failure_is_not_mistaken_for_approval(self):
+        response = {
+            "requestId": "fr-test", "requestSha256": "a" * 64, "operation": "validate.proposition",
+            "status": "FAILED", "execution": {"executorCommit": "b" * 40},
+            "result": {"allValid": False, "diagnostics": ["material failure"] * 1000},
+            "files": [], "errors": [{"code": "FAILED_CHECK", "message": "failure"}],
+        }
+        canonical = remote.dumps(response)
+        view = json.loads(contextview.response_summary(response, canonical))
+        self.assertEqual(view["status"], "FAILED")
+        self.assertEqual(view["selectedScalars"]["allValid"], False)
+        self.assertEqual(view["errorCodePreview"], ["FAILED_CHECK"])
+        self.assertIn("canonical response", view["notice"])
 
     def test_request_is_answered_once(self):
         ex = self.runner()
