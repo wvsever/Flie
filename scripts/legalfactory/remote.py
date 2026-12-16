@@ -446,7 +446,7 @@ class Executor:
                 data = self.stored_json(p["queueRequestId"], name)
                 if data is None:
                     continue
-                for pack in data.get("packages", [data]):
+                for pack in data.get("packages", [data]) + data.get("recheckPackages", []):
                     if pack.get("packageId") == package_id:
                         return pack
             raise Refusal("NOT_FOUND", "PACKAGE_NOT_FOUND", f"{package_id} is not in the files of {p['queueRequestId']}")
@@ -627,6 +627,17 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if package.get("scope", "").startswith("source-recheck:"):
+        if p["role"] != "REVIEWER":
+            raise invalid("source recheck packages require an independent REVIEWER claim")
+        try:
+            recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
+                                                [m["id"] for m in package["members"]],
+                                                package["assessmentAsOf"], led.load(), ex.now())
+        except ValueError as error:
+            raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+        if not any(k["packageId"] == package["packageId"] for k in recheck["recheckPackages"]):
+            raise Refusal("CONFLICT", "SOURCE_RECHECK_CHANGED", "replan the source recheck")
     if package.get("scope", "").startswith("remediation:"):
         if p["role"] != "IMPROVER":
             raise invalid("LR7-D remediation packages require an IMPROVER claim")
@@ -883,7 +894,27 @@ def op_remediation_plan(ex, request, given):
                                          p["asOf"], ex.ledger(request).load(), ex.now())
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
-    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"]}, {"plan.json": dumps(plan)}
+    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"],
+            "recheckPackages": plan["recheckPackages"]}, {"plan.json": dumps(plan)}
+
+
+def op_remediation_discover(ex, request, given):
+    """Find source-bound rechecks after acquisition/indexing, without making claims."""
+    p = params(given, required={"asOf": date, "sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
+    if p["asOf"] > ex.now().date().isoformat():
+        raise invalid("asOf cannot lie in the future")
+    snap = ex.snapshot(True)
+    try:
+        plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now())
+    except ValueError as error:
+        raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+    ids = set(p["sourceIds"])
+    items = [i for i in plan["items"] if any(s["sourceId"] in ids for t in i["recheckTargets"] for s in t["sources"])]
+    affected = {i["id"] for i in items}
+    packages = [k for k in plan["recheckPackages"] if any(m["id"] in affected for m in k["members"])]
+    data = {"baseCommit": snap["baseCommit"], "asOf": p["asOf"], "sourceIds": sorted(ids),
+            "items": items, "packages": [], "recheckPackages": packages}
+    return {"affectedPropositions": len(items), "recheckPackages": packages, "sourceIds": sorted(ids)}, {"plan.json": dumps(data)}
 
 
 # ---- operations: validation and checks ----------------------------------------------------------------------------
@@ -1420,7 +1451,8 @@ def check_assessments(ex, snap, result, name, known, assessments):
     from . import policy, quality
     schema, domains = quality.load_contract(ex.root)
     reference = f"{queue.RESULTS}/{name}"
-    indexed = {reference: result}
+    indexed = {f"{queue.RESULTS}/{filename}": previous for filename, previous in snap["results"]}
+    indexed[reference] = result
     policies = policy.load(ex.root / quality.REVIEW / "policy")
     registry = queue.read_sources(ex.root)
     passages = quality.index_passages(ex.root)
@@ -1874,6 +1906,7 @@ OPERATIONS = {
     "source.search": (op_source_search, "search the archived legal sources"),
     "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
     "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
+    "remediation.discover": (op_remediation_discover, "source-specific LR7-D reassessment discovery"),
     "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
     "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
     "validate.digests": (op_validate_digests, "current proposition digests"),
