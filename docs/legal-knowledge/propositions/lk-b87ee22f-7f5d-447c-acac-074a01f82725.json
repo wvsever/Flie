@@ -85,11 +85,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Op 1 oktober 2012 treden in werking :"
+    },
+    {
+      "id": "e9",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d3080e58279770367262458f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever wordt van deze mededeling vrijgesteld indien gedurende de kalendermaand voor de betrokken werknemer reeds mededeling werd gedaan met toepassing"
+    },
+    {
+      "id": "e10",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d3080e58279770367262458f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van artikel 50, derde lid."
     }
   ],
   "actor": {
-    "text": "Employer that must communicate electronically to the RVA, in each calendar month, the first day of actual suspension of a manual worker's contract for lack of work for economic reasons under art. 51, § 3quater, first paragraph, of the Act of 3 July 1978 (including PC 124 construction employers).",
-    "evidenceIds": ["e6", "e3"]
+    "text": "Employer that must communicate electronically to the RVA, in each calendar month, the first day of actual suspension of a manual worker's contract for lack of work for economic reasons under art. 51, § 3quater, first paragraph, of the Act of 3 July 1978 (including PC 124 construction employers), unless the exemption of the last paragraph of § 3quater applies for that worker and month (see exceptions).",
+    "evidenceIds": ["e6", "e3", "e9"]
   },
   "action": {
     "text": "Must make the communication on the first day of actual suspension or the following working day; only where it knows with certainty that the contract will actually be suspended may it send the communication in advance, and then at the earliest on the fifth working day before that first day.",
@@ -105,7 +125,12 @@
       "evidenceIds": ["e1", "e2"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Art. 51, § 3quater, last paragraph, of the Act of 3 July 1978: the employer is exempt from this monthly communication if, in the same calendar month, a communication was already made for the worker concerned under art. 49, § 2, first paragraph (technical disruption), or art. 50, third paragraph (bad weather); the earliest-sending rule of art. 1ter then has no communication to govern for that worker and month.",
+      "evidenceIds": ["e9", "e10"]
+    }
+  ],
   "timing": [
     {
       "text": "Earliest advance sending: the fifth working day before the first day of actual suspension in the month; otherwise on that first day or the following working day.",
@@ -129,7 +154,8 @@
     "Related decree record: lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35 (art. 1ter in full, with the cancellation window).",
     "For Flie: the communication is an official filing; Flie must not claim it was made unless the RVA's electronic acknowledgement confirms it.",
     "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-16: rebuilt on the binding text after two blind Opus initial reviews (run-lr5-opus-w14-642e-a and -b, package lp-642eaf5b7928a70e789fd36e) found that leaflet E21 led although art. 1ter of the royal decree of 14 November 2011 is archived. Actor, action and timing now rest on art. 1ter and art. 51, § 3quater, of the Act; the 2014 wording date and the 2012 repeal of the PC 124 decree of 13 March 2011 are added; 'premature counts as none, no benefits' stays labelled RVA guidance; the earlier limitation that the law was not re-read is removed."
+    "LR5 improvement 2026-12-16: rebuilt on the binding text after two blind Opus initial reviews (run-lr5-opus-w14-642e-a and -b, package lp-642eaf5b7928a70e789fd36e) found that leaflet E21 led although art. 1ter of the royal decree of 14 November 2011 is archived. Actor, action and timing now rest on art. 1ter and art. 51, § 3quater, of the Act; the 2014 wording date and the 2012 repeal of the PC 124 decree of 13 March 2011 are added; 'premature counts as none, no benefits' stays labelled RVA guidance; the earlier limitation that the law was not re-read is removed.",
+    "LR5 improvement 2026-12-16: after the blind Opus final reviews (run-lr5-opus-w14-g6-fa and -fb, package lp-81656e91cd31ab527ad21886) the exemption of art. 51, § 3quater, last paragraph, of the Act of 3 July 1978 (communication already made that month for the worker under art. 49, § 2, first paragraph, or art. 50, third paragraph) is added as an exception and the actor is qualified accordingly. The paragraph before it (training plan under art. 51ter, Act of 27 December 2012, art. 45) has an undetermined entry into force in the archived Justel text, so the exemption is cited as the last paragraph rather than by number."
   ],
   "secondOpinions": [
     {

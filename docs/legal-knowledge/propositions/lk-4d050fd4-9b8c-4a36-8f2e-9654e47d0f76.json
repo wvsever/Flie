@@ -1,11 +1,81 @@
 {
   "schemaVersion": "1.2.0",
   "id": "lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76",
-  "kind": "prohibition",
-  "title": "RVA leaflet E21 (guidance): a manual worker can be placed in temporary unemployment for economic reasons only for a full working day (all hours he would normally have worked that day), not for part of a day; binding basis not located",
+  "kind": "financial",
+  "title": "Unemployment royal decree of 25 November 1991, art. 99, 3°: for temporary-unemployment benefits only the loss of a full working day under the worker's normal schedule counts (half days only where art. 74, § 1 allows); RVA leaflet E21 (guidance) states it as: a manual worker can be placed in economic temporary unemployment only for full days",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
+    {
+      "id": "e3",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-09073563713e41f1113ce950",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "P: het aantal uren waarop de werknemer tijdelijk werkloos werd gesteld in de beschouwde maand en waarvoor geen loon verschuldigd is;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-09073563713e41f1113ce950",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover geen afwijking voorzien werd krachtens artikel 74,"
+    },
+    {
+      "id": "e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-09073563713e41f1113ce950",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "slechts rekening gehouden met het verlies van een volledige arbeidsdag, zoals bepaald door het (normaal werkrooster van de betrokken werknemer);"
+    },
+    {
+      "id": "e6",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-a5992b3545b9b89970a0c231",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 44 kunnen de werknemers bedoeld in artikel 28, "
+    },
+    {
+      "id": "e7",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-a5992b3545b9b89970a0c231",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vastgesteld door de Minister na advies van het beheerscomit"
+    },
+    {
+      "id": "e8",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-a5992b3545b9b89970a0c231",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitkeringen genieten voor halve werkloosheidsdagen."
+    },
+    {
+      "id": "e9",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-84f2f66f75d40a683bcd6e10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om uitkeringen te kunnen genieten moet de werkloze wegens omstandigheden onafhankelijk van zijn wil zonder arbeid en zonder loon zijn."
+    },
     {
       "id": "e1",
       "sourceId": "rva-infoblad-e21-construction-economic",
@@ -28,34 +98,47 @@
     }
   ],
   "actor": {
-    "text": "Construction employer placing manual workers in temporary unemployment for economic reasons (RVA guidance).",
-    "evidenceIds": ["e1"]
+    "text": "Temporarily unemployed worker claiming unemployment benefits under the royal decree of 25 November 1991 (in construction: a manual worker placed in temporary unemployment for economic reasons by his employer).",
+    "evidenceIds": ["e3", "e1"]
   },
   "action": {
-    "text": "RVA guidance (leaflet E21, INSTRUCTION, not law): may place the worker in temporary unemployment only for a full working day, i.e. for the total number of hours he would normally have worked that day.",
-    "evidenceIds": ["e1"]
+    "text": "Binding rule (art. 99, 3°): in counting P, the hours of temporary unemployment without wage in the month, only the loss of a full working day as set by the worker's normal schedule is taken into account, unless a derogation applies under art. 74, § 1. RVA guidance (leaflet E21, INSTRUCTION, not law) turns this into employer practice: the employer may place the worker in temporary unemployment only for a full working day, i.e. for the total number of hours he would normally have worked that day.",
+    "evidenceIds": ["e3", "e5", "e4", "e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Binding context (art. 44): to receive benefits the unemployed person must be without work and without wage owing to circumstances beyond his control.",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Art. 74, § 1, derogating from art. 44: the workers referred to in art. 28, § 3, 1° and 3° (port workers; 3° has no text in the consolidation since the Act of 18 July 2025, from 1 March 2026) and the workers in categories set by the Minister after advice of the management committee may receive benefits for half unemployment days. No ministerial category covering construction workers was found in the archive (see limitations).",
+      "evidenceIds": ["e6", "e7", "e8", "e4"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
-      "text": "Example given by the leaflet: a worker who normally works 8 hours a day cannot be placed in temporary unemployment for 4 hours.",
+      "text": "Example given by leaflet E21 (guidance): a worker who normally works 8 hours a day cannot be placed in temporary unemployment for 4 hours.",
       "evidenceIds": ["e2"]
     }
   ],
   "limitations": [
-    "Legal basis unknown: no binding provision stating this rule was located in the archived Act of 3 July 1978 (art. 51) or royal decree of 25 November 1991 by a search for full-day wording; the ministerial decree of 26 November 1991 was not searched. The rule is the leaflet's and must not be stated as law.",
-    "For Flie: time records with partial days would not support a half-day of economic unemployment according to this guidance.",
-    "RVA/ONEM employer leaflet E21 on temporary unemployment for economic reasons in construction (rva-infoblad-e21-construction-economic, archived update of 18 March 2025) is administrative guidance (INSTRUCTION), not law; later versions were not verified.",
-    "LR5 improvement 2026-12-16: split from the compound record lk-11ed7d68-ff3b-4b48-9219-54200676283f, which two blind Opus initial reviews (run-lr5-opus-w14-2098-a and -b, package lp-209801bc84507e1f2521203b) found bundled independently amendable rules with different legal bases; this record holds one of them. Quotations re-checked against the archived texts; the original keeps its text and history. This record: full-day-only rule (guidance only).",
+    "Binding text read in the archived consolidated Justel text of the royal decree of 25 November 1991 (unemployment-royal-decree-1991, legislation; text updated to 14 October 2026): art. 99, 3° as amended by the royal decree of 10 June 2001 (in force 1 January 2003), art. 74, § 1 as replaced by the royal decree of 9 November 1994 (in force 14 November 1994), art. 44 and art. 28, § 3. The passages have no recorded versionId; force on 16 December 2026 was not verified against the Belgian Official Gazette. The extraction renders the section sign, degree sign and some accented letters as U+FFFD, so quotes stop before them.",
+    "Art. 99, 3° is a rule for counting benefits; it does not itself address the employer. That an employer 'cannot' place a worker in temporary unemployment for part of a day is the wording of RVA leaflet E21 (rva-infoblad-e21-construction-economic, archived update of 18 March 2025), which is administrative guidance (INSTRUCTION) and is cited only for that practice and its example, never as law; the binding text leads and prevails. Later versions of the leaflet were not verified.",
+    "Art. 74, § 1 categories: a text search of the archived ministerial decree of 26 November 1991 (Dutch unemployment-ministerial-decree-1991 and French unemployment-ministerial-decree-1991-11-26-fr) for references to art. 74 of the royal decree and for full-day, half-day and part-of-day wording found no ministerial category and no other full-day rule (only half-allowance rules, e.g. art. 104, § 1bis cases). An empty search does not prove that no category exists in another text; whether any applies to construction stays unknown.",
+    "The monthly benefit formula built on P (arts. 99, 106, 107 and 109) is held in lk-59d3fab5-c421-4b53-918b-526ed345cbde; this record holds only the full-day counting rule and its guidance wording.",
+    "For Flie: time records with partial days would not support a half day of economic temporary unemployment for benefit purposes; Flie may show recorded full unemployment days but must not compute or claim benefit amounts.",
+    "LR5 improvement 2026-12-16: split from the compound record lk-11ed7d68-ff3b-4b48-9219-54200676283f, which two blind Opus initial reviews (run-lr5-opus-w14-2098-a and -b, package lp-209801bc84507e1f2521203b) found bundled independently amendable rules with different legal bases; this record holds one of them. Quotations re-checked against the archived texts; the original keeps its text and history. This record: full-day-only rule.",
+    "LR5 improvement 2026-12-16 (second): a blind final review (run-lr5-opus-w14-g1-fb) found that binding text exists in the archive although the record called its basis unknown. Art. 99, 3° now leads, with art. 44 as context and art. 74, § 1 as exception; the E21 wording stays as labelled guidance; the stale note that the ministerial decree was not searched was replaced (final review -fa).",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "relationships": [
     {
       "type": "SPLIT_FROM",
       "target": "lk-11ed7d68-ff3b-4b48-9219-54200676283f",
-      "evidenceIds": ["e1"],
+      "evidenceIds": ["e1", "e5"],
       "note": "Atomic successor: temporary unemployment only for a full working day (RVA guidance)."
     }
   ],
