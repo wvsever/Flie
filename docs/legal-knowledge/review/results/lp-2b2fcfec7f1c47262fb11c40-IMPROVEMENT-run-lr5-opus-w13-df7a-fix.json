@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2b2fcfec7f1c47262fb11c40",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-df7a-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f55d3abbdea3fb1c2471cbaf5d0aee9cd848d4ad",
+  "startedAt": "2026-12-16T08:56:17Z",
+  "completedAt": "2026-12-16T08:59:42Z",
+  "assigned": ["lk-ebad491e-7dbe-44f6-a6c5-5e1332613565"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; only pre-existing version-window warnings, none for the changed records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  },
+  "items": [
+    {
+      "propositionId": "lk-ebad491e-7dbe-44f6-a6c5-5e1332613565",
+      "inputSha256": "6f5142240dac8032968acb8809ce1121d428b2895dcc7907615ebfc560a0f2ac",
+      "outputSha256": "856c1326c4e0e5adb66f9faf2c0da5e756234f1ffabcf0a7f0139d4ab13f8397",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus fa f1] The record joins two independently amendable transitional rules in different articles inserted by different amending acts: art. 87(8) (change of applicable legislation from Regulation 1408/71 to 883/2004 on 1 May 2010; request to the competent institution of the State whose legislation applies under the Regulation, three-month window) and art. 87 bis(1) (change caused by Regulation 465/2012; request to the institution designated by the State of residence, deemed date 28 June 2012 for requests by 29 September 2012). They have distinct triggers, periods, request institutions and effective dates, and the record gives no justification for not splitting, although it was itself created to remove a compound.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6", "e9"],
+          "proposedCorrection": "Split into one historical record for art. 87(8) and one for art. 87 bis(1), each with its own request procedure and derived end date; keep this record as SPLIT with successor edges. Keep the deletion of art. 87 bis(2) from 1 November 2026 only in the art. 87 bis record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived consolidation: art. 87(8) (marked M1; change from Title II of Regulation 1408/71 on 1 May 2010; request to the competent institution of the State whose legislation applies; three-month window) and art. 87 bis(1) (marked M3; change caused by Regulation 465/2012; request to the institution designated by the State of residence; 29 September 2012 cut-off) are distinct rules, and Regulation (EU) 2026/2359 amends only art. 87 bis (para. 2 deleted from 1 November 2026), not art. 87. Split into lk-915bfbdd-c2bf-4426-9433-6a039a8537da (art. 87(8)) and lk-68ae7e96-ad0d-4484-aea9-de08f7c7fa6d (art. 87 bis(1), with the deletion of art. 87 bis(2)); this record is SPLIT with successorIds and each successor carries SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-69966260bb26725fd303a380",
+            "p-ff869b55c86cbeb816e5eeac",
+            "p-3777ca83369a0e86a1515a9e",
+            "p-26430a3d7fca4f4ed8277019"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] The record joins two transitional rules in two articles with distinct triggers, start dates, request procedures and amendment histories: art. 87(8) (change of applicable legislation on 1 May 2010 relative to Regulation 1408/71; request to the competent institution of the State whose legislation applies, three-month window) and art. 87 bis(1) (change caused by Regulation 465/2012; request to the institution designated by the State of residence, 29 September 2012 cut-off). Art. 87 bis is independently amended by Regulation 2026/2359 (para. 2 deleted from 1 November 2026) while art. 87 is not. The record is itself a split successor and gives no justification for keeping the two together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e22"],
+          "proposedCorrection": "Split into one record for art. 87(8) (evidence e1-e4) and one for art. 87 bis(1) (evidence e5-e9, with the timing claim on the deletion of art. 87 bis(2)); keep this record as SPLIT with SPLIT_FROM edges from both successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived consolidation: art. 87(8) (marked M1; change from Title II of Regulation 1408/71 on 1 May 2010; request to the competent institution of the State whose legislation applies; three-month window) and art. 87 bis(1) (marked M3; change caused by Regulation 465/2012; request to the institution designated by the State of residence; 29 September 2012 cut-off) are distinct rules, and Regulation (EU) 2026/2359 amends only art. 87 bis (para. 2 deleted from 1 November 2026), not art. 87. Split into lk-915bfbdd-c2bf-4426-9433-6a039a8537da (art. 87(8)) and lk-68ae7e96-ad0d-4484-aea9-de08f7c7fa6d (art. 87 bis(1), with the deletion of art. 87 bis(2)); this record is SPLIT with successorIds and each successor carries SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-69966260bb26725fd303a380",
+            "p-ff869b55c86cbeb816e5eeac",
+            "p-3777ca83369a0e86a1515a9e",
+            "p-26430a3d7fca4f4ed8277019"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69966260bb26725fd303a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff869b55c86cbeb816e5eeac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 465/2012 as published in the Official Journal (not archived; its entry into force is inferred from art. 87 bis(1))",
+        "Title II of Regulation (EEC) No 1408/71 (not archived)"
+      ],
+      "notes": "Split into lk-915bfbdd-c2bf-4426-9433-6a039a8537da (digest d7f67b2bc27a50689c206dd4f0074563b700402143fed712466b1bde7ca2af15) and lk-68ae7e96-ad0d-4484-aea9-de08f7c7fa6d (digest 45b9ed0938be0e4c65bee5e4b3720a877ed193831cd57401f1c335abc0f31dea). Successor lk-68ae7e96-ad0d-4484-aea9-de08f7c7fa6d also quotes the omitted sentence of art. 87 bis(1) on requests after 29 September 2012. No other record has a typed relationship to this record; lk-e6964f6c and lk-4cde203f name it only in limitation text.",
+      "successorIds": [
+        "lk-915bfbdd-c2bf-4426-9433-6a039a8537da",
+        "lk-68ae7e96-ad0d-4484-aea9-de08f7c7fa6d"
+      ]
+    }
+  ]
+}

@@ -121,6 +121,27 @@ class ScopeTests(unittest.TestCase):
                      "docs/legal-knowledge/generated/README.md"):
             self.assertEqual(scope.classify([path]), "legal")
 
+    def test_legal_tooling_routes_only_proven_application_exclusions(self):
+        for path in ("scripts/legalfactory/claims.py",
+                     "scripts/legalfactory/remote.py",
+                     "scripts/test-legal-lr7-d.py",
+                     ".github/scripts/legal-acquisition-backlog.py",
+                     "scripts/legal-sources.ts",
+                     "legal-sources/eu-fgas-implementing-regulation-2024-2174.html",
+                     "docs/legal-knowledge/generated/coverage.json",
+                     "docs/legal-knowledge/generated/passages/act.jsonl"):
+            self.assertEqual(scope.classify_ci([path, "docs/texts-to-download.md"]), "legal-tooling")
+            self.assertEqual(scope.classify_ci([path, "frontend/src/app/app.ts"]), "full")
+        for path in (".github/workflows/legal-source-acquisition.yml", ".github/scripts/ci-scope.py",
+                     "scripts/e2e-server.ts", "scripts/legalfactory/policy.json",
+                     "docs/legal-knowledge/generated/schema.json", "legal-sources/new.exe",
+                     "package-lock.json"):
+            self.assertEqual(scope.classify_ci([path]), "full")
+        raw = b":100644 100644 abc def M\0scripts/legalfactory/claims.py\0"
+        with patch.object(scope, "git", return_value=raw):
+            self.assertEqual(scope.diff_mode("base"), "legal-tooling")
+        self.assertEqual(scope.routing_diagnostic("legal-tooling", "pull_request", "head", "[]")["browserShardsSelected"], 0)
+
     def test_full_fallback(self):
         for path in (".github/workflows/ci.yml", "scripts/legal-review.py",
                      "frontend/src/app/app.ts", "frontend/README.md",

@@ -157,7 +157,8 @@
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
     "Annex I.4-5 (the frequency table) is not in this batch and was not read; Flie must not guess frequencies. A configurable per-worker due date set by the company from the physician's schedule is the safe design.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
-    "LR5 improvement 2026-12-11 (GPT-6.2, owner-requested): Added two ASCII-only fragments from the archived art. I.4-32 § 6 reporting clause (the HTML source has replacement characters in the intervening word). The annual global reporting duty is the physician's duty and is not an annual worker-assessment interval. Annex I.4-5 still needs extraction and review before scheduling."
+    "LR5 improvement 2026-12-11 (GPT-6.2, owner-requested): Added two ASCII-only fragments from the archived art. I.4-32 § 6 reporting clause (the HTML source has replacement characters in the intervening word). The annual global reporting duty is the physician's duty and is not an annual worker-assessment interval. Annex I.4-5 still needs extraction and review before scheduling.",
+    "LR5 improvement 2026-12-16: two blind Opus reviews (run-lr5-opus-w13-874f-a and -b, 16 December 2026) found this record compound; it is split into atomic successors (art. I.4-32, § 1; §§ 2 to 4; § 6; and art. I.4-33): lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983, lk-14e15a24-80f2-46ad-8d37-bff91e133bfd, lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021, lk-e8a0b04a-db53-4498-8c0e-ae7a842bba10. This record is kept unchanged as history and must not be used as a rule."
   ],
   "secondOpinions": [
     {
@@ -173,5 +174,15 @@
       "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four rules of the Code with different actors and triggers: the annex I.4-5 frequency (art. I.4-32, § 1), the higher frequency set by the occupational physician or the medical social inspector (§§ 2 to 4), the physician's at least annual global report (§ 6) and the physician's proposals of measures (art. I.4-33); two blind Opus reviews (run-lr5-opus-w13-874f-a and -b, 16 December 2026). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983",
+      "lk-14e15a24-80f2-46ad-8d37-bff91e133bfd",
+      "lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021",
+      "lk-e8a0b04a-db53-4498-8c0e-ae7a842bba10"
+    ]
+  }
 }

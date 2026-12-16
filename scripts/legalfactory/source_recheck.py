@@ -190,3 +190,26 @@ def packages(items, kind, as_of=None):
                     "scope": scope, "protocolVersion": version, "members": members,
                     "assessmentAsOf": as_of, "recheckTargets": work})
     return out
+
+def discovery(plan, source_ids=None):
+    """Filter the existing planner's source-bound rechecks, without changing package identity.
+
+    None means all matching indexed sources, including older acquisitions that an
+    agent may have missed. Explicit IDs restrict selection, not the package's
+    complete evidence context.
+    """
+    selected = None if source_ids is None else set(source_ids)
+    items = []
+    matched = set()
+    for item in plan["items"]:
+        ids = {s["sourceId"] for t in item["recheckTargets"] for s in t["sources"]}
+        hits = ids if selected is None else ids & selected
+        if hits:
+            items.append(item)
+            matched.update(hits)
+    affected = {i["id"] for i in items}
+    packages = [p for p in plan["recheckPackages"] if any(m["id"] in affected for m in p["members"])]
+    return {"baseCommit": plan["baseCommit"], "asOf": plan["asOf"],
+            "sourceIds": sorted(matched if selected is None else selected),
+            "matchedSourceIds": sorted(matched), "allIndexedSources": selected is None,
+            "items": items, "packages": [], "recheckPackages": packages}

@@ -153,6 +153,9 @@ def run(root, base, worktree=False, head="HEAD"):
         assessment = path.startswith("docs/legal-knowledge/review/assessments/") and path.endswith(".json")
         if assessment and status != "A":
             problems.append(f"(a) assessment file {path} changed; assessments are append-only history")
+        temporal = path.startswith("docs/legal-knowledge/review/temporal-attestations/") and path.endswith(".json")
+        if temporal and status != "A":
+            problems.append(f"(a) temporal attestation file {path} changed; attestations are append-only history")
         if production or trial:
             if status == "A":
                 if production:
