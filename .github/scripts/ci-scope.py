@@ -33,7 +33,13 @@ LEGAL_RECORD = re.compile(
     r"trials/[0-9]{4}-[0-9]{2}-[0-9]{2}/(?:results/[A-Za-z0-9_.-]+\.json|runs\.jsonl)"
     r")"
 )
-ACQUISITION_MANIFEST = re.compile(r"docs/legal-acquisition-(?:retry-)?[0-9]{4}-[0-9]{2}-[0-9]{2}\.json")
+# Review manifests are inert, hash-bound acquisition data; the importer still
+# independently validates them before any archive write. Restrict the optional
+# descriptive suffix to reviewed manifests, never arbitrary config or schemas.
+ACQUISITION_MANIFEST = re.compile(
+    r"docs/legal-acquisition-(?:(?:retry-)?[0-9]{4}-[0-9]{2}-[0-9]{2}|"
+    r"reviewed-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?)\.json"
+)
 LEGAL_DOCS = {"docs/legal-sources.md", "docs/regulations.md", "docs/regulations-details.md"}
 
 
@@ -62,6 +68,8 @@ LEGAL_TOOLING_EXACT = {
     "docs/legal-knowledge/review/quality-assessment.schema.json",
     "docs/legal-knowledge/review/temporal-attestation.schema.json",
     "docs/legal-knowledge/review/review-result.schema.json",
+    "docs/legal-knowledge/review/remote/request.schema.json",
+    "docs/legal-knowledge/review/remote/response.schema.json",
     "scripts/legal-sources.ts", "scripts/download-vlarem-original.py",
     ".github/scripts/acquire-legal-sources.py",
     ".github/scripts/import-reviewed-legal-sources.py",
