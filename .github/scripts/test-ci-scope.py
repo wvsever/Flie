@@ -1,5 +1,6 @@
 """Regression tests for the conservative CI routing policy."""
 import importlib.util
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -37,6 +38,25 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(scope.classify([
             "docs/legal-knowledge/review/review-result.schema.json"
         ]), "full")
+
+    def test_lr7_acceptance_report_and_changed_manifest(self):
+        report = "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16.json"
+        old = "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-15.json"
+        self.assertEqual(scope.classify([report]), "legal")
+        self.assertEqual(scope.classify([report, ".prettierrc"]), "full")
+        self.assertEqual(scope.classify([report, "package-lock.json"]), "full")
+        self.assertEqual(scope.classify(["docs/legal-knowledge/review/lr7-c-acceptance.schema.json"]), "full")
+        raw = (b":000000 100644 000 abc A\0" + report.encode() + b"\0"
+               + b":100644 000000 abc 000 D\0" + old.encode() + b"\0")
+        changed = []
+        with patch.object(scope, "git", return_value=raw):
+            self.assertEqual(scope.diff_mode("base", changed), "legal")
+        self.assertEqual(changed, [report])
+        mode, manifest = scope.format_manifest("legal", changed)
+        self.assertEqual(mode, "legal")
+        self.assertEqual(json.loads(manifest), [report])
+        self.assertEqual(scope.format_manifest("legal", ["a" * 25000]), ("full", "[]"))
+        self.assertEqual(scope.format_manifest("full", changed), ("full", "[]"))
 
     def test_lr7_assessment_records(self):
         # PR 374 ran all six browser shards for digest-bound assessment data.
