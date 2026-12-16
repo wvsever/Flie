@@ -245,6 +245,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(5)<W 2018-01-15/02, art. 10, 086; Inwerkingtreding : 15-02-2018>"
+    },
+    {
+      "id": "e25",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-54af684b8b726a4b28a82c59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor de ondernemingen met een vakbondsafvaardiging, een collectieve arbeidsovereenkomst gesloten op het niveau van de onderneming."
+    },
+    {
+      "id": "e26",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-54af684b8b726a4b28a82c59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan de werkgever de regeling bedoeld in dit hoofdstuk vooralsnog toepassen voor zover hij gebonden is door een ondernemingsplan bedoeld in dit artikel, dat is goedgekeurd overeenkomstig de procedure voorzien in"
+    },
+    {
+      "id": "e27",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-54af684b8b726a4b28a82c59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor de ondernemingen zonder vakbondsafvaardiging, een collectieve arbeidsovereenkomst."
     }
   ],
   "actor": {
@@ -261,8 +291,8 @@
       "evidenceIds": ["e1"]
     },
     {
-      "text": "Scope: the chapter of arts. 77/1 to 77/8 applies to white-collar employees and employers within the scope of the Act of 5 December 1968, and only to undertakings in difficulty (art. 77/1, § 4) bound by a deposited sector collective agreement or, failing one, a company collective agreement or a company plan approved under art. 77/1, § 3 (art. 77/1, § 2; art. 77/2). An employer that does not meet these conditions cannot suspend white-collar contracts under art. 77/4 by giving this notice.",
-      "evidenceIds": ["e20", "e11", "e10"]
+      "text": "Scope: the chapter of arts. 77/1 to 77/8 applies to white-collar employees and employers within the scope of the Act of 5 December 1968, and only to undertakings in difficulty (art. 77/1, § 4) bound by (1°) a sector collective agreement concluded in the joint committee and filed, or, failing one: (2°) where there is a union delegation, a company-level collective agreement, or, if two weeks of negotiation started by formal invitation of the union delegation bring no result, a company plan approved under art. 77/1, § 3; (3°) where there is no union delegation, a company plan approved under § 3; or (4°) where there is no union delegation, a collective agreement (art. 77/1, § 2; art. 77/2). An employer that does not meet these conditions cannot suspend white-collar contracts under art. 77/4 by giving this notice.",
+      "evidenceIds": ["e20", "e11", "e25", "e26", "e27", "e10"]
     },
     {
       "text": "Prior filing: at least fourteen days before art. 77/4 can be applied, the employer sends by registered letter to the RVA unemployment office the form proving the art. 77/1 conditions (art. 77/3). This is a separate prior filing, not the seven-day notice.",
@@ -314,14 +344,15 @@
     "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
     "Article 77/4 §§ 1, 2 and 4, read with arts. 77/1 to 77/3, 77/5 and 77/7 and art. 30quinquies in the archived consolidated Act. The posted notice contains personal data of employees; Flie should not publish it beyond what the law requires. The combination rule of art. 77/7 (two weeks of partial work equal one week of full suspension), art. 77/5, § 2 (postponement while average working time is exceeded) and the sanctions of art. 77/4, § 6 (record lk-e723b887) are in their own records.",
     "The RVA form, its instructions and the content of the applicable collective agreement or company plan are not archived here (unknown). No executable rule; empty collections do not imply absence.",
-    "LR5 improvement 2026-12-16: blind Opus reviews (run-lr5-opus-w14-2980-a and -b) and GPT-6.2 review gpt62-pr328-review-20261215 found the scope and prerequisites missing. The actor and conditions now state the art. 77/1 scope and restriction to undertakings in difficulty with a collective agreement or approved plan, the art. 77/3 fourteen-day prior filing, the whole-calendar-week notices and caps of art. 77/7, art. 77/5 catch-up rest, the art. 30quinquies commitment and the RVA channel (e10 to e24), with DEPENDS_ON links; the works-council communication is kept with a stated reason."
+    "LR5 improvement 2026-12-16: blind Opus reviews (run-lr5-opus-w14-2980-a and -b) and GPT-6.2 review gpt62-pr328-review-20261215 found the scope and prerequisites missing. The actor and conditions now state the art. 77/1 scope and restriction to undertakings in difficulty with a collective agreement or approved plan, the art. 77/3 fourteen-day prior filing, the whole-calendar-week notices and caps of art. 77/7, art. 77/5 catch-up rest, the art. 30quinquies commitment and the RVA channel (e10 to e24), with DEPENDS_ON links; the works-council communication is kept with a stated reason.",
+    "LR5 improvement 2026-12-16: the DEPENDS_ON link pointed at lk-90154822-981e-45d2-9d0f-77e692284e3f, a retired SPLIT record (orchestrator graph finding DEPENDENCY_ON_INACTIVE); retargeted to lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe, the active record of the art. 77/1, §§ 1-2 and 77/2 eligibility rule (the company-plan procedure is in lk-e8c907e8-8307-4523-9b11-335a2990ac17). Checking art. 77/1, § 2 against the archived text showed the scope condition simplified the instrument cascade (it omitted the two-week negotiation step before a company plan where there is a union delegation, and the collective agreement option of 4° where there is none); restated with quotes e25-e27."
   ],
   "relationships": [
     {
       "type": "DEPENDS_ON",
-      "target": "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+      "target": "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe",
       "evidenceIds": ["e10", "e11"],
-      "note": "Arts. 77/1, § 2 and 77/2: the regime is available only to undertakings in difficulty bound by a collective agreement or approved company plan (target record)."
+      "note": "Arts. 77/1, §§ 1-2 and 77/2: the regime is available only to undertakings in difficulty bound by one of the instruments of the art. 77/1, § 2 cascade (target record)."
     },
     {
       "type": "DEPENDS_ON",
