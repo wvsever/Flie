@@ -1,5 +1,7 @@
 """Read-only, bounded Actions cancellation diagnostics. No cancellations or retries are performed."""
 import collections
+from pathlib import Path
+import queue_performance
 import datetime as dt
 import json
 import os
@@ -89,9 +91,20 @@ def main():
             print(f"Job detail unavailable for {run['id']}: {error}")
     report = summarize(runs, details)
     report.update(windowHours=24, sampledRuns=len(runs), truncated=truncated, cutoff=cutoff.isoformat())
+    performance = queue_performance.Collector(api).collect(cutoff + dt.timedelta(hours=24))
+    report['performance'] = performance
+    output = Path(os.environ.get('METRICS_OUTPUT_DIR', 'merge-queue-metrics'))
+    output.mkdir(parents=True, exist_ok=True)
+    (output / 'metrics.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    performance_md = queue_performance.markdown(performance)
+    cancellation_md = ('\n## Cancellation diagnostics\n\n' +
+        f"Measured cancelled-job minutes: {report['measuredCancelledRunJobMinutes']}; " +
+        f"unsampled cancelled runs: {report['unsampledCancelledRuns']}; truncated: {truncated}.\n")
+    (output / 'metrics.md').write_text(performance_md + cancellation_md, encoding='utf-8')
     print(json.dumps(report, indent=2))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
+            file.write(performance_md + "\n")
             file.write("## Actions cancellation diagnostics\n\n")
             file.write(f"Sample: {len(runs)} runs, truncated: {truncated}; "
                        f"{report['unsampledCancelledRuns']} cancelled runs lack job details.\n\n")
