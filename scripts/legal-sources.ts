@@ -12702,6 +12702,27 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'aa58e27650a77c53e6bd7cdd0158f89dd2b032912920bd99e561b06cb0991aea',
   },
+  {
+    id: 'eu-fgas-implementing-regulation-2024-2174',
+    title: 'Commission Implementing Regulation (EU) 2024/2174, Dutch Official Journal original',
+    url: 'https://publications.europa.eu/resource/cellar/8abd3b9d-698c-11ef-a8ba-01aa75ed71a1.0018.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '082395c40e19c8d013f114793aeb8f3ad8697208d3c7436be928cc33200f425e',
+  },
+  {
+    id: 'eu-fgas-label-format-polish-correction-2025-1870',
+    title:
+      'Commission Implementing Regulation (EU) 2025/1870, Dutch Official Journal original, Polish-language correction',
+    url: 'https://publications.europa.eu/resource/cellar/437bad95-91cc-11f0-97c8-01aa75ed71a1.0018.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '83fd19fd34125cfa5064e183f298b517beefbce692b55480a9a3307f7a89cc02',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',

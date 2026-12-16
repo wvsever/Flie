@@ -119,6 +119,44 @@ class ReuseTests(unittest.TestCase):
             self.assertEqual(diagnostic.call_args.args[1], "NO_EXACT_KEY")
             self.assertEqual(diagnostic.call_args.kwargs["candidates"], 0)
 
+    def test_exact_key_waits_only_for_trusted_main_producer(self):
+        name = reuse.artifact_name("archive", {"key": KEY})
+        listing = {"artifacts": [{"id": 2, "name": name, "size_in_bytes": 100,
+                                 "workflow_run": {"id": 123}}]}
+        responses = [listing, run(status="in_progress", conclusion=None), run(),
+                     archive(receipt()), {"sha": A, "tree": {"sha": B}}]
+        with patch.dict(reuse.os.environ, {"GITHUB_REPOSITORY": REPO}), patch.object(
+                reuse, "gh", side_effect=responses), patch.object(reuse.time, "sleep") as sleep:
+            self.assertEqual(reuse.lookup("archive", {"key": KEY}), receipt())
+            sleep.assert_called_once_with(5)
+        with patch.dict(reuse.os.environ, {"GITHUB_REPOSITORY": REPO}), patch.object(
+                reuse, "gh", side_effect=[listing, run(event="pull_request", status="in_progress")]), patch.object(
+                reuse.time, "sleep") as sleep:
+            self.assertIsNone(reuse.lookup("archive", {"key": KEY}))
+            sleep.assert_not_called()
+
+    def test_corrupt_newest_receipt_does_not_hide_older_trusted_receipt(self):
+        name = reuse.artifact_name("archive", {"key": KEY})
+        listing = {"artifacts": [
+            {"id": 1, "name": name, "size_in_bytes": 100, "workflow_run": {"id": 123}},
+            {"id": 2, "name": name, "size_in_bytes": 100, "workflow_run": {"id": 123}}]}
+        responses = [listing, run(), b"broken zip", run(), archive(receipt()),
+                     {"sha": A, "tree": {"sha": B}}]
+        with patch.dict(reuse.os.environ, {"GITHUB_REPOSITORY": REPO}), patch.object(
+                reuse, "gh", side_effect=responses):
+            self.assertEqual(reuse.lookup("archive", {"key": KEY}), receipt())
+
+    def test_runtime_inventory_records_versions_without_changing_identity(self):
+        raw = b"libc6:amd64\t2.39-0ubuntu8.1\nlinux-image-azure\t6.14.0.1\n"
+        with patch.object(reuse, "command", side_effect=[raw, b"Linux 6.14.0-azure\n"]):
+            result = reuse.browser_runtime_inventory()
+        self.assertEqual(result["packages"]["libc6:amd64"], "2.39-0ubuntu8.1")
+        self.assertEqual(result["kernel"], "Linux 6.14.0-azure")
+        self.assertEqual(result["systemPackagesDigest"], reuse.hashlib.sha256(raw).hexdigest())
+        for invalid in (b"secret invalid line", b"a\t1\na\t2\n"):
+            with patch.object(reuse, "command", return_value=invalid), self.assertRaises(ValueError):
+                reuse.browser_runtime_inventory()
+
     def test_toolchain_and_environment_invalidation(self):
         env = {"ImageOS": "ubuntu24", "ImageVersion": "20261216.1",
                "RUNNER_OS": "Linux", "RUNNER_ARCH": "X64", "CI_REUSE_DISABLED": ""}
@@ -207,7 +245,9 @@ class ReuseTests(unittest.TestCase):
             keys = {reuse.identity(suite)["key"] for suite in reuse.BROWSER_SUITES}
             self.assertEqual(len(keys), 6)
             suite = reuse.BROWSER_SUITES[0]
-            key = reuse.identity(suite)["key"]
+            identity = reuse.identity(suite)
+            key = identity["key"]
+            self.assertIn("browserRuntime.bundle", identity["components"])
             runtime.return_value = {"bundle": "v2"}
             self.assertNotEqual(key, reuse.identity(suite)["key"])
             reuse.os.environ["GITHUB_SHA"] = C

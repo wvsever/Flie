@@ -158,6 +158,21 @@ def unique_runs(runs):
     return list({(r["id"], r.get("run_attempt") or 1): r for r in runs}.values())
 
 
+def step_lines(log, command):
+    """Select the actual Actions Run step, not a similarly named test script.
+
+    GitHub closes the initial command header before the command's output.
+    The next Run header, not endgroup, ends the selected step.
+    """
+    active = False
+    for line in log.splitlines():
+        if "##[group]Run " in line:
+            active = bool(command.fullmatch(line.split("##[group]Run ", 1)[1].strip()))
+            continue
+        if active:
+            yield line
+
+
 def diagnostic_records(log, marker, limit=500):
     """Read bounded structured records, never arbitrary raw log messages."""
     records = []
@@ -176,6 +191,115 @@ def diagnostic_records(log, marker, limit=500):
         except (ValueError, TypeError):
             continue
     return records
+
+
+def ci_record(data, routing=False, expected_suite=None):
+    """Only retain bounded diagnostic fields, never arbitrary log payloads."""
+    clean = {}
+    code_fields = ("reason", "mode", "event", "errorType")
+    hash_fields = ("testedHead", "testedTree", "comparisonBase", "inputKey")
+    int_fields = ("browserShardsSelected", "changedCount", "formattingManifestBytes",
+                  "fullPathCount", "sourceRun", "candidates", "pendingProducers", "waitSeconds")
+    for key in code_fields:
+        value = data.get(key)
+        if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,60}", value):
+            clean[key] = value
+    for key in hash_fields:
+        value = data.get(key)
+        if isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", value):
+            clean[key] = value
+    for key in int_fields:
+        value = data.get(key)
+        if type(value) is int and 0 <= value <= 10**15:
+            clean[key] = value
+    if "reason" not in clean:
+        return None
+    if routing:
+        if clean.get("mode") not in {"markdown", "legal", "legal-tooling", "full"}:
+            return None
+        return clean
+    if not expected_suite or data.get("suite") != expected_suite:
+        return None
+    clean["suite"] = expected_suite
+    # Successful reuse must be bound to real checkout/receipt identifiers.
+    if clean["reason"] == "HIT" and not all(k in clean for k in ("testedHead", "testedTree", "inputKey", "sourceRun")):
+        return None
+    fields = {"version", "suite", "env", "tools", "date", "inputs", "belgianDate", "browserRuntime",
+              "browserRuntime.browserBundle", "browserRuntime.environment", "browserRuntime.kernel",
+              "browserRuntime.nodeRuntime", "browserRuntime.parallelism", "browserRuntime.playwright",
+              "browserRuntime.systemPackages"}
+    components = data.get("components")
+    if isinstance(components, dict):
+        clean["components"] = {k: v for k, v in components.items()
+                               if k in fields and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v)}
+    rejected = data.get("rejected")
+    if isinstance(rejected, dict):
+        clean["rejected"] = {k: v for k, v in rejected.items() if k in {"metadata", "producer", "receipt", "unavailable"}
+                             and type(v) is int and 0 <= v <= 10}
+    return clean
+
+
+def production_ci_records(log, job_name):
+    if job_name == "Classify changes and check documentation":
+        scope = "\n".join(step_lines(log, re.compile(r"python3 \.github/scripts/ci-scope\.py")))
+        routes = [ci_record(data, routing=True) for data in diagnostic_records(scope, "CI routing v1: ", 1)]
+        return [data for data in routes if data], []
+    browser = re.fullmatch(r"Browser tests \((mobile-chromium|desktop-chromium), shard ([123])/3\)", job_name)
+    if browser:
+        suite = f"browser-{browser[1]}-shard-{browser[2]}"
+        arg = r'(?:"\$BROWSER_SUITE"|' + re.escape(suite) + r')'
+    elif job_name == "Angular unit tests":
+        suite, arg = "frontend", "frontend"
+    elif job_name == "Legal knowledge index":
+        suite, arg = "archive", "archive"
+    else:
+        return [], []
+    selected = "\n".join(step_lines(log, re.compile(r"python3 \.github/scripts/ci-validation-reuse\.py (?:prepare|record) " + arg)))
+    records = [ci_record(data, expected_suite=suite) for data in diagnostic_records(selected, "CI reuse diagnostic v1: ", 20)]
+    # At most one lookup observation and one publication per job attempt.
+    seen, result = set(), []
+    for data in records:
+        if data:
+            category = "publication" if data["reason"] == "RECEIPT_READY" else "lookup"
+            if category not in seen:
+                seen.add(category)
+                result.append(data)
+    return [], result
+
+
+def batch_record(data):
+    """Bound and type-check queue diagnostics from the actual reconcile step."""
+    events = {"rejected", "source_ci", "path_policy", "base_path_changed", "overlap", "workload_rejection",
+              "scan", "validation", "created", "merged", "abandoned", "eligibility", "preparation_transition",
+              "preparation_fallback"}
+    if data.get("event") not in events:
+        return None
+    clean = {"event": data["event"]}
+    for k in ("reason", "state", "mode", "workflow", "mergeableState"):
+        v = data.get(k)
+        if isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", v):
+            clean[k] = v
+    for k in ("base", "head", "tree"):
+        v = data.get(k)
+        if isinstance(v, str) and SHA.fullmatch(v):
+            clean[k] = v
+    for k in ("pr", "group", "candidates", "capacity", "estimatedSeconds", "fileCount", "pressure",
+              "changedCount", "duplicateCount", "unsupportedCount", "count", "budgetSeconds", "fileCap",
+              "independentSeconds", "previousEstimate", "marginal", "observedSeconds"):
+        v = data.get(k)
+        if type(v) is int and 0 <= v <= 10**15:
+            clean[k] = v
+    for k in ("members", "selected", "deferred"):
+        v = data.get(k)
+        if isinstance(v, list):
+            clean[k] = [n for n in v[:20] if type(n) is int and 0 < n <= 10**15]
+    for k in ("preparing", "mixed", "mergeable"):
+        if k in data and (type(data[k]) is bool or data[k] is None):
+            clean[k] = data[k]
+    if isinstance(data.get("reasons"), list):
+        clean["reasons"] = [v for v in data["reasons"][:20] if isinstance(v, str) and re.fullmatch(r"[A-Z_]{1,60}", v)]
+    # File paths are deliberately not copied from PR logs to shared reports.
+    return clean
 
 
 def ci_diagnostics(samples):
@@ -258,11 +382,30 @@ def parse_log(log):
                     result["worker"] = obj
             except ValueError:
                 pass
-    result["batchDiagnostics"] = diagnostic_records(log, "Queue batch diagnostic v1: ")
+    scoped = "\n".join(step_lines(log, re.compile(r"python3 \.github/scripts/merge-queue\.py")))
+    result["batchDiagnostics"] = [data for data in
+        (batch_record(raw) for raw in diagnostic_records(scoped, "##[notice]Queue batch diagnostic v1: "))
+        if data]
     worker = result["worker"]
     if worker and type(worker.get("batchSize")) is int:
         result["created"] = {n: worker["batchSize"] for n in result["created"]}
     return result
+
+
+def api_family_totals(workers):
+    families = collections.Counter()
+    allowed = {"merge", "update_branch", "reviews", "pr_files", "pr_detail", "pr_listing",
+               "workflow_runs", "actions_other", "comparison", "refs", "git_objects", "contents",
+               "required_checks", "label_writes", "issues", "graphql", "other"}
+    for worker in workers:
+        data = worker.get("apiFamilies")
+        if not isinstance(data, dict):
+            continue
+        for key, count in data.items():
+            method, _, family = key.partition(":")
+            if method in {"GET", "POST", "PUT", "PATCH", "DELETE"} and family in allowed and type(count) is int and 0 <= count <= 10**9:
+                families[key] += count
+    return dict(sorted(families.items()))
 
 
 def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
@@ -416,6 +559,8 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
         "queueWorkerRateLimitFailures": sum(w["rateLimitFailures"] for w in workers) if workers and
             all(type(w.get("rateLimitFailures")) is int for w in workers) else None,
         "workerCounterSamples": len(workers),
+        "queueWorkerApiFamilySamples": sum(isinstance(w.get("apiFamilies"), dict) for w in workers),
+        "queueWorkerApiFamilies": api_family_totals(workers),
         "speculativeValidationSuccessRate": None, "speculativeValidationInvalidationRate": None,
         "validationCacheReuseRate": None,
         "dominantMeasuredPhase": dominant, "phaseComparison": phases,
@@ -637,8 +782,9 @@ class Collector:
                         if len(result.stdout) > 8 * 1024 * 1024:
                             raise ValueError("log too large")
                         log = result.stdout.decode("utf-8", errors="replace")
-                        sample["routing"].extend(diagnostic_records(log, "CI routing v1: ", 1))
-                        sample["reuse"].extend(diagnostic_records(log, "CI reuse diagnostic v1: ", 20))
+                        routing, reuse = production_ci_records(log, name)
+                        sample["routing"].extend(routing)
+                        sample["reuse"].extend(reuse)
                     except (OSError, ValueError, subprocess.SubprocessError):
                         self.gaps.append("ci-diagnostic-log-unavailable")
                 if sample["routing"] or sample["reuse"]:

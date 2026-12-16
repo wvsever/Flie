@@ -59,8 +59,10 @@ _recovery_spec.loader.exec_module(_recovery)
 # Admission estimates are integer seconds, not CI results or semantic proofs.
 # The shared setup is charged once; marginal work and tree construction are
 # charged for every member, including repeated shared-path writes.
-WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "full": 600}
-WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "full": 2200}
+# Legal tooling retains static checks and legal regressions but has no
+# application/browser jobs. Keep its budget conservative until sampled.
+WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "full": 600}
+WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "full": 2200}
 
 
 def nonnegative_int(value):
@@ -87,7 +89,7 @@ def observed_ci_seconds(runs, head):
 
 def workload_profile(pr, changes, runs=()):
     paths = [change["path"] for change in changes]
-    mode = _scope.classify(paths)
+    mode = _scope.classify_ci(paths)
     # Oversized legal manifests require full formatting, not full application CI.
     propositions = sum(bool(_scope.PROPOSITION.fullmatch(path)) for path in paths)
     records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path)) for path in paths)
@@ -109,7 +111,9 @@ def workload_profile(pr, changes, runs=()):
         # Keep positive, monotonic marginal costs and the hard file limit.
         marginal = (8 + (tree + 3) // 4 + propositions + records
                     + (evidence_proxy + 9) // 10 + archive * 12 + (lines + 499) // 500)
-    if mode == "full":
+    if mode == "legal-tooling":
+        marginal += 45 + 8 * code + (lines + 49) // 50
+    elif mode == "full":
         marginal += 90 + 12 * code + (lines + 9) // 10
     return {"paths": paths, "mode": mode, "marginal": marginal,
             "observed": observed_ci_seconds(runs, pr["head"]["sha"])}
@@ -135,7 +139,7 @@ def workload_capacity(q):
 
 def workload_estimate(profiles):
     paths = [path for profile in profiles for path in profile["paths"]]
-    mode = _scope.classify(paths)
+    mode = _scope.classify_ci(paths)
     _, manifest = _scope.format_manifest(mode, paths)
     # Same-directory writes and shared paths add a conflict/rework proxy.
     # Exact overlap validation remains mandatory and independent of this estimate.
@@ -145,7 +149,10 @@ def workload_estimate(profiles):
         directories = {path.rpartition("/")[0] for path in profile["paths"]}
         risk += 3 * len(previous & directories)
         previous.update(directories)
-    setup = max(WORKLOAD_SETUP[mode], *(profile["observed"] for profile in profiles))
+    # Estimate the work of the *new* combined tree using the current routing
+    # policy. Previous source CI wall time may include queue delay, older full
+    # routing or retries; do not charge it again as combined setup.
+    setup = WORKLOAD_SETUP[mode]
     # Full repository formatting is shared by the batch, not charged per PR.
     if manifest == "ALL":
         setup += 120
@@ -162,9 +169,14 @@ def workload_admits(profiles, candidate, pressure, hard_files):
     mode, cost = workload_estimate(combined)
     if cost > WORKLOAD_LIMIT[mode] * pressure // 100:
         return False
-    _, previous = workload_estimate(profiles)
-    # Do not increase predicted seconds per merged PR just to fill a batch.
-    return cost * len(profiles) <= previous * len(combined)
+    # Compare like-for-like: one combined validation versus independent
+    # validations of the same members. Observed exact-head timings inform
+    # diagnostics, not eligibility, so preflight and final admission agree.
+    return cost <= independent_workload(combined)
+
+
+def independent_workload(profiles):
+    return sum(workload_estimate([profile])[1] for profile in profiles)
 
 
 class Ineligible(ValueError):
@@ -244,11 +256,27 @@ def parse(pr):
     return data
 
 
+def eligibility_failures(q, pr, owner):
+    # GitHub's mergeable=null is asynchronous, especially immediately after
+    # main advances. For a constituent (never merged directly by this module),
+    # the complete raw diff, regular modes, unchanged base blobs, disjoint
+    # changes and exact combined-tree CI provide the conflict proof instead.
+    # Explicit conflicts and missing/invalid metadata still fail closed.
+    checks = {
+        "NOT_QUEUE_CANDIDATE": bool(q.candidates([pr])),
+        "OTHER_REPOSITORY": q.same_repo(pr),
+        "NOT_OWNER_AUTHORED": q.owner_authored(pr, owner),
+        "QUEUE_BLOCKED": "queue:blocked" not in q.labels(pr),
+        "INTEGRATION_BRANCH": not pr["head"]["ref"].startswith(PREFIX),
+        "SOURCE_CONFLICT": pr.get("mergeable") is not False,
+        "MERGEABILITY_METADATA_INVALID": "mergeable" in pr
+            and (pr["mergeable"] is True or pr["mergeable"] is False or pr["mergeable"] is None),
+    }
+    return [reason for reason, passed in checks.items() if not passed]
+
+
 def eligible(q, pr, owner):
-    return (bool(q.candidates([pr])) and q.same_repo(pr) and q.owner_authored(pr, owner)
-            and "queue:blocked" not in q.labels(pr)
-            and not pr["head"]["ref"].startswith(PREFIX)
-            and pr.get("mergeable") is True)
+    return not eligibility_failures(q, pr, owner)
 
 
 def tree_of(q, sha, cache):
@@ -295,12 +323,25 @@ def within_file_budget(count, total, added, hard_limit=None):
     return total + added <= (MAX_FILES if hard_limit is None else hard_limit) and (count < 2 or total + added <= SOFT_FILES)
 
 
+# Explicitly reviewed acquisition data processing modules; no executors,
+# workflow changes, acquisition entrypoints or changes to the legal corpus.
+ACQUISITION_BATCH_CODE = {
+    ".github/scripts/legal-acquisition-attempts.py",
+    ".github/scripts/legal-acquisition-backlog.py",
+    ".github/scripts/legal-acquisition-review-queue.py",
+    ".github/scripts/test-legal-acquisition-backlog.py",
+    ".github/scripts/test-acquire-legal-sources-language.py",
+}
+
+
 def factory_code(path):
-    # Only ordinary Python modules and their colocated regression tests.
-    # Never admit queue, workflow, dependency, runner, or remote entrypoint changes.
-    return (re.fullmatch(r"scripts/legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.py", path)
-            and not re.search(r"(?:^|/)(?:remote|cli|__main__|__init__|config|policy|validate|validation)(?:/|\.py$)", path)
-            or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
+    # Ordinary Python modules and regression tests must be in the proven
+    # legal-tooling CI closure. Continue excluding policy and entrypoints.
+    return _scope.legal_tooling_path(path) and bool(
+        path in ACQUISITION_BATCH_CODE
+        or re.fullmatch(r"scripts/legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.py", path)
+        and not re.search(r"(?:^|/)(?:remote|cli|__main__|__init__|config|policy|guard|validate|validation)(?:/|\.py$)", path)
+        or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
 
 
 def application_code(path):
@@ -318,10 +359,14 @@ def supported_paths(names):
     # Do not combine implementation/test changes with legal proposition or
     # assessment/policy records; the same trusted implementation must validate
     # legal data. Documentation can accompany code.
-    executable = any(application_code(path) or factory_code(path) for path in names)
+    application = any(application_code(path) for path in names)
+    tooling = any(factory_code(path) for path in names)
     legal_records = any(_scope.classify([path]) == "legal" and not path.endswith(".md")
                         for path in names)
-    return not (executable and legal_records)
+    # Independent tooling changes can share one legal-tooling validation,
+    # never change the validator together with the records it validates.
+    # Do not combine application changes with tooling either.
+    return not ((application or tooling) and legal_records or application and tooling)
 
 def batch_diagnostic(q, event, **details):
     q.notice("Queue batch diagnostic v1: " + json.dumps(dict(event=event, **details),
@@ -356,7 +401,11 @@ def admission_reason(error):
 
 
 def member_changes(q, pr, owner, base, cache, preparing=False):
-    require(eligible(q, pr, owner), "source PR is not eligible")
+    if not eligible(q, pr, owner):
+        batch_diagnostic(q, "eligibility", pr=pr["number"], head=pr["head"]["sha"],
+                         base=base, reasons=eligibility_failures(q, pr, owner),
+                         mergeable=pr.get("mergeable"), mergeableState=pr.get("mergeable_state"))
+        raise Ineligible("source PR is not eligible")
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
     if not preparing:
@@ -580,7 +629,8 @@ def scan(q, listed, owner, base, size, preparing=False):
                                  mode=mode, estimatedSeconds=cost, pressure=pressure,
                                  budgetSeconds=WORKLOAD_LIMIT[mode] * pressure // 100,
                                  fileCount=sum(len(p["paths"]) for p in profiles + [profile]),
-                                 fileCap=hard_limit, previousEstimate=workload_estimate(profiles)[1] if profiles else 0,
+                                 fileCap=hard_limit, independentSeconds=independent_workload(profiles + [profile]),
+                                 previousEstimate=workload_estimate(profiles)[1] if profiles else 0,
                                  marginal=profile["marginal"], observedSeconds=profile["observed"])
                 raise Ineligible("group exceeds adaptive workload budget or reduces predicted throughput")
             require(supported_paths([c["path"] for c in changes + additions]),
@@ -954,7 +1004,10 @@ def prepare(q, listed, owner, base, size):
         waiting |= state == "busy"
     if stale:
         return prepare_syncs(q, stale, base)
-    return "busy" if waiting else "fallback"
+    # All selected exact heads have green CI and Factory members are current.
+    # Retry final admission on fresh PR metadata before allowing a single merge
+    # to advance main. Do not treat preparation as authorization to merge.
+    return "busy" if waiting else "ready"
 
 
 def speculation_ref(predecessor_head):
@@ -1204,9 +1257,22 @@ def step(q, owner, owner_token, size):
     try:
         if data is None:
             try:
-                return prepare(q, listed, owner, base, size)
+                preparation = prepare(q, listed, owner, base, size)
             except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):
                 q.notice("Group preparation infrastructure unavailable; ordinary queue continues")
+                return "fallback"
+            if preparation != "ready":
+                return preparation
+            if q.main_sha() != base:
+                batch_diagnostic(q, "preparation_fallback", base=base, reason="MAIN_ADVANCED")
+                return "fallback"
+            listed = list(q.pages("/pulls?state=open&base=main"))
+            deferred = []
+            data = choose(q, listed, owner, base, size, deferred)
+            batch_diagnostic(q, "preparation_transition", base=base,
+                             reason="FINAL_ADMISSION_PASSED" if data else "FINAL_ADMISSION_REJECTED",
+                             members=[n for n, _ in data["members"]] if data else [])
+            if data is None:
                 return "fallback"
         data = untried_prefix(q, data)
         if data is None or q.main_sha() != data["base"]:

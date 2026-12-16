@@ -52,6 +52,43 @@ def classify(paths):
     return mode
 
 
+# Deliberately separate application CI routing from the merge queue's existing
+# compatibility classification. These paths are absent from every application's
+# sparse checkout; static checks and the complete legal index still run.
+LEGAL_TOOLING_EXACT = {
+    "scripts/legal-sources.ts", "scripts/download-vlarem-original.py",
+    ".github/scripts/acquire-legal-sources.py",
+    ".github/scripts/import-reviewed-legal-sources.py",
+    ".github/scripts/legal-acquisition-attempts.py",
+    ".github/scripts/legal-acquisition-backlog.py",
+    ".github/scripts/legal-acquisition-review-queue.py",
+    ".github/scripts/test-acquire-legal-sources-language.py",
+    ".github/scripts/test-legal-acquisition-backlog.py",
+    ".github/scripts/test-import-reviewed-legal-sources.py",
+}
+LEGAL_TOOLING_PY = re.compile(
+    r"scripts/(?:legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+|(?:test-)?legal-[A-Za-z0-9_-]+)\.py"
+)
+LEGAL_ARCHIVE = re.compile(r"legal-sources/[A-Za-z0-9_.-]+\.(?:html|htm|pdf|txt|docx|xml|zip|json)")
+LEGAL_GENERATED = re.compile(
+    r"docs/legal-knowledge/generated/(?:coverage\.json|sources\.jsonl|passages/[A-Za-z0-9_.-]+\.jsonl)"
+)
+
+
+def legal_tooling_path(path):
+    return (path in LEGAL_TOOLING_EXACT or LEGAL_TOOLING_PY.fullmatch(path) is not None
+            or LEGAL_ARCHIVE.fullmatch(path) is not None or LEGAL_GENERATED.fullmatch(path) is not None)
+
+
+def classify_ci(paths):
+    mode = classify(paths)
+    if mode != "full":
+        return mode
+    if paths and all(classify([p]) != "full" or legal_tooling_path(p) for p in paths):
+        return "legal-tooling"
+    return "full"
+
+
 ROUTING = {}
 
 
@@ -160,9 +197,9 @@ def diff_mode(base, changed=None):
         paths.append(path)
         if fields[4] != b"D":
             existing.append(path)
-    mode = classify(paths)
-    full_paths = [p for p in paths if classify([p]) == "full"]
-    route_reason("FULL_PATHS" if full_paths else "VERIFIED_" + mode.upper() if paths else "EMPTY_DIFF",
+    mode = classify_ci(paths)
+    full_paths = [p for p in paths if classify_ci([p]) == "full"]
+    route_reason("FULL_PATHS" if full_paths else "VERIFIED_" + mode.upper().replace("-", "_") if paths else "EMPTY_DIFF",
                  changedCount=len(paths), fullPathCount=len(full_paths),
                  fullPaths=[p[:240] for p in full_paths[:20]])
     if changed is not None and mode == "legal":
@@ -218,7 +255,8 @@ def main():
             print("CI routing summary unavailable; log retained", file=sys.stderr)
     print(f"CI mode: {mode}")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-        output.write(f"mode={mode}\nformat_paths={manifest}\nformat_head={head}\n")
+        output.write(f"mode={mode}\nformat_paths={manifest}\nformat_head={head}\n"
+                     f"tested_head={tested_head or ''}\n")
 
 
 if __name__ == "__main__":
