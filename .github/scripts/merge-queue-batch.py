@@ -276,7 +276,8 @@ def eligibility_failures(q, pr, owner):
     # main advances. For a constituent (never merged directly by this module),
     # the complete raw diff, regular modes, unchanged base blobs, disjoint
     # changes and exact combined-tree CI provide the conflict proof instead.
-    # Explicit conflicts and missing/invalid metadata still fail closed.
+    # Explicit conflicts fail closed unless exact regular-file inventory
+    # proves that only allowlisted generated navigation overlaps.
     checks = {
         "NOT_QUEUE_CANDIDATE": bool(q.candidates([pr])),
         "OTHER_REPOSITORY": q.same_repo(pr),
@@ -287,7 +288,15 @@ def eligibility_failures(q, pr, owner):
         "MERGEABILITY_METADATA_INVALID": "mergeable" in pr
             and (pr["mergeable"] is True or pr["mergeable"] is False or pr["mergeable"] is None),
     }
-    return [reason for reason, passed in checks.items() if not passed]
+    failures = [reason for reason, passed in checks.items() if not passed]
+    if failures == ["SOURCE_CONFLICT"] and isinstance(getattr(q, "REPO", None), str):
+        try:
+            navigation_conflict_changes(q, pr, pr["base"]["sha"], {})
+        except (Ineligible, KeyError, urllib.error.HTTPError):
+            pass
+        else:
+            failures.clear()
+    return failures
 
 
 def eligible(q, pr, owner):
@@ -447,7 +456,7 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
     if not preparing:
         runs = q.ci_runs(head)
-        state = q.ci_state(runs, head, ref)
+        state, runs, _ = q.ci_approval_state(pr, base, runs)
         if state != "success":
             batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
         require(state == "success", "source CI is not green")
@@ -455,9 +464,15 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
+    result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props, number)
+    return result
+
+
+def exact_member_inventory(q, base, head, comparison, cache, has_props, number):
+    changed = comparison.get("files", [])
     ancestor = comparison["merge_base_commit"]["sha"]
     roots = [tree_of(q, sha, cache) for sha in (ancestor, base, head)]
-    result = []
+    result, navigation_overlap = [], False
     for file in changed:
         path = file["filename"]
         require(file["status"] in ("added", "modified") and not file.get("previous_filename"),
@@ -469,6 +484,8 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         # propositions; only this explicit derived-file exception may diverge.
         require(before == current or (has_props and path in NAV_PATHS),
                 "main has independently changed this path")
+        if before != current and path in NAV_PATHS:
+            navigation_overlap = True
         if path in NAV_PATHS and current is not None:
             require(current[:2] == ("100644", "blob"), "navigation is not a regular file")
         require(after is not None and after[:2] == ("100644", "blob") and after[2] == file["sha"],
@@ -482,7 +499,7 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
                      or before is not None and (file["old_mode"], file["old_sha"]) == (before[0], before[2])),
                     "raw Git diff disagrees with exact tree entries")
         result.append({"path": path, "mode": "100644", "type": "blob", "sha": after[2]})
-    return result
+    return result, navigation_overlap
 
 
 def blob_text(q, sha, cache):
@@ -537,6 +554,70 @@ def merge_text(base, versions):
     return result
 
 
+def navigation_conflict_changes(q, pr, base, cache):
+    """Prove an explicit conflict consists only of derived navigation overlap.
+
+    Require complete raw Git changes, exact base and regular file modes. No
+    overlapping authored record, code, registry edit, deletion or rename may
+    use this exception. This proof never grants merge permission.
+    """
+    head = pr["head"]["sha"]
+    require(SHA.fullmatch(base) and SHA.fullmatch(head) and pr["base"]["sha"] == base,
+            "navigation recovery requires exact head and base")
+    require(local_store(q) is not None, "navigation recovery requires exact local Git")
+    comparison = comparison_for(q, base, head)
+    changed = comparison["files"]
+    require(comparison["behind_by"] > 0 and comparison["ahead_by"] > 0
+            and 0 < len(changed) == pr["changed_files"] <= file_limit(q),
+            "navigation recovery requires complete divergent manifest")
+    names = [f["filename"] for f in changed]
+    require(len(set(names)) == len(names) and _scope.classify(names) == "legal"
+            and REGISTER not in names and bool(set(names) & NAV_PATHS)
+            and any(_scope.PROPOSITION.fullmatch(p) for p in names),
+            "navigation recovery requires proposition and generated navigation changes")
+    result, overlap = exact_member_inventory(q, base, head, comparison, cache, True, pr["number"])
+    require(overlap, "no verified generated navigation overlap")
+    return result
+
+
+def repair_navigation_conflict(q, pr, owner, base):
+    """Fast-forward an ordinary owner PR with an exact two-parent repaired tree."""
+    require(q.candidates([pr]) and q.same_repo(pr) and q.owner_authored(pr, owner)
+            and not q.publication_id(pr["head"]["ref"]) and pr.get("mergeable") is False,
+            "navigation repair not eligible")
+    number, head, branch = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
+    require(not branch.startswith(("legal-factory/", "merge-queue/")) and branch != "main",
+            "protected or fenced branch")
+    require(not q.unresolved_threads(number)
+            and q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
+            "navigation repair has unresolved review")
+    cache = {}
+    changes = navigation_conflict_changes(q, pr, base, cache)
+    combined = coalesce_changes(q, base, changes, cache)
+    root = tree_of(q, base, cache)
+    tree = verified_tree(q, root, combined)
+    fresh = q.api("GET", f"/pulls/{number}")
+    ref = urllib.parse.quote("heads/" + branch, safe="/")
+    require(q.main_sha() == base and q.candidates([fresh]) and q.same_repo(fresh)
+            and q.owner_authored(fresh, owner) and fresh["base"]["sha"] == base
+            and fresh["head"]["sha"] == head and fresh["head"]["ref"] == branch
+            and not q.unresolved_threads(number)
+            and q.owner_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{number}/reviews")))
+            and q.api("GET", f"/git/ref/{ref}")["object"]["sha"] == head,
+            "navigation repair snapshot changed")
+    new = q.api("POST", "/git/commits", {
+        "message": "Merge main: regenerate derived proposition navigation",
+        "tree": tree, "parents": [head, base]})["sha"]
+    commit = q.api("GET", f"/git/commits/{new}")
+    require(commit["tree"]["sha"] == tree and [p["sha"] for p in commit["parents"]] == [head, base],
+            "navigation repair commit differs from plan")
+    require(q.main_sha() == base and q.api("GET", f"/git/ref/{ref}")["object"]["sha"] == head,
+            "navigation repair snapshot changed")
+    q.api("PATCH", f"/git/refs/{ref}", {"sha": new, "force": False})
+    q.notice(f"#{number}: regenerated navigation on {new[:12]}; fresh CI required")
+    return new
+
+
 def git_blob_id(raw):
     return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
 
@@ -556,8 +637,20 @@ def exact_blobs(q, shas, cache):
     return {sha: cache[("exact-blob", sha)] for sha in shas}
 
 
+def legal_write_ids(path):
+    if _scope.PROPOSITION.fullmatch(path):
+        return {Path(path).stem}
+    if _scope.LEGAL_RECORD.fullmatch(path):
+        if path.startswith("docs/legal-knowledge/review/results/"):
+            return {path}
+        if path.startswith(("docs/legal-knowledge/review/assessments/",
+                            "docs/legal-knowledge/review/temporal-attestations/")):
+            return {path, Path(path).stem}
+    return set()
+
+
 def record_refs(value):
-    """Conservatively find explicit proposition IDs, including digest-map keys."""
+    """Find explicit proposition, assessment, attestation and result identities."""
     refs, todo = set(), [value]
     while todo:
         item = todo.pop()
@@ -566,7 +659,12 @@ def record_refs(value):
             todo.extend(item.values())
         elif isinstance(item, list):
             todo.extend(item)
-        elif isinstance(item, str) and PROP_ID.fullmatch(item):
+        elif isinstance(item, str) and (PROP_ID.fullmatch(item)
+                or re.fullmatch(r"(?:qa|ta)-[0-9a-f]{64}", item)
+                or (_scope.LEGAL_RECORD.fullmatch(item)
+                    and item.startswith(("docs/legal-knowledge/review/results/",
+                                         "docs/legal-knowledge/review/assessments/",
+                                         "docs/legal-knowledge/review/temporal-attestations/")))):
             refs.add(item)
     return refs
 
@@ -581,15 +679,15 @@ def decode_record(raw):
 
 
 def member_dependency_check(q, members, cache):
-    """Do not combine a proposition writer with another member that names it.
+    """Fence explicit cross-member legal record dependencies before CI/sync.
 
-    This is a conservative structural dependency fence, not a legal semantic
-    verdict. Independent assessments of unchanged records can still batch.
+    Independent reviews of unchanged records can batch. A reference to a
+    proposition, assessment, attestation or result written by another member
+    cannot establish independence merely by merging both trees together.
     """
     if len(members) < 2:
         return
-    writes = [{Path(c["path"]).stem for c in member if _scope.PROPOSITION.fullmatch(c["path"])}
-              for member in members]
+    writes = [set().union(*(legal_write_ids(c["path"]) for c in member)) for member in members]
     if not any(writes):
         return
     relevant = [[c for c in member if _scope.PROPOSITION.fullmatch(c["path"])
@@ -654,10 +752,19 @@ def base_navigation_inputs(q, base, cache):
         register = entry(q, root, REGISTER, cache)
         require(register is not None and register[:2] == ("100644", "blob"), "missing register")
         paths[REGISTER] = register[2]
-        # The trusted checkout already has almost all base blobs. Read bytes
-        # only if they match the exact object ID; fetch all missing blobs once.
-        checkout = Path(__file__).resolve().parents[2]
+        # Retain only the previous verified corpus snapshot in this private
+        # worker. Each new tree enumerates exact path/blob IDs again; unchanged
+        # records can reuse parsed values without re-reading 8k checkout files.
+        previous = getattr(store, "navigation_snapshot", None)
+        prior_paths, prior_props, prior_register = previous if previous else ({}, {}, b"")
+        props, missing = {}, {}
         for path, sha in paths.items():
+            if path != REGISTER and prior_paths.get(path) == sha:
+                props[Path(path).stem] = prior_props[Path(path).stem]
+            elif path != REGISTER or prior_paths.get(path) != sha:
+                missing[path] = sha
+        checkout = Path(__file__).resolve().parents[2]
+        for path, sha in missing.items():
             if ("exact-blob", sha) in cache:
                 continue
             local = checkout / path
@@ -665,16 +772,20 @@ def base_navigation_inputs(q, base, cache):
                 raw = local.read_bytes()
                 if git_blob_id(raw) == sha:
                     cache[("exact-blob", sha)] = raw
-        blobs = exact_blobs(q, set(paths.values()), cache)
-        props = {}
-        for path, sha in paths.items():
+        blobs = exact_blobs(q, set(missing.values()), cache)
+        for path, sha in missing.items():
             if path == REGISTER:
                 continue
             value = decode_record(blobs[sha])
             pid = Path(path).stem
             require(value.get("id") == pid, "proposition path/id mismatch")
             props[pid] = value
-        cache[key] = renderer, props, blobs[register[2]]
+        register_bytes = blobs[register[2]] if REGISTER in missing else prior_register
+        store.navigation_snapshot = paths, props, register_bytes
+        cache[key] = renderer, props, register_bytes
+        batch_diagnostic(q, "navigation_input_cache", base=base, total=len(props),
+                         reused=len(props) - sum(p != REGISTER for p in missing),
+                         loaded=len(missing))
     return cache[key]
 
 
@@ -1037,12 +1148,14 @@ def start(q, data, owner):
 def group_ci(q, pr, workflow):
     head, ref = pr["head"]["sha"], pr["head"]["ref"]
     runs = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")["workflow_runs"]
-    state = q.ci_state(runs, head, ref)
+    state, runs, hidden = q.ci_approval_state(pr, pr["base"]["sha"], runs, workflow)
     batch_diagnostic(q, "validation", pr=pr["number"], head=head, workflow=workflow, state=state)
+    if state == "hidden":
+        batch_diagnostic(q, "hidden_approval", pr=pr["number"], head=head, workflow=workflow, suites=hidden)
+        raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
     if state == "held":
-        for run in q.relevant_runs(runs, head, ref):
-            if run["event"] == "pull_request" and run["conclusion"] == "action_required":
-                q.api("POST", f"/actions/runs/{run['id']}/approve")
+        if not q.approve_held_ci(pr, runs):
+            raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
         return "busy"
     if state == "missing":
         q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
@@ -1051,7 +1164,10 @@ def group_ci(q, pr, workflow):
         for _ in range(6):
             observed = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")[
                 "workflow_runs"]
-            if q.ci_state(observed, head, ref) != "missing":
+            observed_state, _, _ = q.ci_approval_state(pr, pr["base"]["sha"], observed, workflow)
+            if observed_state == "hidden":
+                raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
+            if observed_state != "missing":
                 return "busy"
             q.sleep(5)
         raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
@@ -1152,18 +1268,22 @@ def reconcile_group(q, pr, owner, owner_token):
             require(eligible(q, source, owner) and source["head"]["sha"] == sha
                     and not q.unresolved_threads(number)
                     and q.owner_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
-                    and q.ci_state(q.ci_runs(sha), sha, source["head"]["ref"]) == "success",
+                    and q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success",
                     "source eligibility, CI or review changed")
         require(q.main_sha() == data["base"], "main changed before merge")
         # Same review-only App used for owner-authored PRs; every constituent is independently owner-authored.
         # GitHub's strict required CI and other core rules still enforce the merge of the group head.
-        run = q.latest_run(q.ci_runs(head), head, fresh["head"]["ref"])
+        final_state, final_runs, _ = q.ci_approval_state(fresh, data["base"], q.ci_runs(head))
+        require(final_state == "success", "combined CI disappeared or approval is unresolved")
+        run = q.latest_run(final_runs, head, fresh["head"]["ref"])
         require(run is not None, "combined CI disappeared")
         if not q.required_check_ready(fresh, data["base"]):
             if q.check_propagating(run):
                 q.notice(f"Merge group #{fresh['number']}: waiting for required check propagation")
                 return "busy"
             raise Ineligible("combined required check is not green")
+        require(not q.durable_refusal_exists(fresh, data["base"], run),
+                "combined required-check refusal previously exhausted")
         try:
             result = q.api("PUT", f"/pulls/{fresh['number']}/merge", {"sha": head, "merge_method": "merge"},
                            token=owner_token)
@@ -1176,6 +1296,8 @@ def reconcile_group(q, pr, owner, owner_token):
             if q.merge_refusal_retry(fresh, data["base"], run, error.code, detail):
                 q.notice(f"Merge group #{fresh['number']}: bounded required-check retry")
                 return "busy"
+            if q.required_check_refusal(error.code, detail):
+                q.record_durable_refusal(fresh, data["base"], run)
             raise Ineligible(f"GitHub refused group merge ({error.code})") from error
         require(result.get("merged") is True, "GitHub refused combined merge")
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
@@ -1373,7 +1495,7 @@ def speculative_source_ci(q, source):
     """Start at most one run for the exact source head; never retry red CI."""
     sha, ref = source["head"]["sha"], source["head"]["ref"]
     runs = q.ci_runs(sha)
-    state = q.ci_state(runs, sha, ref)
+    state, runs, _ = q.ci_approval_state(source, source["base"]["sha"], runs)
     if state == "missing":
         # Reuse the normal bounded dispatch/visibility path. It reads the live
         # run list again before dispatching and never cancels an existing run.
@@ -1381,13 +1503,7 @@ def speculative_source_ci(q, source):
         return True
     if state != "held":
         return False
-    pull = max((run for run in q.relevant_runs(runs, sha, ref)
-                if run["event"] == "pull_request"),
-               key=lambda run: (run["created_at"], run["id"]), default=None)
-    if pull is None or pull.get("conclusion") != "action_required":
-        return False
-    q.api("POST", f"/actions/runs/{pull['id']}/approve")
-    return True
+    return q.approve_held_ci(source, runs)
 
 
 def prepare_speculation(q, active, listed, owner, size):

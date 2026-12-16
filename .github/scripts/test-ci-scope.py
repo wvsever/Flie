@@ -76,6 +76,16 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(scope.classify(paths), "legal")
         self.assertEqual(scope.format_manifest("legal", paths), ("legal", "ALL"))
 
+    def test_temporal_attestation_content_routes_legal_only(self):
+        path = "docs/legal-knowledge/review/temporal-attestations/ta-" + "a" * 64 + ".json"
+        self.assertEqual(scope.classify_ci([path]), "legal")
+        self.assertEqual(scope.classify_ci([path, "frontend/src/app/app.ts"]), "full")
+        self.assertEqual(scope.classify_ci([path, "docs/legal-knowledge/review/temporal-attestation.schema.json"]),
+                         "legal-tooling")
+        for invalid in ("ta-bad.json", "ta-" + "a" * 63 + ".json", "attestation.schema.json"):
+            self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/temporal-attestations/" + invalid]),
+                             "full")
+
     def test_lr7_assessment_records(self):
         # PR 374 ran all six browser shards for digest-bound assessment data.
         assessment = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"

@@ -672,6 +672,72 @@ def hidden_approval_suites(pr, base, runs):
                           for p in s.get("pull_requests") or []))
 
 
+def ci_approval_state(pr, base, runs, workflow="ci.yml"):
+    """Shared single/group admission: no dispatch-only green over a hidden held PR run.
+
+    Resolve a hidden suite through the workflow-specific suite filter first.
+    A returned run must bind the exact suite, PR, branch, head and base.
+    An unresolved suite is a negative blocker, never a successful check.
+    """
+    head, branch = pr["head"]["sha"], pr["head"]["ref"]
+    state = ci_state(runs, head, branch)
+    if state not in ("missing", "success"):
+        return state, runs, []
+    hidden = hidden_approval_suites(pr, base, runs)
+    if not hidden:
+        return state, runs, []
+    recovered, unresolved = [], []
+    for suite in hidden:
+        response = api("GET", f"/actions/workflows/{workflow}/runs?check_suite_id={suite}&per_page=100")
+        rows = response["workflow_runs"]
+        if response.get("total_count", len(rows)) > len(rows):
+            raise RuntimeError("Incomplete suite-specific workflow listing")
+        matches = [r for r in rows if r.get("check_suite_id") == suite and r.get("head_sha") == head
+                   and r.get("head_branch") == branch and r.get("event") == "pull_request"
+                   and isinstance(r.get("id"), int)
+                   and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                           and (p.get("base") or {}).get("sha") == base
+                           for p in r.get("pull_requests") or [])]
+        if len(matches) == 1:
+            recovered.extend(matches)
+            continue
+        # Actions uses the same App for CI, LR7, and other workflows. A suite
+        # with no target match is not automatically unrelated: verify a
+        # unique exact PR binding in the other known validation workflow.
+        other_workflow = {"ci.yml": "legal-quality.yml", "legal-quality.yml": "ci.yml"}.get(workflow)
+        if not matches and not rows and other_workflow:
+            other = api("GET", f"/actions/workflows/{other_workflow}/runs?check_suite_id={suite}&per_page=100")
+            other_rows = other["workflow_runs"]
+            if other.get("total_count", len(other_rows)) > len(other_rows):
+                raise RuntimeError("Incomplete other-workflow suite listing")
+            unrelated = [r for r in other_rows if r.get("check_suite_id") == suite
+                         and r.get("head_sha") == head and r.get("head_branch") == branch
+                         and r.get("event") == "pull_request" and isinstance(r.get("id"), int)
+                         and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                                 and (p.get("base") or {}).get("sha") == base
+                                 for p in r.get("pull_requests") or [])]
+            if len(unrelated) == 1 and len(other_rows) == 1:
+                notice(f"#{pr['number']}: suite {suite} belongs to {other_workflow}, not {workflow}")
+                continue
+        unresolved.append(suite)
+    merged = list({r["id"]: r for r in runs + recovered}.values())
+    if unresolved:
+        return "hidden", merged, unresolved
+    return ci_state(merged, head, branch), merged, []
+
+
+def approve_held_ci(pr, runs):
+    """Approve only the latest held PR run from the exact workflow's verified listing."""
+    head, branch = pr["head"]["sha"], pr["head"]["ref"]
+    held = [r for r in relevant_runs(runs, head, branch)
+            if r["event"] == "pull_request" and r.get("conclusion") == "action_required"]
+    if not held:
+        return False
+    run = max(held, key=lambda r: (r["created_at"], r["id"]))
+    api("POST", f"/actions/runs/{run['id']}/approve")
+    return True
+
+
 def required_check_ready(pr, base):
     """If GitHub has a check on the current synthetic merge, it must also be green.
 
@@ -926,6 +992,27 @@ def factory_sync(pr, publication, base, enabled):
     return True
 
 
+def navigation_repair(pr, owner, base):
+    # Load only the same trusted implementation as the batch executor. No PR
+    # code is imported or checked out. A narrow repair may also run with size=1.
+    if not all(re.fullmatch(r"[0-9a-f]{40}", x) for x in (base, pr["head"]["sha"])):
+        return None
+    if not owner_authored(pr, owner) or publication_id(pr["head"]["ref"]):
+        return None
+    spec = importlib.util.spec_from_file_location(
+        "merge_queue_navigation_repair", Path(__file__).with_name("merge-queue-batch.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    try:
+        return module.repair_navigation_conflict(sys.modules[__name__], pr, owner, base)
+    except (module.Ineligible, urllib.error.HTTPError, KeyError) as error:
+        notice(f"#{pr['number']}: generated-navigation recovery refused: {type(error).__name__}")
+        return None
+    finally:
+        if module._store is not None:
+            module._store.close()
+
+
 def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=None, try_batch=None,
              observed_base=None):
     """Decide one candidate. Returns 'merged', 'busy' (in flight; holds later syncs and merges), 'retry' (re-check
@@ -990,6 +1077,12 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         # evidence and the other required checks) judges the result. An agent is needed only for a
         # real conflict, a refused update or a failing check.
         if pr["mergeable"] is False:
+            repaired = navigation_repair(pr, owner, base) if enabled else None
+            if repaired:
+                mark(pr, "queue:waiting", f"Generated navigation regenerated on {repaired[:12]}; fresh CI required", enabled)
+                # The next sweep checks for a genuine PR run or a hidden held
+                # check before dispatching. Do not mask an approval here.
+                return "busy"
             mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it "
                  "(for a conflict only in the generated navigation index, take main's and regenerate it)", enabled)
             return "skip"
@@ -1008,21 +1101,18 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:waiting", "Mergeability not confirmed yet; re-checked on the next sweep", enabled)
         return "retry"
     runs = ci_runs(head)
-    state, run = ci_state(runs, head, branch), latest_run(runs, head, branch)
+    state, runs, hidden = ci_approval_state(pr, base, runs)
+    run = latest_run(runs, head, branch)
     kind, why = None, ""
     if state == "failed":
         kind, why = run_failure(run)
         if kind == "not-started":
             state = "missing"
-    if state in ("missing", "success") and not any(
-            r["event"] == "pull_request" and r["status"] == "completed" and r["conclusion"] == "success"
-            for r in relevant_runs(runs, head, branch)):
-        hidden = hidden_approval_suites(pr, base, runs)
-        if hidden:
-            mark(pr, "queue:blocked", "Actions approval required but original PR run is absent from workflow listings; "
-                 f"check suite(s) {', '.join(map(str, hidden))}. Recover original PR CI or push a fresh reviewed head; "
-                 "branch-only dispatch cannot satisfy this check", enabled)
-            return "skip"
+    if state == "hidden":
+        mark(pr, "queue:blocked", "Actions approval required but original PR run is absent from workflow listings; "
+             f"check suite(s) {', '.join(map(str, hidden))}. Recover original PR CI or push a fresh reviewed head; "
+             "branch-only dispatch cannot satisfy this check", enabled)
+        return "skip"
     if state == "held":
         # Runs GitHub holds because a bot (the Factory or the queue) pushed the head. Same-
         # repository branches only (forks were refused above); approving grants nothing the
@@ -1031,18 +1121,9 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             mark(pr, "queue:waiting", "CI held for approval; would approve the held runs", enabled)
             return "busy"
         try:
-            listed = api("GET", f"/actions/runs?head_sha={head}&status=action_required&per_page=100")[
-                "workflow_runs"]
-            # The filtered repository listing can omit a run already known
-            # from the workflow-specific listing. Do not lose that run ID.
-            held = {r["id"]: r for r in runs + listed if r.get("head_sha") == head
-                    and r.get("head_branch") == branch and r.get("event") == "pull_request"
-                    and r.get("conclusion") == "action_required"}
-            if not held:
+            if not approve_held_ci(pr, runs):
                 mark(pr, "queue:blocked", "CI approval required but original run is not listed", enabled)
                 return "skip"
-            for held_run in held.values():
-                api("POST", f"/actions/runs/{held_run['id']}/approve")
         except urllib.error.HTTPError as error:
             mark(pr, "queue:waiting", f"CI held for approval and the queue may not approve it ({error.code}); "
                                       "approve the workflow runs on the PR", enabled)
