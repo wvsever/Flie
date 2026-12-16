@@ -531,11 +531,15 @@ def reconcile_group(q, pr, owner, owner_token):
             result = q.api("PUT", f"/pulls/{fresh['number']}/merge", {"sha": head, "merge_method": "merge"},
                            token=owner_token)
         except urllib.error.HTTPError as error:
+            reason = _recovery.classify(error)[0]
+            if reason in _recovery.TRANSIENT or reason in ("ACTIONS_PR_CREATION_DISABLED",
+                    "INTEGRATION_PERMISSION_DENIED", "API_PERMISSION_DENIED"):
+                raise
             detail = error.read().decode(errors="replace") if error.fp else ""
             if q.merge_refusal_retry(fresh, data["base"], run, error.code, detail):
                 q.notice(f"Merge group #{fresh['number']}: bounded required-check retry")
                 return "busy"
-            raise Ineligible(f"GitHub refused group merge ({error.code}): {detail[:200]}") from error
+            raise Ineligible(f"GitHub refused group merge ({error.code})") from error
         require(result.get("merged") is True, "GitHub refused combined merge")
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
         return "merged"
@@ -657,13 +661,34 @@ def step(q, owner, owner_token, size):
             close(q, pr, "infrastructure: duplicate active integration group")
         return "busy"
     if active:
-        return reconcile_group(q, q.api("GET", f"/pulls/{active[0]['number']}"), owner, owner_token)
+        pr = q.api("GET", f"/pulls/{active[0]['number']}")
+        try:
+            return reconcile_group(q, pr, owner, owner_token)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            reason = _recovery.diagnostic(q.notice, "RECONCILE_GROUP", error)
+            # Do not keep an integration PR hostage indefinitely after transient
+            # failures. Re-read state after an ambiguous merge/close before acting.
+            fresh = q.api("GET", f"/pulls/{pr['number']}")
+            if fresh.get("merged_at"):
+                return "merged"
+            if fresh["state"] == "closed":
+                return "fallback"
+            if (reason in _recovery.TRANSIENT and
+                    q.now() - q.parse_time(fresh["created_at"]) > q.datetime.timedelta(minutes=30)):
+                require(group_pr(fresh, q) and parse(fresh) == parse(pr)
+                        and fresh["head"]["sha"] == pr["head"]["sha"], "group changed during recovery")
+                return close(q, fresh, f"infrastructure: bounded recovery exhausted ({reason})")
+            raise
     base = q.main_sha()
     deferred = []
     data = choose(q, listed, owner, base, size, deferred)
     try:
         if data is None:
-            return prepare(q, listed, owner, base, size)
+            try:
+                return prepare(q, listed, owner, base, size)
+            except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):
+                q.notice("Group preparation infrastructure unavailable; ordinary queue continues")
+                return "fallback"
         data = untried_prefix(q, data)
         if data is None or q.main_sha() != data["base"]:
             return "fallback"
@@ -678,8 +703,13 @@ def step(q, owner, owner_token, size):
             reason = _recovery.diagnostic(q.notice, "START_GROUP", error)
             # A POST may have committed even if the response was lost. Never
             # continue to ordinary merging until GitHub confirms no active group.
-            result = _recovery.recover_creation(q, SimpleNamespace(branch=branch, prior_groups=prior_groups, group_pr=group_pr,
-                                parse=parse, expected_tree=expected_tree, commit_matches=commit_matches), data, owner)
+            try:
+                result = _recovery.recover_creation(q, SimpleNamespace(
+                    branch=branch, prior_groups=prior_groups, group_pr=group_pr,
+                    parse=parse, expected_tree=expected_tree, commit_matches=commit_matches), data, owner)
+            except (_recovery.InfrastructureFailure, Ineligible) as uncertain:
+                # The outer Ineligible handler is only for pre-creation admission.
+                raise RuntimeError("Integration creation outcome uncertain; reconcile before ordinary merge") from uncertain
             if result == "busy":
                 return result
             try:

@@ -50,6 +50,7 @@ def classify(error):
     if isinstance(error, urllib.error.HTTPError):
         raw = error.read(8192) if error.fp else b""
         error.fp = io.BytesIO(raw)
+        error.read = error.fp.read  # HTTPError caches its delegated read method
         detail = raw.decode(errors="replace").lower()
         headers = error.headers or {}
         request = headers.get("x-github-request-id", "")
