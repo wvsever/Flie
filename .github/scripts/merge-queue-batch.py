@@ -107,7 +107,8 @@ def workload_profile(pr, changes, runs=()):
     mode = _scope.classify_ci(paths)
     # Oversized legal manifests require full formatting, not full application CI.
     propositions = sum(bool(_scope.PROPOSITION.fullmatch(path)) for path in paths)
-    records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path)) for path in paths)
+    records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path) or
+                       _scope.ACQUISITION_MANIFEST.fullmatch(path)) for path in paths)
     archive = sum(path.startswith(("docs/legal-sources/", "docs/legal-knowledge/sources/"))
                   for path in paths)
     code = sum(_scope.classify([path]) == "full" for path in paths)

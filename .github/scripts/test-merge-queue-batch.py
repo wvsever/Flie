@@ -586,6 +586,21 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.workload_admits(docs, docs[0], 100, 80))
         self.assertEqual(pack(docs), pack(docs))
 
+    def test_reviewed_acquisition_can_batch_with_legal_records_not_validator_code(self):
+        reviewed = "docs/legal-acquisition-reviewed-2026-12-16-child-labour.json"
+        record = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"
+        self.assertTrue(batch.supported_paths([reviewed, record]))
+        self.assertTrue(batch.lr7_paths([reviewed, record]))
+        self.assertFalse(batch.supported_paths([reviewed, "scripts/legalfactory/quality.py"]))
+        self.assertFalse(batch.supported_paths([reviewed, "backend/src/index.ts"]))
+        self.assertFalse(batch.supported_paths(["docs/legal-acquisition-reviewed-schema.json"]))
+        profiles = [batch.workload_profile(dict(source(i, format(i, "040x")), additions=60, deletions=0),
+                                           [{"path": path}])
+                    for i, path in enumerate((reviewed, record), 1)]
+        self.assertTrue(all(p["mode"] == "legal" for p in profiles))
+        self.assertEqual(batch.workload_estimate(profiles)[0], "legal")
+        self.assertTrue(batch.workload_admits(profiles[:1], profiles[1], 50, 100))
+
     def test_disjoint_legal_tooling_uses_reduced_workload_budget(self):
         def profile(number, paths):
             pr = dict(source(number, format(number, "040x")), additions=300, deletions=0)
