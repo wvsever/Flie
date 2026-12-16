@@ -1,0 +1,652 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8490d0ad5fbe3feae19c4767",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-8490-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:04Z",
+  "completedAt": "2026-12-16T01:11:50Z",
+  "assigned": [
+    "lk-2a59db47-8fbf-4810-a6db-5cfb971671b8",
+    "lk-4d424513-e0ba-43c2-8a89-060b5f540994",
+    "lk-6f057b52-eb2d-4dc2-ab62-492002809d84",
+    "lk-73e38075-a369-497f-b5eb-86b263971eba",
+    "lk-752764c5-187a-4725-bfa6-8963841f2f3e",
+    "lk-8a386fa6-d3a5-4775-9c43-20b7f7d9569b",
+    "lk-9ecc87fb-356a-4e71-8e4c-8d946410117e",
+    "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+    "lk-a70d4b5b-9600-430f-92c3-7b480d7461e6",
+    "lk-b04249eb-c21e-41fa-9ab3-34a24b2b9058"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2a59db47-8fbf-4810-a6db-5cfb971671b8",
+      "inputSha256": "fc41c923e593d7ba08ab8ad9231e6760860c728dd9227d72d0fcaacaa26e33ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown. Note that art. 5.89, to which § 6 refers, was amended by art. 8 of that act (psychological integrity), in force on the tenth day after publication on 23 September 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace 'force on 9 December 2026 and later amendments were not verified' with: 'Not amended by the Act of 22 July 2026 (archived); art. 5.89, referred to in § 6, was amended by art. 8 of that act; other amendments after 1 July 2024 unknown.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f93f03e2b7f45e7e466bf29f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e28f6fe0cce4a4628ec4d2c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e95bda19ccd47edbbe9998ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc41c923e593d7ba08ab8ad9231e6760860c728dd9227d72d0fcaacaa26e33ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "All nine quotes match art. 5.88 §§ 1-7 verbatim; floors, ex officio moderation, § 4 royal-decree power, § 5 proportional reduction and § 7 nullity correctly stated. One article, one regime; non-split justified."
+    },
+    {
+      "propositionId": "lk-4d424513-e0ba-43c2-8a89-060b5f540994",
+      "inputSha256": "ff3a87e92262e7e09e691be3094d717b153a04809e90c5af455bd992f8659275",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation describes arts. 5.228-5.229 as 'liability for auxiliaries and exemption clauses'. In the archived text art. 5.228 is 'Zuivering van het verzuim' (purging of default) and art. 5.229 is attributability of auxiliaries' fault; exemption clauses are art. 5.89.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write: 'Arts. 5.228 (purging of default) and 5.229 (fault of auxiliaries is attributable to the debtor) were not assigned and not cited.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9358eb2ed9fafe4a2f45a3a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e5420f14b3f69486f5b5f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c53dc2ac535adfc4a2b4a5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402b986f8f146875e5221b3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff3a87e92262e7e09e691be3094d717b153a04809e90c5af455bd992f8659275",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 5.225 and 5.230 verbatim. Art. 5.230 is a specific attribution rule under 5.225's 'must answer for it under law', so keeping both in one definition record is acceptable."
+    },
+    {
+      "propositionId": "lk-6f057b52-eb2d-4dc2-ab62-492002809d84",
+      "inputSha256": "348cdb948c84b4e624c286db9d56c6343946b5da6c6acb48eaa692104537f56a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles three independently amendable rules with different triggers and consequences: (a) art. 5.76 fixed-term contracts (definition, 99-year cap, no early termination save law/contract/usage, irregular termination ineffective); (b) art. 5.78 renewal (by law or agreement; tacit renewal by continued performance without objection at expiry, creating an identical contract of indefinite duration); (c) art. 5.75 termination of indefinite contracts by reasonable notice. The renewal consequence is also mis-filed under 'exceptions' although it is not an exception to the early-termination ban.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (1) art. 5.76 fixed-term contract and ban on early termination, and (2) art. 5.78 renewal and tacit renewal into an indefinite contract, linking (2) to a proposition on art. 5.75 termination of indefinite contracts (or stating 5.75 as context only). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Statutory exceptions to the ban on early termination that matter for construction are not mentioned: old Civil Code art. 1794 (archived, p-46ab9af1fdce6c2362742aab) lets the client end a fixed-price works contract at will against full compensation; from 1 September 2027 Book 7 art. 7.4.32 gives the client a termination right for fixed-term service contracts. Art. 5.77 (conventional extension, which postpones the term rather than renewing) is also a distinct mechanism worth naming.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation naming old Civil Code art. 1794 and, for contracts after 1 September 2027, Book 7 art. 7.4.32 as examples of 'exceptions imposed by law', and distinguish extension (art. 5.77) from renewal.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6af1ca987dca0b4b04bc465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeee1c325ba931d533b0d5cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae55e817f5d4c23bdffa92e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-612771a4301d11141fe906fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eea96d45fd3849fc3e201f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-053c2d5997cd6ed8be36b88f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "348cdb948c84b4e624c286db9d56c6343946b5da6c6acb48eaa692104537f56a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "Quotes are verbatim and correct; the defect is compound structure."
+    },
+    {
+      "propositionId": "lk-73e38075-a369-497f-b5eb-86b263971eba",
+      "inputSha256": "ae2731526c0af97df262f497b4e26768f6f08d274b0b55615335619ffd0c8f6e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two distinct legal institutions with different actors, consent requirements and consequences are merged: transfer of a contract position (art. 5.193, with its own § 2 regime without consent) and transfer of a debt (arts. 5.187, 5.188, 5.190, 5.191). The structure files the art. 5.187/5.191 debt rules under 'conditions' of the contract-transfer action and the art. 5.188/5.190 effects under 'timing', so the record cannot be read as one actor-trigger-consequence rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (1) transfer of a contract position (art. 5.193 §§ 1-2, noting that chapters 1-2 including art. 5.190 apply by analogy) and (2) perfect and imperfect debt transfer (arts. 5.187-5.191, including art. 5.187 second paragraph and the art. 5.191 second-paragraph presumption). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 5.191 second paragraph (the transferee's intention to bind itself is presumed if it notified the transfer to the creditor) and third paragraph (later acceptance brings arts. 5.187-5.190 into play) are in the cited context but omitted while the first paragraph is claimed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add both paragraphs of art. 5.191 to the debt-transfer successor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed1f7bd300ed39ecf1b8d1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a60dbc1e6b9a3404a84ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2248f63f6d9ad64c457bc0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb7b040f1267f86c597b917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0b7f0819e99f6cbf650b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aac7f837d5991b4d5e154ee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a593de78538d2df742a6af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1a3a39f5adcbe6a94aefa47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3fee4bed63ec0124e5265a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae2731526c0af97df262f497b4e26768f6f08d274b0b55615335619ffd0c8f6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "All quotes verbatim. Title wording 'transferor stays jointly and severally bound' should read 'for the consequences of the exercise of those rights' as in the conditions."
+    },
+    {
+      "propositionId": "lk-752764c5-187a-4725-bfa6-8963841f2f3e",
+      "inputSha256": "1c8a7ad920f1b91dd715fe8f897589b2b7fbda53aa2abd36edcea52f7dee7612",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Reaches' is defined by art. 1.5 (Book 1), cited in art. 5.21 but not explained; the withdrawal rule (e4) is a timing rule for the offeree and is outside the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e4"],
+          "proposedCorrection": "Add a limitation that 'reaches' is as defined in Civil Code art. 1.5 and mention withdrawal of acceptance in the title or move it out.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91366592756776a31ef5f02b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e8daef4a6c2f72484f2319b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dc3af942bb49c64548af10a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91a997c8cc8d7f821c35343",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c8a7ad920f1b91dd715fe8f897589b2b7fbda53aa2abd36edcea52f7dee7612",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 5.20-5.21; e1 truncates at an accented character but meaning is preserved ('essentiële of substantiële'). Acceptance and formation are one sequence; non-split justified."
+    },
+    {
+      "propositionId": "lk-8a386fa6-d3a5-4775-9c43-20b7f7d9569b",
+      "inputSha256": "966f152ee44dc6a1f3398b986a3f2eff4790ec3c3e5474fe7532f976c5bfe5be",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two institutions with different triggers are merged: force majeure (art. 5.226: definition, liberation or suspension, and the debtor's duty to inform with its own damages sanction) and default ('verzuim', art. 5.227: attributable non-performance plus a notice of default under arts. 5.231-5.233 shifts the risk of force majeure to the debtor). The action is the notification duty, while the default rule is filed as a condition although it is a separate consequence with its own trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6", "e7"],
+          "proposedCorrection": "Split into (1) art. 5.226 force majeure and the duty to inform, and (2) art. 5.227 default after notice and the transfer of the force-majeure risk, with its exceptions (contrary agreement, art. 5.267). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. 5.267 was not read, but it is in the archived source: even a debtor in default who has not assumed force majeure is freed if the object would equally have perished at the creditor's had it been delivered (also for obligations to do or not to do), unless the owner was deprived of it by intentional fault.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State the art. 5.267 exception in the default successor instead of marking it unread.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9e5420f14b3f69486f5b5f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-442cb7c36cafb6ff66893cd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c0017866e3a265c7b087a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "966f152ee44dc6a1f3398b986a3f2eff4790ec3c3e5474fe7532f976c5bfe5be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "Quotes verbatim from arts. 5.226-5.227."
+    },
+    {
+      "propositionId": "lk-9ecc87fb-356a-4e71-8e4c-8d946410117e",
+      "inputSha256": "26a985346359dbbd2fdf54c878ca6d9a406ef813ca862d23d244113a3c064e0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "For contracts after 1 September 2027, Book 7 art. 7.4.31 (archived act of 22 July 2026) gives an auxiliary (subcontractor) a direct action against the client, refers to art. 5.110 for the defences (§ 2) and voids any limitation of it (§ 4); the record could name it as the successor of old art. 1798, subject to the art. 49 transitional rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: 'From 1 September 2027 (Act of 22 July 2026, art. 50; transitional rule art. 49) Book 7 art. 7.4.31 governs the subcontractor's direct action and refers to art. 5.110 for defences.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d45b0f312956144e00408f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10135e04f4a17d79f7141ac8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b113875808d3b0c4e4a172f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "26a985346359dbbd2fdf54c878ca6d9a406ef813ca862d23d244113a3c064e0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "Quotes verbatim; art. 5.110 is a framework rule enabling statutory direct actions and the record says so."
+    },
+    {
+      "propositionId": "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+      "inputSha256": "e09eb7611a7f19b7d93e0bc72368eb2c80537fe028d8262551bed705b250fc36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.97 sits in the sub-section on attributable non-performance and art. 5.83 lists price reduction among sanctions available 'unless the parties agreed otherwise' and requires a prior notice of default (arts. 5.231-5.233). The record states the notice in a limitation but not the attributability condition or that contract terms may exclude the sanction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: the non-performance is attributable (art. 5.83), a notice of default precedes the reduction (art. 5.83 last paragraph), and parties may agree otherwise.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown. From 1 September 2027 Book 7 derogates from art. 5.97 for consumer sales and settlements (arts. 7.2.x, 7.7.16), not for works contracts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70f891a83b44955bf235944d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f5893c83a4c27c294817f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-937075ea541c976929ab841d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e09eb7611a7f19b7d93e0bc72368eb2c80537fe028d8262551bed705b250fc36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "Quotes verbatim; proportionality and no double compensation correct."
+    },
+    {
+      "propositionId": "lk-a70d4b5b-9600-430f-92c3-7b480d7461e6",
+      "inputSha256": "a4eebad7ea0843168245d436c1985bd57cf931d88be768a68f6b64b56a734d67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The record notes that art. 9 of the Act of 22 July 2026 deletes the Code of Economic Law art. I.1 reference from 1 September 2027 but says the new meaning was not researched; art. 4 of the same archived act inserts Civil Code art. 1.13, defining 'onderneming' as any person within Code of Economic Law art. I.8, 39°, from the same date. The first limitation ('later amendments were not verified') also contradicts this later limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State: 'From 1 September 2027 the reference is removed and enterprise is defined by new Civil Code art. 1.13 (Code of Economic Law art. I.8, 39°), subject to the art. 49 transitional rule; until then art. I.1, first paragraph, 1° applies.' Align the first limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-779b93a962820fcc0c038f08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c2772edfe1a1a6ef6a97046",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e637cccb427771925ddb9e5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a4eebad7ea0843168245d436c1985bd57cf931d88be768a68f6b64b56a734d67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "Quotes verbatim from art. 5.160 §§ 1-2 (e3/e4 split at the degree sign). Current version correctly stated; one article."
+    },
+    {
+      "propositionId": "lk-b04249eb-c21e-41fa-9ab3-34a24b2b9058",
+      "inputSha256": "65016111775ab5de193728283c8d9d0081b0d46f6912c1f7fc5a91916916f893",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17f57feec4146aa35ce0f6df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cdbdbfc79f7ccab89869f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bb21785428e8593ab887314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4e85e5fbc3650ca97f7e0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "65016111775ab5de193728283c8d9d0081b0d46f6912c1f7fc5a91916916f893",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract law applies to contracts a Belgian construction company concludes with clients, subcontractors and suppliers, subject to supplementary-law character (art. 5.3) and the art. 64 transitional rule.",
+        "blind": true
+      },
+      "notes": "Quotes verbatim from arts. 5.168-5.169; definition plus its effects form one rule; lowest-amount rule correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
