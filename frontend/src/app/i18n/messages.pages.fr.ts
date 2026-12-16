@@ -362,6 +362,10 @@ export const pagesFr: PageMessages = {
     'Compte plus strict à partir de 8 heures les jours de 9 heures enregistrés · Au-delà de 130 heures supplémentaires : {union} · Au-delà de 180 heures : {extra}',
   'yearly.source':
     'Arrêté royal n° 213 du 26 septembre 1983, art. 7, tel que le projet l’a lu ; non vérifié par un spécialiste.',
+  'yearly.leftOut':
+    'Non repris : {n} travailleurs indiqués comme autre personnel, ou dont l’entreprise indique une autre commission pour ses ouvriers. L’arrêté royal n° 213 vise les ouvriers de la CP 124.',
+  'pc124.ifUnder':
+    'Si ce travailleur relève de la CP 124 : l’entreprise n’a pas indiqué si ce travailleur est un ouvrier, ou sa commission paritaire pour ses ouvriers.',
   'workingTime.hint': 'Remarques sur le temps de travail selon les totaux du jour : {count}',
   'workingTime.title': 'Remarques sur le temps de travail',
   'workingTime.intro':
@@ -1439,6 +1443,14 @@ export const pagesFr: PageMessages = {
   'workers.eraseConfirm': 'Effacer définitivement',
   'workers.erased': 'Effacé',
   'workers.eraseDone': 'Effacé. La fiche s’appelle maintenant {label}.',
+  'workers.category': 'Ouvrier',
+  'workers.categoryFor': 'Ouvrier : {name}',
+  'workers.category.unknown': 'Non indiqué',
+  'workers.category.manual': 'Ouvrier (surtout travail manuel)',
+  'workers.category.other': 'Autre personnel',
+  'workers.categoryHint':
+    'Ouvrier ou non, par engagement : les remarques CP 124 (compteurs de l’arrêté 213, le recyclage sécurité, le chômage économique) s’affichent pour un ouvrier lorsque l’entreprise a indiqué la commission paritaire 124, disent « si ce travailleur relève de la CP 124 » tant que l’un des deux n’est pas indiqué, et ne s’affichent pas pour l’autre personnel. Donnée de votre entreprise ; Flie ne la vérifie pas, ne bloque rien et le travailleur ne la voit pas.',
+  'workers.categorySaved': 'Enregistré pour {name}.',
   'workers.eraseBlocked': 'Cette personne ne peut pas encore être effacée :',
   'workers.eraseMismatch': 'Le nom saisi ne correspond pas.',
   'erase.blocker.active-member':

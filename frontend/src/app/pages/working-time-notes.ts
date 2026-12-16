@@ -7,6 +7,7 @@ import { Session } from '../session/session.service';
 import type { MessageKey } from '../i18n/messages';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import type { CalendarEntry } from '../shared/calendar';
+import { pc124FitOn, type Pc124Fit, type WorkerCategories } from '../shared/joint-committee';
 import { replacedHolidayDates } from '../shared/replacement-days';
 import { shiftDays } from '../shared/today';
 import { arrangementsWithWorkRules } from '../shared/work-rules';
@@ -88,6 +89,8 @@ export class WorkingTimeNotes {
   /** Changes when the week's entries change, so the notes are worked out again. */
   readonly stamp = input('');
   protected readonly lines = signal<Line[] | null>(null);
+  /** Whether the PC 124 notes fit this worker in this week. */
+  private fit: Pc124Fit = 'if';
   protected readonly error = signal<string | null>(null);
 
   constructor() {
@@ -109,7 +112,7 @@ export class WorkingTimeNotes {
     const week = this.week();
     const sunday = shiftDays(week, 6);
     try {
-      const [current, before, calendar, arranged] = await Promise.all([
+      const [current, before, calendar, arranged, categories] = await Promise.all([
         this.entries(week),
         // The week before only gives the rest before Monday; a week the reviewer cannot read
         // counts as no time.
@@ -132,7 +135,11 @@ export class WorkingTimeNotes {
         arrangementsWithWorkRules(this.api)
           .then((arrangements) => ({ arrangements }))
           .catch(() => ({ arrangements: [] as Arrangement[] })),
+        // Manual or not and the company's committee word the PC 124 note (BC29, ADR 0050
+        // amendment); without them it keeps "if this worker is under PC 124".
+        this.api.get<WorkerCategories>('/worker-categories').catch(() => null),
       ]);
+      this.fit = pc124FitOn(categories, this.workerId(), week);
       const holidays = new Map<string, string>();
       for (const year of new Set([week.slice(0, 4), sunday.slice(0, 4)]))
         for (const { holiday, date } of belgianPublicHolidays(Number(year)))
@@ -237,12 +244,16 @@ export class WorkingTimeNotes {
             day: this.day(note.date),
             hours: this.hours(note.ms),
           }),
+          // Royal decree no. 213 is for PC 124 manual workers: other staff get the general next
+          // step, and an unknown keeps "if this worker is under PC 124" (ADR 0050 amendment).
           next:
-            note.agreementFrom === undefined
-              ? t('workingTime.next.saturday')
-              : t('workingTime.next.saturdayAgreement', {
-                  date: this.i18n.formatLocalDate(note.agreementFrom),
-                }),
+            this.fit === 'no'
+              ? derogation
+              : (note.agreementFrom === undefined
+                  ? t('workingTime.next.saturday')
+                  : t('workingTime.next.saturdayAgreement', {
+                      date: this.i18n.formatLocalDate(note.agreementFrom),
+                    })) + (this.fit === 'if' ? ` ${t('pc124.ifUnder')}` : ''),
         };
       case 'short-rest':
         return {

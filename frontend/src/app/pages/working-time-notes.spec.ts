@@ -22,6 +22,7 @@ describe('WorkingTimeNotes (BC22)', () => {
     before: object[] | 'not-found',
     arrangements: object[] = [],
     workRules: object[] = [],
+    categories: object | null = null,
   ): Promise<HTMLElement> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -41,6 +42,10 @@ describe('WorkingTimeNotes (BC22)', () => {
     else previous.flush({ entries: before, voided: [] });
     http.expectOne('/api/v1/working-time/arrangements').flush({ arrangements });
     http.expectOne('/api/v1/working-time/work-rules').flush({ workRules });
+    const read = http.expectOne('/api/v1/worker-categories');
+    if (categories === null)
+      read.flush({ error: 'forbidden' }, { status: 403, statusText: 'Forbidden' });
+    else read.flush(categories);
     await settle(fixture);
     await settle(fixture);
     return fixture.nativeElement as HTMLElement;
@@ -160,5 +165,37 @@ describe('WorkingTimeNotes (BC22)', () => {
       [],
     );
     expect(root.textContent).toContain('No notes for this week.');
+  });
+
+  // BC29, ADR 0050 amendment (item 178): the Saturday note of royal decree no. 213 is for PC 124
+  // manual workers.
+  describe('the PC 124 Saturday note per worker', () => {
+    const saturday = [
+      entry('start', '2027-01-09T06:00:00Z'),
+      entry('stop', '2027-01-09T10:00:00Z'),
+    ];
+    const categories = (workerCategory: string, committee: string | null) => ({
+      engagements: [{ workerId: 'w-robin', startsOn: '2026-01-05', endsOn: null, workerCategory }],
+      manualCommittee: [{ committee, startsOn: '2026-01-01' }],
+    });
+
+    it('shows it plainly for a manual worker of a company on 124', async () => {
+      const root = await render(saturday, [], [], [], categories('manual', '124'));
+      expect(root.textContent).toContain('royal decree no. 213, art. 7 § 2');
+      expect(root.textContent).not.toContain('If this worker is under PC 124');
+    });
+
+    it('adds "if this worker is under PC 124" while either value is unknown', async () => {
+      const root = await render(saturday, [], [], [], categories('unknown', '124'));
+      expect(root.textContent).toContain('royal decree no. 213, art. 7 § 2');
+      expect(root.textContent).toContain('If this worker is under PC 124');
+    });
+
+    it('gives other staff the general next step instead', async () => {
+      const root = await render(saturday, [], [], [], categories('other', '124'));
+      expect(root.querySelector('[data-note="saturday"]')).not.toBeNull();
+      expect(root.textContent).not.toContain('royal decree no. 213, art. 7 § 2');
+      expect(root.textContent).toContain('Check whether a derogation applies');
+    });
   });
 });

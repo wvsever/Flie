@@ -97,7 +97,9 @@ const SECTIONS: readonly {
   {
     name: 'engagements',
     by: 'worker',
-    sql: `SELECT e.id, m.display_name AS employer, e.starts_on AS startsOn, e.ends_on AS endsOn
+    // Manual or not (BC29, ADR 0050 amendment of 16 December 2026) goes with the engagement.
+    sql: `SELECT e.id, m.display_name AS employer, e.starts_on AS startsOn, e.ends_on AS endsOn,
+            e.worker_category AS workerCategory
           FROM engagements e JOIN employers m ON m.id = e.employer_id WHERE e.worker_id = ?1 ORDER BY e.starts_on`,
   },
   {
@@ -781,6 +783,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE coordinator_worker_id = ?1 OR coordinator_user_id = ?2`,
         )
         .bind(w, u, at),
+      // Manual or not (BC29, ADR 0050 amendment): the engagement stays until ended-record
+      // retention removes it, without what the company recorded about the worker.
+      this.db
+        .prepare(
+          `UPDATE engagements SET worker_category = 'unknown', version = version + 1, updated_at = ?2
+           WHERE worker_id = ?1 AND worker_category <> 'unknown'`,
+        )
+        .bind(w, at),
     ];
     const results = await this.db.batch(statements);
     const name = (index: number): string | null =>

@@ -62,6 +62,8 @@ export type RouteId =
   | 'invoiceTaxCode.update'
   | 'invoiceSettings.save'
   | 'engagement.posting.set'
+  | 'engagement.workerCategory.set'
+  | 'workerCategories.list'
   | 'safety.get'
   | 'safetyQualifications.create'
   | 'safetyQualification.update'
@@ -373,6 +375,12 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/workers/:id/engagements', methods: { POST: 'worker.engagements.create' } },
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },
+  // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026).
+  {
+    path: '/engagements/:id/worker-category',
+    methods: { PUT: 'engagement.workerCategory.set' },
+  },
+  { path: '/worker-categories', methods: { GET: 'workerCategories.list' } },
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },

@@ -351,6 +351,10 @@ export const pagesEn = {
     'Stricter count from 8 hours on recorded 9-hour days · Above 130 extra hours: {union} · Above 180 hours: {extra}',
   'yearly.source':
     'Royal decree no. 213 of 26 September 1983, art. 7, as read by the project; not checked by a specialist.',
+  'yearly.leftOut':
+    'Left out: {n} workers recorded as other staff, or whose company records another committee for its manual workers. Royal decree no. 213 is written for manual workers of PC 124.',
+  'pc124.ifUnder':
+    'If this worker is under PC 124: the company has not recorded whether this worker is a manual worker, or its joint committee for manual workers.',
   'workingTime.hint': 'Working-time notes from the daily totals: {count}',
   'workingTime.title': 'Working-time notes',
   'workingTime.intro':
@@ -1393,6 +1397,14 @@ export const pagesEn = {
   'workers.eraseConfirm': 'Erase permanently',
   'workers.erased': 'Erased',
   'workers.eraseDone': 'Erased. The record is now {label}.',
+  'workers.category': 'Manual worker',
+  'workers.categoryFor': 'Manual worker: {name}',
+  'workers.category.unknown': 'Not recorded',
+  'workers.category.manual': 'Manual worker',
+  'workers.category.other': 'Other staff',
+  'workers.categoryHint':
+    'Manual worker or not, per engagement: the PC 124 notes (decree-213 counts, the safety refresher, economic unemployment) show for a manual worker when the company records joint committee 124, say "if this worker is under PC 124" while either is not recorded, and do not show for other staff. Your company\'s record; Flie does not check it, it blocks nothing and the worker does not see it.',
+  'workers.categorySaved': 'Recorded for {name}.',
   'workers.eraseBlocked': 'This person cannot be erased yet:',
   'workers.eraseMismatch': 'The name you typed does not match.',
   'erase.blocker.active-member':

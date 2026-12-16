@@ -1430,6 +1430,27 @@ async function jointCommittee(): Promise<void> {
     committee: '124',
     startsOn: `${today.slice(0, 4)}-01-01`,
   });
+  // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026): the company's
+  // own crew are manual workers and the first site manager is other staff, so the PC 124 notes
+  // fit the crew and leave the manager out; everyone else stays "not recorded".
+  const { workers } = await api<{
+    workers: {
+      id: string;
+      engagements: { id: string; endsOn: string | null; version: number }[];
+    }[];
+  }>('admin', 'GET', '/workers');
+  const mark = async (key: PersonKey, workerCategory: 'manual' | 'other'): Promise<void> => {
+    const engagement = workers
+      .find((worker) => worker.id === workerOf(key))
+      ?.engagements.find((candidate) => candidate.endsOn === null);
+    if (engagement === undefined) throw new Error(`${key} has no open engagement`);
+    await api('admin', 'PUT', `/engagements/${engagement.id}/worker-category`, {
+      version: engagement.version,
+      workerCategory,
+    });
+  };
+  for (const key of ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7'] as const) await mark(key, 'manual');
+  await mark('sup1', 'other');
 }
 
 /** Next week's Saturday, planned outside the hours the work rules state (BC41). */
@@ -3890,9 +3911,18 @@ async function main(): Promise<void> {
     const committees = await api<{
       committees: { staffGroup: string; committee: string | null }[];
     }>('admin', 'GET', '/joint-committees');
+    const categories = await api<{
+      engagements: { workerId: string; endsOn: string | null; workerCategory: string }[];
+    }>('admin', 'GET', '/worker-categories');
+    const categoryOf = (key: PersonKey): string | undefined =>
+      categories.engagements.find((e) => e.workerId === workerOf(key) && e.endsOn === null)
+        ?.workerCategory;
     const committeeRecorded =
       committees.committees.some((c) => c.staffGroup === 'manual' && c.committee === '124') &&
-      !committees.committees.some((c) => c.staffGroup === 'other');
+      !committees.committees.some((c) => c.staffGroup === 'other') &&
+      categoryOf('e5') === 'manual' &&
+      categoryOf('sup1') === 'other' &&
+      categoryOf('r1') === 'unknown';
 
     // The work rules' hours: a framework in force and next Saturday planned outside it (BC41).
     const workRules = await api<{ workRules: { hours: { days: number[] } | null }[] }>(
@@ -3915,7 +3945,7 @@ async function main(): Promise<void> {
         workRulesNote,
       ],
       [
-        'joint committee: 124 for manual workers this year, nothing recorded for other staff',
+        'joint committee: 124 for manual workers this year, nothing for other staff; the crew manual, a site manager other staff',
         committeeRecorded,
       ],
       [

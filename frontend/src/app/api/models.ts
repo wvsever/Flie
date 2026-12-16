@@ -143,8 +143,15 @@ export interface Engagement {
   /** Recorded by a person for the dossier (BC4, ADR 0031). */
   readonly postingStatus: PostingStatus;
   readonly postingNote: string | null;
+  /**
+   * Manual or not (BC29, ADR 0050 amendment); 'unknown' until an administrator records it. Only
+   * on what administrators read.
+   */
+  readonly workerCategory?: WorkerCategory;
   readonly version: number;
 }
+
+export type WorkerCategory = 'manual' | 'other' | 'unknown';
 
 export type PostingStatus = 'unknown' | 'domestic' | 'posted' | 'exempt';
 export type DossierKind =

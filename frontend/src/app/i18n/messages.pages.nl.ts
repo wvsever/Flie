@@ -353,6 +353,10 @@ export const pagesNl: PageMessages = {
     'Strengere telling vanaf 8 uur op geregistreerde 9-urendagen · Boven 130 bijkomende uren: {union} · Boven 180 uur: {extra}',
   'yearly.source':
     'Koninklijk besluit nr. 213 van 26 september 1983, art. 7, zoals het project het las; niet nagekeken door een specialist.',
+  'yearly.leftOut':
+    'Weggelaten: {n} werknemers ingevuld als ander personeel, of van wie het bedrijf een ander comité voor zijn arbeiders invult. Het koninklijk besluit nr. 213 geldt voor arbeiders van PC 124.',
+  'pc124.ifUnder':
+    'Als deze werknemer onder PC 124 valt: het bedrijf heeft niet ingevuld of deze werknemer een arbeider is, of welk paritair comité voor zijn arbeiders geldt.',
   'workingTime.hint': 'Opmerkingen over arbeidstijd uit de dagtotalen: {count}',
   'workingTime.title': 'Opmerkingen over arbeidstijd',
   'workingTime.intro':
@@ -1415,6 +1419,14 @@ export const pagesNl: PageMessages = {
   'workers.eraseConfirm': 'Definitief wissen',
   'workers.erased': 'Gewist',
   'workers.eraseDone': 'Gewist. Het record heet nu {label}.',
+  'workers.category': 'Arbeider',
+  'workers.categoryFor': 'Arbeider: {name}',
+  'workers.category.unknown': 'Niet ingevuld',
+  'workers.category.manual': 'Arbeider (vooral handarbeid)',
+  'workers.category.other': 'Ander personeel',
+  'workers.categoryHint':
+    'Arbeider of niet, per tewerkstelling: de PC 124-opmerkingen (tellingen van besluit 213, de veiligheidsopfrissing, economische werkloosheid) verschijnen voor een arbeider wanneer het bedrijf paritair comité 124 heeft ingevuld, zeggen "als deze werknemer onder PC 124 valt" zolang een van beide niet is ingevuld, en verschijnen niet voor ander personeel. Gegevens van uw bedrijf; Flie controleert ze niet, blokkeert niets en de werknemer ziet ze niet.',
+  'workers.categorySaved': 'Ingevuld voor {name}.',
   'workers.eraseBlocked': 'Deze persoon kan nog niet gewist worden:',
   'workers.eraseMismatch': 'De getypte naam klopt niet.',
   'erase.blocker.active-member': 'Het account is nog actief. Deactiveer het eerst bij Mensen.',

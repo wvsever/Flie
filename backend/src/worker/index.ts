@@ -166,6 +166,7 @@ import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrang
 import * as workRulesHours from '../application/work-rules-hours';
 import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
 import * as jointCommittees from '../application/joint-committees';
+import * as workerCategories from '../application/worker-categories';
 import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
 import {
   emailSignature,
@@ -1760,6 +1761,18 @@ const JOINT_COMMITTEE_HANDLERS = {
     }),
   'jointCommittee.remove': siteRead(
     (c) => jointCommittees.removeJointCommittee(jointCommitteeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026).
+  'engagement.workerCategory.set': siteMutation((c, b) =>
+    sites.setWorkerCategory(c.sites, c.actor, id(c), b),
+  ),
+  'workerCategories.list': siteRead(
+    (c) =>
+      workerCategories.listWorkerCategories(
+        { ...c.sites, committees: new D1JointCommitteeStore(c.env.DB) },
+        c.actor,
+      ),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
