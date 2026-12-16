@@ -1,6 +1,7 @@
 """Read-only performance projection for the existing cancellation diagnostics.
 All timestamps UTC; half-open reporting windows. Missing evidence is never zero.
 """
+import base64
 import collections
 import datetime as dt
 import hashlib
@@ -9,8 +10,9 @@ import math
 import os
 import re
 import subprocess
+import time
+import urllib.error
 import urllib.parse
-from pathlib import Path
 
 PREFIX = "merge-queue/group/"
 MARKER = "Flie merge group v1\n"
@@ -18,6 +20,9 @@ SHA = re.compile(r"[0-9a-f]{40}\Z")
 PAGE_LIMIT = 10
 TIMELINE_LIMIT = 150
 LOG_LIMIT = 40
+FACTORY_LIMIT = 80
+CANCELLED_JOB_LIMIT = 30
+EARLIER_ATTEMPT_LIMIT = 40
 WORKFLOWS = {"CI", "Flie merge queue", "Flie merge queue wake-up",
              "LR7 legal quality pipeline", "Legal Factory requests"}
 
@@ -76,6 +81,58 @@ def group_members(pr):
         return None
 
 
+def verified_group(pr, head_commit, merge_commit):
+    """Match the queue's existing bot, manifest and ordered Git parent contract.
+
+    A PR description alone is not proof of actual source integration.
+    """
+    members = group_members(pr)
+    if not members or (pr.get("user") or {}).get("login") != "github-actions[bot]":
+        return False
+    if (pr.get("base") or {}).get("ref") != "main":
+        return False
+    head = pr.get("head") or {}
+    base_repo = ((pr.get("base") or {}).get("repo") or {}).get("full_name")
+    if not base_repo or ((head.get("repo") or {}).get("full_name")) != base_repo:
+        return False
+    try:
+        base = json.loads(pr["body"][len(MARKER):])["base"]
+        return (head_commit["sha"] == head["sha"]
+                and [item["sha"] for item in head_commit["parents"]] == [base] + [m[1] for m in members]
+                and merge_commit["sha"] == pr["merge_commit_sha"]
+                and [item["sha"] for item in merge_commit["parents"]] == [base, head["sha"]])
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def factory_record(request_raw, response_raw, request_id):
+    """A stored response must be bound to the exact queue-session request bytes."""
+    try:
+        request, response = json.loads(request_raw), json.loads(response_raw)
+        if any(obj.get("requestId") != request_id or obj.get("sessionId") != "flie-merge-queue"
+               or obj.get("operation") != "publish.sync" for obj in (request, response)):
+            return None
+        if response.get("requestSha256") != hashlib.sha256(request_raw).hexdigest():
+            return None
+        execution = response["execution"]
+        elapsed = seconds(request["createdAt"], execution["completedAt"])
+        wait = seconds(request["createdAt"], execution["startedAt"])
+        duration = seconds(execution["startedAt"], execution["completedAt"])
+        if any(value is None for value in (elapsed, wait, duration)):
+            return None
+        return {"completedAt": execution["completedAt"], "elapsed": elapsed, "wait": wait,
+                "execution": duration, "status": response.get("status"),
+                "synchronized": response.get("status") == "OK"
+                    and (response.get("result") or {}).get("merged") is True}
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+
+
+def attempt_start(r):
+    # Earlier attempts are separate executions, not a second run creation event.
+    return instant(r.get("run_started_at") if (r.get("run_attempt") or 1) > 1 else r.get("created_at"))
+
+
 def ready_since(events, at):
     """Most recent uninterrupted queue:ready membership, as of the merge/snapshot."""
     if events is None:
@@ -85,6 +142,8 @@ def ready_since(events, at):
                         key=lambda e: instant(e["created_at"])):
         if instant(event["created_at"]) > at:
             break
+        if event.get("event") == "merged" and instant(event["created_at"]) == at:
+            break  # timeline order distinguishes same-second post-merge label cleanup
         if (event.get("label") or {}).get("name") == "queue:ready":
             if event.get("event") == "labeled":
                 current = current or event["created_at"]
@@ -102,12 +161,13 @@ def unique_runs(runs):
 def parse_log(log):
     """Only parse known queue notices from the reconcile step, never arbitrary log text."""
     result = {"rejections": [], "fallbacks": [], "created": {}, "factoryPending": {},
-              "factoryCompleted": {}, "worker": None}
+              "factoryIds": set(), "worker": None, "reconcileStarted": False}
     active = False
     capacity = None
     for line in log.splitlines():
         if "##[group]Run python3 .github/scripts/merge-queue.py" in line:
             active = True
+            result["reconcileStarted"] = True
         if not active:
             continue
         if "##[group]Run " in line and "merge-queue.py" not in line:
@@ -142,6 +202,8 @@ def parse_log(log):
         if match:
             result["factoryPending"][match[1]] = max(int(match[2]) * 60,
                 result["factoryPending"].get(match[1], 0))
+        for request_id in re.findall(r"(?:Factory publish\.sync |Factory sync request filed )(fr-[0-9a-f-]{36})", message):
+            result["factoryIds"].add(request_id)
         if message.startswith("Queue telemetry v1: "):
             try:
                 obj = json.loads(message[len("Queue telemetry v1: "):])
@@ -152,19 +214,31 @@ def parse_log(log):
     return result
 
 
-def summarize(prs, timelines, runs, logs, start, end, snapshot=False):
+def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
+              verified_groups=None, factory_records=None, worker_jobs=None):
     """Project successful source integrations once, independently of Actions attempts."""
     by_number = {p["number"]: p for p in prs}
     groups, invalid, failed, integrated = [], [], [], {}
-    direct = set()
+    verified_groups = verified_groups or set()
+    factory_records = factory_records or {}
+    worker_jobs = worker_jobs or {}
+    group_source_numbers = set()
+    verified_source_numbers = set()
     merged = [p for p in by_number.values() if instant(p.get("merged_at"))
               and start <= instant(p["merged_at"]) < end]
-    for p in merged:
-        if not branch(p).startswith(PREFIX):
+    # Attribute a source to a verified merged group even across adjacent window boundaries.
+    for p in by_number.values():
+        if not branch(p).startswith(PREFIX) or not instant(p.get("merged_at")):
             continue
         members = group_members(p)
-        if members is None:
-            invalid.append(p["number"])
+        group_source_numbers.update(n for n, _ in members or [])
+        in_period = start <= instant(p["merged_at"]) < end
+        if members is None or p["number"] not in verified_groups:
+            if in_period:
+                invalid.append(p["number"])
+            continue
+        verified_source_numbers.update(n for n, _ in members)
+        if not in_period:
             continue
         groups.append((p, members))
         for number, head in members:
@@ -173,9 +247,9 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False):
         if branch(p).startswith(PREFIX):
             continue
         number = p["number"]
-        if number not in integrated:
-            integrated[number] = (p["merged_at"], (p.get("head") or {}).get("sha"), "direct")
-            direct.add(number)
+        if number not in integrated and number not in verified_source_numbers:
+            kind = "unattributed" if number in group_source_numbers else "direct"
+            integrated[number] = (p["merged_at"], (p.get("head") or {}).get("sha"), kind)
     for p in by_number.values():
         closed = instant(p.get("closed_at"))
         if branch(p).startswith(PREFIX) and not p.get("merged_at") and closed and start <= closed < end:
@@ -194,7 +268,7 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False):
     age = distribution(seconds(ready_since(timelines.get(p["number"]), end), end.isoformat())
                        for p in open_queue) if snapshot else None
     runs = unique_runs(runs)
-    in_window = [r for r in runs if instant(r.get("created_at")) and start <= instant(r["created_at"]) < end]
+    in_window = [r for r in runs if attempt_start(r) and start <= attempt_start(r) < end]
     scheduling = distribution(seconds(r.get("created_at"), r.get("run_started_at"))
                               for r in in_window if (r.get("run_attempt") or 1) == 1
                               and r.get("name") in WORKFLOWS)
@@ -207,6 +281,9 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False):
             return None
         r = max(candidates, key=lambda x: instant(x["updated_at"]))
         return seconds(r.get("run_started_at"), r.get("updated_at"))
+    worker_scheduling = distribution(
+        seconds(r.get("created_at"), worker_jobs.get((r["id"], r.get("run_attempt") or 1), {}).get("started_at"))
+        for r in in_window if r.get("name") == "Flie merge queue" and (r.get("run_attempt") or 1) == 1)
     source_ci = distribution(validation(at, head, branch(by_number.get(n, {})))
                              for n, (at, head, _, _) in queued.items())
     combined_ci = distribution(validation(p["merged_at"], (p.get("head") or {}).get("sha"), branch(p))
@@ -225,13 +302,17 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False):
             pending[rid] = max(pending.get(rid, 0), duration)
         if observation["worker"] is not None:
             workers.append(observation["worker"])
+    factory = [record for record in factory_records.values()
+               if start <= instant(record["completedAt"]) < end]
+    factory_duration = distribution(record["elapsed"] for record in factory)
     sizes = [len(m) for _, m in groups]
     utilized = [(len(m), capacities[p["number"]]) for p, m in groups
                 if isinstance(capacities.get(p["number"]), int) and capacities[p["number"]] >= len(m)]
     singles = {n for n, (_, _, kind, _) in queued.items() if kind == "direct"}
     fallback = singles & fallback_candidates
     phases = {"sourceValidation": source_ci, "combinedValidation": combined_ci,
-              "actionsScheduling": scheduling}
+              "actionsScheduling": scheduling, "queueWorkerStartDelay": worker_scheduling,
+              "factorySynchronization": factory_duration}
     measured = [(name, d["p50"]) for name, d in phases.items() if d["samples"]]
     dominant = max(measured, key=lambda x: x[1])[0] if measured else None
     hours = (end - start).total_seconds() / 3600
@@ -241,18 +322,24 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False):
         "confirmedQueuedSourcePRs": len(queued), "sourcePRsPerHour": round(len(queued) / hours, 3),
         "unknownQueueMembership": unknown, "successfulIntegrationPRs": len(groups) + len(invalid),
         "successfulMultiMergeBatches": len(groups), "failedOrAbandonedIntegrationPRs": failed,
-        "invalidMergedManifests": invalid, "actualBatchSize": distribution(sizes),
+        "unverifiedMergedGroups": invalid, "actualBatchSize": distribution(sizes),
         "batchUtilization": ratio(sum(a for a, _ in utilized), sum(b for _, b in utilized)),
         "batchUtilizationSamples": len(utilized), "individualQueuedMerges": len(singles),
         "individualMergeShare": ratio(len(singles), len(singles) + len(groups)),
         "confirmedFairnessFallbacks": len(fallback), "observedFairnessFallbackShare": ratio(len(fallback), len(singles)),
         "admissionRejectionObservations": dict(sorted(reasons.items())),
+        "unattributedQueuedMerges": sum(kind == "unattributed" for _, _, kind, _ in queued.values()),
         "queueDepth": len(open_queue) if snapshot else None, "oldestQueuedAgeSeconds": age["max"] if age else None,
         "queueAgeSamples": age["samples"] if age else None, "queueLatencySeconds": queue_latency,
         "actionsSchedulingDelaySeconds": scheduling, "sourceValidationSeconds": source_ci,
-        "combinedValidationSeconds": combined_ci,
+        "combinedValidationSeconds": combined_ci, "queueWorkerStartDelaySeconds": worker_scheduling,
         "factoryPendingLowerBoundSeconds": distribution(pending.values()),
-        "factorySynchronizationDurationSeconds": None,
+        "factorySynchronizationDurationSeconds": factory_duration,
+        "factoryQueueWaitSeconds": distribution(record["wait"] for record in factory),
+        "factoryExecutionSeconds": distribution(record["execution"] for record in factory),
+        "factoryResponsesObserved": len(factory),
+        "factorySuccessfulSynchronizations": sum(record["synchronized"] for record in factory),
+        "factoryResponseStatuses": dict(collections.Counter(record["status"] or "unknown" for record in factory)),
         "queueWorkerApiCalls": sum(w["apiCalls"] for w in workers) if workers and
             all(type(w.get("apiCalls")) is int for w in workers) else None,
         "queueWorkerRateLimitFailures": sum(w["rateLimitFailures"] for w in workers) if workers and
@@ -272,10 +359,21 @@ class Collector:
         self.api = api
         self.gaps = []
         self.calls = 0
+        self.deadline = time.monotonic() + 14 * 60
+        self.rate_limited = False
 
     def get(self, path):
+        if self.rate_limited or time.monotonic() >= self.deadline:
+            raise OSError("collector deadline or rate limit")
         self.calls += 1
-        return self.api(path)
+        try:
+            return self.api(path)
+        except urllib.error.HTTPError as error:
+            if error.code == 429 or (error.code == 403 and error.headers and
+                    (error.headers.get("X-RateLimit-Remaining") == "0" or error.headers.get("Retry-After"))):
+                self.rate_limited = True
+                self.gaps.append("collector-rate-limit")
+            raise
 
     def pages(self, path, key=None, stop=None):
         rows = []
@@ -293,7 +391,13 @@ class Collector:
         self.gaps.append(path.split("?")[0] + ":page-limit")
         return rows, False
 
-    def collect(self, now):
+    def file_bytes(self, path, ref):
+        item = self.get("/contents/" + path + "?ref=" + urllib.parse.quote(ref, safe=""))
+        if item.get("encoding") != "base64" or item.get("type") != "file":
+            raise ValueError("not a stored Factory file")
+        return base64.b64decode(item["content"])
+
+    def collect(self, now, cancellation_summary):
         start = now - dt.timedelta(hours=24)
         before = start - dt.timedelta(hours=24)
         closed, closed_complete = self.pages("/pulls?state=closed&base=main&sort=updated&direction=desc",
@@ -322,6 +426,19 @@ class Collector:
                     self.gaps.append(f"/pulls/{n}")
         if len(ordered) > TIMELINE_LIMIT:
             self.gaps.append("timeline-limit")
+        verified = set()
+        for pr in prs.values():
+            if not group_members(pr) or not instant(pr.get("merged_at")) or not pr.get("merge_commit_sha"):
+                continue
+            try:
+                head = self.get("/git/commits/" + pr["head"]["sha"])
+                merge = self.get("/git/commits/" + pr["merge_commit_sha"])
+                if verified_group(pr, head, merge):
+                    verified.add(pr["number"])
+                else:
+                    self.gaps.append("group-ancestry-mismatch")
+            except (OSError, ValueError, KeyError, TypeError):
+                self.gaps.append("group-ancestry-unavailable")
         runs = []
         for lo, hi in [(before - dt.timedelta(hours=6), before), (before, start), (start, now)]:
             # The extra preceding window covers CI starting before a merge window.
@@ -334,12 +451,25 @@ class Collector:
                                         now.strftime("%Y-%m-%dT%H:%M:%SZ")})
         worker_runs, _ = self.pages("/actions/workflows/merge-queue.yml/runs?" + query, "workflow_runs")
         runs = unique_runs(runs + worker_runs)
-        logs = {}
+        earlier = [(r, attempt) for r in runs if r.get("name") in WORKFLOWS
+                   for attempt in range(1, r.get("run_attempt") or 1)]
+        if len(earlier) > EARLIER_ATTEMPT_LIMIT:
+            self.gaps.append("earlier-attempt-sample-limit")
+        for r, attempt in earlier[:EARLIER_ATTEMPT_LIMIT]:
+            try:
+                row = self.get(f"/actions/runs/{r['id']}/attempts/{attempt}")
+                if row.get("id") != r["id"] or row.get("run_attempt") != attempt:
+                    raise ValueError("attempt identity mismatch")
+                runs.append(row)
+            except (OSError, ValueError, KeyError, TypeError):
+                self.gaps.append("earlier-attempt-unavailable")
+        runs = unique_runs(runs)
+        logs, worker_jobs, cancelled_jobs = {}, {}, {}
         # Balance both windows; only completed attempts with retrievable jobs/logs.
         for lo, hi in [(before, start), (start, now)]:
-            candidates = sorted((r for r in worker_runs if r.get("status") == "completed"
-                                 and instant(r.get("created_at")) and lo <= instant(r["created_at"]) < hi),
-                                key=lambda r: instant(r["created_at"]), reverse=True)
+            candidates = sorted((r for r in runs if r.get("name") == "Flie merge queue"
+                                 and r.get("status") == "completed" and attempt_start(r)
+                                 and lo <= attempt_start(r) < hi), key=attempt_start, reverse=True)
             if len(candidates) > LOG_LIMIT:
                 self.gaps.append("worker-log-sample-limit")
             for r in candidates[:LOG_LIMIT]:
@@ -350,6 +480,12 @@ class Collector:
                 job = next((j for j in jobs if j.get("name") == "reconcile"), None)
                 if not job:
                     continue
+                worker_jobs[(r["id"], attempt)] = job
+                if r.get("conclusion") == "cancelled":
+                    cancelled_jobs[(r["id"], attempt)] = jobs
+                if self.rate_limited or time.monotonic() >= self.deadline:
+                    self.gaps.append("worker-log-budget-exhausted")
+                    break
                 try:
                     # gh handles the signed log redirect; never print raw logs.
                     self.calls += 1
@@ -357,30 +493,71 @@ class Collector:
                                             capture_output=True, timeout=30, check=True)
                     if len(result.stdout) > 8 * 1024 * 1024:
                         raise ValueError("log too large")
-                    logs[(r["id"], attempt)] = parse_log(result.stdout.decode("utf-8", errors="replace"))
+                    parsed = parse_log(result.stdout.decode("utf-8", errors="replace"))
+                    if parsed["reconcileStarted"]:
+                        logs[(r["id"], attempt)] = parsed
+                    else:
+                        self.gaps.append("reconcile-step-not-observed")
                 except (OSError, ValueError, subprocess.SubprocessError):
                     self.gaps.append("worker-log-unavailable")
+        # Reuse the established cancellation projection for both windows.
+        cancellation_reports = []
+        for lo, hi in [(before, start), (start, now)]:
+            cohort = [r for r in runs if attempt_start(r) and lo <= attempt_start(r) < hi]
+            cancelled = sorted((r for r in cohort if r.get("name") in WORKFLOWS
+                                and r.get("conclusion") == "cancelled"),
+                               key=lambda r: (r.get("name") not in {"CI", "LR7 legal quality pipeline"},
+                                              -attempt_start(r).timestamp()))
+            for r in cancelled[:CANCELLED_JOB_LIMIT]:
+                key = (r["id"], r.get("run_attempt") or 1)
+                if key not in cancelled_jobs:
+                    jobs, complete = self.pages(f"/actions/runs/{key[0]}/attempts/{key[1]}/jobs", "jobs")
+                    if complete:
+                        cancelled_jobs[key] = jobs
+            cancellation_reports.append(cancellation_summary(cohort, cancelled_jobs))
+        ids = sorted({rid for observation in logs.values() for rid in observation["factoryIds"]})
+        if len(ids) > FACTORY_LIMIT:
+            self.gaps.append("factory-request-sample-limit")
+        factory_records = {}
+        for rid in ids[:FACTORY_LIMIT]:
+            try:
+                raw = self.file_bytes("factory-requests/" + rid + ".json", "legal-factory/requests/flie-merge-queue")
+                response = self.file_bytes("responses/" + rid + ".json", "legal-factory/responses")
+                record = factory_record(raw, response, rid)
+                if record is None:
+                    self.gaps.append("factory-response-binding-invalid")
+                else:
+                    factory_records[rid] = record
+            except (OSError, ValueError, KeyError, TypeError):
+                self.gaps.append("factory-response-or-request-unavailable")
+        current = summarize(list(prs.values()), timelines, runs, logs, start, now, True,
+                            verified, factory_records, worker_jobs)
+        previous = summarize(list(prs.values()), timelines, runs, logs, before, start, False,
+                             verified, factory_records, worker_jobs)
+        current["cancellations"] = cancellation_reports[1]
+        previous["cancellations"] = cancellation_reports[0]
         return {"schemaVersion": 1, "units": "seconds unless otherwise stated",
-                "current": summarize(list(prs.values()), timelines, runs, logs, start, now, True),
-                "previous": summarize(list(prs.values()), timelines, runs, logs, before, start),
+                "current": current, "previous": previous,
                 "coverage": {"closedPRInventoryComplete": closed_complete, "openPRInventoryComplete": open_complete,
                              "timelinesComplete": len(timelines), "timelinesRequested": len(relevant),
                              "gaps": dict(collections.Counter(self.gaps)), "collectorApiCalls": self.calls,
-                             "runAttempts": "latest observed attempt per run; earlier reruns may be unavailable"},
-                "configuredCapacity": {"currentBatchSize": int(os.environ.get("METRICS_BATCH_SIZE", "4"))
-                                       if os.environ.get("METRICS_BATCH_SIZE", "4").isdigit() else None,
+                             "factoryRequestIdsObserved": len(ids), "factoryResponsesVerified": len(factory_records),
+                             "runAttempts": "latest and bounded sample of earlier attempt records; unobserved reruns excluded"},
+                "configuredCapacity": {"currentBatchSize": max(1, min(8, int(os.environ.get("METRICS_BATCH_SIZE", "4"))))
+                                       if os.environ.get("METRICS_BATCH_SIZE", "4").isdigit() else 1,
                                        "historicalCapacity": "only when evidenced by the worker log"},
                 "limitations": [
                     "Throughput is confirmed queue membership or verified merged integration manifest; missing histories undercount.",
-                    "PR merge time is authoritative; merge attempts, failed groups and duplicate workflow attempts do not create throughput.",
+                    "PR merge time is authoritative; batch attribution also verifies same-repository bot identity and exact Git ancestry. Failed groups and duplicate workflow attempts do not create throughput.",
                     "Admission counts are observations (including repeated polls), not unique rejected PRs.",
                     "Fairness fallback is a conservative observed subset; ordinary single merges are reported separately.",
                     "Validation duration uses successful exact-head CI run start to last update, a wall-clock proxy; not runner minutes.",
                     "Scheduling excludes reruns because their original creation timestamp is not their attempt enqueue time.",
-                    "Factory pending age is a lower bound, not completed synchronization duration.",
+                    "Factory duration uses digest-bound stored request creation and response completion; pending age remains a lower bound. Only observed request IDs are sampled.",
                     "Missing worker counters, speculation and validation-cache data remain unknown; immutable API cache is not validation reuse.",
                     "Dominant measured phase is the largest observed median, not a causal critical-path attribution.",
-                    "Current queue depth is a snapshot; prior queue depth is unknown."
+                    "Current queue depth is a snapshot; prior queue depth is unknown.",
+                    "Cancellation minutes measure elapsed job time on cancelled attempts; they are not billed minutes or proof of useless work. Supersession is inferred."
                 ]}
 
 
@@ -399,14 +576,27 @@ def markdown(report):
         ("Observed fairness fallbacks", "confirmedFairnessFallbacks"), ("Queue depth", "queueDepth"),
         ("Oldest queued age (s)", "oldestQueuedAgeSeconds"), ("Queue worker API calls (sampled)", "queueWorkerApiCalls"),
         ("Rate-limit failures (sampled)", "queueWorkerRateLimitFailures"),
+        ("Completed Factory responses", "factoryResponsesObserved"),
+        ("Successful Factory synchronizations", "factorySuccessfulSynchronizations"),
         ("Dominant measured phase", "dominantMeasuredPhase")]:
         lines.append(f"| {title} | {fmt(a[field])} | {fmt(b[field])} |")
     for title, field in [("Batch size", "actualBatchSize"), ("Queue latency (s)", "queueLatencySeconds"),
                          ("Actions scheduling (s)", "actionsSchedulingDelaySeconds"),
                          ("Source CI (s)", "sourceValidationSeconds"), ("Combined CI (s)", "combinedValidationSeconds"),
+                         ("Queue worker start delay (s)", "queueWorkerStartDelaySeconds"),
+                         ("Factory synchronization (s)", "factorySynchronizationDurationSeconds"),
+                         ("Factory wait (s)", "factoryQueueWaitSeconds"),
+                         ("Factory execution (s)", "factoryExecutionSeconds"),
                          ("Factory pending lower bound (s)", "factoryPendingLowerBoundSeconds")]:
         for stat in ("samples", "mean", "p50", "p95", "max"):
             lines.append(f"| {title} {stat} | {fmt(a[field][stat])} | {fmt(b[field][stat])} |")
+    for title, field in [("Cancelled attempts", "cancelled"), ("Measured cancelled job minutes", "measuredCancelledRunJobMinutes"),
+                         ("Unsampled cancelled attempts", "unsampledCancelledRuns"),
+                         ("Likely superseded cancelled job minutes", "likelySupersededCancelledRunJobMinutes")]:
+        def value(window):
+            x = window["cancellations"][field]
+            return len(x) if isinstance(x, list) else x
+        lines.append(f"| {title} | {fmt(value(a))} | {fmt(value(b))} |")
     lines += ["", "### Admission rejection observations", "", "| Reason | Current | Previous |", "| --- | ---: | ---: |"]
     for reason in sorted(set(a["admissionRejectionObservations"]) | set(b["admissionRejectionObservations"])):
         lines.append(f"| {reason} | {a['admissionRejectionObservations'].get(reason, 0)} | {b['admissionRejectionObservations'].get(reason, 0)} |")

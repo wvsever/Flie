@@ -172,6 +172,11 @@ def api(method, path, body=None, token=None):
         result = json.loads(raw) if raw else None
         if key is not None and isinstance(result, dict) and not result.get("truncated"):
             remember_immutable(key, raw)
+        # One observational identifier for successful queue-session Factory filings,
+        # including batch and speculative requests. No extra reads or writes.
+        filed = re.fullmatch(r"/contents/factory-requests/(fr-[0-9a-f-]{36})\.json", path)
+        if method == "PUT" and filed and isinstance(body, dict) and body.get("branch") == FACTORY_BRANCH:
+            notice("Factory sync request filed " + filed[1])
         return result
 
 

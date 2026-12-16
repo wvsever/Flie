@@ -47,7 +47,8 @@ class PerformanceTest(unittest.TestCase):
                  "created_at": "2026-12-15T12:00:00Z"}
         ci = dict(run(5, sha="b" * 40, conclusion="success"), run_started_at="2026-12-15T12:00:10Z")
         result = perf.summarize([group, source, failed, source], {1: [event]}, [ci, ci], {},
-                                perf.instant("2026-12-15T12:00:00Z"), perf.instant("2026-12-15T13:00:00Z"))
+                                perf.instant("2026-12-15T12:00:00Z"), perf.instant("2026-12-15T13:00:00Z"),
+                                verified_groups={3})
         self.assertEqual(result["confirmedQueuedSourcePRs"], 2)
         self.assertEqual(result["sourcePRsPerHour"], 2)
         self.assertEqual(result["successfulMultiMergeBatches"], 1)
@@ -57,7 +58,8 @@ class PerformanceTest(unittest.TestCase):
         self.assertEqual(result["workflowAttemptsObserved"], 1)
         self.assertIsNone(result["batchUtilization"])
         self.assertIsNone(result["validationCacheReuseRate"])
-        self.assertIsNone(result["factorySynchronizationDurationSeconds"])
+        self.assertEqual(result["factorySynchronizationDurationSeconds"]["samples"], 0)
+        self.assertIsNone(result["factorySynchronizationDurationSeconds"]["p50"])
 
     def test_timeline_and_incomplete_data(self):
         import queue_performance as perf
@@ -70,6 +72,48 @@ class PerformanceTest(unittest.TestCase):
         self.assertIsNone(perf.ready_since(None, at))
         self.assertEqual(perf.distribution([1, 2, 3, None])["p95"], 3)
         self.assertIsNone(perf.distribution([])["p50"])
+
+    def test_digest_bound_factory_record(self):
+        import hashlib
+        import json
+        import queue_performance as perf
+        rid = "fr-00000000-0000-4000-8000-000000000001"
+        request = {"requestId": rid, "sessionId": "flie-merge-queue", "operation": "publish.sync",
+                   "createdAt": "2026-12-15T12:00:00Z"}
+        raw = json.dumps(request).encode()
+        response = dict(request, requestSha256=hashlib.sha256(raw).hexdigest(), status="OK",
+                        result={"merged": True}, execution={"startedAt": "2026-12-15T12:01:00Z",
+                                                           "completedAt": "2026-12-15T12:03:00Z"})
+        record = perf.factory_record(raw, json.dumps(response).encode(), rid)
+        self.assertEqual((record["elapsed"], record["wait"], record["execution"]), (180, 60, 120))
+        self.assertTrue(record["synchronized"])
+        self.assertIsNone(perf.factory_record(raw + b" ", json.dumps(response).encode(), rid))
+
+    def test_group_ancestry_and_bot_identity(self):
+        import hashlib
+        import json
+        import queue_performance as perf
+        base, h1, h2, head, merged = [c * 40 for c in "abcde"]
+        raw = perf.MARKER + json.dumps({"base": base, "members": [[1, h1], [2, h2]]},
+                                       sort_keys=True, separators=(",", ":"))
+        repo = {"full_name": "wvsever/Flie"}
+        pr = {"body": raw, "head": {"ref": perf.PREFIX + hashlib.sha256(raw.encode()).hexdigest()[:32],
+                                   "sha": head, "repo": repo}, "base": {"ref": "main", "repo": repo},
+              "user": {"login": "github-actions[bot]"}, "merge_commit_sha": merged}
+        hc = {"sha": head, "parents": [{"sha": x} for x in (base, h1, h2)]}
+        mc = {"sha": merged, "parents": [{"sha": x} for x in (base, head)]}
+        self.assertTrue(perf.verified_group(pr, hc, mc))
+        self.assertFalse(perf.verified_group(pr, dict(hc, parents=hc["parents"][:2]), mc))
+        self.assertFalse(perf.verified_group(dict(pr, user={"login": "other"}), hc, mc))
+
+    def test_duplicate_attempt_cancellation_accounting(self):
+        jobs = {(7, 1): [{"started_at": "2026-12-15T12:00:00Z",
+                          "completed_at": "2026-12-15T12:01:00Z", "conclusion": "cancelled"}],
+                (7, 2): []}
+        first, second = dict(run(7), run_attempt=1), dict(run(7), run_attempt=2)
+        result = report.summarize([first, first, second], jobs)
+        self.assertEqual(result["counts"]["CI"]["cancelled"], 2)
+        self.assertEqual(result["measuredCancelledRunJobMinutes"], 1)
 
     def test_log_scope_and_retries(self):
         import queue_performance as perf
