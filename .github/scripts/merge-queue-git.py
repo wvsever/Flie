@@ -5,6 +5,7 @@ blob filtering; no source checkout, hooks, attributes, diff drivers or code run.
 The GitHub tree API independently materializes the tree before publication.
 """
 import base64
+import hashlib
 from collections import OrderedDict
 import json
 import os
@@ -191,6 +192,56 @@ class GitStore:
         self.comparisons[key] = result
         while len(self.comparisons) > 32 or sum(len(c["files"]) for c in self.comparisons.values()) > 2 * self.max_files:
             self.comparisons.popitem(last=False)
+        return result
+
+    def read_blobs(self, shas):
+        """Read only explicitly named blobs; never checkout source code.
+
+        A partial clone may lack their bytes. Fetch missing objects in one
+        bounded request, then verify every size, type and content identity.
+        """
+        shas = sorted({oid(sha) for sha in shas})
+        check(len(shas) <= 50000, "blob inventory exceeds bound")
+        if not shas:
+            return {}
+        request = ("\n".join(shas) + "\n").encode()
+        inventory = self.run("cat-file", "--batch-check", data=request).decode("ascii").splitlines()
+        check(len(inventory) == len(shas), "incomplete blob inventory")
+        missing = []
+        for sha, row in zip(shas, inventory):
+            fields = row.split()
+            check(fields and fields[0] == sha, "unexpected blob inventory identity")
+            if fields == [sha, "missing"]:
+                missing.append(sha)
+            else:
+                check(len(fields) == 3 and fields[1] == "blob" and fields[2].isdigit()
+                      and int(fields[2]) <= 4 * 1024 * 1024, "unsupported blob")
+        if missing:
+            check(self.fetches < 128, "local Git fetch count exceeds worker bound")
+            self.fetches += 1
+            self.run("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-gc",
+                     "--no-filter", "origin", "--stdin",
+                     data=("\n".join(missing) + "\n").encode(), fetch=True)
+            size = sum(p.stat().st_size for p in (self.gitdir / "objects").rglob("*") if p.is_file())
+            check(size <= self.max_mib * 1024 * 1024, "local Git object store exceeds byte bound")
+        raw = self.run("cat-file", "--batch", data=request)
+        offset, result = 0, {}
+        for sha in shas:
+            end = raw.find(b"\n", offset)
+            check(end >= offset, "incomplete blob header")
+            fields = raw[offset:end].decode("ascii").split()
+            check(len(fields) == 3 and fields[:2] == [sha, "blob"] and fields[2].isdigit(),
+                  "unexpected blob header")
+            size = int(fields[2])
+            start = end + 1
+            check(size <= 4 * 1024 * 1024 and start + size < len(raw)
+                  and raw[start + size:start + size + 1] == b"\n", "invalid blob length")
+            content = raw[start:start + size]
+            check(hashlib.sha1(f"blob {size}\0".encode() + content).hexdigest() == sha,
+                  "blob content identity mismatch")
+            result[sha] = content
+            offset = start + size + 1
+        check(offset == len(raw), "unexpected trailing blob data")
         return result
 
     def combined_tree(self, root, changes):
