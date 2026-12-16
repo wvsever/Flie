@@ -55,6 +55,43 @@ class ReuseTests(unittest.TestCase):
             self.assertNotEqual(old, reuse.inventory(base.replace(row(path), b"") + row(path, B)
                                                     + row(prop), "archive"), path)
 
+    def test_legal_fixtures_reuse_only_authored_content_changes(self):
+        suite = "legal-fixtures"
+        base = row("scripts/test-legal-factory-remote.py") + row("scripts/legalfactory/quality.py")
+        records = [
+            "docs/legal-knowledge/propositions/lk-0002198c-1858-4b39-aae4-e1b225b203d6.json",
+            "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json",
+            "docs/legal-knowledge/review/results/lp-" + "a" * 24 + "-INITIAL_REVIEW-agent-20261216.json",
+            "docs/legal-knowledge/review/runs/lr5-2026-12-16.jsonl",
+        ]
+        baseline = reuse.inventory(base, suite)
+        for path in records:
+            self.assertEqual(baseline, reuse.inventory(base + row(path), suite), path)
+            self.assertEqual(baseline, reuse.inventory(base + row(path, B), suite), path)
+        for path in ("scripts/legalfactory/quality.py", "scripts/test-legal-factory-remote.py",
+                     "docs/legal-knowledge/review/quality-assessment.schema.json",
+                     "docs/legal-knowledge/review/remote/request.schema.json",
+                     "docs/legal-knowledge/review/results/new.schema.json",
+                     "docs/legal-knowledge/review/policy/review-policy-2.1.0.json",
+                     "docs/legal-knowledge/review/lr7-c-cohort.json",
+                     "docs/legal-knowledge/review/notes.md", "docs/regulations-details.md",
+                     ".github/workflows/legal-quality.yml", "scripts/legal-sources.ts",
+                     "legal-sources/a.pdf", "unknown-new-file"):
+            self.assertNotEqual(baseline, reuse.inventory(base.replace(row(path), b"") + row(path, B), suite), path)
+        with self.assertRaises(ValueError):
+            reuse.inventory(base + row(records[0], mode="120000"), suite)
+
+    def test_archive_report_changes_do_not_invalidate_source_scans(self):
+        base = row("scripts/legal-index.py") + row("legal-sources/a.pdf")
+        old = reuse.inventory(base, "archive")
+        for path in ("docs/legal-knowledge/review/navigation/P1.md",
+                     "docs/legal-knowledge/research/legal-research-p1-002.md"):
+            self.assertEqual(old, reuse.inventory(base + row(path, B), "archive"))
+        for path in ("docs/regulations-details.md", "docs/legal-sources.md",
+                     "docs/legal-knowledge/generated/sources/a.md", "scripts/lib.ts",
+                     "scripts/legal-sources.ts"):
+            self.assertNotEqual(old, reuse.inventory(base + row(path, B), "archive"))
+
     def test_frontend_sparse_closure_and_mode(self):
         base = row("frontend/src/a.ts") + row("package-lock.json")
         self.assertEqual(reuse.inventory(base, "frontend"),

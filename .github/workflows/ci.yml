@@ -691,19 +691,32 @@ jobs:
           CI_REUSE_DISABLED: ${{ inputs.full }}
         run: python3 .github/scripts/ci-validation-reuse.py prepare archive
 
+      - name: Look up trusted isolated Factory fixture receipt
+        id: fixture_reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_REUSE_DISABLED: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-validation-reuse.py prepare legal-fixtures
+
       - name: Validate archive and isolated Factory fixtures in parallel
         id: archive_record
-        # Only the deterministic archive scans may be reused. Evidence,
-        # temporal predicates, history and Factory fixtures always run.
+        # Evidence, temporal predicates and history always run. Only the
+        # deterministic archive scans and four isolated synthetic fixture
+        # suites can reuse a successful trusted-main receipt.
         env:
           ARCHIVE_REUSE: ${{ steps.archive_reuse.outputs.hit }}
+          FIXTURE_REUSE: ${{ steps.fixture_reuse.outputs.hit }}
           CI_REUSE_DISABLED: ${{ inputs.full }}
         run: |
           set -euo pipefail
           checks=(
             'Evidence::python3 scripts/legal-review.py check --validation-cache .cache/legal-review/passes.json'
-            'Factory fixtures::failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed"'
           )
+          if [[ "$FIXTURE_REUSE" != true ]]; then
+            checks+=(
+              'Factory fixtures::python3 .github/scripts/ci-validation-reuse.py begin legal-fixtures && (failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed") && python3 .github/scripts/ci-validation-reuse.py record legal-fixtures'
+            )
+          fi
           if [[ "$ARCHIVE_REUSE" != true ]]; then
             checks+=(
               'Archive scans::python3 .github/scripts/ci-validation-reuse.py begin archive && bash .github/scripts/run-parallel.sh "Navigation index::python3 scripts/legal-index.py --check" "Archived-source personal data::python3 scripts/legal-personal-data.py --check" && python3 .github/scripts/ci-validation-reuse.py record archive'
@@ -718,6 +731,17 @@ jobs:
         with:
           name: ${{ steps.archive_record.outputs.key }}
           path: ${{ runner.temp }}/ci-verdict-archive/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+      - name: Publish trusted isolated Factory fixture receipt on main
+        if: success() && steps.archive_record.outputs.fixtures_publish == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.archive_record.outputs.fixtures_key }}
+          path: ${{ runner.temp }}/ci-verdict-legal-fixtures/receipt.json
           if-no-files-found: error
           retention-days: 7
           overwrite: true

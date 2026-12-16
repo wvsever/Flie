@@ -100,6 +100,17 @@ class PerformanceTest(unittest.TestCase):
         self.assertEqual(hits[0]["reason"], "HIT")
         self.assertEqual(perf.production_ci_records(log, "Browser tests (desktop-chromium, shard 1/3)"), ([], []))
 
+    def test_legal_fixture_and_archive_lookup_are_counted_separately(self):
+        import queue_performance as perf
+        log = ('##[group]Run python3 .github/scripts/ci-validation-reuse.py prepare archive\n'
+               'CI reuse diagnostic v1: {"suite":"archive","reason":"NO_EXACT_KEY"}\n'
+               '##[group]Run python3 .github/scripts/ci-validation-reuse.py prepare legal-fixtures\n'
+               'CI reuse diagnostic v1: {"suite":"legal-fixtures","reason":"NO_EXACT_KEY"}\n'
+               'CI reuse diagnostic v1: {"suite":"archive","reason":"NO_EXACT_KEY"}\n')
+        _, records = perf.production_ci_records(log, "Legal knowledge index")
+        self.assertEqual([x["suite"] for x in records], ["archive", "legal-fixtures"])
+        self.assertEqual(perf.ci_diagnostics([{"reuse": records}])["reuseRate"], 0)
+
     def test_queue_diagnostics_are_scoped_and_sanitized(self):
         import queue_performance as perf
         log = ('##[group]Run python3 .github/scripts/test-merge-queue.py\n'

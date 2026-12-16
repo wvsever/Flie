@@ -18,7 +18,7 @@ VERSION = 1
 BROWSER_SUITES = tuple(f"browser-{project}-shard-{shard}"
                        for project in ("mobile-chromium", "desktop-chromium")
                        for shard in (1, 2, 3))
-SUITES = ("frontend", "archive", *BROWSER_SUITES)
+SUITES = ("frontend", "archive", "legal-fixtures", *BROWSER_SUITES)
 # Match the browser job's explicit sparse checkout. Unknown paths remain included.
 BROWSER_EXACT_EXCLUDES = {
     ".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
@@ -43,6 +43,20 @@ RECORD = re.compile(
     r"review/results/[A-Za-z0-9_.-]+\.json|"
     r"review/runs/[A-Za-z0-9_.-]+\.jsonl)"
 )
+# Only authored data known to be absent from the isolated Factory fixture
+# tests. Keep all schemas, policies, reports, source archive, register, code,
+# fixtures and unknown paths in the key. A code/contract change always misses.
+FIXTURE_RECORD = re.compile(
+    r"docs/legal-knowledge/(?:propositions/lk-[0-9a-f]{8}-[0-9a-f]{4}-"
+    r"4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.json|"
+    r"review/assessments/qa-[0-9a-f]{64}\.json|"
+    r"review/results/lp-[0-9a-f]{24}-[A-Z_]+-[A-Za-z0-9_-]+\.json|"
+    r"review/runs/[A-Za-z0-9_-]+\.jsonl)"
+)
+# The archive navigation and personal-data scans read the registry, archive,
+# regulatory register and generated navigation, not authored research or
+# review Markdown. Preserve every other input, including unknown paths.
+ARCHIVE_REPORT = re.compile(r"docs/legal-knowledge/(?:research|review)/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.md")
 LIMIT = 16384
 
 
@@ -173,7 +187,9 @@ def inventory(raw, suite):
         # All other paths, including new/unknown paths and CI policy, invalidate.
         if suite == "frontend" and path.startswith(("legal-sources/", "docs/legal-knowledge/")):
             continue
-        if suite == "archive" and RECORD.fullmatch(path):
+        if suite == "archive" and (RECORD.fullmatch(path) or ARCHIVE_REPORT.fullmatch(path)):
+            continue
+        if suite == "legal-fixtures" and FIXTURE_RECORD.fullmatch(path):
             continue
         if suite in BROWSER_SUITES and browser_excluded(path):
             continue
@@ -197,8 +213,12 @@ def identity(suite):
         raise ValueError("runner identity unavailable")
     tools = [sys.version, command("git", "--version").decode(), command("node", "--version").decode(),
              command("npm", "--version").decode()]
-    if suite == "archive":
+    if suite in ("archive", "legal-fixtures"):
         tools.append(command("pdftotext", "-v").decode())
+    if suite == "legal-fixtures":
+        # The isolated remote/validation fixtures exercise real Git and use
+        # PyYAML. Bind the actual Python package environment as well.
+        tools.append(command(sys.executable, "-m", "pip", "list", "--format=json").decode())
     manifest = {"version": VERSION, "suite": suite, "env": env, "tools": tools,
                 "date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
                 "inputs": inventory(command("git", "ls-tree", "-r", "-z", "--full-tree", "HEAD"), suite)}
@@ -344,7 +364,7 @@ def metric(suite, current, previous=None, seconds=0, lookup_seconds=0):
     data = dict(suite=suite, testedTree=current.get("tree"), inputKey=current.get("key"),
                 avoidedValidations=int(previous is not None), validationSeconds=seconds,
                 lookupSeconds=lookup_seconds,
-                avoidedChecks=(2 if suite == "archive" else 1) if previous else 0,
+                avoidedChecks=({"archive": 2, "legal-fixtures": 4}.get(suite, 1)) if previous else 0,
                 avoidedWorkflowRuns=0,
                 avoidedBrowserShards=int(previous is not None and suite in BROWSER_SUITES),
                 estimatedAvoidedValidationSeconds=max(0, previous["seconds"] - lookup_seconds) if previous else 0,
@@ -416,7 +436,8 @@ def begin(suite):
 
 
 def record(suite):
-    output(publish="false")
+    prefix = "fixtures_" if suite == "legal-fixtures" else ""
+    output(**{prefix + "publish": "false"})
     path = state_path(suite)
     if not path.is_file():
         return
@@ -435,7 +456,7 @@ def record(suite):
                        seconds=seconds, runId=int(os.environ["GITHUB_RUN_ID"]),
                        attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]))
         receipt_path(suite).write_bytes(canonical(receipt))
-        output(publish="true", key=artifact_name(suite, current))
+        output(**{prefix + "publish": "true", prefix + "key": artifact_name(suite, current)})
         reuse_diagnostic(suite, "RECEIPT_READY", current, sourceRun=int(os.environ["GITHUB_RUN_ID"]))
     except ERRORS:
         print("CI verdict publication unavailable; no result stored", flush=True)
