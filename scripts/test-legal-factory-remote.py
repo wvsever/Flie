@@ -954,6 +954,82 @@ class SubmissionTest(Fixture):
         self.assertTrue(synced["result"]["merged"])
         self.assertEqual(git(self.origin, "rev-parse", published["branch"]), synced["result"]["after"])
 
+    def test_bound_sync_interruption_retries_original_request(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "new main")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        base = git(self.origin, "rev-parse", "main")
+        body = self.request("publish.sync", {"publicationRequestId": published["requestId"],
+                                             "expectedBase": base, "expectedHead": head}, baseCommit=base)
+        interrupted = self.runner()
+        raw = json.dumps(body).encode()
+        planned, _ = interrupted.process(raw, body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(planned["status"], "OK", planned["errors"])
+        self.assertTrue(planned["result"]["merged"])
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        self.assertFalse(interrupted.store.exists(remote.response_path(body["requestId"])))
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+        self.assertEqual(git(self.origin, "rev-parse", branch), recovered["result"]["after"])
+        replay = self.runner()
+        self.assertIsNone(replay.answer(raw, body["requestId"] + ".json", SESSION_A))
+        self.assertEqual(git(self.origin, "rev-parse", branch), recovered["result"]["after"])
+
+    def test_sync_head_race_does_not_store_success_or_overwrite(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "new main")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        base = git(self.origin, "rev-parse", "main")
+        body = self.request("publish.sync", {"publicationRequestId": published["requestId"],
+                                             "expectedBase": base, "expectedHead": head}, baseCommit=base)
+        runner = self.runner()
+        raw = json.dumps(body).encode()
+        planned, _ = runner.process(raw, body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(planned["status"], "OK", planned["errors"])
+        competing = git(self.origin, "commit-tree", git(self.origin, "rev-parse", head + "^{tree}"),
+                        "-p", head, "-m", "concurrent publication update")
+        git(self.origin, "update-ref", "refs/heads/" + branch, competing, head)
+        with self.assertRaises(claims.LedgerError):
+            runner.store.write({remote.response_path(body["requestId"]): remote.dumps(planned)},
+                               "sync", publication=(branch, planned["result"]["after"]),
+                               publication_expected_head=head)
+        runner.store.refresh()
+        self.assertFalse(runner.store.exists(remote.response_path(body["requestId"])))
+        self.assertEqual(git(self.origin, "rev-parse", branch), competing)
+        refused = self.send(self.runner(), body)
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "SYNC_HEAD_CHANGED"))
+
+    def test_sync_failed_checks_leave_head_unchanged(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "new main")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        self.check_exit = 1
+        failed = self.send(self.runner(), self.request("publish.sync", {
+            "publicationRequestId": published["requestId"]}))
+        self.assertEqual(failed["errors"][0]["code"], "PUBLICATION_CHECKS_FAILED")
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+
     def test_sync_refuses_a_publication_branch_that_brings_code(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
