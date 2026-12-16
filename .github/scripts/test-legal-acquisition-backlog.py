@@ -16,6 +16,15 @@ class BacklogTests(unittest.TestCase):
     def row(self, url, id_="test", **kw):
         return dict(id=id_, url=url, mode="fetch", authority="LEGISLATION", **kw)
 
+    def test_discover_dated_manifests(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            docs = root / "docs"
+            docs.mkdir()
+            for name in ("legal-acquisition-2026-12-16.json", "legal-acquisition-retry-2026-12-07.json", "legal-acquisition-backlog.json", "legal-acquisition-2026-12-16.json.bak"):
+                (docs / name).write_text("{}")
+            self.assertEqual([p.name for p in b.manifest_paths(root)], ["legal-acquisition-2026-12-16.json", "legal-acquisition-retry-2026-12-07.json"])
+
     def test_equivalent_original(self):
         a = self.row("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024L0869")
         c = self.row("https://publications.europa.eu/resource/celex/32024L0869?language=eng", "other")
