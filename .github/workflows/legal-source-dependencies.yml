@@ -1,0 +1,50 @@
+name: Legal source dependency discovery
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'legal-sources/**'
+      - 'docs/legal-knowledge/generated/**'
+      - 'scripts/legalfactory/source_dependencies.py'
+      - 'scripts/legal-index.py'
+      - '.github/workflows/legal-source-dependencies.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legal-source-dependencies-main
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash .github/scripts/apt-install.sh pdftotext poppler-utils
+      - name: Restore content-addressed scans
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .cache/legal-context/dependencies
+          key: source-dependencies-${{ hashFiles('scripts/legalfactory/source_dependencies.py', 'scripts/legal-index.py', 'docs/legal-knowledge/generated/sources.jsonl') }}
+          restore-keys: |
+            source-dependencies-
+      - run: python3 scripts/test-legal-source-dependencies.py
+      - name: Scan archived instruments
+        run: python3 scripts/legalfactory/source_dependencies.py --output "$RUNNER_TEMP/dependencies.json"
+      - name: Publish graph as workflow artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: legal-source-dependencies
+          path: ${{ runner.temp }}/dependencies.json
+          retention-days: 14
+      - name: Save reusable scans
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .cache/legal-context/dependencies
+          key: source-dependencies-${{ hashFiles('scripts/legalfactory/source_dependencies.py', 'scripts/legal-index.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ github.run_id }}
