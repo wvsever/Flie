@@ -1,4 +1,6 @@
 # Documentation index
+
+For agent startup, use the compact [tier-one task context router](agent-context.md) and [global instructions](../AGENTS.md). This directory is tier-two reference material; select the relevant detail pages rather than reading every linked document. [Detailed agent policy](agent-guidance.md).
 > [Authenticated shared demo — accepted target and delivery plan](implementation-plan.md#ticket-demo-auth) · [Architecture decision](adr/0016-public-demo-mode.md#amendment-authenticated-shared-demo-approved-30-november-2026).
 
 
