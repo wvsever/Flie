@@ -2,6 +2,8 @@
 import base64
 import datetime
 import importlib.util
+import io
+import urllib.error
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -60,10 +62,20 @@ class BatchTests(unittest.TestCase):
     def test_code_admission_is_narrow_and_cannot_change_ci_policy(self):
         self.assertTrue(batch.supported_paths(["frontend/src/app/a.ts", "docs/a.md"]))
         self.assertTrue(batch.supported_paths(["backend/src/a.ts"]))
-        for path in (".github/workflows/ci.yml", "scripts/legalfactory/remote.py",
-                     "frontend/src/app/a.spec.ts", "backend/src/tests/a.ts",
-                     "package.json", "docs/legal-knowledge/generated/a.json"):
+        self.assertTrue(batch.supported_paths(["scripts/legalfactory/source_recheck.py",
+                                               "scripts/test-legal-lr7-d.py"]))
+        self.assertTrue(batch.supported_paths(["scripts/legalfactory/quality.py",
+                                               "docs/legal-knowledge/review/notes.md"]))
+        self.assertTrue(batch.supported_paths(["frontend/src/app/a.spec.ts", "backend/src/tests/a.ts"]))
+        for path in (".github/workflows/ci.yml", ".github/scripts/ci-scope.py",
+                     "scripts/legalfactory/remote.py", "scripts/e2e-server.ts",
+                     "scripts/legalfactory/policy.py", "package.json",
+                     "docs/legal-knowledge/generated/a.json"):
             self.assertFalse(batch.supported_paths([path]), path)
+        record = "docs/legal-knowledge/review/results/x.json"
+        self.assertTrue(batch.supported_paths([record]))
+        self.assertFalse(batch.supported_paths(["scripts/legalfactory/quality.py", record]))
+        self.assertFalse(batch.supported_paths(["frontend/src/a.ts", record]))
 
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -237,8 +249,40 @@ class BatchTests(unittest.TestCase):
     def test_adaptive_file_budget_keeps_small_batches_and_hard_cap(self):
         self.assertTrue(batch.within_file_budget(7, 28, 4))
         self.assertTrue(batch.within_file_budget(1, 35, 40))
-        self.assertFalse(batch.within_file_budget(2, 35, 10))
-        self.assertFalse(batch.within_file_budget(1, 80, 21))
+        self.assertTrue(batch.within_file_budget(1, 260, 40))
+        self.assertFalse(batch.within_file_budget(1, 260, 41))
+        self.assertTrue(batch.within_file_budget(2, 90, 30))
+        self.assertFalse(batch.within_file_budget(2, 90, 31))
+
+    @patch.object(batch, "member_changes")
+    def test_code_and_legal_record_cannot_form_group(self, changes):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        changes.side_effect = [
+            [{"path": "scripts/legalfactory/quality.py"}],
+            [{"path": "docs/legal-knowledge/review/results/x.json"}]]
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.side_effect = [
+            [{"path": "scripts/legalfactory/quality.py"}],
+            [{"path": "docs/legal-knowledge/review/results/x.json"}]]
+        with self.assertRaises(batch.Ineligible):
+            batch.combined_changes(q, batch.manifest(BASE, [[1, A], [2, B]]), "owner")
+
+    def test_group_write_reports_operation_without_raw_body(self):
+        error = urllib.error.HTTPError(
+            "https://api.github.com/repos/x/y/pulls", 403, "Forbidden",
+            {"x-github-request-id": "ABCD:1234"}, io.BytesIO(
+                b'{"message":"GitHub Actions is not permitted to create or approve pull requests.","secret":"never-log"}'))
+        q = SimpleNamespace(api=Mock(side_effect=error), notice=Mock())
+        with self.assertRaises(urllib.error.HTTPError):
+            batch.group_write(q, "POST", "/pulls", {}, "CREATE_PR")
+        message = q.notice.call_args.args[0]
+        self.assertIn("operation=CREATE_PR", message)
+        self.assertIn("reason=ACTIONS_PR_CREATION_DISABLED", message)
+        self.assertIn("request_id=ABCD:1234", message)
+        self.assertNotIn("never-log", message)
 
     @patch.object(batch, "prior_groups")
     def test_failed_group_halves_durably_then_falls_back_to_single(self, prior):
