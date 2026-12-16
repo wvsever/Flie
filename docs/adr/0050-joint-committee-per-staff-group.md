@@ -45,7 +45,7 @@ Status: decided by the project owner on 15 December 2026 ([D-7de8cdc7-616d-40ff-
 
 ## Proposed amendment: manual or not, per engagement (6 December 2026)
 
-Status: **proposed** on 6 December 2026, not built, waiting for the project owner ([owner checklist item 178](../owner-decisions.md#4-older-designs-still-marked-proposed)) because it collects a new category of employment data about a named worker.
+Status: proposed on 6 December 2026; **accepted by the project owner on 16 December 2026** ([D-8decdb08-01de-49df-bb37-6c2b38d7e1bf](../decisions-details.md#d-8decdb08-01de-49df-bb37-6c2b38d7e1bf), [owner checklist item 178](../owner-decisions.md#4-older-designs-still-marked-proposed)); being built.
 
 - **What.** Each engagement records `worker_category`: `manual`, `other` or `unknown` (the default, so existing engagements need no answer). Set by administrators on Workers, as with the posting status ([ADR 0031](0031-subcontractor-dossier.md)); never shown on the worker's own screens.
 - **Use.** The browser combines it with the company value in force: PC 124 notes (mobility, the weather day, rest days, the decree-213 counts, the safety refresher, construction catch-up rest) show for a manual worker when the company records 124, with "if this worker is under PC 124" when either value is unknown, and not for other staff. Advice only; nothing blocks planning.
