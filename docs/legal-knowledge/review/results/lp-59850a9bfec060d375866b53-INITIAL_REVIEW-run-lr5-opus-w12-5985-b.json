@@ -1,0 +1,746 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-59850a9bfec060d375866b53",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-5985-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:53Z",
+  "completedAt": "2026-12-16T07:05:17Z",
+  "assigned": [
+    "lk-12fa203e-d537-43c4-8766-c13eb69386a3",
+    "lk-425a87be-a8ac-4ccd-9a59-175121c07f55",
+    "lk-6ed49fe0-faf8-4338-92f7-d6603ea719a2",
+    "lk-77edb521-139f-45c3-bff5-2ade20cb3cca",
+    "lk-881c85ba-575a-4fef-896d-6300ef72825e",
+    "lk-ab9a427d-16ac-467c-8019-c12e9df2997e",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441bb",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441bc",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441bd",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12fa203e-d537-43c4-8766-c13eb69386a3",
+      "inputSha256": "6967ade69a8f7f66f4f883b91002a864c3744bf507031f3d4244152c65be1b28",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins distinct exclusions with different actors and triggers: art. 4, 1° (merchant-navy crews and their employers, unrelated to road transport) and art. 4, 2°-8° (road-transport drivers, each with its own conditions and three of them with the smart-tachograph restriction), and also carries the art. 2, 5° definition of road-transport sector activities in its title as a separate claim. These are independently amendable rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e9"],
+          "proposedCorrection": "Split into (a) art. 4, 1° merchant-navy exclusion; (b) art. 4, 2°-8° road-transport driver exclusions (optionally one per item, or one record with the smart-tachograph restriction kept as an exception of items 3°, 4° and 7°); (c) a definition record for art. 2, 5°-7° that the driver exclusions link with DEPENDS_ON.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The smart-tachograph restriction is stated without its start date and the limitation says the date was not verified, although Regulation (EU) No 165/2014 is archived (eu-tachograph-regulation-165-2014, consolidated 31.12.2024, art. 8 and art. 3(4)). The record should say whether the date was read there or stays unknown because it is fixed by implementing acts that are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Read art. 8 and art. 3(4) of the archived Regulation 165/2014 and either state the date with evidence or record it as unknown with the implementing act listed as unread.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a32ba4b89e327101300a253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commission implementing acts fixing the smart-tachograph (version 2) dates under Regulation (EU) No 165/2014"
+      ],
+      "attestation": {
+        "propositionSha256": "6967ade69a8f7f66f4f883b91002a864c3744bf507031f3d4244152c65be1b28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 2, 5° lists PC 124 (construction), so a Belgian construction company's foreign carriers or a foreign construction employer's drivers on third-party haulage can fall under these exclusions; ordinary posted site work is not excluded.",
+        "blind": true
+      },
+      "notes": "Wording of art. 4, 1°-8° and art. 2, 5°-7° checked against the Justel text updated to 11 July 2022; content correct, split needed."
+    },
+    {
+      "propositionId": "lk-425a87be-a8ac-4ccd-9a59-175121c07f55",
+      "inputSha256": "9e1ef83fdc218d2e891d04e1c7a5083f22b49005c8d6704df6ba2022639c5a55",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "The record is typed as an obligation with the action 'apply for provisional recognition and request its renewal in time', but RD art. 14 § 1 and Act art. 10 only open a possibility ('kan verkregen worden', 'kan ... verlenen'). Recognition is needed only where Act art. 3 requires it for certain public works contracts; nothing obliges a contractor to apply. The renewal deadline is a condition for a full renewal, not a standalone duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8", "e6", "e7"],
+          "proposedCorrection": "Retype as a permission/procedure (entitlement) record: a contractor active for less than five years in a (sub)category may obtain provisional recognition from the competent Regional Government; keep the three-month renewal term as a condition with its consequence (late request: only remaining months).",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title bundles at least five independently amendable rules from two instruments: eligibility (RD art. 14 § 1), validity and renewals (Act art. 10, second paragraph), criteria for class and category (§ 2), the five-category cap (§ 4), the class-increase limit (§ 5) and the renewal deadline with its late-request consequence (§ 6).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into separate records at least for: eligibility and validity/renewals (Act art. 10 with RD art. 14 § 1); criteria (§ 2); five-category cap (§ 4); class increase (§ 5); renewal request deadline and late-request effect (§ 6).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Act art. 10 and art. 2, 3° name the Regional Government of the contractor's domicile or seat (or of its main establishment, or a region of choice for foreign contractors without establishment) as the granting authority; the record mentions the authority only in a limitation and does not state that recognition matters only for contracts covered by Act art. 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Name the competent Regional Government per Act art. 2, 3° in the action and add a negative scenario: a contractor doing only private works needs no recognition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c02e87bf7fdb50ac0f5d82e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2669377900c86bada6f13b69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92598d9f750e21c66ac1dd3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de2139ba5a4db14f4cfe70c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02c2829138fa8c110a85be7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regional implementing rules on contractor recognition (if any) after the regional transfer"
+      ],
+      "attestation": {
+        "propositionSha256": "9e1ef83fdc218d2e891d04e1c7a5083f22b49005c8d6704df6ba2022639c5a55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Provisional recognition is a status a young Belgian construction contractor may need to bid for public works contracts.",
+        "blind": true
+      },
+      "notes": "Quotes match RD art. 14 (text updated to 26 April 2024, no amendment markers on art. 14) and Act art. 10 (updated to 6 October 2017)."
+    },
+    {
+      "propositionId": "lk-6ed49fe0-faf8-4338-92f7-d6603ea719a2",
+      "inputSha256": "8255a833d86aee14fb531e50ca3c36c98ab7b87d350ea4d4629e037c864b9a8b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions list is empty, but art. 4, 2°-8° of the same Act excludes drivers on bilateral goods or passenger transport (with the permitted extra loading/unloading or stops), combined-transport road legs and transit from the whole Act, so no posting declaration is due for them; art. 3 also limits the Act to posted workers of employers established outside Belgium. As written ('before a road-transport driver works in Belgium, the employer files a posting declaration') the record overstates the duty to all road-transport drivers, including cases that are excluded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4, 2°-8° exclusions as an exception (or link the exclusion record with EXCEPTION_TO and bind its digest), state that the duty concerns posted drivers on cabotage and cross-trade operations, and add a negative scenario (a foreign carrier's driver on a bilateral trip into Belgium without extra loading needs no declaration).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Filing the declaration (art. 7/1/2) and designating a transport manager or contact person (art. 7/2 § 2) are separate duties in separate articles; they are closely linked because the contact details go through the declaration, so keeping them together is acceptable if justified in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Either split art. 7/2 § 2 into its own record or add a limitation explaining the justified non-split.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03860e821d471c882af66ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c5e94840b80d75c43a75686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0c8ec70d0336ef142e5fcf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92a0d3f7aed778547cea747a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16b264f5dc946b5dc2e8a82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f249017e6f302403c854b228",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EU-UK Trade and Cooperation Agreement, Annex 31, Part A, Section 2, art. 6 § 1 (a)"
+      ],
+      "attestation": {
+        "propositionSha256": "8255a833d86aee14fb531e50ca3c36c98ab7b87d350ea4d4629e037c864b9a8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 2, 5° includes third-party road haulage under PC 124, so a foreign construction employer's posted drivers can be covered; a Belgian construction company as client is affected through Social Penal Code art. 184/1/2.",
+        "blind": true
+      },
+      "notes": "Content of arts. 7/1/2 and 7/2 § 2 matches the Justel text (updated to 11 July 2022); exclusion scope missing."
+    },
+    {
+      "propositionId": "lk-77edb521-139f-45c3-bff5-2ade20cb3cca",
+      "inputSha256": "badbd9a55dc4fc0c658f7307edca80fe5c83926a75ac0f4afd6f07c34d33ca90",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 184/1/2 § 1, 1° adds 'De bestemmeling van de vervoerovereenkomst wordt in dit kader gelijkgesteld met de opdrachtgever': the consignee of the transport contract is treated as the principal. The actor omits this, although for a construction company the consignee role (receiving deliveries carried by a foreign carrier hired by a supplier) is the most likely way to fall under the article; the Flie limitation even speaks only of ordering transport.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to the actor: 'the consignee of the transport contract, who is treated as the principal (§ 1, 1°, second sentence)', with a quote of that sentence, and adapt the Flie limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The level 4 sanction is named without its content; from the entry into force of Book I of the new Criminal Code the sanction scale and fine amounts of the Social Penal Code must be read with the provisions of the Act of 16 March 2026 tied to it (art. 64) and Criminal Code Book I art. 78. The record does not claim amounts, so this is only a pointer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e19", "e20"],
+          "proposedCorrection": "Add a limitation that the content of the level 4 sanction (art. 101) is not stated here and must be read in the version in force, with the Criminal Code Book I rules on fines where they apply.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-876d8cf0916ef553946f8eb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2819684be0558f324abf6a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0daa865e0732ae8f550e9284",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-732c7f746cab53e60c7150f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cab09e7dd211a305ea109374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab964f76e25f7b00311ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c440f3ae2b53e1013b0f8a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4457ca8b45345b94b79eab8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c247388e553149c76bf29c38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a49e10e02db9d0186b9bbc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cadc4fa3dfa0aa4d45863fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d436d395d8477cd33519a18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdbf8802bec6fc7e299a45ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f5103d63ffe15623d572a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9212c1850f09f0d38f31605a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77abb1497df4747c36be76a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5981529c13b260b829cf4b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b32e55337e0d5bc673244098",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "badbd9a55dc4fc0c658f7307edca80fe5c83926a75ac0f4afd6f07c34d33ca90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that orders road transport, or receives goods as consignee, from a foreign carrier with posted drivers can be a principal under art. 184/1/2.",
+        "blind": true
+      },
+      "notes": "Paragraphs 1-5 and the commencement of § 5 (art. 47 not listed in art. 64 of the Act of 16 March 2026; Justel 11 April 2026) checked."
+    },
+    {
+      "propositionId": "lk-881c85ba-575a-4fef-896d-6300ef72825e",
+      "inputSha256": "8e27165ab7702211818925008ca2f8a3986c5847ab7dfe583bed16b696fa9b56",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record packs some fifteen independent technical requirements of sheet G-04 (scope threshold, 25 m shelter rule, location, adjacency, height, access, door, fire resistance with existing-building alternative, electrical equipment, ventilation, passive buildings, plan approval) into one obligation; each is independently amendable by ORES.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e14", "e17", "e20"],
+          "proposedCorrection": "Split into a scope/plan-approval record and separate records per requirement group (location and 25 m shelter; access and door; fire resistance with the existing-building alternative; electrical equipment; ventilation; passive/low-energy buildings).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The source is an ORES technical sheet (TECHNICAL_SPEC), not law. The record says so in the title and limitations, but the kind 'obligation' and the actor phrase 'and in practice its contractors' read as a legal duty. The archived ORES gas connection regulation of 2014 (CWaPE-approved operator conditions, itself not law) makes operator technical prescriptions part of the connection relationship; no binding legal text making G-04 law was found.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State the modality as an operator connection requirement (condition for ORES to connect), drop 'in practice its contractors' or mark it as inference, and cite the connection regulation as the contractual basis if relied on.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e27165ab7702211818925008ca2f8a3986c5847ab7dfe583bed16b696fa9b56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies building multi-dwelling buildings in ORES's Walloon gas area must prepare the meter room ORES requires before connection.",
+        "blind": true
+      },
+      "notes": "Quotes and quantities match G-04 version 07 (11/2021)."
+    },
+    {
+      "propositionId": "lk-ab9a427d-16ac-467c-8019-c12e9df2997e",
+      "inputSha256": "eaac75a5daf95908b45409010ad7d7ee1e72d25b13b32c919ece69538ce140aa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Four distinct rules are combined: the on-board documents duty of employer and driver (art. 7/1/1 § 1), the post-posting document supply within eight weeks (§ 2), the limitation of control measures that may be imposed (art. 7/1/3, addressed to the authorities) and the exemption from work rules and the part-time monitoring rules (art. 7/3). The last two are not exceptions to the document duties but separate rules with different addressees.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e10", "e11"],
+          "proposedCorrection": "Split into: (a) art. 7/1/1 § 1 on-board documents (employer and driver); (b) art. 7/1/1 § 2 documents after posting with IMI/post channel; (c) art. 7/1/3 closed list of control measures; (d) art. 7/3 exemption from work rules and Programme Act 1989 part-time rules.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "As for the declaration duty, the Act (art. 3, art. 4, 2°-8°) does not apply to drivers on excluded bilateral, combined-transport or transit operations; art. 7/1/1 § 1, last paragraph, only lets inspectors check the proof of Belgian transport and tachograph data to verify whether a driver is in such an excluded operation. The record presents the duties as applying to every driver employed in road-transport activities in Belgium.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 exclusions as exception (or EXCEPTION_TO link with digest) and the art. 7/1/1 § 1, last paragraph, limited check for excluded drivers.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4c8bf998245631c246f1b98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03860e821d471c882af66ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c5e94840b80d75c43a75686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0c8ec70d0336ef142e5fcf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92a0d3f7aed778547cea747a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a16b264f5dc946b5dc2e8a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f249017e6f302403c854b228",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-963fa7e66d09dced1b8bf5f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eaac75a5daf95908b45409010ad7d7ee1e72d25b13b32c919ece69538ce140aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only to PC 124 or other listed-sector employers performing posted third-party haulage in Belgium.",
+        "blind": true
+      },
+      "notes": "Text of arts. 7/1/1, 7/1/3 and 7/3 matches Justel (updated to 11 July 2022); content correct but compound."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441bb",
+      "inputSha256": "e23916a822eb824b57d068f37b6518f3b348b7e480750e11649ca4cd385ca928",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Annex 6 (industrial buildings, inserted by RD of 1 March 2009, in force 15 August 2009) applies only to the buildings of its point 1.2.1 - industrial buildings to be erected, extensions that become industrial buildings and qualifying non-industrial rooms of at most 500 m2 per compartment - for which the building application is filed from 15 August 2009, and excludes under point 1.2.2 single-storey industrial buildings of at most 100 m2, installations outside buildings, non-industrial parts over 100 m2 per compartment and rooms covered by point 0.2.1 item 3 of annexes 2 to 4/1; art. 1 RD limits the annexes to new buildings and to the extended part of existing buildings. The record names no annex, point or scope; the title and jurisdiction 'BE' read as a general rule for compartment walls, and the actor is a building element, not a duty-holder.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle as 'Annex 6 RD 7 July 1994 (industrial buildings), point 3.4.1: ...', add the annex 6 point 1.2.1/1.2.2 scope, the art. 1 new-building/extension limit and the application date from 15 August 2009 as conditions, name the duty-holder (builder/designer of the industrial building) and add a negative scenario (e.g. a single-storey industrial building of 90 m2, or a building outside annex 6).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Table 3 with the minimum fire resistance of compartment walls is not in the consolidated text (image, B.S. 15-07-2009 p. 49392), so the required values are unknown; the record should say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that Table 3 values are not archived as text and remain unknown.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb932ad25165e09fe3d178f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["fire-safety-royal-decree-1994 annex 6 Table 3 (image only)"],
+      "attestation": {
+        "propositionSha256": "e23916a822eb824b57d068f37b6518f3b348b7e480750e11649ca4cd385ca928",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies build industrial buildings to which annex 6 applies when the application is filed from 15 August 2009.",
+        "blind": true
+      },
+      "notes": "Point 3.4.1 has no amendment markers in the 2017/2022 versions; scope missing."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441bc",
+      "inputSha256": "b64083a3c721d6bca5a6d918dd8af91cde9f34b3b7d5cb18daa8c719409d1d61",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Annex 6 (industrial buildings, inserted by RD of 1 March 2009, in force 15 August 2009) applies only to the buildings of its point 1.2.1 - industrial buildings to be erected, extensions that become industrial buildings and qualifying non-industrial rooms of at most 500 m2 per compartment - for which the building application is filed from 15 August 2009, and excludes under point 1.2.2 single-storey industrial buildings of at most 100 m2, installations outside buildings, non-industrial parts over 100 m2 per compartment and rooms covered by point 0.2.1 item 3 of annexes 2 to 4/1; art. 1 RD limits the annexes to new buildings and to the extended part of existing buildings. The record (annex 6 point 7.3) states no annex, scope or application date and its title reads as a general rule for industrial buildings.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle with 'Annex 6 point 7.3', add the point 1.2.1/1.2.2 scope, the art. 1 limit and the 15 August 2009 application date as conditions, name the duty-holder and add a negative scenario.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Point 7.3 adds 'Enkel deuren die in de vluchtzin opendraaien komen in aanmerking voor de bepaling van de nuttige breedte' (only doors opening in the direction of escape count towards the useful width). This condition changes whether a door counts and is missing. The required width br is calculated 'volgens bijlage 1' (annex 1, terminology), which is archived only as an image, so br cannot be determined from the archive and must stay unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the door-direction condition with its quote and a limitation that the br calculation in annex 1 is not archived as text and stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 (terminology; image only, br calculation)"
+      ],
+      "attestation": {
+        "propositionSha256": "b64083a3c721d6bca5a6d918dd8af91cde9f34b3b7d5cb18daa8c719409d1d61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies build industrial buildings to which annex 6 applies when the application is filed from 15 August 2009.",
+        "blind": true
+      },
+      "notes": "Point 7.3 unchanged in the 2017/2022 amendments."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441bd",
+      "inputSha256": "9731d3dea26a564c9f6f4868bf22e6e5bd64e66e7ea684854b5d61d24f33df36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Annex 6 (industrial buildings, inserted by RD of 1 March 2009, in force 15 August 2009) applies only to the buildings of its point 1.2.1 - industrial buildings to be erected, extensions that become industrial buildings and qualifying non-industrial rooms of at most 500 m2 per compartment - for which the building application is filed from 15 August 2009, and excludes under point 1.2.2 single-storey industrial buildings of at most 100 m2, installations outside buildings, non-industrial parts over 100 m2 per compartment and rooms covered by point 0.2.1 item 3 of annexes 2 to 4/1; art. 1 RD limits the annexes to new buildings and to the extended part of existing buildings. The record (annex 6 point 7.5, first paragraph) names no annex, scope or date; title 'Timely industrial building fire warning' with jurisdiction BE reads as a general duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle with 'Annex 6 point 7.5', add the scope and application-date conditions, name the duty-holder as the builder/operator of the industrial building, and mention the separate rule in the same point that buildings of 500 m2 or more need a suitable alarm installation (as a linked record).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9731d3dea26a564c9f6f4868bf22e6e5bd64e66e7ea684854b5d61d24f33df36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies build industrial buildings to which annex 6 applies when the application is filed from 15 August 2009.",
+        "blind": true
+      },
+      "notes": "Quote matches point 7.5; scope missing."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441be",
+      "inputSha256": "cd4c19ac53917008c0b28f4fc1ff1e68cec66603ad5ac083cd41b287b6dfc828",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record (annex 7 point 1.3-1.4, inserted by RD of 12 July 2012, in force 1 December 2012) names no annex or scope. Annex 7 applies only to low, medium-rise, high and industrial buildings within the annexes 2/1-4/1 and 6 (point 0.1), and through art. 1 RD only to new buildings and the extended part of existing ones; chapter 1 covers penetrations of pipes for fluids, solids, electricity or electromagnetic waves (point 1.1). The required fire resistance of the crossed element comes from those annexes, of which 1, 2/1, 3/1 and 4/1 are archived only as images, so the duration the seal must match is often unknown. The title 'Fire resistance at service penetrations' with jurisdiction BE reads as a general rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Retitle as 'Annex 7 RD 7 July 1994, points 1.3-1.4', add the annex 7 point 0.1 and 1.1 scope and the art. 1 limit as conditions, state which annex version applies by building-application date, record the image-only annexes as unknown, and add a negative scenario (an air duct penetration, or an existing building).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The shaft-wall rule (half the shaft wall's duration, at least 30 minutes) is a different duration rule rather than an exception, and point 1.5 offers type solutions A-C as alternative ways of proof, which are not duties; neither is wrong but the structure should say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Move the shaft-wall rule to timing/quantities and add that type solutions 1.6-1.8 are a deemed-to-comply route, not a duty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c0aaf50936615db468829ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (image only)"],
+      "attestation": {
+        "propositionSha256": "cd4c19ac53917008c0b28f4fc1ff1e68cec66603ad5ac083cd41b287b6dfc828",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies seal service penetrations through fire-resistant elements in new buildings within annex 7.",
+        "blind": true
+      },
+      "notes": "Points 1.3-1.4 carry no 2017/2022 amendment markers."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

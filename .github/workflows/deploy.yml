@@ -90,7 +90,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests" and .conclusion == "success")] as $gates | [.check_runs[] | select(.name == "Static and repository checks" and .conclusion == "success") | .check_suite.id] as $full | if any($gates[]; .check_suite.id as $id | $full | index($id) != null) then "success" else "missing" end')
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.app.id == 15368 and .conclusion == "success" and (.check_suite.id | type) == "number")] | group_by(.check_suite.id) | if any(.[]; (map(.name) | index("Lint, test, build, smoke and browser tests") != null) and (map(.name) | index("Static and repository checks") != null) and (map(.name) | index("Build, smoke and operational rehearsals") != null)) then "success" else "missing" end')
           test "$conclusion" = success
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

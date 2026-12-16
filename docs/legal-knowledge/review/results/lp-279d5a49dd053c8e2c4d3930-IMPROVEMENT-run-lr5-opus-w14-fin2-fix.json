@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-279d5a49dd053c8e2c4d3930",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-fin2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "030be114524be2ef9b0318ad72ad5064a59d5900",
+  "startedAt": "2026-12-16T12:09:56Z",
+  "completedAt": "2026-12-16T12:20:08Z",
+  "assigned": [
+    "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+    "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+    "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+    "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+    "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+    "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+      "inputSha256": "bf535d90cb9874c5247365aea334e9b02e4e45e6db027231c36f233044d35f6d",
+      "outputSha256": "de822b33c16c16d8704aed5d9faf6258d009fdba8f39cda783e7a7dd0c5fa009",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] The binding claim (art. 50, first and second paragraphs: bad weather suspends the contract insofar as work becomes impossible and the worker was told not to report; the King may define bad weather) duplicates the live record lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1, which states the same paragraphs with the same quotation and also carries the art. 51bis prerequisite. Two live records for one binding rule can diverge on later amendment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Merge into lk-c864a32d: keep the E29 direct-causal-link test and the force-majeure example there (or in a guidance-only record DEPENDS_ON lk-c864a32d) labelled as INSTRUCTION, and mark this record superseded/merged.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified in the archived art. 50 of the Act of 3 July 1978 (passage p-14098c14dd502a9c0e98ccc2): both records state the first paragraph ('Het slechte weder schorst de uitvoering van de overeenkomst, voor zover het werk onmogelijk wordt en op voorwaarde dat de werkman werd verwittigd dat hij zich niet moet aanbieden.') and the second-paragraph power of the King with the same quotation; same rule, same scope. Merged into lk-c864a32d (lifecycle MERGED, successorIds), which carries over the E29 guidance (definition in the RVA communication, direct causal link, indirect cause and force majeure; quotes from p-b4db2647c73d9e8a612fd5f7) as labelled guidance and a MERGED_FROM edge.",
+          "resolutionEvidence": [
+            "e7",
+            "e2",
+            "e3",
+            "e5",
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-b4db2647c73d9e8a612fd5f7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus fa f2] The title states that bad weather suspends the contract 'only insofar as' work is impossible and the worker was told, but art. 51bis adds a cumulative prerequisite (all full compensatory rest days granted; postponement while art. 20bis Labour Act average is exceeded). The record delegates that prerequisite to lk-c158fddb-cc9f-4ff8-8615-b082d706c479, which now has lifecycle state SPLIT (historical); its DEFINES relationship and the out-of-scope limitation therefore point to a retired record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "If the record is kept, add the art. 51bis condition (or DEPENDS_ON lk-f7cb768c) and drop 'only', and retarget the DEFINES link and limitation from lk-c158fddb to its successors (lk-c864a32d, lk-52e54d13) and to lk-676e6a33 / lk-56619d5f.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: art. 51bis ('De uitvoering van de arbeidsovereenkomst kan bij toepassing van de artikelen 49, 50 en 51 maar worden geschorst, wanneer de werknemer al zijn volledige dagen inhaalrust waarop hij recht heeft', passage p-1480a7883b2375ca735b67a7) adds a prerequisite, and lk-c158fddb is SPLIT. 'only' dropped from title and action; the stale DEFINES edge to lk-c158fddb removed; the out-of-scope limitation now names lk-c864a32d and lk-f7cb768c (art. 51bis), lk-f17070ca (communication), lk-676e6a33 (wage) and lk-52e54d13 (resumption). The art. 51bis condition is carried by the survivor lk-c864a32d.",
+          "resolutionEvidence": ["e7", "p-1480a7883b2375ca735b67a7"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0",
+          "explanation": "[Opus fb f1] The record states the same binding rule (art. 50, first and second paragraphs) as the active successor lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1, but without that record's art. 51bis prerequisite, and its only relationship is a DEFINES edge to lk-c158fddb-cc9f-4ff8-8615-b082d706c479, which is now a retired SPLIT record. Its limitation still sends the reader to lk-c158fddb for the art. 51bis prerequisite, notice duty and wage sanction. Two active records now give different condition sets for when bad weather suspends the contract.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Merge the statutory part into lk-c864a32d (or reduce this record to the E29 guidance on the direct causal link and the indirect-cause/force-majeure example, labelled as guidance), and replace the DEFINES edge to the retired lk-c158fddb with an edge to lk-c864a32d; update the limitation to point to lk-c864a32d, lk-52e54d13 and the current notice and sanction records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same as finding f1: merged into lk-c864a32d, the stale DEFINES edge to the retired lk-c158fddb removed and the limitation retargeted to lk-c864a32d, lk-52e54d13, lk-f17070ca and lk-676e6a33.",
+          "resolutionEvidence": ["e7", "p-14098c14dd502a9c0e98ccc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-b4db2647c73d9e8a612fd5f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merged into lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1 (unassigned survivor, edited: E29 guidance condition and exception e10-e14, authorityType MIXED, stale note on this record replaced (fa/fb MINOR on lk-c864a32d), MERGED_FROM; new digest d535cd3f898bcad7d40f5a22ad0bb1da5c12ccb82ce0ccff93517186898ce495). No typed edge pointed at this record.",
+      "successorIds": ["lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1"]
+    },
+    {
+      "propositionId": "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+      "inputSha256": "378d3555c3ba6287b0594e3dcbf9fb3a94092e866c79434d2dd89bee37881e8a",
+      "outputSha256": "2c1010eebe9ab952181e15a00b38de09bcd41ccb04d34987f3f5b994d3d421c7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] The binding action (art. 99, 3: only the loss of a full working day under the normal schedule counts for P, unless art. 74, section 1 derogates) and the art. 74 exception are the same claims, with the same quotations, as live record lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76; the limitation calls it a twin. Art. 99, 3 is not cause-specific, so two records hold one binding rule and differ only in the RVA leaflet cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Merge into lk-4d050fd4 (generalised to all temporary unemployment), adding the E29 interrupted-day wording as labelled guidance; mark this record merged.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified in the archived art. 99, 3° of the royal decree of 25 November 1991 (p-09073563713e41f1113ce950: 'slechts rekening gehouden met het verlies van een volledige arbeidsdag, zoals bepaald door het (normaal werkrooster van de betrokken werknemer)'): the rule is not cause-specific and both records quote it and art. 74, § 1 identically. Merged into lk-4d050fd4, generalised to any cause, with the E29 wording (p-5aafbe7c4992e3984758d13d) as labelled guidance, art. 50 for the bad-weather actor and a MERGED_FROM edge.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e1",
+            "e2",
+            "p-09073563713e41f1113ce950",
+            "p-5aafbe7c4992e3984758d13d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus fa f2] The conditions restate the 1981 decree's interrupted-day wage (art. 1bis) and the half-wage with subsistence-fund complement (art. 2), which are not conditions of art. 99, 3 and are held in lk-368b19e2 and lk-c22ab872.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Replace the restatement with a reference to those records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Condition restating arts. 1bis and 2 of the royal decree of 16 December 1981 removed (with its evidence); the limitations of this record and of the survivor lk-4d050fd4 refer to lk-368b19e2 and lk-c22ab872 instead.",
+          "resolutionEvidence": ["e9", "p-1c438d3f4110a625f0872ad3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus fb f1] The condition restating arts. 1bis and 2 of the royal decree of 16 December 1981 (interrupted-day wage, half wage with fund complement) is not a condition of the art. 99, 3° counting rule; it restates rules held in lk-368b19e2 and lk-c22ab872.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Replace the condition by a relationship or limitation pointing to lk-368b19e2 and lk-c22ab872; also consider a relationship to the twin lk-4d050fd4, which states the same art. 99, 3° rule.",
+          "resolutionNote": "Same as f2: restatement replaced by references to lk-368b19e2 and lk-c22ab872; the twin lk-4d050fd4 is now the survivor of a merge (MERGED_FROM).",
+          "resolutionEvidence": ["e9", "p-09073563713e41f1113ce950"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merged into lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76 (unassigned survivor, edited: title, actor and action generalised to any cause, E29 evidence e10-e11, art. 50 e12, bad-weather context limitation, MERGED_FROM; new digest 23ded8de1c515dfa0d995659a6bb1499ceb2ac83fee5e1c183a223eabd5d4b8d). No typed edge pointed at this record; lk-59d3fab5 mentions it in text only.",
+      "successorIds": ["lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76"]
+    },
+    {
+      "propositionId": "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+      "inputSha256": "3aa6f8975abb8f266be9f583c5e26e798f7586ae813b53579b3a4b40612d40c0",
+      "outputSha256": "5bf29fe4e50e9be3167b42dc976f3e4e0999c3f5c24c0bff2e4558f6320eb5b2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] The binding action (art. 137, section 1, 2, b and art. 138bis, section 1: monthly temporary-unemployment certificate, electronic transmission, immediate copy to the worker) duplicates live records lk-fc475247-8bca-4fc1-9851-6c55a7740ae9 (same rule, also with leaflet E29 calling it ASR scenario 5) and lk-c4d671b9-0414-42a5-8ad3-53e2c7f576c4 (same rule with E21). The record links to neither.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e13", "e14"],
+          "proposedCorrection": "Merge into lk-fc475247 (keeping the code 5.2 and one-ASR-per-month guidance there, labelled), or reduce this record to the E29/T79 guidance with DEPENDS_ON lk-fc475247; record the merge edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified in the archived arts. 137 and 138bis (p-03f9c371ff57b0670446cdde, p-b5bba7cf68e41e6eaae4606b): lk-fc475247 states the same monthly certificate duty with the same quotations ('bewijs van tijdelijke werkloosheid \" vermeldend de uren van werkloosheid, na het verstrijken van de maand'). Merged into lk-fc475247, which carries over the full actor list (including art. 5 of the Act of 19 March 1991, new quote checked), the art. 138bis exclusions, the language of the copy, the 2017 insertion date and the E29/T79 ASR guidance, plus a MERGED_FROM edge and a note naming the E21 twin lk-c4d671b9 (left for a separate merge decision; unassigned).",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e12",
+            "e14",
+            "p-03f9c371ff57b0670446cdde",
+            "p-b5bba7cf68e41e6eaae4606b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus fb f1] The binding rule (art. 137 §1, 2°, b) with art. 138bis §1) is the same as in the active record lk-c4d671b9-0414-42a5-8ad3-53e2c7f576c4 (E21 variant); neither record links the other.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e9", "e10"],
+          "proposedCorrection": "Add a relationship or limitation naming lk-c4d671b9 as the twin for economic unemployment, or merge the two with both leaflets as guidance.",
+          "resolutionNote": "The survivor lk-fc475247 now names lk-c4d671b9 as the E21 variant of the same duty in its limitations; lk-c4d671b9 itself was not edited (unassigned).",
+          "resolutionEvidence": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ed32f6dd14c9cd6dd0c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merged into lk-fc475247-8bca-4fc1-9851-6c55a7740ae9 (unassigned survivor, edited: actor, conditions, timing, limitations, evidence e9-e17, MERGED_FROM; new digest 24ec2b154a4b742b47599106740b864e5cec6cd14d587367c0cd1ec1fa74d8db). lk-c4d671b9 (E21) still duplicates the same duty; lk-59d3fab5 mentions this record in text only.",
+      "successorIds": ["lk-fc475247-8bca-4fc1-9851-6c55a7740ae9"]
+    },
+    {
+      "propositionId": "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+      "inputSha256": "6e480fc2f848adeb3723d56b5c42dac6b2a3d88e3387994ce8089519952a23cc",
+      "outputSha256": "87a6175fcb8489a7df7b6168418d67f353096511580ce9c3ecf74fed60e50277",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] The binding action and quantity (art. 51, section 7, third paragraph: normal wage for the days actually suspended, only before a late communication; royal decree of 3 May 1999, art. 1: seven days normal wage then capped) duplicate the live record lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0, whose title states the same rule and the same E21 guidance point. This record does not link to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e8", "e15", "e16", "e17", "e18", "e21"],
+          "proposedCorrection": "Merge into lk-e252f0ce, carrying over the art. 1ter lateness reading, the conflict-37 note and the labelled guidance figures; mark this record merged.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified in the archived art. 51, § 7, third paragraph (p-1b253d1764db47c90e70bbce: 'Leeft de werkgever de in � 3quater bedoelde verplichtingen laattijdig na, dan geldt de verplichting om het loon te betalen enkel gedurende de periode voorafgaand aan de mededeling.') and art. 1 of the royal decree of 3 May 1999 (p-72bb3360559ae8b088937b7e): lk-e252f0ce states the same rule, including the late case. Merged into lk-e252f0ce, which carries over the § 3quater details, the art. 1ter time limit with the lateness reading, the § 3quater exemption, the amendment dates, the E21 late-communication practice with conflict 37 and the E21 EUR 3,500.99 figure as labelled guidance, and a MERGED_FROM edge.",
+          "resolutionEvidence": [
+            "e21",
+            "e17",
+            "e18",
+            "e23",
+            "p-1b253d1764db47c90e70bbce",
+            "p-72bb3360559ae8b088937b7e",
+            "p-8b3d3ff67afd7f8765687dd0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merged into lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0 (unassigned survivor, edited: title, conditions, exception, timing, guidance quantity, limitations, evidence e18-e29, MERGED_FROM, schema 1.2.0; new digest 5a784c18f5852cf9d547bcde4dd333e5175c6e47958c5c65fe28196ec6cf9246). lk-ecca8dbe and lk-49f9aa4e mention this record in text only.",
+      "successorIds": ["lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0"]
+    },
+    {
+      "propositionId": "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+      "inputSha256": "38f089c9df5d3b4ccc5796d33c254ffcaf2560197802748b5bec0f64946e93ea",
+      "outputSha256": "122a254600d171a2b40e01ee5af82bae26d688fcad19b2cdc4746c7550a47cb8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] The binding action, timing and cancellation condition (art. 1ter of the royal decree of 14 November 2011: first day or next working day; in advance at the earliest the fifth working day before; cancellation window) are the content of live record lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35 ('art. 1ter ... or up to five working days earlier, with a cancellation window'), which this record names only as related. Only the E21 'premature counts as none' consequence is distinct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Merge the binding content into lk-3b38bf97 and keep here (or there) only the E21 premature-communication consequence as labelled guidance with DEPENDS_ON lk-3b38bf97.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Compared with lk-3b38bf97 against art. 1ter of the royal decree of 14 November 2011 (p-8b3d3ff67afd7f8765687dd0): the time limit and cancellation window were the same; E21's consequence of a premature communication ('Een voortijdige mededeling wordt gelijkgesteld met geen mededeling en heeft tot gevolg dat er geen recht is op uitkeringen voor de beschouwde maand', p-e5a6beed7ad5c0ef5fe03b73) is guidance the formally reviewed lk-3b38bf97 lacks. Kept both, as the instructions allow for guidance-only content: this record is narrowed to the earliest-sending rule and the premature consequence (title, action, quantity), with a DEPENDS_ON edge to lk-3b38bf97; the cancellation window, § 3quater exemption (held in lk-49f9aa4e) and PC 124 repeal (held in lk-7c821843) were removed as restatements. lk-3b38bf97 was not edited and keeps its review.",
+          "resolutionEvidence": [
+            "e3",
+            "e1",
+            "e2",
+            "p-8b3d3ff67afd7f8765687dd0",
+            "p-e5a6beed7ad5c0ef5fe03b73"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5a6beed7ad5c0ef5fe03b73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Narrowed, kept active with DEPENDS_ON lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35. lk-e252f0ce mentions this record in text only."
+    },
+    {
+      "propositionId": "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+      "inputSha256": "119538ffa5966bae2221985e6e967a7897b48890a1b360da7ab21c8fcc06cf99",
+      "outputSha256": "c65db1b86f3c128e8a3d15a50227bc88a4b1bab24f5deaacc4d524151de777cb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fa f1] The legal-force limitation says no binding text supports item (3) (usual inactivity days). Art. 99, 3 of the same decree counts only the loss of a full working day 'as set by the worker's normal schedule', so a day outside the normal schedule yields no hours of P; that binding basis could be cited for item (3) as a reading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 99, 3 (p-09073563713e41f1113ce950) as a possible binding basis for item (3), labelled as this record's reading.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 99, 3° counts only 'het verlies van een volledige arbeidsdag, zoals bepaald door het (normaal werkrooster van de betrokken werknemer)' (p-09073563713e41f1113ce950). The guidance successor lk-9027ee82-74fd-47ce-8ce0-b25d0d81e13a cites it (e7, e8) as a possible binding anchor for the usual-inactivity item, labelled as that record's reading, with DEPENDS_ON lk-4d050fd4.",
+          "resolutionEvidence": ["e11", "p-09073563713e41f1113ce950"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] The record joins two actors (employer declaring, worker claiming benefit) and several independently amendable consequences from five instruments: the benefit rule of arts. 44 and 46 of the royal decree of 25 November 1991, the art. 50 last-paragraph wage with the royal decree of 3 May 1999 seven-day/capped scale, the art. 27 and royal decree of 16 December 1981 art. 1bis interrupted-day wage, the holiday wage of art. 13 of the royal decree of 18 April 1974 (with its §2 thresholds restated in limitations), compensatory rest (art. 46 §2) and the guidance-only usual-inactivity day. An amendment of any one instrument changes this record, and binding and guidance items of different legal force sit in one action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12", "e13", "e14", "e5", "e6", "e7", "e8", "e9", "e10", "e4"],
+          "proposedCorrection": "Keep one record for the binding benefit rule (arts. 44 and 46 §1, 1° and 2°, and §2: days covered by wage guaranteed by employment-contract legislation, holiday wage or compensatory rest are not benefit days), with relationships to the records holding the art. 50 sanction and its normal-wage decree, the interrupted-day wage (lk-368b19e2, lk-c22ab872) and the holiday-wage rule instead of restating their content; put the E29 declaration instruction and the usual-inactivity item in a separate guidance record. Note that art. 99, 3° (loss of a full working day under the normal schedule) is a binding anchor for the usual-inactivity item, so the statement that no binding text was found for it should be revised.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-f8dfc0e2-d965-49cf-989f-904a3ef06ceb (binding benefit rule of arts. 44 and 46, § 1, 1° and 2°, and § 2, applied to bad-weather days, with the art. 46, § 2 mobility-allowance exception; wage duties referenced via DEPENDS_ON lk-676e6a33, lk-368b19e2, lk-0dc93504, and the general rules lk-620cc963, lk-82be730d) and lk-9027ee82-74fd-47ce-8ce0-b25d0d81e13a (E29 list of days not to declare, guidance, with art. 99, 3° as a reading). Holiday-wage thresholds, normal-wage scale and interrupted-day wage are no longer restated. Quotes re-checked against p-84f2f66f75d40a683bcd6e10, p-754a243ed6ab447205274a03, p-14098c14dd502a9c0e98ccc2 and p-5aafbe7c4992e3984758d13d.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e4",
+            "p-754a243ed6ab447205274a03",
+            "p-5aafbe7c4992e3984758d13d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Split into lk-f8dfc0e2-d965-49cf-989f-904a3ef06ceb (digest 226a52c36f275357c34a6bcc9193ee2a776bd4aea66b17d2cd7d7c8d3352568e) and lk-9027ee82-74fd-47ce-8ce0-b25d0d81e13a (digest 13acbb346779c37909297ae68418501c69b3ac4a155f5a3e8aa3db33638a0306). No other record has a typed edge to this record.",
+      "successorIds": [
+        "lk-f8dfc0e2-d965-49cf-989f-904a3ef06ceb",
+        "lk-9027ee82-74fd-47ce-8ce0-b25d0d81e13a"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records, none for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 0 dependency cycles; no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-fin2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

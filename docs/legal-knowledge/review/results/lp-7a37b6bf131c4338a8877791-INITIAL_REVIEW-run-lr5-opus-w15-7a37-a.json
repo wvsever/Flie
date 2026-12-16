@@ -1,0 +1,797 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7a37b6bf131c4338a8877791",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-7a37-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:01Z",
+  "completedAt": "2026-12-16T12:45:48Z",
+  "assigned": [
+    "lk-00ca6925-c12f-4d2f-960b-8e49241dd029",
+    "lk-1323b870-295d-4a5f-ab72-4932fc739805",
+    "lk-2f718af8-aa3b-4e1c-ac90-876c22c4c143",
+    "lk-55c65946-622d-4ba9-9b56-c83e8742cd9c",
+    "lk-649c172c-57cb-4e2e-8685-69b1e5680b80",
+    "lk-8994bcc6-b175-4334-a44b-29014b85400e",
+    "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+    "lk-af5f303f-f287-42eb-adf9-a284fbb4363a",
+    "lk-b1b3e561-23f9-4802-9a22-b682c5c1f75c",
+    "lk-c099f570-7b7a-4458-909f-cc1fa10df07f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00ca6925-c12f-4d2f-960b-8e49241dd029",
+      "inputSha256": "0650e7ff04cbcd0348f2346d80b5e27a3817b4386e8d33f8126fd87929d5db8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dd8f89616dde5f0cd240422",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c89d8c44b76954da957ad4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e3a6e073025ba1f164f7af0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffb745676d583b83988d0c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db713606aad2a9c6e4dcf3ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf28b6890aed4fea64569d2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f661ed3f874831db8177a53d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0650e7ff04cbcd0348f2346d80b5e27a3817b4386e8d33f8126fd87929d5db8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Guidance-labelled; art. 71 paragraphs 4 and 5 of the RD of 25 Nov 1991 (version from 1 Jan 2025) correctly read and cited; one-card-per-employer correctly attributed to guidance only."
+    },
+    {
+      "propositionId": "lk-1323b870-295d-4a5f-ab72-4932fc739805",
+      "inputSha256": "88a5e01bb6814fb21e10dc45387d96391e9ffaa535a09fb313ab6dacb9a7f805",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The Springplank exception is binding law, not only guidance: art. 48, para. 1bis, of the RD of 25 Nov 1991 provides, in derogation from art. 71, first para., 4°, that the unemployed person under that paragraph need not mention the permitted activities on the control card. The record cites only T71 for it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Cite art. 48, para. 1bis, of the royal decree of 25 November 1991 as the binding basis of the Springplank exception and keep T71 as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Art. 154 caps the doubled sanction on repetition at 52 weeks (\"zonder tweeenvijftig weken te overschrijden\"), and on repetition in the 27-52 week cases the right to benefits is lost; the record omits both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e18"],
+          "proposedCorrection": "Add the 52-week cap on repetition and the loss of the right on repetition in the aggravated cases."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Reporting a usual other employment to the payment institution is a separate duty from marking the card before work; keep as cross-reference only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Move to a separate proposition or mark as a related note.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db713606aad2a9c6e4dcf3ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf28b6890aed4fea64569d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b5b95d729b3eac4e2cb0416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375385b05e317f4b351f0904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16cb00f1eea1f6e30f0b2d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540f28978f40d473df150ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-730bad239d409ecdf62d129c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7fff34d26eb5140d5e38815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ee79c9930714bcdd50b08ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f661ed3f874831db8177a53d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f09acb3e8a6d4055235f8985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37d2cc2907ebd3f76f44b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83bd8bbdc1fb0bc049cb314c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "88a5e01bb6814fb21e10dc45387d96391e9ffaa535a09fb313ab6dacb9a7f805",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Binding art. 71, first para., 4° leads; the marking situations rest on guidance and are labelled as such; card content is fixed by the RVA management committee (MD 26 Nov 1991 art. 40), not archived."
+    },
+    {
+      "propositionId": "lk-2f718af8-aa3b-4e1c-ac90-876c22c4c143",
+      "inputSha256": "7bd51a6b17e79805abebbcc3f39c66fc6960ea3e8e95350122c58a6269e7ab32",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09cc6711d03d84f8f1c5dbed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901f6b70612c8d4e60d83a9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38074d0be3c3d69fca97f980",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d702eae7a448376e69d28ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3600f2adbf32fb875a468d7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a91865fa5b0f3ce508f06b34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42714a041a551cf6a4d2ad9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe342e0329a748a4c6f16781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f09acb3e8a6d4055235f8985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37d2cc2907ebd3f76f44b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83bd8bbdc1fb0bc049cb314c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7bd51a6b17e79805abebbcc3f39c66fc6960ea3e8e95350122c58a6269e7ab32",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Art. 71ter paras 3 and 4 and art. 154 last para. (versions from 1 Jan 2025) correctly read; difference in addressees between decree and guidance is recorded."
+    },
+    {
+      "propositionId": "lk-55c65946-622d-4ba9-9b56-c83e8742cd9c",
+      "inputSha256": "7de5809807f5c750eb46d7be3965d05555b22b4a1bd43057ad21089571451571",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-001420276765516297a54309",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f83bbd8a6c9617fb9df4ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d702eae7a448376e69d28ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dec282236dca0338731f468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c90f0a7251eb8a0667d7b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-147cecd417acee435f0b4966",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Legal basis of the social-security citizen mandate (not archived)"],
+      "attestation": {
+        "propositionSha256": "7de5809807f5c750eb46d7be3965d05555b22b4a1bd43057ad21089571451571",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Pure guidance on the eC3.2 app mandate, labelled as guidance; no binding text on this mandate found in legal-sources."
+    },
+    {
+      "propositionId": "lk-649c172c-57cb-4e2e-8685-69b1e5680b80",
+      "inputSha256": "eee4139b4df2484892e56da1d4995c3c4011008a958febdde5c51d5a54c102fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The statement that French electronic identification means are not yet recognised at European level is a time-bound factual statement from the guidance (E74 of 1 July 2026); it should be dated and not relied on as current.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Prefix the condition with \"As at the E74 update of 1 July 2026\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e721d0825f0d40eb5c39339c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-001420276765516297a54309",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e59aa0dc51ba6fe1a6eb107",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea64002ce3dbdeb872d0ea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c5ba8ee2a9bbbcb6ce78fee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["eIDAS notification status of national eID schemes (not archived)"],
+      "attestation": {
+        "propositionSha256": "eee4139b4df2484892e56da1d4995c3c4011008a958febdde5c51d5a54c102fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Guidance-only practical access record, labelled as guidance."
+    },
+    {
+      "propositionId": "lk-8994bcc6-b175-4334-a44b-29014b85400e",
+      "inputSha256": "320abfd1a2900afd8b50f28a3fc77c356a5f6ec4c05d2e1625e7f96a0fc53ab3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The earliest sending date has a binding basis: art. 71ter, para. 2, third and sixth paras, of the RD of 25 Nov 1991 (confirmation at the earliest on the penultimate working day of the month, with two exceptions), applicable to the temporarily unemployed via para. 4. The record cites only the guidance icon.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add art. 71ter, para. 2, third and sixth paras, as the binding basis of the earliest confirmation date.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31835cbcb544683f8042683f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffa20d168fc2999fd403d26c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e33b7a4d47e1d765985b1d4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8017c77f2483911a8692eea9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "320abfd1a2900afd8b50f28a3fc77c356a5f6ec4c05d2e1625e7f96a0fc53ab3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Correction rules correctly identified as guidance only after reading arts. 71, 71ter RD and arts. 40-41 MD."
+    },
+    {
+      "propositionId": "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+      "inputSha256": "3f080ce508c0df396622a56c2173d98610d91cb0ef89df67e24299d6ad0493b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding text is archived and not cited: art. 1bis of the royal decree of 14 November 2011 executing arts. 49, 50 and 51 of the Employment Contracts Act (rva-communications-royal-decree-2011, version from 23 March 2014), adopted under art. 50, third para., of the Act of 3 July 1978, lists the seven data items of the bad-weather communication. The record states the content as a \"Must\" duty led only by RVA leaflet E29 and says the statutory rules were not read; agency guidance may not lead a normative record when the binding text exists.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Lead with art. 50, third para., of the Act of 3 July 1978 and art. 1bis of the royal decree of 14 November 2011 (communication on the first day of actual suspension in each calendar month or the next working day, or the preceding working day if certain; items 1° to 7°), keep E29 as guidance, and remove the limitation that the statutory rules were not read.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The fallback description when street or number is unknown and the grouping of several workers in one communication are not in art. 1bis or art. 2 of the RD of 14 Nov 2011 (form content is fixed by the RVA management committee under art. 2); they should be marked as guidance (RVA practice), not as legal conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Label both conditions \"According to E29 (guidance)\".",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-497d9c520481d2ddae055b14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3f080ce508c0df396622a56c2173d98610d91cb0ef89df67e24299d6ad0493b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Item list matches the binding art. 1bis RD 14 Nov 2011, but the record is led by guidance only."
+    },
+    {
+      "propositionId": "lk-af5f303f-f287-42eb-adf9-a284fbb4363a",
+      "inputSha256": "987a107b49eff4dafbca522f837f1fcc076ecfa22bfad8d3e935536acad3fba2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42714a041a551cf6a4d2ad9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe342e0329a748a4c6f16781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09cc6711d03d84f8f1c5dbed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901f6b70612c8d4e60d83a9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f83bbd8a6c9617fb9df4ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d702eae7a448376e69d28ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3600f2adbf32fb875a468d7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61292c06fad2226bc6f4697f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e098df50599688f92a6bead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "987a107b49eff4dafbca522f837f1fcc076ecfa22bfad8d3e935536acad3fba2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Art. 71ter para. 1 and para. 4 and RD 9 July 2024 arts. 2, 6, 7 verified; the record correctly states the revocation for the temporarily unemployed rests on guidance only and documents the divergence."
+    },
+    {
+      "propositionId": "lk-b1b3e561-23f9-4802-9a22-b682c5c1f75c",
+      "inputSha256": "f51e76fc3d74f9804d29f4701b1511fac5bc908e3e174bee680fe20482ad0526",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The wage rules are binding and archived but the record says the statutory rules were not read: RD of 16 December 1981 (bad-weather-wages-royal-decree-1981, as amended by RD 3 May 1999 from 1 October 1999) art. 1bis derogates from art. 27, first para., 2°, of the Act of 3 July 1978 so that only the construction worker who could start but cannot continue keeps the wage; art. 2 lets the employer pay half the normal wage for the unworked hours if the Fund for Security of Existence pays the complement. Its scope (art. 1) is PC 124 enterprises with the listed normal activities, not all construction. These must lead, with T79/E29 as guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5", "e7"],
+          "proposedCorrection": "Base the wage part on art. 27, first para., 2°, of the Act of 3 July 1978 and arts. 1, 1bis and 2 of the royal decree of 16 December 1981; replace \"reduced wage allowed\" by \"half the normal wage for unworked hours, if the Fund for Security of Existence of construction workers pays the complement\"; state the art. 1 scope.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 50, first para., of the Act of 3 July 1978 suspends the contract for bad weather only \"op voorwaarde dat de werkman werd verwittigd dat hij zich niet moet aanbieden\". The guidance statement that the employer may still put a worker who already reached the site on bad-weather temporary unemployment for that day is not reconciled with this statutory condition, and no binding derogation for this case was found in the archived texts (RD 1981, RD 14 Nov 2011, RD 25 Nov 1991 art. 71). The record presents the guidance position without flagging this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "State that the possibility to put the worker on bad-weather temporary unemployment after arrival rests on RVA guidance (T79, E29), record art. 50, first para. (warning condition) as a limitation and an open question under D-047877e9, and do not present it as law.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Cumulation of the mobility allowance with benefits is guidance only; \"exists only for construction\" restates E29 and should be tied to the RD 1981 scope article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Label as guidance and cite RD 1981 art. 1 for the construction scope."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea09e9f3f7c411ac05b9cfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4db2647c73d9e8a612fd5f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f5931b4d355a7a1ea494416",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f51e76fc3d74f9804d29f4701b1511fac5bc908e3e174bee680fe20482ad0526",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Wage distinction confirmed by binding RD 1981 arts. 1bis and 2, but guidance leads and the art. 50 warning condition is not addressed."
+    },
+    {
+      "propositionId": "lk-c099f570-7b7a-4458-909f-cc1fa10df07f",
+      "inputSha256": "dedd53573c06ab352ba55b01497423465185be22a5dd9ec2607ee8da8bdaca5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The binding basis is archived and not read: art. 137, para. 1, first para., 2°, c), of the royal decree of 25 November 1991 obliges the employer, on its own initiative, to provide the data for the benefit application only in the cases of art. 133, para. 1, 4°, a), b) and c) (first day of temporary unemployment for which benefits are claimed, first day after an interruption of at least 36 calendar months, first day after each change of factor Q or S, first day after joining a new employer). The fourth trigger in the record (first temporary unemployment after 30 September) corresponds to art. 133, para. 1, 4°, d), which applies only if the worker wishes a higher benefit, is filed ex officio by the payment institution and is not among the employer duties of art. 137. The record states it as an employer \"Must\" on guidance alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Lead with arts. 133, para. 1, 4°, a) to c) and 137, para. 1, first para., 2°, c), of the royal decree of 25 November 1991 (and art. 137, para. 2, 3°, c), for strike or lock-out on the worker's request); add the new-employer case; record the after-30-September case as RVA guidance only, noting that the decree makes it the worker's option filed ex officio by the payment institution; label ASR scenario 2 as the electronic form named in guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The E14 explanation of factors Q and S and the theoretical average gross wage is a separate definitional point drawn from a C4 leaflet; the binding definitions are in art. 99 of the RD of 25 Nov 1991 (cited by art. 133, para. 1, 4°, b)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e13", "e15", "e16"],
+          "proposedCorrection": "Move to a separate reference proposition based on art. 99 of the royal decree, with E14 as guidance.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4fdcdf90640109a55df1fce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686cc12352552097fbeaa788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909749bd9f46a0653b92d858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68d0583eb0d463241ceed67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6ed0c296d6a5a500b35e7ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3726b7282aaaba755ea75fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec09eca6d69bc61f6eb297a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a71af94c932a92db69df341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-164d370b9fa5ebb41a8df422",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c37c50a1004146795235031a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad5fe6eb4244821b0ae9f4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac9044017ecc2ce9862b614",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af34082dc78e76271b0df579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f88639e133bb890da525e0aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67996e25d0ec26d48357594f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d441b791234675b5bad98c73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee5bb6b586400251b52d17c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cac226ca5ce1fbb82edcd22f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dedd53573c06ab352ba55b01497423465185be22a5dd9ec2607ee8da8bdaca5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns temporary unemployment of workers, including construction (PC 124) employers and workers, under Belgian unemployment rules.",
+        "blind": true
+      },
+      "notes": "Employer filing triggers only partly match the binding arts. 133 and 137 of the RD of 25 Nov 1991; guidance leads."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

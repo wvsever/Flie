@@ -60,8 +60,31 @@ class ScopeTests(unittest.TestCase):
         mode, manifest = scope.format_manifest("legal", changed)
         self.assertEqual(mode, "legal")
         self.assertEqual(json.loads(manifest), [report])
-        self.assertEqual(scope.format_manifest("legal", ["a" * 25000]), ("full", "[]"))
+        self.assertEqual(scope.format_manifest("legal", ["a" * 25000]), ("legal", "ALL"))
         self.assertEqual(scope.format_manifest("full", changed), ("full", "[]"))
+
+    def test_acquisition_manifests_and_timestamped_acceptance(self):
+        for path in ("docs/legal-acquisition-2026-12-16.json",
+                     "docs/legal-acquisition-retry-2026-12-16.json",
+                     "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16-0630z.json"):
+            self.assertEqual(scope.classify([path, "docs/texts-to-download.md"]), "legal")
+            self.assertEqual(scope.classify([path, "frontend/src/app/app.ts"]), "full")
+        for path in ("docs/legal-acquisition-schema.json", "docs/legal-acquisition-config.json",
+                     "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16-custom.json"):
+            self.assertEqual(scope.classify([path]), "full")
+        paths = [f"docs/legal-knowledge/review/assessments/qa-{i:064x}.json" for i in range(300)]
+        self.assertEqual(scope.classify(paths), "legal")
+        self.assertEqual(scope.format_manifest("legal", paths), ("legal", "ALL"))
+
+    def test_temporal_attestation_content_routes_legal_only(self):
+        path = "docs/legal-knowledge/review/temporal-attestations/ta-" + "a" * 64 + ".json"
+        self.assertEqual(scope.classify_ci([path]), "legal")
+        self.assertEqual(scope.classify_ci([path, "frontend/src/app/app.ts"]), "full")
+        self.assertEqual(scope.classify_ci([path, "docs/legal-knowledge/review/temporal-attestation.schema.json"]),
+                         "legal-tooling")
+        for invalid in ("ta-bad.json", "ta-" + "a" * 63 + ".json", "attestation.schema.json"):
+            self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/temporal-attestations/" + invalid]),
+                             "full")
 
     def test_lr7_assessment_records(self):
         # PR 374 ran all six browser shards for digest-bound assessment data.
@@ -108,6 +131,98 @@ class ScopeTests(unittest.TestCase):
                      "docs/legal-knowledge/generated/README.md"):
             self.assertEqual(scope.classify([path]), "legal")
 
+    def test_legal_tooling_routes_only_proven_application_exclusions(self):
+        for path in ("scripts/legalfactory/claims.py",
+                     "scripts/legalfactory/remote.py",
+                     "scripts/test-legal-lr7-d.py",
+                     ".github/scripts/legal-acquisition-backlog.py",
+                     "scripts/legal-sources.ts",
+                     "legal-sources/eu-fgas-implementing-regulation-2024-2174.html",
+                     "docs/legal-knowledge/generated/coverage.json",
+                     "docs/legal-knowledge/generated/passages/act.jsonl"):
+            self.assertEqual(scope.classify_ci([path, "docs/texts-to-download.md"]), "legal-tooling")
+            self.assertEqual(scope.classify_ci([path, "frontend/src/app/app.ts"]), "full")
+        for path in (".github/workflows/legal-source-acquisition.yml", ".github/scripts/ci-scope.py",
+                     "scripts/e2e-server.ts", "scripts/legalfactory/policy.json",
+                     "docs/legal-knowledge/generated/schema.json", "legal-sources/new.exe",
+                     "package-lock.json"):
+            self.assertEqual(scope.classify_ci([path]), "full")
+        raw = b":100644 100644 abc def M\0scripts/legalfactory/claims.py\0"
+        with patch.object(scope, "git", return_value=raw):
+            self.assertEqual(scope.diff_mode("base"), "legal-tooling")
+        self.assertEqual(scope.routing_diagnostic("legal-tooling", "pull_request", "head", "[]")["browserShardsSelected"], 0)
+
+    def test_queue_tooling_exact_paths_and_mixed_scope_fail_closed(self):
+        for path in scope.QUEUE_TOOLING_EXACT:
+            self.assertEqual(scope.classify_ci([path]), "queue-tooling", path)
+            self.assertEqual(scope.classify_ci([path, "docs/example.md"]), "queue-tooling", path)
+            for other in ("backend/src/index.ts", "frontend/src/app/app.ts", "package-lock.json",
+                          ".github/workflows/ci.yml", ".github/workflows/merge-queue.yml",
+                          ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-unknown.py",
+                          "scripts/legalfactory/quality.py", "docs/demo-guide.md",
+                          "docs/legal-knowledge/review/runs/lr5.jsonl"):
+                self.assertEqual(scope.classify_ci([path, other]), "full", (path, other))
+        self.assertEqual(scope.classify_ci([".github/scripts/merge-queue-unknown.py"]), "full")
+        self.assertEqual(scope.classify_ci([".github/workflows/merge-queue-metrics.yml"]), "full")
+        self.assertEqual(scope.routing_diagnostic("queue-tooling", "push", "head", "[]")["browserShardsSelected"], 0)
+
+    def test_queue_tooling_routes_pr_push_dispatch_and_combined_tree(self):
+        base, head = "a" * 40, "b" * 40
+        raw = (b":100644 100644 abc def M\0.github/scripts/merge-queue.py\0"
+               b":100644 100644 abc def M\0.github/scripts/queue_performance.py\0"
+               b":000000 100644 000 def A\0docs/example.md\0")
+        event = {"pull_request": {"base": {"sha": base}, "head": {"sha": head}}}
+        changed = []
+        with patch.object(scope, "git", side_effect=[f"{base} {head}\n".encode(), raw]):
+            self.assertEqual(scope.pr_mode(event, changed), "queue-tooling")
+        self.assertEqual(changed, ["docs/example.md"])
+        self.assertEqual(scope.format_manifest("queue-tooling", changed),
+                         ("queue-tooling", '["docs/example.md"]'))
+        with patch.object(scope, "git", side_effect=[head.encode(), b"", raw]):
+            self.assertEqual(scope.push_mode({"before": base, "after": head}), "queue-tooling")
+        env = {"GITHUB_REF": "refs/heads/merge-queue/group/test", "GITHUB_SHA": head}
+        with patch.object(scope, "git", side_effect=[head.encode(), base.encode(), base.encode(), raw]):
+            self.assertEqual(scope.dispatch_mode(env), "queue-tooling")
+        self.assertEqual(scope.dispatch_mode(dict(env, CI_FULL="true")), "full")
+        for diff in (b":100644 100755 abc def M\0.github/scripts/merge-queue.py\0",
+                     b":000000 120000 000 def A\0.github/scripts/merge-queue.py\0"):
+            with patch.object(scope, "git", return_value=diff):
+                self.assertEqual(scope.diff_mode(base), "full")
+        with patch.object(scope, "git", return_value=raw + b":100644 100644 abc def M\0scripts/legalfactory/quality.py\0"):
+            self.assertEqual(scope.diff_mode(base), "full")
+            self.assertEqual(scope.ROUTING["reason"], "MIXED_VALIDATION_SCOPES")
+
+    def test_queue_tooling_aggregate_requires_reduced_job_and_rejects_missing_checks(self):
+        # Exercise the actual required-check shell, not a duplicated policy.
+        workflow = (Path(__file__).resolve().parents[1] / "workflows/ci.yml").read_text()
+        block = workflow.split("- name: Require every selected job to succeed", 1)[1]
+        script = "\n".join(line[10:] for line in block.split("        run: |\n", 1)[1].splitlines())
+        env = dict(os.environ, SCOPE_RESULT="success", MODE="queue-tooling",
+                   REDUCED_LEGAL_RESULT="success", **{k + "_RESULT": "skipped" for k in
+                       ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "BROWSER", "DEMO", "LEGAL_INDEX")})
+        def run(**changes):
+            return subprocess.run(["bash", "-c", script], env=dict(env, **changes),
+                                  capture_output=True).returncode
+        self.assertEqual(run(), 0)
+        self.assertNotEqual(run(REDUCED_LEGAL_RESULT="skipped"), 0)
+        self.assertNotEqual(run(SCOPE_RESULT="failure"), 0)
+        self.assertNotEqual(run(BROWSER_RESULT="failure"), 0)
+        self.assertNotEqual(run(MODE="unknown"), 0)
+
+    def test_lr7_contract_routing_is_not_application_or_content_only(self):
+        # Actual full-CI fallback on PR #536; #535 changed the temporal contract.
+        for name in ("quality-assessment", "temporal-attestation", "review-result"):
+            path = f"docs/legal-knowledge/review/{name}.schema.json"
+            self.assertEqual(scope.classify([path]), "full")
+            self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/quality.py",
+                                                "scripts/test-legal-lr7-d.py"]), "legal-tooling")
+            self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+            self.assertEqual(scope.classify_ci([path, ".github/workflows/ci.yml"]), "full")
+            raw = b":100644 100644 abc def M\0" + path.encode() + b"\0"
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "legal-tooling")
+        self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/unknown.schema.json"]), "full")
+
     def test_full_fallback(self):
         for path in (".github/workflows/ci.yml", "scripts/legal-review.py",
                      "frontend/src/app/app.ts", "frontend/README.md",
@@ -116,6 +231,20 @@ class ScopeTests(unittest.TestCase):
                      "legal-sources/test.md", "docs/foo\nbar.md"):
             self.assertEqual(scope.classify(["README.md", path]), "full")
         self.assertEqual(scope.classify([]), "full")
+
+    def test_routing_diagnostic_names_full_paths_and_tested_base(self):
+        scope.ROUTING.clear()
+        raw = (b":100644 100644 abc def M\0docs/example.md\0"
+               b":100644 100644 abc def M\0frontend/app.ts\0")
+        with patch.object(scope, "git", return_value=raw):
+            self.assertEqual(scope.diff_mode("base"), "full")
+        data = scope.routing_diagnostic("full", "pull_request", "head", "[]")
+        self.assertEqual(data["reason"], "FULL_PATHS")
+        self.assertEqual(data["fullPaths"], ["frontend/app.ts"])
+        self.assertEqual(data["changedCount"], 2)
+        self.assertEqual(data["browserShardsSelected"], 6)
+        self.assertEqual(data["comparisonBase"], "base")
+        scope.ROUTING.clear()
 
     def test_raw_diff(self):
         event = {"pull_request": {"base": {"sha": "base"}, "head": {"sha": "head"}}}
@@ -273,6 +402,15 @@ class FormatterTests(unittest.TestCase):
             self.assertEqual(command.call_count, 1)
             with self.assertRaises(ValueError):
                 formatter.run(self.root, "[]", "b" * 40, command)
+
+    def test_large_legal_manifest_runs_full_format_on_verified_head(self):
+        with patch.object(subprocess, "run") as command:
+            command.return_value.stdout = self.head + "\n"
+            formatter.run(self.root, "ALL", self.head, command)
+            self.assertEqual(command.call_args_list[-1].args[0], ["npm", "run", "format:check"])
+            self.assertEqual(command.call_count, 3)
+            with self.assertRaises(ValueError):
+                formatter.run(self.root, "ALL", "b" * 40, command)
 
     def test_invalid_paths_fail(self):
         for manifest in ('null', '["../outside.json"]', '["missing.json"]',

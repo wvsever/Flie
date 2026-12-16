@@ -1,0 +1,723 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-afbb985c039f28c8f96ddcf3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-afbb-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cee53d3e4ff45f04bc00b57f59bd9e1531e50663",
+  "startedAt": "2026-12-16T06:10:52Z",
+  "completedAt": "2026-12-16T06:18:11Z",
+  "assigned": [
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e",
+    "lk-1bcf66ef-c71f-4fa9-8a18-e949c67e63a6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+      "inputSha256": "11f8f93f7da04432039b17947e43f5165e0bf5469f7e65d5d2811157a3a4f600",
+      "outputSha256": "e7f4219695da4587c2c0e7fc687686df2635fd94f1298cd39e4696fc936ee30c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] \"Bouwheer\" is the client/principal commissioning the works, not necessarily the building owner; for construction companies the contractor/client distinction matters.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Translate as \"client (bouwheer)\".",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Actor is now \"Client (bouwheer) of the industrial building\".",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 6 applies only to industrial buildings to be erected and extensions of existing buildings for which the building application was filed from 15 August 2009 (annex 6 point 1.2.1; art. 1 RD 7 July 1994 excludes existing buildings), and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, certain non-industrial parts above 100 m2 per compartment and the premises of point 0.2.1(3) of annexes 2-4/1. The record states no condition at all, so its title and actor suggest the rule applies to every industrial building, including those with a pre-15 August 2009 application or excluded by 1.2.2; the generic limitation does not cure this.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add conditions citing annex 6 point 1.2.1 (new industrial building or extension, building application filed on or after 15 August 2009) and exceptions citing point 1.2.2 (excluded buildings and parts), with evidence quotes from p-0c0fb7880965a83132f48876 and p-fcc659e703cd72986f0939b7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The second sentence is a legal presumption that applies when the bouwheer has not classified the building (class C, not solely storage); it is not an action of the building owner. 'Bouwheer' is the client/principal of the works rather than the owner as such.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Phrase the action as the bouwheer's classification and move the class C presumption to a separate condition/consequence ('if no classification is made'); translate bouwheer as client (principal).",
+          "resolutionNote": "Action states the client's determination; the class C presumption is phrased as the legal default when no determination is made; bouwheer translated as client.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] Bouwheer denotes the commissioning client/project owner, not necessarily the legal owner of the finished building. The fallback class C and non-exclusive-storage presumption apply in the absence of determination, not an unrestricted design choice; compartment-specific determination is allowed.",
+          "proposedCorrection": "Correct actor to commissioning building client (bouwheer); structure the default and compartment option as separate conditional branches.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor corrected to the client (bouwheer); default class C stated as applying only absent a determination; per-compartment determination added as a condition (point 2, e3).",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-fcc659e703cd72986f0939b7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal Decree of 20 May 2022 amending the Royal Decree of 7 July 1994 (its own entry-into-force and transitional articles; only the consolidated wording is archived)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: annex 6 scope and exclusions added; reviewer MINOR/MAJOR points applied."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+      "inputSha256": "16ef343d47ec467640b9b006d9667529aacd969417493bfb6c4f73ad6b0a8352",
+      "outputSha256": "bb58c2d4d9cd84a6431994e0ee5dd832dd334987438f8c36f119a12cbffde594",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor text names the object (building with a general automatic extinguishing system), not a duty-holder; the text is passive and names none. The trigger belongs in conditions and timing intervals in timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Set actor to \"duty-holder not stated\", move the general automatic extinguishing installation to conditions and the commissioning/annual/six-monthly intervals to timing.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor marked as not stated; extinguishing installation moved to conditions; intervals to timing.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 6 applies only to industrial buildings to be erected and extensions of existing buildings for which the building application was filed from 15 August 2009 (annex 6 point 1.2.1; art. 1 RD 7 July 1994 excludes existing buildings), and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, certain non-industrial parts above 100 m2 per compartment and the premises of point 0.2.1(3) of annexes 2-4/1. The record states no condition at all, so its title and actor suggest the rule applies to every industrial building, including those with a pre-15 August 2009 application or excluded by 1.2.2; the generic limitation does not cure this.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add conditions citing annex 6 point 1.2.1 (new industrial building or extension, building application filed on or after 15 August 2009) and exceptions citing point 1.2.2 (excluded buildings and parts), with evidence quotes from p-0c0fb7880965a83132f48876 and p-fcc659e703cd72986f0939b7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] The actor is an object (the building or compartment with a general automatic extinguishing installation); the text is passive and names no duty-holder. The kind is 'deadline' while timing is empty; the intervals (commissioning, then yearly, six-monthly for sprinklers) belong in timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the duty-holder is not named in the text, put the installation as condition, and move the inspection intervals to timing.",
+          "resolutionNote": "Same as a/f2; kind deadline now has timing.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] The quoted inspection intervals are correct (commissioning, annual generally, six-monthly for sprinklers) but the 1990 accreditation-law reference is stale as a current legal basis. Law of 28 February 2013 introducing the Code of Economic Law, arts 5 and 7, repealed the relevant 1990 provisions and deems references to be to equivalent Code provisions, effective 12 December 2013. See https://refli.be/fr/lex/2013011134 and official BELAC legal framework https://economie.fgov.be/fr/publications/serie-belac-0-xx-documents.",
+          "proposedCorrection": "Acquire authentic amending law and relevant current Book VIII Title 2 evidence; preserve the literal decree reference with current legal basis explicitly linked. Structure commissioning, annual or six-month intervals and the general automatic installation trigger; do not treat general maintenance as substitute inspection.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "BOUNDED",
+          "missingSource": "Authentic Law of 28 February 2013 introducing the Code of Economic Law arts 5,7 and current equivalent Book VIII accreditation provisions",
+          "resolutionNote": "The decree's reference to the Act of 20 July 1990 is kept as written. A limitation now says accreditation is organised in Code of Economic Law Book VIII title 2 (art. VIII.30) and that the repealing/redirecting provisions of the Act of 28 February 2013 are not archived, so the current basis stays unverified; point 5.1 maintenance is said not to replace the inspection. Intervals and trigger structured.",
+          "resolutionEvidence": ["e1", "p-534366025901de4129eb0ccd", "p-efd087a1f1a0964f0c0a6872"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal Decree of 20 May 2022 amending the Royal Decree of 7 July 1994 (its own entry-into-force and transitional articles; only the consolidated wording is archived)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: annex 6 scope and exclusions added; reviewer MINOR/MAJOR points applied."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+      "inputSha256": "8152021d6145a28f89c01aebd4ebcf8fb11a48bfbb369b2091dd37cdaa16d5fb",
+      "outputSha256": "ff857262d93959744d8a1bd9c3892b26ce8dc222be2d87cff7e9d61584daa14d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Point 5.5 is passive and names no duty-holder; \"fire safety operator\" is inferred.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use \"duty-holder not stated (industrial building)\".",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now \"Duty-holder not stated in point 5.5 (passive wording)\".",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 6 applies only to industrial buildings to be erected and extensions of existing buildings for which the building application was filed from 15 August 2009 (annex 6 point 1.2.1; art. 1 RD 7 July 1994 excludes existing buildings), and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, certain non-industrial parts above 100 m2 per compartment and the premises of point 0.2.1(3) of annexes 2-4/1. The record states no condition at all, so its title and actor suggest the rule applies to every industrial building, including those with a pre-15 August 2009 application or excluded by 1.2.2; the generic limitation does not cure this.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add conditions citing annex 6 point 1.2.1 (new industrial building or extension, building application filed on or after 15 August 2009) and exceptions citing point 1.2.2 (excluded buildings and parts), with evidence quotes from p-0c0fb7880965a83132f48876 and p-fcc659e703cd72986f0939b7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] 'Industrial building fire safety operator' is not in the text; point 5.5 is passive and names no duty-holder.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say the duty-holder is not stated in point 5.5.",
+          "resolutionNote": "Same as a/f2.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] The reporting and monitoring requirements are supported; the current paraphrase drops the explicitly allowed combination of on-site and remote supervision, and does not mention that fire brigade must be able to contact a responsible person on arrival (separate obligation in 5.5). Point 5.2 also provides a manual detector alternative for class A buildings up to 2000 m².",
+          "proposedCorrection": "Explicitly permit local, remote or combined competent-person supervision of the signals that exist under applicable system requirements. Link or separately cover contact-on-arrival obligation after deduplication; do not infer mandatory automatic suppression from supervision rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action keeps local, remote or combined supervision; a condition limits it to the installations present and notes the point 5.2 manual call-point alternative for class A up to 2 000 m2 (e2) and that 5.5 does not require suppression. The separate contact-on-arrival sentence is named in a limitation as not covered (no record exists; creating one is outside this claim).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-ba7d4ae9cd7edc03748bf8ee",
+            "p-35038b3a021f7d4a09a86547"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal Decree of 20 May 2022 amending the Royal Decree of 7 July 1994 (its own entry-into-force and transitional articles; only the consolidated wording is archived)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: annex 6 scope and exclusions added; reviewer MINOR/MAJOR points applied."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+      "inputSha256": "6510b180221fec6917926f36f392bc32ef672816a18167fe50a1012279fb56d3",
+      "outputSha256": "9bf360936ebba3baf1ed61775c17dab263bb2c6b483a7c417372cc295b12148e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The minimum separation comes from table 4 (image not archived) and is halved for sprinklered facades under point 6.4; the boundary distance is half of that applicable minimum. Actor \"designer\" is inferred.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reference table 4 as unread and link the point 6.4 record; mark duty-holder as not stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitations now say table 4 is image-only and point 6.4 halves the minimum (link to successor lk-3a9b329e); duty-holder marked as not stated.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 6 applies only to industrial buildings to be erected and extensions of existing buildings for which the building application was filed from 15 August 2009 (annex 6 point 1.2.1; art. 1 RD 7 July 1994 excludes existing buildings), and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, certain non-industrial parts above 100 m2 per compartment and the premises of point 0.2.1(3) of annexes 2-4/1. The record states no condition at all, so its title and actor suggest the rule applies to every industrial building, including those with a pre-15 August 2009 application or excluded by 1.2.2; the generic limitation does not cure this.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add conditions citing annex 6 point 1.2.1 (new industrial building or extension, building application filed on or after 15 August 2009) and exceptions citing point 1.2.2 (excluded buildings and parts), with evidence quotes from p-0c0fb7880965a83132f48876 and p-fcc659e703cd72986f0939b7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The minimum separation that is halved for the boundary distance comes from table 4 (image not archived) and is itself halved for sprinklered facades under point 6.4 (record lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e); the record mentions neither.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note in limitations that table 4 is not archived and that point 6.4 reduces the minimum separation.",
+          "resolutionNote": "Same as a/f2.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) added as a condition and the point 1.2.2 exclusions as an exception, quoted from the cited passages, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; the unarchived annex 1 definition and the amending decrees' transitional rules are stated as unknown.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] The half-distance inclusive boundary is accurate but point 6.2 must be read with the radiation performance criterion and Table 4 deemed-compliance method in 6.1, the sprinkler provision in 6.4 and separate common-wall rule in 6.5. The authentic Table 4 image is absent from the archive extraction.",
+          "proposedCorrection": "Encode the neighbouring-plot trigger and at-least-half relationship, verify Table 4 and its relationship to the performance criterion and sprinkler relief; do not invent absolute metres.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition ties 6.2 to the 15 kW/m2 criterion and table 4 method of 6.1 (e2, e3); quantities state the at-least-half relation and that no metres follow; 6.4 and 6.5 named in limitations.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-319a66ef291578190b0e6c61"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal Decree of 20 May 2022 amending the Royal Decree of 7 July 1994 (its own entry-into-force and transitional articles; only the consolidated wording is archived)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: annex 6 scope and exclusions added; reviewer MINOR/MAJOR points applied."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e",
+      "inputSha256": "90267f7fdf69a126086a4da0e23d2e8e007eaf041a27ec52f4b35420c818a9a5",
+      "outputSha256": "4e5557e5b15ddaf0357c26f324690175152582f130eaedf87053526e0b3b9d63",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Two independently amendable rules with different triggers are combined: (1) the table 4 minimum separation is halved for facades of sprinkler-equipped buildings (one building, sprinkler only); (2) no minimum separation is required where the buildings are on the same plot and both have an automatic extinguishing installation (any type).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into two records, each with its own trigger, and link each as EXCEPTION_TO the table 4 separation rule (point 6.1) and, for (1), the boundary rule of point 6.2.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3a9b329e-89d8-4778-afec-8e8347b726ce (sprinklered facade halving) and lk-6805c1ec-ee05-485e-99ec-9a0563780cb9 (same plot, both with automatic extinguishing). No record of point 6.1 exists, so no EXCEPTION_TO edge could be set; said in limitations.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor now has the annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) as a condition and the point 1.2.2 exclusions as an exception, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; unknown annex 1 definition stated.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 6 applies only to industrial buildings to be erected and extensions of existing buildings for which the building application was filed from 15 August 2009 (annex 6 point 1.2.1; art. 1 RD 7 July 1994 excludes existing buildings), and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, certain non-industrial parts above 100 m2 per compartment and the premises of point 0.2.1(3) of annexes 2-4/1. The record states no condition at all, so its title and actor suggest the rule applies to every industrial building, including those with a pre-15 August 2009 application or excluded by 1.2.2; the generic limitation does not cure this.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add conditions citing annex 6 point 1.2.1 (new industrial building or extension, building application filed on or after 15 August 2009) and exceptions citing point 1.2.2 (excluded buildings and parts), with evidence quotes from p-0c0fb7880965a83132f48876 and p-fcc659e703cd72986f0939b7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor now has the annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) as a condition and the point 1.2.2 exclusions as an exception, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; unknown annex 1 definition stated.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Point 6.4 holds two reliefs with different triggers (sprinkler on the facade halves the table 4 distance; same plot and both buildings with an automatic extinguishing installation removes the minimum). They could be separate records; the record also has no EXCEPTION_TO edge to the table 4 separation rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Consider splitting into two exception records and link them to the separation rule of point 6.1.",
+          "resolutionNote": "Split as in a/f1.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor now has the annex 6 scope (point 1.2.1, art. 1: new industrial buildings and extensions, application from 15 August 2009) as a condition and the point 1.2.2 exclusions as an exception, with DEPENDS_ON lk-b92c750e-51e4-4a87-b6ca-0e319a720010; unknown annex 1 definition stated.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] Point 6.4 has two distinct relief clauses: halving Table 4 distance for sprinkler-equipped facades and the additional same-plot/both automatic extinguishing condition for no minimum distance. The latter must not be extrapolated to adjacent plots or interpreted as removing independent common-wall or other fire requirements. Authentic Table 4 is not reproduced in archive.",
+          "proposedCorrection": "Represent separate conditional clauses and retain the statutory 'in addition' relationship; verify interpretation against complete source and link the Table 4 and 6.1–6.5 context. No broad exemption from fire separation requirements.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into two successors; the second keeps the \"bovendien\" link and states the reading open, confines itself to the same plot and says it does not remove point 6.5 or other requirements; table 4 image-only stated.",
+          "resolutionEvidence": ["e1", "e2", "p-319a66ef291578190b0e6c61"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal Decree of 20 May 2022 amending the Royal Decree of 7 July 1994 (its own entry-into-force and transitional articles; only the consolidated wording is archived)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)"
+      ],
+      "successorIds": [
+        "lk-3a9b329e-89d8-4778-afec-8e8347b726ce",
+        "lk-6805c1ec-ee05-485e-99ec-9a0563780cb9"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-3a9b329e-89d8-4778-afec-8e8347b726ce, lk-6805c1ec-ee05-485e-99ec-9a0563780cb9 (successor digests: lk-3a9b329e-89d8-4778-afec-8e8347b726ce 1ddcdafd3a2ce10b5d5a9ea8803d35e4d0f9f6b66cfbbe131b4556948e800e92, lk-6805c1ec-ee05-485e-99ec-9a0563780cb9 b51e969766ca281c92796e5e18e5a582d4234c5ecb4931a6c3fe1792cb581fd0)."
+    },
+    {
+      "propositionId": "lk-1bcf66ef-c71f-4fa9-8a18-e949c67e63a6",
+      "inputSha256": "9cf20c58ae4c9745d07c0a952ef149e902e84ecf42b36575f811df831048252f",
+      "outputSha256": "4b7d57a8b2c2a9ef1ee6947d92908458a094e68e4d93b74bda0c1c57e7c27581",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The industrial-building maximum substrate thickness of 10 cm (point 5.3, fourth paragraph) has a different trigger (industrial building) and is not subject to the BROOF (t1) alternative that covers the first two paragraphs; it is an independently amendable rule combined with the 3 cm minimum and 20% organic limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split the industrial 10 cm maximum into its own record; keep the 3 cm minimum and 20% organic limit with the BROOF (t1) CEN/TS 1187 alternative as exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-c8e81afb-a02a-4aed-ba8d-9f7eec77a488 (3 cm minimum, 20% organic limit, BROOF (t1) alternative as exception) and lk-7af48f70-ab98-4e18-a9ea-4622baec4845 (industrial 10 cm maximum, stated not to be lifted by the alternative).",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Annex 5/1 point 8.1 and annex 6 point 6.6 only lift the BROOF (t1) roof-covering requirement for green roofs that meet annex 7 point 5; point 5 sets the conditions of that relief rather than a free-standing duty for every green roof. The limitation says so, but kind 'obligation' and the action wording read as an unconditional duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the condition that the rule applies to a green roof relying on the BROOF (t1) relief of annex 5/1 point 8.1 or annex 6 point 6.6, or move the nuance from limitations into conditions.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Both successors state as a condition that chapter 5 is the condition of the BROOF (t1) relief in annex 5/1 point 8.1 / annex 6 point 6.6, not a stand-alone duty, quoting the relief sentences.",
+          "resolutionEvidence": ["e1", "p-4a78e8f2a68352b36815597f", "p-319a66ef291578190b0e6c61"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The industrial-building maximum of 10 cm is an independently amendable rule with a narrower scope than the general substrate minimum and organic limit; the record keeps it correctly but combined.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Optionally split the industrial 10 cm maximum into its own record.",
+          "resolutionNote": "Split as in a/f1.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 1 (terminology) of the Royal Decree of 7 July 1994: not included in the archived consolidated text (image, B.St. 26-04-1995 and later replacements)",
+        "Royal Decree of 20 May 2022 amending the Royal Decree of 7 July 1994 (its own entry-into-force and transitional articles; only the consolidated wording is archived)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced; 'grens van de omliggende vegetatie' and he calculation)",
+        "fire-safety-royal-decree-1994 annex 7 plate 7.6 Groendaken (image not reproduced, B.St. 23-06-2022)",
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image only, B.St. 23-06-2022; scope of annex 5/1)"
+      ],
+      "successorIds": [
+        "lk-c8e81afb-a02a-4aed-ba8d-9f7eec77a488",
+        "lk-7af48f70-ab98-4e18-a9ea-4622baec4845"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-c8e81afb-a02a-4aed-ba8d-9f7eec77a488, lk-7af48f70-ab98-4e18-a9ea-4622baec4845 (successor digests: lk-c8e81afb-a02a-4aed-ba8d-9f7eec77a488 419f4724c1525650504273663714e7367686c2cdbe7ff1b77568a0a09919c904, lk-7af48f70-ab98-4e18-a9ea-4622baec4845 6a96dad18235a7b8eb44c34e5f190ec88fef0dd75000637c9ff84005fe3093b2)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w11/stage-imp/run-lr5-opus-w11-afbb-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

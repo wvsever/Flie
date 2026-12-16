@@ -74,6 +74,55 @@
     "provenance": {
       "const": "INDEPENDENT_SEMANTIC"
     },
+    "findingResolutions": {
+      "description": "Explicit independent final-review mappings for same-proposition substantive corrections. The containing assessment binds the final review and evidence.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "originResultReference",
+          "originResultSha256",
+          "originFindingId",
+          "improvementResultReference",
+          "improvementResultSha256",
+          "improvementFindingId",
+          "finalFindingId"
+        ],
+        "properties": {
+          "originResultReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "originResultSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "originFindingId": {
+            "type": "string",
+            "pattern": "^f[1-9][0-9]*$"
+          },
+          "improvementResultReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "improvementResultSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "improvementFindingId": {
+            "type": "string",
+            "pattern": "^f[1-9][0-9]*$"
+          },
+          "finalFindingId": {
+            "type": "string",
+            "pattern": "^f[1-9][0-9]*$"
+          }
+        }
+      }
+    },
     "dimensions": {
       "type": "object",
       "additionalProperties": false,

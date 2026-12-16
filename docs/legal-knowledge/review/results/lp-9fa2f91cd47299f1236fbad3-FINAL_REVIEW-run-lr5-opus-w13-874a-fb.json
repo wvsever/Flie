@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9fa2f91cd47299f1236fbad3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-874a-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610",
+  "startedAt": "2026-12-16T08:50:23Z",
+  "completedAt": "2026-12-16T08:51:57Z",
+  "assigned": [
+    "lk-14e15a24-80f2-46ad-8d37-bff91e133bfd",
+    "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3",
+    "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+    "lk-58d808ed-ff63-462d-a0fd-f22b479706be",
+    "lk-6d54e53b-c7bf-4d7b-80a9-933101317647",
+    "lk-954eea35-8731-4c13-9971-9549ea222c8f",
+    "lk-eee8de63-8b81-4e96-b771-ed0637bd804f",
+    "lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-14e15a24-80f2-46ad-8d37-bff91e133bfd",
+      "inputSha256": "6aa22f3ae0256754d5fadb5efda752f94c87e26ee466c82fa2fff0abfb0b3ecb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record joins three derogations with two actors and different triggers: § 2 (physician, unusual interim result), § 3 (physician, specific situations) and § 4 (medical social inspector, who may also adapt the content and timing of complementary acts, not only the frequency). They share one effect for Flie (a higher frequency than annex I.4-5 set by a third party), so the compound does not mislead, but a later edit could split § 4 off.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e7"],
+          "proposedCorrection": "Optionally split § 4 (inspector) from §§ 2-3 (physician), or keep and state in the title that the exception is a disjunction of three independent triggers.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feeb96f57e1fc807057b47d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983": "91d5d7750a94587a0545e83df6a50e40853c581a3365d1335183ce96be1aa8b9"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6aa22f3ae0256754d5fadb5efda752f94c87e26ee466c82fa2fff0abfb0b3ecb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I/VI/VII/VIII of the Code on well-being at work apply to every employer with workers, including Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. I.4-32 §§ 2-4 read in full (version of KB 14 May 2019, no later marker); quotes, triggers, motivation duty and inspector power match. Dependency digest recomputed with proposition_digest and matches."
+    },
+    {
+      "propositionId": "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3",
+      "inputSha256": "e2f79f7ba3b4bd1e34af19010700651958a049882ef782e4b875b335e1e9839d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d10af1365064075f10b739fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-076db34b10e8c097ef805278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f32f9af6e007a9277d34506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daaf80c2ad935e4bc24e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-125b8221103a463db0ed2b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb446d9983ddbdc858c89cf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e2f79f7ba3b4bd1e34af19010700651958a049882ef782e4b875b335e1e9839d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I/VI/VII/VIII of the Code on well-being at work apply to every employer with workers, including Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. VI.1-37, VI.1-38, VI.1-14 and VI.1-1 read; chapter IX heading confirmed before VI.1-37; biomonitoring sentence KB 16 Nov 2023 in force 14 Dec 2023. Tension between VI.1-14 and binding BLV surveillance is honestly left open in limitations. Minor gaps not raised: VI.1-14 second paragraph (Committee contest procedure) and VI.1-2 ionising-radiation carve-out."
+    },
+    {
+      "propositionId": "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+      "inputSha256": "b6223de1926bc4ad2175a903f6270646098af6024bcbc72a9c461b173610957a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89e860f50072edaff5d037cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-836a02cbd6f57e985bee5f73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72c493d192676a8f37e35596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de461527ff030cc0d5f9a92b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6223de1926bc4ad2175a903f6270646098af6024bcbc72a9c461b173610957a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I/VI/VII/VIII of the Code on well-being at work apply to every employer with workers, including Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. VIII.1-6 (inserted KB 19 March 2024, in force 25 May 2024) and art. I.4-1 § 2, 3° b) read; trigger correctly narrowed to an activity with a well-defined risk shown by the risk analysis. The limitation's reference to force on 8 December 2026 is a stale date but harmless."
+    },
+    {
+      "propositionId": "lk-58d808ed-ff63-462d-a0fd-f22b479706be",
+      "inputSha256": "79a92accd31d6eb8ccae75c6a99aa4a08bbb8646dab003fec61cc98bef964bca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-777fb6514578df9cc50e45a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "79a92accd31d6eb8ccae75c6a99aa4a08bbb8646dab003fec61cc98bef964bca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The wage protection act chapter VI/1 section 2 applies to principals, main and intermediate contractors in Belgian construction subcontracting chains.",
+        "blind": true
+      },
+      "notes": "Art. 35/11 §§ 1-2 read in full (inserted by Act of 11 Feb 2013, no later marker); both paragraphs, knowledge trigger, art. 49/2 proof and the private-purpose exclusion are correct; art. 35/8 replaced by Act of 15 May 2024 (in force 1 July 2025). Dependency digest recomputed and matches."
+    },
+    {
+      "propositionId": "lk-6d54e53b-c7bf-4d7b-80a9-933101317647",
+      "inputSha256": "c16543f4ede15e53050fc9a782f1a2294e87cef9449c356ee1dc7e7aef9c6930",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c10238ebbe50b3d77a2d592c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-859d69ca649acc50257abb0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c16543f4ede15e53050fc9a782f1a2294e87cef9449c356ee1dc7e7aef9c6930",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I/VI/VII/VIII of the Code on well-being at work apply to every employer with workers, including Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-68 read; the paraphrase of art. VII.1-59 (ask about recent vaccinations, check contra-indications) was checked against its archived text and is correct. Atomic."
+    },
+    {
+      "propositionId": "lk-954eea35-8731-4c13-9971-9549ea222c8f",
+      "inputSha256": "c57cdb017a4ad3921e75047af7a8f2106b8e74da2ca6a5d7274e030e8b91339f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f132e517411d13cc3f2d94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109": "ba84b50055ce251ffe0bcee2da8f0667a2ba8351695826c7010b798b96c7635c",
+        "lk-6d54e53b-c7bf-4d7b-80a9-933101317647": "c16543f4ede15e53050fc9a782f1a2294e87cef9449c356ee1dc7e7aef9c6930"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c57cdb017a4ad3921e75047af7a8f2106b8e74da2ca6a5d7274e030e8b91339f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I/VI/VII/VIII of the Code on well-being at work apply to every employer with workers, including Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-64 definitions read; quantities (0.5 ml, three injections, 4-8 weeks, 6-12 months) match. Annex VII.1-6 unextracted is stated as a limitation. DEFINES digests recomputed and match."
+    },
+    {
+      "propositionId": "lk-eee8de63-8b81-4e96-b771-ed0637bd804f",
+      "inputSha256": "1c474f727929c8db95e05e172902b0a8d1c6c6cb7f3996dc9ac7deee7766676b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c474f727929c8db95e05e172902b0a8d1c6c6cb7f3996dc9ac7deee7766676b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The wage protection act chapter VI/1 section 2 applies to principals, main and intermediate contractors in Belgian construction subcontracting chains.",
+        "blind": true
+      },
+      "notes": "Art. 35/10 read in full; actors (main and intermediate contractor), indirect subcontractor, knowledge trigger and work for their benefit match; no written-declaration defence correctly noted. Dependency digest recomputed and matches."
+    },
+    {
+      "propositionId": "lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021",
+      "inputSha256": "bea5399a2054d346ec6ca4c80b09ca4f5201908115396ff2afc9c737bb5db6c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0d50b379299f39c100bd49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bea5399a2054d346ec6ca4c80b09ca4f5201908115396ff2afc9c737bb5db6c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I/VI/VII/VIII of the Code on well-being at work apply to every employer with workers, including Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. I.4-32 § 6 read; annual minimum, recipients (employer and Committee) and purpose correct; art. I.2-12, 5° cross-reference checked. Atomic."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

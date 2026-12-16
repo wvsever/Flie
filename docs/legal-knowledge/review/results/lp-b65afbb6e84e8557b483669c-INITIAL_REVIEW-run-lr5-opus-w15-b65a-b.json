@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b65afbb6e84e8557b483669c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-b65a-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:01Z",
+  "completedAt": "2026-12-16T12:44:53Z",
+  "assigned": [
+    "lk-19e0c468-dcb6-470a-b8be-14d3439adbb9",
+    "lk-1a67ff0f-5842-46ae-bf2f-b5cf120eb35d",
+    "lk-2471318e-6ffd-4836-861b-96b46d9623fe",
+    "lk-59d3fab5-c421-4b53-918b-526ed345cbde",
+    "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+    "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a",
+    "lk-6ec62b8b-e485-48d7-a67c-381f7213c1a6",
+    "lk-738beed9-6f69-4973-aead-9f81d02d25f7",
+    "lk-73ea291b-f7e4-450e-b882-361e03090dac",
+    "lk-82be730d-22cb-4c07-b5a9-6385be482921"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19e0c468-dcb6-470a-b8be-14d3439adbb9",
+      "inputSha256": "2251cb94704d43d82a271d0857ccad6975bb53e634e3725afa94a9529b88ba8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The E21 guidance item (sickness on the first actual unemployment day; the communication stays valid) is an application note, not a condition of arts. 60-61. It is labelled as guidance, so it is not stated as law, but it sits in conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move the E21 note to limitations, or keep it as a guidance-labelled note outside conditions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-772b2db919a59c4b4cee8531",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e871a165442cec9e64a0c2e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a7bd96d43fa2dc0e29d245f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2251cb94704d43d82a271d0857ccad6975bb53e634e3725afa94a9529b88ba8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 60-61 of the unemployment royal decree apply to any worker of a Belgian construction company placed on temporary unemployment while sick or injured.",
+        "blind": true
+      },
+      "notes": "Checked arts. 60, 61 and 62 in the Justel text updated to 14 October 2026; the only amendment to art. 61 is the 2020 PC 327 paragraph, which is disclosed in limitations. The exceptions in § 1 and § 2 are read correctly."
+    },
+    {
+      "propositionId": "lk-1a67ff0f-5842-46ae-bf2f-b5cf120eb35d",
+      "inputSha256": "d020d5fa801ed5aa4a06657a194e23d797e0717bf5a6f00a78f26bb74bdc1d99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b4dfec57fb3c5c213d79549f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-654955dfe10af3439cd8e01c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d020d5fa801ed5aa4a06657a194e23d797e0717bf5a6f00a78f26bb74bdc1d99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 144 governs the RVA procedure when a construction worker's temporary-unemployment suspension is found invalid.",
+        "blind": true
+      },
+      "notes": "Art. 144 § 2, 1° and 3°, the recovery paragraph, the exception 2° and the 10-day written defence match the text. The 2026 amendments (footnote 7) do not touch these points."
+    },
+    {
+      "propositionId": "lk-2471318e-6ffd-4836-861b-96b46d9623fe",
+      "inputSha256": "b46807e9ef821c4d65f9578f8fff43a5d43f54ab7c5d4d722f82abbc3f8d7d5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 54 opens with 'without prejudice to arts. 51 to 53bis'. Those sanctions for voluntary job loss can still apply on their own terms; the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that art. 54 applies without prejudice to arts. 51-53bis.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e04fae496b27b975192dd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b46807e9ef821c4d65f9578f8fff43a5d43f54ab7c5d4d722f82abbc3f8d7d5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 54 applies to a worker newly hired by a construction company who is placed on temporary unemployment within four weeks.",
+        "blind": true
+      },
+      "notes": "The wording in force since 19 February 2018 is unchanged in the text updated to 14 October 2026."
+    },
+    {
+      "propositionId": "lk-59d3fab5-c421-4b53-918b-526ed345cbde",
+      "inputSha256": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 109 deduction for activity on Sundays and inactive days can be amended on its own and is a separate consequence from the art. 106 count. Keeping it here as a modifier is acceptable for a calculation record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Optionally split art. 109 into its own record with a link to this one.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54a7c7031e0632d9a94024d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73df3713619ef354e1a36938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-942c282d94827f2a223fb786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77552b50fdb7796780024d7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2313fb39aa34f75e83eff1de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe5910d068de22fade52489a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec09eca6d69bc61f6eb297a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5fe6eb4244821b0ae9f4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f96cd616974b411b96d092",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The (P x 6)/Q formula and the full-day rule determine the benefit days of full-time construction workers on temporary unemployment.",
+        "blind": true
+      },
+      "notes": "Arts. 99, 106, 107, 109, 74 § 1 and 28 § 3 were checked, including the repeal of art. 28 § 3, 3° from 1 March 2026. The rounding bands are correct. The RVA guidance is labelled and supports the text without replacing it. Q = S = 40 is correctly bounded as an RVA example."
+    },
+    {
+      "propositionId": "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+      "inputSha256": "df19a42c67dacfb36e465c063d1d8e6d4f3028ef7685cf4ab2fdbda855dcbdae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 18 § 4 of the ministerial decree, which disregards cost reimbursements for activities for a private person or amateur sport, and the art. 45bis volunteer regime are not mentioned. The record says 'such as' and empty arrays are not exhaustive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Note art. 18 § 4 of the ministerial decree and art. 45bis as related derogations not detailed here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3307f104f5ebc0f2e7d7b0b5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df19a42c67dacfb36e465c063d1d8e6d4f3028ef7685cf4ab2fdbda855dcbdae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 44-45 decide whether attendance on a declared temporary-unemployment day is work that bars benefits for a construction worker.",
+        "blind": true
+      },
+      "notes": "Art. 44, art. 45 (definitions, presumption, list of non-work) and art. 18 §§ 1-2 of the ministerial decree are quoted correctly. The self-employment preparation derogation is disclosed as not recorded."
+    },
+    {
+      "propositionId": "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a",
+      "inputSha256": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 92 § 5 of the ministerial decree lets the payment institution extend the filing term by one month by notifying the worker's identity and the claim date within the term. The extension is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add the one-month extension of art. 92 § 5 to the timing.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record combines the occasions of art. 133, the card validity of art. 148, 2° and the filing deadlines of ministerial-decree art. 92. Each can be amended on its own; a separate deadline record (lk-5c3def68) already exists.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e11"],
+          "proposedCorrection": "Consider keeping only the occasions here and linking the deadline and card-validity records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022027babebce3263ebc4ae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e9ff955806ecdf336802a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329d1fba27b19a8ac985b972",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 133 § 1, 4° and art. 92 § 2 of the ministerial decree set when and by when construction workers on temporary unemployment need a benefit dossier.",
+        "blind": true
+      },
+      "notes": "Footnote 11 (royal decree of 20 June 2024, in force 26 June 2024) and the matching ministerial-decree footnote 3 confirm the ex officio filing for b) and d) and the three-year term. The title's 'must file' is qualified by the recorded exception for ex officio filing."
+    },
+    {
+      "propositionId": "lk-6ec62b8b-e485-48d7-a67c-381f7213c1a6",
+      "inputSha256": "0ce8ac2103916bbacecdaf978a49cbd6f1a8e7144e354647e16b9e224eb02e54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title ties the 4-26-week base sanction to working for an employer during notified temporary unemployment. The base sanction applies to any breach of art. 71, first paragraph, 3°/4° (or 71ter § 2), or of 5° during an activity. Working during a notified suspension in bad faith is one of the aggravated 27-52-week cases. The body states this correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Retitle: 'exclusion of 4 to 26 weeks for breach of control-card duties; 27 to 52 weeks where the worker also, among other cases, works for an employer during a notified suspension in bad faith'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e37d2cc2907ebd3f76f44b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c080ddadf45495fa2db3c1dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ce8ac2103916bbacecdaf978a49cbd6f1a8e7144e354647e16b9e224eb02e54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 154 sanctions construction workers who work during notified temporary unemployment without control-card entries.",
+        "blind": true
+      },
+      "notes": "Text checked in the version updated to 14 October 2026, including the 2025 change to the 71ter exception and the 2026 reference to arts. 30 and 33. The E21 guidance is labelled as guidance."
+    },
+    {
+      "propositionId": "lk-738beed9-6f69-4973-aead-9f81d02d25f7",
+      "inputSha256": "8bef4d4e37439b589d016bc6c4fc17c5433264132aedcfd636fac40e5926e511",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor names 'his employer', but art. 71ter § 4 imposes nothing on the employer; the employer's register entry matters only as the exemption that is excluded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Make the actor the temporarily unemployed worker alone.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-147cecd417acee435f0b4966",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8bef4d4e37439b589d016bc6c4fc17c5433264132aedcfd636fac40e5926e511",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 71ter § 4 makes the electronic control card mandatory for construction workers on temporary unemployment, without the personnel-register exemption.",
+        "blind": true
+      },
+      "notes": "§ 4, second paragraph, excludes § 2, second paragraph, so the reading is correct. It is in force from 1 January 2025 (royal decree of 9 July 2024). Art. 71, fifth paragraph (PC 124 workers always bound) is consistent with it."
+    },
+    {
+      "propositionId": "lk-73ea291b-f7e4-450e-b882-361e03090dac",
+      "inputSha256": "60bb51fcae9a09c56fd38ba0c9596f9a616926a01998ac2ac56e246cfb9cc2af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 27, 1°, c) (an arts worker under chapter XII without an employment contract is fully unemployed) is left out of the 'fully unemployed' definition. This is not relevant to construction, but the definition is incomplete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 1°, c), or say that the arts-worker limb is left out.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3738a8682aa7dff2c3f2e25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7eaf4da05e9ae92efb99919",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "60bb51fcae9a09c56fd38ba0c9596f9a616926a01998ac2ac56e246cfb9cc2af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 27 definition separates temporary unemployment, where the contract continues, from full unemployment; this applies to construction workers.",
+        "blind": true
+      },
+      "notes": "Art. 27, 1° a)-b) and 2° a)-c) match the text updated to 14 October 2026."
+    },
+    {
+      "propositionId": "lk-82be730d-22cb-4c07-b5a9-6385be482921",
+      "inputSha256": "14fbeb6e17566ec0263789dcebac4090faab5eb77907ffeeb6db5d767ab29545",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The cited passage p-754a243ed6ab447205274a03 holds art. 46 § 2, second paragraph, right after the compensatory-rest rule the record quotes. Under it, the mobility allowance of a PC 124 construction worker is not wage for a day on which he cannot start work and has no right to wage under the implementing decrees of art. 27, second paragraph, of the Employment Contracts Act (bad weather). This is the only construction-specific rule in the article. Leaving it out of a construction-oriented wage definition may lead Flie to treat a mobility allowance paid on a bad-weather day as wage that bars benefits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add an exception quoting art. 46 § 2, second paragraph: the PC 124 mobility allowance is not considered wage for a day on which the worker cannot start work and has no right to wage under the implementing decrees of art. 27, second paragraph, of the Act of 3 July 1978.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The § 4 conversion omits the proportioning for part-time or interrupted-career cases and the rounding up of the remaining calendar days. The § 1 items 4°, 6° and 7° and the § 3 exclusions (mandates and guardianship income) are also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add 'rounded up to the next unit' and a limitation naming the omitted items.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 46 is a definition for art. 44 that the RVA applies to the unemployed worker; it imposes nothing on employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Make the actor the worker claiming unemployment benefits (and the RVA applying art. 44).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7957e4052cbcde3a8e9c21c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "14fbeb6e17566ec0263789dcebac4090faab5eb77907ffeeb6db5d767ab29545",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 46 decides which payments around temporary unemployment count as wage for a construction worker; it holds a PC 124-specific rule.",
+        "blind": true
+      },
+      "notes": "Art. 46 checked in the text updated to 14 October 2026; footnote 8 (2025 law) repealed only § 3, 4°. Quoted elements are correct; the construction-specific mobility-allowance rule is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

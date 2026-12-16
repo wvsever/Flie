@@ -409,10 +409,39 @@ def timestamp(value):
 def percentiles(values):
     """Nearest-rank quantiles; None rather than a fictitious zero for an empty sample."""
     if not values:
-        return {"samples": 0, "p50": None, "p95": None, "max": None}
+        return {"samples": 0, "min": None, "mean": None, "p50": None, "p90": None, "p95": None, "max": None}
     values = sorted(values)
-    return {"samples": len(values), "p50": round(values[(len(values) * 50 + 99) // 100 - 1], 2),
+    return {"samples": len(values), "min": round(values[0], 2), "mean": round(sum(values) / len(values), 2),
+            "p50": round(values[(len(values) * 50 + 99) // 100 - 1], 2),
+            "p90": round(values[(len(values) * 90 + 99) // 100 - 1], 2),
             "p95": round(values[(len(values) * 95 + 99) // 100 - 1], 2), "max": round(values[-1], 2)}
+
+
+def response_windows(log, answered, now, hours, statuses):
+    """Partition durable response IDs into adjacent (start, end] UTC windows.
+
+    Repeated response observations within the scan belong to their earliest observed commit;
+    Git commit time is not an independent legal outcome or proof of agent execution time.
+    """
+    boundary = now - hours * 3600
+    start = boundary - hours * 3600
+    observed = {}
+    duplicates = 0
+    for line in log.splitlines():
+        published, sep, subject = line.partition("\t")
+        words = subject.split()
+        if not (sep and published.isdigit() and start < int(published) <= now and len(words) == 3
+                and words[0] == "respond" and words[1] in answered and words[2] in statuses):
+            continue
+        candidate = (int(published), words[2])
+        if words[1] in observed:
+            duplicates += 1
+            observed[words[1]] = min(observed[words[1]], candidate)
+        else:
+            observed[words[1]] = candidate
+    current = {key: value for key, value in observed.items() if value[0] > boundary}
+    previous = {key: value for key, value in observed.items() if value[0] <= boundary}
+    return current, previous, duplicates
 
 
 def health_report(args, now=None):
@@ -446,17 +475,12 @@ def health_report(args, now=None):
                   key=lambda row: (-row["ageSeconds"], row["requestId"]))
     # The response branch is append-only. Every executor response commit has the subject
     # "respond <requestId> <status>". Count unique response IDs in the window from git metadata.
-    responses = {}
     since = now - args.hours * 3600
+    previous_start = since - args.hours * 3600
     statuses = {"OK", "INVALID", "NOT_FOUND", "CONFLICT", "STALE", "FAILED", "ERROR"}
-    if store.tip:
-        log = git("log", f"--since-as-filter=@{int(since)}", "--format=%ct%x09%s", store.tip)
-        for line in log.splitlines():
-            published, sep, subject = line.partition("\t")
-            words = subject.split()
-            if (sep and published.isdigit() and since <= int(published) <= now and len(words) == 3
-                    and words[0] == "respond" and words[1] in answered and words[2] in statuses):
-                responses.setdefault(words[1], (int(published), words[2]))
+    log = git("log", f"--since-as-filter=@{int(previous_start)}", "--format=%ct%x09%s", store.tip) if store.tip else ""
+    responses, previous, duplicate_observations = response_windows(log, answered, now, args.hours, statuses)
+    previous_outcomes = collections.Counter(status for _, status in previous.values())
     outcomes = collections.Counter(status for _, status in responses.values())
     durations, delays, queue_delays = [], [], []
     by_operation = collections.defaultdict(list)
@@ -498,7 +522,25 @@ def health_report(args, now=None):
             queue_delays.append(started - created)
         except (ValueError, TypeError, KeyError, AttributeError):
             unavailable += 1
-    return {"snapshotAt": datetime.datetime.fromtimestamp(now, datetime.timezone.utc).isoformat(),
+    def utc(epoch):
+        return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
+
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.1.0",
+            "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
+            "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
+                               "recentResponses": len(previous) if store.tip else None,
+                               "responsesPerHour": round(len(previous) / args.hours, 2) if store.tip else None,
+                               "responseStatuses": {status: previous_outcomes[status] for status in sorted(statuses)}
+                               if store.tip else None},
+            "responseCountDelta": len(responses) - len(previous) if store.tip else None,
+            "duplicateResponseObservationsInWindows": duplicate_observations,
+            "provenance": {"responseCommit": store.tip, "requestBranchCount": len(heads),
+                           "repositoryCommit": git("rev-parse", "HEAD").strip(),
+                           "timestampSource": "response Git committer timestamp", "nonAtomicSnapshot": True,
+                           "latencyTimestampSource": "executor timestamps and digest-bound agent createdAt",
+                           "coverage": "retained durable response history; request latency is a bounded current-window sample"},
+            "verifiedMaterialFindingClosure": {"count": None, "perHour": None,
+                                               "reason": "NOT_MEASURED_BY_EXECUTOR_REPORT"},
             "windowHours": args.hours, "requestBranches": len(heads), "currentRequestIds": len(occurrences),
             "currentAnsweredIds": len(set(occurrences) & answered), "currentUnansweredIds": len(unanswered),
             "duplicateRequestIds": sorted(key for key, count in occurrences.items() if count > 1),

@@ -1,0 +1,552 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-874f035665dd017c7ec71c0a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-874f-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6b963f0648b0bee510f7d5fe94d3ba97b39fbf66",
+  "startedAt": "2026-12-16T08:23:16Z",
+  "completedAt": "2026-12-16T08:33:00Z",
+  "assigned": [
+    "lk-000ce0a7-da59-44f1-bef6-44afa214abb7",
+    "lk-1d8c296b-7d98-4806-acca-83585eed0e1b",
+    "lk-4189f158-e208-4aa3-81af-86896a052397",
+    "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+    "lk-477899bb-41b7-42ab-90cd-a0314aaf5194",
+    "lk-5c2742c9-023d-49e8-8a2d-9e0c0ff8f2ac"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-000ce0a7-da59-44f1-bef6-44afa214abb7",
+      "inputSha256": "4dd87372fc43516598489cfdc424ea502e7ccd88133071809f46ddc9e43cde08",
+      "outputSha256": "ae564cfcc7bbc02cc7d8d17967647243a2bdc47b3094273724ef6d9050e66e93",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles at least three independently amendable rules with different actors and triggers: the frequency rule of art. I.4-32 § 1 (annex I.4-5, highest frequency for several risks), the physician's and the medical social inspector's powers to raise the frequency (§§ 3 and 4), the physician's own duty to report globally to the employer and the Committee at least once a year (§ 6) and the physician's proposal of individual and collective measures on the results of an assessment (art. I.4-33). The § 6 reporting duty and the art. I.4-33 measures are the physician's duties, not conditions of the employer's frequency obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e11", "e12"],
+          "proposedCorrection": "Split into: (a) frequency per annex I.4-5 and highest frequency for several risks (I.4-32 § 1); (b) physician/inspector may raise the frequency, motivated in a signed document (§§ 2-4); (c) physician's at least annual global report to employer and Committee (§ 6); (d) physician proposes individual and collective measures, collective measures notified to the Committee (I.4-33). Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. I.4-32 (p-0cdaf297960b780ba2c8398b) and art. I.4-33 (p-46c0052a3dd4d3e67ad3d1b2): split into four successors, each with the title 4 scope (art. I.4-1, § 1) and the 2019 amendment: lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983 (§ 1, annex I.4-5 frequency and highest frequency, DEPENDS_ON the annex record lk-c5c9cb77), lk-14e15a24-80f2-46ad-8d37-bff91e133bfd (§§ 2 to 4, higher frequency by the physician or the medical social inspector with the signed motivation, EXCEPTION_TO lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983), lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021 (§ 6, physician's at least annual global report) and lk-e8a0b04a-db53-4498-8c0e-ae7a842bba10 (art. I.4-33, proposals of measures, collective measures notified to the Committee). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "p-0cdaf297960b780ba2c8398b",
+            "p-46c0052a3dd4d3e67ad3d1b2",
+            "p-1c91bbd6631bd448a4cfb83a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The limitation says annex I.4-5 is not in the batch and was not read, but the archived Code holds the annex text (art. NI.4-5 passages, with existing record lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1). Art. I.4-32 § 2 (decisions after an unusual result of complementary acts) is also not mapped.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that annex I.4-5 is archived and covered by its own record, and link it; mention § 2 or leave it to a successor record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex I.4-5 is archived and stated in lk-c5c9cb77; successor lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983 says so and links it with DEPENDS_ON. § 2 (unusual interim results) is stated in successor lk-14e15a24-80f2-46ad-8d37-bff91e133bfd.",
+          "resolutionEvidence": ["p-0cdaf297960b780ba2c8398b"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record combines four rules with three actors and triggers: the annex I.4-5 frequency with the highest-frequency rule (art. I.4-32 § 1), the occupational physician's and the medical social inspector's power to raise the frequency (§§ 3-4), the physician's own duty to report globally to employer and Committee at least once a year (§ 6), and the physician's proposals of individual and collective measures after the periodic assessment (art. I.4-33). No reason for not splitting them is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7", "e11", "e12"],
+          "proposedCorrection": "Split into (a) frequency per annex I.4-5 with highest frequency for multiple risks; (b) physician (§ 3) and inspector (§ 4) may impose a higher frequency, with the signed motivation; (c) physician's at-least-yearly global report to employer and Committee (§ 6); (d) art. I.4-33 proposals of measures and notification of collective measures to the Committee. Link them with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. I.4-32 (p-0cdaf297960b780ba2c8398b) and art. I.4-33 (p-46c0052a3dd4d3e67ad3d1b2): split into four successors, each with the title 4 scope (art. I.4-1, § 1) and the 2019 amendment: lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983 (§ 1, annex I.4-5 frequency and highest frequency, DEPENDS_ON the annex record lk-c5c9cb77), lk-14e15a24-80f2-46ad-8d37-bff91e133bfd (§§ 2 to 4, higher frequency by the physician or the medical social inspector with the signed motivation, EXCEPTION_TO lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983), lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021 (§ 6, physician's at least annual global report) and lk-e8a0b04a-db53-4498-8c0e-ae7a842bba10 (art. I.4-33, proposals of measures, collective measures notified to the Committee). The original is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "p-0cdaf297960b780ba2c8398b",
+            "p-46c0052a3dd4d3e67ad3d1b2",
+            "p-1c91bbd6631bd448a4cfb83a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. I.4-32 § 2 (abnormal results of additional acts between two assessments allow the physician to order an assessment or raise the frequency) is not mentioned, though it is another trigger for a higher frequency.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention § 2 in the record on the physician's power to raise the frequency.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "§ 2 (unusual result of complementary acts: contact with the worker, assessment of him or of workers exposed to the same risk, higher frequency kept until the risk is under control, signed motivation) is a condition of successor lk-14e15a24-80f2-46ad-8d37-bff91e133bfd.",
+          "resolutionEvidence": ["p-0cdaf297960b780ba2c8398b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-feeb96f57e1fc807057b47d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32946baade452e2bca4537df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983 (I.4-32 § 1), lk-14e15a24-80f2-46ad-8d37-bff91e133bfd (§§ 2-4), lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021 (§ 6) and lk-e8a0b04a-db53-4498-8c0e-ae7a842bba10 (I.4-33). The earlier GPT-6.2 BOUNDED finding on the unread annex is now settled: the annex is archived and linked (lk-c5c9cb77).",
+      "successorIds": [
+        "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983",
+        "lk-14e15a24-80f2-46ad-8d37-bff91e133bfd",
+        "lk-ffc79b7a-36a1-4b4b-a7f1-852e42c37021",
+        "lk-e8a0b04a-db53-4498-8c0e-ae7a842bba10"
+      ]
+    },
+    {
+      "propositionId": "lk-1d8c296b-7d98-4806-acca-83585eed0e1b",
+      "inputSha256": "f0d03fe5c932e5a42c6c2852d646a1eb47389e09b9cc8e838577d0ef54d5d9e4",
+      "outputSha256": "20790f1582f04cf98e54a088f502f462faa6a109115991bb1245069e6307b3c5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] Art. VI.1-42 is a separate duty of the occupational physician towards the worker, triggered by a surveillance outcome (link to disease or a binding biological limit value exceeded). The record lists it as a condition of the employer's art. VI.1-37 surveillance obligation, which misstates both actor and trigger; art. VI.1-42 also triggers the employer's own duties of art. VI.1-43 (review of risk analysis and measures, continued surveillance), which the record does not show.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Split art. VI.1-42 (physician informs the worker of his results and gives advice on post-exposure surveillance) into its own record, linked to a record for art. VI.1-43; keep art. VI.1-37 (employer's surveillance duty, exception where useless, mandatory where a binding biological limit value exists, prior information) with the art. VI.1-14 slight-risk exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. VI.1-37 (p-d10af1365064075f10b739fa), VI.1-42 (p-e79a34b46b31611ab3c568ac), VI.1-43 (p-fb78cd6c8d3c1521327196c7) and VI.1-14 (p-076db34b10e8c097ef805278): split into lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 (employer's surveillance duty of art. VI.1-37 with the binding-biological-limit rule, prior information, the useless-surveillance and art. VI.1-14 exceptions, scope art. VI.1-1 and art. VI.1-38) and lk-f44d1176-7571-473c-a022-b1c1f1200c72 (the physician's information duty of art. VI.1-42 with both triggers, DEPENDS_ON lk-2ad3be53-a61f-4bc4-802d-704827eb38d3). Both successors name the employer's art. VI.1-43 follow-up duties in limitations; no record states art. VI.1-43 yet (reported as a gap, not created here because it was not part of the original).",
+          "resolutionEvidence": [
+            "p-d10af1365064075f10b739fa",
+            "p-e79a34b46b31611ab3c568ac",
+            "p-fb78cd6c8d3c1521327196c7",
+            "p-076db34b10e8c097ef805278",
+            "p-47958023bd3d7e37e64a6fc3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The useless-surveillance exception requires that the risk analysis was made in cooperation with the occupational physician and submitted for the prior advice of the Committee; \"submitted to the Committee\" understates the prior-advice step.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say \"submitted for the Committee's prior advice\".",
+          "rootCause": "OTHER",
+          "resolutionNote": "Successor lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 quotes and states that the risk analysis is made with the occupational physician and submitted for the Committee's prior advice ('voorgelegd aan het voorafgaand advies van het Comit').",
+          "resolutionEvidence": ["p-d10af1365064075f10b739fa"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. VI.1-42 imposes a duty on the occupational physician (inform the worker of personal results and give advice on post-exposure surveillance) with its own triggers (disease linked to exposure or a binding biological limit exceeded). It is not a condition of the employer's surveillance duty in art. VI.1-37; it is a distinct actor, trigger and consequence and, with art. VI.1-43, triggers further employer duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Keep art. VI.1-37 (with the VI.1-14 and 'useless' exceptions and the binding-biological-limit rule) in this record and move art. VI.1-42 into its own record (physician informs the worker), linked to a record on art. VI.1-43 employer follow-up measures.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. VI.1-37 (p-d10af1365064075f10b739fa), VI.1-42 (p-e79a34b46b31611ab3c568ac), VI.1-43 (p-fb78cd6c8d3c1521327196c7) and VI.1-14 (p-076db34b10e8c097ef805278): split into lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 (employer's surveillance duty of art. VI.1-37 with the binding-biological-limit rule, prior information, the useless-surveillance and art. VI.1-14 exceptions, scope art. VI.1-1 and art. VI.1-38) and lk-f44d1176-7571-473c-a022-b1c1f1200c72 (the physician's information duty of art. VI.1-42 with both triggers, DEPENDS_ON lk-2ad3be53-a61f-4bc4-802d-704827eb38d3). Both successors name the employer's art. VI.1-43 follow-up duties in limitations; no record states art. VI.1-43 yet (reported as a gap, not created here because it was not part of the original).",
+          "resolutionEvidence": [
+            "p-d10af1365064075f10b739fa",
+            "p-e79a34b46b31611ab3c568ac",
+            "p-fb78cd6c8d3c1521327196c7",
+            "p-076db34b10e8c097ef805278",
+            "p-47958023bd3d7e37e64a6fc3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3daaf80c2ad935e4bc24e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10af1365064075f10b739fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f32f9af6e007a9277d34506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f53f90ab7c9a29334865f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e79a34b46b31611ab3c568ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb78cd6c8d3c1521327196c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-076db34b10e8c097ef805278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd6fe646ac7e3baeccbf39c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 (VI.1-37 with VI.1-14) and lk-f44d1176-7571-473c-a022-b1c1f1200c72 (VI.1-42). Records lk-3fe6fa9d and lk-5c2b1ed6 still DEPENDS_ON the split original; their target should become lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 (not edited: unassigned).",
+      "successorIds": [
+        "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3",
+        "lk-f44d1176-7571-473c-a022-b1c1f1200c72"
+      ]
+    },
+    {
+      "propositionId": "lk-4189f158-e208-4aa3-81af-86896a052397",
+      "inputSha256": "51f08b78a92304df39f7344134f0f8e24e04ce44f3e569fd67f7b1cee2d479e0",
+      "outputSha256": "e6a8368693eabdeb37e634446de6ac4b9d00ccbfa684e836aaaab34b8872fdea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Arts. 35/9, 35/10 and 35/11 are three regimes with different actors, triggers and scope: art. 35/9 makes the contractor or intermediate contractor liable for its direct subcontractor's wage debt unless it holds the written declaration (and again from knowledge); art. 35/10 makes main and intermediate contractors liable for an indirect subcontractor only from knowledge and only for work done for them; art. 35/11 makes a principal liable only from knowledge, for its contractor outside subcontracting (§ 1, first paragraph) or for a subcontractor within it (second paragraph), with the private-purpose exclusion. The record presents the declaration as a general exception and the title says principals are liable for workers \"employed by their subcontractors\", which omits the principal's liability for its own contractor's workers. A rule engine could wrongly treat the declaration as a defence under arts. 35/10 or 35/11.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e9"],
+          "proposedCorrection": "Split into one record per article (35/9 with the declaration exception and the knowledge override; 35/10 knowledge-based liability for indirect subcontractors limited to work done for them; 35/11 principal liability from knowledge with the § 2 private-purpose exclusion), keep art. 35/7 definitions as shared context, and link the art. 35/8 record (Civil Code arts. 5.160-5.165, assimilation to employer).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 35/7 to 35/12 (p-76657260942f455ee2aa99c3, p-71ad8c03c400db214f5238df, p-e372d16a9321f75c2874ce2b, p-daf4d9b19afc56b01a79c150, p-3c7653b30a5a60bb8d515d90, p-777fb6514578df9cc50e45a4): split into lk-91b199da-ebed-444f-9305-4f28f8c344ed (art. 35/9, contractor or intermediate contractor, direct subcontractor, declaration defence lost on knowledge), lk-eee8de63-8b81-4e96-b771-ed0637bd804f (art. 35/10, main and intermediate contractor, indirect subcontractor, from knowledge, work for their benefit), lk-58d808ed-ff63-462d-a0fd-f22b479706be (art. 35/11, principal from knowledge for its contractor outside subcontracting or a later subcontractor within it, private-purpose exclusion) and lk-680bce54-73bd-41d0-a6ad-f46b48ebbc9f (art. 35/12 posting). Each states the art. 35/8 scope (replaced by the Act of 15 May 2024, in force 1 July 2025; DEPENDS_ON lk-e22b8b97) and the art. 35/7 definitions; lk-eee8de63-8b81-4e96-b771-ed0637bd804f and lk-58d808ed-ff63-462d-a0fd-f22b479706be say expressly that no declaration defence exists there. The archived Act of 15 May 2024 was searched: it does not amend arts. 35/7 or 35/9 to 35/12.",
+          "resolutionEvidence": [
+            "p-76657260942f455ee2aa99c3",
+            "p-71ad8c03c400db214f5238df",
+            "p-e372d16a9321f75c2874ce2b",
+            "p-daf4d9b19afc56b01a79c150",
+            "p-3c7653b30a5a60bb8d515d90",
+            "p-a2d2968d9c562b136a135df4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] Art. 35/12 (posting of the art. 49/2 notice) is a separate obligation of the notified employer and, failing it, of the liable parties; it is recorded as a condition of liability, which it is not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Move art. 35/12 to its own record or to limitations as context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 35/12 is no longer a condition of liability; it is its own successor lk-680bce54-73bd-41d0-a6ad-f46b48ebbc9f (notified employer posts the art. 49/2 notice; the jointly liable party posts it if the employer did not).",
+          "resolutionEvidence": ["p-777fb6514578df9cc50e45a4"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins different liability regimes: art. 35/9 makes the contractor or intermediate contractor liable for the direct subcontractor's unpaid wages by default, unless it holds a written declaration and has no knowledge; art. 35/10 makes the main and intermediate contractor liable for an indirect subcontractor only from knowledge and only for work done for them; art. 35/11 makes the principal liable only from knowledge, with the private-purpose exclusion. These are distinct actors, triggers and exceptions, and the action text ('for wage still owed by their direct subcontractor (or contractor)') blends them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e9"],
+          "proposedCorrection": "Split into three records: art. 35/9 (contractor/intermediate contractor, direct subcontractor, written-declaration exception lost on knowledge), art. 35/10 (indirect subcontractor, from knowledge, work for their benefit) and art. 35/11 (principal, from knowledge, private-purpose exclusion), each citing the art. 35/7 definitions; keep art. 35/12 posting of the notice as context or a separate record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 35/7 to 35/12 (p-76657260942f455ee2aa99c3, p-71ad8c03c400db214f5238df, p-e372d16a9321f75c2874ce2b, p-daf4d9b19afc56b01a79c150, p-3c7653b30a5a60bb8d515d90, p-777fb6514578df9cc50e45a4): split into lk-91b199da-ebed-444f-9305-4f28f8c344ed (art. 35/9, contractor or intermediate contractor, direct subcontractor, declaration defence lost on knowledge), lk-eee8de63-8b81-4e96-b771-ed0637bd804f (art. 35/10, main and intermediate contractor, indirect subcontractor, from knowledge, work for their benefit), lk-58d808ed-ff63-462d-a0fd-f22b479706be (art. 35/11, principal from knowledge for its contractor outside subcontracting or a later subcontractor within it, private-purpose exclusion) and lk-680bce54-73bd-41d0-a6ad-f46b48ebbc9f (art. 35/12 posting). Each states the art. 35/8 scope (replaced by the Act of 15 May 2024, in force 1 July 2025; DEPENDS_ON lk-e22b8b97) and the art. 35/7 definitions; lk-eee8de63-8b81-4e96-b771-ed0637bd804f and lk-58d808ed-ff63-462d-a0fd-f22b479706be say expressly that no declaration defence exists there. The archived Act of 15 May 2024 was searched: it does not amend arts. 35/7 or 35/9 to 35/12.",
+          "resolutionEvidence": [
+            "p-76657260942f455ee2aa99c3",
+            "p-71ad8c03c400db214f5238df",
+            "p-e372d16a9321f75c2874ce2b",
+            "p-daf4d9b19afc56b01a79c150",
+            "p-3c7653b30a5a60bb8d515d90",
+            "p-a2d2968d9c562b136a135df4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad6a99e196695e2692ab37d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-777fb6514578df9cc50e45a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b529326b285dd021b230a4da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-91b199da-ebed-444f-9305-4f28f8c344ed (35/9), lk-eee8de63-8b81-4e96-b771-ed0637bd804f (35/10), lk-58d808ed-ff63-462d-a0fd-f22b479706be (35/11) and lk-680bce54-73bd-41d0-a6ad-f46b48ebbc9f (35/12). Record lk-11c370e7 mentions the original in limitations text only (no typed edge).",
+      "successorIds": [
+        "lk-91b199da-ebed-444f-9305-4f28f8c344ed",
+        "lk-eee8de63-8b81-4e96-b771-ed0637bd804f",
+        "lk-58d808ed-ff63-462d-a0fd-f22b479706be",
+        "lk-680bce54-73bd-41d0-a6ad-f46b48ebbc9f"
+      ]
+    },
+    {
+      "propositionId": "lk-42219bf6-cf67-457f-bebb-eeda2761fd3c",
+      "inputSha256": "36b49272408bda886b297ba6f63bb71ffce12b8a2de48be6493c0c554c416474",
+      "outputSha256": "b6223de1926bc4ad2175a903f6270646098af6024bcbc72a9c461b173610957a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The trigger is narrower than \"workers exposed to musculoskeletal risks\": art. VIII.1-6 applies only to exposure \"as referred to in art. I.4-1, § 2, 3°, b)\", i.e. an activity with a well-defined risk where the risk analysis shows a link between exposure to an ergonomic load, heavy work or monotonous and pace-bound work and an identifiable risk of physical or mental workload. The record leaves conditions empty and the actor and action read as covering every exposed worker; the limitation says art. I.4-1 was not read although it is archived. Title and actor suggest broader scope than the operative condition (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the condition from art. I.4-1, § 2, 3°, b): surveillance is required where the risk analysis identifies such a risk (activity with a well-defined risk); reword the actor accordingly and cite the art. I.4-1 passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. VIII.1-6 (p-89e860f50072edaff5d037cc) and art. I.4-1, § 2, 3°, b) (p-1c91bbd6631bd448a4cfb83a): added the condition that the risk analysis shows a link between an ergonomic, heavy-work or monotonous and pace-bound load and an identifiable risk of physical or mental workload (activity with a well-defined risk), quoted as e4 and e5, with the art. VIII.1-1, § 2 risk analysis (e7); the actor is narrowed and the note that art. I.4-1 was not read is removed.",
+          "resolutionEvidence": ["e4", "e5", "e7", "p-1c91bbd6631bd448a4cfb83a"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] No non-triggering scenario: a worker who handles loads but for whom the risk analysis identifies no ergonomic risk is not subject to this surveillance duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a negative scenario in limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added a negative scenario in limitations: a worker handling loads without such a link shown by the risk analysis is not subject to this duty.",
+          "resolutionEvidence": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72c493d192676a8f37e35596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89e860f50072edaff5d037cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cb14f4490bac2715001a47c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: condition from art. I.4-1, § 2, 3°, b) added and quoted; insertion date moved to timing (e6); negative scenario added."
+    },
+    {
+      "propositionId": "lk-477899bb-41b7-42ab-90cd-a0314aaf5194",
+      "inputSha256": "dbade1723ba44e184892ed39a25da08eb98ebb396f0cfaa8b3002111d7d487c4",
+      "outputSha256": "1e00790baa298446bc0db9af80972baf0baa5a216e6a8de3828443933ababb84",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. V.3-21 of the same title provides that workers exposed to mechanical vibration above the daily exposure action values of arts. V.3-3 and V.3-4 are \"in any case\" subject to appropriate health surveillance. The record states the no-health-risk exception without this override, so it could be read as allowing no surveillance where action values are exceeded. Art. V.3-19 (when surveillance is appropriate) and art. V.3-20 (carried out under book I title 4) are also not reflected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the exception: it does not apply where the daily exposure action values of arts. V.3-3 and V.3-4 are exceeded (art. V.3-21: surveillance in any case); cite art. V.3-21 and mention arts. V.3-19 and V.3-20 as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in arts. V.3-18 (p-3c7a4681f787ac405064f331), V.3-21 (p-c88d2f9630a1e00f1c272189), V.3-19 (p-bf90cf2e7f74006610a3c876), V.3-20 (p-e7b4a2e096cd296e34b195fc), V.3-3 and V.3-4 (action values 2.5 and 0.5 m/s2) and V.3-1 (scope): the exception now states that above the daily exposure action values surveillance is required in any case (e3), the action values are a quantity (e4, e5), art. V.3-19 is a condition (e6), art. V.3-20 is in the action (e7) and the title V.3 scope is a condition (e8).",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7", "e8", "p-c88d2f9630a1e00f1c272189"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. V.3-21 (same section, archived text) provides that workers exposed to vibration above the daily exposure action values of arts. V.3-3 and V.3-4 are in any event ('in ieder geval') under appropriate health surveillance. The record's exception ('not required where the risk assessment shows no health risk') is stated without this limit, so a reader could drop surveillance for workers above the action values.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. V.3-21: above the daily exposure action values of arts. V.3-3 and V.3-4, surveillance is required in any event, whatever the risk assessment says; also mention art. V.3-19 (when surveillance is appropriate) and art. V.3-20 (carried out under book I title 4) as context, and cite the V.3-21 passage p-c88d2f9630a1e00f1c272189.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in arts. V.3-18 (p-3c7a4681f787ac405064f331), V.3-21 (p-c88d2f9630a1e00f1c272189), V.3-19 (p-bf90cf2e7f74006610a3c876), V.3-20 (p-e7b4a2e096cd296e34b195fc), V.3-3 and V.3-4 (action values 2.5 and 0.5 m/s2) and V.3-1 (scope): the exception now states that above the daily exposure action values surveillance is required in any case (e3), the action values are a quantity (e4, e5), art. V.3-19 is a condition (e6), art. V.3-20 is in the action (e7) and the title V.3 scope is a condition (e8).",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7", "e8", "p-c88d2f9630a1e00f1c272189"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-152ee417b9ff723dcc37fcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7a4681f787ac405064f331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf90cf2e7f74006610a3c876",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: art. V.3-21 override, action values, art. V.3-19 conditions, art. V.3-20 and the V.3-1 scope added and quoted."
+    },
+    {
+      "propositionId": "lk-5c2742c9-023d-49e8-8a2d-9e0c0ff8f2ac",
+      "inputSha256": "bd348580d41c0f0b31f5bc445ddabd335644900fa3e3ef7ca730dd1a6af3bbfc",
+      "outputSha256": "ec05274eb78c191138bd778ae6ae1071b6484a95a950cec6841d837c780a04d6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines a definition (art. VII.1-64: basic vaccination schedule), the workers' periodic booster obligation every ten years while the work continues (art. VII.1-67) and a separate duty of the occupational physician to give an immediate booster for a wound possibly infected by Clostridium tetani more than five years after the last injection (art. VII.1-68, \"without prejudice to art. VII.1-59\"). These have different actors and triggers and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: (a) art. VII.1-67 ten-year booster while the work requiring compulsory tetanus vaccination continues; (b) art. VII.1-68 physician's immediate booster after a risky wound; keep art. VII.1-64 definitions as a definition record or context; link art. VII.1-65 (who needs the vaccination) and art. VII.1-66 (first injection at the latest 14 days after starting).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. VII.1-64 (p-d70f5c9d11185ed71d61ddcd), VII.1-65 (p-50f132e517411d13cc3f2d94), VII.1-66 (p-141a9705f394f7afb09aaf45), VII.1-67 (p-859d69ca649acc50257abb0c), VII.1-68 (p-c10238ebbe50b3d77a2d592c), VII.1-59 (p-46ea56786f99c24dd80e85a9) and VII.1-1 (scope): split into lk-954eea35-8731-4c13-9971-9549ea222c8f (art. VII.1-64 definitions and injection scheme, DEFINES the two rules), lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109 (art. VII.1-67 ten-year booster while the work continues, with art. VII.1-65 as the condition saying which work requires vaccination and art. VII.1-66 in limitations) and lk-6d54e53b-c7bf-4d7b-80a9-933101317647 (art. VII.1-68 physician's immediate booster after a risky wound more than five years after the last injection, without prejudice to art. VII.1-59). Annex VII.1-6 stays unread (image).",
+          "resolutionEvidence": [
+            "p-d70f5c9d11185ed71d61ddcd",
+            "p-50f132e517411d13cc3f2d94",
+            "p-859d69ca649acc50257abb0c",
+            "p-c10238ebbe50b3d77a2d592c",
+            "p-46ea56786f99c24dd80e85a9",
+            "p-5a8148887b3828d1b19372f6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins a definition (art. VII.1-64, basic vaccination schedule), the periodic ten-year booster that workers must undergo while they keep doing work requiring compulsory vaccination (art. VII.1-67) and the occupational physician's duty to give an immediate booster when he finds a possibly infected wound more than five years after the last injection (art. VII.1-68). These have different actors (workers, physician) and triggers (elapsed time versus a wound found by the physician).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into: (a) art. VII.1-67 ten-year booster while the work continues, with the art. VII.1-64 definitions cited as context or a definition record; (b) art. VII.1-68 physician's immediate booster after a risky wound more than five years after the last injection, without prejudice to art. VII.1-59.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. VII.1-64 (p-d70f5c9d11185ed71d61ddcd), VII.1-65 (p-50f132e517411d13cc3f2d94), VII.1-66 (p-141a9705f394f7afb09aaf45), VII.1-67 (p-859d69ca649acc50257abb0c), VII.1-68 (p-c10238ebbe50b3d77a2d592c), VII.1-59 (p-46ea56786f99c24dd80e85a9) and VII.1-1 (scope): split into lk-954eea35-8731-4c13-9971-9549ea222c8f (art. VII.1-64 definitions and injection scheme, DEFINES the two rules), lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109 (art. VII.1-67 ten-year booster while the work continues, with art. VII.1-65 as the condition saying which work requires vaccination and art. VII.1-66 in limitations) and lk-6d54e53b-c7bf-4d7b-80a9-933101317647 (art. VII.1-68 physician's immediate booster after a risky wound more than five years after the last injection, without prejudice to art. VII.1-59). Annex VII.1-6 stays unread (image).",
+          "resolutionEvidence": [
+            "p-d70f5c9d11185ed71d61ddcd",
+            "p-50f132e517411d13cc3f2d94",
+            "p-859d69ca649acc50257abb0c",
+            "p-c10238ebbe50b3d77a2d592c",
+            "p-46ea56786f99c24dd80e85a9",
+            "p-5a8148887b3828d1b19372f6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f132e517411d13cc3f2d94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141a9705f394f7afb09aaf45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-859d69ca649acc50257abb0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c10238ebbe50b3d77a2d592c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8e4aea47d81629084f67a13",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex VII.1-6 of the Code on well-being at work (image, not extracted)"],
+      "notes": "LR5 improvement 2026-12-16: split into lk-954eea35-8731-4c13-9971-9549ea222c8f (VII.1-64 definitions), lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109 (VII.1-67) and lk-6d54e53b-c7bf-4d7b-80a9-933101317647 (VII.1-68).",
+      "successorIds": [
+        "lk-954eea35-8731-4c13-9971-9549ea222c8f",
+        "lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109",
+        "lk-6d54e53b-c7bf-4d7b-80a9-933101317647"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8004 propositions; no warning for the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8004 records, 1670 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-imp/run-lr5-opus-w13-874f-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
