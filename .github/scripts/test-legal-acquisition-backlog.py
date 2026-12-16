@@ -227,4 +227,5 @@ class BacklogTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("test-legal-acquisition-review-recovery.py"))], check=True)
     unittest.main()
