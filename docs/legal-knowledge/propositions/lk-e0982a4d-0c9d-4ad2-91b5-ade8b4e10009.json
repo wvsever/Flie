@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009",
   "kind": "obligation",
-  "title": "F-gas relabelling after retrofit",
+  "title": "F-gas relabelling of products and equipment after retrofit with a changed gas",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
   "evidence": [
@@ -15,32 +15,102 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer producten of apparatuur zijn omgebouwd en de gefluoreerde broeikasgassen zijn gewijzigd, worden die producten of apparatuur opnieuw geëtiketteerd met bijgewerkte informatie zoals bedoeld in dit lid."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-5f7515f155a04f1275352373",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Producten en apparatuur die gefluoreerde broeikasgassen bevatten of nodig hebben voor hun werking, worden alleen in de handel gebracht, verder geleverd of aangeboden aan andere personen als zij voorzien zijn van een etiket."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-2ac496983029ac0ca5674d0f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vermeld dat het product of de apparatuur gefluoreerde broeikasgassen bevat of nodig heeft voor zijn of haar werking;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-2ac496983029ac0ca5674d0f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de door de industrie aanvaarde benaming van de betreffende gefluoreerde broeikasgassen aangegeven of, bij gebreke van een dergelijke benaming, de chemische naam;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-2ac496983029ac0ca5674d0f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dat de gefluoreerde broeikasgassen zich in hermetisch gesloten apparatuur bevinden;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-a4b0924c5eed93d4a4666145",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 12 en artikel 17, lid 5, zijn van toepassing met ingang van 1 januari 2025."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-aede859d3e3f2c056252a737",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 12 van Verordening (EU) nr. 517/2014 zoals van toepassing op 10 maart 2024 blijft van toepassing tot en met 31 december 2024."
     }
   ],
   "actor": {
-    "text": "Product or equipment subject to Article 12",
-    "evidenceIds": ["e1"]
+    "text": "Not named: the sentence is passive and does not say who must relabel. It concerns products and equipment of the categories in Article 12(1) that must carry the Article 12(1) label; who is responsible depends on the transaction and is not allocated by this text.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Relabel with updated information when retrofitted and F-gases changed.",
-    "evidenceIds": ["e1"]
+    "text": "When such products or equipment have been retrofitted and their fluorinated greenhouse gases changed, relabel them with updated information as referred to in Article 12(3): that they contain or rely on F-gases, the industry-accepted or chemical name of the gases, the quantity of F-gases (weight and CO2 equivalent, or the design quantity) and their GWP, and where applicable that the gases are in hermetically sealed equipment or the switchgear leakage rate statement.",
+    "evidenceIds": ["e1", "e3", "e4", "e5"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Both triggers must be met: the product or equipment has been retrofitted and the F-gases have been changed. Other repairs or servicing without a change of gas are not covered by this sentence.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The product or equipment is of a category listed in Article 12(1) (refrigeration, air-conditioning, heat pumps, fire protection, electrical switchgear, aerosols, containers, solvents, organic Rankine cycles).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Article 12 of Regulation (EU) 2024/573 applies from 1 January 2025 (Article 38).",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Transitional rule: Article 12 of the repealed Regulation (EU) No 517/2014, as applicable on 10 March 2024, continued to apply until 31 December 2024 (Article 37(2)); facts before 1 January 2025 are governed by that earlier article, whose content is not stated in this record (517/2014 not archived). The quantity item in Article 12(3)(c) itself carries the date 1 January 2017.",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Label form (e.g. the text 'bevat gefluoreerde broeikasgassen', units of weight and CO2 equivalent) is set by Commission Implementing Regulation (EU) 2024/2174, archived as eu-fgas-implementing-regulation-2024-2174; not assessed in this record.",
+    "Exemptions and labelling for exempted products (Article 12(2)), relabelling of refilled containers (Article 12(6)) and the manuals and advertising requirement (Article 12(16)) are separate provisions not stated here.",
+    "LR5 improvement 2026-12-16: actor restated as not named by the text instead of the product; added the Article 12(1) scope condition, the Article 12(3) content of the updated information the Article 38 application date and the Article 37(2) transitional rule; previous review cleared because the digest changed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "8e945603edb764bd3149751bdc70352d13546ebdbcce60d34a0e4c6353c49fcf",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 12(1) and (3) of Regulation 2024/573 were read; when equipment is retrofitted and its F-gas changed, it is relabelled with the updated information. It applies to service work on refrigeration, air conditioning and heat pumps that the register entry concerns."
-  }
+  "review": null
 }

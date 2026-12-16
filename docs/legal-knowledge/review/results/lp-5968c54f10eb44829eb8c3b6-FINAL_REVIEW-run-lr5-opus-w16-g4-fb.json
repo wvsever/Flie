@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5968c54f10eb44829eb8c3b6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-g4-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "19fd74475daea9d9bd218a6636209c087c67f0cc",
+  "startedAt": "2026-12-16T14:28:52Z",
+  "completedAt": "2026-12-16T14:30:32Z",
+  "assigned": [
+    "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+    "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+    "lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007",
+    "lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009",
+    "lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e",
+    "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009",
+    "lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008",
+    "lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007",
+    "lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010",
+    "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+    "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+      "inputSha256": "b7b2b35561d985ee13de3902504bdab7877e03180e7401a575aba08a6c52b19c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "e71bd125620d1d698b92b794fee12e8033b430fdfa0d737043051a0753aeccda"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b7b2b35561d985ee13de3902504bdab7877e03180e7401a575aba08a6c52b19c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction/HVAC undertakings that operate or manufacture covered equipment with large F-gas charges.",
+        "blind": true
+      },
+      "notes": "Article 5(6)(c) interval, Article 5(1) trigger dependency, 5(4)/5(5) actor and transition and 5(7) deemed compliance match the archived consolidated text."
+    },
+    {
+      "propositionId": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+      "inputSha256": "e71bd125620d1d698b92b794fee12e8033b430fdfa0d737043051a0753aeccda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing says the archived text does not state the calendar date, but the archived consolidated text cites publication in OJ L of 20.2.2024, so Article 38 gives entry into force on 11 March 2024 (a date the regulation itself also uses in Article 13(14)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22"],
+          "proposedCorrection": "State that the regulation applies from 11 March 2024 (twentieth day after publication on 20 February 2024).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdbc8c86f44b9a57ad97e46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6ddc02ae00df48cda1a69b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b0924c5eed93d4a4666145",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e71bd125620d1d698b92b794fee12e8033b430fdfa0d737043051a0753aeccda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate stationary HVAC/heat pumps and non-road construction machinery with air conditioning covered by Article 5(2)-(3).",
+        "blind": true
+      },
+      "notes": "Article 5(1)-(3), (5) and (7) thresholds, hermetic and switchgear exemptions, mobile categories and operator transition verified against the archived consolidated text (with corrigenda C1-C3)."
+    },
+    {
+      "propositionId": "lk-c71e2a9b-e31c-46a9-8db7-d31a6f2c0007",
+      "inputSha256": "d33e49161b794d0cc2c174d32d43e4b7b4b1eb5cfe96407f5d863272f8bfc6e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c80839fd87006e9be3cee09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d33e49161b794d0cc2c174d32d43e4b7b4b1eb5cfe96407f5d863272f8bfc6e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC contractors that import or first supply chillers place them on the market; installers are reached through Article 11(1) third subparagraph and Article 13(19).",
+        "blind": true
+      },
+      "notes": "Annex IV point 7(d) (as corrected by C3) with date 1 January 2027, Article 11(1)-(2),(5), Article 12(2),(15) and Article 3(6),(42) verified."
+    },
+    {
+      "propositionId": "lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009",
+      "inputSha256": "6ac737038716013ab7f47b9b7ef0217e1859bd47b58b35d10b94e45213d60589",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6ac737038716013ab7f47b9b7ef0217e1859bd47b58b35d10b94e45213d60589",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Split air-conditioning and heat pumps above 12 kW are typical HVAC installation work for construction companies.",
+        "blind": true
+      },
+      "notes": "Annex IV point 9(f) with 1 January 2033, footnote 1, Article 3(39) split definition and Article 11/12 rules verified."
+    },
+    {
+      "propositionId": "lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e",
+      "inputSha256": "d580d0a88298272ded3d0af9d1ad8569eb3588cc64fb4ba5cf44fed62d303510",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d580d0a88298272ded3d0af9d1ad8569eb3588cc64fb4ba5cf44fed62d303510",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction/HVAC undertakings servicing air conditioning and heat pumps are directly concerned.",
+        "blind": true
+      },
+      "notes": "Article 13(4) prohibition from 1 January 2026, reclaimed/recycled exception until 1 January 2032, Article 13(6) as corrected by C2 and Article 3(18) verified."
+    },
+    {
+      "propositionId": "lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009",
+      "inputSha256": "dc93efe044ec48d0120556c0f5f19f8229fdd73a7b75dd94e46c09f3e361cd36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4b0924c5eed93d4a4666145",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6ddc02ae00df48cda1a69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc93efe044ec48d0120556c0f5f19f8229fdd73a7b75dd94e46c09f3e361cd36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction/HVAC company itself supplies or advertises covered products; the record states this conditional role.",
+        "blind": true
+      },
+      "notes": "Article 12(16) with Article 12(3) and (5) content, Article 38 second paragraph (1 January 2025) and Article 37(2) transition verified."
+    },
+    {
+      "propositionId": "lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008",
+      "inputSha256": "7afe199fbab62b981d6f9d96a45635076220d343b82ba6c2711660bca8461642",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7afe199fbab62b981d6f9d96a45635076220d343b82ba6c2711660bca8461642",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Self-contained air conditioning and heat pumps up to 12 kW are supplied and installed by HVAC contractors.",
+        "blind": true
+      },
+      "notes": "Annex IV point 8(b) with the GWP 750 site-safety fallback, 1 January 2027, the chiller exclusion and footnote 1 split classification verified; unarchived implementing act kept as unknown."
+    },
+    {
+      "propositionId": "lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007",
+      "inputSha256": "b9d659f87d9ea63d18a830f9d80739294b4f5bcb10449bed4c5a29b4b382b839",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f035e43d85fcbd96c49bcc2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-007e898595e952ff18898ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30ff9f2b5c225d8d4686577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c2bac1253f4d81602d970e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b9d659f87d9ea63d18a830f9d80739294b4f5bcb10449bed4c5a29b4b382b839",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction/HVAC company is itself the first placer or importer of pre-charged products or equipment; the record says so.",
+        "blind": true
+      },
+      "notes": "Article 26(4) Dutch wording, Article 26(9) portal and Article 37(3) transition verified; language-version divergence correctly kept as unverified limitation."
+    },
+    {
+      "propositionId": "lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010",
+      "inputSha256": "4e95b24ebce8c345426b58b0d8fe3ce713b57e7fdfbb417e42bc03fde215542b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e95b24ebce8c345426b58b0d8fe3ce713b57e7fdfbb417e42bc03fde215542b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction/HVAC undertakings servicing stationary refrigeration equipment are directly concerned.",
+        "blind": true
+      },
+      "notes": "Article 13(5) prohibition from 1 January 2032, its exclusions, undated reclaimed/recycled exception and Article 13(6) verified."
+    },
+    {
+      "propositionId": "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+      "inputSha256": "cdc44b97e9065236ae48e28f35ef4a5294b3ab334d4cdc38d3e91cab2f229a3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "e71bd125620d1d698b92b794fee12e8033b430fdfa0d737043051a0753aeccda"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cdc44b97e9065236ae48e28f35ef4a5294b3ab334d4cdc38d3e91cab2f229a3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction/HVAC operators of covered equipment in the middle charge tier.",
+        "blind": true
+      },
+      "notes": "Article 5(6)(b) interval with Article 5(1) dependency, 5(4)/5(5) and 5(7) verified."
+    },
+    {
+      "propositionId": "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a",
+      "inputSha256": "4138e734dcdae51f0b5fbcc1d60a5976b8f351fdc5c9ac3704fadc28119a1a22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390bfea214050a4fa659cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "e71bd125620d1d698b92b794fee12e8033b430fdfa0d737043051a0753aeccda"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4138e734dcdae51f0b5fbcc1d60a5976b8f351fdc5c9ac3704fadc28119a1a22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction/HVAC operators of covered equipment in the lowest covered charge tier.",
+        "blind": true
+      },
+      "notes": "Article 5(6)(a) interval with Article 5(1) dependency, 5(4)/5(5) and 5(7) verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.4,
+      "detail": "run once by the orchestrator at 19fd74475daea9d9bd218a6636209c087c67f0cc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at 19fd74475daea9d9bd218a6636209c087c67f0cc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

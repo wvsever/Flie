@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bc1525d0e0afc09da3db34ab",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-bc15-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d53cacf2fbde0de775ac92ea3991a8c1c8b3214",
+  "startedAt": "2026-12-16T14:04:46Z",
+  "completedAt": "2026-12-16T14:06:47Z",
+  "assigned": [
+    "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+    "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+    "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+    "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
+    "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+    "lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008",
+    "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009",
+    "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+    "lk-9b3c2f71-e31c-46a9-8db7-d31a6f2c0005",
+    "lk-9f4b2c7a-c7b1-48d3-9a2e-b7c1d9a30009"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+      "inputSha256": "3b49e9ae819d5b0035a48a4d4dbf9d879edf896baed6ada1531a8c16f6e03575",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor 'Holder containing reclaimed or recycled F-gas' misreads 'houders' in Art. 12(7): under Art. 3(10) a 'houder' is a container (recipient for transport or storage), not a person holding gas. Art. 12(7) is a passive labelling requirement on the containers; read with Art. 12(1) (products and equipment, including (g) all containers, may only be placed on the market, further supplied or offered when labelled), the duty falls on whoever places on the market, further supplies or offers such containers. As written, a contractor merely possessing a recovered-gas cylinder could be treated as the obligated actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: undertaking placing on the market, further supplying or offering containers (Art. 3(10)) holding reclaimed or recycled Annex I/II F-gases (Art. 12(1)(g) read with Art. 12(7)); state that Art. 12(7) itself names no duty-bearer. Action: containers carry a label stating the substance is reclaimed or recycled; for reclaimed gas also the batch number and the name and address of the EU reclamation facility.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 38 makes Art. 12 applicable from 1 January 2025; until 31 December 2024 Art. 12 of Regulation 517/2014 continued to apply (Art. 37(2)). Timing is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: applies from 1 January 2025 (Art. 38); earlier facts under Regulation 517/2014 Art. 12 (Art. 37(2))."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Commission Implementing Regulation (EU) 2024/2174 (archived, applies from 1 January 2025) Art. 1(7) prescribes the container label text '100 % gerecycled' / '100 % geregenereerd' for gas containing no newly produced substance (blends: added new substance at most 10 % of mass). The record only says to 'label as reclaimed or recycled'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or linked record citing Implementing Regulation (EU) 2024/2174 Art. 1(7) for the prescribed label wording and its conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3b49e9ae819d5b0035a48a4d4dbf9d879edf896baed6ada1531a8c16f6e03575",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian HVAC contractor that recovers, recycles or supplies gas in cylinders may supply such containers; relevant conditionally on that role.",
+        "blind": true
+      },
+      "notes": "Art. 12(7) content correct; actor mistranslates 'houders' (containers) as holders. Verified against consolidated Dutch text and Art. 3(10), 12(1), 37(2), 38 and Implementing Regulation 2024/2174."
+    },
+    {
+      "propositionId": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+      "inputSha256": "fc476c8e0d804ebeef808ff95eb9006d98f74cc21b28950a92947f9418aae20c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The five-year retention, contractor copy and authority-access rules of Art. 7(2) (unless the data are in a competent-authority database) are not mentioned; they are separate rules but worth a link.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to Art. 7(2) retention (five years, operator and service undertaking) and the database exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17ce83cbc9f52e6225dd42b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc476c8e0d804ebeef808ff95eb9006d98f74cc21b28950a92947f9418aae20c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators of stationary refrigeration, AC and heat-pump equipment above the Art. 5(1) thresholds include construction companies operating such equipment, and their HVAC subcontractors supply register data.",
+        "blind": true
+      },
+      "notes": "Art. 7(1) correctly states operator register per unit of leak-check equipment (Art. 5(1) threshold referenced, not restated). Applies since 11 March 2024 under Regulation 2024/573."
+    },
+    {
+      "propositionId": "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+      "inputSha256": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a Belgian construction/HVAC undertaking itself first places refillable F-gas containers on the Union market, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 11(4) first and second subparagraphs correctly stated; actor limited to undertakings placing refillable containers on the market per Art. 3(6); supplier-to-end-user evidence duty is a separate rule. No implementing act on the declaration found archived."
+    },
+    {
+      "propositionId": "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
+      "inputSha256": "46ccc995836eec1333d62112e865e34fb58c758b7d39372584257d75272f49cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing gives only the five-year retention; the duty is tied to the first subparagraph of Art. 8(9), which applies from 1 January 2025 (C1 corrigendum text). The documentation duty addresses the case where removal is not technically feasible, not a general exemption from the destruction duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'From 1 January 2025 (Art. 8(9) first subparagraph)' and phrase retention as 'kept for five years and made available on request to the competent authority or the Commission'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc213f520dbafc20b312bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46ccc995836eec1333d62112e865e34fb58c758b7d39372584257d75272f49cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 8(9) explicitly addresses contractors (aannemers) in renovation, refurbishment or demolition works, a core Belgian construction activity.",
+        "blind": true
+      },
+      "notes": "Art. 8(9) second subparagraph correctly stated: building owner or contractor documents technical infeasibility of removing laminated-board foams and keeps it five years. Directly relevant to renovation/demolition contractors."
+    },
+    {
+      "propositionId": "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+      "inputSha256": "04913257e6cc3e18da26a1fb1b80a04857bc766bc7fa17b16faf2c0e5e400fc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-490fc77ea106711239c4d58f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65037f2ee55d83843ee7a4fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "04913257e6cc3e18da26a1fb1b80a04857bc766bc7fa17b16faf2c0e5e400fc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: only a Belgian undertaking that produces or imports bulk HFCs is the actor; ordinary installers are not, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 16(1), (2)(a)-(e), (4) and (6) correctly stated; Art. 37(4) keeps quota allocated under 517/2014 valid. Limitations correctly separate Art. 19 precharged-equipment quota."
+    },
+    {
+      "propositionId": "lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008",
+      "inputSha256": "4bb506dac791b5716375e05a2cb254a1e04f524667c26c18dfc5acb35216de3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Footnote (1) to Annex IV point 9 classifies fixed heat pumps and double-duct air-conditioning equipment as 'split' (category 9), subjecting them to the same requirements; this widens the equipment covered by point 9(e).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: for Annex IV, fixed heat pumps and double-duct air conditioners count as split systems (footnote (1) to point 9)."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11(1) second subparagraph (spare parts for repair of existing equipment), Art. 11(2) (ecodesign lifecycle exemption), Art. 11(5) (Commission exemptions) and the Art. 11(1) C2 sell-through proof rule one year after the date are only referred to generically.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the Art. 11(1)-(2) and (5) derogations and the one-year proof rule in exceptions or limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4bb506dac791b5716375e05a2cb254a1e04f524667c26c18dfc5acb35216de3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC installers in Belgian construction supply and install split systems; the placing-on-market ban limits what they can source and supply.",
+        "blind": true
+      },
+      "notes": "Annex IV point 9(e): split systems above 12 kW with GWP >= 750, from 1 January 2029, safety-requirements exception; correctly quoted from consolidated text."
+    },
+    {
+      "propositionId": "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009",
+      "inputSha256": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Footnote (1) to Annex IV point 9 moves fixed heat pumps and double-duct air conditioners into category 9 (split); they fall outside point 8(c) though self-contained in construction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition noting that fixed heat pumps and double-duct units are treated as split (point 9), not under point 8(c)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction HVAC installers supply and install such equipment; relevant to sourcing and planning.",
+        "blind": true
+      },
+      "notes": "Annex IV point 8(c): self-contained AC and heat pumps up to 12 kW with any F-gas, from 1 January 2032, safety exception capped at GWP 750; correct."
+    },
+    {
+      "propositionId": "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+      "inputSha256": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2071a4eeb35607c0ab541495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies only if a Belgian construction undertaking exports such equipment outside the Union, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 22(3)-(4) correctly stated: export ban from 12 March 2025 for Annex IV foams, technical aerosols, stationary refrigeration/AC/heat pumps with GWP >= 1000, exceptions for military equipment and products placeable under Annex IV, Commission derogation by implementing act."
+    },
+    {
+      "propositionId": "lk-9b3c2f71-e31c-46a9-8db7-d31a6f2c0005",
+      "inputSha256": "ec10484f74cdc4837848468e0de6772643b6f3a8f6a74f75c76990a8646c2ce1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Since 1 January 2026 the Art. 11(1) C2 rule requires proof that equipment supplied was lawfully placed on the market before 1 January 2025; the record refers to Art. 11 only generically.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation linking the Art. 11(1) one-year proof rule for later supply of stock placed before the date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c80839fd87006e9be3cee09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec10484f74cdc4837848468e0de6772643b6f3a8f6a74f75c76990a8646c2ce1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction/HVAC companies supply and install refrigeration equipment; relevant to sourcing.",
+        "blind": true
+      },
+      "notes": "Annex IV point 4: self-contained refrigeration (not chillers) with GWP >= 150, from 1 January 2025, safety exception; correct."
+    },
+    {
+      "propositionId": "lk-9f4b2c7a-c7b1-48d3-9a2e-b7c1d9a30009",
+      "inputSha256": "882acf3bd40a61a4e19a201d9aba6e13f76a82ea25352c71e6960f055727d7a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "For Annex IV purposes footnote (1) to point 9 also treats fixed heat pumps and double-duct air conditioners as 'split'; worth noting next to the Art. 3(39) definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation citing footnote (1) to Annex IV point 9."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "882acf3bd40a61a4e19a201d9aba6e13f76a82ea25352c71e6960f055727d7a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Classification of split versus self-contained equipment drives which Annex IV ban applies to HVAC work in construction.",
+        "blind": true
+      },
+      "notes": "Art. 3(39) definition correctly paraphrased; contrast with 'autonoom opererend' Art. 3(38)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}
