@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d71a501245dc9792a18dc2c5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-fin4-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7366f4546fafc037db141a24cd53e944134e4149",
+  "startedAt": "2026-12-16T09:16:51Z",
+  "completedAt": "2026-12-16T09:17:29Z",
+  "assigned": ["lk-954eea35-8731-4c13-9971-9549ea222c8f"],
+  "items": [
+    {
+      "propositionId": "lk-954eea35-8731-4c13-9971-9549ea222c8f",
+      "inputSha256": "c57cdb017a4ad3921e75047af7a8f2106b8e74da2ca6a5d7274e030e8b91339f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f132e517411d13cc3f2d94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        { "passageId": "p-e06c189fdf9cfc2e351ba298", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {
+        "lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109": "5eb8ea9545c2ed85386bf87018d0004a44c97de918b95c79f4f1af8140e4dac9",
+        "lk-6d54e53b-c7bf-4d7b-80a9-933101317647": "c16543f4ede15e53050fc9a782f1a2294e87cef9449c356ee1dc7e7aef9c6930"
+      },
+      "unreadSources": [
+        "Annex VII.1-6 of the Code on well-being at work (image, not extracted in the archived Justel text)",
+        "Belgian Official Gazette publication of the Code of 28 April 2017 (force on 16 December 2026 not verified beyond the Justel consolidation updated to 3 June 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "c57cdb017a4ad3921e75047af7a8f2106b8e74da2ca6a5d7274e030e8b91339f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 of the Code applies to work with (potential) exposure to biological agents, and art. VII.1-65 makes tetanus vaccination relevant to employers whose risk analysis shows a chance of exposure to Clostridium tetani, which can include construction employers; the record states only the art. VII.1-64 definitions and leaves the annex-based scope as a limitation.",
+        "blind": true
+      },
+      "notes": "Verified against the archived Justel consolidation (text updated to 3 June 2026): art. VII.1-64 wording, three definitions, 0.5 ml doses and the 4-8 week and 6-12 month intervals match; no amendment marker on the article; scope art. VII.1-1 correctly cited; the lost 'a' between the range numbers is disclosed. One definition article per record is atomic for a definition kind. Dependency digests recomputed with scripts/legal-review.py proposition_digest and match the bundle."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run once by the orchestrator at 7366f4546fafc037db141a24cd53e944134e4149 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.8,
+      "detail": "run once by the orchestrator at 7366f4546fafc037db141a24cd53e944134e4149 for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 11 }
+}
