@@ -238,17 +238,80 @@ def query(rows, as_of, domain="construction", modes=DEFAULT_MODES, text=None, ac
     return found[:limit] if limit else found
 
 
+def restriction_diagnostics(row, force, domain):
+    """Independent observed restriction-related conditions, not a gate or causal attribution."""
+    codes = set()
+    if row["lifecycle"] in ("SPLIT", "MERGED", "SUPERSEDED"):
+        codes.add("SUCCESSOR_LIFECYCLE")
+    if row["formalStatus"] == "REJECTED":
+        codes.add("FORMAL_REJECTION")
+    if row["evidenceValidation"] != "PASS":
+        codes.add("EVIDENCE_NOT_PASS")
+    if row["graphValidation"] != "PASS":
+        codes.add("GRAPH_NOT_PASS")
+    if row["reviewStatus"] in ("STALE", "FAILED", "IN_REVIEW", "BLOCKED", "PENDING"):
+        codes.add("REVIEW_" + row["reviewStatus"])
+    if row["factoryReady"] is not True:
+        codes.add("EXISTING_GATE_NOT_READY" if row["factoryReady"] is False else "EXISTING_GATE_UNVERIFIED")
+    if row["negativeAssessments"]:
+        codes.add("ADVERSE_ASSESSMENT")
+    if row["dimensions"]["correctness"] == "DISPUTED" or row["conflicts"]:
+        codes.add("ASSESSMENT_CONFLICT")
+    if force == "UNKNOWN":
+        codes.add("LEGAL_FORCE_UNKNOWN")
+    if row["productRelevance"].get(domain, "UNKNOWN") == "UNKNOWN":
+        codes.add("DOMAIN_RELEVANCE_UNKNOWN")
+    if row["dimensions"].get("applicability", "UNKNOWN") == "UNKNOWN":
+        codes.add("APPLICABILITY_UNKNOWN")
+    return codes
+
+
 def counts(rows, as_of, domain="construction", committed=COMMITTED):
-    """Mode counts with their denominator, and the most frequent restriction reasons."""
+    """Preserve first reasons; add overlapping diagnostic counts and explicit denominators."""
     by_mode, reasons = {m: 0 for m in MODES}, {}
+    by_priority = {p: {m: 0 for m in MODES} for p in PRIORITIES}
+    conditions = {}
+    conditions_by_priority = {p: {} for p in PRIORITIES}
+    gate_ready = {m: 0 for m in MODES}
+    actionable_unknown = {"domainRelevance": 0, "applicability": 0}
+    restricted_rejected = 0
+    restricted_ready_force_unknown = 0
     for r in rows:
-        m, why, _, _ = mode(r, as_of, domain, committed)
+        m, why, force, _ = mode(r, as_of, domain, committed)
+        priority = r["priority"] if r["priority"] in PRIORITIES else "UNKNOWN"
         by_mode[m] += 1
+        by_priority[priority][m] += 1
+        if r["factoryReady"] is True:
+            gate_ready[m] += 1
+        if m == "ACTIONABLE":
+            actionable_unknown["domainRelevance"] += r["productRelevance"].get(domain, "UNKNOWN") == "UNKNOWN"
+            actionable_unknown["applicability"] += r["dimensions"].get("applicability", "UNKNOWN") == "UNKNOWN"
         if m == "RESTRICTED":
             key = re.sub(r"\s*[:(].*", "", why[0])
             reasons[key] = reasons.get(key, 0) + 1
+            restricted_rejected += r["formalStatus"] == "REJECTED"
+            restricted_ready_force_unknown += r["factoryReady"] is True and force == "UNKNOWN"
+            for code in restriction_diagnostics(r, force, domain):
+                conditions[code] = conditions.get(code, 0) + 1
+                bucket = conditions_by_priority[priority]
+                bucket[code] = bucket.get(code, 0) + 1
     return {"asOf": as_of, "domain": domain, "propositions": len(rows), "modes": by_mode,
-            "restrictedFirstReason": dict(sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0])))}
+            "restrictedFirstReason": dict(sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "restrictionDiagnostics": {
+                "schemaVersion": "1.0.0",
+                "modesByPriority": by_priority,
+                "restrictedPopulation": by_mode["RESTRICTED"],
+                "restrictedObservedConditions": dict(sorted(conditions.items())),
+                "restrictedObservedConditionsByPriority": {
+                    p: dict(sorted(v.items())) for p, v in conditions_by_priority.items()},
+                "existingGateReadyByMode": gate_ready,
+                "restrictedFormalRejections": restricted_rejected,
+                "restrictedGateReadyWithUnknownLegalForce": restricted_ready_force_unknown,
+                "actionableUnknownDimensions": actionable_unknown,
+                "notice": ("Observed conditions overlap and may not independently determine the mode. "
+                           "Unknown relevance/applicability are not established legal defects. "
+                           "Counts do not authorize remediation, confirm scenario applicability or change retrieval gates.")
+            }}
 
 
 def neighbours(rows, pid):
