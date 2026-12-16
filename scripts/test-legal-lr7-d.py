@@ -191,6 +191,38 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         self.assertEqual(missing["recheckPackages"], [])
         self.assertEqual(missing["sourceIds"], ["not-indexed"])
 
+    def test_issue_309_clp_acquisition_identity_replay(self):
+        from legalfactory import source_recheck
+        # Public historical source identities from merged PR #348 and the
+        # explicit unread-source label in P1-004's published #307 review.
+        originals = [
+            ("eu-clp-amending-regulation-2024-2865",
+             "Regulation (EU) 2024/2865 amending CLP, Dutch Official Journal original",
+             "https://publications.europa.eu/resource/cellar/3de01583-a6e2-11ef-85f0-01aa75ed71a1.0017.03/DOC_1",
+             "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"),
+            ("eu-clp-application-dates-regulation-2025-2439",
+             "Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original",
+             "https://publications.europa.eu/resource/cellar/1fba871a-cfea-11f0-8da2-01aa75ed71a1.0017.03/DOC_1",
+             "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"),
+        ]
+        sources = {}
+        for sid, title, url, digest in originals:
+            identity = source_recheck.registered_instrument({
+                "authority":"LEGISLATION", "status":"VERIFIED", "title":title, "url":url})
+            sources[sid] = {"sha256":digest, "instrumentId":identity, "registeredUrl":url}
+        labels = ["Regulation (EU) 2024/2865 Article 1(24)(b),(d), Annex IV and Article 2(3),(5), "
+                  "as amended by Regulation (EU) 2025/2439: official texts consulted via EUR-Lex, "
+                  "standalone indexed archive source not found; acquire and bind exact passages "
+                  "before correcting post-2026 applicability."]
+        # Simulated index presence; the real archive/index files were published
+        # by #348, but this fixture does not attest their operative legal content.
+        indexed = {sid:"a"*64 for sid in sources}
+        matches = source_recheck.candidate_sources(labels, {}, sources, indexed)
+        self.assertEqual([m["sourceId"] for m in matches], sorted(sources))
+        self.assertEqual({m["sourceId"]:m["sourceSha256"] for m in matches},
+                         {sid:row["sha256"] for sid,row in sources.items()})
+        self.assertEqual(source_recheck.candidate_sources(labels, {}, sources, {}), [])
+
     def test_explicit_instrument_labels_keep_all_candidate_manifestations(self):
         from legalfactory import source_recheck
         sources = {
