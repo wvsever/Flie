@@ -34,6 +34,7 @@ def project(backlog, attempts, day):
                 status = "AWAITING_INDEPENDENT_SOURCE_REVIEW"
         items.append({"key": key, "identity": row["identity"], "sourceIds": row["sourceIds"],
                       "status": status, "artifact": artifact,
+                      "recoveryStatus": old.get("recoveryStatus"),
                       "lastAttemptDay": old.get("lastAttemptDay"),
                       "constructionFindingCount": row["constructionFindingCount"],
                       "historicalP0P1ConstructionLeadCount": row.get("historicalP0P1ConstructionLeadCount", 0),

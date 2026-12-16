@@ -213,19 +213,48 @@ def scan_source(root, source, cache):
     return edges, state, False
 
 
-def provision_catalog(root, sid):
+def paragraph_key(value):
+    return re.sub(r"\s+", "", value or "").casefold()
+
+
+def provision_catalog(root, source):
+    """Candidate locators bound to the indexed archive snapshot, never legal versions.
+
+    Compact passage rows omit sourceSha256, but their IDs incorporate it. Recheck
+    that binding using the existing legal-index passage identity contract.
+    """
+    sid = source["id"]
     path = root / "docs/legal-knowledge/generated/passages" / (sid + ".jsonl")
-    if not path.is_file():
+    if not path.is_file() or source.get("extraction") != "EXTRACTED":
         return None
     catalog = collections.defaultdict(list)
-    with path.open(encoding="utf-8") as f:
-        for line in f:
-            row = json.loads(line)
-            for label in (row.get("article", ""), row.get("heading", "")):
-                match = PROVISION.match(label or "")
-                if match:
-                    kind = "annex" if re.match(r"annex|bijlage|anhang", match[1], re.I) else "article"
-                    catalog[(kind, match[2].casefold())].append(row["id"])
+    try:
+        archive = root / "legal-sources" / source["file"]
+        if digest(archive.read_bytes()) != source["sha256"]:
+            return None
+        count = 0
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                row = json.loads(line)
+                count += 1
+                key = "|".join([sid, source["sha256"], str(row["firstBlock"] - 1),
+                                str(row["lastBlock"]), row["article"], row["paragraph"],
+                                row["versionId"], row["kind"]])
+                if row["id"] != "p-" + digest(key.encode())[:24]:
+                    return None
+                for label in (row["article"], row.get("heading", "")):
+                    match = PROVISION.match(label or "")
+                    if match:
+                        kind = "annex" if re.match(r"annex|bijlage|anhang", match[1], re.I) else "article"
+                        locator = (kind, match[2].casefold())
+                        catalog[locator].append(row["id"])
+                        para = paragraph_key(row["paragraph"])
+                        if para and kind == "article":
+                            catalog[locator + (para,)].append(row["id"])
+        if count != source.get("passages"):
+            return None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
     return catalog
 
 
@@ -255,9 +284,14 @@ def resolve(edge, aliases, sources, catalog_for=None):
         if status == "RESOLVED_SOURCE" and catalog_for:
             match = PROVISION.match(edge["targetProvision"])
             catalog = catalog_for(ids[0])
-            if match and catalog is not None:
+            if catalog is None:
+                target["provisionResolution"] = "TARGET_PROVISION_INDEX_UNVERIFIED"
+            elif match and not edge["targetProvision"][match.end():].strip():
                 kind = "annex" if re.match(r"annex|bijlage|anhang", match[1], re.I) else "article"
-                target["candidatePassageIds"] = sorted(set(catalog.get((kind, match[2].casefold()), [])))
+                locator = (kind, match[2].casefold())
+                if match[3]:
+                    locator += (paragraph_key(match[3]),)
+                target["candidatePassageIds"] = sorted(set(catalog.get(locator, [])))
                 target["provisionResolution"] = ("CANDIDATE_LOCATORS" if target["candidatePassageIds"]
                                                  else "TARGET_PROVISION_NOT_INDEXED")
     out["id"] = "sd-" + digest(encode(edge).encode())[:24]
@@ -302,7 +336,7 @@ def discover(root=ROOT, source_ids=None, proposition_ids=None):
 
     def catalog_for(sid):
         if sid not in catalogs:
-            catalogs[sid] = provision_catalog(root, sid)
+            catalogs[sid] = provision_catalog(root, sources[sid])
         return catalogs[sid]
 
     for sid, s in sorted(sources.items()):
@@ -327,9 +361,10 @@ def discover(root=ROOT, source_ids=None, proposition_ids=None):
         if e["target"]["resolution"] != "RESOLVED_SOURCE":
             diagnostics.append({"edgeId": e["id"], "sourceId": e["from"]["sourceId"],
                                 "code": e["target"]["resolution"]})
-        if e["target"]["provisionResolution"] == "TARGET_PROVISION_NOT_INDEXED":
+        if e["target"]["provisionResolution"] in {"TARGET_PROVISION_NOT_INDEXED",
+                                                    "TARGET_PROVISION_INDEX_UNVERIFIED"}:
             diagnostics.append({"edgeId": e["id"], "sourceId": e["from"]["sourceId"],
-                                "code": "TARGET_PROVISION_NOT_INDEXED"})
+                                "code": e["target"]["provisionResolution"]})
     props = []
     if proposition_ids is not None:
         for pid in proposition_ids:
