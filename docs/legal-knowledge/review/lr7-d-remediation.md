@@ -135,6 +135,40 @@ supported. Historical attestations are not proof that their temporal scope
 was valid at publication. No existing correction or bare final PASS is
 retroactively treated as closure.
 
+## Finding-bound remediation handoff
+
+New `remediation.plan` IMPROVER packages carry sorted `findingTargets`: one
+entry per historical observation, with the original result and finding
+digests, input proposition digest, complete finding, assessment IDs and
+subcodes. Repeated links to the same observation are grouped, never
+semantically deduplicated. The package scope includes the hash of these
+targets. At claim acquisition the executor re-evaluates the exact targets;
+an older or changed plan must be regenerated. The existing claim ledger
+retains the targets and the claim response exposes their canonical hash.
+
+A new finding-bound IMPROVEMENT submission must use protocol 1.1.0, include
+`remediationClaim: {fence, findingTargetsSha256}` and provide an item-level
+`findingMappings` entry for every authorized observation (unless the whole
+item is explicitly blocked). Each entry names `observationId`,
+`originResultReference`, `originResultSha256`, `originFindingId`,
+`originFindingSha256` and `improvementFindingId`. The latter refers to an
+existing finding in the submitted item. Its resolution and rationale record
+the proposed disposition, including continuing OPEN findings; existing
+protocol evidence requirements apply to resolved, bounded and dismissed
+findings. Submission checks the live fence, exact scope and provenance.
+This does not grant closure. Existing in-flight unbound claims and generic
+non-LR7 improvements are not retroactively changed.
+
+Existing pending final-review discovery now exposes
+`findingResolutionTargets` with digest-bound origin and correction
+references and both findings. Explicit improvement mappings are distinguished
+from legacy exact-text match candidates. The latter are leads for an
+independent reviewer, not accepted equivalences. A quality sidecar's
+resolution link must agree with the explicit published mapping when present.
+No change to the final-review claim role, existing publication checks or
+acceptance policy is made. Discovery of an additional targeted final review
+after a bare final review, successor inheritance and independent withdrawal
+remain separate outstanding work.
 
 ## Deterministic acceptance checklist
 

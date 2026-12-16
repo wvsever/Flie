@@ -155,6 +155,29 @@ class Queries(unittest.TestCase):
         self.assertEqual(retrieval.counts(rows, AS_OF)["modes"],
                          {"ACTIONABLE": 1, "CONTEXTUAL": 1, "HISTORICAL": 0, "RESTRICTED": 1, "EXCLUDED": 0})
 
+    def test_restriction_diagnostics_retains_overlapping_conditions(self):
+        rows = [
+            row(A, lifecycle="SUPERSEDED", formalStatus="REJECTED", factoryReady=False,
+                reviewStatus="FAILED", legalValidity={}, evidenceValidation="FAIL", priority="P0"),
+            row(B, legalValidity={}, priority="P1"),
+            row(C, productRelevance={"construction": "UNKNOWN"}, priority="P2"),
+        ]
+        counts = retrieval.counts(rows, AS_OF)
+        d = counts["restrictionDiagnostics"]
+        self.assertEqual(counts["modes"]["RESTRICTED"], 2)
+        self.assertEqual(counts["restrictedFirstReason"]["lifecycle SUPERSEDED"], 1)
+        self.assertEqual(d["restrictedObservedConditions"]["FORMAL_REJECTION"], 1)
+        self.assertEqual(d["restrictedObservedConditions"]["LEGAL_FORCE_UNKNOWN"], 2)
+        self.assertEqual(d["restrictedObservedConditions"]["EVIDENCE_NOT_PASS"], 1)
+        self.assertEqual(d["restrictedObservedConditionsByPriority"]["P0"]["REVIEW_FAILED"], 1)
+        self.assertEqual(d["restrictedFormalRejections"], 1)
+        self.assertEqual(d["restrictedGateReadyWithUnknownLegalForce"], 1)
+        self.assertEqual(d["existingGateReadyByMode"]["RESTRICTED"], 1)
+        self.assertEqual(d["actionableUnknownDimensions"]["domainRelevance"], 1)
+        self.assertEqual(d["actionableUnknownDimensions"]["applicability"], 1)
+        self.assertEqual(d["modesByPriority"]["P2"]["ACTIONABLE"], 1)
+        self.assertEqual(retrieval.dumps(counts), retrieval.dumps(retrieval.counts(list(reversed(rows)), AS_OF)))
+
     def test_navigation_and_compact_rows(self):
         n = retrieval.neighbours(self.rows(), B)
         self.assertEqual(n["incoming"], [{"type": "DEPENDS_ON", "from": {"id": A, "title": row()["title"],
