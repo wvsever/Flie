@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 
 FULL_RESPONSE_THRESHOLD = 8192
 SUMMARY_LIMIT = 4096
@@ -24,6 +25,35 @@ def compact_json(value):
 
 def response_summary_path(request_id):
     return f"response-summaries/{request_id}.json"
+
+
+def canonical_ranges(canonical):
+    """Locate top-level and direct result fields in the executor's indent=1 JSON.
+
+    Inclusive, one-based LF line numbers; never interpreted as a complete JSON
+    document. A changed serialization format must not yield invented offsets.
+    """
+    lines = canonical.decode("utf-8").split("\n")
+    starts = {1: [], 2: []}
+    in_result = False
+    result_end = None
+    for number, line in enumerate(lines, 1):
+        field = re.match(r'^ ("(?:[^"\\]|\\.)*"): ', line)
+        if field:
+            key = json.loads(field[1])
+            starts[1].append((key, number))
+            in_result = key == "result" and line.endswith("{")
+        elif in_result and line in (" },", " }"):
+            result_end = number
+            in_result = False
+        elif in_result:
+            field = re.match(r'^  ("(?:[^"\\]|\\.)*"): ', line)
+            if field:
+                starts[2].append((json.loads(field[1]), number))
+    def ranges(rows, end):
+        return {key: [start, rows[i + 1][1] - 1 if i + 1 < len(rows) else end]
+                for i, (key, start) in enumerate(rows[:MAX_FIELDS]) if len(key) <= 64}
+    return ranges(starts[1], len(lines) - 2), ranges(starts[2], result_end - 1) if result_end else {}
 
 
 def response_summary(response, canonical):
@@ -53,8 +83,9 @@ def response_summary(response, canonical):
         "resultFieldCount": len(result),
         "fileCount": len(files),
         "errorCount": len(errors),
-        "notice": "Navigation only. Read the canonical response and required evidence before any decision or dependent request.",
+        "notice": "Navigation only. Retrieve all required canonical fields, bindings, diagnostics and evidence before a decision or dependent request.",
     }
+    view["responseRanges"], view["resultRanges"] = canonical_ranges(canonical)
     # Bound variable metadata independently of the size and shape of an operation.
     view["resultCounts"] = {
         key: len(value) for key, value in sorted(result.items())[:MAX_FIELDS]
@@ -73,7 +104,8 @@ def response_summary(response, canonical):
     ]
     raw = (compact_json(view) + "\n").encode()
     if len(raw) > SUMMARY_LIMIT:
-        for key in ("resultCounts", "selectedScalars", "filePreview", "errorCodePreview"):
+        for key in ("resultCounts", "selectedScalars", "filePreview", "errorCodePreview",
+                    "responseRanges", "resultRanges"):
             view.pop(key)
         raw = (compact_json(view) + "\n").encode()
     # Invalid request filenames are not expected to need a summary; never block
