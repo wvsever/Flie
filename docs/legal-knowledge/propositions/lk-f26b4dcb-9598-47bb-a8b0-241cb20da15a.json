@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-f26b4dcb-9598-47bb-a8b0-241cb20da15a",
   "kind": "deadline",
-  "title": "Brussels gas technical regulation as amended by Brugel decision 414 (applicable from 1 January 2027), arts. 3.13, 3.33 and 3.38: a 'standard' gas connection (21 mbar, at most 25 m³(n)/h, at most 10 m on private land, a main of sufficient capacity on the same side of the road, not under it, within 15 m) needs no prior study apart from the billed file opening, and is carried out within twenty working days from payment of the offer, which cannot take place before the required permits and authorisations are obtained and the user's own works are done",
+  "title": "From 1 January 2027 (not yet in force): Brussels gas technical regulation as amended by Brugel decision 414, arts. 3.13, 3.33 and 3.38: a 'standard' gas connection (21 mbar, at most 25 m³(n)/h, at most 10 m on private land, a main of sufficient capacity on the same side of the road, not under it, within 15 m) needs no prior study apart from the billed file opening, and is carried out within twenty working days from payment of the offer, which cannot take place before the required permits and authorisations are obtained and the user's own works are done; the operator may on safety, reliability, efficiency, network-management or site grounds derogate from the standard connection mode or impose another one, giving reasons (art. 3.14)",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -128,6 +128,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 3.87. Les conventions relatives à un raccordement, conclues avant l'entrée en vigueur du\nprésent règlement technique, restent d'application dans la mesure où elles ne sont pas contraires au\nrèglement technique et tant qu'un contrat de raccordement ne s'y est pas substitué."
+    },
+    {
+      "id": "e13",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-c69ec8c12fff49af9ef9a280",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Pour des motifs liés à la sécurité, la fiabilité, l’efficacité ou aux contraintes techniques de gestion du\nréseau ou si la configuration des lieux le justifie, le gestionnaire du réseau de distribution peut :\n- déroger aux modes de raccordements visés à l’Art. 3.13 ;\n- imposer un autre mode de raccordement que celui sollicité par le demandeur ;\n- modifier le raccordement existant."
+    },
+    {
+      "id": "e14",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-c69ec8c12fff49af9ef9a280",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le gestionnaire du réseau de distribution notifie au propriétaire de bien immeuble/site ou à la partie\nqu’il a mandatée les motifs justifiant sa décision."
+    },
+    {
+      "id": "e15",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-c69ec8c12fff49af9ef9a280",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "sans que\ncela ne donne le droit au demandeur d’exiger un mode de raccordement « non-standard »"
     }
   ],
   "actor": {
@@ -150,6 +180,10 @@
     {
       "text": "Title III (connection code) fixes the rights and obligations of the DSO and the network users for connection to the distribution network and applies to connection installations and the users' installations (art. 3.1).",
       "evidenceIds": ["e11"]
+    },
+    {
+      "text": "The operator's examination takes account of the applicant's technical and economic interest without prejudice to other network users, but the applicant has no right to demand a 'non-standard' connection mode (art. 3.14, first subparagraph).",
+      "evidenceIds": ["e15"]
     }
   ],
   "exceptions": [
@@ -160,6 +194,10 @@
     {
       "text": "Where the rules applicable to the applicant do not allow it to pay the works in full in advance, the twenty days run from receipt of the order.",
       "evidenceIds": ["e9"]
+    },
+    {
+      "text": "For reasons of safety, reliability, efficiency or technical network-management constraints, or where the configuration of the site justifies it, the operator may derogate from the connection modes of art. 3.13, impose a connection mode other than the one requested, or modify the existing connection; it notifies its reasons to the owner of the building or site or to the party the owner mandated (art. 3.14, second and third subparagraphs). Whether the no-study rule and the twenty-day period still apply after such a derogation is not stated.",
+      "evidenceIds": ["e13", "e14"]
     }
   ],
   "timing": [
@@ -184,6 +222,7 @@
     "The second subparagraph of art. 3.38 refers to 'Art. 3.377' and 'Art. 3.355' in the archived text, apparently for arts. 3.37 (payment before works) and 3.35 (offer); these cross-references were not corrected in the quotations.",
     "Transitional rule: connection agreements concluded before the entry into force of the regulation stay applicable insofar as they are not contrary to it and until a connection contract replaces them (art. 3.87, e12). Whether a pending 24 mbar request made before 1 January 2027 keeps its standard status is not settled in the text read.",
     "LR5 improvement 2026-12-16: created as the 2027 version of the standard gas connection rule from Brugel decision 414 (reviewer finding on lk-580b96fb-2f97-4a88-850a-e68bfc75f5ef: standard pressure 24 mbar becomes 21 mbar).",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w20-fxa-fix): after a blind Opus final review (run-lr5-opus-w20-g3-fa, package lp-054ff713ddf90480ec88035c) the operator's power under art. 3.14 to derogate from the art. 3.13 connection modes, impose another mode or modify the existing connection, with notice of reasons to the owner or its mandatary (p-c69ec8c12fff49af9ef9a280), was added as an exception, and the applicant's lack of a right to demand a non-standard mode as a condition. Art. 3.14 has no counterpart in art. 64 of the 2018 gas regulation, which keeps only the applicant's interest and the transmission-network referral. The title now begins 'From 1 January 2027 (not yet in force)'.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "legalValidity": {
