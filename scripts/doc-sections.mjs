@@ -35,7 +35,7 @@ function locate(markdown) {
 }
 
 const [file, selector, ref = 'HEAD'] = process.argv.slice(2);
-if (!file || !selector || !/^[A-Za-z0-9_./-]+\\.md$/.test(file) || file.startsWith('/') || file.split('/').includes('..') || !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(ref)) {
+if (!file || !selector || !/^[A-Za-z0-9_./-]+\.md$/.test(file) || file.startsWith('/') || file.split('/').includes('..') || !/^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(ref)) {
   console.error('Usage: node scripts/doc-sections.mjs FILE.md ANCHOR|--list [REF]');
   process.exit(2);
 }
