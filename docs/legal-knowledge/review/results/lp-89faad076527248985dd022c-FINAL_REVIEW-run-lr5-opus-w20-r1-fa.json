@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-89faad076527248985dd022c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-r1-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T20:13:15Z",
+  "completedAt": "2026-12-16T20:16:41Z",
+  "assigned": [
+    "lk-00647ba3-5785-48c0-afeb-d8597356d843",
+    "lk-37ad41d8-312b-4da7-a32c-c6a1f626e064",
+    "lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760",
+    "lk-58fc2411-5c06-495a-9a09-bbb4d6ffea3c",
+    "lk-5e97a53b-e13b-43a2-bff3-a7d30430ae42",
+    "lk-cb00c762-325e-4dbb-835b-06b44acfd8ac",
+    "lk-d058bb10-a560-41e7-adb8-98ce5dd0eded",
+    "lk-f26b4dcb-9598-47bb-a8b0-241cb20da15a",
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-f05a9841-9a3f-4582-b02b-e2929113c545"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00647ba3-5785-48c0-afeb-d8597356d843",
+      "inputSha256": "9bfcf8b6771ed7ebb3d6046e85a837f036d9c1e532fbb41d12d13717c4b43bb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f161380b8c7c17b5065e7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-928e91a0b4b8bf6027666aa3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760": "27d127db957a7f500549427f18c9980d3e4116f04538eadf04bc741810a3e52d"
+      },
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Brugel decision 260 (2024) amended regulation text: Gazette copy has no text layer",
+        "Articles amended by Brugel decision 136 (2020): coordinated text not archived",
+        "Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9bfcf8b6771ed7ebb3d6046e85a837f036d9c1e532fbb41d12d13717c4b43bb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building or renovating in Brussels deals with Sibelga gas connections and meter rooms as applicant, network user or owner's contractor.",
+        "blind": true
+      },
+      "notes": "Art. 117 fifth subparagraph checked against decision 80 annex B and decision 414 art. 3.71; substance unchanged on 1 January 2027; decision 260 does not touch art. 117. No active duplicate (lk-2aa02e2f covers first to fourth subparagraphs). Dependency on lk-4f867cc9 bound."
+    },
+    {
+      "propositionId": "lk-37ad41d8-312b-4da7-a32c-c6a1f626e064",
+      "inputSha256": "02d11e21055af9a4a63b7c29dd374191a7f25c3e2fed70768a1ce3c472f020be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 1.17 § 3 is a permission of the operator ('peut échanger'); kind 'obligation' fits it loosely, although the action and limitations state the permission correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use a permission kind if the schema offers one, or say in the title that it is a permission."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eac95436d7235e2c1de9e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebcff402a6d76d87e13a15d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Brugel decision 260 (2024) amended regulation text: Gazette copy has no text layer",
+        "Articles amended by Brugel decision 136 (2020): coordinated text not archived",
+        "Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "02d11e21055af9a4a63b7c29dd374191a7f25c3e2fed70768a1ce3c472f020be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building or renovating in Brussels deals with Sibelga gas connections and meter rooms as applicant, network user or owner's contractor.",
+        "blind": true
+      },
+      "notes": "Art. 1.17 § 3 verified in decision 414; 2018 art. 10 has no counterpart; clearly marked not in force before 1 January 2027. No active duplicate."
+    },
+    {
+      "propositionId": "lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760",
+      "inputSha256": "27d127db957a7f500549427f18c9980d3e4116f04538eadf04bc741810a3e52d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f39117fe1d40da2c3079d769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaaeb6919192fe2aeba16e75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Brugel decision 260 (2024) amended regulation text: Gazette copy has no text layer",
+        "Articles amended by Brugel decision 136 (2020): coordinated text not archived",
+        "Gazette publication of Brugel decision 414 (not archived)",
+        "Regional Urban Planning Regulation (RRU) of 21 November 2006, Title I art. 11"
+      ],
+      "attestation": {
+        "propositionSha256": "27d127db957a7f500549427f18c9980d3e4116f04538eadf04bc741810a3e52d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building or renovating in Brussels deals with Sibelga gas connections and meter rooms as applicant, network user or owner's contractor.",
+        "blind": true
+      },
+      "notes": "Art. 77 (gas annex B) and art. 3.17 (decision 414) read; same substance; not touched by decision 260. RRU not read is recorded. No active duplicate (lk-44f7eea4 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-58fc2411-5c06-495a-9a09-bbb4d6ffea3c",
+      "inputSha256": "2b5dcb48cbc67e0fe1c942cc334f879f8cf5e0efe952f7ce275f55cde9be36a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6d0293a6e653b9893fa075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da8e41d2123685706e855e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e0f9a0b9c9b75931c3c4814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0464f7277110740d272a31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a428924e5a1e310644003a74",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Brugel decision 260 (2024) amended regulation text: Gazette copy has no text layer",
+        "Articles amended by Brugel decision 136 (2020): coordinated text not archived",
+        "Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2b5dcb48cbc67e0fe1c942cc334f879f8cf5e0efe952f7ce275f55cde9be36a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building or renovating in Brussels deals with Sibelga gas connections and meter rooms as applicant, network user or owner's contractor.",
+        "blind": true
+      },
+      "notes": "Art. 21 § 1 (gas annex B) and art. 1.42 § 1 (decision 414) read: same wording. Decision 260 amends arts. 9, 22bis etc., not art. 21. No active duplicate."
+    },
+    {
+      "propositionId": "lk-5e97a53b-e13b-43a2-bff3-a7d30430ae42",
+      "inputSha256": "f876699452bd3271efe9916f5b6572da047b64162422255f6381a722ab0babc2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 21 § 3, first subparagraph, is a separate duty of the network user (inform the operator in writing of its own access procedures or specific safety rules), with its own trigger and a fallback in the second subparagraph (operator follows its own safety rules). The record lists it as a 'condition' of the § 2 access duty, which misstates the logic: the § 2 duty of the user, owner or occupant does not depend on it. The record also folds in the § 5 damages liability, which covers §§ 1 to 4 generally, and the title describes the 2027 cut-off power.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e5", "e14"],
+          "proposedCorrection": "Keep this record for art. 21 § 2 (free permanent or immediate access by the user, owner or occupant; domicile consent; common parts; user keeps surroundings clear), with § 5 as a consequence noted in limitations or timing. Move § 3 (written notice of the user's own access procedures, with the fallback of the second subparagraph) to its own record bounded to 31 December 2026 (art. 1.42 § 3 from 2027). Drop the 2027 cut-off power from the title; keep it in limitations or a separate from-2027 record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitations contradict each other: one says § 5 is context, while § 5 is a condition and in the title; the acac-imp note says the record states 'art. 21 §§ 1-2 only' though § 1 was moved to lk-58fc2411.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove or update the stale limitation notes so they match the record's scope.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3ea0de435621a8e20b51ac2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3f3680c05dfcb3724bc34b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da8e41d2123685706e855e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613fba6fef09b576db162367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e0f9a0b9c9b75931c3c4814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0464f7277110740d272a31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe18ce8f79708cebc6a4ccf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7efc4e2e9767e4d5b730672d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Brugel decision 260 (2024) amended regulation text: Gazette copy has no text layer",
+        "Articles amended by Brugel decision 136 (2020): coordinated text not archived",
+        "Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f876699452bd3271efe9916f5b6572da047b64162422255f6381a722ab0babc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building or renovating in Brussels deals with Sibelga gas connections and meter rooms as applicant, network user or owner's contractor.",
+        "blind": true
+      },
+      "notes": "Wording of art. 21 §§ 2, 3, 5 and art. 1.42 verified; currency correct; the defect is atomicity only. No active duplicate."
+    },
+    {
+      "propositionId": "lk-cb00c762-325e-4dbb-835b-06b44acfd8ac",
+      "inputSha256": "99b09b41117bcf281944828074816d635188fd6eed75c8b71d23b616d6b56f19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa10a080e7f5a3bfb1d07360",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d4a6c00e207d43e7d380e73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebcff402a6d76d87e13a15d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca24e1742525d8d6177afe3f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Brugel decision 260 (2024) amended regulation text: Gazette copy has no text layer",
+        "Articles amended by Brugel decision 136 (2020): coordinated text not archived",
+        "Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels ordinance of 13 February 2014 on electronic communication with public authorities (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "99b09b41117bcf281944828074816d635188fd6eed75c8b71d23b616d6b56f19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building or renovating in Brussels deals with Sibelga gas connections and meter rooms as applicant, network user or owner's contractor.",
+        "blind": true
+      },
+      "notes": "Art. 1.17 § 1 first and fourth subparagraphs and § 2 verified; art. 1.50 § 2 derogation correctly added; not in force before 1 January 2027 stated. No active duplicate (lk-c6fc3fd6 is the 2018 art. 10 rule for the earlier period)."
+    },
+    {
+      "propositionId": "lk-d058bb10-a560-41e7-adb8-98ce5dd0eded",
+      "inputSha256": "4400e58597ae92e2d6404db68cd6f41b6848c040c97206db8ea57d38c9b7932a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa10a080e7f5a3bfb1d07360",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebcff402a6d76d87e13a15d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Brugel decision 260 (2024) amended regulation text: Gazette copy has no text layer",
+        "Articles amended by Brugel decision 136 (2020): coordinated text not archived",
+        "Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4400e58597ae92e2d6404db68cd6f41b6848c040c97206db8ea57d38c9b7932a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The operator's correspondence duty binds Sibelga; for a construction company it is context on what operator letters must contain, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 1.17 § 1 second and third subparagraphs verified, including the proof-of-sending sentence; new from 2027 and marked not yet in force. No active duplicate."
+    },
+    {
+      "propositionId": "lk-f26b4dcb-9598-47bb-a8b0-241cb20da15a",
+      "inputSha256": "c04283f8d6e9c3730cfa9a138df67d815c5b78ae9e5150e2b26a6348a5d20ca3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The record joins the no-study rule (art. 3.33), the twenty-day period (art. 3.38) and the operator's art. 3.14 power to derogate from the connection modes; the art. 3.14 first-subparagraph sentence is listed as a condition of the period although it concerns the examination of the request. The text is quoted correctly and the scope stays one procedure, so this is not blocking.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e13", "e15"],
+          "proposedCorrection": "Consider a separate from-2027 record for art. 3.14 (operator's derogation power, notice of reasons) and keep only a cross-reference here."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 3.38, third subparagraph (the operator may still require advance payments in the second-subparagraph case, as far as the rules allow) is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the advance-payment reservation to the second exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ea309734ad4880ea0af6de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c387036270a832dc66ed5ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a07f05d9db303ca787e9af8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a11182030f716c5d317f30bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a41d93f6d195cd27a55d2147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc6e03cc571559cb736e248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c69ec8c12fff49af9ef9a280",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Brugel decision 260 (2024) amended regulation text: Gazette copy has no text layer",
+        "Articles amended by Brugel decision 136 (2020): coordinated text not archived",
+        "Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c04283f8d6e9c3730cfa9a138df67d815c5b78ae9e5150e2b26a6348a5d20ca3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building or renovating in Brussels deals with Sibelga gas connections and meter rooms as applicant, network user or owner's contractor.",
+        "blind": true
+      },
+      "notes": "Arts. 3.13, 3.14, 3.33, 3.38 and 1.3 verified against decision 414; 2018 arts. 63, 64, 81, 86 compared (24 to 21 mbar; 'vingt jours ouvrables' to 'vingt jours' with art. 1.3 default). Marked not in force before 1 January 2027. No active duplicate (lk-580b96fb is the 2018 rule; lk-175f2fd3 covers non-standard art. 3.53)."
+    },
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "2eea09506d32c8ebdaa25b74d0fdbe54bede37edfc8c9e4e47ac028695cad731",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The record states without exception that without notification in time the permit is deemed refused (art. 178/1). Art. 197/22 (inserted by BESL 2026-07-09/28, in force 20 August 2026, archived CoBAT Justel text, cited in record lk-975381cf) provides that for applications under art. 197/19 § 1, 1° (solar installations of 100 kW or less) the permit is, 'in afwijking van artikel 178/1', deemed granted as applied for if the delegated official does not notify within the art. 197/21 period, provided the solar capacity does not exceed the existing connection capacity; otherwise art. 178/1 stays applicable. The chapter IIIter exception mentions only the 30- or 90-day periods, so the record misstates the default for a category of works directly relevant to construction companies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e14"],
+          "proposedCorrection": "Add an exception (citing the art. 197/22 passage): from 20 August 2026, for chapter IIIter applications concerning exclusively solar installations of 100 kW or less, failure to notify within the art. 197/21 period means the permit is deemed granted as applied for, unless the solar capacity exceeds the existing connection capacity, in which case art. 178/1 applies; see record lk-975381cf-f9db-4694-bbc7-f704285ed112. Note also that art. 197/21 disapplies arts. 177/1, 178 § 2 second paragraph and 191 for those applications.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cb84e9f8b71a217e1d0c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86fd3ca07e2e09a6d84c60e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived; Dutch Justel consolidation read)",
+        "Government decree fixing summer holiday dates under CoBAT art. 12/1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2eea09506d32c8ebdaa25b74d0fdbe54bede37edfc8c9e4e47ac028695cad731",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies applying for or carrying out permitted works in Brussels depend on the delegated official's decision period and its default.",
+        "blind": true
+      },
+      "notes": "Art. 178 §§ 1, 2, 4, 178/1, 194/1, 191, 177/1, 197/13 and 197/21 verified in the Justel Dutch consolidation (updated to 27 October 2026); no amendment of art. 178 after 2019. Only the art. 197/22 derogation is missing. No active duplicate."
+    },
+    {
+      "propositionId": "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+      "inputSha256": "fcc94002077888ced93da5bdffa10ddb7ccda87a83e9cde9c0c08589b06d21e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The consequence of default includes the delegated official's own 45-day period, deemed refusal and 30-day and holiday extensions under art. 178/2, a separate rule of another actor. No other active record states art. 178/2, so keeping it here as a consequence does not create a duplicate, but a separate record would be cleaner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e11"],
+          "proposedCorrection": "Consider a separate record for art. 178/2 and keep only the art. 156/1 automatic referral here with a cross-reference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-631deef28d2a6a11b6eff2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f056e690b5dcfbff3294f9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived; Dutch Justel consolidation read)",
+        "Government decree fixing summer holiday dates under CoBAT art. 12/1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fcc94002077888ced93da5bdffa10ddb7ccda87a83e9cde9c0c08589b06d21e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies applying for permits in Brussels depend on the college's decision period and the default referral.",
+        "blind": true
+      },
+      "notes": "Art. 156 §§ 1-2, 156/1, 178/2, 126/1, 191 and 194/1 verified in the Justel consolidation; current wording since 1 September 2019; chapter IIIbis and IIIter derogations concern the delegated official only. No active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
