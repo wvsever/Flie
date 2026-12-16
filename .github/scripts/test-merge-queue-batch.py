@@ -546,7 +546,7 @@ class BatchTests(unittest.TestCase):
 
     def test_verified_combined_ci_infrastructure_retries_but_validation_does_not(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
-                            ci_state=Mock(return_value="failed"),
+                            ci_approval_state=Mock(return_value=("failed", [], [])),
                             latest_run=Mock(return_value={"id": 99, "run_attempt": 1}),
                             run_failure=Mock(return_value=("infrastructure", "runner lost")),
                             INFRA_RETRIES=2, notice=Mock())
