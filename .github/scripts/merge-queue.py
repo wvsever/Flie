@@ -142,6 +142,8 @@ SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
 BATCH_SIZE = setting("BATCH_SIZE", 1, 1, 8)
 # Optional preparation is not an admitted integration. Do not reserve main indefinitely for it.
 BATCH_PREPARE_RESERVATION_SECONDS = setting("BATCH_PREPARE_RESERVATION_SECONDS", 120, 0, 600)
+# Match the batch preparation request's durable expiration; waiting is non-exclusive.
+BATCH_SYNC_WAIT_MINUTES = 10
 RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
 
 
@@ -1070,8 +1072,6 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
                 # new red CI runs and reserve the queue ahead of healthy work.
                 mark(pr, "queue:blocked", f"Exact-head CI still fails ({why}); push a fix, re-run CI "
                      "successfully or explicitly remove queue:blocked to retry synchronization", enabled)
-                if sync_blocked is not None:
-                    sync_blocked.add(blocked_key)
                 return "skip"
         if stale_ci == "pending":
             active = latest_run(running, head, branch)
@@ -1079,6 +1079,12 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
                 mark(pr, "queue:waiting", "Recent exact-head CI running; defer synchronization", enabled)
                 return "retry"
         if publication:
+            # An optional batch may already have filed an exact-head/base fenced sync.
+            # Do not file a second ordinary request while that one is live, or reserve
+            # main just because optional preparation has yielded.
+            if pending_batch_sync(pr, publication, base):
+                notice(f"#{number}: fenced batch sync pending; ordinary queue remains available")
+                return "retry"
             # Only Factory publications need the changed-file manifest here.
             # An incomplete listing must never fall back to a generic update.
             files = list(pages(f"/pulls/{number}/files"))
@@ -1359,6 +1365,14 @@ def summary(enabled):
         file.write("\n".join(lines) + "\n")
 
 
+def pending_batch_sync(pr, publication, base):
+    rid = sync_request_id("batch:" + publication, pr["head"]["sha"], base)
+    filed = read_file(f"factory-requests/{rid}.json", FACTORY_BRANCH)
+    return (filed is not None
+            and now() - parse_time(json.loads(filed)["createdAt"]) < datetime.timedelta(minutes=BATCH_SYNC_WAIT_MINUTES)
+            and read_file(f"responses/{rid}.json", FACTORY_RESPONSES) is None)
+
+
 def pending_sync(pr, base):
     """True while a Factory publish.sync of this publication head onto this main is filed and unanswered."""
     publication = publication_id(pr["head"]["ref"])
@@ -1538,7 +1552,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             recovery.diagnostic(notice, "CLEANUP_REFS", error)
     while monotonic() < deadline:
-        if policy_changed(verified_policy):
+        if phase_call("policy_reload", policy_changed, verified_policy):
             request_followup(True)
             return failures
         if batch is not None:
@@ -1586,7 +1600,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         attempted = set()
         while monotonic() < deadline:
             try:
-                if SPECULATIVE_SYNC and policy_changed(verified_policy):
+                if SPECULATIVE_SYNC and phase_call("policy_reload", policy_changed, verified_policy):
                     request_followup(True)
                     return failures
                 # Without speculation, the only authoritative PR read needed
@@ -1599,7 +1613,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                     key = (pr["head"]["sha"], main_sha())
                     if key not in attempted:
                         try:
-                            prefile_next(pr, progress["ordered"], prefiles)
+                            phase_call("speculative_sync", prefile_next, pr, progress["ordered"], prefiles)
                         except Exception as error:  # noqa: BLE001 - speculation cannot block the head
                             notice(f"#{number}: speculative Factory sync deferred: {type(error).__name__}: {error}")
                         # The head may still be updating or dispatching CI; try once CI is pending.
@@ -1618,7 +1632,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 # Reload after waiting, against the same freshly observed
                 # main used for ancestry. Never reuse a pre-sleep ref snapshot.
                 observed_base = main_sha()
-                if policy_changed(verified_policy, observed_base=observed_base):
+                if phase_call("policy_reload", policy_changed, verified_policy, observed_base=observed_base):
                     request_followup(True)
                     return failures
                 try_batch = (lambda n, h, b: batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE,
