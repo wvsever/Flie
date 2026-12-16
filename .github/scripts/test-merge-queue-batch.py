@@ -183,6 +183,19 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises(batch.Ineligible):
             batch.member_changes(q, pr, "owner", BASE, {})
 
+    @patch.object(batch, "eligible", return_value=True)
+    def test_unsupported_paths_short_circuit_ci_and_review_reads(self, eligible):
+        for preparing in (False, True):
+            q, pr = self.fixture(path="scripts/legalfactory/remote.py")
+            with self.assertRaisesRegex(batch.Ineligible, "unsupported code"):
+                batch.member_changes(q, pr, "owner", BASE, {}, preparing=preparing)
+            q.ci_runs.assert_not_called()
+            q.unresolved_threads.assert_not_called()
+            q.owner_merge_allowed.assert_not_called()
+            q.pages.assert_not_called()
+        # The contract is classified as legal tooling for CI, not as batch-safe content.
+        self.assertFalse(batch.supported_paths(["docs/legal-knowledge/review/temporal-attestation.schema.json"]))
+
     def test_commit_must_preserve_exact_tree_and_all_parents(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
         q = SimpleNamespace(api=Mock(return_value={"parents": [{"sha": s} for s in (BASE, A, B)],

@@ -59,6 +59,12 @@ jobs:
           if [[ "$previous" =~ ^[0-9]+$ ]]; then
             gh run download "$previous" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-previous" || echo "Previous metadata unavailable"
           fi
+      - name: Recover missing independent review handoffs from retained candidate artifacts
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/legal-acquisition-review-recovery.py "$RUNNER_TEMP/acquisition-previous/backlog.json" "$RUNNER_TEMP/acquisition-previous/attempts.json" "$RUNNER_TEMP/acquisition-plan/review-recovery.json" --repository "$GITHUB_REPOSITORY"
       - name: Retrieve compact dependency hints
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
