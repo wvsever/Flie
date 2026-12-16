@@ -48,8 +48,7 @@ function locate(markdown) {
         kind: line.startsWith('|') ? 'row' : 'anchor',
       });
     }
-    const op =
-      /^\|\s*((?:`[a-z][a-zA-Z0-9]*\.[a-z][a-zA-Z0-9]*`\s*(?:\/\s*)?)+)\s*\|/.exec(line);
+    const op = /^\|\s*((?:`[a-z][a-zA-Z0-9]*\.[a-z][a-zA-Z0-9]*`\s*(?:\/\s*)?)+)\s*\|/.exec(line);
     if (op) {
       for (const m of op[1].matchAll(/`([^`]+)`/g)) {
         entries.push({ anchor: m[1], start: i + 1, level: 0, kind: 'row' });
@@ -60,7 +59,9 @@ function locate(markdown) {
     const next = entries
       .slice(i + 1)
       .find(
-        (x) => x.start > e.start && (e.kind === 'anchor' || (x.kind === 'heading' && x.level <= e.level)),
+        (x) =>
+          x.start > e.start &&
+          (e.kind === 'anchor' || (x.kind === 'heading' && x.level <= e.level)),
       );
     const end = e.kind === 'row' ? e.start : (next?.start ?? lines.length + 1) - 1;
     return {
@@ -91,7 +92,8 @@ function git(args) {
 const commit = git(['rev-parse', '--verify', ref + '^{commit}']).trim();
 const blob = git(['rev-parse', '--verify', commit + ':' + file]).trim();
 const entries = locate(git(['show', commit + ':' + file]));
-const matches = selector === '--list' ? entries : entries.filter((entry) => entry.anchor === selector);
+const matches =
+  selector === '--list' ? entries : entries.filter((entry) => entry.anchor === selector);
 if (selector !== '--list' && matches.length !== 1) {
   console.error('Locator missing or ambiguous; inspect the document or select an exact anchor.');
   process.exit(1);
