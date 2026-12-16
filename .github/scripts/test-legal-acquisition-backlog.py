@@ -115,6 +115,9 @@ class BacklogTests(unittest.TestCase):
             candidate = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=eng")
             rows, batch = b.build(root, [archived], [candidate], {}, set(), {}, set(), {}, "2026-12-16", 10)
             self.assertEqual(rows[0]["status"], "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW")
+            self.assertEqual(rows[0]["otherManifestations"][0]["sha256"], archived["sha256"])
+            self.assertEqual(rows[0]["otherManifestations"][0]["url"], archived["url"])
+            self.assertNotEqual(rows[0]["otherManifestations"][0]["identity"], rows[0]["identity"])
             self.assertFalse(batch)
 
     def test_attempts_distinguish_temporary_transport_and_manual_failures(self):
@@ -205,6 +208,32 @@ class BacklogTests(unittest.TestCase):
                          "REVIEW_ARTIFACT_EXPECTED_EXPIRED")
         row["status"] = "SOURCE_NOT_INDEXED"
         self.assertFalse(review_queue.project({"rows":[row]},state,"2026-12-16")["items"])
+
+    def test_handoff_routes_archived_alternative_and_preserves_historical_leads(self):
+        digest = "a" * 64
+        url = "https://example.org/candidate"
+        candidate = {"id": "test", "url": url, "title": "Synthetic", "authority": "LEGISLATION"}
+        row = {"key": "k", "identity": ["EU"], "sourceIds": ["test"],
+               "status": "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW",
+               "otherManifestations": [{"id": "test", "state": "SOURCE_NOT_REVIEWED", "sha256": "b" * 64}],
+               "candidates": [candidate], "constructionFindingCount": 0, "propositionIds": [],
+               "historicalAffectedPropositionIds": ["p1"], "historicalP0P1ConstructionLeadIds": ["p1"]}
+        state = {"k": {"outcome": "DOWNLOADED_UNREVIEWED", "sha256": digest, "url": url,
+                       "candidateArtifact": {"sourceId": "test", "sha256": digest, "runId": "123",
+                                             "expectedExpiryDay": "2026-12-23"}}}
+        result = review_queue.project({"rows": [row]}, state, "2026-12-16")
+        item = result["items"][0]
+        self.assertEqual(result["counts"], {"ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW": 1})
+        self.assertEqual(result["artifactCounts"], {"AWAITING_INDEPENDENT_SOURCE_REVIEW": 1})
+        self.assertEqual(item["candidate"], candidate)
+        self.assertEqual(item["archiveAlternatives"], row["otherManifestations"])
+        self.assertEqual(item["historicalAffectedPropositionIds"], ["p1"])
+        self.assertFalse(item["archiveApprovalGranted"])
+        self.assertEqual(item["legalForce"], "UNVERIFIED")
+        row["status"] = "CANDIDATE_AWAITING_REVIEW"
+        row["otherManifestations"] = []
+        self.assertEqual(review_queue.project({"rows": [row]}, state, "2026-12-16")["counts"],
+                         {"AWAITING_INDEPENDENT_SOURCE_REVIEW": 1})
 
     def test_candidate_digest_checked_before_recording_artifact(self):
         with tempfile.TemporaryDirectory() as d:
