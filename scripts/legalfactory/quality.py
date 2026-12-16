@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck
+from . import claims, finding_ledger, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -384,7 +384,7 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
                   f["resolution"] in ("OPEN", "BOUNDED")}
     evidence_ids = {e["id"] for e in raw[pid].get("evidence", [])}
     passage_ids = {p["passageId"] for p in item["passages"] if p["outcome"] != "BLOCKED"}
-    referenced_passages = set()
+    referenced_passages = finding_ledger.validate_resolution_links(a, result, item, indexed_results)
     fresh_prop = digests[pid] == digest
     for name, d in list(a["dimensions"].items()) + list(a["productRelevance"].items()):
         v, refs, missing = d["value"], set(d["evidenceRefs"]), d["missingSources"]
@@ -636,6 +636,11 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                     "assessments":[{"id":e["id"], "asOf":e["assessment"]["asOf"], "staleReasons":e["staleReasons"],
                                     "temporalValidity":e["temporalValidity"],
                                     "resultReference":e["assessment"]["resultReference"],
+                                    "resultSha256":e["assessment"]["resultSha256"],
+                                    "sourceDigests":e["assessment"]["sourceDigests"],
+                                    "dependencyDigests":e["assessment"]["dependencyDigests"],
+                                    "policyVersion":e["assessment"]["policyVersion"],
+                                    "findingResolutions":e["assessment"].get("findingResolutions", []),
                                     "adversarialReview":{k:v["outcome"] for k,v in
                                                          e["assessment"].get("adversarialReview", {}).items()},
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
