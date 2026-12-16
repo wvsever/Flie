@@ -5,6 +5,10 @@ import importlib.util
 import io
 import urllib.error
 import json
+import os
+import subprocess
+import tempfile
+import time
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -410,6 +414,99 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(batch.workload_capacity(q), 75)
         with patch.dict(batch.os.environ, {"FLIE_QUEUE_RUNNER_CAPACITY": "invalid"}):
             self.assertEqual(batch.workload_capacity(q), 75)
+
+
+class LocalGitTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.repo = Path(self.temp.name)
+        self.git("init", "--initial-branch=main")
+        self.git("config", "user.name", "Queue test")
+        self.git("config", "user.email", "queue@example.invalid")
+        self.git("config", "uploadpack.allowFilter", "true")
+        self.git("config", "uploadpack.allowAnySHA1InWant", "true")
+        (self.repo / "original.md").write_text("original\n")
+        self.base = self.commit("base")
+        self.store = batch._git.GitStore(self.repo.as_uri(), max_files=2000)
+        self.addCleanup(self.store.close)
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.repo), *args],
+                                       stderr=subprocess.DEVNULL).decode().strip()
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def test_large_comparison_exact_tree_and_warm_cache(self):
+        folder = self.repo / "docs" / "legal-knowledge" / "review" / "results"
+        folder.mkdir(parents=True)
+        for i in range(1200):
+            (folder / f"result-{i:04d}.json").write_text(f'{{"record":{i}}}\n')
+        head = self.commit("large publication")
+        start = time.monotonic()
+        result = self.store.compare(self.base, head)
+        cold_ms = (time.monotonic() - start) * 1000
+        self.assertEqual(len(result["files"]), 1200)
+        self.assertEqual(result["merge_base_commit"]["sha"], self.base)
+        self.assertEqual(result["ahead_by"], 1)
+        self.assertEqual(result["behind_by"], 0)
+        fetches = self.store.fetches
+        start = time.monotonic()
+        self.assertEqual(self.store.compare(self.base, head), result)
+        warm_ms = (time.monotonic() - start) * 1000
+        self.assertEqual(self.store.fetches, fetches)
+        changes = [{"path": f["filename"], "sha": f["sha"], "mode": "100644", "type": "blob"}
+                   for f in result["files"]]
+        root = self.store.tree(self.base)
+        tree = self.store.combined_tree(root, changes)
+        self.assertEqual(tree, self.git("rev-parse", head + "^{tree}"))
+        self.assertTrue(batch.within_file_budget(1, 1200, 100, self.store.max_files))
+        self.assertFalse(batch.within_file_budget(1, 1200, 801, self.store.max_files))
+        with patch.object(batch, "local_store", return_value=self.store):
+            q = SimpleNamespace(api=Mock(return_value={"sha": tree}))
+            self.assertEqual(batch.verified_tree(q, root, changes), tree)
+            q.api.return_value = {"sha": BASE}
+            with self.assertRaises(batch.Ineligible):
+                batch.verified_tree(q, root, changes)
+        self.store.max_files = 100
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.diff(self.base, head)
+        # Compare cold and warm local latency; the real API benchmark is separate.
+        print(f"Git fixture benchmark files=1200 cold_ms={cold_ms:.2f} warm_ms={warm_ms:.2f}")
+
+    def test_rename_delete_mode_and_symlink_inventory(self):
+        self.git("mv", "original.md", "renamed.md")
+        (self.repo / "executable.md").write_text("x\n")
+        (self.repo / "executable.md").chmod(0o755)
+        (self.repo / "symlink.md").symlink_to("renamed.md")
+        head = self.commit("unusual changes")
+        by_path = {f["filename"]: f for f in self.store.compare(self.base, head)["files"]}
+        self.assertEqual(by_path["original.md"]["status"], "removed")
+        self.assertEqual(by_path["renamed.md"]["status"], "added")
+        self.assertEqual(by_path["executable.md"]["mode"], "100755")
+        self.assertEqual(by_path["symlink.md"]["mode"], "120000")
+
+    def test_divergence_and_missing_object_fail_closed(self):
+        (self.repo / "a.md").write_text("a\n")
+        head = self.commit("source")
+        self.git("checkout", "--detach", self.base)
+        (self.repo / "b.md").write_text("b\n")
+        current = self.commit("integration base")
+        result = self.store.compare(current, head)
+        self.assertEqual((result["ahead_by"], result["behind_by"]), (1, 1))
+        self.assertEqual(result["merge_base_commit"]["sha"], self.base)
+        self.assertEqual([f["filename"] for f in result["files"]], ["a.md"])
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.compare(current, "f" * 40)
+
+    def test_ancestor_directory_collision_rejected(self):
+        changes = [{"path": "docs/a", "sha": A}, {"path": "docs/a-other", "sha": B},
+                   {"path": "docs/a/child", "sha": OLD}]
+        with self.assertRaises(batch.Ineligible):
+            batch.coalesce_changes(SimpleNamespace(), BASE, changes, {})
 
 
 if __name__ == "__main__":

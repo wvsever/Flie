@@ -19,8 +19,7 @@ from types import SimpleNamespace
 
 PREFIX = "merge-queue/group/"
 BOT = "github-actions[bot]"
-# GitHub compare exposes at most 300 changed files. Never accept a truncated
-# member diff; exact changed_files equality remains mandatory.
+# Legacy API-only test adapter cap; production uses the bounded local object store.
 MAX_FILES = 300
 # Allow two large compatible members up to the hard cap. Additional members
 # are bounded by a softer tree-construction budget.
@@ -41,6 +40,11 @@ MARKER = "Flie merge group v1\n"
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_scope)
+_git_spec = importlib.util.spec_from_file_location("queue_git", Path(__file__).with_name("merge-queue-git.py"))
+_git = importlib.util.module_from_spec(_git_spec)
+_git_spec.loader.exec_module(_git)
+_store = None
+
 _recovery_spec = importlib.util.spec_from_file_location(
     "merge_queue_recovery", Path(__file__).with_name("merge-queue-recovery.py"))
 _recovery = importlib.util.module_from_spec(_recovery_spec)
@@ -160,6 +164,39 @@ def require(condition, reason):
         raise Ineligible(reason)
 
 
+def local_store(q):
+    """Production always uses local Git; API-only adapters are retained for network-free mocks."""
+    repo = getattr(q, "REPO", None)
+    if not isinstance(repo, str) or not repo:
+        return None
+    global _store
+    require(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo), "invalid repository")
+    require(bool(os.environ.get("GH_TOKEN")), "local Git fetch token unavailable")
+    if _store is None:
+        _store = git_call(_git.GitStore, "https://github.com/" + repo + ".git", os.environ["GH_TOKEN"])
+    return _store
+
+
+def git_call(function, *args):
+    try:
+        return function(*args)
+    except (ValueError, OSError) as error:
+        # Never fall back to a potentially truncated API comparison.
+        raise Ineligible("exact local Git operation unavailable: " + type(error).__name__) from error
+
+
+def comparison_for(q, base, head):
+    store = local_store(q)
+    if store is not None:
+        return git_call(store.compare, base, head)
+    return q.api("GET", f"/compare/{base}...{head}?per_page=1")
+
+
+def file_limit(q):
+    store = local_store(q)
+    return store.max_files if store is not None else MAX_FILES
+
+
 def manifest(base, members):
     require(isinstance(base, str) and SHA.fullmatch(base), "invalid base")
     require(isinstance(members, list) and 2 <= len(members) <= 8, "invalid member count")
@@ -206,8 +243,9 @@ def tree_of(q, sha, cache):
     require(isinstance(sha, str) and SHA.fullmatch(sha), "invalid commit SHA")
     key = ("commit", sha)
     if key not in cache:
-        commit = q.api("GET", f"/git/commits/{sha}")
-        cache[key] = commit
+        store = local_store(q)
+        cache[key] = ({"tree": {"sha": git_call(store.tree, sha)}} if store is not None
+                      else q.api("GET", f"/git/commits/{sha}"))
     return cache[key]["tree"]["sha"]
 
 
@@ -219,9 +257,13 @@ def entry(q, root, path, cache):
     for index, name in enumerate(parts):
         key = ("tree", tree)
         if key not in cache:
-            response = q.api("GET", f"/git/trees/{tree}")
-            require(not response.get("truncated"), "truncated Git tree")
-            cache[key] = {item["path"]: item for item in response["tree"]}
+            store = local_store(q)
+            if store is not None:
+                cache[key] = git_call(store.entries, tree)
+            else:
+                response = q.api("GET", f"/git/trees/{tree}")
+                require(not response.get("truncated"), "truncated Git tree")
+                cache[key] = {item["path"]: item for item in response["tree"]}
         item = cache[key].get(name)
         if item is None:
             return None
@@ -236,9 +278,9 @@ def paths_overlap(first, second):
     return first == second or first.startswith(second + "/") or second.startswith(first + "/")
 
 
-def within_file_budget(count, total, added):
+def within_file_budget(count, total, added, hard_limit=None):
     """Adapt to the observed file workload while preserving the original hard limit."""
-    return total + added <= MAX_FILES and (count < 2 or total + added <= SOFT_FILES)
+    return total + added <= (MAX_FILES if hard_limit is None else hard_limit) and (count < 2 or total + added <= SOFT_FILES)
 
 
 def factory_code(path):
@@ -280,13 +322,13 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
-    comparison = q.api("GET", f"/compare/{base}...{head}?per_page=1")
+    comparison = comparison_for(q, base, head)
     require(comparison["ahead_by"] > 0, "source is already included")
     # Never substitute a batch merge for the Factory's fenced publish.sync.
     if q.publication_id(ref) and not preparing:
         require(comparison["behind_by"] == 0, "Factory publication needs fenced synchronization")
     changed = comparison.get("files", [])
-    require(0 < pr["changed_files"] <= MAX_FILES, "source exceeds hard file cap")
+    require(0 < pr["changed_files"] <= file_limit(q), "source exceeds hard file cap")
     require(len(changed) == pr["changed_files"], "incomplete comparison diff")
     names = [f["filename"] for f in changed]
     require(len(set(names)) == len(names) and supported_paths(names),
@@ -305,6 +347,11 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         require((file["status"] == "added" and before is None)
                 or (file["status"] == "modified" and before is not None
                     and before[:2] == ("100644", "blob")), "unexpected source mode")
+        if "old_mode" in file:
+            require(file["mode"] == after[0] and
+                    (before is None and file["old_mode"] == "000000" and file["old_sha"] == "0" * 40
+                     or before is not None and (file["old_mode"], file["old_sha"]) == (before[0], before[2])),
+                    "raw Git diff disagrees with exact tree entries")
         result.append({"path": path, "mode": "100644", "type": "blob", "sha": after[2]})
     return result
 
@@ -366,9 +413,12 @@ def coalesce_changes(q, base, changes, cache):
     by_path = {}
     for change in changes:
         path = change["path"]
-        require(not any(path != other and paths_overlap(path, other) for other in by_path),
-                "source PR directory paths overlap")
         by_path.setdefault(path, []).append(change)
+    # Check every ancestor against the complete path set, not just adjacent names.
+    for path in by_path:
+        parts = path.split("/")
+        require(not any("/".join(parts[:i]) in by_path for i in range(1, len(parts))),
+                "source PR directory paths overlap")
     result = []
     for path, group in by_path.items():
         if len(group) == 1:
@@ -391,15 +441,23 @@ def combined_changes(q, data, owner):
         require(pr["head"]["sha"] == head, "source head changed")
         additions = member_changes(q, pr, owner, data["base"], cache)
         changes.extend(additions)
-        require(len(changes) <= MAX_FILES, "group exceeds file bound")
+        require(len(changes) <= file_limit(q), "group exceeds file bound")
     require(supported_paths([c["path"] for c in changes]),
             "combined group mixes code with legal records or unsupported paths")
     return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
 
+def verified_tree(q, root, changes):
+    store = local_store(q)
+    expected = git_call(store.combined_tree, root, changes) if store is not None else None
+    actual = group_write(q, "POST", "/git/trees", {"base_tree": root, "tree": changes}, "CREATE_TREE")["sha"]
+    require(expected is None or actual == expected, "GitHub combined tree differs from local Git tree")
+    return actual
+
+
 def expected_tree(q, data, owner):
     root, changes = combined_changes(q, data, owner)
-    return group_write(q, "POST", "/git/trees", {"base_tree": root, "tree": changes}, "CREATE_TREE")["sha"]
+    return verified_tree(q, root, changes)
 
 
 def commit_matches(q, head, data, tree):
@@ -459,7 +517,7 @@ def scan(q, listed, owner, base, size, preparing=False):
         try:
             additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
             profile = workload_profile(pr, additions, cache.get(("workload-ci", pr["head"]["sha"]), ()))
-            require(workload_admits(profiles, profile, pressure, MAX_FILES),
+            require(workload_admits(profiles, profile, pressure, file_limit(q)),
                     "group exceeds adaptive workload budget or reduces predicted throughput")
             require(supported_paths([c["path"] for c in changes + additions]),
                     "combined group mixes code with legal records or unsupported paths")
@@ -617,7 +675,14 @@ def lr7_paths(paths):
 
 def group_needs_lr7(q, pr):
     # Missing, partial or ambiguous file information must not suppress validation.
-    files = list(q.pages(f"/pulls/{pr['number']}/files"))
+    store = local_store(q)
+    if store is not None:
+        try:
+            files = comparison_for(q, pr["base"]["sha"], pr["head"]["sha"])["files"]
+        except (Ineligible, KeyError):
+            return True
+    else:
+        files = list(q.pages(f"/pulls/{pr['number']}/files"))
     if not files or len(files) != pr.get("changed_files"):
         return True
     paths = [file.get("filename") for file in files]
@@ -663,7 +728,7 @@ def reconcile_group(q, pr, owner, owner_token):
             if state == "busy":
                 return "busy"
             require(state == "success", "combined LR7 reconciliation failed")
-        tree = q.api("POST", "/git/trees", {"base_tree": root, "tree": changes})["sha"]
+        tree = verified_tree(q, root, changes)
         head = pr["head"]["sha"]
         require(commit_matches(q, head, data, tree), "combined commit differs from exact planned tree")
         fresh = q.api("GET", f"/pulls/{pr['number']}")
@@ -795,7 +860,7 @@ def prepare(q, listed, owner, base, size):
         if not eligible(q, fresh, owner) or fresh["head"]["sha"] != pr["head"]["sha"]:
             return "fallback"
         head = fresh["head"]["sha"]
-        comparison = q.api("GET", f"/compare/{base}...{head}?per_page=1")
+        comparison = comparison_for(q, base, head)
         (stale if comparison["behind_by"] and q.publication_id(fresh["head"]["ref"]) else current).append(fresh)
     if q.main_sha() != base:
         return "fallback"

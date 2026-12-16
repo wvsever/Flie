@@ -1197,6 +1197,7 @@ def policy_changed(verified):
     root = Path(__file__).resolve().parents[2]
     for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
                  ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
+                 ".github/scripts/merge-queue-git.py",
                  ".github/workflows/merge-queue.yml"):
         content = (root / name).read_bytes()
         local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
