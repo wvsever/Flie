@@ -60,6 +60,9 @@ def read_sources(root):
             if line.strip():
                 row = json.loads(line)
                 sources[row["id"]] = {"sha256": row.get("sha256", ""), "authority": row.get("authority", "UNKNOWN")}
+                # Preserve actual indexed verification status; never default missing status to VERIFIED.
+                if "status" in row:
+                    sources[row["id"]]["status"] = row["status"]
     return sources
 
 
