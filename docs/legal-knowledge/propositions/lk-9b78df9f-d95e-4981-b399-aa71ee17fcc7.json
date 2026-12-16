@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9b78df9f-d95e-4981-b399-aa71ee17fcc7",
   "kind": "obligation",
   "title": "Codex on well-being at work arts. VII.1-49 and VII.1-51: a health file is kept for each worker under surveillance for biological agents, for thirty years after exposure ends where the agents can cause the infections of art. VII.1-11; where the risk analysis shows exposure to agents for which an effective vaccine exists, the employer offers vaccination to workers not yet immune",
@@ -71,6 +71,7 @@
     "Research package rq-30aa1fb2b6778c3cda35e4dccadc0ea8 (wellbeing-at-work-code-2017). Assigned passages p-4d9d480c2a96d2593c6ad8b2, p-d93a0b286a35991a08a52128.",
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "Vaccination details are in arts. VII.1-52 onward (next package; tetanus and hepatitis are dealt with in the chapter on vaccinations, see separate propositions). Flie stores no vaccination data.",
+    "LR5 improvement 2026-12-16: split into atomic successors after two independent reviews (package lp-50bfb0da20cbff1a2e51c06a) found this record compound: lk-6d8d1511-e767-4ce1-93fb-74cefa8a9818 (art. VII.1-49, thirty-year retention of the health file); lk-ebbd6d3d-05d2-4194-ba05-6616a825ec4d (art. VII.1-51, vaccination offer). This record keeps its text, evidence and history; read the successors for the current rule.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -81,14 +82,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "f537a4a7f446641919918709fbcd37155e63f6e1e8e2a8f920f4eb77b826c8fa",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. VII.1-49 and VII.1-51 of the Codex were read in full and say the health file, the thirty years and the offer of vaccination as stated; it concerns workers under health surveillance for biological agents."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. VII.1-49 (retention of the health file) and art. VII.1-51 (vaccination offer), with different actors; two independent reviews. Original meaning kept unchanged.",
+    "successorIds": [
+      "lk-6d8d1511-e767-4ce1-93fb-74cefa8a9818",
+      "lk-ebbd6d3d-05d2-4194-ba05-6616a825ec4d"
+    ]
+  },
+  "review": null
 }

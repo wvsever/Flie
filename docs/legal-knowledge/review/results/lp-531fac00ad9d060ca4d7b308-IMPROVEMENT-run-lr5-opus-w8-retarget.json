@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-531fac00ad9d060ca4d7b308",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-retarget",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e863dc9c8d5178523f311258f510af4785346ba",
+  "startedAt": "2026-12-16T01:36:00Z",
+  "completedAt": "2026-12-16T01:37:00Z",
+  "assigned": ["lk-9f041e57-2cd4-41f0-8d60-640eb022db1f"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 30.0,
+      "detail": "0 errors after the retarget"
+    }
+  ],
+  "effort": {
+    "toolCalls": 3
+  },
+  "items": [
+    {
+      "propositionId": "lk-9f041e57-2cd4-41f0-8d60-640eb022db1f",
+      "inputSha256": "bfdbc2ead1e97d9e9b00f8501b7f04c5369847ad76f882423f97b4a987c0c5f1",
+      "outputSha256": "bcb730cb017ce78f31e67736d8e0733be6288b5c02bf37120a5c4dd121e4a1c7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/0",
+          "explanation": "The DEPENDS_ON relationship and a limitation pointed at lk-2928359a, which wave 8 split (SPLIT lifecycle) into lk-d30a1b50 (art. VII.1-11 retention) and lk-fb207f26 (notice before a department stops).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point the relationship and the limitation at lk-d30a1b50, the successor that holds the art. VII.1-11 retention periods.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Retargeted both references to lk-d30a1b50-7558-4de1-9d41-7b0b88db4b76; no other text changed. The record was then re-reviewed blind and corrected in the same wave.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": []
+    }
+  ]
+}

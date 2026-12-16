@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f6c6a02e64f08a16c90c5e97",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-1d8c1-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6e8f8012d237eed27dd6f0238c4099937a9f1e4d",
+  "startedAt": "2026-12-16T01:41:42Z",
+  "completedAt": "2026-12-16T01:43:54Z",
+  "assigned": [
+    "lk-3575ed7b-7ae8-4d47-81c4-97c48dea740d",
+    "lk-676e66a6-df99-446e-a5c8-c0caf9c35014",
+    "lk-db35bf7b-1fe5-4462-a2ed-c9f0d09ec581",
+    "lk-622618cf-97fb-4d5e-b9db-db3b70180f4e",
+    "lk-e4eba544-e7a0-4788-afef-5a4d2d71bd67",
+    "lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3575ed7b-7ae8-4d47-81c4-97c48dea740d",
+      "inputSha256": "4c4b1a0d33d1043de2fe1d7c06b69cf8bd5237dc1623ab97b24c71b297525129",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 5.224 opens 'Onverminderd bijzondere regels voor de niet-nakoming van een contractuele verbintenis': the list applies without prejudice to the special contractual rules, which prevail. The exception text says the reverse ('special rules ... apply without prejudice to this list'). The title states it correctly, so the meaning is recoverable, but the exception wording should be fixed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword the exception as: 'The list applies without prejudice to special rules for the non-performance of a contractual obligation (for example art. 5.83 and the rules of particular contracts), which take precedence (art. 5.224, first paragraph, opening words).'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-356db569d390f66ddf77b491",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29fe2eee1fb6f43e4ffc9925",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-676e66a6-df99-446e-a5c8-c0caf9c35014": "a9f412af6682081292bf868ea832e4de7683100bfd0c3105452203c5679f00ee"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c4b1a0d33d1043de2fe1d7c06b69cf8bd5237dc1623ab97b24c71b297525129",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general obligations law applies to a Belgian construction company as creditor or debtor of contractual obligations, subject to special contract rules (art. 5.13) and the transitional rule of art. 64 of the Act of 28 April 2022.",
+        "blind": true
+      },
+      "notes": "Art. 5.224 first and second paragraphs verified in the archived consolidated Book 5; not among the articles amended by the Acts of 30 July 2022, 7 February 2024 or 22 July 2026 (checked in the archived Act of 22 July 2026). Notice requirement correctly delegated to lk-676e66a6 (digest bound). Atomic after the split."
+    },
+    {
+      "propositionId": "lk-676e66a6-df99-446e-a5c8-c0caf9c35014",
+      "inputSha256": "a9f412af6682081292bf868ea832e4de7683100bfd0c3105452203c5679f00ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-402b986f8f146875e5221b3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42311350b51cfa532c8aa924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9358eb2ed9fafe4a2f45a3a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2b48fde1659ebd30c5479dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29fe2eee1fb6f43e4ffc9925",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a9f412af6682081292bf868ea832e4de7683100bfd0c3105452203c5679f00ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general obligations law applies to a Belgian construction company as creditor or debtor of contractual obligations, subject to special contract rules (art. 5.13) and the transitional rule of art. 64 of the Act of 28 April 2022.",
+        "blind": true
+      },
+      "notes": "Arts. 5.224 third paragraph, 5.231 and 5.233 verified; all six art. 5.233 cases listed as non-exhaustive ('met name'). Art. 5.83 last paragraph checked: notice required for remedies 1 to 4, as the limitation says. Definition, requirement, period and exceptions kept together as one notice-of-default rule; acceptable non-split. No later amendment of these articles found."
+    },
+    {
+      "propositionId": "lk-db35bf7b-1fe5-4462-a2ed-c9f0d09ec581",
+      "inputSha256": "719a1de066890992dc52e1898e5844341991cb0eecaf9d8d847c783eeebc5c38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a2b48fde1659ebd30c5479dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62d8be5430205c37570fd38a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-356db569d390f66ddf77b491",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-676e66a6-df99-446e-a5c8-c0caf9c35014": "a9f412af6682081292bf868ea832e4de7683100bfd0c3105452203c5679f00ee"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "719a1de066890992dc52e1898e5844341991cb0eecaf9d8d847c783eeebc5c38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general obligations law applies to a Belgian construction company as creditor or debtor of contractual obligations, subject to special contract rules (art. 5.13) and the transitional rule of art. 64 of the Act of 28 April 2022.",
+        "blind": true
+      },
+      "notes": "Art. 5.234 both paragraphs verified verbatim; art. 5.84 routing to arts. 5.234-5.236 checked. Arts. 5.235-5.236 correctly kept as context. Not amended by the later Acts."
+    },
+    {
+      "propositionId": "lk-622618cf-97fb-4d5e-b9db-db3b70180f4e",
+      "inputSha256": "240b39a1e577c8234a7ef811ec629ddd8f25f9b629bf112ff88a907d012a1b64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e1d116b7b0962fd599867c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0ad24671392490c6b2e83af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b50195357177fbe0143de91a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aceaf750f8e1b9fa23bd2f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e465b41470976b162b4a01c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2596cb3964db4383b81eb82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-676e66a6-df99-446e-a5c8-c0caf9c35014": "a9f412af6682081292bf868ea832e4de7683100bfd0c3105452203c5679f00ee"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "240b39a1e577c8234a7ef811ec629ddd8f25f9b629bf112ff88a907d012a1b64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general obligations law applies to a Belgian construction company as creditor or debtor of contractual obligations, subject to special contract rules (art. 5.13) and the transitional rule of art. 64 of the Act of 28 April 2022.",
+        "blind": true
+      },
+      "notes": "Art. 5.237 as amended by art. 5 of the Act of 7 February 2024 (in force 1 January 2025) verified, including the earlier reference to old Civil Code arts. 1382-1386bis and the 'hun'/'zijn' change. Art. 44 Book 6 transition stated with its open question. Notice condition delegated to lk-676e66a6 (digest bound)."
+    },
+    {
+      "propositionId": "lk-e4eba544-e7a0-4788-afef-5a4d2d71bd67",
+      "inputSha256": "223b0a25315b39b4fdd547efcb426eb046f6fec76910af9175deebf0b12f782b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aceaf750f8e1b9fa23bd2f08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e1d116b7b0962fd599867c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e855560933a90dee4018f909",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29fe2eee1fb6f43e4ffc9925",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "223b0a25315b39b4fdd547efcb426eb046f6fec76910af9175deebf0b12f782b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general obligations law applies to a Belgian construction company as creditor or debtor of contractual obligations, subject to special contract rules (art. 5.13) and the transitional rule of art. 64 of the Act of 28 April 2022.",
+        "blind": true
+      },
+      "notes": "Art. 5.238 three paragraphs verified verbatim; cost recovery and consequence of failure are consequences of the one mitigation duty, so the record is atomic. Not amended by later Acts."
+    },
+    {
+      "propositionId": "lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055",
+      "inputSha256": "3842b8c0ffc216c15b245fd2be54fe3ccfccb79001a04e9551096a8674f11aea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The Breyne Act scope summary says the Act also covers 'certain renovation or extension works above a minimum set by the King'. Art. 1, second paragraph, covers only a contract of transfer of ownership ('overeenkomst tot eigendomsovergang') that includes a commitment to renovate or extend, with payments before completion; a pure renovation works contract is not covered. Art. 2 exclusions (regional housing companies, municipalities and intermunicipal associations, professional developer clients, certain study assignments) are not mentioned. The record says it does not decide whether a contract is in scope, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Say: 'also a contract of transfer of ownership with a commitment to renovate or extend such a house or apartment, above a minimum set by the King, with payments before completion; art. 2 excludes contracts made by regional housing companies, municipalities and intermunicipal associations, and clients who regularly build to sell, and certain study assignments.'",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation 2 still says 'force on 9 December 2026 and later amendments were not verified', but limitation 3 and the timing now verify the repeal by the Act of 22 July 2026 and its commencement on 1 September 2027. The two notes contradict each other.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e15", "e17"],
+          "proposedCorrection": "Replace the sentence with: 'Force on 16 December 2026 follows from the Act of 22 July 2026 (repeal only from 1 September 2027, with the art. 49 transition); no other amendment of arts. 1787-1790 was found in the archived texts.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d872f15e2b2628863313ef09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e21e2127e22ed8341fd425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f208910214cc3ef32e286658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9530761b156a2f24d8f3c50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb711a528114bb9444149a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51027582bc5fd5cd18d441bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c534f81de38ea1aa72b518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1e9271c25e573f8b45a5246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cc5e41917dfb4da8ba2740f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd94fc2e8c3b7464c42aacc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Civil Code Book 7 arts. 7.4.24 and 7.4.25 (archived in civil-code-book-7-2026 but not read for this record; only relevant from 1 September 2027)"
+      ],
+      "attestation": {
+        "propositionSha256": "3842b8c0ffc216c15b245fd2be54fe3ccfccb79001a04e9551096a8674f11aea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Old Civil Code arts. 1787-1790 govern risk of loss in works contracts concluded by a Belgian construction company before 1 September 2027 (and their future effects under art. 49 of the Act of 22 July 2026); the Breyne Act derogates for dwellings within its scope.",
+        "blind": true
+      },
+      "notes": "Arts. 1787-1790, Breyne arts. 1, 2, 3, 5 and the Act of 22 July 2026 arts. 41, 45 (48), 49, 50 and header verified; commencement 1 September 2027 is correct (published 23 September 2026). Justified non-split: arts. 1788-1790 form one risk-allocation rule for works perishing before delivery or acceptance, branched by who supplies the material, and are repealed and replaced together; the Breyne derogation is its exception."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.8,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -1,0 +1,660 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eb5970bde4fcc42178fadbd2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-eb59-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:05Z",
+  "completedAt": "2026-12-16T01:11:42Z",
+  "assigned": [
+    "lk-037c6a7b-2363-4721-8eb9-8310879371a6",
+    "lk-0f6a8227-3231-4f3e-8d5e-959d2fdbc539",
+    "lk-5185076a-058d-4816-91ce-ef9da00ce6ad",
+    "lk-51863153-0c46-4add-9423-9da8c84a920e",
+    "lk-57e4f983-b001-41ef-90f2-f01e94f64314",
+    "lk-697654f3-8aba-4d93-9154-b6f50db7991f",
+    "lk-8dfdc77c-ba6c-492f-9aac-196c675cff8c",
+    "lk-9db876a9-04bf-4bee-8904-f39fead8f0bb",
+    "lk-afb1b28c-d748-4508-a0f5-7b222e2dc117",
+    "lk-b6932e6f-7d7b-41a5-a124-476c1b65ac26"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-037c6a7b-2363-4721-8eb9-8310879371a6",
+      "inputSha256": "ffc80786123c76ba771c359912bbddcae3effaa004080098b894e5b2528631f4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two rules with different actors and different articles: each provider's duty to cooperate with the other providers (arts. 7.4.28 and 7.4.12 § 1, 5°) and the client's duty to coordinate the providers it contracted with (arts. 7.4.6, 3°, and 7.4.10). They are independently amendable and are sanctioned through different articles (7.4.29 against the provider, 7.4.11 against the client).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into (a) a provider obligation: where several providers are appointed for one service, each bound to the client by a separate contract, each must cooperate with the others (arts. 7.4.28, 7.4.12 § 1, 5°); and (b) a client obligation: the client coordinates the activities of the providers it contracted with (arts. 7.4.6, 3°, 7.4.10). Keep the timing and supplementary-law limitation on both.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Book 7 is supplementary law unless text or scope shows otherwise (art. 7.1.1); the record does not say that the contract may arrange cooperation and coordination differently, as sibling records do.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the art. 7.1.1 supplementary-law limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa6b7e4de54aba3e42907e41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458231c074e0647b6ca5184c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb6846d801c452e92200c6d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-420178528f5630678d42320a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e755598e135028d7576bcaf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f2baf6797b904e582cf5e5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6477e2a43209710a6092a647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6172bf4061593befbdc45de4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ffc80786123c76ba771c359912bbddcae3effaa004080098b894e5b2528631f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Trade contractors each contracted separately by one client on a site are providers under Book 7 Title 4 (art. 7.4.2 names construction contracts).",
+        "blind": true
+      },
+      "notes": "Wording matches the enacted Dutch text (arts. 7.4.6, 7.4.10, 7.4.12, 7.4.28) and the committee text; dates per arts. 49-50 correct. Compound across two actors."
+    },
+    {
+      "propositionId": "lk-0f6a8227-3231-4f3e-8d5e-959d2fdbc539",
+      "inputSha256": "9c859f364e5384275c8b572c5b4c8ff624f724fecb628449097e81f1a88f2c06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The binding effect (§ 1) and the statement requirements (§ 2) are separate paragraphs; keeping them together is acceptable because § 3 ties them (non-compliance with § 2 does not affect the binding nature) and actor and trigger are the same, but the title is long.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e9"],
+          "proposedCorrection": "Optionally shorten the title or split binding effect and statement contents if the corpus prefers one paragraph per record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f530f270fbf81ae28f257e3b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9c859f364e5384275c8b572c5b4c8ff624f724fecb628449097e81f1a88f2c06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company sells consumer goods to a private customer with its own commercial guarantee; scope of old Civil Code arts. 1649bis § 2 and 1649septies.",
+        "blind": true
+      },
+      "notes": "Checked against art. 1649septies as replaced by the Act of 20 March 2022 (in force 1 June 2022); Book 7 Act art. 45, 7°, repeals it from 1 September 2027 and arts. 14-15 do not amend it. Transitional rule stated correctly."
+    },
+    {
+      "propositionId": "lk-5185076a-058d-4816-91ce-ef9da00ce6ad",
+      "inputSha256": "c4332f3dc250f8a583b7c2d04a319c4d28b641080d9beff1c0ec70ecba10332b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record bundles several independently amendable rules with different actors and triggers: the seller's two-year liability and presumption (art. 1649quater §§ 1 and 4), the shorter agreed period for second-hand goods, the consumer's own two-month notification duty (§ 2, a different actor), the one-year limitation of the consumer's action (§ 3), the hidden-defect fallback (§ 5) and the one-year extension when the buyer chooses repair inserted by art. 14 of the Act of 22 July 2026 with its own commencement (3 October 2026). The art. 14 extension in particular is an independently amended rule with a different start date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8", "e9", "e10", "e14", "e15"],
+          "proposedCorrection": "Split at least into: (a) seller liability for lack of conformity appearing within two years of delivery, with presumption, suspension and second-hand exception; (b) consumer notification within two months of discovery and one-year limitation; (c) the one-year extension of the period when the buyer chooses repair (art. 14 Act of 22 July 2026, in force 3 October 2026, transitional effect for earlier contracts unknown).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 1649octies (clauses excluding or derogating from these rights to the consumer's detriment, agreed before notification, are void) and the exclusion of judicial sales (art. 1649bis § 3, 3°) are not mentioned; they bound the second-hand exception and the scope.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 1649octies (mandatory to the consumer's benefit) and art. 1649bis § 3 exclusions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-408a2115709d8832aecb3210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3c6add11779a780a5daded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a107b53078fd8ccf80a411e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66a29535d176f1bf54f81d3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c4332f3dc250f8a583b7c2d04a319c4d28b641080d9beff1c0ec70ecba10332b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company sells movable goods to a consumer (art. 1649bis § 2), including goods still to be made.",
+        "blind": true
+      },
+      "notes": "Text checked against archived arts. 1649bis and 1649quater (2022 and 2024 amendments) and art. 14 and 50 of the Act of 22 July 2026; quoted content accurate."
+    },
+    {
+      "propositionId": "lk-51863153-0c46-4add-9423-9da8c84a920e",
+      "inputSha256": "098c5e1cad3e0a85d0c18020176f7212c6a91fa347f2273fab1eb24edf191eeb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.4.5 states a general mutual duty and then distinct duties of two different actors: the client provides instructions, information, permits and authorisations (second paragraph), and the provider informs the client, lets it check performance and follows its instructions, with a right to refuse inappropriate or manifestly unreasonable instructions or to make prior reservations (third paragraph). Different actors and independently amendable consequences belong in separate records; the provider's refusal/reservation right is a third, conditional rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15", "e16", "e17"],
+          "proposedCorrection": "Split into (a) the client's duty to make available reasonably expected instructions, information, permits and authorisations needed for performance; (b) the provider's duty to inform the client, allow verification and follow its instructions while keeping its independence; (c) optionally, the provider's right to refuse inappropriate or manifestly unreasonable instructions or to make prior reservations. Each keeps the general mutual-cooperation framing and timing.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57a3fe8359c1eba3a389f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc96514e6d5857ae05d890f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b59a146b41a7da63a795622a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "098c5e1cad3e0a85d0c18020176f7212c6a91fa347f2273fab1eb24edf191eeb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor and its client are provider and client of a service contract under Book 7 Title 4 (art. 7.4.2).",
+        "blind": true
+      },
+      "notes": "Wording matches the enacted Dutch text and the committee text; dates and art. 49 transitional rule correct; supplementary-law limitation present."
+    },
+    {
+      "propositionId": "lk-57e4f983-b001-41ef-90f2-f01e94f64314",
+      "inputSha256": "938e7f3583c49ad840b46f733a020318d317c26eb67f306af208c30d8e122612",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7c281267752e968cc9014c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "938e7f3583c49ad840b46f733a020318d317c26eb67f306af208c30d8e122612",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly governs fixed-price building contracts of construction contractors under the old Civil Code, which continues for contracts concluded before 1 September 2027.",
+        "blind": true
+      },
+      "notes": "Matches archived art. 1793; repeal by art. 45, 48°, of the Act of 22 July 2026 from 1 September 2027 and art. 49 transitional rule verified; single rule with its exception."
+    },
+    {
+      "propositionId": "lk-697654f3-8aba-4d93-9154-b6f50db7991f",
+      "inputSha256": "fc21e31b062e29fd698ac67ead83fdb93210ccdd90df767df01c8fffe5f27b9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record is typed 'definition' but its title and action state a duty and a liability of the provider; 'obligation' would fit better.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e15"],
+          "proposedCorrection": "Consider kind 'obligation'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af2a7eb434bcaa6d1b674409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dfbe139200a36c7843d142f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc21e31b062e29fd698ac67ead83fdb93210ccdd90df767df01c8fffe5f27b9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contracts are service contracts (art. 7.4.2), and art. 7.4.57 § 4 keeps other conformity defects in immovable works under arts. 7.4.15-7.4.19.",
+        "blind": true
+      },
+      "notes": "Matches enacted art. 7.4.15 and committee text; limitations correctly point to arts. 7.4.16-7.4.19 and 7.4.57; dates correct."
+    },
+    {
+      "propositionId": "lk-8dfdc77c-ba6c-492f-9aac-196c675cff8c",
+      "inputSha256": "0be1e71470e24070ccbec84631b6eabf37bb0cf1ed1548b3b6ab16f75dd21bd9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record combines the remedy hierarchy and free repair/replacement with removal and reinstallation (§§ 2-3), the seller's refusal right (§ 4), price reduction and termination with the minor-defect bar (§§ 5-7), and the new information duty and optional loan of a replacement good inserted by art. 15 of the Act of 22 July 2026, which has its own commencement (3 October 2026) and unresolved transitional effect. The art. 15 information duty is an independently amended obligation with a distinct trigger (before bringing the goods into conformity).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e7", "e10", "e16", "e17"],
+          "proposedCorrection": "Split into (a) the seller's duty of free repair or replacement within a reasonable time and without serious inconvenience, including removal and reinstallation, with the impossibility/disproportion exception; (b) the consumer's right to price reduction or termination in the listed cases, with the minor-defect bar and termination by unilateral declaration; (c) the seller's duty, since 3 October 2026, to inform the consumer of the choice between repair and replacement before bringing the goods into conformity (art. 15), with the optional loan and refurbished-good rules as permissions.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d6972401d357a000004fc3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8d00bb785363e3cfaffbe1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eba7a8f4c67539d13ecf396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d5905b977c2bb2624577ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0be1e71470e24070ccbec84631b6eabf37bb0cf1ed1548b3b6ab16f75dd21bd9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company sells consumer goods to a consumer, including goods installed, under art. 1649quinquies.",
+        "blind": true
+      },
+      "notes": "Text verified against archived art. 1649quinquies (2022 and 2024 versions) and art. 15 of the Act of 22 July 2026; content accurate."
+    },
+    {
+      "propositionId": "lk-9db876a9-04bf-4bee-8904-f39fead8f0bb",
+      "inputSha256": "c666bd5634f1ea441e83fb08a7d663df1e1e461520c91de4a963e3c452869292",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The record summarises a whole regime of eight articles: the warranty and its scope (arts. 1641-1643), the buyer's choice of remedy (1644), the seller's liability depending on knowledge (1645-1646), the allocation of loss of the thing (1647) and the short-time action (1648). These have different triggers and consequences and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e9"],
+          "proposedCorrection": "Split into at least: (a) the seller's warranty against hidden defects with the visible-defect and non-warranty-clause exceptions (arts. 1641-1643); (b) the buyer's remedies and the damages depending on the seller's knowledge (arts. 1644-1647); (c) the duty to bring the action within a short time (art. 1648), with the judicial-sale exclusion (art. 1649).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 1649 excludes the action for sales made by judicial authority; this scope exception in the same section is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 1649 exclusion of judicial sales."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the Act of 22 July 2026 repeals 'arts. 1582 to 1688'; art. 45 lists 1582-1594, 1596, 1597, 1598-1603, 1604, 1605-1649, 1649bis-1649octies, 1649nonies, 1650-1688, so art. 1595 is not in the list. The repeal of arts. 1641-1649 (art. 45, 6°) is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State 'art. 45, 6°, repeals arts. 1605 to 1649' instead of a continuous range."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-623dcaf8e4bad772b3ed85a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9597aa04ec2cf0f59afdbcb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aed7086fec6f4a3646705ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6d5f8605d833975b0a89ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f52ff220ac6a18d7d154adac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7399f8cae189ba95a72db54e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e4bc9ea01839efa611a6c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292950b6f91e0a4ce60a5e7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c666bd5634f1ea441e83fb08a7d663df1e1e461520c91de4a963e3c452869292",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies buy and sell materials and goods under the general sales warranty of arts. 1641-1648 for contracts under the old Civil Code.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 1641-1648 verified in the archived consolidation; currency stated as old-Code law with Book 7 commencement on 1 September 2027."
+    },
+    {
+      "propositionId": "lk-afb1b28c-d748-4508-a0f5-7b222e2dc117",
+      "inputSha256": "40060df72eae6d8186a1f3b8e5413637e09b2ad0d6510761477f4fa29e8ffa53",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.4.8 contains two distinct rules: a prohibition (performance at the agreed price; no increase under a lump-sum price even if more work or expense was needed, second paragraph) and a conditional entitlement (renegotiation for pre-existing, not reasonably knowable circumstances, continued performance and judicial adaptation or termination in summary form, third to fifth paragraphs). The renegotiation right is not limited to lump-sum prices and has its own five cumulative conditions; the two are independently amendable and have different modalities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e20", "e21", "e22", "e26", "e28"],
+          "proposedCorrection": "Split into (a) a prohibition: under a lump-sum price the provider cannot claim any increase even if the service needed more work or expense; and (b) an entitlement: without prejudice to art. 5.74, the provider may request renegotiation when the five conditions are met, the parties keep performing, and after refusal or failure within a reasonable period the judge may adapt the contract or end it from a date not before the request, in summary-proceedings form.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "'Without prejudice to art. 5.74' is not an exception to renegotiation but a saving of the general hardship rule; it is better placed as a limitation or dependency.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21"],
+          "proposedCorrection": "Move the art. 5.74 reference to limitations or a dependency edge."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0611cef31cc0f304d98c1e22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54b1c222d781d3e7bc10f889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895c52d1f0b3955bd301a8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Civil Code Book 5 art. 5.74 (not read in this review)"],
+      "attestation": {
+        "propositionSha256": "40060df72eae6d8186a1f3b8e5413637e09b2ad0d6510761477f4fa29e8ffa53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contracts are Book 7 service contracts (art. 7.4.2); lump-sum pricing and unforeseen site conditions are typical for contractors.",
+        "blind": true
+      },
+      "notes": "Wording matches enacted art. 7.4.8 and the committee text; dates correct; supplementary-law limitation present."
+    },
+    {
+      "propositionId": "lk-b6932e6f-7d7b-41a5-a124-476c1b65ac26",
+      "inputSha256": "7d3c77cfd6357d93a106212a9cbebb4b2481bb25ba16b66abd9aa0a61b3b2923",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Besides the auxiliary's direct claim (§ 1, with the chain rule and the nullity of limiting clauses in § 4), the record carries the client's separate deposit rule of § 3: a permission and, on a written request of the provider or the auxiliary, an obligation of the client to deposit the sums with the Deposit and Consignment Office or on a blocked account. That is a different actor (the client), trigger (dispute plus written request) and consequence, and it is misfiled under timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15", "e16", "e17", "e26", "e27"],
+          "proposedCorrection": "Split the client's deposit permission and obligation on written request (art. 7.4.31 § 3) into its own record, linked to the direct-claim record; keep § 4 (clauses excluding or limiting the claim deemed unwritten) with the direct claim as its mandatory character.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61c15f16c841707be71030c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6898e7498fc05e07a6eb5e87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82b9200c4b6e927a7e1dbdf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a60dcc83d699be749fa9aa3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72d9efadc9233822126f2a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3623672e50c81e25d88189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad6b47254772facee67ce58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Civil Code Book 5 art. 5.110"],
+      "attestation": {
+        "propositionSha256": "7d3c77cfd6357d93a106212a9cbebb4b2481bb25ba16b66abd9aa0a61b3b2923",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Subcontractors of construction contractors are auxiliaries of a provider (arts. 7.4.30-7.4.31), and art. 45, 49°, repeals the construction-specific old art. 1798.",
+        "blind": true
+      },
+      "notes": "Wording matches enacted art. 7.4.31 and committee text; repeal of old art. 1798 by art. 45, 49°, verified; art. 5.110 not read (dependency stated as limited)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}
