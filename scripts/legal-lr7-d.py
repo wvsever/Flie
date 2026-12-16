@@ -60,6 +60,17 @@ def route(row, q):
         if q["existingFactoryReady"] is True and not q["existingGateReasons"]:
             return "EXISTING_GATE_READY"
         return "RECONCILE_RESTRICTIONS_AND_REVIEW"
+    if relevance in ("CONTEXTUAL", "IRRELEVANT"):
+        if row["unreadOrMissingSources"] or row["sourceRegistryIssues"]:
+            return "ACQUIRE_OR_VERIFY_SOURCE"
+        if row["unresolvedDependencies"]:
+            return "RESOLVE_DEPENDENCIES"
+        if any(f["finding"] and f["finding"]["resolution"] == "OPEN"
+               and f["finding"]["severity"] in protocol.BLOCKING
+               and f["finding"].get("code") != "RELEVANCE"
+               and f.get("subcode") != "OUTSIDE_PRODUCT_SCOPE"
+               for f in row["structuredFindingLinks"]):
+            return "CLAIM_MATERIAL_REMEDIATION_RESTRICTED"
     if relevance == "CONTEXTUAL":
         return "CONTEXTUAL_REVIEW_RESTRICTED"
     if relevance == "IRRELEVANT" and any(v in MATERIAL_RELEVANCE or v == "CONTEXTUAL" for v in other):

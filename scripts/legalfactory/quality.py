@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_blockers
+from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -56,6 +56,7 @@ def validate_schema(value, spec, where="$"):
         if spec.get("format") == "date":
             day(value)
     if isinstance(value, list):
+        require(len(value) >= spec.get("minItems", 0), f"{where}: too few items")
         if spec.get("uniqueItems"):
             require(len({rejection_inventory.stable(v) for v in value}) == len(value), f"{where}: duplicate items")
         for i, item in enumerate(value):
@@ -458,6 +459,7 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
             stale.append("SOURCE_DIGEST_CHANGED_OR_MISSING")
         if any(v is None for v in expected_sources.values()) or any(v is None for v in a["sourceDigests"].values()):
             stale.append("SOURCE_UNKNOWN")
+    stale.extend(source_recheck.validate_links(a, result, item, indexed_results, passages, raw))
     return sorted(set(stale))
 
 
@@ -487,6 +489,7 @@ def review_status(record, observations, live=False, blocked=False):
 def project(pid, entries, domains, as_of):
     """No latest-writer wins. Different scopes are not conflated into a global conclusion."""
     out, conflicts, references, scope_by_dimension = {}, [], {}, {}
+    current_entries = [e for e in entries if assessment_current(e, as_of)]
     for key, unknown in {**UNKNOWN, **{f"productRelevance/{d}": "UNKNOWN" for d in domains}}.items():
         candidates = []
         for entry in entries:
@@ -494,7 +497,20 @@ def project(pid, entries, domains, as_of):
             d = (a["productRelevance"].get(key.split("/", 1)[1]) if key.startswith("productRelevance/")
                  else a["dimensions"].get(key))
             if d and assessment_current(entry, as_of):
-                candidates.append((entry["id"], d))
+                # Supersede only the source-blocked dimension with an explicitly
+                # rechecked dimension of identical scope. All other attestations remain.
+                def replaced_by(other):
+                    newer = other["assessment"]
+                    replacement = (newer["productRelevance"].get(key.split("/", 1)[1])
+                                   if key.startswith("productRelevance/") else newer["dimensions"].get(key))
+                    return (newer.get("sourceRechecks") and replacement and replacement["value"] != unknown and replacement["evidenceRefs"]
+                            and not replacement["missingSources"] and d["missingSources"]
+                            and all(d.get(k) == replacement.get(k) for k in ("reviewedScope", "scenario", "canonicalId"))
+                            and any(link["resultReference"] == a["resultReference"]
+                                    and set(d["missingSources"]) <= set(link["reviewedBlockers"])
+                                    for link in newer.get("sourceRechecks", [])))
+                if not any(replaced_by(other) for other in current_entries):
+                    candidates.append((entry["id"], d))
         known = [(i,d) for i,d in candidates if d["value"] != unknown]
         values = {d["value"] for _,d in known}
         scopes = {rejection_inventory.stable({k:d[k] for k in ("reviewedScope","scenario","canonicalId") if k in d}) for _,d in known}
