@@ -88,9 +88,7 @@ def observed_ci_seconds(runs, head):
 def workload_profile(pr, changes, runs=()):
     paths = [change["path"] for change in changes]
     mode = _scope.classify(paths)
-    # Mirror the CI manifest's escalation; classification alone underestimates
-    # large legal publications whose changed-path output cannot fit.
-    mode, _ = _scope.format_manifest(mode, paths)
+    # Oversized legal manifests require full formatting, not full application CI.
     propositions = sum(bool(_scope.PROPOSITION.fullmatch(path)) for path in paths)
     records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path)) for path in paths)
     archive = sum(path.startswith(("docs/legal-sources/", "docs/legal-knowledge/sources/"))
@@ -105,6 +103,12 @@ def workload_profile(pr, changes, runs=()):
     tree = len(paths) + len({path.rpartition("/")[0] for path in paths})
     marginal = (8 + tree + 2 * propositions + 2 * records + evidence_proxy
                 + archive * 12 + (lines + 49) // 50)
+    if mode == "legal":
+        # Corpus validation has a shared scan/setup cost. Per-file Git work
+        # and changed lines are proxies, not literal seconds per evidence line.
+        # Keep positive, monotonic marginal costs and the hard file limit.
+        marginal = (8 + (tree + 3) // 4 + propositions + records
+                    + (evidence_proxy + 9) // 10 + archive * 12 + (lines + 499) // 500)
     if mode == "full":
         marginal += 90 + 12 * code + (lines + 9) // 10
     return {"paths": paths, "mode": mode, "marginal": marginal,
@@ -132,7 +136,7 @@ def workload_capacity(q):
 def workload_estimate(profiles):
     paths = [path for profile in profiles for path in profile["paths"]]
     mode = _scope.classify(paths)
-    mode, _ = _scope.format_manifest(mode, paths)
+    _, manifest = _scope.format_manifest(mode, paths)
     # Same-directory writes and shared paths add a conflict/rework proxy.
     # Exact overlap validation remains mandatory and independent of this estimate.
     risk = 0
@@ -142,6 +146,9 @@ def workload_estimate(profiles):
         risk += 3 * len(previous & directories)
         previous.update(directories)
     setup = max(WORKLOAD_SETUP[mode], *(profile["observed"] for profile in profiles))
+    # Full repository formatting is shared by the batch, not charged per PR.
+    if manifest == "ALL":
+        setup += 120
     return mode, setup + sum(profile["marginal"] for profile in profiles) + risk
 
 
