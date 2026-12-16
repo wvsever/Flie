@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
   "kind": "financial",
-  "title": "Brussels road works ordinance art. 81 § 5: whoever starts a road works site without having lodged the bank guarantee required by art. 58 (a multi-year guarantee that art. 58 § 1 requires from the institutional applicants of art. 2, 8°, d) and j); a flat 50,000 euro under art. 29 of the implementing decree of 4 April 2019) is liable to an administrative fine equal to double the guarantee amount",
+  "title": "Brussels road works ordinance art. 81 § 5: whoever starts a road works site without having lodged the bank guarantee required by art. 58 (a multi-year guarantee that art. 58 § 1 requires from the institutional verzoekers of art. 2, 8°, d) and j); a flat 50,000 euro under art. 29 of the implementing decree of 4 April 2019) is liable to an administrative fine equal to double the guarantee amount",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -55,11 +55,21 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Alle personen die de hoedanigheid hebben van verzoeker op eenzelfde bouwplaats dienen solidair in te staan voor de betaling van de boeten bedoeld in onderhavig artikel."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-1526e6e76a12658c3029cfe5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "6� Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd ;"
     }
   ],
   "actor": {
-    "text": "Whoever starts a site without the bank guarantee of art. 58; art. 58 § 1 puts the duty to lodge the guarantee on the institutional applicants of art. 2, 8°, d) (Vivaqua) and j) (applicants to whom legislation or sector rules give a right to carry out works on the public road). All applicants on the same site are jointly liable for payment (art. 81 § 9).",
-    "evidenceIds": ["e1", "e2", "e5"]
+    "text": "Whoever starts a site without the bank guarantee of art. 58; art. 58 § 1 puts the duty to lodge the guarantee on the institutional verzoekers of art. 2, 8°, d) (Vivaqua) and j) (verzoekers to whom legislation or sector rules give a right to carry out works on the public road). All persons who are verzoeker on the same site are jointly liable for payment (art. 81 § 9); art. 2, 6° defines the verzoeker (French: impétrant) as any person who intends to carry out, carries out or has carried out a worksite, or for whose account a worksite will be, is or was carried out, so this joint liability also reaches the person executing the works (for example the contractor) and the person for whose account they are carried out.",
+    "evidenceIds": ["e1", "e2", "e5", "e6"]
   },
   "action": {
     "text": "Liable to an administrative fine where a site is started without the bank guarantee required by art. 58 having been lodged.",
@@ -96,6 +106,7 @@
     "Whether § 5 ('eenieder die een bouwplaats start') can reach a person not bound by art. 58 is not settled by the wording. The § 6 cap and the § 7 repeat-offence increase refer to §§ 1-4 only, so on the wording they do not apply to the § 5 fine. Art. 81 § 8 and art. 44 of the implementing decree index the amounts of art. 81; how indexation applies to an amount defined as double the guarantee was not established.",
     "LR5 improvement 2026-12-16: split from lk-40976c29-05d4-4edc-a317-16c993a4360b, which two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026) found joined independently amendable rules with different actors, triggers or consequences; this record states art. 81, § 5 (fine for starting without the art. 58 bank guarantee) only, re-read in the archived text.",
     "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the other language version.",
+    "LR5 improvement 2026-12-16: after final review run-lr5-opus-w21-r1-fa (twin records lk-4417537f and lk-217578b3; verified by the orchestrator) found that translating verzoeker as 'applicant' hides that the verzoeker includes the person carrying out the worksite and the person for whose account it is carried out, the actor states the art. 2, 6° definition (e6), so the art. 81 § 9 joint liability for the fine is shown to reach the executing contractor; the art. 58 duty itself stays with the institutional verzoekers of art. 2, 8°, d) and j).",
     "Research proposition only, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "authorityType": "LEGISLATION",

@@ -125,11 +125,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "L'ordonnance du 3 mai 2018 relative aux chantiers en voirie publique entre en vigueur le 1er octobre 2019, sauf en ce qui concerne les dispositions suivantes"
+    },
+    {
+      "id": "e13",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-f0670e5e52ce32196fa09e19",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4� kan het advies vragen van iedere andere bij de bouwplaats betrokken persoon dan de aanvrager, de eventuele geco�rdineerde verzoekers en de bestuurder(s)."
+    },
+    {
+      "id": "e14",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-1526e6e76a12658c3029cfe5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "7� Geco�rdineerde verzoeker : de verzoeker die deelneemt aan een co�rdinatieprocedure ;"
     }
   ],
   "actor": {
-    "text": "The road manager (bestuurder), who refers the file with a proposal of decision; the Coordination Commission, which gives its advice; the applicant may ask to be heard.",
-    "evidenceIds": ["e3", "e4", "e8"]
+    "text": "The road manager (bestuurder), who refers the file with a proposal of decision; the Coordination Commission, which gives its advice; 'de aanvrager' (the applicant), meaning the person who filed the application, may ask to be heard (art. 34, 2°). Art. 34, 4° distinguishes the aanvrager from any coordinated verzoekers (art. 2, 7°: verzoekers taking part in a coordination procedure), whose advice the Commission may request; the hearing right is the aanvrager's, not that of every verzoeker of art. 2, 6°.",
+    "evidenceIds": ["e3", "e4", "e8", "e13", "e14"]
   },
   "action": {
     "text": "The road manager submits a proposal of decision to the Commission within twenty working days; the Commission gives its advice within thirty working days.",
@@ -180,6 +200,7 @@
     "Context: an execution permit is required for any worksite on the public road unless urgent necessity is reasoned in the execution declaration or the Government exempted the worksite (art. 11; lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded). The related steps are split into lk-582adf48-2868-4479-8889-d0ddd9e9845c (acknowledgement, art. 31), lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f (Commission advice, arts. 32-35), lk-3952a88c-5694-4e8d-ad71-0283ff75b183 (decision periods, art. 36, § 1) and lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93 (silence, art. 36, § 2).",
     "A planning tool could show these periods as an estimate of when a decision can be expected; it must not treat a missed deadline as a permit except in the favourable-advice case of art. 36, § 2.",
     "LR5 improvement 2026-12-16: split from lk-2517d7ce-33da-46a8-bd10-1651d0206841 after a blind Opus review (run-lr5-opus-w21-03e4-a) found it joined four separately amendable rules with different actors and triggers (arts. 31, 32-35, 36 § 1 and 36 § 2); the other review (run-lr5-opus-w21-03e4-b) accepted the compound as one timeline, but the different actors (road manager, Commission) and consequences decide for the split. This record holds arts. 32 to 35; decree arts. 20 and 21 are cited for the exemption and the road list (review run-lr5-opus-w21-03e4-b).",
+    "LR5 improvement 2026-12-16: after final review run-lr5-opus-w21-r1-fa (twin records lk-4417537f and lk-217578b3; verified by the orchestrator) found that 'applicant' hid who is bound, the actor now states precisely that the hearing right of art. 34, 2° belongs to 'de aanvrager', the person who filed the application, and quotes art. 34, 4° (e13) and art. 2, 7° (e14) for the separate position of coordinated verzoekers.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "authorityType": "LEGISLATION",
