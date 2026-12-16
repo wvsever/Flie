@@ -1,0 +1,562 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4d755e5c4ef3229da42fc814",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-874b-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610",
+  "startedAt": "2026-12-16T08:50:22Z",
+  "completedAt": "2026-12-16T08:52:41Z",
+  "assigned": [
+    "lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109",
+    "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983",
+    "lk-477899bb-41b7-42ab-90cd-a0314aaf5194",
+    "lk-680bce54-73bd-41d0-a6ad-f46b48ebbc9f",
+    "lk-91b199da-ebed-444f-9305-4f28f8c344ed",
+    "lk-e8a0b04a-db53-4498-8c0e-ae7a842bba10",
+    "lk-f44d1176-7571-473c-a022-b1c1f1200c72",
+    "lk-3fe6fa9d-41d1-4871-98b5-92dc52d14673",
+    "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109",
+      "inputSha256": "ba84b50055ce251ffe0bcee2da8f0667a2ba8351695826c7010b798b96c7635c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. VII.1-61 (chapter XII, section 1, general provisions on vaccinations, which covers the tetanus subsection) lets workers who are advised against a vaccination continue the work without undergoing it for as long as the temporary contra-indication lasts, and requires the vaccinating doctor to recall them in due time. The record states the ten-year booster duty of art. VII.1-67 as unconditional with an empty exceptions array; the limitations mention a contra-indication only for the first injection of art. VII.1-66.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. VII.1-61: while a temporary contra-indication lasts, the worker may continue the work without the booster; the vaccinating doctor recalls the worker in due time. Cite its passage in evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. VII.1-55 (employer may not employ or keep at work a worker subject to compulsory vaccination without a valid vaccination card of art. VII.1-63) is the employer-side consequence of a missed booster and could be named as context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention art. VII.1-55 in the limitations as a related employer prohibition stated elsewhere."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-141a9705f394f7afb09aaf45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-859d69ca649acc50257abb0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c10238ebbe50b3d77a2d592c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f132e517411d13cc3f2d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Annex VII.1-6 of the Code (image not extracted in the archived text)"],
+      "attestation": {
+        "propositionSha256": "ba84b50055ce251ffe0bcee2da8f0667a2ba8351695826c7010b798b96c7635c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers may fall under annex VII.1-6 or a risk analysis showing tetanus exposure; the annex image is not extracted, so the concrete list is unknown.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-67 quoted and paraphrased correctly; scope (art. VII.1-1) and trigger (art. VII.1-65) fine; the chapter's contra-indication exception (art. VII.1-61) is missing."
+    },
+    {
+      "propositionId": "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983",
+      "inputSha256": "91d5d7750a94587a0545e83df6a50e40853c581a3365d1335183ce96be1aa8b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-feeb96f57e1fc807057b47d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ff6a29780dc041bb94340f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de461527ff030cc0d5f9a92b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1": "df3e9b24470c409ef4cdf5541560dbd90a37fba43e73505f7638f76aafa98bc5"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "91d5d7750a94587a0545e83df6a50e40853c581a3365d1335183ce96be1aa8b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title I.4 applies generally to employers, including construction companies with workers under health surveillance.",
+        "blind": true
+      },
+      "notes": "Art. I.4-32, § 1 stated faithfully; employer actor flagged as inference; physician and inspector higher-frequency derogations (§§ 2-4) noted as separate; dependency digest for annex I.4-5 record verified."
+    },
+    {
+      "propositionId": "lk-477899bb-41b7-42ab-90cd-a0314aaf5194",
+      "inputSha256": "1e00790baa298446bc0db9af80972baf0baa5a216e6a8de3828443933ababb84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation still says force on 8 December 2026 was not verified, while the other records of the wave use 16 December 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Align the verification date with the review date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-152ee417b9ff723dcc37fcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7a4681f787ac405064f331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf90cf2e7f74006610a3c876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7b4a2e096cd296e34b195fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c88d2f9630a1e00f1c272189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e4210b826cda7e9bd2560b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-207e777c45d295cb3cac2625",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010bf61e7d1db364fbf797e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1841b113cb4299d107a11ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d749648efd442e686475bf85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc663bc6f563ef23b0fd5d94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-187b375841867d6e6c9e3cd6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e00790baa298446bc0db9af80972baf0baa5a216e6a8de3828443933ababb84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title V.3 applies to all activities with mechanical vibration exposure; construction tools and machines are typical.",
+        "blind": true
+      },
+      "notes": "Arts. V.3-18 and V.3-21 read together correctly, with V.3-19/V.3-20 context and action values 2.5 and 0.5 m/s2 (8-hour reference) checked. Derogations of arts. V.3-24 to V.3-26 concern only art. V.3-13 (sea and air transport) and do not touch surveillance."
+    },
+    {
+      "propositionId": "lk-680bce54-73bd-41d0-a6ad-f46b48ebbc9f",
+      "inputSha256": "bc2b46e79f3e285b58d2b54233e34a61ec8dadbd588576473f3e90cf9ef7b1f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Act of 15 May 2024 (art. 167) amends art. 171/2 of the Social Penal Code, which refers to art. 35/12 among the sanctioned provisions; the limitation says any sanction is unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note that Social Penal Code art. 171/2 (as amended by the Act of 15 May 2024, art. 167) refers to art. 35/12; its level and wording still need reading in the consolidated Social Penal Code."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-777fb6514578df9cc50e45a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b529326b285dd021b230a4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad6a99e196695e2692ab37d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146"
+      },
+      "unreadSources": [
+        "Social Penal Code art. 49/2 and art. 171/2 in the version in force (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "bc2b46e79f3e285b58d2b54233e34a61ec8dadbd588576473f3e90cf9ef7b1f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian contractors and subcontractors in construction chains are the typical notified employers or jointly liable parties.",
+        "blind": true
+      },
+      "notes": "Art. 35/12 stated correctly, both paragraphs, with the definition of notified employer (art. 35/7, 9°) and the scope of art. 35/8; no later Justel marker on art. 35/12. Dependency digest verified."
+    },
+    {
+      "propositionId": "lk-91b199da-ebed-444f-9305-4f28f8c344ed",
+      "inputSha256": "2084006f0af034abea8c8c46de12a5d08440c77e33f0fcaaec3fcb718fee2c90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad6a99e196695e2692ab37d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146"
+      },
+      "unreadSources": ["Social Penal Code art. 49/2 (the notice)"],
+      "attestation": {
+        "propositionSha256": "2084006f0af034abea8c8c46de12a5d08440c77e33f0fcaaec3fcb718fee2c90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly relevant to Belgian construction contractors using subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 35/9 stated faithfully, including the declaration defence and its loss on knowledge, definitions of art. 35/7 and the art. 35/8 scope; open point on the main contractor within a chain is honestly left unknown. No later amendment of art. 35/9 found in the archived 2024 Act. Dependency digest verified."
+    },
+    {
+      "propositionId": "lk-e8a0b04a-db53-4498-8c0e-ae7a842bba10",
+      "inputSha256": "7c034b182073f92c9395588229a3bb928596b5a91559d57c1ba6f94cc694b100",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32946baade452e2bca4537df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ff6a29780dc041bb94340f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de461527ff030cc0d5f9a92b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7c034b182073f92c9395588229a3bb928596b5a91559d57c1ba6f94cc694b100",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title I.4 applies to employers with workers under periodic health surveillance, including construction.",
+        "blind": true
+      },
+      "notes": "Art. I.4-33 stated faithfully: physician's proposals, the six listed measures, individual measures under chapter V and notification of collective measures to the Committee (no actor named, as the record says). Timing marker correctly attributed."
+    },
+    {
+      "propositionId": "lk-f44d1176-7571-473c-a022-b1c1f1200c72",
+      "inputSha256": "6e4373ee21ec5f16c8b4dbb58fcc6e71899ffbd57fb5e0856903283104fb9e4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f53f90ab7c9a29334865f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e79a34b46b31611ab3c568ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb78cd6c8d3c1521327196c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c383ec9a53865e4d5f9c24d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb446d9983ddbdc858c89cf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3": "e2f79f7ba3b4bd1e34af19010700651958a049882ef782e4b875b335e1e9839d"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e4373ee21ec5f16c8b4dbb58fcc6e71899ffbd57fb5e0856903283104fb9e4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VI.1 applies wherever hazardous chemical agents are present, including construction sites.",
+        "blind": true
+      },
+      "notes": "Art. VI.1-42 stated faithfully with both alternative triggers; employer follow-up of art. VI.1-43 correctly left to a separate record. The art. VI.1-14 slight-risk exception disapplies chapter IX, but this duty only arises from surveillance results, so the omission does not change the rule. Dependency digest verified."
+    },
+    {
+      "propositionId": "lk-3fe6fa9d-41d1-4871-98b5-92dc52d14673",
+      "inputSha256": "16405789949697cc537fa877c9ffd331144c8bbff2f3be3a9e0a185e5e9347b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. VI.1-14 disapplies chapter IX (health surveillance, through which the annex operates under art. VI.1-37) where the risk analysis shows only a slight risk and the measures of arts. VI.1-11 and VI.1-12 suffice; the transitional regular surveillance part could mention it, though with blood lead above the limit value a slight risk is unlikely. The binding limit value itself is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation noting that art. VI.1-14 disapplies chapter IX in slight-risk cases (stated in lk-2ad3be53-a61f-4bc4-802d-704827eb38d3)."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says force on 8 December 2026 was not verified; align with the review date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Update the verification date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7163b0b86fb5754f16358435",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3": "e2f79f7ba3b4bd1e34af19010700651958a049882ef782e4b875b335e1e9839d"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16405789949697cc537fa877c9ffd331144c8bbff2f3be3a9e0a185e5e9347b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction work removing old lead paint or handling lead; title VI.1 names no construction exclusion.",
+        "blind": true
+      },
+      "notes": "Point 1 a) of annex VI.1-2 (royal decree of 25 May 2026, in force 13 June 2026) read in full: 30 then 15 micrograms Pb/100 ml from 1 January 2029, transitional ceilings 70 then 30 for exposure before 9 April 2026, permission to continue on a downward trend; values and dates correct. Limit value with its own transitional regime is one rule. Dependency digest verified."
+    },
+    {
+      "propositionId": "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9",
+      "inputSha256": "c1558e26ccdb49b9a6e4473840289239052e6be4afe0ed8aae90cf1d593c1c0c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. VI.1-14 of the same title provides that, where the risk analysis of art. VI.1-6 shows only a slight risk given the quantities present and the measures of arts. VI.1-11 and VI.1-12 suffice, the measures of chapters IV, V and IX do not apply. Chapter IX contains art. VI.1-37, through whose third and fourth paragraphs the annex VI.1-2 surveillance cases and the information duty operate. The record states the surveillance in the listed cases (including every female worker of childbearing age) as unconditional with an empty exceptions array; the depended-on record lk-2ad3be53 states this exception, but this record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add an exception quoting art. VI.1-14 (passage p-076db34b10e8c097ef805278): chapter IX, and so the annex surveillance cases and the information duty, do not apply where the risk analysis shows only a slight risk and the measures of arts. VI.1-11 and VI.1-12 suffice.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7163b0b86fb5754f16358435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3daaf80c2ad935e4bc24e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10af1365064075f10b739fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f32f9af6e007a9277d34506",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3": "e2f79f7ba3b4bd1e34af19010700651958a049882ef782e4b875b335e1e9839d"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1558e26ccdb49b9a6e4473840289239052e6be4afe0ed8aae90cf1d593c1c0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction work with lead (old paint removal, roofing lead); title VI.1 names no construction exclusion.",
+        "blind": true
+      },
+      "notes": "Annex VI.1-2 point 1 b) triggers (0.015 mg/m3 over 40 h/week, blood lead above 9 micrograms, female workers of childbearing age) and the art. VI.1-37 information duty quoted correctly, values and in-force date fine; the slight-risk exception of art. VI.1-14 is missing. Dependency digest verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

@@ -251,7 +251,19 @@ def production_ci_records(log, job_name):
     elif job_name == "Angular unit tests":
         suite, arg = "frontend", "frontend"
     elif job_name == "Legal knowledge index":
-        suite, arg = "archive", "archive"
+        result = []
+        for legal_suite in ("archive", "legal-fixtures"):
+            selected = "\n".join(step_lines(log, re.compile(
+                r"python3 \.github/scripts/ci-validation-reuse\.py (?:prepare|record) " + legal_suite)))
+            seen = set()
+            for raw in diagnostic_records(selected, "CI reuse diagnostic v1: ", 20):
+                data = ci_record(raw, expected_suite=legal_suite)
+                if data:
+                    category = "publication" if data["reason"] == "RECEIPT_READY" else "lookup"
+                    if category not in seen:
+                        seen.add(category)
+                        result.append(data)
+        return [], result
     else:
         return [], []
     selected = "\n".join(step_lines(log, re.compile(r"python3 \.github/scripts/ci-validation-reuse\.py (?:prepare|record) " + arg)))
