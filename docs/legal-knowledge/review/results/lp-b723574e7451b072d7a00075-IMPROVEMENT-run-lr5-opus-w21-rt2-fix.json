@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b723574e7451b072d7a00075",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-rt2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "11257d07c2c091c2d48d11c019a68e5a14d3ba9c",
+  "startedAt": "2026-12-16T22:40:42Z",
+  "completedAt": "2026-12-16T22:44:14Z",
+  "assigned": ["lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-fix/run-lr5-opus-w21-rt2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  },
+  "items": [
+    {
+      "propositionId": "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+      "inputSha256": "d112bd6e4db28fe34c276172aa10bd11fcf96c9b2d2f65e28af35120df78b703",
+      "outputSha256": "af09d583ca333f7dee583df80077771354615bf9a5dc58b0df5cdecc5723eb39",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e68649fe44972cc03ca6e6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1a1697d7a5b6db1171db5f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3952a88c-5694-4e8d-ad71-0283ff75b183": "36e4da113147abe418d537472e32e1918b7b753859ad941eb6bebf515e973ca8",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a"
+      },
+      "unreadSources": [
+        "Equally authentic French text of the ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any Brussels Government decree bringing Book VI (appeals) of the ordinance into force after the archived Justel lists (none found)"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/2",
+          "explanation": "[Orchestrator, legal-factory.py graph] The DEPENDS_ON targets lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f (arts. 32-35), which was split into lk-8aea765c (art. 32), lk-1d94110c (art. 33) and lk-ef39a076 (arts. 34-35); text also names the split original.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Retarget the edge to the successor(s) the record relies on and update text naming the split original.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Art. 36, § 2, second paragraph relies on a favourable Commission advice given within the art. 35, § 1 period (art. 35, § 2 deemed favourable advice, quote e3) and applies only to files submitted to the Commission for advice (art. 32). DEPENDS_ON now targets lk-ef39a076 (arts. 34-35) and lk-8aea765c (art. 32); art. 33 (road manager's proposal, lk-1d94110c) is not relied on. The context limitation names the three successors.",
+          "resolutionEvidence": [
+            "p-cb399f8e40104e8f40a3f27e",
+            "p-ca90905b49478bc865cbf3dd",
+            "p-2897ee24f58827f6787dc8d7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Blind final review run-lr5-opus-w21-r2-fa f1] Limitation 2 says arts. 74-75 are in lk-5c340243-cd8a-4451-996e-b490d2f3c652, which has been split (lifecycle SPLIT); art. 74 is now in lk-1c37d8a1-e197-4268-94bd-fae2ce96723b.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace lk-5c340243 with its active successors (lk-1c37d8a1 for art. 74 and the art. 75 successor).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation 2 and the art. 74 condition now point to lk-1c37d8a1 (art. 74) and lk-d4dcefa8 (art. 75), naming lk-5c340243 only as the split original.",
+          "resolutionEvidence": ["p-cb399f8e40104e8f40a3f27e", "p-d1a1697d7a5b6db1171db5f4"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Blind final review run-lr5-opus-w21-r2-fb f1] Limitation 2 refers to lk-5c340243 for arts. 74-75, but that record is SPLIT; its successors are lk-1c37d8a1 (art. 74) and lk-d4dcefa8 (art. 75). The limitation also says the availability of the art. 77 appeal was 'not settled', but decree art. 49, § 1, 5° defers Book VI on appeals, so the appeal is not in force on the archived texts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Point to lk-1c37d8a1 and lk-d4dcefa8, and state that the art. 77 appeal (Book VI) is deferred under decree art. 49, § 1, 5°.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: decree of 4 April 2019 art. 49, § 1 defers to 'une date à déterminer ultérieurement' item '5° Le livre VI, relatif aux recours'; in the ordinance Book VI 'BEROEPEN' holds arts. 77-79. The archived implementing-decree lists name no later commencement. The condition and limitation 2 now say the art. 77 appeal is not yet in force on the archived texts (new evidence e10), noting the Dutch Gazette text's 'Boek V' mislabel; pointers updated as in f2. Actor wording unchanged.",
+          "resolutionEvidence": ["p-3545b53a685f09a3a77e9b16", "e10"]
+        }
+      ],
+      "notes": "Graph edge retargeted to successors of lk-f86f7b55, stale lk-5c340243 pointers replaced, art. 77 appeal stated as deferred (Book VI, decree art. 49, § 1, 5°); actor (aanvrager, art. 2, 6° distinction) unchanged; formal review null."
+    }
+  ]
+}
