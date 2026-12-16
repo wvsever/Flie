@@ -146,7 +146,7 @@ class FindingLedgerTests(unittest.TestCase):
         self.assertEqual(m["currentlyRejected"]["affectedPropositions"], 1)
         self.assertEqual(m["outsideReconciliationCohort"]["validatedAssessmentLinkedObservations"], 0)
         self.assertEqual(m["sourceCandidatesByScope"]["SHARED"], 1)
-        self.assertEqual(report["summary"]["closureVerificationStatus"], "NOT_IMPLEMENTED")
+        self.assertEqual(report["summary"]["closureVerificationStatus"], "EXPLICIT_SAME_PROPOSITION_ATTESTATIONS_ONLY")
         self.assertEqual(report["summary"]["verifiedClosures"], 0)
         rows[0]["currentlyRejected"] = False
         m = mod.finding_ledger.build(p, rows, history)["summary"]["scopeMetrics"]
@@ -200,6 +200,100 @@ class FindingLedgerTests(unittest.TestCase):
         self.assertFalse(result["closureVerified"])
         del h["item"]["findings"][0]["resolutionEvidence"]
         self.assertEqual(mod.finding_ledger.build(p, rows, history)["observations"][0]["correctionCandidates"],[])
+
+    def resolution_fixture(self):
+        import copy
+        p, rows, history = self.make()
+        origin = history["lk-test"][0]
+        improvement = copy.deepcopy(origin)
+        final = copy.deepcopy(origin)
+        improvement.update(reference="review/edit.json", phase="IMPROVEMENT",
+                           completedAt="2026-12-13T11:00:00Z",
+                           actor={"role":"IMPROVER","sessionId":"writer"})
+        improvement["item"].update(outputSha256="b", changeKind="SUBSTANTIVE")
+        final.update(reference="review/final.json", phase="FINAL_REVIEW",
+                     completedAt="2026-12-13T12:00:00Z",
+                     actor={"role":"REVIEWER","sessionId":"reviewer-b"})
+        passage = "p-" + "a"*24
+        improvement["item"]["findings"][0].update(resolution="RESOLVED",
+            resolutionEvidence=[passage], resolutionNote="Corrected the duty")
+        final["item"].update(inputSha256="b", disposition="PASS",
+            attestation={"evidenceRead":True,"contextRead":True},
+            passages=[{"passageId":passage,"outcome":"YIELDED_CLAIMS"}])
+        final["item"]["findings"][0].update(resolution="RESOLVED",
+            resolutionEvidence=[passage], resolutionNote="Independently checked the duty")
+        for h in (origin, improvement, final):
+            h["item"]["propositionId"] = "lk-test"
+        def result(h):
+            return {"phase":h["phase"],"actor":h["actor"],"completedAt":h["completedAt"],
+                    "items":[h["item"]]}
+        indexed = {h["reference"]:result(h) for h in (origin, improvement, final)}
+        sha = mod.queue.sha
+        link = {"originResultReference":origin["reference"],"originResultSha256":sha(result(origin)),
+                "originFindingId":"f1","improvementResultReference":improvement["reference"],
+                "improvementResultSha256":sha(result(improvement)),"improvementFindingId":"f1",
+                "finalFindingId":"f1"}
+        a = {"propositionId":"lk-test","propositionDigest":"b","findingResolutions":[link],
+             "id":"qa2","asOf":p["asOf"],"resultReference":final["reference"],
+             "resultSha256":sha(result(final)),"sourceDigests":{"source-a":"a"*64},
+             "dependencyDigests":{},"policyVersion":"2.0.0","staleReasons":[],
+             "temporalValidity":{"status":"VALID","evaluatedAsOf":p["asOf"]}}
+        q = p["records"][0]
+        q.update(propositionDigest="b", evidenceValidation="PASS", graphValidation="PASS")
+        q["assessments"].append(a)
+        history["lk-test"].extend([improvement, final])
+        return p, rows, history, a, indexed, final
+
+    def test_explicit_final_resolution_and_stale_reopening(self):
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        self.assertEqual(mod.finding_ledger.validate_resolution_links(
+            a, indexed[final["reference"]], final["item"], indexed), {"p-"+"a"*24})
+        report = mod.finding_ledger.build(p, rows, history)
+        obs = report["observations"][0]
+        self.assertEqual(obs["state"], "INDEPENDENTLY_VERIFIED_RESOLUTION")
+        self.assertTrue(obs["closureVerified"])
+        self.assertEqual(report["summary"]["verifiedClosures"], 1)
+        rid = obs["resolutionHistory"][0]["resolutionId"]
+        a["staleReasons"] = ["SOURCE_DIGEST_CHANGED_OR_MISSING"]
+        reopened = mod.finding_ledger.build(p, rows, history)["observations"][0]
+        self.assertFalse(reopened["closureVerified"])
+        self.assertEqual(reopened["state"], "RESOLUTION_REVERIFICATION_REQUIRED")
+        self.assertEqual(reopened["resolutionHistory"][0]["resolutionId"], rid)
+
+    def test_resolution_rejects_negative_review_self_review_and_wrong_digest(self):
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        validate = mod.finding_ledger.validate_resolution_links
+        result = indexed[final["reference"]]
+        final["item"]["disposition"] = "REJECT"
+        with self.assertRaisesRegex(ValueError, "negative or incomplete"):
+            validate(a, result, final["item"], indexed)
+        final["item"]["disposition"] = "PASS"
+        final["actor"]["sessionId"] = "writer"
+        with self.assertRaisesRegex(ValueError, "self-review"):
+            validate(a, result, final["item"], indexed)
+        final["actor"]["sessionId"] = "reviewer-b"
+        a["findingResolutions"][0]["improvementResultSha256"] = "0"*64
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            validate(a, result, final["item"], indexed)
+
+    def test_bare_final_pass_or_unvalidated_snapshot_never_closes(self):
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        p["records"][0]["evidenceValidation"] = "NOT_VALIDATED"
+        self.assertFalse(mod.finding_ledger.build(p, rows, history)["observations"][0]["closureVerified"])
+        p["records"][0]["evidenceValidation"] = "PASS"
+        del a["findingResolutions"]
+        self.assertFalse(mod.finding_ledger.build(p, rows, history)["observations"][0]["closureVerified"])
+
+    def test_later_material_disagreement_prevents_closure(self):
+        import copy
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+        later = copy.deepcopy(final)
+        later.update(reference="review/negative.json", completedAt="2026-12-13T13:00:00Z")
+        later["item"]["disposition"] = "REJECT"
+        history["lk-test"].append(later)
+        obs = mod.finding_ledger.build(p, rows, history)["observations"][0]
+        self.assertFalse(obs["closureVerified"])
+        self.assertEqual(obs["state"], "DISPUTED_RESOLUTION")
 
     def test_projection_excludes_future_observations(self):
         p, rows, history = self.make()
