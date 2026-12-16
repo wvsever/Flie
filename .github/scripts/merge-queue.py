@@ -866,7 +866,7 @@ def factory_sync(pr, publication, base, enabled):
     return True
 
 
-def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=None):
+def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=None, try_batch=None):
     """Decide one candidate. Returns 'merged', 'busy' (in flight; holds later syncs and merges), 'retry' (re-check
     soon without holding the queue) or 'skip'. busy is the number of the PR in flight at the head, or None."""
     number = pr["number"]
@@ -1023,6 +1023,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         else:
             mark(pr, "queue:blocked", f"CI failed in {run['html_url']}: {why}; push a fix", enabled)
         return "skip"
+    # Once the reserved head has green CI, give newly arrived compatible PRs
+    # one chance to join it. Batch admission rechecks source gates and exact
+    # trees; if it declines, ordinary admission continues with fresh checks.
+    if (try_batch is not None and enabled and not busy and owner_token
+            and state == "success" and owner_authored(pr, owner)):
+        if try_batch(number, head, base) != "fallback":
+            return "batch"  # outer loop reconciles the active integration, not this PR
     threads = unresolved_threads(number)
     if threads:
         mark(pr, "queue:blocked", f"{threads} unresolved review conversation(s)", enabled)
@@ -1369,7 +1376,10 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 fresh = api("GET", f"/pulls/{number}")
                 if not candidates([fresh]):
                     break
-                outcome = consider(fresh, owner, owner_token, True, None, prefiles, sync_blocked)
+                try_batch = (lambda n, h, b: batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE,
+                                                        reserved=(n, h, b))) if batch is not None else None
+                outcome = consider(fresh, owner, owner_token, True, None, prefiles, sync_blocked,
+                                   try_batch=try_batch)
                 if outcome == "merged" and batch is not None and result == "fallback":
                     notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":

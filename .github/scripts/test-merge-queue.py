@@ -1060,6 +1060,31 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(before_poll[1] - before_poll[0], 1)
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
 
+    def test_reserved_green_head_can_join_batch_without_single_merge(self):
+        pull = self.gh.add(1)
+        callback = Mock(return_value="busy")
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, try_batch=callback), "batch")
+        callback.assert_called_once_with(1, "h1", self.gh.main)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_reserved_pending_head_does_not_attempt_batch(self):
+        pull = self.gh.add(1)
+        self.pending(1)
+        callback = Mock(return_value="busy")
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, try_batch=callback), "busy")
+        callback.assert_not_called()
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_reserved_batch_fallback_still_uses_normal_merge_gates(self):
+        pull = self.gh.add(1)
+        callback = Mock(return_value="fallback")
+        self.gh.threads[1] = 1
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, try_batch=callback), "skip")
+        self.assertEqual(self.gh.merges(), [])
+        self.gh.threads[1] = 0
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, try_batch=callback), "merged")
+        self.assertEqual(len(self.gh.merges()), 1)
+
     def test_api_family_uses_fixed_names_without_query_or_identifiers(self):
         request = q.urllib.request.Request(
             "https://api.github.com/repos/example/private/pulls/42?token=redacted", method="GET")

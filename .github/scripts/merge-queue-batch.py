@@ -612,15 +612,26 @@ def record_deferrals(q, skipped):
     return True
 
 
-def scan(q, listed, owner, base, size, preparing=False):
+def scan(q, listed, owner, base, size, preparing=False, required_first=None):
     """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
     cache, selected, changes, skipped = {}, [], [], []
     committed_skips = []
     profiles = []
-    pressure = workload_capacity(q) if len(queued) >= 2 else 75
-    for item in q.in_flight_first(queued)[:LOOKAHEAD]:
+    if len(queued) < 2:
+        return [], []  # no group is possible; avoid admission and CI/review queries
+    ordered = q.in_flight_first(queued)
+    if required_first is not None:
+        number, head = required_first
+        reserved = [p for p in ordered if p["number"] == number and p["head"]["sha"] == head]
+        if len(reserved) != 1:
+            return [], []
+        ordered = reserved + [p for p in ordered if p["number"] != number]
+    pressure = workload_capacity(q)
+    for item in ordered[:LOOKAHEAD]:
         pr = q.api("GET", f"/pulls/{item['number']}")
+        if required_first is not None and not selected and (pr["number"], pr["head"]["sha"]) != required_first:
+            return [], []
         try:
             additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
             profile = workload_profile(pr, additions, cache.get(("workload-ci", pr["head"]["sha"]), ()))
@@ -643,6 +654,8 @@ def scan(q, listed, owner, base, size, preparing=False):
             batch_diagnostic(q, "rejected", pr=pr["number"], head=pr["head"]["sha"], base=base,
                              preparing=preparing, reason=admission_reason(error),
                              selected=[p["number"] for p in selected])
+            if required_first is not None and not selected:
+                break  # never overtake the reserved exact head
             if not may_defer(q, pr, skipped):
                 q.notice(f"#{pr['number']}: batch fairness fence; ordinary queue gets its turn")
                 break
@@ -665,8 +678,8 @@ def scan(q, listed, owner, base, size, preparing=False):
     return selected, committed_skips
 
 
-def choose(q, listed, owner, base, size, deferred=None):
-    selected, skipped = scan(q, listed, owner, base, size)
+def choose(q, listed, owner, base, size, deferred=None, required_first=None):
+    selected, skipped = scan(q, listed, owner, base, size, required_first=required_first)
     if len(selected) < 2:
         return None
     if deferred is not None:
@@ -1216,7 +1229,12 @@ def maybe_speculate(q, active, listed, owner, size):
         q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
 
 
-def step(q, owner, owner_token, size):
+def step(q, owner, owner_token, size, reserved=None):
+    """Reconcile normally, or admit a green group led by a reserved single-PR head.
+
+    A reserved attempt is opportunistic: no preparation, source CI dispatch or
+    Factory sync, and no group that can overtake the reserved head.
+    """
     if size < 2 or not owner_token:
         return "fallback"
     listed = list(q.pages("/pulls?state=open&base=main"))
@@ -1253,11 +1271,19 @@ def step(q, owner, owner_token, size):
                         and fresh["head"]["sha"] == pr["head"]["sha"], "group changed during recovery")
                 return close(q, fresh, f"infrastructure: bounded recovery exhausted ({reason})")
             raise
+    # Still reconcile active groups above, even with no source candidates.
+    if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
+        return "fallback"
     base = q.main_sha()
+    if reserved is not None and reserved[2] != base:
+        return "fallback"
     deferred = []
-    data = choose(q, listed, owner, base, size, deferred)
+    data = choose(q, listed, owner, base, size, deferred,
+                  required_first=reserved[:2] if reserved is not None else None)
     try:
         if data is None:
+            if reserved is not None:
+                return "fallback"  # do not delay the ready reserved PR for other CI
             try:
                 preparation = prepare(q, listed, owner, base, size)
             except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):

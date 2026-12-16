@@ -63,6 +63,48 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.record_deferrals(q, deferred))
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
 
+    @patch.object(batch, "member_changes")
+    def test_reserved_head_is_first_and_cannot_be_overtaken(self, changes):
+        prs = [source(2, B), source(1, A)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock())
+        q.api = lambda method, path: next(p for p in prs if p["number"] == int(path.split("/")[-1]))
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": f"docs/{pr['number']}.md"}]
+        data = batch.choose(q, prs, "owner", BASE, 4, required_first=(1, A))
+        self.assertEqual(data["members"], [[1, A], [2, B]])
+        changes.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4, required_first=(1, OLD)))
+        changes.assert_not_called()
+        changes.side_effect = batch.Ineligible("source CI is not green")
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4, required_first=(1, A)))
+        self.assertEqual(changes.call_count, 1)
+        self.assertEqual(changes.call_args.args[1]["number"], 1)
+
+    def test_single_candidate_does_not_run_batch_admission_or_preparation(self):
+        for prs in ([], [source()]):
+            q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                                labels=lambda p: set(), api=Mock(), main_sha=Mock())
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "choose") as choose, patch.object(batch, "prepare") as prepare:
+                self.assertEqual(batch.step(q, "owner", "token", 4), "fallback")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            q.main_sha.assert_not_called()
+            q.api.assert_not_called()
+
+    def test_reserved_attempt_never_prepares_or_uses_a_different_base(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=lambda: BASE, notice=Mock())
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare") as prepare:
+            self.assertEqual(batch.step(q, "owner", "token", 4, reserved=(1, A, OLD)), "fallback")
+            choose.assert_not_called()
+            self.assertEqual(batch.step(q, "owner", "token", 4, reserved=(1, A, BASE)), "fallback")
+            self.assertEqual(choose.call_args.kwargs["required_first"], (1, A))
+            prepare.assert_not_called()
+
     def test_code_admission_is_narrow_and_cannot_change_ci_policy(self):
         self.assertTrue(batch.supported_paths(["frontend/src/app/a.ts", "docs/a.md"]))
         self.assertTrue(batch.supported_paths(["backend/src/a.ts"]))
@@ -493,7 +535,8 @@ class BatchTests(unittest.TestCase):
 
     def test_green_preparation_reenters_exact_final_admission(self):
         prs = [source(1, A), source(2, B)]
-        q = SimpleNamespace(pages=Mock(return_value=prs), main_sha=lambda: BASE, notice=Mock())
+        q = SimpleNamespace(pages=Mock(return_value=prs), main_sha=lambda: BASE, notice=Mock(),
+                            candidates=lambda p: p, labels=lambda p: set())
         data = batch.manifest(BASE, [[1, A], [2, B]])
         with patch.object(batch, "group_pr", return_value=False), \
                 patch.object(batch, "choose", side_effect=[None, data]) as choose, \
