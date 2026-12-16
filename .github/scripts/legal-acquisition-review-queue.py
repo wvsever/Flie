@@ -32,19 +32,40 @@ def project(backlog, attempts, day):
                 status = "REVIEW_ARTIFACT_REFERENCE_MISSING"
             else:
                 status = "AWAITING_INDEPENDENT_SOURCE_REVIEW"
+        # A registered same-ID alternative is not an ordinary import candidate.
+        # Keep the byte-level handoff and require explicit manifestation reconciliation.
+        artifact_status = status
+        alternatives = row.get("otherManifestations", [])
+        if row["status"] == "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW":
+            status = "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW"
+        candidate = None
+        if artifact:
+            matches = [r for r in row.get("candidates", [])
+                       if r["id"] == artifact.get("sourceId") and r.get("url") == old.get("url")]
+            if len(matches) == 1:
+                r = matches[0]
+                candidate = {k: r[k] for k in ("id", "title", "url", "authority", "group", "note",
+                                               "language", "version", "instrumentDate") if k in r}
         items.append({"key": key, "identity": row["identity"], "sourceIds": row["sourceIds"],
-                      "status": status, "artifact": artifact,
+                      "status": status, "artifactStatus": artifact_status, "artifact": artifact,
+                      "candidate": candidate, "acquisitionUrl": old.get("url"),
+                      "archiveAlternatives": alternatives,
+                      "archiveApprovalGranted": False,
                       "recoveryStatus": old.get("recoveryStatus"),
                       "lastAttemptDay": old.get("lastAttemptDay"),
                       "constructionFindingCount": row["constructionFindingCount"],
                       "historicalP0P1ConstructionLeadCount": row.get("historicalP0P1ConstructionLeadCount", 0),
                       "propositionIds": row["propositionIds"],
+                      "historicalAffectedPropositionIds": row.get("historicalAffectedPropositionIds", []),
+                      "historicalP0P1ConstructionLeadIds": row.get("historicalP0P1ConstructionLeadIds", []),
+                      "checklistLines": row.get("checklistLines", []),
                       "reviewRequired": ["identity", "version", "language", "completeness",
                                          "provenance", "copyright", "privacy"],
                       "legalForce": "UNVERIFIED"})
     return {"schemaVersion": "1.0.0", "asOf": day,
             "status": "UNREVIEWED_HANDOFF_ONLY",
             "counts": dict(collections.Counter(r["status"] for r in items)),
+            "artifactCounts": dict(collections.Counter(r["artifactStatus"] for r in items)),
             "items": items}
 
 
@@ -58,6 +79,18 @@ def main():
     dt.date.fromisoformat(args.day)
     result = project(json.loads(args.backlog.read_text()), json.loads(args.attempts.read_text()), args.day)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+    summary = ["## Independent source review handoffs", "",
+               "Transport metadata only; no source approval or legal-force determination.", "",
+               "| Review routing state | Count |", "|---|---:|"]
+    summary.extend(f"| {state} | {count} |" for state, count in sorted(result["counts"].items()))
+    summary.extend(["", "Same-ID archived alternatives require explicit manifestation reconciliation.",
+                    "Historical affected proposition IDs are prioritization leads, not verified legal impact.", ""])
+    markdown = "\n".join(summary)
+    args.output.with_suffix(".md").write_text(markdown)
+    import os
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+            stream.write(markdown)
     print(json.dumps(result["counts"]))
 
 
