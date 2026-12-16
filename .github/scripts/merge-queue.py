@@ -24,6 +24,7 @@ CHECK_PROPAGATION_SECONDS = 300
 MERGE_REFUSAL_LIMIT = 3
 # In-memory bound per worker, exact head/base and CI run. A new run or base gets its own budget.
 MERGE_REFUSALS = {}
+MERGE_REFUSAL_MARKER = "<!-- flie-merge-queue:required-check-refusal:v1 -->"
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
 # Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
 # state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
@@ -644,6 +645,33 @@ def required_check_on(sha):
     return latest.get("status") == "completed" and latest.get("conclusion") == "success"
 
 
+def hidden_approval_suites(pr, base, runs):
+    """GitHub can omit held PR runs from both workflow-run listings (PR #558).
+
+    Check the independent Actions check-suite inventory before accepting a
+    dispatch-only result. A suite is evidence of an unresolved approval, not
+    authorization to run an unknown workflow or to override branch protection.
+    """
+    head, branch = pr["head"]["sha"], pr["head"]["ref"]
+    relevant = relevant_runs(runs, head, branch)
+    # A genuine successful PR run on this head takes precedence over old held
+    # suites. The synthetic and exact-head aggregate gates still apply.
+    if any(r["event"] == "pull_request" and r["status"] == "completed"
+           and r["conclusion"] == "success" for r in relevant):
+        return []
+    response = api("GET", f"/commits/{head}/check-suites?per_page=100")
+    suites = response["check_suites"]
+    if response["total_count"] > len(suites):
+        raise RuntimeError("Incomplete check-suite listing")
+    known = {r.get("check_suite_id") for r in relevant}
+    return sorted(s["id"] for s in suites if (s.get("app") or {}).get("id") == CHECK_APP
+                  and s.get("head_sha") == head and s.get("head_branch") == branch
+                  and s.get("conclusion") == "action_required" and s["id"] not in known
+                  and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                          and (p.get("base") or {}).get("sha") == base
+                          for p in s.get("pull_requests") or []))
+
+
 def required_check_ready(pr, base):
     """If GitHub has a check on the current synthetic merge, it must also be green.
 
@@ -693,6 +721,35 @@ def merge_refusal_retry(pr, base, run, code, detail):
     key = refusal_key(pr, base, run)
     MERGE_REFUSALS[key] = MERGE_REFUSALS.get(key, 0) + 1
     return MERGE_REFUSALS[key] < MERGE_REFUSAL_LIMIT
+
+
+def durable_refusal_snapshot(pr, base, run):
+    return {"head": pr["head"]["sha"], "base": base,
+            "synthetic": pr.get("merge_commit_sha"), "run": run["id"],
+            "attempt": run.get("run_attempt", 1), "updated": run.get("updated_at")}
+
+
+def durable_refusal_exists(pr, base, run):
+    snapshot = durable_refusal_snapshot(pr, base, run)
+    prefix = MERGE_REFUSAL_MARKER + "\n"
+    for comment in pages(f"/issues/{pr['number']}/comments"):
+        if (comment.get("user") or {}).get("login") != "github-actions[bot]":
+            continue
+        raw = comment.get("body") or ""
+        if raw.startswith(prefix):
+            try:
+                if json.loads(raw[len(prefix):]) == snapshot:
+                    return True
+            except (ValueError, TypeError):
+                continue
+    return False
+
+
+def record_durable_refusal(pr, base, run):
+    if not durable_refusal_exists(pr, base, run):
+        api("POST", f"/issues/{pr['number']}/comments", {
+            "body": MERGE_REFUSAL_MARKER + "\n" + json.dumps(
+                durable_refusal_snapshot(pr, base, run), sort_keys=True)})
 
 
 def dispatch_branch_ci(branch, head):
@@ -957,6 +1014,15 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         kind, why = run_failure(run)
         if kind == "not-started":
             state = "missing"
+    if state in ("missing", "success") and not any(
+            r["event"] == "pull_request" and r["status"] == "completed" and r["conclusion"] == "success"
+            for r in relevant_runs(runs, head, branch)):
+        hidden = hidden_approval_suites(pr, base, runs)
+        if hidden:
+            mark(pr, "queue:blocked", "Actions approval required but original PR run is absent from workflow listings; "
+                 f"check suite(s) {', '.join(map(str, hidden))}. Recover original PR CI or push a fresh reviewed head; "
+                 "branch-only dispatch cannot satisfy this check", enabled)
+            return "skip"
     if state == "held":
         # Runs GitHub holds because a bot (the Factory or the queue) pushed the head. Same-
         # repository branches only (forks were refused above); approving grants nothing the
@@ -965,10 +1031,18 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             mark(pr, "queue:waiting", "CI held for approval; would approve the held runs", enabled)
             return "busy"
         try:
-            for run in api("GET", f"/actions/runs?head_sha={head}&status=action_required&per_page=100")[
-                    "workflow_runs"]:
-                if run["head_sha"] == head and run["head_branch"] == branch and run["event"] == "pull_request":
-                    api("POST", f"/actions/runs/{run['id']}/approve")
+            listed = api("GET", f"/actions/runs?head_sha={head}&status=action_required&per_page=100")[
+                "workflow_runs"]
+            # The filtered repository listing can omit a run already known
+            # from the workflow-specific listing. Do not lose that run ID.
+            held = {r["id"]: r for r in runs + listed if r.get("head_sha") == head
+                    and r.get("head_branch") == branch and r.get("event") == "pull_request"
+                    and r.get("conclusion") == "action_required"}
+            if not held:
+                mark(pr, "queue:blocked", "CI approval required but original run is not listed", enabled)
+                return "skip"
+            for held_run in held.values():
+                api("POST", f"/actions/runs/{held_run['id']}/approve")
         except urllib.error.HTTPError as error:
             mark(pr, "queue:waiting", f"CI held for approval and the queue may not approve it ({error.code}); "
                                       "approve the workflow runs on the PR", enabled)
@@ -1075,8 +1149,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     if not required_check_ready(fresh, base):
         mark(pr, "queue:waiting", "GitHub required aggregate check is not yet green on the tested commit", enabled)
         return "busy" if check_propagating(run) else "skip"
-    if MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT:
-        mark(pr, "queue:waiting", "Required-check merge refusal retry budget exhausted; new CI or base required", enabled)
+    if (MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT
+            or ("queue:blocked" in labels(fresh) and durable_refusal_exists(fresh, base, run))):
+        mark(pr, "queue:blocked", "Required-check refusal budget exhausted; recover PR CI or change head/base/check attempt",
+             enabled)
         return "skip"
     DECISIONS.append((number, "merge" if enabled else "would merge", f"{head[:12]} on {base[:12]}"))
     notice(f"#{number}: {'merging' if enabled else 'would merge'} {head[:12]} on {base[:12]}")
@@ -1092,6 +1168,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         if merge_refusal_retry(fresh, base, run, error.code, detail):
             mark(pr, "queue:waiting", "GitHub is still propagating the required check; bounded merge retry", enabled)
             return "busy"
+        if required_check_refusal(error.code, detail):
+            # Persist the exhausted exact check identity before yielding so
+            # successor workers do not blindly repeat the same refused merge.
+            record_durable_refusal(fresh, base, run)
         mark(pr, "queue:blocked", f"GitHub refused the merge ({error.code}): {detail[:300]}", enabled)
         return "skip"
     if not result.get("merged"):

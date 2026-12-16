@@ -325,6 +325,7 @@ class FakeGitHub:
         self.next_run, self.fail_compare = 100, set()
         self.refuse_approve = False
         self.required_checks = {}
+        self.check_suites, self.comments = {}, {}
         self.up_to_date, self.closed = set(), []
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
@@ -396,6 +397,9 @@ class FakeGitHub:
                 return None
         if path.startswith("/check-runs/"):
             return self.annotations.get(int(path.split("/")[2]), [])
+        if path.startswith("/commits/") and path.endswith("/check-suites"):
+            suites = self.check_suites.get(path.split("/")[2], [])
+            return {"total_count": len(suites), "check_suites": suites}
         if path.startswith("/commits/") and path.endswith("/check-runs"):
             sha = path.split("/")[2]
             checks = self.required_checks.get(sha, [{"id": 1, "name": q.CHECK, "head_sha": sha,
@@ -424,6 +428,13 @@ class FakeGitHub:
                     raise q.urllib.error.HTTPError(path, code, "refused", {}, __import__("io").BytesIO(text))
                 return {}
         if parts[0] == "issues":
+            if len(parts) == 3 and parts[2] == "comments":
+                number = int(parts[1])
+                if method == "GET":
+                    return [] if "page=2" in path_query else self.comments.get(number, [])
+                self.comments.setdefault(number, []).append({
+                    "user": {"login": "github-actions[bot]"}, "body": body["body"]})
+                return {}
             if method == "GET":
                 name = q.urllib.parse.unquote(path_query.split("labels=")[1].split("&")[0])
                 return [] if "page=2" in path_query else [i for i in self.closed if name in q.labels(i)]
@@ -595,6 +606,59 @@ class QueueSimulation(unittest.TestCase):
         self.gh.refuse_approve = True
         self.sweep()
         self.assertTrue(any("approve the workflow runs" in n for n in self.notices))
+
+    def test_hidden_pr_approval_suite_blocks_green_dispatch(self):
+        pull = self.gh.add(1, ci=None)
+        self.gh.add_run("h1", "feature/1", "workflow_dispatch", "completed", "success",
+                        "2026-12-14T11:59:00Z")
+        suite = {"id": 134635204523, "app": {"id": q.CHECK_APP}, "head_sha": "h1",
+                 "head_branch": "feature/1", "conclusion": "action_required",
+                 "pull_requests": [{"number": 1, "head": {"sha": "h1"}, "base": {"sha": "m0"}}]}
+        self.gh.check_suites["h1"] = [suite]
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        self.assertEqual(self.gh.dispatches(), [])
+        self.assertTrue(any("original PR run is absent" in n for n in self.notices))
+        # A visible, successful original PR run restores ordinary eligibility.
+        self.gh.add_run("h1", "feature/1", "pull_request", "completed", "success",
+                        "2026-12-14T12:00:00Z")
+        self.sweep()
+        self.assertEqual(len(self.gh.merges()), 1)
+
+    def test_known_held_run_not_lost_when_filtered_listing_is_empty(self):
+        self.gh.add(1, ci="action_required")
+        original = self.gh.api
+        def api(method, path, body=None, token=None):
+            if path.startswith("/actions/runs?"):
+                return {"workflow_runs": []}
+            return original(method, path, body, token)
+        with patch.object(q, "api", side_effect=api):
+            self.sweep()
+        self.assertIn(("POST", f"/actions/runs/{self.gh.runs['h1'][0]['id']}/approve"),
+                      [(c[0], c[1]) for c in self.gh.calls])
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_required_check_refusal_survives_worker_restart(self):
+        pull = self.gh.add(1)
+        run = self.gh.runs["h1"][-1]
+        run["updated_at"] = NOW.isoformat()
+        self.gh.refuse_merge.add(1)
+        self.gh.refuse_merge_detail = json.dumps({"message":
+            f'Repository rule violations found\n\nRequired status check "{q.CHECK}" is expected.'}).encode()
+        with patch.object(q, "MERGE_REFUSALS", {}):
+            for _ in range(q.MERGE_REFUSAL_LIMIT):
+                self.sweep()
+        self.assertEqual(len(self.gh.comments[1]), 1)
+        pull["labels"].append({"name": "queue:blocked"})
+        with patch.object(q, "MERGE_REFUSALS", {}):
+            self.sweep()
+            self.assertEqual(len(self.gh.merges()), q.MERGE_REFUSAL_LIMIT)
+            self.assertEqual(len(self.gh.comments[1]), 1)
+            # A different check attempt is not suppressed by the old marker.
+            run["run_attempt"] += 1
+            self.gh.refuse_merge.clear()
+            self.sweep()
+        self.assertEqual(len(self.gh.merges()), q.MERGE_REFUSAL_LIMIT + 1)
 
     def test_second_factory_request_reuses_branch(self):
         self.gh.branch_exists = True
