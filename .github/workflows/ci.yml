@@ -579,7 +579,7 @@ jobs:
           )
           if [[ "$ARCHIVE_REUSE" != true ]]; then
             checks+=(
-              'Archive scans::python3 .github/scripts/ci-validation-reuse.py begin archive && python3 scripts/legal-index.py --check && python3 scripts/legal-personal-data.py --check && python3 .github/scripts/ci-validation-reuse.py record archive'
+              'Archive scans::python3 .github/scripts/ci-validation-reuse.py begin archive && bash .github/scripts/run-parallel.sh "Navigation index::python3 scripts/legal-index.py --check" "Archived-source personal data::python3 scripts/legal-personal-data.py --check" && python3 .github/scripts/ci-validation-reuse.py record archive'
             )
           fi
           bash .github/scripts/run-parallel.sh "${checks[@]}"

@@ -109,6 +109,7 @@ def valid(receipt, run, suite, key, tree):
     seconds = receipt.get("seconds")
     return (receipt.get("version") == VERSION and receipt.get("suite") == suite
             and receipt.get("result") == "success" and receipt.get("key") == key
+            and re.fullmatch(r"[0-9a-f]{64}", key) and SHA.fullmatch(tree)
             and receipt.get("head") == run["head_sha"] and receipt.get("tree") == tree
             and receipt.get("runId") == run["id"] and receipt.get("attempt") == run["run_attempt"]
             and type(seconds) is int and 0 <= seconds <= 1800)
@@ -158,7 +159,11 @@ def metric(suite, current, previous=None, seconds=0, lookup_seconds=0):
     data = dict(suite=suite, testedTree=current.get("tree"), inputKey=current.get("key"),
                 avoidedValidations=int(previous is not None), validationSeconds=seconds,
                 lookupSeconds=lookup_seconds,
-                estimatedSavedRunnerSeconds=max(0, previous["seconds"] - lookup_seconds) if previous else 0,
+                avoidedChecks=(2 if suite == "archive" else 1) if previous else 0,
+                avoidedWorkflowRuns=0,
+                estimatedAvoidedValidationSeconds=max(0, previous["seconds"] - lookup_seconds) if previous else 0,
+                estimatedSavedRunnerSeconds=(max(0, previous["seconds"] - lookup_seconds)
+                                             if previous and suite == "frontend" else None),
                 sourceRun=previous["runId"] if previous else None,
                 sourceTree=previous["tree"] if previous else None)
     line = "CI validation reuse: " + json.dumps(data, sort_keys=True)

@@ -633,7 +633,14 @@ def merge_refusal_retry(pr, base, run, code, detail):
 def dispatch_branch_ci(branch, head):
     """Dispatch ci.yml on a branch and wait briefly until GitHub lists the new run, so that a sweep starting right
     after this one sees it and does not dispatch a duplicate. Returns True when the run is visible."""
-    before = {r["id"] for r in ci_runs(head)}
+    runs = ci_runs(head)
+    # A source run may have appeared since the caller classified the head.
+    # Never dispatch a competing workflow for an already active exact head.
+    if any(r["status"] in {"queued", "pending", "requested", "waiting", "in_progress"}
+           for r in relevant_runs(runs, head, branch)):
+        notice(f"CI dispatch avoided: {branch} {head[:12]} already has active CI")
+        return True
+    before = {r["id"] for r in runs}
     dispatch_ci(branch)
     for _ in range(6):
         if {r["id"] for r in relevant_runs(ci_runs(head), head, branch)} - before:

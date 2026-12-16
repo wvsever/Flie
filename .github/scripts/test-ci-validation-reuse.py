@@ -111,6 +111,27 @@ class ReuseTests(unittest.TestCase):
             responses["actions/runs/123"] = run(conclusion="failure")
             self.assertIsNone(reuse.lookup("archive", {"key": KEY}))
 
+    def test_toolchain_and_environment_invalidation(self):
+        env = {"ImageOS": "ubuntu24", "ImageVersion": "20261216.1",
+               "RUNNER_OS": "Linux", "RUNNER_ARCH": "X64", "CI_REUSE_DISABLED": ""}
+        calls = {("git", "rev-parse", "HEAD"): A.encode(),
+                 ("git", "rev-parse", "HEAD^{tree}"): B.encode(),
+                 ("git", "status", "--porcelain", "--untracked-files=no"): b"",
+                 ("git", "--version"): b"git 2.50", ("node", "--version"): b"v24.15",
+                 ("npm", "--version"): b"11.21", ("pdftotext", "-v"): b"poppler 24",
+                 ("git", "ls-tree", "-r", "-z", "--full-tree", "HEAD"): row("package-lock.json")}
+        with patch.dict(reuse.os.environ, env, clear=True), \
+                patch.object(reuse, "command", side_effect=lambda *args: calls[args]):
+            old = reuse.identity("archive")
+            calls[("git", "rev-parse", "HEAD")] = C.encode()
+            calls[("git", "rev-parse", "HEAD^{tree}")] = C.encode()
+            self.assertEqual(old["key"], reuse.identity("archive")["key"])
+            calls[("pdftotext", "-v")] = b"poppler 25"
+            self.assertNotEqual(old["key"], reuse.identity("archive")["key"])
+            calls[("pdftotext", "-v")] = b"poppler 24"
+            reuse.os.environ["ImageVersion"] = "20261216.2"
+            self.assertNotEqual(old["key"], reuse.identity("archive")["key"])
+
     def test_explicit_full_never_reuses(self):
         with patch.dict(reuse.os.environ, {"CI_REUSE_DISABLED": "true"}), \
                 patch.object(reuse, "command") as command:
