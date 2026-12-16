@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8a77cc7c5f6a8c276668dbd5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-8a77-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:14:53Z",
+  "completedAt": "2026-12-16T19:17:37Z",
+  "assigned": [
+    "lk-1bdcd264-9a86-43e6-80b4-1b6d2c731483",
+    "lk-1d1338f6-1f0b-4084-8ace-535e3b05d1d7",
+    "lk-1f2e37f4-a4b1-4cc8-b81d-1a4b181e58a2",
+    "lk-2112da5c-393f-4a57-ab5c-4b6b9079edcc",
+    "lk-22ad5613-f286-4fda-9d88-9ea78c626010",
+    "lk-2675fa18-245b-4520-90b1-38834b50905e",
+    "lk-2b5ad2f6-dc4d-42dd-93c1-e5c3a7eb7a79",
+    "lk-2d62bc25-65e4-4f8a-870b-91bf8ba404fb",
+    "lk-33f7bcc6-4c04-4a9b-b9ed-30f7d73835c9",
+    "lk-34e5b890-8383-4df1-a88d-968e0ec3910f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1bdcd264-9a86-43e6-80b4-1b6d2c731483",
+      "inputSha256": "6ceb16513300981450665b4181809ac8613d26dea420fd3437300c16e11a4db5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable rules with different triggers and actors: art. 101 (content of the DSO's non-standard connection project) and art. 108 § 1 (the connection deadline starts when the applicant returns the signed contract and pays). Decision 414 shows they are amended independently: from 1 January 2027 art. 101 becomes art. 3.53 with a new item 5° (duration of the capacity reservation) while art. 108 § 1 becomes art. 3.60 § 1 unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) a record on art. 101 (project content, actor DSO, inside sub-section 3.3.3 on non-standard connections) and (b) a deadline record on art. 108 § 1 (start of the connection deadline and account taken of reinforcements); link them with a relationship.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 414 of 20 October 2026 (archived, registry FUTURE_EFFECTIVE) approves an amended gas technical regulation whose changes enter into force on 1 January 2027 and renumber the articles; the limitation that 'whether a revised regulation was adopted later is not in the saved texts' is out of date. Art. 101 becomes art. 3.53 (adds 5°, duration of capacity reservation) and art. 108 § 1 becomes art. 3.60 § 1. The record also says the 2024 amendment was not verified because the Gazette copy is unreadable, although decision 260 is also archived as a separate readable PDF.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Set versionEnd 2026-12-31 for the 2018 numbering, record the 2027 successor articles and check decision 260 for these articles.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-358bee69e1c22c0b54f2266b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07210573f0d5c31d472a6e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5db32d2126c7b3fda9c97d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dacc01bed58095539beac693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea6592e1a52039351609c794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8545c38ddcdc8d8a208285fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas market ordinance of 1 April 2004 (not archived; basis of Brugel's power to approve the technical regulation)"
+      ],
+      "attestation": {
+        "propositionSha256": "6ceb16513300981450665b4181809ac8613d26dea420fd3437300c16e11a4db5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "Quotes match annex B arts. 101 and 108 § 1 (sub-section 3.3 non-standard connections). Compound record; split."
+    },
+    {
+      "propositionId": "lk-1d1338f6-1f0b-4084-8ace-535e3b05d1d7",
+      "inputSha256": "c35df0ac51fdabf6764d9deb8c9a7f9ae0373c40f733c417d6620122c9185246",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024, later amended by decisions 305 (in force 1 January 2025) and 380 (in force 1 April 2026). Annex A of decision 80 (2018), the only source cited, has therefore not been in force since 1 April 2024; the record presents its article as the current rule, with no versionEnd, and only says currency 'was not verified' although the repealing decision is archived. The successor art. 5.4 (coordinated version of 1 April 2026) changes the substance: it adds a fourth alternative (installations for municipal end-of-year illuminations) and refers to 'prescriptions Synergrid' instead of Synergrid C3/2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Mark this record historical (2018 regulation, applicable 1 January 2019 to 31 March 2024; versionEnd 2024-03-31) and supersede it with a record citing art. 5.4 of the electricity technical regulation approved by Brugel decision 259 (Gazette 18 March 2024) as amended by decisions 305 and 380, quoting the official text (Gazette or Brugel decisions) and using the Sibelga coordinated version only as a reading aid.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-690b37b36533ab26c5bb95a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c82b081983eb076f68a80491",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c55fad84c1baad17a4367c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity market ordinance of 19 July 2001 (not archived; basis of Brugel's power to approve the technical regulation)",
+        "Text layer of brussels-electricity-technical-regulation-2024-gazette (official 2024 regulation) is not machine-readable; the successor wording was read only in the Sibelga coordinated version of 1 April 2026 (SECONDARY)"
+      ],
+      "attestation": {
+        "propositionSha256": "c35df0ac51fdabf6764d9deb8c9a7f9ae0373c40f733c417d6620122c9185246",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "2018 quotes accurate (1.4 kVA; cumulative conditions with alternative sub-conditions correctly read), but the 2018 regulation was repealed from 1 April 2024."
+    },
+    {
+      "propositionId": "lk-1f2e37f4-a4b1-4cc8-b81d-1a4b181e58a2",
+      "inputSha256": "8c6d89ea3b9bfa0789239e3e5b5954f2021fa64c7efca5acc44c6322335cbc93",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024, later amended by decisions 305 (in force 1 January 2025) and 380 (in force 1 April 2026). Annex A of decision 80 (2018), the only source cited, has therefore not been in force since 1 April 2024; the record presents its article as the current rule, with no versionEnd, and only says currency 'was not verified' although the repealing decision is archived. The successor art. 1.5 § 4 keeps the two-hour and four-hour rules (access holders replace suppliers for energy-value recovery).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Mark this record historical (2018 regulation, applicable 1 January 2019 to 31 March 2024; versionEnd 2024-03-31) and supersede it with a record citing art. 1.5 §§ 4-5 of the electricity technical regulation approved by Brugel decision 259 (Gazette 18 March 2024) as amended by decisions 305 and 380, quoting the official text (Gazette or Brugel decisions) and using the Sibelga coordinated version only as a reading aid.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 4 § 6, in the passage next to the cited one, derogates from § 5: for connections of street-furniture lighting, advertising panels, telephone booths and similar, the maximum intervention time is seven days. The record states the two-hour duty without this derogation (the successor art. 1.5 § 5 keeps it, now excluding charging points).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the seven-day derogation (and its successor wording) as an exception to the two-hour intervention duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-adfb92016c908498e4a3df73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-815b5a7a78e8110fd7081f05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88588ef910e9c7265206b6b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity market ordinance of 19 July 2001 (not archived; basis of Brugel's power to approve the technical regulation)",
+        "Text layer of brussels-electricity-technical-regulation-2024-gazette (official 2024 regulation) is not machine-readable; the successor wording was read only in the Sibelga coordinated version of 1 April 2026 (SECONDARY)"
+      ],
+      "attestation": {
+        "propositionSha256": "8c6d89ea3b9bfa0789239e3e5b5954f2021fa64c7efca5acc44c6322335cbc93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "2018 quotes accurate; record omits § 6 derogation; superseded by 2024 regulation."
+    },
+    {
+      "propositionId": "lk-2112da5c-393f-4a57-ab5c-4b6b9079edcc",
+      "inputSha256": "0b5ced6263ab5fe6c41330c2c2a34bda0f03f8b4d23224ef1a12961a1058fccf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 414 of 20 October 2026 (archived, registry FUTURE_EFFECTIVE) approves an amended gas technical regulation whose changes enter into force on 1 January 2027 and renumber the articles; the limitation that 'whether a revised regulation was adopted later is not in the saved texts' is out of date. Art. 61 becomes art. 3.11 with the same thresholds, but the criteria for 'prohibitive' move from the 'plan d'investissement' to the 'plan de développement'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Set versionEnd 2026-12-31 for art. 61 and add a successor note for art. 3.11 (development plan) from 1 January 2027.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-738e51ab157b021bfccb9a85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af8d2b6e787d85d4babf827d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cfb00092317a5a790dcb9ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas market ordinance of 1 April 2004 (not archived; basis of Brugel's power to approve the technical regulation)"
+      ],
+      "attestation": {
+        "propositionSha256": "0b5ced6263ab5fe6c41330c2c2a34bda0f03f8b4d23224ef1a12961a1058fccf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "Art. 61 quoted fully and correctly; the EUR 40/kW rule is limited to >25 m or obstructed connections; both derogations captured. Current until 31 December 2026."
+    },
+    {
+      "propositionId": "lk-22ad5613-f286-4fda-9d88-9ea78c626010",
+      "inputSha256": "889dd9ee9745967298fd34b2a0332382f8a1fd530d7c4a98ca6e6fe8033b44bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 414 of 20 October 2026 (archived, registry FUTURE_EFFECTIVE) approves an amended gas technical regulation whose changes enter into force on 1 January 2027 and renumber the articles; the limitation that 'whether a revised regulation was adopted later is not in the saved texts' is out of date. Art. 26 becomes art. 1.48 with substantially the same text ('propriétaire du bien immeuble', 'utilisateur du réseau').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set versionEnd 2026-12-31 and note the successor art. 1.48 from 1 January 2027.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Including contractors on the site' is an inference; art. 26 says only that the measures bind all persons concerned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Mark the contractor example as an interpretation.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9a3032b0ea94c3bd9f23452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f7d31458de496c5db1b27c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ec5e2bc5f4b8502e3806fa3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas market ordinance of 1 April 2004 (not archived; basis of Brugel's power to approve the technical regulation)"
+      ],
+      "attestation": {
+        "propositionSha256": "889dd9ee9745967298fd34b2a0332382f8a1fd530d7c4a98ca6e6fe8033b44bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "Art. 26 read in full; formal-notice condition and binding effect captured; art. 27 left as context."
+    },
+    {
+      "propositionId": "lk-2675fa18-245b-4520-90b1-38834b50905e",
+      "inputSha256": "2198d88001c82fe3828c44a413632c0e022e6c12fbc89d86848f708c06d37d2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 414 of 20 October 2026 (archived, registry FUTURE_EFFECTIVE) approves an amended gas technical regulation whose changes enter into force on 1 January 2027 and renumber the articles; the limitation that 'whether a revised regulation was adopted later is not in the saved texts' is out of date. Art. 7 becomes art. 1.8 with the same two-hour and 24-hour emergency wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Set versionEnd 2026-12-31 and note the successor art. 1.8 from 1 January 2027.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9978989c2abee6854408fbf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea937608c5fa1a21b777eaef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfdfb3bd42abdff58d33953",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas market ordinance of 1 April 2004 (not archived; basis of Brugel's power to approve the technical regulation)"
+      ],
+      "attestation": {
+        "propositionSha256": "2198d88001c82fe3828c44a413632c0e022e6c12fbc89d86848f708c06d37d2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "Art. 7 quoted fully and correctly; DSO obligation, not a duty of the caller, as the record says."
+    },
+    {
+      "propositionId": "lk-2b5ad2f6-dc4d-42dd-93c1-e5c3a7eb7a79",
+      "inputSha256": "b155a6605d1fb8c6da58d0d6c11270087bdc0ee2a145cdc74cdff2a86eaf26a3",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024, later amended by decisions 305 (in force 1 January 2025) and 380 (in force 1 April 2026). Annex A of decision 80 (2018), the only source cited, has therefore not been in force since 1 April 2024; the record presents its article as the current rule, with no versionEnd, and only says currency 'was not verified' although the repealing decision is archived. The successor art. 3.5 changes the substance: it requires registration of the access holder(s) and balance responsible party(ies) and no longer contains the exception for temporary public-road connections under the DSO's public-service obligations, so the record's only exception is not current law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark this record historical (2018 regulation, applicable 1 January 2019 to 31 March 2024; versionEnd 2024-03-31) and supersede it with a record citing art. 3.5 of the electricity technical regulation approved by Brugel decision 259 (Gazette 18 March 2024) as amended by decisions 305 and 380, quoting the official text (Gazette or Brugel decisions) and using the Sibelga coordinated version only as a reading aid.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7ccec286e9c2d34cb6efd2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974895834e043304f4459fdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b5ed1e0b8bf1167a9290302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity market ordinance of 19 July 2001 (not archived; basis of Brugel's power to approve the technical regulation)",
+        "Text layer of brussels-electricity-technical-regulation-2024-gazette (official 2024 regulation) is not machine-readable; the successor wording was read only in the Sibelga coordinated version of 1 April 2026 (SECONDARY)"
+      ],
+      "attestation": {
+        "propositionSha256": "b155a6605d1fb8c6da58d0d6c11270087bdc0ee2a145cdc74cdff2a86eaf26a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "2018 art. 70 quoted correctly; repealed from 1 April 2024 and the exception was dropped in the successor text."
+    },
+    {
+      "propositionId": "lk-2d62bc25-65e4-4f8a-870b-91bf8ba404fb",
+      "inputSha256": "6ed5ec4143f124780ab693bd9844787350d07bd5c82eeddc2f742d9df8bcc978",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024, later amended by decisions 305 (in force 1 January 2025) and 380 (in force 1 April 2026). Annex A of decision 80 (2018), the only source cited, has therefore not been in force since 1 April 2024; the record presents its article as the current rule, with no versionEnd, and only says currency 'was not verified' although the repealing decision is archived. The successor art. 3.93 and art. 3.107 § 2 keep substantially the same wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Mark this record historical (2018 regulation, applicable 1 January 2019 to 31 March 2024; versionEnd 2024-03-31) and supersede it with a record citing arts. 3.93 and 3.107 § 2 of the electricity technical regulation approved by Brugel decision 259 (Gazette 18 March 2024) as amended by decisions 305 and 380, quoting the official text (Gazette or Brugel decisions) and using the Sibelga coordinated version only as a reading aid.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e50d4f628d9c7ce0caf3343c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b46eb31f5e5cd4f2e6ee4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d19659f43cfeed83ee66e0b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49f68e320dedccaf7f04a8f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7df7852c838ba82d1e385c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff9fcdbf996181be093cdf82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity market ordinance of 19 July 2001 (not archived; basis of Brugel's power to approve the technical regulation)",
+        "Text layer of brussels-electricity-technical-regulation-2024-gazette (official 2024 regulation) is not machine-readable; the successor wording was read only in the Sibelga coordinated version of 1 April 2026 (SECONDARY)"
+      ],
+      "attestation": {
+        "propositionSha256": "6ed5ec4143f124780ab693bd9844787350d07bd5c82eeddc2f742d9df8bcc978",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "2018 arts. 141 and 153 § 2 quoted correctly; joining the downstream-customer extension is acceptable as a dependent condition. Superseded."
+    },
+    {
+      "propositionId": "lk-33f7bcc6-4c04-4a9b-b9ed-30f7d73835c9",
+      "inputSha256": "42990a1602b39323bb8832f8393d144aa944b0f2f9c2fa23d670e485c184f9d4",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024, later amended by decisions 305 (in force 1 January 2025) and 380 (in force 1 April 2026). Annex A of decision 80 (2018), the only source cited, has therefore not been in force since 1 April 2024; the record presents its article as the current rule, with no versionEnd, and only says currency 'was not verified' although the repealing decision is archived. The successor art. 3.31 §§ 1-2 keeps the minor-modification procedure and the RGIE inspection-body proof.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Mark this record historical (2018 regulation, applicable 1 January 2019 to 31 March 2024; versionEnd 2024-03-31) and supersede it with a record citing art. 3.31 §§ 1-2 of the electricity technical regulation approved by Brugel decision 259 (Gazette 18 March 2024) as amended by decisions 305 and 380, quoting the official text (Gazette or Brugel decisions) and using the Sibelga coordinated version only as a reading aid.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec27aea67ff580bff9f8ea12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e5ee22328cf21cc1bf06e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70fac168f2e90065eb112f47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a632f104360c33f0bc9177a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity market ordinance of 19 July 2001 (not archived; basis of Brugel's power to approve the technical regulation)",
+        "Text layer of brussels-electricity-technical-regulation-2024-gazette (official 2024 regulation) is not machine-readable; the successor wording was read only in the Sibelga coordinated version of 1 April 2026 (SECONDARY)"
+      ],
+      "attestation": {
+        "propositionSha256": "42990a1602b39323bb8832f8393d144aa944b0f2f9c2fa23d670e485c184f9d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "2018 art. 94 quoted correctly; superseded by art. 3.31 of the 2024 regulation."
+    },
+    {
+      "propositionId": "lk-34e5b890-8383-4df1-a88d-968e0ec3910f",
+      "inputSha256": "7e4a448f739dbca5fc2eeeb6685db4398df29e92696d7546fb5e921d881d7724",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024, later amended by decisions 305 (in force 1 January 2025) and 380 (in force 1 April 2026). Annex A of decision 80 (2018), the only source cited, has therefore not been in force since 1 April 2024; the record presents its article as the current rule, with no versionEnd, and only says currency 'was not verified' although the repealing decision is archived. The successor art. 3.21 changes the substance: the branch cable on private property may not exceed ten metres; beyond that the meters are placed at the street front in a specific cabinet or, if inside the building, the DSO installs a fused cabinet; and the cabinet's installation cost is borne by the network user, not the DSO. The record's 25-metre trigger and DSO cost rule are no longer current.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Mark this record historical (2018 regulation, applicable 1 January 2019 to 31 March 2024; versionEnd 2024-03-31) and supersede it with a record citing art. 3.21 of the electricity technical regulation approved by Brugel decision 259 (Gazette 18 March 2024) as amended by decisions 305 and 380, quoting the official text (Gazette or Brugel decisions) and using the Sibelga coordinated version only as a reading aid.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb763a1d084ff40e81c5bcf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32e93f1436e33fec4f0bbf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4048eb64251cec8e36f1c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity market ordinance of 19 July 2001 (not archived; basis of Brugel's power to approve the technical regulation)",
+        "Text layer of brussels-electricity-technical-regulation-2024-gazette (official 2024 regulation) is not machine-readable; the successor wording was read only in the Sibelga coordinated version of 1 April 2026 (SECONDARY)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e4a448f739dbca5fc2eeeb6685db4398df29e92696d7546fb5e921d881d7724",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Brussels can be the applicant, network user or owner for site and building connections governed by this Brugel-approved distribution technical regulation.",
+        "blind": true
+      },
+      "notes": "2018 art. 81bis quoted correctly; the current rule differs materially (10 m, cost on user)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

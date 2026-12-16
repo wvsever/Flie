@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3a827f1b-c250-46e2-9585-f75981ce9848",
   "kind": "deadline",
   "title": "Brussels Planning Code art. 188/1: the applicant may appeal to the Brussels Government against the decision of the college or the delegated official within thirty days of receiving it, or against a tacit refusal within thirty days after the delegated official's decision period expires; the college may appeal a delegated-official decision within thirty days, with suspensive effect, and must send its appeal to the applicant at the same time",
@@ -68,6 +68,7 @@
     "Third parties have no administrative appeal under this article; their route (Council of State) is outside these passages. The Planning College gives its opinion within 75 days, extended for inquiry steps (art. 188/2, read). For the applications of chapter IIIbis, art. 197/15 departs from this article: fifteen days to appeal a decision of the delegated official, no time limit after an exceeded decision period, and no Planning College (read, not quoted; which applications fall under that chapter was not checked).",
     "Because the college's appeal is suspensive, a permit holder should not start works during the college's 30-day period; combined with art. 157 and art. 194/2, the start date depends on several periods.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "LR5 improvement 2026-12-16: split into lk-986928f9-feed-44e9-9c1b-71a9707d4d34, lk-e9557f6b-5f3e-46cd-a5e8-b2912b81c645 because two blind Opus initial reviews (run-lr5-opus-w20-d51c-a and -b) found it bundled the applicant's appeal and the college's suspensive appeal (package lp-d51c468f27996c4bd92aa56e). This record keeps its original text and history and is no longer the active statement of these rules.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -78,14 +79,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "93af7d81a9589d1ad7a34577dfa9bd67acb98f1671b87e42aa6a0dea25f5fe03",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 188/1 CoBAT still supports the thirty-day appeals; main moved the hearing to conditions and its art. 197/15 limitation is read, not quoted, as stated."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; two blind Opus initial reviews (run-lr5-opus-w20-d51c-a and -b) found it bundled the applicant's appeal and the college's suspensive appeal. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-986928f9-feed-44e9-9c1b-71a9707d4d34",
+      "lk-e9557f6b-5f3e-46cd-a5e8-b2912b81c645"
+    ]
   }
 }

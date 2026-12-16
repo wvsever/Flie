@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a3ddedf4-66ca-4715-957a-aafb3c8f45fe",
   "kind": "financial",
-  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 224: for access points above 56 kVA whose meter records the measured load curve, network access and use are invoiced on that load curve (except where imposed for synthetic-profile measuring campaigns); from 1 January 2020, metering services for high-voltage connections and low-voltage connections of at least 56 kVA are invoiced at the tariffs for load-curve meters whatever meter is installed, and for low-voltage connections below 56 kVA at those tariffs only if the user asked for a load-curve meter",
+  "title": "HISTORICAL (repealed from 1 April 2024 by Brugel decision 259): Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 224: for access points above 56 kVA whose meter records the measured load curve, network access and use are invoiced on that load curve (except where imposed for synthetic-profile measuring campaigns); from 1 January 2020, metering services for high-voltage connections and low-voltage connections of at least 56 kVA are invoiced at the tariffs for load-curve meters whatever meter is installed, and for low-voltage connections below 56 kVA at those tariffs only if the user asked for a load-curve meter",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -35,6 +35,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Pour les raccordements basse tension pour lesquels la capacité de raccordement est inférieure à 56kVA\net pour lesquels l’utilisateur du réseau de distribution a demandé un équipement de comptage avec\nenregistrement de la courbe de charge mesurée, les frais concernant les prestations de comptage sont\nfacturés sur la base des tarifs applicables aux équipements de comptage avec enregistrement de la\ncourbe de charge mesurée."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-7a95581f99253ed223ead086",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La présente décision entre en vigueur le 1er janvier 2019, à l’exception de l’article 267ter du\nrèglement technique électricité, qui entrera en vigueur à une date décidée par BRUGEL."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2 : D’abroger toutes les précédentes versions des règlements techniques et de les\nremplacer par celui-ci dès son entrée en vigueur ;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 3 : Que le règlement technique entre en vigueur le 1er avril 2024 ;"
     }
   ],
   "actor": {
@@ -54,6 +84,10 @@
   ],
   "timing": [
     {
+      "text": "Historical: this wording applied from 1 January 2019 until 31 March 2024; it was repealed with effect from 1 April 2024 by Brugel decision 259 (arts. 2-3).",
+      "evidenceIds": ["e4", "e5", "e6"]
+    },
+    {
       "text": "Load-curve metering tariffs for high voltage and low voltage of at least 56 kVA apply from 1 January 2020.",
       "evidenceIds": ["e2"]
     }
@@ -65,8 +99,10 @@
     }
   ],
   "limitations": [
-    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, adopted under the electricity ordinance of 19 July 2001 (not archived); the decision enters into force on 1 January 2019 (e4). Whether Brugel decision 136 of 17 June 2020 changed this article before its repeal was not checked (the amending text is not archived).",
     "Brugel decision 136 (2020) approved changes on metering for low-voltage access points of at least 56 kVA; whether it changed this article was not checked. Tariff amounts are not in this source.",
+    "Art. 224 joins three invoicing rules (load-curve invoicing above 56 kVA; metering tariffs for high voltage and low voltage of at least 56 kVA from 2020; on-request load-curve meters below 56 kVA). They are kept together in this historical record because the article was repealed as a whole; a current record per rule needs the binding 2024 text.",
+    "LR5 improvement 2026-12-16: made historical after two blind reviews (package lp-c89b78f691d7b90aeb48fdb8). Brugel decision 259 of 21 February 2024 (archived decision text) repeals all previous versions of the electricity technical regulations and replaces them with the new regulation from its entry into force, which it sets on 1 April 2024 (arts. 2-3, e5, e6); the decision and the new regulation were published in the Belgian Gazette of 18 March 2024 (archived as brussels-electricity-technical-regulation-2024-gazette, whose regulation pages have no usable text layer). This 2018 wording therefore applied from 1 January 2019 until 31 March 2024 only. In Sibelga's unofficial coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, SECONDARY, not binding) the subject is covered by art. 5.56, whose content differs as read there: all access points with an AMR meter are invoiced monthly on the measured load curve (no 56 kVA threshold and no campaign exception), and for high-voltage connections and low-voltage connections above 56 kVA all charges are invoiced at the AMR tariffs whatever the meter, the connection capacity being used for the power term when the meter cannot record the peak; the 1 January 2020 date and the on-request rule below 56 kVA do not appear there. These differences are read in a secondary text only. The binding 2024 wording, as later amended (Brugel decisions 305 of 2024 and 380 of 2026), stays UNKNOWN here until an authoritative text version is archived; no successor record is created and none may be inferred from this historical wording.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -77,5 +113,24 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e4"],
+      "note": "Brugel decision 80 enters into force on 1 January 2019 (except electricity art. 267ter); the approved electricity regulation applies from then."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2024-04-01",
+      "evidenceIds": ["e5", "e6"],
+      "note": "Exclusive. Brugel decision 259 arts. 2-3 repeal all previous versions of the electricity technical regulations and replace them with the new regulation in force on 1 April 2024."
+    },
+    "verifiedOn": "2026-12-16"
+  },
+  "lifecycle": {
+    "state": "HISTORICAL",
+    "reason": "Repealed from 1 April 2024 by Brugel decision 259 arts. 2-3; in Sibelga's unofficial coordination the subject is covered by art. 5.56 with different content; the 2024 wording stays UNKNOWN until an authoritative text version is archived"
+  }
 }

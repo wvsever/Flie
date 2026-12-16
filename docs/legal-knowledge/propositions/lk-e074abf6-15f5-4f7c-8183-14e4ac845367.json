@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e074abf6-15f5-4f7c-8183-14e4ac845367",
   "kind": "reference",
   "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 88-90: low-voltage connection installations meet Synergrid technical prescription C1/110 (equivalence between current and power of low-voltage circuit breakers) and C1/107 (general technical prescriptions for connecting a user to the low-voltage network), except its power-based connection rules which art. 73 covers; if art. 87 § 5 is respected a user can obtain at least 40 A at 230 V single-phase or the three-phase equivalent, except where a power limiter is placed under the ordinance, at the user's request or for flat-rate connections; connections are made single-phase as a priority and three-phase only exceptionally, convertible to 400 V without changing cables, protections or distribution boards",
@@ -38,6 +38,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 90. Les raccordements des utilisateurs du réseau de distribution sont prioritairement\neffectués en monophasé.\nExceptionnellement, les raccordements des utilisateurs du réseau de distribution sont effectués en\ntriphasés. Les raccordements effectués en triphasés sont, en tout cas, convertibles pour une tension\nde 400 V sans modification des composantes tels que les câbles, organes de protection, tableaux de\nrépartition, etc."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2 : D’abroger toutes les précédentes versions des règlements techniques et de les\nremplacer par celui-ci dès son entrée en vigueur ;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 3 : Que le règlement technique entre en vigueur le 1er avril 2024 ;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-7a95581f99253ed223ead086",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La présente décision entre en vigueur le 1er janvier 2019, à l’exception de l’article 267ter du\nrèglement technique électricité, qui entrera en vigueur à une date décidée par BRUGEL."
     }
   ],
   "actor": {
@@ -75,6 +105,7 @@
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
     "The Synergrid prescriptions C1/107 and C1/110 are not in this source, and their applicable editions were not identified. The '9.2 kVA' equivalence is the one Brugel decision 136 attributes to art. 89.",
     "Art. 90bis (400 V connections, separate proposition) qualifies art. 90.",
+    "LR5 improvement 2026-12-16: split into lk-75bec6a3-d0d1-4c36-9ccf-e6c69597264e, lk-bf2f2d85-4d44-44fb-9790-a8c20f84c613, lk-ea0cae4b-de60-4419-a7d4-6b9dcb14612c (arts. 88, 89 and 90, each made historical) after both blind Opus initial reviews of package lp-874112277439f9c54183729c (run-lr5-opus-w20-8741-a and -b) found the record compound (ATOMICITY) and stated repealed 2018 wording as current (CURRENCY). The first limitation's 'not verified' is superseded: Brugel decision 259 arts. 2-3 (e4, e5) repealed this regulation from 1 April 2024; legalValidity added (until 2024-04-01, exclusive). This record no longer states current law.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -85,5 +116,29 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e6"],
+      "note": "Brugel decision 80 enters into force on 1 January 2019 (except art. 267ter of the electricity regulation)."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2024-04-01",
+      "evidenceIds": ["e4", "e5"],
+      "note": "Exclusive. Brugel decision 259 of 21 February 2024 repeals all previous versions of the technical regulations and replaces them by the new electricity technical regulation from its entry into force on 1 April 2024 (decision arts. 2-3)."
+    },
+    "verifiedOn": "2026-12-16"
+  },
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record of arts. 88, 89 and 90 of the 2018 electricity technical regulation, repealed from 1 April 2024 by Brugel decision 259 arts. 2-3; split into one historical successor per article.",
+    "successorIds": [
+      "lk-75bec6a3-d0d1-4c36-9ccf-e6c69597264e",
+      "lk-bf2f2d85-4d44-44fb-9790-a8c20f84c613",
+      "lk-ea0cae4b-de60-4419-a7d4-6b9dcb14612c"
+    ]
+  }
 }

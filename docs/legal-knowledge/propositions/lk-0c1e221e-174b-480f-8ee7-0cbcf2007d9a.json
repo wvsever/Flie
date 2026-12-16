@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0c1e221e-174b-480f-8ee7-0cbcf2007d9a",
   "kind": "obligation",
   "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 116 § 1, 117 and 118 (low-voltage connections): a low-voltage connection request needs no orientation or detail study, only the file opening charged under the tariffs; the DSO confirms completeness or lists missing items within five days, and within ten days of a complete request communicates the technical and financial conditions and probable lead time when the capacity is at most 25 kVA, the art. 87 § 5 conditions are met and the network lies immediately near the connection point on the same side of the carriageway",
@@ -85,6 +85,7 @@
     }
   ],
   "limitations": [
+    "LR5 improvement 2026-12-16: split into lk-a24ca08d-0578-410b-b185-876ef46d98ca (art. 116 § 1), lk-18a3bd42-6142-4a1a-b5b9-2f76c7069dba (art. 117) and lk-f88618bc-5d6e-415b-8b6e-27e644204594 (art. 118 al. 1), each made historical: Brugel decision 259 (arts. 2-3) repealed the 2018 electricity technical regulation from 1 April 2024. This compound record is kept unchanged otherwise as the split original and states no current law.",
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
     "Arts. 117 and 118 are context passages outside this batch; their remaining paragraphs (other cases, permits) were not analysed. Art. 119 (works start only after full payment of the offer) is context not quoted.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
@@ -97,5 +98,14 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound of three rules (arts. 116 § 1, 117 and 118 of the 2018 Brussels electricity technical regulation), each now a separate historical successor; the regulation was repealed from 1 April 2024 by Brugel decision 259 and the 2024 wording is not archived in readable authoritative form.",
+    "successorIds": [
+      "lk-a24ca08d-0578-410b-b185-876ef46d98ca",
+      "lk-18a3bd42-6142-4a1a-b5b9-2f76c7069dba",
+      "lk-f88618bc-5d6e-415b-8b6e-27e644204594"
+    ]
+  }
 }

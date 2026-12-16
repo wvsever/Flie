@@ -1,0 +1,841 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3009507916867d6eab6f28c5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-3009-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9160e2aa4af4538308198df1efc157e89261ac5d",
+  "startedAt": "2026-12-16T19:25:56Z",
+  "completedAt": "2026-12-16T19:33:31Z",
+  "assigned": [
+    "lk-39535690-11b3-4876-9574-302e6bc0e2bd",
+    "lk-39e33071-e036-4839-869e-cded22d8a1e7",
+    "lk-3dc88a05-13e1-4e4a-8281-19ef1b0bb165",
+    "lk-4204d7f1-dc71-41d2-862b-9c9bb309cb53",
+    "lk-43dbeb72-3a93-4bb8-8b9f-4c4cd334a809",
+    "lk-44f7eea4-9446-47ac-965e-ff0c649c167f",
+    "lk-498d047d-fc15-478a-a9b7-b56fe2561b58",
+    "lk-4b8f6e24-f1d7-459e-8abf-7b1704760c0c",
+    "lk-4c72df5d-d5cf-491b-a290-b63056870b41",
+    "lk-5466248f-1b56-499c-8069-ee0b78c8d10a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-39535690-11b3-4876-9574-302e6bc0e2bd",
+      "inputSha256": "7acf0885e82927574356dd32c5ad432ef19c8cb596fefb745557612d5096d3ba",
+      "outputSha256": "3f4a06c8e02ff800b856ae8999955e21380478bf47db693fa481036a05a0a483",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (archived brugel-decision-259-2024-electricity-technical-regulation, 'Décision', art. 2 and 3; also the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, decision arts. 2-3) repeals 'toutes les précédentes versions des règlements techniques' and replaces them with the new electricity technical regulation in force on 1 April 2024. The Brugel decision 80 (2018) electricity regulation cited here is therefore repealed since 1 April 2024 and is not the version in force on the review date; the record presents it as current ('in force from 1 January 2019') and leaves currency unverified although the successor is archived. The successor (art. 4.17 in the unofficial 2026 coordination) changes the rule: the deactivation exception is now 'sauf en cas de travaux à l'initiative du gestionnaire du réseau de distribution' instead of 'sauf motifs objectifs et non discriminatoires'; the link is restored 'par le gestionnaire du réseau'; the DSO must contact and inform the users concerned; new EAN codes on splitting require a dedicated meter and on merging the removal of meters; and the free-of-charge paragraph (installation allows the link, opening at the time of works, art. 77 proof, supply contract per EAN) does not appear. The record's conditions and exceptions are therefore not current law.",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Supersede with a record sourced from the 2024 electricity technical regulation (Brugel decision 259, Gazette 18 March 2024, in force 1 April 2024, as amended by decisions 305 of 2024 and 380 of 2026), art. 4.17 (Sibelga coordination numbering, to be confirmed against the Gazette); mark this record historical with validity 1 January 2019 to 31 March 2024 (subject to decision 136 of 2020).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e7, e8); decision 80 put the 2018 regulation into force on 1 January 2019 (e6). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (art. 4.17) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f2",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived, brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024 (published in the Gazette of 18 March 2024, archived as brussels-electricity-technical-regulation-2024-gazette, later amended by decisions 305 and 380). The 2018 annex A article relied on has therefore not been in force since 1 April 2024, while the record presents it as the current rule and only says later replacement was 'not checked'. The replacing provision (art. 4.17 in the coordinated 2024 regulation) differs in substance: the DSO deactivates the access points 'sauf en cas de travaux à l'initiative du gestionnaire du réseau de distribution' instead of 'sauf motifs objectifs et non discriminatoires', the DSO itself must ensure the link and must contact the affected users, new EAN codes on splitting concern each new place 'avec un compteur dédicacé', merging is tied to removal of meters, and the free-of-charge paragraph (no fees if the installation allows the link, opening at the time of the works, art. 77 proof, supply contract per EAN) does not appear in art. 4.17.",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Rebase the record on art. 4.17 of the 2024 electricity technical regulation (Gazette 18 March 2024, in force 1 April 2024, as amended by decisions 305 and 380), quoting the binding wording; drop the free-of-charge conditions unless they are found elsewhere in the 2024 text; mark the 2018 art. 163bis version as historical (in force 1 January 2019 to 31 March 2024).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e7, e8); decision 80 put the 2018 regulation into force on 1 January 2019 (e6). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (art. 4.17) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e9e5a190043f95108279fdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfea4924bdd5bbaddb8e6e4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity technical regulation 2024 as published in the Gazette of 18 March 2024 (brussels-electricity-technical-regulation-2024-gazette): text layer unusable, no OCR or page-image reading; Sibelga's coordination used only as unofficial guidance",
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Both reviewers (SUPERSEDE) agree and their claims were checked against decision 259 arts. 2-3 and the unofficial coordination. Under the wave decision no 2024 successor is created; the record is marked HISTORICAL (1 January 2019 to 31 March 2024) with schema 1.2.0, and the unofficial successor numbering (art. 4.17) is labelled as such. No gas rule is bundled, so no split."
+    },
+    {
+      "propositionId": "lk-39e33071-e036-4839-869e-cded22d8a1e7",
+      "inputSha256": "c313a62a8d4d6e752e738bb9ed61748439c5204348471dfbadcb3e21e1a64f19",
+      "outputSha256": "9c61665f2915dc68f5a82f524912029e328f7c5c8c1ab7e15a37cd6f20bd14b7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (archived brugel-decision-259-2024-electricity-technical-regulation, 'Décision', art. 2 and 3; also the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, decision arts. 2-3) repeals 'toutes les précédentes versions des règlements techniques' and replaces them with the new electricity technical regulation in force on 1 April 2024. The Brugel decision 80 (2018) electricity regulation cited here is therefore repealed since 1 April 2024 and is not the version in force on the review date; the record presents it as current ('in force from 1 January 2019') and leaves currency unverified although the successor is archived. The successor art. 3.80 carries over §§ 1-3 almost word for word (the multi-dwelling limit now reads 'premiers points de recharge accessibles', apparently a drafting change of 'premières bornes'), so the substance largely survives, but the evidence, article number and currency statement are wrong for the version in force.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Supersede with a record sourced from the 2024 electricity technical regulation (Brugel decision 259, Gazette 18 March 2024, in force 1 April 2024, as amended by decisions 305 of 2024 and 380 of 2026), art. 3.80 §§ 1-3 (coordination numbering); mark this record historical with validity 1 January 2019 to 31 March 2024 (subject to decision 136 of 2020).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e8, e9); decision 80 put the 2018 regulation into force on 1 January 2019 (e7). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (art. 3.80) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f2",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived, brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024 (published in the Gazette of 18 March 2024, archived as brussels-electricity-technical-regulation-2024-gazette, later amended by decisions 305 and 380). The 2018 annex A article relied on has therefore not been in force since 1 April 2024, while the record presents it as the current rule and only says later replacement was 'not checked'. The equivalent current provision is art. 3.80 §§ 1-4 (section 4.5, low-voltage connections) of the 2024 regulation; it keeps the cost allocation but, in the coordinated text, the multi-dwelling limit refers to the first accessible points in the room rather than 'bornes', and § 4 now refers to art. 3.13 § 4.",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Rebase the record on art. 3.80 of the 2024 regulation with the binding wording, and record the 2018 art. 132 version as historical (1 January 2019 to 31 March 2024).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e8, e9); decision 80 put the 2018 regulation into force on 1 January 2019 (e7). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (art. 3.80) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-493fa556c45b4fcec4be3969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6831e2062b2a5276f56b6ed4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-862f671947dfa27a2ea79213",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity technical regulation 2024 as published in the Gazette of 18 March 2024 (brussels-electricity-technical-regulation-2024-gazette): text layer unusable, no OCR or page-image reading; Sibelga's coordination used only as unofficial guidance",
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Both reviewers (SUPERSEDE) agree and their claims were checked against decision 259 arts. 2-3 and the unofficial coordination. Under the wave decision no 2024 successor is created; the record is marked HISTORICAL (1 January 2019 to 31 March 2024) with schema 1.2.0, and the unofficial successor numbering (art. 3.80) is labelled as such. No gas rule is bundled, so no split."
+    },
+    {
+      "propositionId": "lk-3dc88a05-13e1-4e4a-8281-19ef1b0bb165",
+      "inputSha256": "dcfb7c6f07cec36fb96dead440b1c1fbb34a66ae750fd10ca0a1a3294ba9907f",
+      "outputSha256": "95ab6ccbd72aba158de7f0d9f96df73d75c9074580b585271aa4bd3f5870ec66",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (archived brugel-decision-259-2024-electricity-technical-regulation, 'Décision', art. 2 and 3; also the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, decision arts. 2-3) repeals 'toutes les précédentes versions des règlements techniques' and replaces them with the new electricity technical regulation in force on 1 April 2024. The Brugel decision 80 (2018) electricity regulation cited here is therefore repealed since 1 April 2024 and is not the version in force on the review date; the record presents it as current ('in force from 1 January 2019') and leaves currency unverified although the successor is archived. In the coordination, art. 85 survives as art. 3.78 (high-voltage section) and art. 83 as art. 3.83, now in section 4.6 'Conformité du raccordement et des installations de l'utilisateur', followed by art. 3.84 on RGIE inspection costs; whether the conformity duty is still limited to high voltage, as the title states, must be rechecked against the new structure.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Supersede with a record sourced from the 2024 electricity technical regulation (Brugel decision 259, Gazette 18 March 2024, in force 1 April 2024, as amended by decisions 305 of 2024 and 380 of 2026), arts. 3.83 and 3.78 (coordination numbering); mark this record historical with validity 1 January 2019 to 31 March 2024 (subject to decision 136 of 2020).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e6, e7); decision 80 put the 2018 regulation into force on 1 January 2019 (e5). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (arts. 3.83 and 3.78) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f2",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived, brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024 (published in the Gazette of 18 March 2024, archived as brussels-electricity-technical-regulation-2024-gazette, later amended by decisions 305 and 380). The 2018 annex A article relied on has therefore not been in force since 1 April 2024, while the record presents it as the current rule and only says later replacement was 'not checked'. In the 2024 regulation the protection rule is art. 3.78 (high-voltage connection use) and the design/RGIE/EN 50110 rule is art. 3.83 in section 4.6 'Conformité du raccordement et des installations de l'utilisateur', which is no longer confined to high-voltage connections; art. 3.84 now puts RGIE check costs on the network user. The record's high-voltage-only scope and article references are therefore outdated.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Rebase on arts. 3.78 and 3.83 of the 2024 regulation (binding Gazette text), re-check the scope of section 4.6 (all connections or high voltage only) and consider splitting the design-conformity rule from the protection-settings rule, which now sit in different sections; mark the 2018 arts. 83 and 85 as historical.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e6, e7); decision 80 put the 2018 regulation into force on 1 January 2019 (e5). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (arts. 3.83 and 3.78) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2247dfa0482f41ad3ce84a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a132815c6b6deb0e966258b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity technical regulation 2024 as published in the Gazette of 18 March 2024 (brussels-electricity-technical-regulation-2024-gazette): text layer unusable, no OCR or page-image reading; Sibelga's coordination used only as unofficial guidance",
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Both reviewers (SUPERSEDE) agree and their claims were checked against decision 259 arts. 2-3 and the unofficial coordination. Under the wave decision no 2024 successor is created; the record is marked HISTORICAL (1 January 2019 to 31 March 2024) with schema 1.2.0, and the unofficial successor numbering (arts. 3.83 and 3.78) is labelled as such. No gas rule is bundled, so no split."
+    },
+    {
+      "propositionId": "lk-4204d7f1-dc71-41d2-862b-9c9bb309cb53",
+      "inputSha256": "bc5c7cb62923dd77ee9b10a84b68f755a1337c0bce16dd52add416043e6d411f",
+      "outputSha256": "f90149ab606f3f4a3863877f234198eab49c12ccd215453689001608e1907a9e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 414 of 20 October 2026 (archived brugel-decision-414-2026-gas-technical-regulation, 'Décision' arts. 1-2) approves the amended gas technical regulation, annexed in full with new numbering, and its art. 2 sets entry into force on 1 January 2027. The 2018 art. 73 is carried over as art. 3.27 of the new text word for word. The record says that whether a revised regulation was adopted 'is not in the saved texts', gives no end date for the 2018 numbering and no successor, so it will cite a superseded article from 1 January 2027 (16 days after the review date). The 2018 wording, as amended in 2024, is in force until 31 December 2026.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the 2018 version's end at 31 December 2026, record decision 414 (in force 1 January 2027) and a successor record or evidence citing art. 3.27 of the 2026 gas technical regulation; replace the limitation that no revised regulation is known. Art. 3.87 (transitional: earlier connection agreements remain applicable insofar as not contrary to the regulation and until replaced by a connection contract) should be noted.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 414 art. 2 puts the amended gas regulation into force on 1 January 2027 (e3); the archived annex carries the rule as art. 3.27 (e4). legalValidity now sets entry into force 2019-01-01 (decision 80) and applicationUntil 2027-01-01 (exclusive); the 2027 article, its wording differences and the art. 3.87 transitional rule on earlier connection agreements are named in the limitations, and the 'not in the saved texts' statement was replaced. No successor record: the 2027 text keeps the substance, so per the wave decision none is created. Repeal is UNKNOWN because decision 414 states no express repeal.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-6acbe183a7517c0dae80a5be",
+            "p-be31bd6f9e7d350f671e5908"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "id": "f2",
+          "explanation": "[Opus b f1] Brugel decision 414 of 20 October 2026 (archived as brugel-decision-414-2026-gas-technical-regulation, FUTURE_EFFECTIVE) adopts an amended gas technical regulation in force on 1 January 2027 with new numbering; the record still says that whether a revised regulation was adopted later is not in the saved texts. Art. 73 becomes art. 3.27 with the same wording.",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation: from 1 January 2027 the rule is art. 3.27 of the gas regulation approved by decision 414, wording unchanged.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 414 art. 2 puts the amended gas regulation into force on 1 January 2027 (e3); the archived annex carries the rule as art. 3.27 (e4). legalValidity now sets entry into force 2019-01-01 (decision 80) and applicationUntil 2027-01-01 (exclusive); the 2027 article, its wording differences and the art. 3.87 transitional rule on earlier connection agreements are named in the limitations, and the 'not in the saved texts' statement was replaced. No successor record: the 2027 text keeps the substance, so per the wave decision none is created. Repeal is UNKNOWN because decision 414 states no express repeal.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "p-6acbe183a7517c0dae80a5be",
+            "p-be31bd6f9e7d350f671e5908"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b01e0c057fc5e2dda7af7c74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be31bd6f9e7d350f671e5908",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Reviewer a (MAJOR) and b (MINOR) agree on substance; treated as material because without an end date the record would cite a renumbered article as current from 1 January 2027. Disagreement on severity decided for a: the 2018 numbering ends on 31 December 2026 per decision 414 art. 2. Formal review cleared (digest changed)."
+    },
+    {
+      "propositionId": "lk-43dbeb72-3a93-4bb8-8b9f-4c4cd334a809",
+      "inputSha256": "94a59463cf47af6379f4da3a09589896b89aa1d815e5fe858c7583b4314a5cdb",
+      "outputSha256": "412881b2c3cfbbea088fcff3794d5fecf89a8bb4858a79d7d1881d579c73e5af",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (archived brugel-decision-259-2024-electricity-technical-regulation, 'Décision', art. 2 and 3; also the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, decision arts. 2-3) repeals 'toutes les précédentes versions des règlements techniques' and replaces them with the new electricity technical regulation in force on 1 April 2024. The Brugel decision 80 (2018) electricity regulation cited here is therefore repealed since 1 April 2024 and is not the version in force on the review date; the record presents it as current ('in force from 1 January 2019') and leaves currency unverified although the successor is archived. The successor art. 3.65 no longer lists 'PVC, PE, fibres de ciment ou autres moyens au moins équivalents': the cable is protected over its whole length 'en domaine privé, suivant les spécifications techniques du gestionnaire'; art. 134 survives as art. 3.82. The record's duct quantity statement is therefore not current law.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Supersede with a record sourced from the 2024 electricity technical regulation (Brugel decision 259, Gazette 18 March 2024, in force 1 April 2024, as amended by decisions 305 of 2024 and 380 of 2026), arts. 3.62-3.65 and 3.82 (coordination numbering), checking each article separately; mark this record historical with validity 1 January 2019 to 31 March 2024 (subject to decision 136 of 2020).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e6, e7); decision 80 put the 2018 regulation into force on 1 January 2019 (e5). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (arts. 3.63, 3.65 and 3.82) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f2",
+          "explanation": "[Opus a f2] Three separately amendable articles (122 works responsibility, 124 civil works and duct, 134 continuing wall-tightness duty) with different triggers are combined.",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "When superseding, record the civil-works duty and the continuing maintenance duty separately.",
+          "rootCause": "COMPOUND",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The record is now historical (repealed from 1 April 2024) and no successor for the 2024 rule may be created while its binding text is unreadable; splitting a repealed compound record into historical fragments would add no current-law value. The separate 2024 rules must be recorded atomically once an authoritative text version is archived; this is stated in the lifecycle reason.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f3",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived, brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024 (published in the Gazette of 18 March 2024, archived as brussels-electricity-technical-regulation-2024-gazette, later amended by decisions 305 and 380). The 2018 annex A article relied on has therefore not been in force since 1 April 2024, while the record presents it as the current rule and only says later replacement was 'not checked'. In the 2024 regulation art. 3.63 (low voltage; art. 3.53 for high voltage) and art. 3.65 replace arts. 122 and 124, and art. 3.82 replaces art. 134. Art. 3.65 no longer lists PVC, PE, fibre-cement or equivalent ducts: the cable is protected over its whole length on private land 'suivant les spécifications techniques du gestionnaire du réseau de distribution'. Art. 3.63 adds that only the DSO may energise the connection. The record's duct-material rule is therefore no longer law.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Rebase on arts. 3.63, 3.65 and 3.82 of the 2024 regulation, replace the duct-material list by the reference to the DSO's technical specifications, and mark the 2018 arts. 122, 124 and 134 as historical.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e6, e7); decision 80 put the 2018 regulation into force on 1 January 2019 (e5). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (arts. 3.63, 3.65 and 3.82) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f4",
+          "explanation": "[Opus b f2] The record combines the works-responsibility split (art. 122), the owner's civil works and sealing duty (art. 124) and the continuing wall-tightness and accessibility duty (art. 134, a different section and trigger).",
+          "evidenceIds": [],
+          "proposedCorrection": "When rebasing, consider a separate record for the continuing owner duty (art. 3.82).",
+          "rootCause": "COMPOUND",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The record is now historical (repealed from 1 April 2024) and no successor for the 2024 rule may be created while its binding text is unreadable; splitting a repealed compound record into historical fragments would add no current-law value. The separate 2024 rules must be recorded atomically once an authoritative text version is archived; this is stated in the lifecycle reason.",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b38203e621274e5bab43b4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e63e0177c4adc251fc31c2b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdc966afadeb916f37802299",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity technical regulation 2024 as published in the Gazette of 18 March 2024 (brussels-electricity-technical-regulation-2024-gazette): text layer unusable, no OCR or page-image reading; Sibelga's coordination used only as unofficial guidance",
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Both reviewers (SUPERSEDE) agree and their claims were checked against decision 259 arts. 2-3 and the unofficial coordination. Under the wave decision no 2024 successor is created; the record is marked HISTORICAL (1 January 2019 to 31 March 2024) with schema 1.2.0, and the unofficial successor numbering (arts. 3.63, 3.65 and 3.82) is labelled as such. No gas rule is bundled, so no split."
+    },
+    {
+      "propositionId": "lk-44f7eea4-9446-47ac-965e-ff0c649c167f",
+      "inputSha256": "f0a940453e31a727d63cf3a04346ad6ebf51f7df34b0c86fbf34192ea7eb6bd7",
+      "outputSha256": "9a2a798b02ea02c737d15d3d372f4a551b3816ecbe44b7369741cb94fd143557",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 414 of 20 October 2026 (archived brugel-decision-414-2026-gas-technical-regulation, 'Décision' arts. 1-2) approves the amended gas technical regulation, annexed in full with new numbering, and its art. 2 sets entry into force on 1 January 2027. The 2018 art. 77 and art. 117 (fifth subparagraph) is carried over as art. 3.17 and the renewal provision before art. 3.72 (art. 3.71) of the new text with the same 10 m limit and the same renewal surcharge on the user or, if different, the owner. The record says that whether a revised regulation was adopted 'is not in the saved texts', gives no end date for the 2018 numbering and no successor, so it will cite a superseded article from 1 January 2027 (16 days after the review date). The 2018 wording, as amended in 2024, is in force until 31 December 2026.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the 2018 version's end at 31 December 2026, record decision 414 (in force 1 January 2027) and a successor record or evidence citing art. 3.17 and the renewal provision before art. 3.72 (art. 3.71) of the 2026 gas technical regulation; replace the limitation that no revised regulation is known. Art. 3.87 (transitional: earlier connection agreements remain applicable insofar as not contrary to the regulation and until replaced by a connection contract) should be noted.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 414 art. 2 puts the amended gas regulation into force on 1 January 2027 (e5); the archived annex carries the rule as arts. 3.17 and 3.71 (e6). legalValidity now sets entry into force 2019-01-01 (decision 80) and applicationUntil 2027-01-01 (exclusive); the 2027 article, its wording differences and the art. 3.87 transitional rule on earlier connection agreements are named in the limitations, and the 'not in the saved texts' statement was replaced. No successor record: the 2027 text keeps the substance, so per the wave decision none is created. Repeal is UNKNOWN because decision 414 states no express repeal.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-6acbe183a7517c0dae80a5be",
+            "p-eaaeb6919192fe2aeba16e75"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "id": "f2",
+          "explanation": "[Opus b f1] Brugel decision 414 of 20 October 2026 (archived as brugel-decision-414-2026-gas-technical-regulation, FUTURE_EFFECTIVE) adopts an amended gas technical regulation in force on 1 January 2027 with new numbering; the record still says that whether a revised regulation was adopted later is not in the saved texts. Art. 77 becomes art. 3.17 and the art. 117 renewal rule becomes art. 3.71, last subparagraph, both with the same substance.",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming arts. 3.17 and 3.71 of the regulation in force from 1 January 2027; also note that the art. 117 extra renewal cost is charged 'conformément aux tarifs applicables'.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 414 art. 2 puts the amended gas regulation into force on 1 January 2027 (e5); the archived annex carries the rule as arts. 3.17 and 3.71 (e6). legalValidity now sets entry into force 2019-01-01 (decision 80) and applicationUntil 2027-01-01 (exclusive); the 2027 article, its wording differences and the art. 3.87 transitional rule on earlier connection agreements are named in the limitations, and the 'not in the saved texts' statement was replaced. No successor record: the 2027 text keeps the substance, so per the wave decision none is created. Repeal is UNKNOWN because decision 414 states no express repeal.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-6acbe183a7517c0dae80a5be",
+            "p-eaaeb6919192fe2aeba16e75"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f39117fe1d40da2c3079d769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f161380b8c7c17b5065e7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaaeb6919192fe2aeba16e75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Reviewer a (MAJOR) and b (MINOR) agree on substance; treated as material because without an end date the record would cite a renumbered article as current from 1 January 2027. Disagreement on severity decided for a: the 2018 numbering ends on 31 December 2026 per decision 414 art. 2. Formal review cleared (digest changed). Reviewer b's note on 'conformément aux tarifs applicables' was adopted (quotation e3 extended within its passage)."
+    },
+    {
+      "propositionId": "lk-498d047d-fc15-478a-a9b7-b56fe2561b58",
+      "inputSha256": "7d7728dfc2e8f705c35f219fdcf4b6637bc9fb73ee1d7a203693564b5f42d43a",
+      "outputSha256": "0a3b23a34ced6506682705e62a39f4716d57264647f877ea913c49950e7e26c0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (archived brugel-decision-259-2024-electricity-technical-regulation, 'Décision', art. 2 and 3; also the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, decision arts. 2-3) repeals 'toutes les précédentes versions des règlements techniques' and replaces them with the new electricity technical regulation in force on 1 April 2024. The Brugel decision 80 (2018) electricity regulation cited here is therefore repealed since 1 April 2024 and is not the version in force on the review date; the record presents it as current ('in force from 1 January 2019') and leaves currency unverified although the successor is archived. The successor changes the actor and conditions: art. 5.20 puts the free meter room on 'le propriétaire de l'immeuble (ou, le cas échéant, le promoteur immobilier en cas de nouvelle construction)' instead of the network user, adds index reading to the access requirement; art. 5.19 refers to Synergrid prescriptions (C1/117) and adds §§ 2-3 (HV < 250 kVA metering on the LV side; protection of the meter agreed between user, owner and DSO).",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Supersede with a record sourced from the 2024 electricity technical regulation (Brugel decision 259, Gazette 18 March 2024, in force 1 April 2024, as amended by decisions 305 of 2024 and 380 of 2026), arts. 5.19 and 5.20 (coordination numbering); mark this record historical with validity 1 January 2019 to 31 March 2024 (subject to decision 136 of 2020).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e6, e7); decision 80 put the 2018 regulation into force on 1 January 2019 (e5). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (arts. 5.19 and 5.20) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f2",
+          "explanation": "[Opus a f2] Meter location (art. 205) and the meter-room duty (art. 208) are separate rules with different actors.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split when superseding.",
+          "rootCause": "COMPOUND",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The record is now historical (repealed from 1 April 2024) and no successor for the 2024 rule may be created while its binding text is unreadable; splitting a repealed compound record into historical fragments would add no current-law value. The separate 2024 rules must be recorded atomically once an authoritative text version is archived; this is stated in the lifecycle reason.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f3",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived, brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024 (published in the Gazette of 18 March 2024, archived as brussels-electricity-technical-regulation-2024-gazette, later amended by decisions 305 and 380). The 2018 annex A article relied on has therefore not been in force since 1 April 2024, while the record presents it as the current rule and only says later replacement was 'not checked'. The replacing provisions are arts. 5.19 and 5.20 of the 2024 regulation. Art. 5.20 changes the actor: the room for grouping meters is provided free of charge by the building owner (or the property developer for a new construction), not by the network user; art. 5.19 adds placement according to Synergrid and DSO prescriptions (C1/117), a high-voltage below-250 kVA option and a duty to agree protection of the meter against shocks, moisture etc.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Rebase on arts. 5.19 and 5.20 of the 2024 regulation, correct the actor to the building owner or developer, and mark the 2018 arts. 205 and 208 as historical.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e6, e7); decision 80 put the 2018 regulation into force on 1 January 2019 (e5). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (arts. 5.19 and 5.20) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e66f2412ee35dce50c05cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c209eea12025239f0d630613",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity technical regulation 2024 as published in the Gazette of 18 March 2024 (brussels-electricity-technical-regulation-2024-gazette): text layer unusable, no OCR or page-image reading; Sibelga's coordination used only as unofficial guidance",
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Both reviewers (SUPERSEDE) agree and their claims were checked against decision 259 arts. 2-3 and the unofficial coordination. Under the wave decision no 2024 successor is created; the record is marked HISTORICAL (1 January 2019 to 31 March 2024) with schema 1.2.0, and the unofficial successor numbering (arts. 5.19 and 5.20) is labelled as such. No gas rule is bundled, so no split."
+    },
+    {
+      "propositionId": "lk-4b8f6e24-f1d7-459e-8abf-7b1704760c0c",
+      "inputSha256": "7b0109a65a2156f046f246ffe808508058fe7f752f9b09fbc88a0daddb9cd00d",
+      "outputSha256": "52cb387f5a7033be97f31fbf3b151ecb10f0b4d3fedb156bf82ec9a251214f54",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (archived brugel-decision-259-2024-electricity-technical-regulation, 'Décision', art. 2 and 3; also the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, decision arts. 2-3) repeals 'toutes les précédentes versions des règlements techniques' and replaces them with the new electricity technical regulation in force on 1 April 2024. The Brugel decision 80 (2018) electricity regulation cited here is therefore repealed since 1 April 2024 and is not the version in force on the review date; the record presents it as current ('in force from 1 January 2019') and leaves currency unverified although the successor is archived. The successor rewrites the correction regime: the DSO rectifies within one year once the need is established; the five-period extension now requires cumulative conditions (user breached arts. 5.27, 5.44 or 5.45 and the data favour the user and the DSO did not recurrently fail arts. 5.41, 5.43, 5.45, or the converse for DSO failures) and covers the art. 5.82 case. The record's five-year triggers (fraud; DSO error harming a compliant user; repeated manifest errors over three years) are not current law.",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Supersede with a record sourced from the 2024 electricity technical regulation (Brugel decision 259, Gazette 18 March 2024, in force 1 April 2024, as amended by decisions 305 of 2024 and 380 of 2026), art. 5.27 and the rectification article that refers to art. 5.82 (coordination numbering); mark this record historical with validity 1 January 2019 to 31 March 2024 (subject to decision 136 of 2020).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e8, e9); decision 80 put the 2018 regulation into force on 1 January 2019 (e7). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (arts. 5.27 and 5.81) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f2",
+          "explanation": "[Opus a f2] The user's duty to check and report metering errors (art. 215) and the DSO's limitation period for corrections (art. 264 § 2) are distinct rules with different actors.",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Split when superseding.",
+          "rootCause": "COMPOUND",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The record is now historical (repealed from 1 April 2024) and no successor for the 2024 rule may be created while its binding text is unreadable; splitting a repealed compound record into historical fragments would add no current-law value. The separate 2024 rules must be recorded atomically once an authoritative text version is archived; this is stated in the lifecycle reason.",
+          "resolutionEvidence": ["e8", "e9"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "id": "f3",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived, brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2 and 3) repeals all previous versions of the electricity technical regulation and replaces them with the new regulation in force on 1 April 2024 (published in the Gazette of 18 March 2024, archived as brussels-electricity-technical-regulation-2024-gazette, later amended by decisions 305 and 380). The 2018 annex A article relied on has therefore not been in force since 1 April 2024, while the record presents it as the current rule and only says later replacement was 'not checked'. The replacing provisions are art. 5.27 and the rectification article of section 3.7 of Title V in the 2024 regulation. The duty now concerns 'volumes d'électricité prélevés et/ou injectés', the trigger is a suspected 'erreur significative' reported to the access holder (détenteur d'accès), and the five-year cases are redrawn with cumulative conditions (user breach of arts. 5.27, 5.44 or 5.45 and data to the user's advantage and no recurrent DSO failure; or DSO breach of arts. 5.41, 5.43, 5.45 to the user's disadvantage and the user not in breach for more than three consecutive years). The record's conditions and Boolean logic therefore no longer reflect the law.",
+          "evidenceIds": ["e1", "e4", "e5", "e6"],
+          "proposedCorrection": "Rebase on art. 5.27 and the rectification article of the 2024 regulation with the binding wording, restate the cumulative five-year conditions, and mark the 2018 arts. 215 and 264 § 2 as historical.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 259 art. 2 repeals all previous versions of the technical regulations and art. 3 puts the new regulation into force on 1 April 2024 (e8, e9); decision 80 put the 2018 regulation into force on 1 January 2019 (e7). Per the wave decision the record is made historical (legalValidity applicationUntil and repeal 2024-04-01, lifecycle HISTORICAL, title marked historical) with the original evidence kept. The proposed rebase on the 2024 article is not done: the 2024 regulation is archived only as a Gazette PDF whose text layer is unusable, and Sibelga's coordination is a secondary source that cannot lead. The successor (arts. 5.27 and 5.81) and the differences the reviewers found are named in the first limitation as seen in the unofficial coordination, and the current wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68018127a3c199758f384880",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da47b3f6e079fc622d1c42c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity technical regulation 2024 as published in the Gazette of 18 March 2024 (brussels-electricity-technical-regulation-2024-gazette): text layer unusable, no OCR or page-image reading; Sibelga's coordination used only as unofficial guidance",
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Both reviewers (SUPERSEDE) agree and their claims were checked against decision 259 arts. 2-3 and the unofficial coordination. Under the wave decision no 2024 successor is created; the record is marked HISTORICAL (1 January 2019 to 31 March 2024) with schema 1.2.0, and the unofficial successor numbering (arts. 5.27 and 5.81) is labelled as such. No gas rule is bundled, so no split."
+    },
+    {
+      "propositionId": "lk-4c72df5d-d5cf-491b-a290-b63056870b41",
+      "inputSha256": "149b3db45a2b4154602ce445379b17cb3f67497ca9e210fd7d440212df5970ca",
+      "outputSha256": "29dcbe519049cadddf51b303b908e41856232135eef6c8e4290810119bdf9335",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 414 of 20 October 2026 (archived brugel-decision-414-2026-gas-technical-regulation, 'Décision' arts. 1-2) approves the amended gas technical regulation, annexed in full with new numbering, and its art. 2 sets entry into force on 1 January 2027. The 2018 art. 75 is carried over as art. 3.15 of the new text with the same wording on the free wall space and the operator's prior written authorisation (adding 'selon les prescriptions techniques et complémentaires en vigueur'); art. 3.18 adds an infrastructure duty referring to CCLB 110 for meter rooms. The record says that whether a revised regulation was adopted 'is not in the saved texts', gives no end date for the 2018 numbering and no successor, so it will cite a superseded article from 1 January 2027 (16 days after the review date). The 2018 wording, as amended in 2024, is in force until 31 December 2026.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the 2018 version's end at 31 December 2026, record decision 414 (in force 1 January 2027) and a successor record or evidence citing art. 3.15 of the 2026 gas technical regulation; replace the limitation that no revised regulation is known. Art. 3.87 (transitional: earlier connection agreements remain applicable insofar as not contrary to the regulation and until replaced by a connection contract) should be noted.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 414 art. 2 puts the amended gas regulation into force on 1 January 2027 (e4); the archived annex carries the rule as art. 3.15 (e5). legalValidity now sets entry into force 2019-01-01 (decision 80) and applicationUntil 2027-01-01 (exclusive); the 2027 article, its wording differences and the art. 3.87 transitional rule on earlier connection agreements are named in the limitations, and the 'not in the saved texts' statement was replaced. No successor record: the 2027 text keeps the substance, so per the wave decision none is created. Repeal is UNKNOWN because decision 414 states no express repeal.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-6acbe183a7517c0dae80a5be",
+            "p-ff10080974138d352b53f9fc"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "id": "f2",
+          "explanation": "[Opus b f1] Brugel decision 414 of 20 October 2026 (archived as brugel-decision-414-2026-gas-technical-regulation, FUTURE_EFFECTIVE) adopts an amended gas technical regulation in force on 1 January 2027 with new numbering; the record still says that whether a revised regulation was adopted later is not in the saved texts. Art. 75 becomes art. 3.15: location and arrangements are agreed between the parties concerned 'selon les prescriptions techniques et complémentaires en vigueur', and a new art. 3.18 adds infrastructure duties (CCLB 110 meter rooms, free provision for the building's own supply, a real right of use).",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation on art. 3.15 and the new art. 3.18 from 1 January 2027.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 414 art. 2 puts the amended gas regulation into force on 1 January 2027 (e4); the archived annex carries the rule as art. 3.15 (e5). legalValidity now sets entry into force 2019-01-01 (decision 80) and applicationUntil 2027-01-01 (exclusive); the 2027 article, its wording differences and the art. 3.87 transitional rule on earlier connection agreements are named in the limitations, and the 'not in the saved texts' statement was replaced. No successor record: the 2027 text keeps the substance, so per the wave decision none is created. Repeal is UNKNOWN because decision 414 states no express repeal.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-6acbe183a7517c0dae80a5be",
+            "p-ff10080974138d352b53f9fc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-417ec03a474949974e9a5a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff10080974138d352b53f9fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "CCLB/technical prescriptions referred to by the 2027 gas regulation: not archived",
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Reviewer a (MAJOR) and b (MINOR) agree on substance; treated as material because without an end date the record would cite a renumbered article as current from 1 January 2027. Disagreement on severity decided for a: the 2018 numbering ends on 31 December 2026 per decision 414 art. 2. Formal review cleared (digest changed)."
+    },
+    {
+      "propositionId": "lk-5466248f-1b56-499c-8069-ee0b78c8d10a",
+      "inputSha256": "93f3976646939a4cbd26f2fd2b5f7f0831d6c737ef7f59fa287b3da27abff0bb",
+      "outputSha256": "74a88c2defb002c212159c5a9f7bc4bce4efe4fc52303823901478f53d86d7fd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 414 of 20 October 2026 (archived brugel-decision-414-2026-gas-technical-regulation, 'Décision' arts. 1-2) approves the amended gas technical regulation, annexed in full with new numbering, and its art. 2 sets entry into force on 1 January 2027. The 2018 art. 74 is carried over as art. 3.28 of the new text word for word ('utilisateur du réseau' instead of 'utilisateur du réseau de distribution'). The record says that whether a revised regulation was adopted 'is not in the saved texts', gives no end date for the 2018 numbering and no successor, so it will cite a superseded article from 1 January 2027 (16 days after the review date). The 2018 wording, as amended in 2024, is in force until 31 December 2026.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the 2018 version's end at 31 December 2026, record decision 414 (in force 1 January 2027) and a successor record or evidence citing art. 3.28 of the 2026 gas technical regulation; replace the limitation that no revised regulation is known. Art. 3.87 (transitional: earlier connection agreements remain applicable insofar as not contrary to the regulation and until replaced by a connection contract) should be noted.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 414 art. 2 puts the amended gas regulation into force on 1 January 2027 (e4); the archived annex carries the rule as art. 3.28 (e5). legalValidity now sets entry into force 2019-01-01 (decision 80) and applicationUntil 2027-01-01 (exclusive); the 2027 article, its wording differences and the art. 3.87 transitional rule on earlier connection agreements are named in the limitations, and the 'not in the saved texts' statement was replaced. No successor record: the 2027 text keeps the substance, so per the wave decision none is created. Repeal is UNKNOWN because decision 414 states no express repeal.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-6acbe183a7517c0dae80a5be",
+            "p-d350d2c44c44e7bd8978a1de"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "id": "f2",
+          "explanation": "[Opus a f2] The limitation says decision 260 'approved an amended gas technical regulation'; decision 260 approves a limited amendment of certain provisions (its section 3 says the revision was limited to certain provisions), so the 2018 numbering remained in force until 31 December 2026.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe decision 260 as a limited amendment that does not touch art. 74.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: decision 260 is titled as approving the amendment of 'certaines dispositions' and its section 3 says the revision was limited to certain provisions. The limitation now describes it as a limited amendment that does not replace the regulation, notes that art. 74 matches art. 3.28 of the regulation approved by decision 414, and bounds the 2018 numbering to 31 December 2026.",
+          "resolutionEvidence": ["p-54a39edc252fb585d67f59bb", "p-39d1ec8899415f5e62dff075", "e5"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "id": "f3",
+          "explanation": "[Opus b f1] The limitation says whether art. 74 still exists in this wording was not verified. Brugel decision 414 of 20 October 2026 (archived as brugel-decision-414-2026-gas-technical-regulation, FUTURE_EFFECTIVE) adopts an amended gas technical regulation in force on 1 January 2027 with new numbering; the record still says that whether a revised regulation was adopted later is not in the saved texts. Art. 74 becomes art. 3.28 with the same wording, which corroborates that the 2024 amendment left it unchanged.",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the unverified-currency limitation with: in force as art. 74 until 31 December 2026 and as art. 3.28 from 1 January 2027, wording unchanged.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Brugel decision 414 art. 2 puts the amended gas regulation into force on 1 January 2027 (e4); the archived annex carries the rule as art. 3.28 (e5). legalValidity now sets entry into force 2019-01-01 (decision 80) and applicationUntil 2027-01-01 (exclusive); the 2027 article, its wording differences and the art. 3.87 transitional rule on earlier connection agreements are named in the limitations, and the 'not in the saved texts' statement was replaced. No successor record: the 2027 text keeps the substance, so per the wave decision none is created. Repeal is UNKNOWN because decision 414 states no express repeal.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-6acbe183a7517c0dae80a5be",
+            "p-d350d2c44c44e7bd8978a1de"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070e6a59fe18b15f14146e8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d350d2c44c44e7bd8978a1de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Articles changed by Brugel decision 136 of 17 June 2020: the archived decision does not contain the amended text"
+      ],
+      "notes": "Reviewer a (MAJOR) and b (MINOR) agree on substance; treated as material because without an end date the record would cite a renumbered article as current from 1 January 2027. Disagreement on severity decided for a: the 2018 numbering ends on 31 December 2026 per decision 414 art. 2. Formal review cleared (digest changed)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error; only pre-existing version warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 17 warnings (pre-existing)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w20/stage-imp/run-lr5-opus-w20-3009-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
