@@ -1,0 +1,636 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-874112277439f9c54183729c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-8741-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:19:20Z",
+  "completedAt": "2026-12-16T19:23:07Z",
+  "assigned": [
+    "lk-0a5376fc-9b02-4ee0-884a-451e652c02c2",
+    "lk-38f9f27b-e868-4e46-a059-01a3750168f8",
+    "lk-51093f40-687c-4f16-88f8-18d92426e728",
+    "lk-5ee016cc-62cc-4e66-acc8-1ff4e0e4b5e4",
+    "lk-db3fd521-5f79-4c1c-8302-47943eb76b1d",
+    "lk-e074abf6-15f5-4f7c-8183-14e4ac845367",
+    "lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8",
+    "lk-f550e5ce-2796-4d99-9713-ff0d51bb645e",
+    "lk-f5f26fe7-2ec9-4077-a07b-2aaaa0c88b13",
+    "lk-f825e0eb-851a-4260-ab9e-e1f2831566f4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a5376fc-9b02-4ee0-884a-451e652c02c2",
+      "inputSha256": "f4149c0800a344fb5ae41492db96b4c18c9bfaa9a8b3b600ec3abb4bb6411e33",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles four independently amendable rows of the risk-activity list (rubric 22 limitation, rubric 45.3 limitation, rubric 47 limitation, new rubric 51 limitation), each with its own activity trigger and its own consequence; the quality contract requires a separate record per independently amendable consequence. The readings themselves match the art. 5.3 table (p-9ce88e7f..., p-4a925b77...).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Retain this record as SPLIT and create one successor per rubric row (22, 45.3, 47, 51), each quoting its own limitation; keep the limitations about the unread 17 December 2009 list and the table reading (rubric 47 row printed although § 1 does not name it).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.3 only amends the Government decree of 17 December 2009; the current consolidated risk-activity list is not archived, so the successors must stay limited to the 2016 amendment as printed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the unread-list limitation in each successor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dd31382994bb1b5a799163f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce88e7f7a492fa2aa7e3b95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a925b773632311443dfadba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1911a582d60d5db9e05b73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree of 17 December 2009 listing risk activities (consolidated list, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f4149c0800a344fb5ae41492db96b4c18c9bfaa9a8b3b600ec3abb4bb6411e33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors in Brussels may run excavated-soil or waste stores and collection installations whose risk-activity status drives soil-ordinance duties.",
+        "blind": true
+      },
+      "notes": "Content matches the art. 5.3 rows; split required for atomicity."
+    },
+    {
+      "propositionId": "lk-38f9f27b-e868-4e46-a059-01a3750168f8",
+      "inputSha256": "df183d0af8e103dd1f453d20a45422cd0dcc5f27446d581bcaf84ef87b581ca1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One threshold record carries the classification thresholds of five separate rubrics (22, 45.1, 47, 48, 51) with distinct activities, units and classes; each rubric is independently amendable in the 4 March 1999 list. The quoted classes and thresholds themselves match the art. 5.1 table (p-fa382d4d..., p-22d6367c..., p-d8133f9b...).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Retain as SPLIT with one successor per rubric (22, 45.1, 47, 48, 51), each with its own threshold and class and the existing limitations (unread consolidated 1999 list, m² superscript lost in extraction, worksite rubric 28 interaction).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9579f9329d1047f194dfcd99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895a0d6ef656bb76996426f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22d6367c346d1230dc2b645c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8133f9b5bb48f3aa4ca2009",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1b1028128622acbb289bf6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree of 4 March 1999 listing classified installations (consolidated list, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "df183d0af8e103dd1f453d20a45422cd0dcc5f27446d581bcaf84ef87b581ca1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor depots, excavated-soil stores and crushers in Brussels fall under these rubrics.",
+        "blind": true
+      },
+      "notes": "Figures verified; split required."
+    },
+    {
+      "propositionId": "lk-51093f40-687c-4f16-88f8-18d92426e728",
+      "inputSha256": "df05a4e3d74df699fdf806a25d93e3cf76a9b65b2ce698045fe9008904949cdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Sub-rubrics 28.1 (building/demolition worksites) and 28.2 (sewer relining) have different triggers but are one rubric with the same class 3 consequence; acceptable as one record, though a split would ease later amendment tracking.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Optional: split 28.1 and 28.2 if rubric 28 is later amended separately."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9579f9329d1047f194dfcd99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895a0d6ef656bb76996426f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d6367c346d1230dc2b645c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree of 4 March 1999 listing classified installations (consolidated list, not archived)",
+        "Brussels environmental permits ordinance of 5 June 1997 (class 3 declaration regime, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "df05a4e3d74df699fdf806a25d93e3cf76a9b65b2ce698045fe9008904949cdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rubric 28 directly classifies construction and demolition worksites in Brussels.",
+        "blind": true
+      },
+      "notes": "Thresholds (50 kW, 500 m2, permit before 1 Oct 1998), exclusions and class 3 match the art. 5.1 table; currency of the 1999 list disclosed as unverified."
+    },
+    {
+      "propositionId": "lk-5ee016cc-62cc-4e66-acc8-1ff4e0e4b5e4",
+      "inputSha256": "20b872c72de77628a87d639430c44f5d1b82ed4e85b40ff9cedf7eb5057c6562",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "In the equally authentic French text of art. 2.2.33, 4°, 'dûment autorisées' qualifies the events ('manifestations ... dûment autorisées'), while the Dutch text attaches 'met een geldige vergunning' to the installation; the record says 'permitted temporary ... structure'. The French text (brussels-air-climate-energy-code-2013-fr) was not compared by the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Note the FR/NL wording difference for exception 4°.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-427a959a638af88a9a72a351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cafffb94d6cdb900062af2ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ced300d354a848b014282b0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "20b872c72de77628a87d639430c44f5d1b82ed4e85b40ff9cedf7eb5057c6562",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors using gas-fired heaters outdoors on Brussels sites may fall under the prohibition; no construction exception is stated.",
+        "blind": true
+      },
+      "notes": "Wording and 1 June 2026 entry into force (ORD 2025-02-13, art. 9) confirmed in NL and FR Justel copies; offence listed in the same ordinance (art. 10)."
+    },
+    {
+      "propositionId": "lk-db3fd521-5f79-4c1c-8302-47943eb76b1d",
+      "inputSha256": "5e8f3b57fab280224cef5143a133a1dcc83f16dd516a7419b64bb55a82e444a4",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Brugel decision 259 of 21 February 2024 (brugel-decision-259-2024-electricity-technical-regulation, decision art. 2-3; same text in the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette) repeals 'toutes les précédentes versions des règlements techniques' and replaces them by the new electricity technical regulation from 1 April 2024. Art. 194 of the 2018 regulation (Brugel decision 80, annex A) is therefore no longer in force since 1 April 2024. In the current regulation the rule is art. 5.8 (read in the Sibelga unofficial coordinated text at 1 April 2026, brussels-electricity-technical-regulation-coordinated-2026-04-01, because the Gazette regulation text is not machine-readable), which differs: it covers 'un bâtiment ou une partie d'un bâtiment', the meter stays DSO property, and it adds a procedure (DSO invitation to request a meter within six months, then formal notice with three months). The record presents the repealed text as current law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Supersede with a record based on art. 5.8 of the electricity technical regulation approved by Brugel decision 259 (in force 1 April 2024), as amended by decisions 305 and 380; give the 2018 art. 194 a versionEnd of 31 March 2024; cite the Gazette text as binding and the coordinated version only as secondary.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b57095e7d8d5e84f34dc1a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690b37b36533ab26c5bb95a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c82b081983eb076f68a80491",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels electricity distribution technical regulation 2024 (Gazette 18 March 2024): regulation text not machine-readable in the archived copy",
+        "Brussels electricity ordinance of 19 July 2001 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5e8f3b57fab280224cef5143a133a1dcc83f16dd516a7419b64bb55a82e444a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Developers and electrical contractors converting or building dwellings in Brussels must plan individual meters.",
+        "blind": true
+      },
+      "notes": "Stale: 2018 electricity regulation repealed from 1 April 2024."
+    },
+    {
+      "propositionId": "lk-e074abf6-15f5-4f7c-8183-14e4ac845367",
+      "inputSha256": "1e3b0968d522d620a7084571a1139c5f2672c1ca30aa63ea1c8269a8d5f50175",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Brugel decision 259 of 21 February 2024 (brugel-decision-259-2024-electricity-technical-regulation, decision art. 2-3; same text in the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette) repeals 'toutes les précédentes versions des règlements techniques' and replaces them by the new electricity technical regulation from 1 April 2024. Arts. 88-90 of the 2018 regulation are no longer in force. The current rules (coordinated text at 1 April 2026, secondary) are arts. 3.88, 3.57 and 3.58 and differ materially: the 40 A minimum (art. 3.57) refers to art. 3.13 § 4, no longer lists the power-limiter exception, and limits the user-request exception to an explicitly lower capacity; three-phase connections (art. 3.58) are 230 V three-phase on the user's justified request and must be convertible to 400 V three-phase + neutral; art. 3.88 refers to art. 3.9 instead of art. 73.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Supersede with records based on the 2024 electricity technical regulation (Brugel decision 259, as amended by decisions 305 and 380): one for the Synergrid C1/110-C1/107 reference (art. 3.88), one for the minimum connection capacity (art. 3.57), one for single/three-phase connection (art. 3.58); bound the 2018 text to 31 March 2024.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three independent rules (technical-prescription reference, minimum capacity entitlement with its exceptions, phase of connection) with different consequences are combined in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into separate successors as set out above.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24d2d1c0653003a4647523fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4da9cfaae1d2284db8d83101",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdf0c1b8704353f42e8f1438",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5221fa68dabc6172703feb9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1c9a413f3ba97e35653d8b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels electricity distribution technical regulation 2024 (Gazette 18 March 2024): regulation text not machine-readable in the archived copy",
+        "Synergrid C1/107 and C1/110 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e3b0968d522d620a7084571a1139c5f2672c1ca30aa63ea1c8269a8d5f50175",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical contractors preparing low-voltage connections in Brussels apply these rules.",
+        "blind": true
+      },
+      "notes": "Stale and compound."
+    },
+    {
+      "propositionId": "lk-f457ed41-dca2-4de8-b4e2-df6169a0e7b8",
+      "inputSha256": "087861a7b16f85199badc596e26ada5f18f0e826ef9edd9eeb8d9700f963e853",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines distinct actors and triggers: the environmental-permit duty for fixed crushers in Brussels (art. 4.8.2 § 1), the registration duty for mobile crushers on building and demolition sites and for crushers outside Brussels seeking end-of-waste status (§ 2), and the application requirements of art. 4.8.3 (form, art. 3.1.3 conditions, prior affiliation and prior approval of the quality system). These are independently amendable consequences for different operators. The readings match the cited passages and the 1 August 2025 entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Retain as SPLIT: (1) fixed crusher permit (4.8.2 § 1); (2) registration of mobile/outside-Brussels crushers (4.8.2 § 2); (3) application content and applicant conditions (4.8.3 §§ 1-4); (4) prior affiliation with a registered management organisation and prior approval of the quality management system (4.8.3 § 5), keeping the note that art. 4.8.5 applies only from 13 August 2027.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6119eeb7a4a70e2a61e28b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree of 24 October 2024 amending Brudalex (own transitional provisions not in the consolidated copy)",
+        "Brudalex annex 20 (not in archived copy)"
+      ],
+      "attestation": {
+        "propositionSha256": "087861a7b16f85199badc596e26ada5f18f0e826ef9edd9eeb8d9700f963e853",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition contractors operating mobile crushers on Brussels sites must register.",
+        "blind": true
+      },
+      "notes": "Content correct; split required."
+    },
+    {
+      "propositionId": "lk-f550e5ce-2796-4d99-9713-ff0d51bb645e",
+      "inputSha256": "e43cab7969a03a81c46458a52a728c769163e280724a12bfd74e4647827f5979",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bbf7f5ceecd0dc9aff7a8ae6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e656cd7159e9f1de6127cefb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bcf474ee53daf30302e1a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a571f7a095f377980efdff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b200dcb18c0eac9bc6e38f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b5c353ecfd2ed65b4c763b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0624c953c169a7cba4984a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d3b9a0ebc49ddabae7849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daf0a01577c9b094b91254ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7f0c280009a80baafd09103",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e4069298e74fd5887f701db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e43cab7969a03a81c46458a52a728c769163e280724a12bfd74e4647827f5979",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and permit applicants on Brussels sites must post the permit notice before and during works.",
+        "blind": true
+      },
+      "notes": "Art. 5 §§ 1-3, art. 4 timing, art. 1, 2° definition and 1 October 2011 entry into force match the archived Justel text; COBAT art. 194/2 (as amended 2019) confirms the applicant as actor; currency limitation disclosed."
+    },
+    {
+      "propositionId": "lk-f5f26fe7-2ec9-4077-a07b-2aaaa0c88b13",
+      "inputSha256": "b0768ec8424094eaa2341c7badfa50e851cc94314db20cd7151fd0d3ec2da1d8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 144 (five-day prior notice of a planned interruption, in the section on planned interruptions) and art. 146 § 1 (DSO power to suspend access, in the separate section on suspension) are distinct rules with different triggers and consequences; combining them in one 'deadline' record suggests the five-day notice applies to suspensions, which the text does not say.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into a deadline record for art. 144 and a permission record for art. 146 § 1 (with the 'strictly necessary duration' limit).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 414 of 20 October 2026 (archived, FUTURE_EFFECTIVE) amends the gas technical regulation from 1 January 2027; the same rules become arts. 4.28 and 4.30 § 1, 'fournisseur' becomes 'détenteur d'accès' and art. 4.30 § 2-4 add justification and cost rules. The limitation does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation naming decision 414 and the 2027 renumbering, and bound the 2018 numbering accordingly."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2deda52e3f61df4e9d784a33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225420ff2f5a7332ac18852a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae2951e00478ae02965ae9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-369b9681589523ff1c5e96b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abd19ad2c993fe94184f69a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d3f8dba2cb8d52008de7139",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels gas technical regulation as amended by Brugel decision 260 (Gazette 18 March 2024): text not machine-readable",
+        "Brussels gas ordinance of 1 April 2004 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b0768ec8424094eaa2341c7badfa50e851cc94314db20cd7151fd0d3ec2da1d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and building users connected to the Brussels gas network are affected by planned interruptions and suspensions.",
+        "blind": true
+      },
+      "notes": "Wording matches the 2018 text; version in force since 1 April 2024 unreadable (disclosed)."
+    },
+    {
+      "propositionId": "lk-f825e0eb-851a-4260-ab9e-e1f2831566f4",
+      "inputSha256": "3673453dd6f8f3564878bab9d3b64dfed9f8bbd03303bdf28dde9f6f0b96b306",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Brugel decision 414 of 20 October 2026 (brugel-decision-414-2026-gas-technical-regulation, decision art. 2: amendments in force 1 January 2027) restates arts. 122-123 as arts. 3.76-3.77: the 'dix jours de la mise en demeure' period disappears (the DSO may put the connection out of service if the adaptations are not done, after a registered formal notice and information on the procedure), the grandfathering of installations existing on 29 November 2006 now ends at the first substantial modification or extension, and damage to DSO staff is added. The record states the ten-day period and the grandfathering exception without an end date and does not mention decision 414, so from 1 January 2027 it would state an obsolete quantity and an incomplete exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Bound the 2018 wording (and the ten-day period) to 31 December 2026 at the latest, state that the version in force since 1 April 2024 (decision 260) was not readable, and add a successor or versioned record for arts. 3.76 § 2 and § 5 and 3.77 of the regulation in force from 1 January 2027.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d99f1e4e0ec02fca48983d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de39cddfaee6ee6ec3eac3e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4befe7c3de5cc59f8d5f6e0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce8043f48febc9741d06e650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5080954823e6d968628cde4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef0636f573c9abad24caae8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels gas technical regulation as amended by Brugel decision 260 (Gazette 18 March 2024): text not machine-readable",
+        "Brussels gas ordinance of 1 April 2004 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3673453dd6f8f3564878bab9d3b64dfed9f8bbd03303bdf28dde9f6f0b96b306",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers and building owners with non-conforming gas installations in Brussels are directly concerned.",
+        "blind": true
+      },
+      "notes": "2018 wording correctly quoted; time-bounding against the archived 2027 amendment needed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
