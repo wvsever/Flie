@@ -1,0 +1,1367 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a11c5fcf63d3811b634eabd9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-r2b-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "de05ca52be6badbf2585168e01e6c49138df1978",
+  "startedAt": "2026-12-15T23:44:33Z",
+  "completedAt": "2026-12-15T23:47:37Z",
+  "assigned": [
+    "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+    "lk-493a7dbb-ec88-4b0a-94b2-1469ece838d9",
+    "lk-61918ca0-8c5b-40d3-840a-f1462164a8a3",
+    "lk-1f7c115e-0aa6-4f3d-8d5b-2e383318ff0a",
+    "lk-fe5a8477-c0f9-457c-982e-07297d947d85",
+    "lk-f95631e8-ba65-4817-8479-089fe8b7ff1d",
+    "lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a",
+    "lk-0d2c6c13-8562-4a5b-82b6-af9c107906ac",
+    "lk-4d26eb44-c013-41e4-a91d-05eefacd8cf6",
+    "lk-bd3436e8-b658-45d8-9577-1b3631758646"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+      "inputSha256": "850a155cd99bba12bc0a852fa6fe6e54f6c67090db52ee9d78263749d3aaf450",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 17.1.2.1) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 17.1.2.1 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950dbf47c240ce4bd0e433d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d8db85054efe8ad7c1ca11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0431ce45c05a7db852e35005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2631623fb3c5a7b09c7133a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33beaf826a54583fdf10ff9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72401a8366bf991af7c2b787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4665d6b6ecf51740dfb890d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a6caea1ef42406a007a563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)"
+      ],
+      "attestation": {
+        "propositionSha256": "850a155cd99bba12bc0a852fa6fe6e54f6c67090db52ee9d78263749d3aaf450",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot store of gas cylinders in portable containers can fall in rubric 17.1.2.1; whether a given store is classified is left open as research.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.3.2.2 §§ 1-2 (version 1 June 2015, unchanged in the 13 December 2026 Codex copy), scope arts. 5.17.3.1.1 § 1 and 5.17.3.2.1, art. 5.17.3.2.4 § 2, art. 5.17.3.2.6 § 4 and arts. 3.2.3.1-3.2.3.4. Quantities, open-air relief and closed-store height rule match the text; restating the art. 5.17.3.2.6 § 4 height rule as a condition is acceptable because it is cross-referenced to its own record."
+    },
+    {
+      "propositionId": "lk-493a7dbb-ec88-4b0a-94b2-1469ece838d9",
+      "inputSha256": "7dbdec60c1f968253a27e1a883ad5e79a005d4109a0893a2bb9d033c221bb016",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.17.4.3.3 (version from 1 January 2025, unchanged in the 13 December 2026 Codex copy) also requires the tank to be manufactured according to a code of good practice of annex 5.17.2, with a construction check and a report or declaration of conformity held by the operator. The record does not mention this overlapping rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation cross-referencing art. 5.17.4.3.3 (and its record, if any) as the companion rule on tank manufacture and construction control under annex 5.17.2.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 17 (and 17.3.2.1.1)) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 17 (and 17.3.2.1.1) of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092cbc74343af72c257c494",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e62d95ccffd0aba44f67e897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d11404f59a251fa2544769c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dbc574365c1f8526a3cffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36ab3397f2e3e03026f3bc4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)",
+        "VLAREM II annex 5.17.2 (construction codes for tanks)",
+        "VLAREM II arts. 5.17.3.6-5.17.3.8 as applicable before 1 June 2015"
+      ],
+      "attestation": {
+        "propositionSha256": "7dbdec60c1f968253a27e1a883ad5e79a005d4109a0893a2bb9d033c221bb016",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors may keep above-ground fuel or other dangerous-liquid tanks at a depot within rubric 17; classification of a given tank is not checked.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.2 § 1, scope art. 5.17.4.1.1, art. 5.17.4.3.19 §§ 1-3, 5-7 (version 6 December 2026) and art. 5.17.4.3.20 §§ 1-4 against the archive and the 13 December 2026 Codex copy. Existing-tank and newly-classified exceptions are stated correctly; § 4 indeed does not list art. 5.17.4.3.2."
+    },
+    {
+      "propositionId": "lk-61918ca0-8c5b-40d3-840a-f1462164a8a3",
+      "inputSha256": "9c7b5e26bb6b9b3bfe962793605b3d58a369ecb696433f1c731c3585c2bb8f02",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Besides the § 1, 1° ban and its § 2 exception, the record states as its own content the five separate obligations of art. 6.13.2.2 § 2, 1° to 5° (siting and signage of the room, leak checks and reporting to the supervising officer, disposal of contaminated material, draining by a licensed firm and no refilling with combustible oil, no topping up and limited maintenance). These are independently amendable requirements with their own trigger (a PCB/PCT transformer that may continue to be used under VLAREMA art. 5.2.8.5 § 2) and partly another actor (licensed firm, supervising officer); the action and title merge them with the ban. The same reasoning that split the predecessor lk-222bbab8 applies, and no justified non-split is explained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Keep in this record the § 1, first paragraph, 1° ban and the § 2, first sentence exception only (with the VLAREMA art. 5.2.8.5 § 2 scope). Move the § 2, second sentence obligations 1° to 5° into a separate successor record (or one per point), linked to this one, and shorten the title and action accordingly.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record says VLAREMA art. 5.2.8.7 § 2 was not read, but VLAREMA art. 5.2.8.7 is archived in flemish-vlarema-2012.json (version from 1 June 2012, no later version): its second paragraph lets transformers with fluids between 0.05 and 0.005 per cent PCBs be cleaned under conditions 2° and 3° with the final aim of at most 0.005 per cent. The 31 December 2025 removal date of art. 5.2.8.5 § 2 has passed, so the continued-use group is now limited to cleaned transformers; the record leaves this unknown although the text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Quote VLAREMA art. 5.2.8.7, second paragraph, and state that after 31 December 2025 only transformers cleaned under it can rely on art. 5.2.8.5 § 2; whether a given transformer was so cleaned stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 12.2) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json). Rubric 12.2 classifies transformers above 1000 kVA in class 2 and excludes mobile transformers on construction sites, which confirms the art. 6.13.1.1, 1°-2° split.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 12.2 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6e80961ced80856567e1114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09551c0421e96ed133027ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4afabf6a720482c9c46581ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5593a0901aff28677fd7f8c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a03672c99efb4141d08120",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9c0ada545d8e0344a64f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c0339db5043f14de81a1a4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)",
+        "Royal decree of 9 July 1986 on PCBs and PCTs"
+      ],
+      "attestation": {
+        "propositionSha256": "9c7b5e26bb6b9b3bfe962793605b3d58a369ecb696433f1c731c3585c2bb8f02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor that sets up a mobile site transformer of 100 kVA or more on a building, demolition or road-works site is directly within art. 6.13.1.1, 1°.",
+        "blind": true
+      },
+      "notes": "Text, scope (Part 6, art. 6.13.1.1, 1°-2°, art. 6.13.2.1) and the VLAREMA art. 5.2.8.5 § 2 exception are correctly stated; the record bundles the five § 2 obligations with the ban."
+    },
+    {
+      "propositionId": "lk-1f7c115e-0aa6-4f3d-8d5b-2e383318ff0a",
+      "inputSha256": "ed64d6283748308c20cddf2e46e37d6cc52440f784cf165b401195d8e746e1e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 12.2) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json). Rubric 12.2 classifies transformers above 1000 kVA and excludes mobile transformers on construction sites, which confirms the art. 6.13.1.1, 1°-2° scope.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 12.2 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6e80961ced80856567e1114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09551c0421e96ed133027ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4afabf6a720482c9c46581ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5593a0901aff28677fd7f8c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)",
+        "Royal decree of 9 July 1986 on PCBs and PCTs"
+      ],
+      "attestation": {
+        "propositionSha256": "ed64d6283748308c20cddf2e46e37d6cc52440f784cf165b401195d8e746e1e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor that sets up a mobile site transformer of 100 kVA or more on a building, demolition or road-works site is directly within art. 6.13.1.1, 1°.",
+        "blind": true
+      },
+      "notes": "Verified § 1, first paragraph, 2° and the scope chain; the second-paragraph exception concerns only 3°. Atomic."
+    },
+    {
+      "propositionId": "lk-fe5a8477-c0f9-457c-982e-07297d947d85",
+      "inputSha256": "8c8d475a28ecac8a862549bc8cae8be039b980aae5dd8026b79a50dea19ab777",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 12.2) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json). Rubric 12.2 classifies transformers above 1000 kVA and excludes mobile transformers on construction sites, which confirms the art. 6.13.1.1, 1°-2° scope.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 12.2 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6e80961ced80856567e1114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09551c0421e96ed133027ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4afabf6a720482c9c46581ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5593a0901aff28677fd7f8c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)",
+        "Royal decree of 9 July 1986 on PCBs and PCTs"
+      ],
+      "attestation": {
+        "propositionSha256": "8c8d475a28ecac8a862549bc8cae8be039b980aae5dd8026b79a50dea19ab777",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor that sets up a mobile site transformer of 100 kVA or more on a building, demolition or road-works site is directly within art. 6.13.1.1, 1°.",
+        "blind": true
+      },
+      "notes": "Verified § 1, first paragraph, 3°, a)-b) and the open-air and closed-metal-cabinet exception of the second paragraph; EI 60 and EI1 30 values and wall exclusions are correct."
+    },
+    {
+      "propositionId": "lk-f95631e8-ba65-4817-8479-089fe8b7ff1d",
+      "inputSha256": "50b01c75186a565f57b849024c899b4683f9baff2512a8adec7a4c76636d26f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 12.2) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json). Rubric 12.2 classifies transformers above 1000 kVA and excludes mobile transformers on construction sites, which confirms the art. 6.13.1.1, 1°-2° scope.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 12.2 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6e80961ced80856567e1114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09551c0421e96ed133027ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4afabf6a720482c9c46581ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5593a0901aff28677fd7f8c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)",
+        "Royal decree of 9 July 1986 on PCBs and PCTs"
+      ],
+      "attestation": {
+        "propositionSha256": "50b01c75186a565f57b849024c899b4683f9baff2512a8adec7a4c76636d26f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor that sets up a mobile site transformer of 100 kVA or more on a building, demolition or road-works site is directly within art. 6.13.1.1, 1°.",
+        "blind": true
+      },
+      "notes": "Verified § 1, first paragraph, 4°, including the existing-transformer trigger (first renewal, modification, replacement or relocation). Atomic."
+    },
+    {
+      "propositionId": "lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a",
+      "inputSha256": "0de477b24adb2ba45d7e39a1dceb9daeec9ff40cada6e9d6207ef3423d874d20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 17) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 17 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31b3bc72f222f22882ba606f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8d0bf10539dc2ec82eda533",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99410550b1163d0829f676d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f809e4d717a0251868026453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9578bb24cdca5cb7a4eb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eedb8a127291e7d94c33c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dbc574365c1f8526a3cffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03ac897c5555cebbd8f9c2c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36ab3397f2e3e03026f3bc4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)",
+        "VLAREM II arts. 5.17.3.6-5.17.3.8 as applicable before 1 June 2015"
+      ],
+      "attestation": {
+        "propositionSha256": "0de477b24adb2ba45d7e39a1dceb9daeec9ff40cada6e9d6207ef3423d874d20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot may store group 1 liquids (e.g. petrol) in above-ground fixed tanks within rubric 17; classification of a given store is not checked.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.1 § 2, first paragraph (version 1 January 2025; the 2024 amendment touched § 1 only), group 1 and tank-park definitions of art. 1.1.2 (version 12 December 2026), art. 5.17.4.1.2 § 2, art. 5.17.4.3.19 §§ 1, 3, 5-7 and art. 5.17.4.3.20 §§ 1-4. The tank-park limit on the newly-classified exemption is correct."
+    },
+    {
+      "propositionId": "lk-0d2c6c13-8562-4a5b-82b6-af9c107906ac",
+      "inputSha256": "d5b84521c8158d20fb91743733538d118c99e1a39ff20204e834014b140c638b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 17) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 17 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31b3bc72f222f22882ba606f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8d0bf10539dc2ec82eda533",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99410550b1163d0829f676d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f809e4d717a0251868026453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9578bb24cdca5cb7a4eb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eedb8a127291e7d94c33c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dbc574365c1f8526a3cffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36ab3397f2e3e03026f3bc4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)"
+      ],
+      "attestation": {
+        "propositionSha256": "d5b84521c8158d20fb91743733538d118c99e1a39ff20204e834014b140c638b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot or workshop may keep group 1 liquids such as petrol in portable containers; whether the store is classified under rubric 17 is not checked.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.1 § 2, second paragraph: no permit exception in the text; the uncertainty about the tank-based transitional rules is stated as unknown rather than resolved."
+    },
+    {
+      "propositionId": "lk-4d26eb44-c013-41e4-a91d-05eefacd8cf6",
+      "inputSha256": "7cd720bb21e4cea76aba2b31eb71f1e86956369f18434b71d4bef0a48fc36b2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3.2.3.3 (existing storage of dangerous products, defined in art. 3.2.3.1) sets 1 June 2016 for stricter CLP-adaptation provisions where running permit conditions are less strict, and puts art. 5.17.4.3.6 §§ 3-6 in its 1 June 2018 list; arts. 3.2.3.2 and 3.2.3.4 keep stricter running conditions and pre-2015 derogations. The record does not mention this regime, which bears on stores existing on 1 June 2015 that are neither 'existing tanks' of art. 5.17.4.3.19 nor newly classified tanks.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming arts. 3.2.3.1-3.2.3.4, noting that the paragraph stated here is not in the 1 June 2018 list and that whether it is a CLP-adaptation provision for a given store stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 17) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 17 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d11404f59a251fa2544769c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9ed5dd257ba3d9fa7a8bb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e127f17c10b0f05f73f2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8445d48035b3d15a8ac0eafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dbc574365c1f8526a3cffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03ac897c5555cebbd8f9c2c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36ab3397f2e3e03026f3bc4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eedb8a127291e7d94c33c59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)",
+        "VLAREM II arts. 5.17.3.6-5.17.3.8 as applicable before 1 June 2015",
+        "Code of good practice for bunds and foundations (not identified)"
+      ],
+      "attestation": {
+        "propositionSha256": "7cd720bb21e4cea76aba2b31eb71f1e86956369f18434b71d4bef0a48fc36b2d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors may operate or build bunds and foundations for above-ground tanks of 10,000 l or more within rubric 17; classification of a given store is not checked.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.6 § 1 (version 1 June 2015), the 10,000 l trigger, the class 1 or 2 certificate, and the existing and newly-classified tank rules; the certificate is closely tied to the supervised construction, so keeping it in this record is acceptable."
+    },
+    {
+      "propositionId": "lk-bd3436e8-b658-45d8-9577-1b3631758646",
+      "inputSha256": "30d7e0e416f343c2e174f41a69e34c295dd938e889ee139af0c6ce89b31520a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3.2.3.3 (existing storage of dangerous products, defined in art. 3.2.3.1) sets 1 June 2016 for stricter CLP-adaptation provisions where running permit conditions are less strict, and puts art. 5.17.4.3.6 §§ 3-6 in its 1 June 2018 list; arts. 3.2.3.2 and 3.2.3.4 keep stricter running conditions and pre-2015 derogations. The record does not mention this regime, which bears on stores existing on 1 June 2015 that are neither 'existing tanks' of art. 5.17.4.3.19 nor newly classified tanks.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming arts. 3.2.3.1-3.2.3.4, noting that the paragraph stated here is not in the 1 June 2018 list and that whether it is a CLP-adaptation provision for a given store stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the VLAREM I classification list (rubric 17) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 17 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d11404f59a251fa2544769c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9ed5dd257ba3d9fa7a8bb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e127f17c10b0f05f73f2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8445d48035b3d15a8ac0eafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09e80e1da2c71aeed0f89d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dbc574365c1f8526a3cffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03ac897c5555cebbd8f9c2c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1b6525b1e1bc812229b220",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36ab3397f2e3e03026f3bc4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eedb8a127291e7d94c33c59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees in the Belgian Official Gazette (Codex consolidation relied on)",
+        "VLAREM II arts. 5.17.3.6-5.17.3.8 as applicable before 1 June 2015"
+      ],
+      "attestation": {
+        "propositionSha256": "30d7e0e416f343c2e174f41a69e34c295dd938e889ee139af0c6ce89b31520a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors may operate above-ground fixed tanks at a depot within rubric 17; classification of a given store is not checked.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.6 § 2 (version 1 June 2015): support rule for every fixed tank and stability study from 50,000 l by the § 1 expert; one paragraph with one object (tank support and stability), kept together acceptably. Transitional rules stated correctly with unknowns."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run once by the orchestrator at de05ca52be6badbf2585168e01e6c49138df1978 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at de05ca52be6badbf2585168e01e6c49138df1978 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

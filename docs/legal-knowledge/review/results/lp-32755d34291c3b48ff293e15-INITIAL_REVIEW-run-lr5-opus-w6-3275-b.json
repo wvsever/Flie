@@ -1,0 +1,924 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-32755d34291c3b48ff293e15",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-3275-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c6044fd28b0e668e020e26e9e3969b6067f3ee46",
+  "startedAt": "2026-12-15T22:44:25Z",
+  "completedAt": "2026-12-15T22:47:59Z",
+  "assigned": [
+    "lk-4cd47314-13d8-4643-877e-f1afcc2f9432",
+    "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+    "lk-b6173ff4-186b-4592-96d9-35ee09030624",
+    "lk-e0c1cb6c-38c6-49f7-a7e4-17c634d7bfe9",
+    "lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2",
+    "lk-e23a6171-b337-4873-a967-581abc9516aa",
+    "lk-e523e72d-89b1-4f26-9948-6dcd71ac8975",
+    "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+    "lk-f3ff72f5-2668-4048-a284-052abd5399b3",
+    "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4cd47314-13d8-4643-877e-f1afcc2f9432",
+      "inputSha256": "1ed9b8b606c6275deeeb4b4b8aebaec0d3b85a897acc23ae6431b2036306e1fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The precedence order of point c) is in the archived Gazette scan flemish-vlarem-ii-annex-5-6-1-clp-decree-2014-05-16-gazette (printed page 75302): GHS03 > GHS02 > GHS06 > GHS05 > GHS08 > GHS07 > GHS09. The limitation that the Gazette text is not archived is stale, and the condition can now be completed (e.g. a product with GHS02 and GHS06 takes GHS02, 0 m). The rest of the table (from GHS06) sits on page 75303, which the archived excerpt does not contain (it holds 75301-75302, not 75302-75303 as the source list says).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e19"],
+          "proposedCorrection": "Add the precedence order from the Gazette scan as a condition, cite flemish-vlarem-ii-annex-5-6-1-clp-decree-2014-05-16-gazette, and note that the remaining rows still rest on Codex.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The art. 1.1.2 definition of 'brandbare vloeistoffen' is summarised incompletely: it also covers liquid fuels not labelled GHS02 with a flash point above 60 up to 250 °C (second limb), and the definition heading lists chapters 4.1, 5.17, 6.5 and sections 5.6.2 and 5.6.3, not section 5.6.1. The permit deviation of art. 5.6.1.1.4 § 5 is limited to distances between flammable liquids and hazardous products, which the title's 'the permit may deviate' does not say.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e30"],
+          "proposedCorrection": "Quote both limbs of the definition, state its listed scope, and qualify the title's permit deviation.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57b2da3e437b926776f51365",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffabfb94dc3c853aa7b52606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de7c8eefa9398b2695673cf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b7291fbc8868f889b8e172",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fed11238640e1d08f6acfd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d982d9f9ffcef5b6650671",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1328fb63b2f550b740cbe3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-510ca9060287ff28d3f6c841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb43c8135d96dc4eb594228",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1ed9b8b606c6275deeeb4b4b8aebaec0d3b85a897acc23ae6431b2036306e1fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot storing fuel or other rubric 6.4 liquids in Flanders is an operator under section 5.6.1.",
+        "blind": true
+      },
+      "notes": "Table values verified against Codex and, for GHS03/GHS02 and point c), the Gazette scan. Existing-tank exemption of art. 5.6.1.3.17 sits in another subsection; whether it reaches annex 5.6.1 not established."
+    },
+    {
+      "propositionId": "lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002",
+      "inputSha256": "e1dbcfeb6e025f68c66f9326e7bb32332487b3dcfecbdf53eb5a06329dbad21c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Table C was checked against the archived Gazette scan flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette (printed page 75327, with the capacity bands on 75328) and every quoted value matches. The limitation saying that the Official Gazette text was not read is now stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12"],
+          "proposedCorrection": "Cite the Gazette scan as the binding confirmation of table C.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec796e74e46ce39361fe3e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59aa0bc3814fc6be0d9a62a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8650d85109c6ddb841583765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c7d90d00c103fc8f7291b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d69ebd45935f092cf6ad895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89118c2d3f09955af212ff02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9117f6a10a717232d14646b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7bb7622496979dfc4c63119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e1dbcfeb6e025f68c66f9326e7bb32332487b3dcfecbdf53eb5a06329dbad21c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor holding a fixed oxygen, nitrogen or argon tank at a Flemish depot is an operator under art. 5.17.3.3.3.",
+        "blind": true
+      },
+      "notes": "Table C matches the Gazette scan."
+    },
+    {
+      "propositionId": "lk-b6173ff4-186b-4592-96d9-35ee09030624",
+      "inputSha256": "5f9f949409ed716d090c2f504c26134ed33074c4414c019e3cd0978f1ba6573c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The rule 'gas cylinders are stored apart from hazardous solids and liquids' (e4) is stated as law, but the binding text of annex 5.17.1 part D in the archived Gazette (flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette, printed page 75328) has no such sentence: its bullets are only GHS01 separation and GHS03/GHS02 separation. In Codex the sentence follows the editorial remark 'Niet weerhouden was vroeger n=ook niet expliciet opgenomen!' ('not retained'), so it is a drafting remark copied into the consolidation. The Gazette scheme (page 75330) instead sends GHS04 products to the gas separation distances.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove the gas-cylinder separation from title, action and evidence; at most state, from the Gazette scheme, that gases (GHS04) follow the gas separation distances of tables A to C.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "The scheme that Codex omits ('schema: niet opgenomen') is in the archived Gazette scan (printed page 75330). It sets the precedence GHS02 > GHS06 > GHS05 > GHS08 > GHS07 > GHS09, a minimum 5 m from other hazardous products for products liable to self-ignite or to give flammable gases with water, and a matrix of mutual distances (GHS02 to GHS06 and GHS08 3 m; GHS05 1 m to every other pictogram; GHS02 to GHS07 and GHS09 1 m; GHS06, GHS08, GHS07 and GHS09 among themselves 0 m). The record says these distances cannot be read from the archive, and its rule that products without a prescribed distance may be stacked together then suggests that, for example, GHS02 paints and GHS08 products may be stacked together, which the binding text forbids (3 m).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e19"],
+          "proposedCorrection": "Add the scheme from the Gazette scan (precedence, 5 m for self-igniting or water-reactive products, mutual distance matrix) with flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette as evidence, and delete the limitation that the scheme is not archived.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Footnote ** (several pictograms: largest distance) belongs to the table of 'other separation distances' only; the mutual distances follow the precedence of the scheme. The record merges both into one condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Limit the 'largest distance for several pictograms' condition to the other-distances table.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9117f6a10a717232d14646b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7bb7622496979dfc4c63119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d69ebd45935f092cf6ad895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89118c2d3f09955af212ff02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f72d359089d3cf56e9ec0cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014c2f795b109e0e7507ffa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197aefc9cb343bca65084472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f9ee81d16646acd937415a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648af40d7f95eb3afd58f2c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette printed page 75331 (table 'Overige scheidingsafstanden' of part D; not contained in the archived excerpt, which holds pages 75321-75330)"
+      ],
+      "attestation": {
+        "propositionSha256": "5f9f949409ed716d090c2f504c26134ed33074c4414c019e3cd0978f1ba6573c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot storing rubric 17 paints, solvents or fuels in Flanders falls under section 5.17.4.",
+        "blind": true
+      },
+      "notes": "Verified against Codex and the Gazette scan of annex 8 of the 16 May 2014 decree."
+    },
+    {
+      "propositionId": "lk-e0c1cb6c-38c6-49f7-a7e4-17c634d7bfe9",
+      "inputSha256": "db1366fb6f56a85909e889bab2a23ef4b7e08d679a557b2cbd35c2670b7610de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins four independent rules of art. 5.16.1.2 (5 m storage ban, sewer ban, 40 °C storage ban in § 4, signage). They are not wrong, but each can be amended on its own. The record also leaves out that § 3 applies 'in the rooms or places referred to in § 1', that is where GHS02 gases are produced, stored or handled, not in the whole installation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Either split, or state the § 1 location qualifier for the § 3 prohibitions.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-655f9e4187b12cf00e90ed9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb327aec715441cf601a052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a5b5dbfdcc3a8ba1672779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ef096daac5f15fe046efd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 June 1997 on safety signs (referenced; its content is now in the Codex on well-being at work, not checked here)"
+      ],
+      "attestation": {
+        "propositionSha256": "db1366fb6f56a85909e889bab2a23ef4b7e08d679a557b2cbd35c2670b7610de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if a contractor runs a rubric 16 gas installation (e.g. compressors of 5 kW or more), as the limitations correctly say.",
+        "blind": true
+      },
+      "notes": "Text matches art. 5.16.1.2 (version from 1 October 2019)."
+    },
+    {
+      "propositionId": "lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2",
+      "inputSha256": "b823529f7cc06464795971ad11a939ad5341b653583e96a45b75672575821962",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty, but the same subsections exempt existing tanks: art. 5.6.1.2.11 § 2 and art. 5.17.4.2.11 § 3 (versions from 1 January 2025) state that the distance and prohibition rules and the provisions on the construction and installation of the tanks, their pipes and filling point do not apply to existing tanks (permitted on 1 January 1993, in use on 1 September 1991 without classification, or notified before 1 July 1993; for gas oil and heating oil under rubric 17.3.2.1.1, 1°, a), also first filled before 1 August 1995). The pit rules are construction and installation rules, so an older depot or heating-oil tank in a pit is outside them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add the existing-tank exception from art. 5.6.1.2.11 §§ 1-2 and art. 5.17.4.2.11 §§ 1-3 with quotes.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins two regimes (rubric 6.4 flammable liquids, art. 5.6.1.2.5, and rubric 17 dangerous liquids, art. 5.17.4.2.5) with different filling and prefab wording, and several independent pit rules. Annex 5.17.6, which the limitations call unread, is in the archived VLAREM II text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "Consider splitting per article, and read annex 5.17.6 in the archive or narrow the limitation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4875976d2ba53a0357235c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8841802ee237c48a06bbc856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b02e6b8ff43423a5e982793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4574510b363dd9071d29964f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04422146e65b6097f298c58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dcc8da2eb557b61ef05032b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4111dd0b48a358102b8586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd7dc2ffd53049c7630b34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed75e5ee943caa77491675e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b68ed1ec3ef91166413cf7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1b1b35c1aab2303c9696856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3784556879cdd56a2093b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c832ac7891231cca154d487",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89317f59c41315858f20f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b823529f7cc06464795971ad11a939ad5341b653583e96a45b75672575821962",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor with an underground fuel or heating-oil tank in a pit at a Flemish depot, or one installing such tanks, is affected.",
+        "blind": true
+      },
+      "notes": "Quotes verified."
+    },
+    {
+      "propositionId": "lk-e23a6171-b337-4873-a967-581abc9516aa",
+      "inputSha256": "24ccf3a132f60df8502eb5e65589a444d69b23d4c39dca2d43b1dc6c2dd34e00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14c9c3d4410aef86bcd512f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b77a9fdd0140c86e0356bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f52da6041e706d53e26c3325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98f4cfe41fe103718b5d4037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a4f36a89da3dc27650bd2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-385c504f999146238ee2d67e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7adc1665736900ca4fccb48a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccb0f66b92576cd18996488d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-331b2274535fbb4520fc2a3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "24ccf3a132f60df8502eb5e65589a444d69b23d4c39dca2d43b1dc6c2dd34e00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a contractor operates a classified gas store or rubric 16 installation in Flanders.",
+        "blind": true
+      },
+      "notes": "Both articles match the archive word for word; the 'if necessary evacuate via pipes' sentence of § 1 is not repeated but adds no constraint."
+    },
+    {
+      "propositionId": "lk-e523e72d-89b1-4f26-9948-6dcd71ac8975",
+      "inputSha256": "1c12204c3a549d6b871a6d2eec0eb3866518e28391b675845695676fd04105c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Table B values match the archived Gazette scan flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette (printed pages 75325-75326). Exceptions are empty although the safety screen reduction of art. 5.17.3.2.4 § 2 applies to these distances; it appears only in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Move the safety-screen reduction (art. 5.17.3.2.4 § 2) into exceptions with a quote; cite the Gazette scan as confirmation of the table.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e01938b5fe3a1c359a0a06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c10cae8657cc8bda992cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2631623fb3c5a7b09c7133a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c12204c3a549d6b871a6d2eec0eb3866518e28391b675845695676fd04105c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A depot cylinder store of 300 l water capacity or more is classified under rubric 17.1.2.1.",
+        "blind": true
+      },
+      "notes": "Group footnotes * and ** and capacity bands confirmed in the Gazette."
+    },
+    {
+      "propositionId": "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+      "inputSha256": "9f087d36d82bc1ab5eb4601b37aa9480b0a87c6e823bd057ff5bbef4a12a18c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.17.4.3.19 (version from 6 December 2026) § 3 says that the distance and prohibition rules and the construction and installation rules of the section do not apply to existing tanks of groups 1 and 2 (permitted on 1 January 1993 and similar, or, for gas oil and heating oil under rubric 17.3.2.1.1, 1°, a), first filled before 1 August 1995) or of group 3 (§ 2). § 6 adds that a replacement tank meets all rules except the separation distances. The 0.5 m and half-height spacing is such a distance rule, and the record leaves both exceptions out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 5.17.4.3.19 §§ 1-3 and 6 as exceptions with quotes, in the version from 6 December 2026.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e858d5b219a3617c4b51628",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee8dada5cebd4daac655f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f087d36d82bc1ab5eb4601b37aa9480b0a87c6e823bd057ff5bbef4a12a18c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot with above-ground tanks of rubric 17 liquids in a bund falls under subsection 5.17.4.3.",
+        "blind": true
+      },
+      "notes": "Quote verified; definition of 'brandbare vloeistoffen' in limitations again omits the liquid-fuels limb (minor, not raised separately)."
+    },
+    {
+      "propositionId": "lk-f3ff72f5-2668-4048-a284-052abd5399b3",
+      "inputSha256": "471114d0c1d35364e007e9aa8d41b639737cb90ffaaef88f59eeba32de958618",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Subrubric 16.9 c) in the archived classification list (version from 3 November 2026) is 'niet voor publiek toegankelijke aardgasaflevereenheden (\"homecompressors\") met een totale capaciteit tot en met 20 Nm³/uur aanzuigzijdig debiet', class 3. The limitation saying it was not checked can be closed, and the actor narrowed to these non-public home-compressor units.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the content of subrubric 16.9 c) with a quote from flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec718c9d382f09908aa7bc09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04e964ed44b76d1633b1ccc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929c3aa338d66ace8bd0ab40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b52c1d0eb755e94ca0fe4eaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09b7e88886e8d64f940ab4ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a3662d9f978c762686ce1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccdfc538ffe9b817b48a7360",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77eefe77696e3415a391746d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-289fc3f6525ee0effccade64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5871cf41dfad3b6c1bf5680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-205a410c77135ea5d386b92a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc4bdfb46b7c2354d38a9d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "471114d0c1d35364e007e9aa8d41b639737cb90ffaaef88f59eeba32de958618",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor fuelling CNG vans from its own non-public slow-fill unit in Flanders falls under subrubric 16.9 c).",
+        "blind": true
+      },
+      "notes": "Article split checked: § 2 of 5.16.7.5 and §§ 1-4 of 5.16.7.6 match the archive."
+    },
+    {
+      "propositionId": "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60",
+      "inputSha256": "b0d1a24b654986df8599e89381f49dd9fc7adb11acad97c589db8bc44de0f6c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The existing-tank exemption is mentioned only in the limitations and is attributed to art. 5.17.4.3.19 § 3 (above-ground subsection). For underground tanks the specific provision is art. 5.17.4.2.11 §§ 1-3 (version from 1 January 2025), which excludes the distance and prohibition rules and the installation rules for existing tanks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the exemption into exceptions with a quote from art. 5.17.4.2.11 § 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188b0e9bbc75f28e172a96a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-081121418aa46f00af66e30a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0676973571faf7f030b0db12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f1d3b51e3592d302c7c675f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acc2d03097c79794222a8fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4f13bac2b517e2a2012906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092cbc74343af72c257c494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cbae62d7d4799dc5c4d23f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2feab78aec65e01d76dafc70",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0d1a24b654986df8599e89381f49dd9fc7adb11acad97c589db8bc44de0f6c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors placing or operating underground fuel tanks in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "Quotes verified against arts. 5.17.4.2.1 and 5.17.4.2.3 (versions from 1 June 2015)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.8,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

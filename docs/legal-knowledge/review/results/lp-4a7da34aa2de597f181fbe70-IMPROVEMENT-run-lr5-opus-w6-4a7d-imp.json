@@ -1,0 +1,710 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4a7da34aa2de597f181fbe70",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-4a7d-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9a892b031b7ebd7a4a51311b949bdfd1e7fc328d",
+  "startedAt": "2026-12-15T22:53:04Z",
+  "completedAt": "2026-12-15T23:06:32Z",
+  "assigned": [
+    "lk-804f0903-4b0e-42ef-95a6-c45529efe058",
+    "lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad",
+    "lk-8dbdc1a0-bb51-4252-8787-9b54b655f040",
+    "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004",
+    "lk-9db3e2db-4232-487c-a2da-6b2cab3605d1",
+    "lk-aec4f73e-f35d-4156-94b4-cc11f86743fa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-804f0903-4b0e-42ef-95a6-c45529efe058",
+      "inputSha256": "05a5821d24c748fe3c2c3819aefafd73568258cc8eb34c04664b053ad13bef77",
+      "outputSha256": "de0e6b77aa660bd6115c9c16b076358e1375e7d23b4070637c470a956c813d38",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f1] Art. 5.2.1.9 holds three rules that can be amended separately. Each has its own trigger and its own exceptions: § 1 bans burning waste outside licensed incineration installations, with no exception for non-combustible waste or the permit; § 2 sets precautions for storing flammable or explosive waste (Regulation 1357/2014), triggered by that storage; § 4 sets organisational fire measures, which lapse where only non-combustible waste is processed or the permit provides otherwise. One prohibition record with a combined action mixes the actors' duties and the exception scopes. 'kind: prohibition' fits only § 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e8"],
+          "proposedCorrection": "Split into three records: (a) the § 1 burning ban (prohibition); (b) the § 2 precautions for flammable or explosive waste storage (obligation); (c) the § 4 fire-fighting measures with the yearly and pre-start check and register entry (obligation), with the § 4 exceptions only. Give each the chapter scope of art. 5.2.1.1 § 1 and link them as successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 5.2.1.9 (version from 23 February 2017): §§ 1, 2 and 4 have different triggers and exceptions. Split into lk-0f5ab526-ebf3-42d9-96f9-44c3589df818 (§ 1 prohibition), lk-fb1e71d5-7358-4e5d-b203-776d1cec766f (§ 2 storage measures) and lk-6ac83660-4e1f-4f35-834a-38d2bdd2313e (§ 4 measures with the § 4 exceptions and the yearly check); each carries the chapter scope of art. 5.2.1.1 § 1 and the section exclusion of § 6.",
+          "resolutionEvidence": [
+            "p-b2b00fb8b70354ba5fb7bd6f",
+            "p-b6ae9bc4729b2375707e2c79",
+            "p-a60b7afd97798665a4aeacf0",
+            "p-577faf214a349a9bf2fde6ea",
+            "p-5df3a91da09e0d979d427f31"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f2] The register in § 4, 2° is not identified (the register of art. 5.2.1.2 on acceptance and registration of waste is a likely target), and art. 5.2.1.9 § 5 ('without prejudice to other fire rules') is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "In the § 4 successor, identify the register or say that it is unresolved, and mention § 5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.2.1.9 does not identify the register; lk-6ac83660-4e1f-4f35-834a-38d2bdd2313e states this as unresolved (art. 5.2.1.2 and art. 5.2.1.8 § 3 named as candidates, not concluded) and quotes § 5 (without prejudice to other fire rules).",
+          "resolutionEvidence": [
+            "p-a60b7afd97798665a4aeacf0",
+            "p-d528e190d755558ad425ff30",
+            "p-7b395f0fd83c866e1c5777d0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f1] One record holds three rules with different triggers, exceptions and timing: the § 1 ban on setting fire to waste outside licensed incinerators; the § 2 fire and explosion measures that apply only to storage of flammable or explosive waste; and the § 4 fire-fighting measures (yearly check with register entry, detection, posted instructions) that do not apply where only non-combustible waste is processed or the permit provides otherwise. The § 4 detection and instructions duties are listed under 'conditions' and the yearly check under 'timing', so the structure no longer shows which exception belongs to which duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into (a) art. 5.2.1.9 § 1 prohibition; (b) art. 5.2.1.9 § 2 measures for storage of flammable or explosive waste; (c) art. 5.2.1.9 § 4 fire-fighting measures with its own exception and the yearly check; keep art. 5.2.1.1 § 1 scope and § 2 ('onverminderd' the Materials Decree) as shared context, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as the split above: three successors, each with its own exceptions and timing; art. 5.2.1.1 §§ 1, 2 and 6 kept as shared scope with SPLIT_FROM edges.",
+          "resolutionEvidence": [
+            "p-b2b00fb8b70354ba5fb7bd6f",
+            "p-b6ae9bc4729b2375707e2c79",
+            "p-a60b7afd97798665a4aeacf0",
+            "p-d57f2bcad2753e59ab08f457"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f2] Chapter 5.2 applies to all rubric 2 installations (art. 5.2.1.1 § 1), which include waste storage and not only 'waste-processing' installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Describe the actor as the operator of an installation classified under rubric 2.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed: art. 5.2.1.1 § 1 covers every rubric 2 installation. The successors describe the actor as the operator of an installation classified under rubric 2.",
+          "resolutionEvidence": ["p-577faf214a349a9bf2fde6ea"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2b00fb8b70354ba5fb7bd6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ae9bc4729b2375707e2c79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a60b7afd97798665a4aeacf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d528e190d755558ad425ff30",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-0f5ab526-ebf3-42d9-96f9-44c3589df818",
+        "lk-fb1e71d5-7358-4e5d-b203-776d1cec766f",
+        "lk-6ac83660-4e1f-4f35-834a-38d2bdd2313e"
+      ],
+      "unreadSources": ["Regulation (EU) 1357/2014 (Annex III to Directive 2008/98/EC)"],
+      "notes": "Split into three successors (§§ 1, 2, 4 of art. 5.2.1.9). The original is SPLIT with a correcting limitation; its formal Fable review no longer binds and was set to null."
+    },
+    {
+      "propositionId": "lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad",
+      "inputSha256": "7f735ec66e970ace43f5d9bb26237574bb92328455cbc470a359f4f4b04a552a",
+      "outputSha256": "569ad8077fa3a6cd58ef37200620e67bf5bd4e71756c8b13f2953fe87ed1872c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f1] The record joins three rules from two instruments: the VLAREM II art. 6.11.1 ban on open-air burning; the Materials Decree art. 46 § 1, 1° environmental levy (a tax consequence, with the person who burns the waste as liable party, which can be amended separately); and the Materials Decree art. 12 § 1 ban on abandoning or mismanaging waste. They differ in actor, trigger, consequence and legal basis. The levy sits in the quantities of a prohibition record. Art. 12 § 1 appears as a 'condition', but it is a separate prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e12", "e13"],
+          "proposedCorrection": "Keep this record for VLAREM II art. 6.11.1 (ban and its nine exceptions only). Move the art. 46 § 1, 1° levy into its own record, with the liable person from the art. 46 § 1 second-to-last paragraph. Leave the art. 12 § 1 ban to its own record, linked by reference. Link the successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: Materials Decree art. 46 § 1, 1° is a separate tax consequence with its own liable person. This record now states only VLAREM II art. 6.11.1 (ban and nine exceptions); the levy moved to lk-c8a4f1fe-98f0-42d2-b351-6f611eae8f1b, which also adds the x 1.5 multiplier from 1 July 2015 (art. 46 § 6) and the yearly indexation (§ 5) that the old quantity omitted. The art. 12 § 1 condition was removed; that ban is lk-1dd0b4f8. Kept ACTIVE rather than split because the remaining content is the art. 6.11.1 rule itself.",
+          "resolutionEvidence": [
+            "p-5c55f993247e4c3872de6dee",
+            "p-2871af2cc932cda388f86c84",
+            "p-9f38f8f1cd0d22907f35b582",
+            "p-2af44d057ebd9712a89bf0ce",
+            "p-c1c48b9c9c4e7c582f2c6b85"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f2] The statement that the ban binds anyone and is not limited to classified installations rests on art. 6.1.0.1 (the Part 6 conditions are of general application unless provided otherwise), which is not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 6.1.0.1 (version from 2017-02-23) as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 6.1.0.1 (version from 23 February 2017) quoted as e14 and cited for the actor.",
+          "resolutionEvidence": ["p-9976044fa3d49ebaa757daec"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f1] Combines the VLAREM II art. 6.11.1 open-air burning ban (actor: anyone) with a different instrument's financial rule, Materials Decree art. 46 § 1, 1° (environmental levy of 150 euro per tonne x K, minimum 250 euro, owed by the person who burns the waste, which is triggered by burning waste not covered by a permit whether in the open air or not), and with the general Materials Decree art. 12 § 1 ban. Each is independently amendable, has a different trigger and a different consequence, and the levy amount belongs in its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e12", "e13"],
+          "proposedCorrection": "Keep this record for VLAREM II art. 6.11.1 only (ban plus its nine exceptions); move the levy of Materials Decree art. 46 § 1, 1° (with the 'heffingsplichtige' sentence of the same paragraph) to its own record, and cite art. 12 § 1 only as a related reference or in its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as above: levy moved to lk-c8a4f1fe-98f0-42d2-b351-6f611eae8f1b with the 'heffingsplichtige' sentence; art. 12 § 1 cited only as a related record (lk-1dd0b4f8).",
+          "resolutionEvidence": [
+            "p-2871af2cc932cda388f86c84",
+            "p-9f38f8f1cd0d22907f35b582",
+            "p-3302813bbd68667fa051c72e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f2] 'none of which covers waste from construction or demolition' is the author's reading of the exceptions (labelled as a reading only in the limitations) but is stated in the title as part of the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Mark the statement as a reading in the title, or move it to the negative scenario.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The reading that no exception covers construction or demolition waste was removed from the title; it stays labelled as a reading in the limitations.",
+          "resolutionEvidence": ["p-5c55f993247e4c3872de6dee"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2871af2cc932cda388f86c84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f38f8f1cd0d22907f35b582",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af44d057ebd9712a89bf0ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c48b9c9c4e7c582f2c6b85",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": ["lk-c8a4f1fe-98f0-42d2-b351-6f611eae8f1b"],
+      "notes": "Corrected and kept ACTIVE for art. 6.11.1 only; the levy is a new record listed under successorIds for authorship tracking (no lifecycle change). Overlaps lk-caf31c2d (same art. 6.11.1 ban): merge recommended, not done (unassigned). Fable review set to null."
+    },
+    {
+      "propositionId": "lk-8dbdc1a0-bb51-4252-8787-9b54b655f040",
+      "inputSha256": "a14aada5d302f86db225aad5a687dc72ff27cd784f712b470de71b3a10efe960",
+      "outputSha256": "e0d84f75a3eadab9092de9cc5677594912bc2f1e346fbdb6cbc47e5430bdf03c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f1] The record joins at least six separately amendable rules with different triggers:\n- division into zones per gas group (art. 5.17.3.2.3 §§ 1-2);\n- a reserved, marked place for empty containers (§ 3);\n- zone marking (§ 4, first sentence);\n- a fence or cage where the public has free access (§ 4, second sentence, triggered by public access);\n- a ban on decanting (§ 5, a prohibition);\n- the annex 5.17.1 table B separation distances and the screen reduction (art. 5.17.3.2.4).\nOn top of these come the rubric 17.1.2.1 classification thresholds from annex 1. The table B distances apply to every store, not only to mixed-group stores, so they are not conditions of the zoning duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6", "e7", "e8", "e9", "e11", "e13", "e18"],
+          "proposedCorrection": "Split into: (a) zoning per group with its zero-distance exception, empty containers and zone marking (art. 5.17.3.2.3 §§ 1-4, first sentence); (b) fence or cage for stores with free public access (§ 4, second sentence); (c) decanting ban (§ 5); (d) separation distances per annex 5.17.1 table B with the screen reduction (art. 5.17.3.2.4 and art. 5.17.3.2.2). Keep the rubric 17.1.2.1 classification as a scope dependency, not a quantity of each successor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against arts. 5.17.3.2.3 and 5.17.3.2.4 (versions from 1 June 2015): split into six successors, one rule each (zones per group with the zero-distance derogation; empty containers; zone marking; fence or cage for public access; decanting ban; separation distances with table B and the screen rule): lk-14afeed7-d53a-4ab0-ad73-c3e34a8c59d3, lk-115fdea8-f702-435a-9dbb-8ed4b5a84d6a, lk-d84c0e77-d96e-4995-ab89-2a0760cfcbbc, lk-55534ae7-b580-4699-9eee-cdc696f70be2, lk-bd148a59-5caa-481e-80c1-1424462789f5, lk-6caba8a8-2ada-4afc-b61c-f8724ccacaae. The rubric 17.1.2.1 classification is kept as a scope condition, and the class rows only as context in the distance record.",
+          "resolutionEvidence": [
+            "p-a0607c44cfb492fa8d2966c4",
+            "p-d1c3a53cf2b33ec7312251a9",
+            "p-8a03fb132ad38e2ea968c673",
+            "p-8fe9356377841d6e67e8801d",
+            "p-60ef837594079c0fe21bc77b",
+            "p-2631623fb3c5a7b09c7133a0",
+            "p-85fb285e0fb4d786b5312277"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/quantities/3",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f2] Rubric 17.1.2.1 excludes stores covered by rubric 48 ('met uitzondering van de opslagplaatsen, vermeld in rubriek 48'). The classification quantity omits this exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add the rubric 48 exclusion to the classification statement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: rubric 17.1.2.1 reads 'met uitzondering van de opslagplaatsen, vermeld in rubriek 48'; every successor quotes this and states the exclusion.",
+          "resolutionEvidence": ["p-eebc543041c06a7aaa448dce"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f1] One record covers at least six independently amendable rules with different triggers: zoning per gas group (art. 5.17.3.2.3 §§ 1-2, only where groups are mixed), the place for empty containers (§ 3), marking of zones (§ 4, first sentence), the fence or lockable cage for stores in public-access places (§ 4, second sentence), the decanting ban (§ 5), and the separation distances of art. 5.17.3.2.4 with the annex 5.17.1 table B values, plus the rubric 17.1.2.1 classification thresholds.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6", "e7", "e8", "e9", "e11", "e13", "e18"],
+          "proposedCorrection": "Split into separate records: zoning per group with the zero-distance derogation; empty-container place; zone marking; public-access fence or cage; decanting ban; separation distances (art. 5.17.3.2.4 with table B and the safety-screen rule). Refer to the classification row as shared context or its own record, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed (six successors: lk-14afeed7-d53a-4ab0-ad73-c3e34a8c59d3, lk-115fdea8-f702-435a-9dbb-8ed4b5a84d6a, lk-d84c0e77-d96e-4995-ab89-2a0760cfcbbc, lk-55534ae7-b580-4699-9eee-cdc696f70be2, lk-bd148a59-5caa-481e-80c1-1424462789f5, lk-6caba8a8-2ada-4afc-b61c-f8724ccacaae), with SPLIT_FROM edges.",
+          "resolutionEvidence": [
+            "p-a0607c44cfb492fa8d2966c4",
+            "p-8a03fb132ad38e2ea968c673",
+            "p-8fe9356377841d6e67e8801d",
+            "p-60ef837594079c0fe21bc77b",
+            "p-2631623fb3c5a7b09c7133a0"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f2] The reduction of distances by a safety screen omits the construction requirements of art. 5.17.3.2.2 (masonry of at least 18 cm, concrete of at least 10 cm or equivalent; a tight non-combustible screen is enough for open-air stores up to 10,000 l; height at least 2 m and 0.5 m above the containers).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add the art. 5.17.3.2.2 screen requirements to the separation-distance record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.3.2.2 §§ 1-2 quoted in lk-6caba8a8-2ada-4afc-b61c-f8724ccacaae (masonry 18 cm, concrete 10 cm or equivalent; tight non-combustible screen for open-air stores up to 10,000 l; at least 2 m and 0.5 m above the containers).",
+          "resolutionEvidence": ["p-950dbf47c240ce4bd0e433d0", "p-6e03e56d50c8a497c5ab9568"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0607c44cfb492fa8d2966c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1c3a53cf2b33ec7312251a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a03fb132ad38e2ea968c673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe9356377841d6e67e8801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60ef837594079c0fe21bc77b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2631623fb3c5a7b09c7133a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950dbf47c240ce4bd0e433d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e01938b5fe3a1c359a0a06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-14afeed7-d53a-4ab0-ad73-c3e34a8c59d3",
+        "lk-115fdea8-f702-435a-9dbb-8ed4b5a84d6a",
+        "lk-d84c0e77-d96e-4995-ab89-2a0760cfcbbc",
+        "lk-55534ae7-b580-4699-9eee-cdc696f70be2",
+        "lk-bd148a59-5caa-481e-80c1-1424462789f5",
+        "lk-6caba8a8-2ada-4afc-b61c-f8724ccacaae"
+      ],
+      "notes": "Split into six successors. Subsection 5.17.3.2 has no transitional article (arts. 5.17.3.2.1-11 only); stated as unknown in the successors. Fable review set to null."
+    },
+    {
+      "propositionId": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004",
+      "inputSha256": "a1974aaff1c1e03f5d4b2489d3cb45d85c15cb468cf0b4e49d4a7d37fb860f27",
+      "outputSha256": "80221ce5516a7727ac23e67f08593e061ba493b2f7ae77be60e5668f0626ab85",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f1] The title does not say that use and production are prohibited ('use and production of asbestos-containing materials in rubric 30 establishments'). The exceptions add 'on-site', which the text does not use; the text says 'gekoppeld aan de uitvoering van eigenlijke bouw-, sloop- of wegenwerken, zijnde handelingen die niet in de indelingslijst zijn ingedeeld'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Title: 'VLAREM II art. 5.30.0.8: use and production of asbestos-containing materials are prohibited in rubric 30 establishments'. Replace 'on-site' by 'linked to the actual construction, demolition or road works and not classified'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Title now states the prohibition; 'on-site' replaced by the text's 'linked to the actual construction, demolition or road works, being acts not classified in the classification list'.",
+          "resolutionEvidence": ["p-5ab25b265ec9f7e7ffe9d0f5", "p-ffc6fab444f0ddab28846390"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/unresolvedReferences/0",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-review f1] The regional provision expressly refers to the federal royal decree of 23 October 2001; its consolidated archived version and applicability have not been established.",
+          "missingSource": "Royal decree of 23 October 2001 (numac 2001022848), consolidated archived text",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not archivable in this session; the claim is bounded instead. The record states only the regional wording ('is het gebruik en de productie van asbesthoudende materialen verboden'), keeps the decree as an unresolved DEPENDS_ON reference, and now says that because the ban is stated 'overeenkomstig' that decree, its exceptions, transitional rules or dates may limit it and are unknown. Checked: the archived royal decree of 11 February 2010, art. 28, repeals the decrees of 25 February 1996, 5 October 1998 and 18 June 2003 but not the 2001 decree; this does not establish its force.",
+          "resolutionEvidence": ["e1", "p-5ab25b265ec9f7e7ffe9d0f5"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f1] The expressly referenced federal royal decree of 23 October 2001 has not been verified as a current authentic consolidated instrument; its exceptions and temporal provisions and REACH Annex XVII entry 6 legacy-use conditions cannot be equated or imported into the regional prohibition.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Archive and verify the authentic consolidated federal instrument; preserve the unresolved-reference restriction until resolved.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The unresolved-reference restriction is preserved; a new LR5 limitation states that the decree's exceptions, transitional rules or dates are unknown, none is imported, and the REACH legacy-use rule is not equated with them. Archiving the decree stays a research task.",
+          "resolutionEvidence": ["e1", "e7", "e8", "p-5ab25b265ec9f7e7ffe9d0f5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ab25b265ec9f7e7ffe9d0f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc654b5a70d1805a3779db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc6fab444f0ddab28846390",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "unreadSources": ["Royal decree of 23 October 2001 on asbestos (numac 2001022848)"],
+      "notes": "Title and exclusion wording fixed; the GPT-6.2 findings on the 23 October 2001 decree are BOUNDED, the decree itself remains unarchived."
+    },
+    {
+      "propositionId": "lk-9db3e2db-4232-487c-a2da-6b2cab3605d1",
+      "inputSha256": "7cdec1856ef151cdfd8e67e4474ea70428e2963acaa9c5407c7c211d38d94f2e",
+      "outputSha256": "0cebffff573d73cf10e009568754c327fafa67d07e08a5df45b5c4c96ef24d4b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f1] The record joins three articles and at least eight separately amendable rules with different actors and triggers:\n- a fence and access ban with a size-based exemption (art. 5.17.3.3.13);\n- zone bans on smoking, ignition sources and combustibles, with pictograms; the bans bind anyone entering the zone (art. 5.17.3.3.14 § 1);\n- a ban on sewer pits in the zone (§ 2);\n- earthing of group 1 tanks, and bonding and chocking of tankers during transfer (§ 3);\n- written emergency instructions (§ 4);\n- extinguishers, only during filling up to 3,000 l (§ 5);\n- maintenance and immediate repair of defects (art. 5.17.3.3.15).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e7", "e8", "e11", "e18", "e13"],
+          "proposedCorrection": "Split into successors: (a) the art. 5.17.3.3.13 fence and access ban with its exemption; (b) the art. 5.17.3.3.14 § 1 zone bans and pictograms, keeping the open question on zone size for LPG; (c) the § 2 sewer ban; (d) the § 3 earthing and tanker bonding; (e) the § 4 written instructions; (f) the § 5 extinguishers with the 3,000 l exception; (g) the art. 5.17.3.3.15 maintenance. Link them as successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against arts. 5.17.3.3.13 to 5.17.3.3.15 (versions from 1 June 2015): split into seven successors, one rule each: lk-77a529d9-4580-44d6-9054-7d75ae9c4e42, lk-a63b3653-cb2f-4e85-bcc5-c66b33cdef5e, lk-171c35bc-d259-4768-9ab6-cbfb85fa18f3, lk-6b007188-6ce2-4d1d-b9a2-4c166cb21799, lk-75a66a9e-7bd7-48a0-a376-84c33ff80c45, lk-d1f493e5-0aaf-4b25-9134-76d28eb18fdd, lk-f8d4651c-3bde-4f76-86be-65732615cda5. The LPG zone question Q-1b9e957f is carried into the zone and sewer records.",
+          "resolutionEvidence": [
+            "p-8fedee67080b277e8e2714c6",
+            "p-753a0f5c3cc660c4dd19e5b3",
+            "p-ba93d4597bab6d768083e3e6",
+            "p-71b1f284221cf267c07fe95b",
+            "p-4b671189b84fb4b9eaceb3b7",
+            "p-61351d6b9c648ebaafc56c29",
+            "p-6d0405dc37baf452d0f5039f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f2] The subsection scope article 5.17.3.3.1 § 1 is not cited. Subsection 5.17.3.3 applies to all rubric 17.1.2.2 stores of dangerous gases in fixed tanks, 'without prejudice to' the royal decree of 21 October 1968. Arts. 5.17.3.3.14 and 5.17.3.3.15 are not limited to LPG: § 1 covers group 1 and 2 gases, and art. 5.17.3.3.15 covers all fixed tanks. Only art. 5.17.3.3.13 is LPG-specific. The title and actor narrow the scope to propane and butane. Art. 5.17.3.3.1 § 2 (stores existing on 1 May 1999) together with art. 5.17.3.3.17 keeps arts. 5.17.3.3.13 to 5.17.3.3.15 applicable to existing stores. This should be stated so that it is not read as an exemption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Cite art. 5.17.3.3.1 §§ 1-2 and art. 5.17.3.3.17. In the successors for arts. 5.17.3.3.14 and 5.17.3.3.15, state the actor as the operator of any rubric 17.1.2.2 fixed gas tank (group 1 or 2 for § 1, group 1 for § 3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.3.3.1 § 1 covers all rubric 17.1.2.2 fixed tanks, without prejudice to the 1968 decree; § 2 with art. 5.17.3.3.17 keeps arts. 5.17.3.3.13-15 applicable to stores existing on 1 May 1999. All successors quote these; only the art. 5.17.3.3.13 successor is limited to LPG, the others state group limits (§ 1 groups 1 or 2, § 3 group 1).",
+          "resolutionEvidence": [
+            "p-aebfeaa35e2e35ad48ad398b",
+            "p-bb132bcccdcf5aa0f9698a4a",
+            "p-5aaf83faa9b0096411424869"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f1] Three articles and about ten independently amendable duties with different triggers and actors are merged: the LPG fence and access ban with its size-based exemption (art. 5.17.3.3.13); the prohibitions inside the zone (§ 1, also binding on anyone entering); the sewer ban (§ 2); earthing and tanker bonding (§ 3, group 1 only); written emergency instructions (§ 4); extinguishers with the 3,000 l filling-only exception (§ 5); and maintenance (art. 5.17.3.3.15).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e7", "e8", "e11", "e18", "e12", "e13"],
+          "proposedCorrection": "Split at least into: art. 5.17.3.3.13 (fence and access ban with exemption); art. 5.17.3.3.14 § 1 (zone prohibitions and pictograms); § 2 (sewers); § 3 (earthing and bonding); § 4 (instructions); § 5 (extinguishers with the 3,000 l exception); art. 5.17.3.3.15 (maintenance), with successor edges and the LPG zone conflict (Q-1b9e957f) carried into the zone record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into seven successors with SPLIT_FROM edges: lk-77a529d9-4580-44d6-9054-7d75ae9c4e42, lk-a63b3653-cb2f-4e85-bcc5-c66b33cdef5e, lk-171c35bc-d259-4768-9ab6-cbfb85fa18f3, lk-6b007188-6ce2-4d1d-b9a2-4c166cb21799, lk-75a66a9e-7bd7-48a0-a376-84c33ff80c45, lk-d1f493e5-0aaf-4b25-9134-76d28eb18fdd, lk-f8d4651c-3bde-4f76-86be-65732615cda5.",
+          "resolutionEvidence": [
+            "p-8fedee67080b277e8e2714c6",
+            "p-753a0f5c3cc660c4dd19e5b3",
+            "p-ba93d4597bab6d768083e3e6",
+            "p-71b1f284221cf267c07fe95b",
+            "p-4b671189b84fb4b9eaceb3b7",
+            "p-61351d6b9c648ebaafc56c29",
+            "p-6d0405dc37baf452d0f5039f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f2] The title and actor present all duties as rules for LPG tanks. Only art. 5.17.3.3.13 is limited to liquefied commercial propane and butane; arts. 5.17.3.3.14 and 5.17.3.3.15 apply to every store of dangerous gases in fixed tanks under subsection 5.17.3.3 (rubric 17.1.2.2, art. 5.17.3.3.1 § 1), with § 1 limited to group 1 or 2 gases and § 3 to group 1 gases, so the record misstates the scope of most of the duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e8", "e13"],
+          "proposedCorrection": "In the split records, state the scope of each article: art. 5.17.3.3.13 for LPG fixed unrefrigerated tanks; arts. 5.17.3.3.14 and 5.17.3.3.15 for all rubric 17.1.2.2 fixed tanks, with the group limits of § 1 and § 3.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed; the successors state the scope per article (art. 5.17.3.3.13 LPG fixed unrefrigerated tanks; arts. 5.17.3.3.14-15 all rubric 17.1.2.2 fixed tanks with the § 1 and § 3 group limits). The original carries a correcting limitation.",
+          "resolutionEvidence": [
+            "p-aebfeaa35e2e35ad48ad398b",
+            "p-753a0f5c3cc660c4dd19e5b3",
+            "p-71b1f284221cf267c07fe95b",
+            "p-6d0405dc37baf452d0f5039f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fedee67080b277e8e2714c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-753a0f5c3cc660c4dd19e5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba93d4597bab6d768083e3e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71b1f284221cf267c07fe95b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b671189b84fb4b9eaceb3b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61351d6b9c648ebaafc56c29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-77a529d9-4580-44d6-9054-7d75ae9c4e42",
+        "lk-a63b3653-cb2f-4e85-bcc5-c66b33cdef5e",
+        "lk-171c35bc-d259-4768-9ab6-cbfb85fa18f3",
+        "lk-6b007188-6ce2-4d1d-b9a2-4c166cb21799",
+        "lk-75a66a9e-7bd7-48a0-a376-84c33ff80c45",
+        "lk-d1f493e5-0aaf-4b25-9134-76d28eb18fdd",
+        "lk-f8d4651c-3bde-4f76-86be-65732615cda5"
+      ],
+      "notes": "Split into seven successors; scope corrected (only art. 5.17.3.3.13 is LPG-only). Existing stores remain bound via art. 5.17.3.3.17. Fable review set to null."
+    },
+    {
+      "propositionId": "lk-aec4f73e-f35d-4156-94b4-cc11f86743fa",
+      "inputSha256": "dfcfec86deceea73fd88d805b800b2517151b0eb2d8449102042868a848b2081",
+      "outputSha256": "1791e0e2b5ce9cc6d013c95566cde9f0b7e855009a3305b2d03231f472580c6a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f1] The record joins provisions from two separately scoped regimes, section 5.6.1 (rubric 6.4, art. 5.6.1.1.1) and section 5.17.4 (rubric 17, art. 5.17.4.1.1), and two separate consequences: the 50 cm cover, which applies only to tanks buried directly in the ground (5.6.1.2.4 § 5, 5.17.4.2.4 § 5), and the ban on traffic and loads, which applies to directly buried tanks and to tanks in a pit (5.6.1.2.5 § 7, 5.17.4.2.5 § 8). The texts also differ: section 5.6.1 says 'voertuigen' (any vehicle), section 5.17.4 says 'motorvoertuigen' (motor vehicles). The record uses 'vehicles' for both and so overstates the rubric 17 rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split per regime, as the parallel marking records do: (a) rubric 6.4 underground tanks, with the 50 cm cover for directly buried tanks and the ban on any vehicle or load above the tanks or pit; (b) rubric 17 underground tanks, with the 50 cm cover and the ban on motor vehicles or loads. Within each, keep cover and traffic as separate statements whose tank-type condition is explicit.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: section 5.6.1 says 'voertuigen', section 5.17.4 'motorvoertuigen'; the cover applies only to directly buried tanks. Split per regime and per duty: lk-f0bab40c-1cd2-46bd-b96a-27de47702343 (rubric 6.4 cover), lk-dcb5f8c8-1716-418f-b6a8-b853e2b5feb7 (rubric 6.4 vehicles and loads), lk-57c2dea0-9b94-479c-b9d7-76c8df163f2f (rubric 17 cover), lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93 (rubric 17 motor vehicles and loads); the buried/pit placement kept in one traffic record per regime with a recorded justified non-split.",
+          "resolutionEvidence": [
+            "p-3f8e12cc0872ee0ce846c621",
+            "p-04422146e65b6097f298c58c",
+            "p-c5fd880d4397da222221ded9",
+            "p-3c832ac7891231cca154d487"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-a f2] The existing-tank exemption is mentioned only as a limitation (arts. 5.6.1.2.11 § 2 and 5.17.4.2.11 § 3: distance and prohibition rules and construction and installation rules do not apply). The parallel exemption for tanks first classified from 1 June 2015 (arts. 5.6.1.2.12 and 5.17.4.2.12) is omitted. For an old buried depot tank this decides whether the rule applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Make both transitional exemptions structured exceptions. State that the cover rule is a construction or installation rule and that the traffic ban is probably a 'verbodsregel'; mark this as a reading.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both transitional exemptions are now structured exceptions in each successor (arts. 5.6.1.2.11 § 2 and 5.6.1.2.12 § 1; arts. 5.17.4.2.11 § 3 and 5.17.4.2.12 § 1), with the transport exclusion and the replacement rule. The cover is read as an installation-method rule (reading, stated as such); whether the traffic measures are reached is left unknown rather than called a prohibition rule.",
+          "resolutionEvidence": [
+            "p-27cbe38b26c94a6b48b436d4",
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-477abe92d5c5e8c01d510586",
+            "p-80a4ef91bec1c10aedb66767"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-4a7d-b f1] Joins two distinct duties (cover of at least 50 cm, which applies only to tanks buried directly in the ground, arts. 5.6.1.2.4 § 5 and 5.17.4.2.4 § 5; and the traffic and load restriction, which applies to buried tanks and to tanks in a pit, arts. 5.6.1.2.5 § 7 and 5.17.4.2.5 § 8) from two regimes (rubric 6.4 flammable liquids and rubric 17 dangerous liquids), in four independently amendable paragraphs. The merge also hides a wording difference: chapter 5.6 restricts 'voertuigen' (any vehicles), section 5.17.4 only 'motorvoertuigen' (motor vehicles), but the record says 'vehicles' for both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into the 50 cm cover duty and the traffic/load restriction, each per regime (or per regime with a recorded justified non-split for the buried and pit placements), and keep 'vehicles' for chapter 5.6 and 'motor vehicles' for section 5.17.4.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors as proposed (cover and traffic, each per regime), keeping 'voertuigen' for section 5.6.1 and 'motorvoertuigen' for section 5.17.4: lk-f0bab40c-1cd2-46bd-b96a-27de47702343, lk-dcb5f8c8-1716-418f-b6a8-b853e2b5feb7, lk-57c2dea0-9b94-479c-b9d7-76c8df163f2f, lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93.",
+          "resolutionEvidence": [
+            "p-3f8e12cc0872ee0ce846c621",
+            "p-04422146e65b6097f298c58c",
+            "p-c5fd880d4397da222221ded9",
+            "p-3c832ac7891231cca154d487"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04422146e65b6097f298c58c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c832ac7891231cca154d487",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-f0bab40c-1cd2-46bd-b96a-27de47702343",
+        "lk-dcb5f8c8-1716-418f-b6a8-b853e2b5feb7",
+        "lk-57c2dea0-9b94-479c-b9d7-76c8df163f2f",
+        "lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93"
+      ],
+      "notes": "Split into four successors (cover and traffic per regime); transitional exemptions, transport exclusion and replacement rule added. Opus review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 81
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

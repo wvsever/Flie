@@ -1,0 +1,617 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b2c1086b3a248510ef289286",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-b2c1-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c6044fd28b0e668e020e26e9e3969b6067f3ee46",
+  "startedAt": "2026-12-15T22:44:19Z",
+  "completedAt": "2026-12-15T22:47:59Z",
+  "assigned": [
+    "lk-12408587-962e-4ca1-8bf1-39f9f5f39d2d",
+    "lk-16cc5f78-7f0c-44c9-87e2-77f391f39c91",
+    "lk-1b318abc-476d-4c28-a902-0282c603ec68",
+    "lk-1bb038fa-e822-4352-a57b-f2bc7427ebd2",
+    "lk-3efbdb56-5f90-4baa-ac2f-b08ae1b688ae",
+    "lk-6ff7b6b8-2504-448e-ace4-a48263d69851",
+    "lk-8e38aa24-6c90-4263-b3a7-ee04442d472b",
+    "lk-a5d9e936-896b-4368-b21a-0b9ddb38a598",
+    "lk-b274a4e3-922b-4d48-bdec-4021ce266825",
+    "lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12408587-962e-4ca1-8bf1-39f9f5f39d2d",
+      "inputSha256": "8cf8c21ccbc261086ac50912cba7ce2f968fc5469c682fe446f284c87ebca1a6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles at least four independently amendable rules with different actors: art. 6.1.5.3 opens with 'Een systeem voor de aflevering van digitale identificatieformulieren moet voldoen aan de volgende voorwaarden', so 1° (advanced/qualified signature by collector or producer), 1°/1 (simple signature plus reliability data by the recipient) and 2° (terms of use) are approval conditions for the OVAM-approved system and its manager, 6° is a five-year retention duty of 'de betrokken bedrijven', art. 6.1.5.4 is an inspection-access duty of the system, and art. 6.1.5.5 freezes transport data before departure. The actor field (collector or producer 'and the system it uses') and the single action (signs and keeps) do not fit the recipient's signature, the terms-of-use condition or the inspector-display duty, which are listed as 'conditions' of the collector's obligation although they are not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into separate records: (a) system-approval signature requirements of art. 6.1.5.3 1° and 1°/1 (actor: system manager; signer roles as content); (b) five-year retention of form data and change logs by the companies concerned, art. 6.1.5.3 6°; (c) transport data completed before departure and frozen, art. 6.1.5.5; (d) inspection display and access duties of art. 6.1.5.4. Keep the terms-of-use condition (2°) with (a) or drop it.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.1.5.3 6°, third sentence, adds that if the last five years of form data are copied to another system they must be visualised in the same way as art. 6.1.5.4 requires, including the change log from the start of transport. The Flie limitation about storing copies should mention this, so a stored PDF is not presented as satisfying the five-year retention duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the Flie limitation: a copy kept in Flie is a convenience copy; it meets art. 6.1.5.3 6° only if it reproduces the form and its full change log as art. 6.1.5.4 requires, which Flie does not claim.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e787f5859422be3ef7b571da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1b768d2d9b8d8524ed4193f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be18b6b93f65bc655e5cda3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-117d7c1ce9742aab6f469d74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8232dc4efda64077fc58d1a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8cf8c21ccbc261086ac50912cba7ce2f968fc5469c682fe446f284c87ebca1a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that removes its own waste as a producer making its own arrangements signs digital identification forms and must keep the form data for five years.",
+        "blind": true
+      },
+      "notes": "Text and versions match the archived Codex (6.1.5.3 from 2024-07-01, 6.1.5.4 from 2024-04-08, 6.1.5.5 from 2021-08-27, no future versions archived). Blocking point is atomicity and actor framing."
+    },
+    {
+      "propositionId": "lk-16cc5f78-7f0c-44c9-87e2-77f391f39c91",
+      "inputSha256": "fb4e98c1c89e5253099126d262ccfa6870c155e146f58549660b1aa33e2e347e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa5c483ecd49fc768f797713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be8bca91ed8e8c64858a9c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e1a3efaa1d73af59f0fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb4e98c1c89e5253099126d262ccfa6870c155e146f58549660b1aa33e2e347e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mixed construction and demolition waste from contractors' sites is the subject of the composition limits applied by collectors and sorting installations.",
+        "blind": true
+      },
+      "notes": "All 18 items a) to r) checked against version 1499387 (2024-07-01 to 2026-12-31); the archived future version 1499392 from 2027-01-01 adds s) and t) exactly as the limitation says. Reading of p) (60 mm applying to both asphalt rubble and foundation material) is plausible but ambiguous in the source."
+    },
+    {
+      "propositionId": "lk-1b318abc-476d-4c28-a902-0282c603ec68",
+      "inputSha256": "b561c8c6bca45c726dc551691c6fe1a6ad2064c7922d5005020c8ff2421e4af8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The tender/contract-document rule of § 3 and the expert qualifications of § 5 are distinct requirements (actor of the tender documents; the demolition expert) attached as conditions of the applicant's plan duty. Acceptable as context, but they could be separate records if Flie relies on them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Optionally split § 3 (plan in permit file and tender/contract documents) and § 5 (expert qualifications) into their own records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4.3.3/1 § 2 (version from 2024-07-01) makes the contractor draw up a waste management and demolition plan, available before the start of works, for works within the scope of art. 4.3.3 § 1. That is the contractor-side duty most relevant to Flie and is not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation pointing to art. 4.3.3/1 § 2 (contractor's afvalbeheer- en sloopplan) as a separate, related duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e2de0c4f4ada9c52ea3ef6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a835f8c9af82e0e3fa81124b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bffe2a427e8157e565a5fa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f05327b10511bba4ea2bff7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d118c3cc1dd61af6247c608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d4c26f09ff5cb027b787cfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ffe088b0dabe9653ee292c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure for the demolition follow-up plan (standaardprocedure, art. 4.3.3 § 2) — not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b561c8c6bca45c726dc551691c6fe1a6ad2064c7922d5005020c8ff2421e4af8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition, renovation and dismantling contractors work under the approved demolition follow-up plan for permitted works above the thresholds.",
+        "blind": true
+      },
+      "notes": "Thresholds, single-family exclusion, infrastructure 250 m3 limit and expert qualifications match version 1512908 (from 2024-07-01; no future version archived). The ministerial standard procedure is not archived."
+    },
+    {
+      "propositionId": "lk-1bb038fa-e822-4352-a57b-f2bc7427ebd2",
+      "inputSha256": "956dea872f1ba2c31f6df732474f22c45ed635fd42237d7aca9be147c16999e5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title links the zero-tolerance refusal to the full check after emptying at the permitted installation ('emptied and fully checked; hazardous waste ... found at the visual check mean compulsory refusal'). In the source the refusal duty of art. 5.2.16.3 § 2 follows the surface visual check of art. 5.2.16.3 § 1, made by the collector or its carrier at pickup before loading, or by the processor that accepts directly from the producer when the container is presented and before tipping, and only 'wanneer dit in veilige omstandigheden kan gebeuren'. The full-content check after emptying under art. 5.2.16.4 § 1 leads only to a non-conformity under art. 5.2.16.4 § 2 for findings not already recorded, not to a refusal duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "State that the zero-tolerance refusal and the refuse-or-post-sort choice apply at the surface check of art. 5.2.16.3 § 1 (pickup before loading, or presentation before tipping), and that the full check after emptying under art. 5.2.16.4 leads to a non-conformity under § 2 of that article. Cite p-9461182c19a8252caa10c25d and p-211840fc8b4d2e62b25fccee.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 5.2.16.4 § 1 (installation operator: empty the container and bags, full visual check) and art. 5.2.16.3 §§ 2-3 (collector, carrier or processor at the surface check: refusal or non-conformity and post-sorting) have different actors, triggers and consequences, and are combined under one action that cites only e3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. 5.2.16.4: every mixed container goes to a permitted installation, is emptied with opaque bags and big bags, fully checked, with a non-conformity for new findings; (b) art. 5.2.16.3 § 2: zero-tolerance refusal and notice to the producer; (c) art. 5.2.16.3 § 3: non-conformity and refuse-or-post-sort for other wrongly mixed waste, packaging and household contents. Keep the art. 5.2.16.1 scope exclusions with each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.2.16.1, third paragraph, also excludes construction and demolition waste that under other legislation or on the order of the police or competent authorities must be managed otherwise (collection, dealing, brokerage and processing). Only the private-person exclusion is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the second scope exclusion of art. 5.2.16.1, quoted from p-02cf5a0514e5295d6c906d16.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c1c486ba3a9fb5abf462881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02cf5a0514e5295d6c906d16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9461182c19a8252caa10c25d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faf06847c0103cc268b69249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0f7c0e664c29f10f9305d17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-211840fc8b4d2e62b25fccee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b440d07304bad0abd01c46d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "956dea872f1ba2c31f6df732474f22c45ed635fd42237d7aca9be147c16999e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors are the producers whose mixed construction and demolition containers are checked, refused or flagged as non-conforming.",
+        "blind": true
+      },
+      "notes": "Versions 1499370, 1499372 and 1499378 (all from 2024-07-01, no future versions archived) checked. Quotes are accurate; the defect is the linkage of refusal to the wrong check and the compound structure."
+    },
+    {
+      "propositionId": "lk-3efbdb56-5f90-4baa-ac2f-b08ae1b688ae",
+      "inputSha256": "d7cfa2aa87ce19a6f814455d8ad7ee83014d0ff383ba0f58b8ade3fde51d0a3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the underlying duty in the Materials Decree was not read, but it is archived: Materials Decree art. 33/9 § 1 (version from 2024-07-20) sets the owner's duty to hold an asbestos inventory certificate by 31 December 2031 and empowers the Government to exclude categories, which is the basis of this exemption. VLAREMA art. 5.4.1, 11° also leaves the delimitation and summation of ground surfaces to the inspection protocol.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'were not read here' with a reference to Materials Decree art. 33/9 § 1 and note that art. 5.4.1, 11° delegates the rules for delimiting and summing ground surfaces to the inspection protocol, which is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fc46c872120638ce464ec78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7e51d92849ecc4672494e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f3f89a97f947f4bf6a02ee6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["OVAM inspection protocol asbestos inventory (art. 5.4.1) — not archived"],
+      "attestation": {
+        "propositionSha256": "d7cfa2aa87ce19a6f814455d8ad7ee83014d0ff383ba0f58b8ade3fde51d0a3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation and demolition contractors work on owners' constructions for which an asbestos inventory certificate may or may not be required.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.4.2 (version 1499414 from 2024-04-08, no future version archived) matches, including the derogation in the second paragraph."
+    },
+    {
+      "propositionId": "lk-6ff7b6b8-2504-448e-ace4-a48263d69851",
+      "inputSha256": "bf27e3f4f8ba3469b8775c1d713534b88575845d1555187e7c213b40d8951bd7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states as a general rule that an asbestos inventory is drawn up by a personally certified expert working for a process-certified company. VLAREMA art. 5.4.11 (version from 2024-04-08, context passage p-b6afa4bd3bca577e25da6973), based on Materials Decree art. 33/10 § 3, last paragraph, lets an internal prevention adviser or internal environmental coordinator with a personal certificate, employed by the owner or operator whose employer is registered with a certification body, draw up the inventory for the part of the employer's construction where it employs workers. That route is outside the process-certified-company rule, and the record omits it. It matters for a construction company inventorying its own premises.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. 5.4.11 derogation as an exception to the rule of art. 5.4.10, third paragraph, or narrow the title to the independence prohibition and the practice condition, with art. 5.4.11 recorded as the exception.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "OVAM's duty to publish registers of certificates is a separate actor and rule, not a condition of the experts' prohibition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Move the OVAM register sentence to limitations or a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef92222e81c66dde8a3cb40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbce54e3799565cab9483f55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial certification regulation asbestos (certificatiereglement) — not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "bf27e3f4f8ba3469b8775c1d713534b88575845d1555187e7c213b40d8951bd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies commission asbestos inventories and carry out removal or encapsulation works, which is the relationship to which the expert-independence prohibition refers.",
+        "blind": true
+      },
+      "notes": "Arts. 5.4.10 and 5.4.12 (versions from 2024-04-08) quoted accurately. The certification regulation listing presumed incompatibilities is not archived and is correctly marked unknown."
+    },
+    {
+      "propositionId": "lk-8e38aa24-6c90-4263-b3a7-ee04442d472b",
+      "inputSha256": "dd70fd6dc5f08e4556ff1845c84286ef26e407f8036c437e144ee571694752f9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record combines the minimum content of the non-hazardous form (§ 2), completion before transport and signature by the producer or collector (§ 2, last paragraph), the use of the form as a delivery receipt (§ 4), the producer's duty to keep its copy for five years (§ 5) and the processor's duties to date and sign on receipt, receive a copy within 24 hours and keep it for five years (§ 6). These have different actors (producer or collector, producer, processor), triggers (before departure, on receipt) and independently amendable consequences; the actor field lists three roles.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into: (a) content and completion and signature of the non-hazardous form before transport (§ 2), with the quantity-at-destination rule; (b) producer receives and keeps a copy for at least five years (§ 5); (c) processor dates and signs on receipt and keeps the copy for five years (§ 6). Keep § 4 as context or a short separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2837848adf8dbb038d22fc76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f18f3eb38ae45e394bd261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e772339e680deb170671f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dd70fd6dc5f08e4556ff1845c84286ef26e407f8036c437e144ee571694752f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor producing non-hazardous construction waste is the producer that receives and keeps the form copy, and may itself complete and sign the form when it makes its own arrangements.",
+        "blind": true
+      },
+      "notes": "All quotes match version 1546449 (from 2026-07-23, amended by the decree of 5 June 2026 only in § 3). No defect in content found; blocking point is atomicity."
+    },
+    {
+      "propositionId": "lk-a5d9e936-896b-4368-b21a-0b9ddb38a598",
+      "inputSha256": "d6738f5c65451dc488adbe70d52688eafe58c24ade3ed9b93ad9fe015e1993be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-98fb1e50655a7731af0e6681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a383daa339fd38230e5c47cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a89774aaa345979d3f1d4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dcd4af29147fd4b1b79e701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06d601493534045c28c2f4be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20cea85a73c047bfd26f8e75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f54fceb7d24861307d2d9d17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6738f5c65451dc488adbe70d52688eafe58c24ade3ed9b93ad9fe015e1993be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and demolition waste, asbestos-containing waste and other listed streams arise on construction sites.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.2 version 1431627 (from 2021-08-27, sole archived version) and Materials Decree art. 22 (version 1185461) match the quotes; the record correctly states that the designation sets no duty itself."
+    },
+    {
+      "propositionId": "lk-b274a4e3-922b-4d48-bdec-4021ce266825",
+      "inputSha256": "0e4487619d2f07282e567ec675723e78be06d8b8827b8fa8b1b6c69038d53ddb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f05327b10511bba4ea2bff7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d118c3cc1dd61af6247c608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d4c26f09ff5cb027b787cfa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0e4487619d2f07282e567ec675723e78be06d8b8827b8fa8b1b6c69038d53ddb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The demolition, dismantling or renovation contractor is the named actor.",
+        "blind": true
+      },
+      "notes": "Art. 4.3.3 § 4 (version 1512908 from 2024-07-01) checked; receipts list, on-request documents and certificate hand-over before handover match. Undefined 'oplevering' is correctly flagged."
+    },
+    {
+      "propositionId": "lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0",
+      "inputSha256": "047c3e52e2eeaffeaa2dcec185d28063743e2b80258bdf9c1f68ecdf26fa3053",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0db66d94db509360bfcab6aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34cef835fc8f57119ac4066a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d71eaf0e6fc2536612fa8da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82269a31f96e0840b7a98f19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1406dde12a32d3cbca01427",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e2de0c4f4ada9c52ea3ef6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a835f8c9af82e0e3fa81124b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "047c3e52e2eeaffeaa2dcec185d28063743e2b80258bdf9c1f68ecdf26fa3053",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The waste producer on a construction site, usually the contractor, must sort the listed streams and may rely on the mixed-container derogation.",
+        "blind": true
+      },
+      "notes": "Version 1512905 (2024-08-01 to 2026-12-31) verified, including the § 5 cumulative conditions and exclusions; the archived future versions 1512906 (from 2027-01-01, adds 30° to 32°) and 1512907 (date to be set, adds 33°) match the limitation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.8,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

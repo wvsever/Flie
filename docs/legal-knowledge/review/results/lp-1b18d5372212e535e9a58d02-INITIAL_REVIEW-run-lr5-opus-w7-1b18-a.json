@@ -1,0 +1,671 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b18d5372212e535e9a58d02",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-1b18-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:13Z",
+  "completedAt": "2026-12-16T00:18:26Z",
+  "assigned": [
+    "lk-3fa1fffa-bbc8-4f23-bdfd-3fe24d568ee9",
+    "lk-58f9df75-0b93-4df5-be4c-ea6862e62aa2",
+    "lk-70f18cd8-da87-47a4-8275-6c86bba0512d",
+    "lk-8ea71f17-660b-49a7-a2eb-613aed6a00b9",
+    "lk-a28c7b32-8402-48b8-84e7-77998113d30d",
+    "lk-a7b88b57-87c7-49d5-b499-29df14425f3e",
+    "lk-c11455a0-1a9b-483b-ac87-b9e30d4e4ebf",
+    "lk-d6208447-05da-497f-95d0-631e827147ba",
+    "lk-da1c7f15-97b6-408d-a08e-3f3eb7b91607",
+    "lk-db6b17e0-81f9-4adc-a93c-88399df6ad37"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3fa1fffa-bbc8-4f23-bdfd-3fe24d568ee9",
+      "inputSha256": "09732dfd5d14dabb18d7b31e5a6a26cf9fa854458ade843acf699ee53d9a1e1d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record joins three independently amendable rules of art. XII.25: § 7 (qualified electronic registered delivery deemed to satisfy a registered-mail requirement), § 8 (qualified electronic timestamp deemed to satisfy a dating requirement) and § 10 (a prohibition addressed to timestamp service providers, sanctioned separately under art. XV.123). § 10 is not an exception to §§ 7-8: it has a different actor (the timestamp provider, not the undertaking subject to the requirement) and a different consequence, so presenting it as an exception misstates the actor and the Boolean structure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Split into (a) § 7 registered-mail equivalence, (b) § 8 dating equivalence, each with the 'subject to special statutory or regulatory requirements' reservation and its own undetermined-commencement second sentence, and (c) a separate prohibition record for § 10 addressed to providers of qualified or non-qualified timestamp services, subject to Civil Code art. 8.22. Keep successor edges from this composite.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "eIDAS arts. 41(2) and 43(2) (archived consolidation) give qualified timestamps and qualified registered delivery their own EU presumptions; linking them would show how the Belgian deeming rules sit next to the directly applicable Regulation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation or graph link to eIDAS arts. 41 and 43 in the successor records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09732dfd5d14dabb18d7b31e5a6a26cf9fa854458ade843acf699ee53d9a1e1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "§§ 7, 8, 10 and the undetermined commencement of the added second sentences verified in the archived Code (text updated to 4 August 2026; title NOTA confirms the undetermined date). Wording correct; composite structure blocks."
+    },
+    {
+      "propositionId": "lk-58f9df75-0b93-4df5-be4c-ea6862e62aa2",
+      "inputSha256": "a00d124631b6544443cc9cbc556603bb0547370afb039d126b7a166b4c40cf83",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines § 5 (a retention duty is deemed met by using a qualified electronic archiving service, plus the integrity presumption) with § 6 (a digital copy of a paper document made and kept by such a service is deemed faithful and durable and the paper original may be destroyed, subject to public-archive rules). § 6 has a distinct trigger (digitising paper originals) and a distinct consequence (permission to destroy the original) with its own reservation, so it is an independently amendable rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into a § 5 record (retention deemed met; integrity presumption; undetermined-commencement third sentence) and a § 6 record (faithful-copy presumption and permission to destroy the paper original, subject to special requirements and the public-sector archive rules, Archives Act art. 5).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. I.18, 18° of the Code still defines a qualified electronic archiving service to include a self-operated service, while eIDAS art. 3(49) and art. 45 undecies(1)(a) as amended by Regulation (EU) 2024/1183 require provision by a qualified trust service provider. Which services can still benefit from the §§ 5-6 presumptions is therefore uncertain and should be noted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming the tension between art. I.18, 18° and eIDAS arts. 3(49) and 45 undecies, and record it as documentation in the open-question register if it is not already there."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Archives Act of 24 June 1955 (archiefwet), art. 5 (not archived)"],
+      "attestation": {
+        "propositionSha256": "a00d124631b6544443cc9cbc556603bb0547370afb039d126b7a166b4c40cf83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Quotes and the commencement notes verified against the archived Code. Composite of §§ 5 and 6 blocks."
+    },
+    {
+      "propositionId": "lk-70f18cd8-da87-47a4-8275-6c86bba0512d",
+      "inputSha256": "d2fa85fa0bed3be2015a1aea4826f0e6103399cbbe3f9150b3c23ac3e91162ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. XII.16 allows courts, where practical obstacles are shown, not to apply art. XII.15 to listed contract categories (including contracts creating or transferring rights in immovable property other than leases, relevant to some construction and development contracts). It is mentioned only in the limitations while the exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the art. XII.16 court exception into exceptions with passage p-d18bd77c288a51ce7263d90d as evidence."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Title 1 of Book XII (art. XII.1 § 2) excludes taxation, privacy and personal-data matters, cartel law and certain services (notaries' public tasks, court representation, gambling). The record does not mention this scope article.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing the art. XII.1 § 2 exclusions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bad31b9a2d3d16c2d9c6bc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe935064f27b5645e6c4abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d18bd77c288a51ce7263d90d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c3b44df7da5ddc0de2e9da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6143bb73c1ee9d95953493",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d2fa85fa0bed3be2015a1aea4826f0e6103399cbbe3f9150b3c23ac3e91162ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Art. XII.15 wording, amendment marks (2015 and 2018) and eIDAS art. 3(10)/(12) definitions (unchanged original text in the 2024 consolidation) verified."
+    },
+    {
+      "propositionId": "lk-8ea71f17-660b-49a7-a2eb-613aed6a00b9",
+      "inputSha256": "3fc9da3b7a1759bbd8752f1bb81f8650c3bbe91cb57bcbe4a441985fa22add89",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record combines the annex I operating requirements with (a) the distinct scanning duties of point h), which have their own trigger (digitising paper originals), and (b) the conformity presumption of the royal decree of 29 March 2019, a separate instrument with its own consequence (presumed compliance for services meeting listed standards). The presumption is not a condition of the annex I obligation; presenting it in conditions misstates the logic, and each part is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e13", "e14", "e15"],
+          "proposedCorrection": "Split into: (1) annex I core requirements for the qualified provider and the self-operator (with the e), i), j), k) exemption); (2) the point h) scanning requirements; (3) a separate record for the RD 29 March 2019 art. 1 presumption of conformity (made under art. XII.28 § 3), noting from its preamble that the standards are not compulsory.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action omits annex I points a) (arts. 34 and 40 eIDAS where applicable), b) (restriction on use of entrusted data) and h) 1° and 3° (faithful, durable and complete reproduction; systematic registration and classification); the title's 'including' is acceptable but the successor records should list them or state they are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List or explicitly exclude points a), b), h) 1° and 3° in the successor records."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Since Regulation (EU) 2024/1183, eIDAS art. 45 undecies sets EU requirements for qualified electronic archiving services provided by qualified trust service providers; the Belgian annex I and the self-operated variant of art. I.18, 18° have not been adapted in the archived Code (text updated to 4 August 2026). The limitation flags this but not as a possible conflict.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State the possible conflict between annex I/art. I.18, 18° and eIDAS arts. 3(49) and 45 undecies and record it as documentation in the open-question register."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-056ba9c16d13df368665ca9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd63fd415bee3db57bd56079",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a6a89d4ad927c73525cd897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad9b191262b57aa1d0fecc9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7fd5df0b9cd636eb89d76d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a155ffa94f06ef83fcf310d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7a7958fc08f0c498c260f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-050108b87dc5c4a5958ced2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f576ac116955090ec979639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b710e853118bfeae4326e109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90c8f1e15a0bbc8fc736d209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-197691760ddefececf83ac2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3e8abdfab9097882cc87d96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3fc9da3b7a1759bbd8752f1bb81f8650c3bbe91cb57bcbe4a441985fa22add89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Annex I text, the self-operator exemption and in-force date verified. RD 2019 art. 1 and preamble verified; table layout of the RD annex not relied on."
+    },
+    {
+      "propositionId": "lk-a28c7b32-8402-48b8-84e7-77998113d30d",
+      "inputSha256": "c76ab63863b306723d82d6474b9855e5eaa44bb8a72aa1a573a8ec40e6aad74b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The second condition states the legal effect rule of eIDAS art. 25 (a different instrument and an independently amendable consequence). It is not a condition of the Book 8 definitions and the limitation of a sibling record says art. 25 is treated as a separate proposition. In addition, the action defines four terms (writing, signature, electronic signature, private deed) while the title names only two.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8", "e9"],
+          "proposedCorrection": "Remove the eIDAS art. 25 condition and link the separate art. 25 record instead; align the title with the definitions kept (or split the private-deed definition), keeping art. 8.1, 1° and 2° as the core and 3° and 4° either named in the title or split.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Book 8 consolidation is updated only to 29 March 2024; force on the review date is not verified beyond that, which the limitation states. No defect, but the record should keep this as unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32913bb9dd897ef5dec3d905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43dd546d1aa7c650edafa7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12617943993343293eab3349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb769e7e8e017a42b50c74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba0ef3347d569e175c31ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03cf6d4da045900a87c2d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73bc961f64324137555f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3318ae33ffca77bf31a5a82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31287c6048bc3d563ae7b3bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c76ab63863b306723d82d6474b9855e5eaa44bb8a72aa1a573a8ec40e6aad74b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Art. 8.1, 1°-4° and the in-force date 1 November 2020 verified; eIDAS art. 25 quotes verified in the 2024 consolidation."
+    },
+    {
+      "propositionId": "lk-a7b88b57-87c7-49d5-b499-29df14425f3e",
+      "inputSha256": "34436dbca5c7c2c7778e775d6bc322cafc5e7317395690565e2cf1b2c3f6f9e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. XII.1 § 2 excludes certain matters and services from title 1 of Book XII (taxation, data protection, cartel law, notaries' public tasks, court representation, gambling); the record does not cite the scope article.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing art. XII.1 § 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be812b72efb768f28ca6592f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b574d039c612fb065158b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36679ab9f80306b404152745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b0526b08e0ccc73c433c1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1440707e4810ba6952d54a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e8bd2af7a4476542a7e9c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de8b9c97e706f460659482d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34436dbca5c7c2c7778e775d6bc322cafc5e7317395690565e2cf1b2c3f6f9e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Art. XII.7 §§ 1-2, the art. XII.10 derogation and e-mail exclusion (which covers § 1 only) and art. XII.11 burden of proof verified; exceptions stated correctly."
+    },
+    {
+      "propositionId": "lk-c11455a0-1a9b-483b-ac87-b9e30d4e4ebf",
+      "inputSha256": "7750688ce2171091f7302d4f483b1b68a6f3ca06a714f4689ffff6d5b1542ac7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7750688ce2171091f7302d4f483b1b68a6f3ca06a714f4689ffff6d5b1542ac7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Art. XII.25 § 1 wording and in-force date verified; the statement that a non-electronic route must remain available is a fair consequence of the text, and the limitations bound applicability."
+    },
+    {
+      "propositionId": "lk-d6208447-05da-497f-95d0-631e827147ba",
+      "inputSha256": "65b65641cc9bbd7d287c26201876ac1667bb34cee8ce266d47389940810a41d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. XII.26, second paragraph, is an independent duty on a Belgian-established holder of a qualified seal certificate to be able to show the representing natural person's identity and powers. Art. XII.25 § 3 does not make the equivalence with a handwritten signature depend on that duty. Listing it as a condition of the equivalence adds a prerequisite the text does not contain and merges a second actor and obligation into the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Remove the art. XII.26 condition (move it to a limitation or a separate obligation record for the certificate holder); keep as conditions only: juridical acts solely by or between persons domiciled or established in Belgium, without prejudice to Civil Code arts. 8.19 ff. and the rules on representation of legal persons.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d30daf3e73697471a327459f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "65b65641cc9bbd7d287c26201876ac1667bb34cee8ce266d47389940810a41d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Art. XII.25 § 3 wording (Civil Code reference amended to art. 8.19 from 1 November 2020) and in-force date verified."
+    },
+    {
+      "propositionId": "lk-da1c7f15-97b6-408d-a08e-3f3eb7b91607",
+      "inputSha256": "f1039b37cb24568f4831e642064e96e9d202d86dab90a1b1ab32eaad688c23f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition is a commentary on how eIDAS was amended by Regulation (EU) 2024/1183, not a prerequisite of the art. XII.28 obligation. The tension it describes (Belgian art. I.18, 18° and art. XII.28 still allow a self-operated qualified archive while eIDAS arts. 3(49) and 45 undecies(1)(a) require a qualified trust service provider) is a possible conflict between a national rule and a directly applicable EU Regulation that should be recorded as such rather than as a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Move the eIDAS 2024 text into limitations, state the possible conflict with both readings, and record it as documentation in the open-question register (it changes no Flie behaviour since Flie claims no qualified status)."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins the general compliance duty of § 1 and the prior information duty of § 2; the prior notification is closely tied to the § 2 exemption and a non-split is defensible, but the record should say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a short note justifying the non-split or split the prior notification duty."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d30daf3e73697471a327459f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e32052aad257e1c941c1a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d39f5014fc3ce00917f7769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd0344149a80c42a35d1aa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf6fbf114d9c4903923cb55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5633d846bcb22c45b34c3585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfc3678f261a0d3c477c3346",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-849b1de3e12a552d480fe22d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216053870db563604cd1a20b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43034cccaf205fe78d0cf4a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8dea2ed5d5c928210effe4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f1039b37cb24568f4831e642064e96e9d202d86dab90a1b1ab32eaad688c23f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Art. XII.28 §§ 1-3 and in-force date verified; eIDAS art. 24(2)(a), (d), (i) and art. 3(49) verified in the 2024 consolidation."
+    },
+    {
+      "propositionId": "lk-db6b17e0-81f9-4adc-a93c-88399df6ad37",
+      "inputSha256": "df2ca6fe7794a5eaeefc1b3034a30061579b9d5cdac75aea8cf744360579acd8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "eIDAS art. 45 decies(1), added by Regulation (EU) 2024/1183, now states the same non-discrimination rule at EU level for data kept by an electronic archiving service; a link would complete the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or graph link to eIDAS art. 45 decies(1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df2ca6fe7794a5eaeefc1b3034a30061579b9d5cdac75aea8cf744360579acd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns electronic-transaction and trust-service law of general application that a Belgian construction company can meet as a user, client-facing service provider or party relying on its records; checked against the archived binding text.",
+        "blind": true
+      },
+      "notes": "Art. XII.25 § 4 wording and in-force date verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

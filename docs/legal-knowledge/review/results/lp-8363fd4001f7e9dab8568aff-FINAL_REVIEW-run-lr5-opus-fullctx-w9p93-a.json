@@ -1,0 +1,652 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8363fd4001f7e9dab8568aff",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p93-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T02:02:53Z",
+  "completedAt": "2026-12-12T02:05:59Z",
+  "assigned": [
+    "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c",
+    "lk-de12268b-a577-454e-9707-0dfe146fd270",
+    "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+    "lk-1de2e5d6-d16b-4247-a0f5-96386f64244c",
+    "lk-2da07e43-376d-4864-9952-ed9a291ede43",
+    "lk-4c9b464a-55ea-419a-89fe-e1bffa26a585",
+    "lk-68bff9be-2200-4e42-b2a7-06fc1e98d246",
+    "lk-75e58ef1-3028-45d7-bb64-027aa2724768",
+    "lk-89b35b69-578b-4781-8fc3-a42e423db89c",
+    "lk-980fb672-e4d9-44be-a863-e2d8476f7a6a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c",
+      "inputSha256": "5afcb623f61934583080d1201856d7effafb824de5c5ea1d678650984c78a48a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states without exception that workers using 'other means' than rail are reimbursed per scale B for the total daily distance, and leaves exceptions empty. The agreement it summarises (156421, archived as pc124-cao-2019-09-30-travel) limits this: (a) art. 6 (as replaced by 181686 and 198496, also in the same sheet, FR p-5051811705a77249da581e06 / EN p-a6f4b942733390d437ec934c) gives a worker who cycles a bicycle allowance INSTEAD OF the art. 4 travel refund and the art. 5 mobility allowance; (b) art. 2 § 2 and the Dutch text of art. 4 itself ('die zich op eigen kracht met een ander vervoermiddel dan de trein verplaatsen') apply scale B only to workers travelling by their own means; where the employer provides a vehicle, the worker gets the travel refund only for the leg from home to the agreed pick-up point (plus the mobility allowance for the whole journey). A company applying the record would pay scale B for the whole distance to workers carried in a company van, and scale B to cyclists, which is wrong in both directions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add exceptions: (1) a worker travelling by bicycle receives the bicycle allowance of art. 6 instead of the art. 4 refund (link lk-2da07e43-376d-4864-9952-ed9a291ede43 as EXCEPTION_TO); (2) scale B covers travel by the worker's own means ('op eigen kracht', CAO 156421 art. 4 and art. 2 § 2); where the employer provides a vehicle, the refund covers only the journey between home and the agreed pick-up point. Cite pc124-cao-2019-09-30-travel arts. 2 and 4 (p-8262e0ee12922336ba6a91dc, p-222b8229f807b0af64a20df2) and restrict the title ('other means by own means, except bicycle').",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b71d22e5786f312ac47f5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1717f8aa7ed5e577ebda13dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a22e291fe102061e9a39a9ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32d54becb6ec94b15037052",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00a52256106da38214c276ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0869da185ecb95fbb67f2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5afcb623f61934583080d1201856d7effafb824de5c5ea1d678650984c78a48a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement or royal decree no. 213 rule addressed to employers of construction manual workers, which covers a Belgian construction company in PC 124 within the stated limits.",
+        "blind": true
+      },
+      "notes": "Checked against deposited CAO 156421 arts. 2, 4, 6 and amendments 181686, 198496. Bicycle and employer-vehicle cases are missing."
+    },
+    {
+      "propositionId": "lk-de12268b-a577-454e-9707-0dfe146fd270",
+      "inputSha256": "c49d55e9c281223eec5a7a4d4f5bacc87e5b0e7f4e1b70f45a855413fb23ed1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c1444c69cc4a3119acd70e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e11a8c0aefc76448c6aa7ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8a8336ddb2e8c4c6dbc789",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f195a710def9d1c0ab605dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64807aaa6661ed3ad0e1451c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2d961c6fef18176a4f06daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2ada328570ae84734e66bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ba00f2f6f4b32fcfee839d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d549923fe931176c9fe1d98a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c49d55e9c281223eec5a7a4d4f5bacc87e5b0e7f4e1b70f45a855413fb23ed1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 213 art. 1 applies to employers under the joint committee for construction and their manual workers, so the Saturday derogation covers a Belgian PC 124 company; the Saturday ban of the Act of 6 April 1960 art. 4, 2° is still in force after the Act of 18 May 2026 removed only 1°.",
+        "blind": true
+      },
+      "notes": "Matches royal decree 213 art. 7 § 2 (Justel) incl. union agreement and written voluntariness; RD 213 art. 1 scope and 1960 Act art. 4, 2° (still in force) checked."
+    },
+    {
+      "propositionId": "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+      "inputSha256": "7b133ad53f9592c2f0df3ec4c6f40c57cd4d238a8cc085fa2c9a372c2c419379",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4462aed9ba9c466c0ba3f7fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24932cecc543733d5851c7fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49d583783dd65961131c6d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f4ec9e054834a1952f25d97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b10d7b922e4e22a2a1200b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1aea246f83e2481c787390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adea51e604822bf56a09f7c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d75a3aee58e16bae9adf5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d905ee385c749a7d31292e57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58ae6a35eb29b7e06bee24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c88d93ec392b712f2f892b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fcc032c697a727b762ac196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acc3cc21040ffcb18262bd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae128e204eef00d406019586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f8677e9bf403c017b835b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7b133ad53f9592c2f0df3ec4c6f40c57cd4d238a8cc085fa2c9a372c2c419379",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement or royal decree no. 213 rule addressed to employers of construction manual workers, which covers a Belgian construction company in PC 124 within the stated limits.",
+        "blind": true
+      },
+      "notes": "Thresholds and dates verified in 156421 art. 10/12 § 3, 181686 arts. 5-6, 198496 arts. 5-6; 1968 Act arts. 19, 26, 28, 31 and deposit notice read."
+    },
+    {
+      "propositionId": "lk-1de2e5d6-d16b-4247-a0f5-96386f64244c",
+      "inputSha256": "b6c1a683ad9682af1884cdd859d5cb890a2de97927602c2f42617be06569f697",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'Unless exempted' reads as open to every foreign employer. Agreement 117345 art. 1 § 2 as replaced by 151099 art. 2 (pc124-cao-2019-02-14-stamps) and the sheet's own text limit the exemption to a foreign employer established in an EU member state whose posted workers already receive comparable benefits; a non-EU employer always owes the 9.12%.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State in the exception that only an employer established in an EU member state can be exempted (comparable benefits, judged by OPOC), citing the sheet passage p-86e484035cf6a1fea02043f5 ('établi dans l'un des Etats membres de l'Union européenne').",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4462aed9ba9c466c0ba3f7fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34c5f948629c56b9d7a4ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6c1a683ad9682af1884cdd859d5cb890a2de97927602c2f42617be06569f697",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addressed to a foreign employer posting workers to Belgium; a Belgian construction company is not the addressee and meets it only through posted subcontractor staff. Belgian PC 124 employers owe the same 9.12% under art. 2 of agreement 117345, which this record does not claim.",
+        "blind": true
+      },
+      "notes": "9.12% verified in agreement 117345 art. 2; exemption limited to EU employers by 151099 art. 2."
+    },
+    {
+      "propositionId": "lk-2da07e43-376d-4864-9952-ed9a291ede43",
+      "inputSha256": "8879b9dda9e2d9bae958735484fdaa69ca6f9fb6089ab3fd35f44d41bf160044",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The fixed EUR 0.32 with the higher-of rule comes from agreement 198496 art. 4, which art. 6 of that agreement puts in force only on 1 October 2026; from 1 September 2023 to 30 September 2026 the allowance equalled the National Labour Council agreement no. 164 amount (181686 art. 4). This is only in a limitation; the title and timing state EUR 0.32 undated. Applying it never underpays (the higher-of rule keeps the CAO 164 amount) but it misdates the rule. The limitation that 198496 is 'not yet binding per the sheet' also omits its effect under arts. 19 and 26 of the Act of 5 December 1968 after the deposit notice of 1 April 2026, as recorded in lk-16d62694.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add timing: EUR 0.32 or the higher CAO 164 amount from 1 October 2026 (pc124-cao-2026-02-05-travel art. 6, p-d8aa833bce7307c9268be136); before that the CAO 164 amount (pc124-cao-2023-06-26-travel art. 4); and date the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5051811705a77249da581e06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274536de03295477ba07d998",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48e27f37cbe03af5d42046f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b5c13eba752d218e1cba94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eff2d88249700b155883a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3385c1e6d37875ec69a7f3c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "National Labour Council CAO no. 164 of 24 January 2023 (bicycle allowance amount): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8879b9dda9e2d9bae958735484fdaa69ca6f9fb6089ab3fd35f44d41bf160044",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement or royal decree no. 213 rule addressed to employers of construction manual workers, which covers a Belgian construction company in PC 124 within the stated limits.",
+        "blind": true
+      },
+      "notes": "Verified in 198496 art. 4 and art. 6 (1 October 2026). NAR CAO 164 not archived."
+    },
+    {
+      "propositionId": "lk-4c9b464a-55ea-419a-89fe-e1bffa26a585",
+      "inputSha256": "0b0385e60de0642d0ba17e536371f9ecfaa5b04850be674ef8e86569f1de7292",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a5222e31f4fe5526e7c20cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba438682406ab48d0d7db07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cfd73decb2241a1c13e59a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b0385e60de0642d0ba17e536371f9ecfaa5b04850be674ef8e86569f1de7292",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement or royal decree no. 213 rule addressed to employers of construction manual workers, which covers a Belgian construction company in PC 124 within the stated limits. The deposited agreement 78810 art. 36 reads as the sheet.",
+        "blind": true
+      },
+      "notes": "Deposited agreement 78810 art. 36 identical; no amendment of art. 36 found in 2009, 2014 or 2023 agreements."
+    },
+    {
+      "propositionId": "lk-68bff9be-2200-4e42-b2a7-06fc1e98d246",
+      "inputSha256": "2e98bb8586766b6fce97d4191c2a7801bb33ef8e65b4bb42205783a90d4011b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-939bf664c53bf7f4c8b39508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c6c73c43d48822e1b529a03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f2451942dedfa47cc7a946",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2e98bb8586766b6fce97d4191c2a7801bb33ef8e65b4bb42205783a90d4011b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement or royal decree no. 213 rule addressed to employers of construction manual workers, which covers a Belgian construction company in PC 124 within the stated limits.",
+        "blind": true
+      },
+      "notes": "Faithful to the sheet; limitations name the 2027-2028 successor (200903) correctly."
+    },
+    {
+      "propositionId": "lk-75e58ef1-3028-45d7-bb64-027aa2724768",
+      "inputSha256": "ed2fb9b10ce3e105c14a768d1200112a5dd1d6e13672157b4c9b7f52ea0bb846",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34c5f948629c56b9d7a4ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed2fb9b10ce3e105c14a768d1200112a5dd1d6e13672157b4c9b7f52ea0bb846",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addressed to a foreign employer posting workers to Belgium; a Belgian construction company is not the addressee and meets it only through posted subcontractor staff.",
+        "blind": true
+      },
+      "notes": "Verified in 151099 art. 3 (OPOC registration via Limosa) and art. 2; Limosa (Programme Act arts. 137-139) still in force in the archived text."
+    },
+    {
+      "propositionId": "lk-89b35b69-578b-4781-8fc3-a42e423db89c",
+      "inputSha256": "08407c58d2ba9b725e676318c431404be4dcf8b9bd7a9b7d9209453a76252de7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4cfd73decb2241a1c13e59a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5222e31f4fe5526e7c20cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8862c65affe5fb580432f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08407c58d2ba9b725e676318c431404be4dcf8b9bd7a9b7d9209453a76252de7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement or royal decree no. 213 rule addressed to employers of construction manual workers, which covers a Belgian construction company in PC 124 within the stated limits. The deposited agreement 78810 art. 48 reads as the sheet.",
+        "blind": true
+      },
+      "notes": "Deposited agreement 78810 art. 48 identical; distinct from 123050 art. 6 recovery year."
+    },
+    {
+      "propositionId": "lk-980fb672-e4d9-44be-a863-e2d8476f7a6a",
+      "inputSha256": "4678b962c25235ba1fa3f531adc4e0309abc6b808c7b70616b973698b8b9f307",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The record says the Act of 18 May 2026 (2026-05-18/09) is not archived and the content removed from § 1bis is unknown. It is archived as voluntary-overtime-social-penal-code-act-2026-05-18: art. 3 repeals the third paragraph of art. 26bis § 1bis, and art. 8 gives chapter 2 effect from 1 April 2026; the same act raises voluntary overtime (art. 25bis) to 360 hours. The wording of the repealed paragraph is still not shown, but the stale note should be updated. Also, the generally binding agreement of 30 September 2019 (road works, pc124-cao-2019-09-30-overtime art. 3) already raises the § 1bis limit to 280 hours for the works it lists, a concrete case of the 'generally binding agreement' route the record mentions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Cite voluntary-overtime-social-penal-code-act-2026-05-18 art. 3 (p-7de99f986d93e6d2ab5063bf) and art. 8 (p-c9752298e6496306b6c58778) for the 1 April 2026 change and drop 'not archived'; optionally note the 280-hour road-works limit.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecf352347b17665de72d9bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c21055c6a4dd16c3420fcb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ecc4881ddf991c374898d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-662eb36265fce00979bbc866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e096d631cc5f1c5a58fbb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 11 September 2013 on the procedures to raise the art. 26bis limits: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4678b962c25235ba1fa3f531adc4e0309abc6b808c7b70616b973698b8b9f307",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Labour Act art. 26bis and the PC 124 accession procedure apply to Belgian PC 124 employers; the record is limited to the § 2bis quota.",
+        "blind": true
+      },
+      "notes": "Labour Act art. 26bis §§ 1bis, 2bis read; amending Act of 18 May 2026 is archived though the record says not."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

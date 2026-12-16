@@ -461,6 +461,8 @@ export const pagesNl: PageMessages = {
   'committees.todayValue': '{group}: paritair comité {committee}, sinds {from}',
   'committees.notConstruction':
     'De bouwnotities van Flie zijn geschreven voor paritair comité 124 (bouw) en gelden misschien niet voor deze medewerkers.',
+  'committees.otherUsually':
+    'Voor de bedienden van een bouwbedrijf is dat normaal paritair comité 200; je sociaal secretariaat bevestigt het.',
   'committees.group.manual': 'Arbeiders',
   'committees.group.other': 'Ander personeel',
   'committees.listTitle': 'Ingevulde waarden',
@@ -502,12 +504,12 @@ export const pagesNl: PageMessages = {
     'Schoonmaak (koninklijk besluit van 9 februari 1971, art. 1): het comité voor de schoonmaak is niet bevoegd voor bouwwerk.',
   'committees.help.otherTitle': 'Ander personeel',
   'committees.help.other':
-    'Flie noemt geen comité voor ander personeel. Het koninklijk besluit van 4 november 1974 beschrijft een aanvullend comité voor bedienden die onder geen eigen comité vallen, en noemt de bouw niet. Je sociaal secretariaat bevestigt welk comité van toepassing is.',
+    'Voor de bedienden van een bouwbedrijf is dat normaal paritair comité 200, het aanvullend paritair comité voor de bedienden: daar worden de sectorakkoorden voor de bedienden in de bouw gesloten, sinds 1 januari 2026 de pensioenovereenkomst 192922/CO/200 voor “PC 200 Bedienden die werkzaam zijn in de Ondernemingsactiviteit Bouw”. Het koninklijk besluit van 4 november 1974 (art. 1, zoals vervangen vanaf 17 april 2014) dekt bedienden die hoofdzakelijk hoofdarbeid verrichten en onder geen eigen comité vallen, en noemt de bouw niet. FOD WASO (geen wet) zegt dat de hoofdactiviteit van de werkgever het comité bepaalt. Je sociaal secretariaat bevestigt welk comité van toepassing is.',
   'committees.help.weatherTitle': 'Loon bij slecht weer',
   'committees.help.weather':
     'Het koninklijk besluit van 16 december 1981, art. 1, geldt voor arbeiders van bouwwerkgevers wier normale activiteit op de lijst staat, onder meer grondwerken, funderingen, wegen en bestratingen, metsel-, beton- en rioleringswerken, afbraak, asfalt, stellingbouw, ondergrondse leidingen, afsluitingen, voegwerk en dakwerken. Schilderwerk, tegelwerk, schrijnwerk en sanitair of verwarming staan er niet op. Flie vergelijkt deze lijst niet met je activiteit.',
   'committees.source':
-    'Koninklijke besluiten van 4 maart 1975, 18 mei 1973, 5 juli 1978, 13 maart 1985, 9 februari 1971, 4 november 1974 en 16 december 1981, zoals het project ze las; niet nagekeken door een specialist.',
+    'Koninklijke besluiten van 4 maart 1975, 18 mei 1973, 5 juli 1978, 13 maart 1985, 9 februari 1971, 4 november 1974 en 16 december 1981, en overeenkomst 192922/CO/200, zoals het project ze las; niet nagekeken door een specialist.',
   'corrections.open': 'Corrigeren',
   'corrections.entries': 'Registraties deze week',
   'corrections.added': 'toegevoegd door een nakijker',

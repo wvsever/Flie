@@ -1,0 +1,703 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a6502b1843bbdf9046e4a1be",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-a650-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:05Z",
+  "completedAt": "2026-12-16T00:17:11Z",
+  "assigned": [
+    "lk-0c30a70d-b226-4898-bf95-6765cbe23d9b",
+    "lk-15b54cc4-97b4-4570-ace1-be833d1d4b97",
+    "lk-3f57af74-06d6-482e-9566-c7792ef97b34",
+    "lk-573e3c92-f3ac-4383-9f73-841c575b00a9",
+    "lk-97e0f95e-dab7-45ba-9359-0bdf076a835d",
+    "lk-9cc308c2-6940-439e-bc0b-caa4951d488a",
+    "lk-9cd4c355-ef74-4eb4-b2c6-3d860faef08d",
+    "lk-b4fbb1e8-e82f-412a-bba3-23d1d3bb4831",
+    "lk-e6d64d43-6f53-4109-ad7b-543ae07abe7b",
+    "lk-f66d9fd2-8a51-405e-afbc-b6a55a031ff9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c30a70d-b226-4898-bf95-6765cbe23d9b",
+      "inputSha256": "1d4a90af5b01741cb36ce09dcd9e46b97200e9b3ffea459306e90d2f53317989",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Point 6, 4) reads 'gegevens ingezameld worden bij derden' (data collected from third parties), not 'third-party data'; the paraphrase slightly shifts the trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write 'Large-scale collection of data from third parties in order to analyse or predict ...'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bbc310631ed9488a643713d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d4a90af5b01741cb36ce09dcd9e46b97200e9b3ffea459306e90d2f53317989",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The DPA list under GDPR art. 35(4) applies to any controller in Belgium, including a construction employer, when it contemplates the listed processing.",
+        "blind": true
+      },
+      "notes": "Point 6, 4) and point 8 of DPA Decision 01/2019 read in context (points 6-11, in force 1 April 2019). Obligation correctly framed as arising under the list; GDPR art. 35 remains the binding basis."
+    },
+    {
+      "propositionId": "lk-15b54cc4-97b4-4570-ace1-be833d1d4b97",
+      "inputSha256": "4225e8af2b91023aee246f8df6a7cc0ae04e957453c2c7148ddde18bf49dba31",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "Art. 228 (civil liability of the controller, processor or Belgian representative for fines imposed on its appointee or agent) is a separate article with its own actor and consequence, independently amendable, and is filed as a 'quantity' of the art. 222 offence. The record also bundles 14 heterogeneous offences, six of which (9 to 14) concern certification and monitoring bodies, under one action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e1"],
+          "proposedCorrection": "Move the art. 228 civil-liability rule into its own proposition (context of arts. 222, 223, 226, 227) with successor edges; keep art. 222 as the penalty record, and either split points 9-14 (certification/monitoring bodies) into a separate record or explain the non-split.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 194, 2° of the Act of 30 March 2026 replaces 'artikel 269' by 'artikel 644, eerste lid,' in point 8 of art. 222 (in force 1 September 2026); the archived Justel text (updated to 2 April 2026) still shows art. 269 and the record does not mention the change.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e25"],
+          "proposedCorrection": "Add that point 8 now refers to resistance within the meaning of art. 644, first paragraph, of the Criminal Code (art. 194, 2° of the Act of 30 March 2026).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69a791731925672e87d4297",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d4a5fd7dc7660ab9e300765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-456c2508f3baa14cee73b860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75e7efc2c2d3fd690d8bd905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fd19d3cf5c7873aa86d6461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09eba1770ed4e4740768fcb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea4c9161d0067fdb1c1ef8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5cdd8b34dc2904f7a1e8667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09892c27c0214f81e12315f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-528951bb091f0dbc9c5cedba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91ad39c1d294233194014d48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d746fe6e43b8df523924aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99be18d55ebe3c9311fea0df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fc9fa9acc19e1dffb531618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66411b876060585554dcd5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc91535363a859ccc5657335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ed301404a73ca32a7f939",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4225e8af2b91023aee246f8df6a7cc0ae04e957453c2c7148ddde18bf49dba31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 222 applies to any controller or processor under title 1 of the Act, which includes a Belgian construction employer processing worker data.",
+        "blind": true
+      },
+      "notes": "Art. 222 text, art. 194 of the Act of 30 March 2026, arts. 36-38 of the Criminal Code (in force 1 September 2026), art. 228 and the 1952 surcharges act read. Penalty amounts, dates and the 1.25 factor (memorandum, labelled as non-law) are correct."
+    },
+    {
+      "propositionId": "lk-3f57af74-06d6-482e-9566-c7792ef97b34",
+      "inputSha256": "080b149af4b27f577d6bee014e7f02535d1a26228a15f4111789aec65fe74529",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Point 9 of the decision is an attention note of the General Secretariat, not an operative obligation; the binding duty is GDPR art. 35(1) and 35(3), which the record names but does not cite as evidence. Kind 'obligation' with action 'consider' reads the note as the source of the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite GDPR art. 35(1) and (3) (gdpr-2016-679) as the binding source and present point 9 as the authority's explanation, or change kind to a non-obligation note.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "080b149af4b27f577d6bee014e7f02535d1a26228a15f4111789aec65fe74529",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any controller, including a construction employer, must assess art. 35(1) GDPR whether or not its processing is on the DPA list.",
+        "blind": true
+      },
+      "notes": "Point 9 read in context of points 6-11. Content is legally correct; only the authority framing needs tightening."
+    },
+    {
+      "propositionId": "lk-573e3c92-f3ac-4383-9f73-841c575b00a9",
+      "inputSha256": "0ccbc3528701909306037a7e7e79dbff6a067192aa5bf32717f71009d9b36c19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ccbc3528701909306037a7e7e79dbff6a067192aa5bf32717f71009d9b36c19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer processing location data of workers may meet point 6, 7) of the DPA list; the record leaves the factual assessment to the controller.",
+        "blind": true
+      },
+      "notes": "Point 6, 7) (split across two passages) and point 8 quoted and paraphrased accurately, including the 'and/or systematic' and 'not strictly necessary for a service requested by the data subject' conditions."
+    },
+    {
+      "propositionId": "lk-97e0f95e-dab7-45ba-9359-0bdf076a835d",
+      "inputSha256": "1a49388a3d93fe2a83d4b72aee5d521f259ce2df7cb1a6c2d79e842530274e7c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "One record of kind 'definition' combines two definitions (art. 3(48)-(49)), a non-discrimination rule on legal effect (art. 45 decies(1)), a presumption of integrity and origin (art. 45 decies(2)), requirements addressed to qualified providers (art. 45 undecies(1)), a Commission implementing-act mandate with presumption of conformity (art. 45 undecies(2)) and mutual recognition (art. 24 bis(10)). These have different actors (providers vs relying parties vs Commission) and are independently amendable; the kind 'definition' does not fit the legal-effect rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e9", "e10", "e12"],
+          "proposedCorrection": "Split into at least: (a) definitions art. 3(48)-(49); (b) art. 45 decies(1) no denial of legal effect; (c) art. 45 decies(2) presumption for qualified archiving; (d) art. 45 undecies requirements for qualified services (with standards presumption and art. 24 bis(10) recognition as context). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bd0344149a80c42a35d1aa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf6fbf114d9c4903923cb55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5633d846bcb22c45b34c3585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf5c0c574b6fc2107119ca36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcbf714b305cd30f6ed95c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b537aa1944dc6bd1a3b1ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3603bc5bb2514090f863d8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6b0a724d4c51c400eb15907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73bc961f64324137555f06d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3318ae33ffca77bf31a5a82c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee85d8ef94877a53fe881aef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a49388a3d93fe2a83d4b72aee5d521f259ce2df7cb1a6c2d79e842530274e7c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 45 decies(1) applies to any party, including a construction company, relying on electronically archived records as evidence.",
+        "blind": true
+      },
+      "notes": "Quotes match the EUR-Lex NL consolidation of 20 May 2024; arts. 3(48)-(49), 24 bis, 45 decies and 45 undecies read. Unauthentic consolidation and unread implementing acts are disclosed in limitations."
+    },
+    {
+      "propositionId": "lk-9cc308c2-6940-439e-bc0b-caa4951d488a",
+      "inputSha256": "41582e66febc35973ff558730d148fb30d17361561daae9f83bd7be1bf835d6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bbc310631ed9488a643713d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "41582e66febc35973ff558730d148fb30d17361561daae9f83bd7be1bf835d6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer using connected sensors (e.g. telematics) at scale to analyse worker behaviour or movements could fall under point 6, 6); the record leaves the facts to the controller.",
+        "blind": true
+      },
+      "notes": "Point 6, 6) read across both passages; both cumulative conditions (large-scale IoT sensor data and the analysis/prediction purpose) captured."
+    },
+    {
+      "propositionId": "lk-9cd4c355-ef74-4eb4-b2c6-3d860faef08d",
+      "inputSha256": "be65e7a3e028967c2301949864fc369f5f724bdc0744610c374cad2074c0b1b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "be65e7a3e028967c2301949864fc369f5f724bdc0744610c374cad2074c0b1b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The commencement date governs when the list binds every controller in Belgium, including construction employers.",
+        "blind": true
+      },
+      "notes": "Point 11 states entry into force on 1 April 2019; point 8 ties the obligation to that date. Accurate."
+    },
+    {
+      "propositionId": "lk-b4fbb1e8-e82f-412a-bba3-23d1d3bb4831",
+      "inputSha256": "7390e7c52c85267b5b2b2695562f87f688cd7305ba2c7175c61d5dffd97fef46",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action states the routing rule with an apparently exhaustive list of exceptions (1° to 3°), but art. 14 also excepts 4° foreign institutions under international agreements, 5° social-security institutions in cases set by the King, 6° the Court of Audit (inserted by the Act of 28 June 2026, in force 18 July 2026), communications by insurers via the National Intermutualist College, exemptions granted by the social security and health chamber of the information security committee, and intra-Community/Region communications. As written, the rule overstates when the Crossroads Bank must intervene.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either list all exceptions of art. 14 (including 4°, 5°, 6°, the NIC paragraph, the committee exemption and the Community/Region paragraph) or state explicitly that only the exceptions relevant to employers (1° to 3°) are set out and that others exist.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df7eef567bfb20ac72583edf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2d1bffb5c3ec12168c08b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab0af36e3e46f33a81f5c4cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7390e7c52c85267b5b2b2695562f87f688cd7305ba2c7175c61d5dffd97fef46",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employers exchanging social data with social-security institutions fall under the art. 14, first paragraph, 2° exception.",
+        "blind": true
+      },
+      "notes": "Art. 14 read in the Justel consolidation updated to 8 July 2026, with arts. 13 and 14bis as context. The 1°-3° exceptions and the written-authorisation condition (which covers 1°, 2° and 5°) are quoted correctly."
+    },
+    {
+      "propositionId": "lk-e6d64d43-6f53-4109-ad7b-543ae07abe7b",
+      "inputSha256": "37cf278f8729827b1bbce97ecd78559733a4181fc7574927ab2877befd41666d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffddbae351989d9124090aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e3b14f67923ca33de000d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f82286efdd690abc42ee50e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6a6e4289510f81f2e931fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb1cc0f69880181565889229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3203c9f34a5c17aa317b402",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "37cf278f8729827b1bbce97ecd78559733a4181fc7574927ab2877befd41666d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 27 applies to every employer, including construction employers, that stores or receives social personal data on its employees.",
+        "blind": true
+      },
+      "notes": "Art. 27 (Afdeling 5, employer obligations) read; wording from the Act of 12 August 2000, arts. 9-29 in force 1 January 1992. Accurate and atomic."
+    },
+    {
+      "propositionId": "lk-f66d9fd2-8a51-405e-afbc-b6a55a031ff9",
+      "inputSha256": "ffb6bb114f13c13c211c08940c36ff1a5c2d219341a401dcaedff4c110da7ae6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Points 1, 2, 4 and 5 of art. 227 are tied to titles 2 and 3; point 3 is worded generally ('hij die') and no scope article limits chapter II of title 6, so the general reading is defensible, but whether it also covers GDPR (title 1) consent is an interpretation that should be stated as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that the general application of point 3 to title 1 (GDPR) processing follows from its wording and is not confirmed by a scope provision or case law.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4c231445f15ebd50f2bbd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-456c2508f3baa14cee73b860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75e7efc2c2d3fd690d8bd905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09eba1770ed4e4740768fcb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea4c9161d0067fdb1c1ef8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5cdd8b34dc2904f7a1e8667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09892c27c0214f81e12315f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-528951bb091f0dbc9c5cedba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91ad39c1d294233194014d48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d746fe6e43b8df523924aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bffcaf36198fe7c221bda10d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67905d0da3e2bca2d1084cc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccc9f967423799130eb7a666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc91535363a859ccc5657335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ed301404a73ca32a7f939",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ffb6bb114f13c13c211c08940c36ff1a5c2d219341a401dcaedff4c110da7ae6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 227, 3° is addressed to any person, so it can apply to an employer seeking a worker's consent.",
+        "blind": true
+      },
+      "notes": "Art. 227, art. 199 of the Act of 30 March 2026 (former fine EUR 100-20,000), arts. 36-38 Criminal Code and 1952 surcharges act read; amounts and dates correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

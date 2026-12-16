@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8490d0ad5fbe3feae19c4767",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-8490-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e863dc9c8d5178523f311258f510af4785346ba",
+  "startedAt": "2026-12-16T01:18:34Z",
+  "completedAt": "2026-12-16T01:28:48Z",
+  "assigned": [
+    "lk-6f057b52-eb2d-4dc2-ab62-492002809d84",
+    "lk-73e38075-a369-497f-b5eb-86b263971eba",
+    "lk-8a386fa6-d3a5-4775-9c43-20b7f7d9569b",
+    "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6f057b52-eb2d-4dc2-ab62-492002809d84",
+      "inputSha256": "348cdb948c84b4e624c286db9d56c6343946b5da6c6acb48eaa692104537f56a",
+      "outputSha256": "84a84f574b02ff2b4e189706d593a71f45edd7b2ae9ed5dfe7a5b9e84a82c660",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins two independently amendable rules with different triggers and consequences: art. 5.76 (a fixed-term contract cannot be unilaterally terminated before its term; irregular or abusive termination has no effect; 99-year cap) and art. 5.78 (renewal by law or agreement, tacit renewal on continued performance at expiry creating an identical contract of indefinite duration). Tacit renewal is placed in 'exceptions' to the no-termination rule, which it is not; it is a separate consequence triggered by expiry.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into (a) fixed-term contract: definition, 99-year cap and no unilateral early termination save law, contract or usage (art. 5.76), with art. 5.70 (mutual consent) and dissolution for non-performance (art. 5.90) noted as other routes; and (b) renewal of a fixed-term contract (art. 5.78), with the art. 5.75 termination rule for the renewed indefinite contract as a consequence and art. 5.77 (agreed extension before expiry) as a distinguishing note.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5.76 (p-f6af1ca987dca0b4b04bc465) and art. 5.78 (p-eeee1c325ba931d533b0d5cb) are separate articles with different triggers (early termination vs expiry). Split into lk-a9bb2629-b819-4119-ae56-b4910fdd757f (art. 5.76 with art. 5.70 and art. 5.77 noted) and lk-5d5b3dfa-532d-462c-91ab-faebc3727a41 (art. 5.78 with the art. 5.75 consequence and art. 5.77 distinguished). Art. 5.90 dissolution is named as a separate remedy in the art. 5.76 successor.",
+          "resolutionEvidence": [
+            "p-f6af1ca987dca0b4b04bc465",
+            "p-eeee1c325ba931d533b0d5cb",
+            "p-ae55e817f5d4c23bdffa92e6",
+            "p-612771a4301d11141fe906fa",
+            "p-10f694edbdcfb790e8cf375b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record bundles three independently amendable rules with different triggers and consequences: (a) art. 5.76 fixed-term contracts (definition, 99-year cap, no early termination save law/contract/usage, irregular termination ineffective); (b) art. 5.78 renewal (by law or agreement; tacit renewal by continued performance without objection at expiry, creating an identical contract of indefinite duration); (c) art. 5.75 termination of indefinite contracts by reasonable notice. The renewal consequence is also mis-filed under 'exceptions' although it is not an exception to the early-termination ban.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (1) art. 5.76 fixed-term contract and ban on early termination, and (2) art. 5.78 renewal and tacit renewal into an indefinite contract, linking (2) to a proposition on art. 5.75 termination of indefinite contracts (or stating 5.75 as context only). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same defect as Opus a f1. Art. 5.75 is not given its own record: it is stated in lk-5d5b3dfa-532d-462c-91ab-faebc3727a41 as the consequence of renewal into an indefinite contract (quoted from p-ae55e817f5d4c23bdffa92e6), and tacit renewal is no longer filed as an exception to the ban on early termination.",
+          "resolutionEvidence": [
+            "p-f6af1ca987dca0b4b04bc465",
+            "p-eeee1c325ba931d533b0d5cb",
+            "p-ae55e817f5d4c23bdffa92e6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Statutory exceptions to the ban on early termination that matter for construction are not mentioned: old Civil Code art. 1794 (archived, p-46ab9af1fdce6c2362742aab) lets the client end a fixed-price works contract at will against full compensation; from 1 September 2027 Book 7 art. 7.4.32 gives the client a termination right for fixed-term service contracts. Art. 5.77 (conventional extension, which postpones the term rather than renewing) is also a distinct mechanism worth naming.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation naming old Civil Code art. 1794 and, for contracts after 1 September 2027, Book 7 art. 7.4.32 as examples of 'exceptions imposed by law', and distinguish extension (art. 5.77) from renewal.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: old Civil Code art. 1794 (p-46ab9af1fdce6c2362742aab) lets the client end a fixed-price works contract by its own will with full compensation; Book 7 art. 7.4.32 (p-7f6dd7219c06e0dea0aed233) lets the client terminate a fixed-term service contract at any time with compensation; art. 45, 48° of the Act of 22 July 2026 (p-d281bc665e87b0d940f4d2a4) repeals arts. 1787 to 1797, and arts. 49 and 50 (p-9b050d20d4c883a5b70e6267, p-a1b1b703e0b194d9db44abbe) set entry into force and the transitional rule. Both are stated as examples of exceptions imposed by law in lk-a9bb2629-b819-4119-ae56-b4910fdd757f, with the transition; art. 5.77 extension is distinguished in both successors.",
+          "resolutionEvidence": [
+            "p-46ab9af1fdce6c2362742aab",
+            "p-7f6dd7219c06e0dea0aed233",
+            "p-d281bc665e87b0d940f4d2a4",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-612771a4301d11141fe906fa"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f3] The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived Act of 22 July 2026: arts. 5 to 9 (p-83f27e940685b403569b150e, p-ebfe24441a9f734d245d20f1, p-9018335caad3884ba01affb0, p-7945411e2336a4bb984c1704, p-3ea282754549fc1e246f7924) amend only Book 5 arts. 5.11, 5.74, 5.80, 5.89 and 5.160. The successors state that the cited articles are not amended by that act and that other later amendments are unknown; the original carries the same note in its split line.",
+          "resolutionEvidence": [
+            "p-83f27e940685b403569b150e",
+            "p-ebfe24441a9f734d245d20f1",
+            "p-9018335caad3884ba01affb0",
+            "p-7945411e2336a4bb984c1704",
+            "p-3ea282754549fc1e246f7924"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6af1ca987dca0b4b04bc465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeee1c325ba931d533b0d5cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae55e817f5d4c23bdffa92e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-612771a4301d11141fe906fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10f694edbdcfb790e8cf375b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599d43db67c71399d9987159",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46ab9af1fdce6c2362742aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f6dd7219c06e0dea0aed233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a605444dfeb9034f9815a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eea96d45fd3849fc3e201f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-053c2d5997cd6ed8be36b88f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of Book 5 and any amendment after the Justel update of 1 July 2024 other than the archived Act of 22 July 2026 (not archived)",
+        "Code of Economic Law and public-procurement rules on termination or tacit renewal (not read for these records)"
+      ],
+      "notes": "Split into lk-a9bb2629-b819-4119-ae56-b4910fdd757f (art. 5.76) and lk-5d5b3dfa-532d-462c-91ab-faebc3727a41 (art. 5.78). Original keeps its text; lifecycle SPLIT, review set to null, one LR5 limitation added, schema 1.2.0.",
+      "successorIds": [
+        "lk-a9bb2629-b819-4119-ae56-b4910fdd757f",
+        "lk-5d5b3dfa-532d-462c-91ab-faebc3727a41"
+      ]
+    },
+    {
+      "propositionId": "lk-73e38075-a369-497f-b5eb-86b263971eba",
+      "inputSha256": "ae2731526c0af97df262f497b4e26768f6f08d274b0b55615335619ffd0c8f6e",
+      "outputSha256": "c7c748f563efa43df52cc0c4f1431f5524c8b0f7801b752caebb65b3c45e0bae",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines two distinct legal institutions in different chapters of Book 5 Subtitle 4: transfer of a debt (Chapter 2, arts. 5.187-5.192: creditor consent, release for the future, lapse of securities, imperfect transfer with joint liability) and transfer of a contract position (Chapter 3, art. 5.193: co-contractor consent, release for debts falling due later, transfer without consent). They have different actors' consents, triggers and consequences; art. 5.193 only applies the debt-transfer chapter 'van overeenkomstige toepassing'. The 'timing' entry also carries the substantive debt-transfer and security rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) transfer of a contract position (art. 5.193 paras 1-2, with the analogous application of chapters 1 and 2 and art. 5.191 stated), and (b) transfer of a debt (arts. 5.187, 5.188, 5.190, 5.191 including its second paragraph: the intention to bind oneself is presumed where the transferee notified the creditor; and later acceptance bringing arts. 5.187-5.190 into play).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: arts. 5.187 to 5.192 form Chapter 2 'Overdracht van schuld' and art. 5.193 Chapter 3 'Overdracht van contract' (p-aac7f837d5991b4d5e154ee5 ends Chapter 2 and opens Chapter 3); art. 5.193 applies Chapters 1 and 2 by analogy (para. 1) and Chapter 1 and art. 5.191 (para. 2). Split into lk-847b9415-1c13-4b45-98b0-597e01e9b50e (art. 5.193, with both analogy clauses) and lk-11e0af14-8f50-4016-be8b-98123681ab62 (arts. 5.187 to 5.192, including art. 5.187 second paragraph and art. 5.191 second and third paragraphs).",
+          "resolutionEvidence": [
+            "p-ed1f7bd300ed39ecf1b8d1a5",
+            "p-bdb7b040f1267f86c597b917",
+            "p-31a60dbc1e6b9a3404a84ee6",
+            "p-2248f63f6d9ad64c457bc0c4",
+            "p-bf0b7f0819e99f6cbf650b80",
+            "p-aac7f837d5991b4d5e154ee5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Two distinct legal institutions with different actors, consent requirements and consequences are merged: transfer of a contract position (art. 5.193, with its own § 2 regime without consent) and transfer of a debt (arts. 5.187, 5.188, 5.190, 5.191). The structure files the art. 5.187/5.191 debt rules under 'conditions' of the contract-transfer action and the art. 5.188/5.190 effects under 'timing', so the record cannot be read as one actor-trigger-consequence rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (1) transfer of a contract position (art. 5.193 §§ 1-2, noting that chapters 1-2 including art. 5.190 apply by analogy) and (2) perfect and imperfect debt transfer (arts. 5.187-5.191, including art. 5.187 second paragraph and the art. 5.191 second-paragraph presumption). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same defect as Opus a f1; resolved by the same split into lk-847b9415-1c13-4b45-98b0-597e01e9b50e and lk-11e0af14-8f50-4016-be8b-98123681ab62. The successor title for art. 5.193 now says the transferor stays jointly and severally bound 'for the consequences of the exercise of those rights', as in the text.",
+          "resolutionEvidence": [
+            "p-ed1f7bd300ed39ecf1b8d1a5",
+            "p-bdb7b040f1267f86c597b917",
+            "p-bf0b7f0819e99f6cbf650b80"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f2] Art. 5.191 second paragraph (the transferee's intention to bind itself is presumed if it notified the transfer to the creditor) and third paragraph (later acceptance brings arts. 5.187-5.190 into play) are in the cited context but omitted while the first paragraph is claimed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add both paragraphs of art. 5.191 to the debt-transfer successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in p-bf0b7f0819e99f6cbf650b80: 'Deze bedoeling wordt vermoed indien de overnemer van de overdracht kennis heeft gegeven aan de schuldeiser' and 'Indien de schuldeiser de overdracht nadien aanvaardt, zijn de artikelen 5.187 tot 5.190 van overeenkomstige toepassing'. Both are quoted and stated in lk-11e0af14-8f50-4016-be8b-98123681ab62.",
+          "resolutionEvidence": ["p-bf0b7f0819e99f6cbf650b80"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed1f7bd300ed39ecf1b8d1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb7b040f1267f86c597b917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a60dbc1e6b9a3404a84ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1a3a39f5adcbe6a94aefa47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2248f63f6d9ad64c457bc0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0b7f0819e99f6cbf650b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aac7f837d5991b4d5e154ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3fee4bed63ec0124e5265a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of Book 5 and any amendment after the Justel update of 1 July 2024 other than the archived Act of 22 July 2026 (not archived)",
+        "Public-procurement rules on replacing a contractor (not read for these records)"
+      ],
+      "notes": "Split into lk-847b9415-1c13-4b45-98b0-597e01e9b50e (art. 5.193) and lk-11e0af14-8f50-4016-be8b-98123681ab62 (arts. 5.187 to 5.192). Original keeps its text; lifecycle SPLIT, review set to null, one LR5 limitation added, schema 1.2.0.",
+      "successorIds": [
+        "lk-847b9415-1c13-4b45-98b0-597e01e9b50e",
+        "lk-11e0af14-8f50-4016-be8b-98123681ab62"
+      ]
+    },
+    {
+      "propositionId": "lk-8a386fa6-d3a5-4775-9c43-20b7f7d9569b",
+      "inputSha256": "966f152ee44dc6a1f3398b986a3f2eff4790ec3c3e5474fe7532f976c5bfe5be",
+      "outputSha256": "1c57716bd768c75264409848d6cdc4715edc55fc4e2215c949ec1481f8bae318",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The limitation says art. 5.267 was not read, but it is in the same archived source: even a debtor in default who has not assumed force majeure is released if the object would equally have perished at the creditor's, applied by analogy to obligations to do or not to do, except for an object taken by intentional fault. This is the exception referred to in the art. 5.227 condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace 'Art. 5.267 was not read' with a one-sentence summary of art. 5.267 as the exception to the default rule of art. 5.227.",
+          "resolutionNote": "Verified in p-1d3c04253112ae880bdf2f51 (art. 5.267, same archived source). Its three paragraphs are quoted and stated as the exception in the default successor lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb; the original's 'not read' statement is marked superseded in its split line.",
+          "resolutionEvidence": ["p-1d3c04253112ae880bdf2f51", "p-442cb7c36cafb6ff66893cd1"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Two institutions with different triggers are merged: force majeure (art. 5.226: definition, liberation or suspension, and the debtor's duty to inform with its own damages sanction) and default ('verzuim', art. 5.227: attributable non-performance plus a notice of default under arts. 5.231-5.233 shifts the risk of force majeure to the debtor). The action is the notification duty, while the default rule is filed as a condition although it is a separate consequence with its own trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6", "e7"],
+          "proposedCorrection": "Split into (1) art. 5.226 force majeure and the duty to inform, and (2) art. 5.227 default after notice and the transfer of the force-majeure risk, with its exceptions (contrary agreement, art. 5.267). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5.226 (p-c9e5420f14b3f69486f5b5f0) defines force majeure, its effects and the duty to inform; art. 5.227 (p-442cb7c36cafb6ff66893cd1) sets a separate trigger (attributable non-performance plus notice of default) and consequence (risk of force majeure on the debtor). Split into lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f (art. 5.226) and lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb (art. 5.227 with art. 5.267, arts. 5.231 and 5.233, art. 5.228), with an EXCEPTION_TO edge from lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb to lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f.",
+          "resolutionEvidence": [
+            "p-c9e5420f14b3f69486f5b5f0",
+            "p-442cb7c36cafb6ff66893cd1",
+            "p-1d3c04253112ae880bdf2f51"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] The limitation says art. 5.267 was not read, but it is in the archived source: even a debtor in default who has not assumed force majeure is freed if the object would equally have perished at the creditor's had it been delivered (also for obligations to do or not to do), unless the owner was deprived of it by intentional fault.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State the art. 5.267 exception in the default successor instead of marking it unread.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1: art. 5.267 is stated in lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb.",
+          "resolutionEvidence": ["p-1d3c04253112ae880bdf2f51"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f3] The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived Act of 22 July 2026: arts. 5 to 9 (p-83f27e940685b403569b150e, p-ebfe24441a9f734d245d20f1, p-9018335caad3884ba01affb0, p-7945411e2336a4bb984c1704, p-3ea282754549fc1e246f7924) amend only Book 5 arts. 5.11, 5.74, 5.80, 5.89 and 5.160. Stated in both successors and in the original's split line.",
+          "resolutionEvidence": [
+            "p-83f27e940685b403569b150e",
+            "p-ebfe24441a9f734d245d20f1",
+            "p-9018335caad3884ba01affb0",
+            "p-7945411e2336a4bb984c1704",
+            "p-3ea282754549fc1e246f7924"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9e5420f14b3f69486f5b5f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-442cb7c36cafb6ff66893cd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3c04253112ae880bdf2f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-402b986f8f146875e5221b3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35c0017866e3a265c7b087a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89cd8eee66d8e67c2e4c631a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42311350b51cfa532c8aa924",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of Book 5 and any amendment after the Justel update of 1 July 2024 other than the archived Act of 22 July 2026 (not archived)",
+        "General implementing rules for public works contracts on delay and suspension (not read for these records)"
+      ],
+      "notes": "Split into lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f (art. 5.226) and lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb (art. 5.227 with art. 5.267). Original keeps its text; lifecycle SPLIT, review set to null, one LR5 limitation added (art. 5.267 'not read' superseded), schema 1.2.0.",
+      "successorIds": [
+        "lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f",
+        "lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb"
+      ]
+    },
+    {
+      "propositionId": "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+      "inputSha256": "e09eb7611a7f19b7d93e0bc72368eb2c80537fe028d8262551bed705b250fc36",
+      "outputSha256": "fd4ea5ede118eb66dacc0802c4ce0f46897cc423ba5d1ced60b965784317506c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 5.97 sits in Book 5, Title (contracts) Section 5, Subsection 1 'Toerekenbare niet-nakoming van de schuldenaar', and art. 5.83 lists price reduction (4°) among the sanctions for attributable non-performance, which, unless the parties agreed otherwise, must be preceded by a formal notice of default under arts. 5.231-5.233. The record states the right for any non-performance not serious enough for termination and lets the creditor 'apply it by written notice', without the attributability condition or the prior formal notice; the limitation defers the latter as 'not researched' although the text is explicit. A creditor reading the record could apply a reduction for a non-attributable failure or without a notice of default.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add conditions: the non-performance is attributable to the debtor (arts. 5.83 and 5.225, Subsection 1 scope), and, unless the parties agreed otherwise, the reduction is preceded by a formal notice of default under arts. 5.231-5.233 (art. 5.83, last paragraph), subject to the exceptions of art. 5.233; cite the art. 5.83 passage as evidence and remove the 'not researched' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.83 (p-7bd549d26cbb47506caeef00) lists price reduction (4°) among the sanctions 'bij een toerekenbare niet-nakoming', 'Tenzij partijen anders overeengekomen zijn', and requires that sanctions 1° to 4° 'moet worden voorafgegaan door een ingebrekestelling, overeenkomstig de artikelen 5.231 tot 5.233'; art. 5.98 is followed by 'Onderafdeling 2. Ontoerekenbare niet-nakoming' (p-937075ea541c976929ab841d), so art. 5.97 is in the attributable non-performance subsection. Added conditions for attributability (arts. 5.82, 5.225) and the prior notice of default with the art. 5.233 exception, quoted as e5 to e11; the 'not researched' limitation is withdrawn.",
+          "resolutionEvidence": [
+            "p-7bd549d26cbb47506caeef00",
+            "p-6201eacb2b16d6ec7715a24d",
+            "p-ca68629469110d8b7ac66a5c",
+            "p-8d0c6e33f5ef86d2fde1602a",
+            "p-937075ea541c976929ab841d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 5.97 sits in the sub-section on attributable non-performance and art. 5.83 lists price reduction among sanctions available 'unless the parties agreed otherwise' and requires a prior notice of default (arts. 5.231-5.233). The record states the notice in a limitation but not the attributability condition or that contract terms may exclude the sanction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: the non-performance is attributable (art. 5.83), a notice of default precedes the reduction (art. 5.83 last paragraph), and parties may agree otherwise.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1; the 'unless the parties agreed otherwise' of art. 5.83 is added as an exception (e5).",
+          "resolutionEvidence": ["p-7bd549d26cbb47506caeef00"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] The archived Act of 22 July 2026 (civil-code-book-7-act-2026, arts. 3-12) is the only later amending act in the archive and it does not amend the cited articles; the limitation saying later amendments were 'not verified' can be narrowed to: no amendment by that act, other post-1 July 2024 amendments unknown. From 1 September 2027 Book 7 derogates from art. 5.97 for consumer sales and settlements (arts. 7.2.x, 7.7.16), not for works contracts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived Act of 22 July 2026: arts. 5 to 9 (p-83f27e940685b403569b150e, p-ebfe24441a9f734d245d20f1, p-9018335caad3884ba01affb0, p-7945411e2336a4bb984c1704, p-3ea282754549fc1e246f7924) amend only Book 5 arts. 5.11, 5.74, 5.80, 5.89 and 5.160. The source limitation is narrowed accordingly; the Book 7 derogations from 1 September 2027 are stated as verified in art. 7.2.57, para. 2 (p-1d0d7be70e3c4138c56aacae) and art. 7.7.16 (p-3e0b1cbc6f6c2cbf470b0069), with no derogation for works or service contracts identified.",
+          "resolutionEvidence": [
+            "p-83f27e940685b403569b150e",
+            "p-ebfe24441a9f734d245d20f1",
+            "p-9018335caad3884ba01affb0",
+            "p-7945411e2336a4bb984c1704",
+            "p-3ea282754549fc1e246f7924",
+            "p-1d0d7be70e3c4138c56aacae",
+            "p-3e0b1cbc6f6c2cbf470b0069"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70f891a83b44955bf235944d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd549d26cbb47506caeef00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6201eacb2b16d6ec7715a24d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-402b986f8f146875e5221b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-937075ea541c976929ab841d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d0d7be70e3c4138c56aacae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e0b1cbc6f6c2cbf470b0069",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of Book 5 and any amendment after the Justel update of 1 July 2024 other than the archived Act of 22 July 2026 (not archived)"
+      ],
+      "notes": "Title, actor, conditions and exceptions corrected for the attributability condition, the prior notice of default (art. 5.83) with the art. 5.233 exception and the parties' freedom to agree otherwise; currency and Book 7 derogation note added; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7578 propositions; 91 warnings, none for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7578 records, 1150 edges: 0 errors, 14 warnings (other propositions), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-imp/run-lr5-opus-w8-8490-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

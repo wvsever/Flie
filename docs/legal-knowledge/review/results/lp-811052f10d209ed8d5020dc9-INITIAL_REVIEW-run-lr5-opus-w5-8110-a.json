@@ -1,0 +1,780 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-811052f10d209ed8d5020dc9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-8110-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "406361ec2ca900b30289fa3c43c186668127a4a4",
+  "startedAt": "2026-12-15T21:08:00Z",
+  "completedAt": "2026-12-15T21:11:44Z",
+  "assigned": [
+    "lk-1e8885a9-388a-47ef-940a-b6c3cc909f87",
+    "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+    "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+    "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+    "lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8",
+    "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+    "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+    "lk-4be84188-b0f6-4d44-9349-21caf578763f",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e8885a9-388a-47ef-940a-b6c3cc909f87",
+      "inputSha256": "ca0b3a57cde5eb13d5739c2c5040c2796a04621a332b75defbdaf05f96ac7dc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 57 of the decree puts arts. 12 to 30 (including arts. 20 and 22) into force on 25 November 2015; the timing array is empty and no limitation records this entry-into-force date. Not material today, but needed for historical validity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a timing entry: arts. 20 and 22 apply from 25 November 2015 (art. 57), with a quote from art. 57.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The title presents a P1 ('Assistent professioneel gebruik') licence as satisfying art. 20 § 3 without noting that art. 21 § 1 lets a P1 holder use products only under the authority of a P2 or P3 holder; the limitation points to successors of other records but not to the art. 21 successor (lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation or a relationship to lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8 stating that a P1 holder uses products only under the authority of a P2 or P3 holder (art. 21).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab38cf7e3fffe736e0c32668",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5925d8675fa9c3bf01c4863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecb8a2972fcdad0799fd35c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ef52f608b3e8f731040cd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2385c5aab363991831f34174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d12103bc62f336a7f13c58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138507b0152a03c63b2b6479",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d3d9deb5bcfcc82236f4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33796a5c7216dbf0f80d8240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b600c202122cca67e32fc22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e818cb971c65570caa385e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Regulation (EC) No 1107/2009 (not archived)"],
+      "attestation": {
+        "propositionSha256": "ca0b3a57cde5eb13d5739c2c5040c2796a04621a332b75defbdaf05f96ac7dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or field-service company whose workers apply plant protection products (for example weedkillers on paving) in their professional activity is a professional user under art. 2, 7°.",
+        "blind": true
+      },
+      "notes": "Arts. 2, 3, 20 and 22 read correctly; art. 20 § 2 derogation correctly limited to § 1. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+      "inputSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the duty for 'the executor of the works' without the chapter's scope (outdoor building, demolition and infrastructure works carried out by a contractor, art. 6.12.1) and without 'from 1 January 2017'; read alone it suggests a broader scope than the operative condition (SELF_CONTAINED probe). The condition itself is correctly recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e10"],
+          "proposedCorrection": "Add to the title: 'for outdoor building, demolition and infrastructure works carried out by a contractor (art. 6.12.1), from 1 January 2017 (art. 6.12.8)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5216def3cde0038e31859ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70c0024b3babbd976ae52dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f31bf73fdc503018778accd1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8c3bc4961222336ccb1fb5e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851406d9466061975007eb50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030fe5f1abc5bcd896afc365",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e86f6c159526a5ea369499",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-880f808d7ad283d5f0e9d0ad",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II chapter 6.12 applies to all outdoor building, demolition and infrastructure works carried out by a contractor in Flanders (art. 6.12.1).",
+        "blind": true
+      },
+      "notes": "Arts. 6.12.1, 6.12.7, 6.12.8 and annex 6.12 checked against the 2016 version and the Codex copy of 13 December 2026 (unchanged)."
+    },
+    {
+      "propositionId": "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+      "inputSha256": "8a1a521c97648abb5047aac7b6cd01eb97d43602cae258b5ceefd5c297b1a030",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 57 puts art. 24 into force on 25 November 2015; not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry: art. 24 applies from 25 November 2015 (art. 57).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63d3d9deb5bcfcc82236f4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112e958d123bfbf6fdbf20b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dac543f03a668e62a3d844b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Regulation (EC) No 1107/2009, art. 67 (not archived)"],
+      "attestation": {
+        "propositionSha256": "8a1a521c97648abb5047aac7b6cd01eb97d43602cae258b5ceefd5c297b1a030",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company whose workers use plant protection products or adjuvants in their professional activity is a professional user that keeps art. 24 registers.",
+        "blind": true
+      },
+      "notes": "Art. 24 §§ 1 to 4 accurately stated; content and retention period correctly left unknown pending the Regulation."
+    },
+    {
+      "propositionId": "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+      "inputSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A worker of a construction or field-service company who holds a phytolicence is the holder who reports changes of the art. 34 § 2 data, such as a change of employer.",
+        "blind": true
+      },
+      "notes": "Art. 34 § 7 and § 2 read; consequence under art. 39 § 2 verified; the unstated start of the twenty-day period is correctly flagged."
+    },
+    {
+      "propositionId": "lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8",
+      "inputSha256": "94ed81688471247a0e8da9ef955ee92cfc5083ab7a9a5ac9f08e129f299c6cfb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins duties of two different actors with different triggers: the P1 holder's restriction to use products only under the authority of a P2 or P3 holder (art. 21 § 1, first paragraph, with the agricultural rule of § 2 and the cap of ten in § 3), and the P2 or P3 holder's duty to draw up, date, sign and hand over the declaration in duplicate (art. 21 § 1, second paragraph, inserted separately by the royal decree of 27 February 2019 and independently amendable), plus a duty of both parties to show it on request. The record gives no justification for not splitting.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) the P1 holder uses products for professional use only under the authority of a P2 or P3 holder, with § 2 (agriculture and horticulture: the P2/P3 holder manages the parcel or crop) and § 3 (at most ten P1 holders per P2/P3 holder); and (b) the P2 or P3 holder records the authority relationship in a dated declaration in duplicate (annex 2 model or other document), signed by both, hands the original to the P1 holder, and each party can show it on request (from 15 April 2019). Link both with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 21 applies from 25 November 2015 (art. 57) and its declaration paragraph from 15 April 2019 (royal decree of 27 February 2019, art. 7); neither date is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add timing entries for 25 November 2015 (art. 57) and 15 April 2019 (declaration paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2385c5aab363991831f34174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86d12103bc62f336a7f13c58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-138507b0152a03c63b2b6479",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex 2 model declaration (not analysed)"],
+      "attestation": {
+        "propositionSha256": "94ed81688471247a0e8da9ef955ee92cfc5083ab7a9a5ac9f08e129f299c6cfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company whose workers apply plant protection products with P1 licences outside agriculture must arrange the art. 21 authority relationship with a P2 or P3 holder.",
+        "blind": true
+      },
+      "notes": "Text of art. 21 correctly read; the record joins duties of two actors."
+    },
+    {
+      "propositionId": "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+      "inputSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record rests on the form MVP-03-010326 and the category page (guidance) and says the legal basis was not read, but the binding texts are archived: the Energiebesluit of 19 November 2010, art. 6.4.1/1, § 1, first paragraph, 3° and 4° (flemish-energy-decree-2010) sets the Rd minimums of 3 m²K/W (outside) and 2 m²K/W (inside) as premium conditions, and the ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026), art. 3, 3° and 4°, in force 1 March 2026, sets the exclusion of existing and finishing layers, ETA/CE lambda values, heated-spaces-only, no common walls and the certificate content. Its art. 8 keeps the decree of 26 June 2025 for applications made before 1 March 2026. The binding instrument should be the evidence and the default; the form only confirms.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e15", "e16"],
+          "missingSource": "mvp-technical-ministerial-decree-2026 art. 3, 3° and 4° and art. 8; flemish-energy-decree-2010 art. 6.4.1/1 § 1, 3° and 4° (archived, not cited)",
+          "proposedCorrection": "Cite Energiebesluit art. 6.4.1/1 § 1, 3° and 4° and ministerial decree of 25 February 2026 art. 3, 3° and 4° as LEGISLATION evidence for the Rd values and declarations; add timing: applies to applications from 1 March 2026, earlier applications under the decree of 26 June 2025 (art. 8); keep form and category page as confirming guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Under the ministerial decree of 25 February 2026, art. 3, 4°, f), 10), the file states either that the works were accompanied by an architect registered with the Order of Architects who exercises a control task over them (with his registration number), or that the insulation was placed by a contractor of whom, at the time of the works, at least the manager (zaakvoerder) or an employee holds the certificate of competence of Energiebesluit art. 8.5.1, § 1, 8°, with the certification number of the contractor, manager or employee. The record says 'a contractor holding a certificate of competence', drawn from the category page, which omits that the holder may be the manager or an employee, the time-of-works condition and the architect's control task; this changes which worker's qualification a company must hold.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e15", "e16"],
+          "missingSource": "mvp-technical-ministerial-decree-2026 art. 3, 4°, f), 10)",
+          "proposedCorrection": "Restate the condition from the decree: inside insulation is accompanied by a registered architect exercising a control task, or placed by a contractor of whom at least the manager or an employee held, at the time of the works, the certificate of competence of art. 8.5.1, § 1, 8°; the certification number given is that of the contractor, manager or employee.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fec7157511f2ca759a3d25ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9222545c952f7227151e35b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-263017744f54f92e05f93cdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2c820fd42a39a1fa200122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5117e576ce8a48dba4beca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish contractor insulating outer walls of dwellings for clients applying for Mijn VerbouwPremie fills in this certificate.",
+        "blind": true
+      },
+      "notes": "Binding Energiebesluit art. 6.4.1/1 and ministerial decree of 25 February 2026 art. 3 are archived and change the certificate condition; form and guidance must not carry the record."
+    },
+    {
+      "propositionId": "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+      "inputSha256": "cb6943175d8b9d914c78b2488037fed4650757a895996b7722d47b37aeffa824",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54236a3c751d516e19213135",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c07ca3dc599de29dace65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees of 28 February 1994, 14 January 1992 and 13 March 2011 and Regulation (EC) No 1107/2009 art. 55 (listed grounds, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "cb6943175d8b9d914c78b2488037fed4650757a895996b7722d47b37aeffa824",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A worker's phytolicence used for the company's work can be withdrawn, warned or suspended under arts. 39 § 2 and 40.",
+        "blind": true
+      },
+      "notes": "Arts. 39 § 2 and 40 §§ 1 to 3 read in full; actors, sixty-day effect, annulment, extension, objection and suspension correctly stated."
+    },
+    {
+      "propositionId": "lk-4be84188-b0f6-4d44-9349-21caf578763f",
+      "inputSha256": "6f1cb70c603c554eae60e744cc1f1a856fe7f85d0b30a864b4a64323d68f5110",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "Art. 30/1 (inserted 2019) is a separate duty with its own trigger (the inspecting official's request) and also covers the art. 26 store of non-professional products, which this record excludes; stored as a 'condition' of the storage duty it is not atomic. Art. 29 (manager must be a P2/P3 holder) is a related duty of another actor but justified within one storage regime.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Move art. 30/1 into its own record or at least state it as a separate duty in limitations, noting that it covers arts. 26 to 30.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Arts. 27 to 30 apply from 25 November 2015 (art. 57); art. 30/1 and the amended wording from 15 April 2019; not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these entry-into-force dates to timing.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ff4f1b7f73bf156b0f06d4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01737e112189c2e7b7b6987f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e73c67c514c20a207c977999",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f36198d10ba0f85ba77244a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d9509a3f0de662320da1776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ea5fbe14f95ed6f482ec263",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f1cb70c603c554eae60e744cc1f1a856fe7f85d0b30a864b4a64323d68f5110",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company that keeps weedkillers or other products for professional use in a depot stores them under arts. 27 to 30/1.",
+        "blind": true
+      },
+      "notes": "Arts. 27 to 30/1 accurately stated, including the limits of the art. 28 derogation."
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The non-split justification (limitation 6: 'all are declarations and questions of one administrative form, not law, whose versions change together') no longer holds: the conditions now state binding, independently amendable requirements of the ministerial decree of 25 February 2026 (art. 2, 1°, a) to h) and annex 1: air-air cooling, sole central heating, 55°C emission, hybrid definition, certificate of competence of the validating person, efficiency minima) with different subjects (the heat pump, the validating person, the application file). The record says these are 'linked to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 rather than repeated', yet repeats them in full, and the title is a multi-rule summary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26", "e29", "e32", "e36", "e37", "e41", "e43"],
+          "proposedCorrection": "Keep this record to the form's own content (the contractor's declarations and questions and where the form departs from the decree), and move the decree conditions to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 or separate atomic records (certificate of competence of the validating person; air-air cooling rule; efficiency minima of annex 1), linked by relationships.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record refers in text to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 for the same decree conditions but has no relationship edge (relationships is absent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Add a relationship to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 with its digest.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty although the binding transition is archived: the decree of 25 February 2026 is in force on 1 March 2026 (art. 9) and art. 8 keeps the decree of 26 June 2025 for applications made before 1 March 2026; the record cites this only from the category page (guidance).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26"],
+          "missingSource": "mvp-technical-ministerial-decree-2026 arts. 8 and 9",
+          "proposedCorrection": "Add a timing entry from arts. 8 and 9 of the decree: applies to applications from 1 March 2026; earlier applications follow the decree of 26 June 2025.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-542f259396ebc80ab4022127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2928962c9debe07e05ffe779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b0036df3de498e8edde146c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 813/2013 (not archived)",
+        "Regulation (EU) No 206/2012 (not archived)",
+        "Regulation (EU) 2016/2281 (not archived)",
+        "EN 14511 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish installer of heat pumps in dwellings for clients applying for Mijn VerbouwPremie fills in this certificate.",
+        "blind": true
+      },
+      "notes": "Decree quotes checked against mvp-technical-ministerial-decree-2026 art. 2, 1° and annex 1; content accurate, but the record now bundles independently amendable binding conditions already held elsewhere."
+    },
+    {
+      "propositionId": "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e",
+      "inputSha256": "9773d28fc7b318082736f6547b6ff6c64ab3cce81d163d6e0313e9cb6dbb1d33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Energiebesluit art. 8.5.1 § 1 introduces the certificate of competence 'op vrijwillige basis'; art. 50 sets eligibility conditions for obtaining a voluntary certificate, not a duty. The record is typed 'obligation' with the action 'Meet the ... prerequisite' and does not say the certificate is voluntary (premium rules elsewhere may require it).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e14"],
+          "proposedCorrection": "State that the certificate is voluntary (art. 8.5.1 § 1) and frame art. 50 as eligibility conditions for obtaining it; note that premium rules may make a certified person a condition.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de27433c1db64ca22208715d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0ad90f9c6bf221344a0bca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85daf17d88995287cf939e5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9773d28fc7b318082736f6547b6ff6c64ab3cce81d163d6e0313e9cb6dbb1d33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers of a construction company who seek a certificate of competence (for example for heat pumps or inside wall insulation) meet art. 50.",
+        "blind": true
+      },
+      "notes": "Art. 50 third to fifth paragraphs and Energiebesluit art. 8.5.1 §§ 1 to 3 read; the gaps for categories 1°/1 and 4° are correctly left unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 46
+  }
+}

@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
   "kind": "obligation",
-  "title": "Presence and rest breaks of every natural person at a cleaning/maintenance workplace must be registered electronically",
+  "title": "Presence and rest breaks of every natural person at a workplace where cleaning and/or maintenance activities within Programme Act 2022 art. 22, 2° are carried out must be registered electronically",
   "actor": {
-    "text": "Contractors and subcontractors, and their appointees or agents, at a workplace where cleaning and/or maintenance activities are carried out: Social Penal Code article 137/3, 1°, inserted by article 41, punishes them for an infringement of article 24. Article 24 itself is worded passively: the natural persons within the scope of article 23 are those whose presence and rest breaks are registered, and their own duty to register is article 38.",
+    "text": "Contractors and subcontractors, and their appointees or agents, at a workplace where cleaning and/or maintenance activities as defined in article 22, 2° are carried out: Social Penal Code article 137/3, 1°, inserted by article 41, punishes them for an infringement of article 24. Article 24 itself is worded passively: the natural persons within the scope of article 23 are those whose presence and rest breaks are registered, and their own duty to register is article 38.",
     "evidenceIds": ["e1", "e5", "e6"]
   },
   "action": {
@@ -12,6 +12,10 @@
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
+    {
+      "text": "Applies only to cleaning and/or maintenance activities as defined in article 22, 2° (as replaced by the Act of 5 November 2023, art. 17, in force 3 December 2023): a cleaning and/or maintenance activity within article 1 § 1, fifth paragraph, of the royal decree of 9 February 1971 establishing certain joint committees, that is also work in immovable property within article 19 § 2, 2°, third paragraph, of the VAT Code and that is subject to a declaration under article 30bis § 7 of the Act of 27 June 1969, whatever the joint committee of the performing undertaking; the three elements are cumulative. A workplace is any immovable property where such activities are carried out (article 22, 3°).",
+      "evidenceIds": ["e7", "e8", "e9", "e10"]
+    },
     {
       "text": "The registration system comprises a government-managed database, a registration device (or system) that registers and transmits data to the database, and a registration means each natural person must use to prove identity.",
       "evidenceIds": ["e3"]
@@ -32,7 +36,9 @@
     "The equivalent-guarantee requirements are left to royal decree. Cross-check 2026-12-08: they are set in cleaning-attendance-royal-decree-2024 chapter I (e.g. art. 2, passage p-5970ab0a19f991b3d6ce4724: secured applications with prior RSZ or BOSA identification). Flie must not present its own time records as an equivalent registration method without RSZ acceptance and an official contract.",
     "Cross-check 2026-12-08 (round J; guidance, not law): rsz-ciao-employer-page (passage p-6022d6527defab1c947d7bf2) says that since 1 September 2024 the IN is registered when the person starts the work and the OUT at the end of the activity, and that rest breaks must also be registered, citing programme-act-2022-12-26 title 4, chapter 1 (passage p-bf2d5860fa9e4739d2bb0668). This matches the archived chapter and settles nothing beyond it. Current force not certified.",
     "LR5 improvement 2026-12-10: the actor was each natural person within the scope of article 23; it is now the contractors and subcontractors (and their appointees or agents), because article 24 section 1 is passive ('worden de aanwezigheid en de rustpauzes van elke natuurlijke persoon, geregistreerd') and Social Penal Code article 137/3, 1° (inserted by article 41, passage p-3763d4943f490eacf25d3347) punishes them for breaching article 24, while the natural person's own registration duty is article 38 (passage p-5b3e6ec1dcce75a07c447afe), sanctioned separately under article 137/4.",
-    "LR5 improvement 2026-12-10: for natural persons within article 23, 2° and 3°, article 38 second paragraph (passage p-5b3e6ec1dcce75a07c447afe, as replaced by the Act of 16 March 2026, Justel annotation in force 11 April 2026) requires registration of arrival at and departure from the workplace ('zijn aankomst op en vertrek van de arbeidsplaats'), not of start, end and rest breaks; how this reads with the article 24 wording on presence and rest breaks of every natural person is not stated in the archived texts."
+    "LR5 improvement 2026-12-10: for natural persons within article 23, 2° and 3°, article 38 second paragraph (passage p-5b3e6ec1dcce75a07c447afe, as replaced by the Act of 16 March 2026, Justel annotation in force 11 April 2026) requires registration of arrival at and departure from the workplace ('zijn aankomst op en vertrek van de arbeidsplaats'), not of start, end and rest breaks; how this reads with the article 24 wording on presence and rest breaks of every natural person is not stated in the archived texts.",
+    "LR5 improvement 2026-12-15: the title, actor and a new first condition now limit the record to cleaning and/or maintenance activities as defined in article 22, 2° (passage p-c5fc14d2c5c093cce4712085, as replaced by the Act of 5 November 2023, in force 3 December 2023) and the workplace of article 22, 3°, with a DEPENDS_ON edge to the scope record; the plain words 'maintenance workplace' were broader than the defined term.",
+    "Negative scenario (LR5 improvement 2026-12-15): a construction company repairing or maintaining a building, or a field-service company servicing heating, electrical or lift installations, is not within this regime by the word 'maintenance' alone; it is within it only if the activity meets all three elements of article 22, 2°. Whether a given activity falls within article 1 § 1, fifth paragraph, of the royal decree of 9 February 1971 depends on that decree, which this record does not analyse; where it is unknown, applicability is unknown, not excluded."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
@@ -96,6 +102,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "is ertoe gehouden het begin en het einde van zijn activiteiten op de arbeidsplaats evenals zijn rustpauzes te registreren"
+    },
+    {
+      "id": "e7",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"activiteit van reiniging en/of onderhoud\": elke activiteit van reiniging en/of onderhoud in de zin van artikel 1"
+    },
+    {
+      "id": "e8",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die ook werk in onroerende staat is in de zin van artikel 19"
+    },
+    {
+      "id": "e9",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die onderworpen is aan een verklaring met toepassing van artikel 30bis"
+    },
+    {
+      "id": "e10",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "elk onroerend goed waar onderhouds- en/of reinigingsactiviteiten worden verricht"
     }
   ],
   "secondOpinions": [
@@ -106,5 +152,13 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+      "evidenceIds": ["e7", "e10"],
+      "note": "Art. 22, 2° and 3° and art. 23 set the persons, activities and workplaces of the chapter; that scope, including the cumulative definition of a cleaning and/or maintenance activity, is recorded in the target."
+    }
+  ]
 }

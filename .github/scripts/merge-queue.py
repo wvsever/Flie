@@ -1,6 +1,8 @@
 """Reconcile Flie's durable, opt-in PR queue using only trusted main code."""
 import base64
+from collections import OrderedDict
 import datetime
+import decimal
 import hashlib
 import importlib.util
 import json
@@ -8,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -16,6 +19,11 @@ import urllib.request
 READY = "queue:ready"
 PRIORITY = "queue:priority"
 CHECK = "Lint, test, build, smoke and browser tests"
+CHECK_APP = 15368
+CHECK_PROPAGATION_SECONDS = 300
+MERGE_REFUSAL_LIMIT = 3
+# In-memory bound per worker, exact head/base and CI run. A new run or base gets its own budget.
+MERGE_REFUSALS = {}
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
 # Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
 # state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
@@ -29,6 +37,15 @@ FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
 FACTORY_RESPONSES = "legal-factory/responses"
 FACTORY_WORKFLOW = "legal-factory-requests.yml"
 FACTORY_RETRY_MINUTES = 15
+# A priority label advances the effective creation time by two hours. An older
+# ordinary PR eventually outranks newly arriving priority work.
+PRIORITY_ADVANCE = datetime.timedelta(hours=2)
+IMMUTABLE_CACHE_MAX_ENTRIES = 128
+IMMUTABLE_CACHE_MAX_BYTES = 16 * 1024 * 1024
+IMMUTABLE_CACHE = OrderedDict()
+IMMUTABLE_CACHE_BYTES = 0
+IMMUTABLE_CACHE_HITS = 0
+IMMUTABLE_CACHE_MISSES = 0
 
 
 def setting(name, default, low, high):
@@ -68,6 +85,9 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+# Never repeatedly invalidate a recent CI run merely to update its base.
+# Bound the grace so stale work cannot starve the queue.
+SYNC_CI_GRACE_SECONDS = 180
 # Prefiling can overlap a slow Factory executor, but a fast executor completes against the old main and
 # causes another sync plus stale CI. Default to one current-base sync per selected publication.
 SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
@@ -84,7 +104,46 @@ def parse_time(value):
 REQUEST_ID = re.compile(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
 
 
+def immutable_read_path(path):
+    """Only address immutable objects by complete object ID, never a branch, PR or check."""
+    return bool(re.fullmatch(
+        r"/git/(?:commits|trees)/[0-9a-f]{40}|"
+        r"/compare/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=1", path))
+
+
+def remember_immutable(key, raw):
+    global IMMUTABLE_CACHE_BYTES
+    if len(raw) > IMMUTABLE_CACHE_MAX_BYTES:
+        return
+    old = IMMUTABLE_CACHE.pop(key, None)
+    if old is not None:
+        IMMUTABLE_CACHE_BYTES -= len(old)
+    IMMUTABLE_CACHE[key] = raw
+    IMMUTABLE_CACHE_BYTES += len(raw)
+    while (len(IMMUTABLE_CACHE) > IMMUTABLE_CACHE_MAX_ENTRIES
+           or IMMUTABLE_CACHE_BYTES > IMMUTABLE_CACHE_MAX_BYTES):
+        _, old = IMMUTABLE_CACHE.popitem(last=False)
+        IMMUTABLE_CACHE_BYTES -= len(old)
+
+
+def reset_immutable_cache():
+    global IMMUTABLE_CACHE_BYTES, IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
+    IMMUTABLE_CACHE.clear()
+    IMMUTABLE_CACHE_BYTES = IMMUTABLE_CACHE_HITS = IMMUTABLE_CACHE_MISSES = 0
+
+
 def api(method, path, body=None, token=None):
+    global IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
+    # The worker's ordinary token is fixed. Never share a read made with an
+    # explicit token or memoize any write, check run, ref, review or PR state.
+    key = None
+    if method == "GET" and body is None and token is None and immutable_read_path(path):
+        key = (os.environ.get("GITHUB_API_URL", "https://api.github.com"), ROOT, path)
+        if key in IMMUTABLE_CACHE:
+            IMMUTABLE_CACHE.move_to_end(key)
+            IMMUTABLE_CACHE_HITS += 1
+            return json.loads(IMMUTABLE_CACHE[key])  # caller gets an independent object
+        IMMUTABLE_CACHE_MISSES += 1
     data = None if body is None else json.dumps(body).encode()
     request = urllib.request.Request(
         os.environ.get("GITHUB_API_URL", "https://api.github.com") + ROOT + path,
@@ -95,7 +154,10 @@ def api(method, path, body=None, token=None):
         })
     with urllib.request.urlopen(request, timeout=30) as response:
         raw = response.read()
-        return json.loads(raw) if raw else None
+        result = json.loads(raw) if raw else None
+        if key is not None and isinstance(result, dict) and not result.get("truncated"):
+            remember_immutable(key, raw)
+        return result
 
 
 def graphql(query, variables):
@@ -143,12 +205,18 @@ def labels(pr):
     return {item["name"] for item in pr["labels"]}
 
 
+def priority_key(pr):
+    created = parse_time(pr["created_at"])
+    urgent = PRIORITY in labels(pr)
+    return (created - PRIORITY_ADVANCE if urgent else created, not urgent, created, pr["number"])
+
+
 def candidates(pulls):
     return sorted(
         (p for p in pulls if READY in labels(p) and not p["draft"]
          and p["state"] == "open" and p["base"]["ref"] == "main"
          and not p.get("head", {}).get("ref", "").startswith(BATCH_PREFIX)),
-        key=lambda p: (PRIORITY not in labels(p), p["created_at"], p["number"]))
+        key=priority_key)
 
 
 def protection_ok(rules):
@@ -302,8 +370,264 @@ def run_failure(run):
     return classify_failure(jobs, annotations)
 
 
+
+# Formatting recovery is opt-in via queue:ready, uses trusted main's formatter/configuration,
+# and never checks out or executes a PR. The workflow token cannot trigger ordinary push CI;
+# after a repair the existing exact-head CI dispatch path is used.
+FORMAT_REPAIR_MESSAGE = "style: repair Prettier formatting (merge queue)"
+FORMAT_REPAIR_ATTEMPTED = set()
+FORMAT_JOB_STEPS = {
+    "Static and repository checks": "Audit, format, lint, type check, demo quota tests and repository checks",
+    "Legal formatting and repository checks": "Format legal JSON",
+}
+FORMAT_SUFFIXES = {".json", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".scss", ".html"}
+FORMAT_MAX_FILES = 12
+FORMAT_MAX_BYTES = 512 * 1024
+
+
+def format_repair_path(path):
+    """Exclude legal records, source archives, workflow/config files and generated material."""
+    parts = path.split("/")
+    if any(part in {"", ".", "..", "node_modules", "dist", "coverage", ".angular", ".wrangler"} for part in parts):
+        return False
+    if any(part.startswith(".") for part in parts):
+        return False
+    if path.startswith("docs/legal-knowledge/"):
+        return path.endswith(".schema.json") and not path.startswith("docs/legal-knowledge/generated/")
+    if path.startswith(("legal-sources/", "legal-factory/", "docs/")):
+        return False
+    name = parts[-1]
+    if name in {"package.json", "package-lock.json", "npm-shrinkwrap.json"}:
+        return False
+    return Path(path).suffix.lower() in FORMAT_SUFFIXES
+
+
+def format_config_changed(files):
+    return any(Path(f["filename"]).name.startswith((".prettier", "prettier.config", ".editorconfig"))
+               or Path(f["filename"]).name in {"package.json", "package-lock.json", ".npmrc", ".nvmrc"}
+               for f in files)
+
+
+def format_jobs_only(jobs):
+    """Only these failed job/step shapes are candidates; the combined static step is
+    ambiguous, so actual formatting changes must be demonstrated independently."""
+    failed = [j for j in jobs if j.get("conclusion") not in {"success", "skipped", "neutral"}
+              and j.get("name") != CHECK]
+    if len(failed) != 1:
+        return False
+    job = failed[0]
+    bad = [step["name"] for step in job.get("steps", []) if step.get("conclusion") in FAILED]
+    return (job.get("conclusion") == "failure" and job.get("name") in FORMAT_JOB_STEPS
+            and bad == [FORMAT_JOB_STEPS[job["name"]]])
+
+
+def strict_json(data):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("duplicate JSON key")
+            result[key] = value
+        return result
+
+    def reject_constant(value):
+        raise ValueError("invalid JSON constant: " + value)
+
+    return json.loads(data, object_pairs_hook=pairs, parse_float=decimal.Decimal,
+                      parse_int=decimal.Decimal, parse_constant=reject_constant)
+
+
+def same_json(left, right):
+    """Check values, types and object order, without floating-point rounding."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return list(left) == list(right) and all(same_json(left[k], right[k]) for k in left)
+    if isinstance(left, list):
+        return len(left) == len(right) and all(same_json(a, b) for a, b in zip(left, right))
+    return left == right
+
+
+def prettier_bytes(path, original):
+    root = Path(__file__).resolve().parents[2]
+    version = json.loads((root / "package.json").read_text())["devDependencies"]["prettier"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("Prettier must have an exact trusted version")
+    # Do not expose write tokens or environment secrets to the formatter/npm.
+    env = {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "TEMP", "CI", "SYSTEMROOT")
+           if k in os.environ}
+    env["npm_config_ignore_scripts"] = "true"
+    result = subprocess.run(
+        ["npx", "--yes", "--package", "prettier@" + version, "--", "prettier",
+         "--config", str(root / ".prettierrc"), "--no-editorconfig",
+         "--ignore-path", str(root / ".prettierignore"), "--stdin-filepath", path],
+        input=original, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=root, env=env,
+        timeout=60, check=True)
+    return result.stdout
+
+
+def format_tree_entry(root, path):
+    """Resolve the actual Git entry, never follow a symlink or submodule."""
+    tree = root
+    for i, part in enumerate(path.split("/")):
+        entries = api("GET", f"/git/trees/{tree}")
+        if entries.get("truncated"):
+            return None
+        entry = next((e for e in entries["tree"] if e["path"] == part), None)
+        if entry is None:
+            return None
+        if i == len(path.split("/")) - 1:
+            return entry if entry["type"] == "blob" and entry["mode"] in {"100644", "100755"} else None
+        if entry["type"] != "tree":
+            return None
+        tree = entry["sha"]
+    return None
+
+
+def format_repair(pr, base, run):
+    """Return a new head after an atomic, non-forced formatting-only repair, or None.
+    One automatic repair per consecutive head; normal agent edits/new base may retry.
+    All original CI gates are still required on the resulting commit."""
+    number, head, branch = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
+    # Factory publications are manifest-controlled; the Factory already formats their JSON.
+    if branch.startswith((PUBLISH_PREFIX, BATCH_PREFIX, "legal-factory/")):
+        return None
+    key = (head, base)
+    if key in FORMAT_REPAIR_ATTEMPTED:
+        return None
+    FORMAT_REPAIR_ATTEMPTED.add(key)
+    if len(FORMAT_REPAIR_ATTEMPTED) > 256:
+        FORMAT_REPAIR_ATTEMPTED.clear()
+        FORMAT_REPAIR_ATTEMPTED.add(key)
+    response = api("GET", f"/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
+    jobs = response["jobs"]
+    if response.get("total_count", len(jobs)) != len(jobs) or not format_jobs_only(jobs):
+        return None
+    commit = api("GET", f"/git/commits/{head}")
+    if commit["message"].splitlines()[0] == FORMAT_REPAIR_MESSAGE:
+        return None
+    files = list(pages(f"/pulls/{number}/files"))
+    if len(files) != pr["changed_files"] or format_config_changed(files):
+        return None
+    selected = [f for f in files if f.get("status") in {"added", "modified", "renamed"}
+                and format_repair_path(f["filename"])]
+    if not selected or len(selected) > FORMAT_MAX_FILES:
+        return None
+    root = commit["tree"]["sha"]
+    changes = []
+    for file in selected:
+        path = file["filename"]
+        entry = format_tree_entry(root, path)
+        if not entry or entry["sha"] != file.get("sha"):
+            return None
+        blob = api("GET", f"/git/blobs/{entry['sha']}")
+        if blob.get("encoding") != "base64" or blob.get("size", FORMAT_MAX_BYTES + 1) > FORMAT_MAX_BYTES:
+            return None
+        original = base64.b64decode(blob["content"])
+        if len(original) > FORMAT_MAX_BYTES:
+            return None
+        try:
+            original.decode("utf-8")
+            formatted = prettier_bytes(path, original)
+            content = formatted.decode("utf-8")
+            if not formatted or len(formatted) > FORMAT_MAX_BYTES:
+                return None
+            if formatted == original:
+                continue
+            if path.endswith(".json") and not same_json(strict_json(original), strict_json(formatted)):
+                return None
+        except (ValueError, OSError, subprocess.SubprocessError) as error:
+            notice(f"#{number}: formatter could not safely process {path}: {type(error).__name__}")
+            return None
+        changes.append({"path": path, "mode": entry["mode"], "type": "blob", "content": content})
+    if not changes:
+        return None
+    # Recheck the exact head, queue opt-in, base and repository immediately before writing.
+    fresh = api("GET", f"/pulls/{number}")
+    if (not candidates([fresh]) or not same_repo(fresh) or fresh["head"]["sha"] != head
+            or fresh["head"]["ref"] != branch or main_sha() != base):
+        return None
+    ref = urllib.parse.quote("heads/" + branch, safe="/")
+    if api("GET", f"/git/ref/{ref}")["object"]["sha"] != head:
+        return None
+    tree = api("POST", "/git/trees", {"base_tree": root, "tree": changes})["sha"]
+    new = api("POST", "/git/commits", {"message": FORMAT_REPAIR_MESSAGE, "tree": tree,
+                                     "parents": [head]})["sha"]
+    # GitHub refuses a non-fast-forward update if an agent/Factory has moved the branch.
+    if api("GET", f"/git/ref/{ref}")["object"]["sha"] != head:
+        return None
+    api("PATCH", f"/git/refs/{ref}", {"sha": new, "force": False})
+    notice(f"#{number}: formatted {len(changes)} changed file(s) in {new[:12]}")
+    return new
+
+
 def ci_runs(head):
     return api("GET", f"/actions/workflows/ci.yml/runs?head_sha={head}&per_page=100")["workflow_runs"]
+
+
+def required_check_on(sha):
+    """Read the actual required aggregate check, not just the enclosing workflow's conclusion."""
+    query = urllib.parse.urlencode({"check_name": CHECK, "filter": "latest", "per_page": 100})
+    response = api("GET", f"/commits/{sha}/check-runs?{query}")
+    if response["total_count"] > len(response["check_runs"]):
+        raise RuntimeError("Incomplete required-check listing")
+    matches = [c for c in response["check_runs"] if c.get("name") == CHECK
+               and (c.get("app") or {}).get("id") == CHECK_APP and c.get("head_sha") == sha]
+    if not matches:
+        return None
+    latest = max(matches, key=lambda c: c["id"])
+    return latest.get("status") == "completed" and latest.get("conclusion") == "success"
+
+
+def required_check_ready(pr, base):
+    """If GitHub has a check on the current synthetic merge, it must also be green.
+
+    Otherwise require the exact head check. GitHub still decides whether all
+    applicable checks satisfy branch protection at the actual merge endpoint.
+    """
+    head = pr["head"]["sha"]
+    synthetic = pr.get("merge_commit_sha")
+    if synthetic and synthetic != head:
+        # A stale synthetic commit must not satisfy the gate.
+        commit = api("GET", f"/git/commits/{synthetic}")
+        if [p["sha"] for p in commit["parents"]] != [base, head]:
+            return False
+        state = required_check_on(synthetic)
+        if state is not None:
+            return state is True
+    return required_check_on(head) is True
+
+
+def check_propagating(run):
+    if not run:
+        return False
+    completed = run.get("updated_at") or run.get("created_at")
+    if not completed:
+        return False
+    return 0 <= (now() - parse_time(completed)).total_seconds() <= CHECK_PROPAGATION_SECONDS
+
+
+def refusal_key(pr, base, run):
+    return (pr["number"], pr["head"]["sha"], base, run["id"], run.get("run_attempt", 1))
+
+
+def required_check_refusal(code, detail):
+    """Only the specific observed 405 is eligible; do not retry other ruleset failures."""
+    try:
+        message = json.loads(detail).get("message", "")
+    except (ValueError, AttributeError):
+        return False
+    lines = [line.strip() for line in message.splitlines() if line.strip()]
+    return (code == 405 and len(lines) == 2 and lines[0] == "Repository rule violations found"
+            and lines[1] == f'Required status check "{CHECK}" is expected.')
+
+
+def merge_refusal_retry(pr, base, run, code, detail):
+    if not required_check_refusal(code, detail) or not check_propagating(run):
+        return False
+    key = refusal_key(pr, base, run)
+    MERGE_REFUSALS[key] = MERGE_REFUSALS.get(key, 0) + 1
+    return MERGE_REFUSALS[key] < MERGE_REFUSAL_LIMIT
 
 
 def dispatch_branch_ci(branch, head):
@@ -487,6 +811,15 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         if busy:
             mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
             return "skip"
+        # Let recent exact-head CI finish before a queue-driven branch update. Held
+        # runs have not started and must not delay synchronization. A bounded grace
+        # allows progress even if the previous validation is stuck.
+        running = ci_runs(head)
+        if ci_state(running, head, branch) == "pending":
+            active = latest_run(running, head, branch)
+            if (now() - parse_time(active["created_at"])).total_seconds() < SYNC_CI_GRACE_SECONDS:
+                mark(pr, "queue:waiting", "Recent exact-head CI running; defer synchronization", enabled)
+                return "retry"
         if publication and len(files) == pr["changed_files"]:
             # An earlier speculative request fetches main when it executes. If main moved
             # while that request is pending, let it finish before filing a replacement.
@@ -579,8 +912,24 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             mark(pr, "queue:waiting", f"Infrastructure failure in {run['html_url']} ({why}); re-running the failed "
                  f"jobs on the same head (retry {attempt} of {INFRA_RETRIES})", enabled)
             if enabled:
+                fresh = api("GET", f"/pulls/{number}")
+                if not candidates([fresh]) or fresh["head"]["sha"] != head or main_sha() != base:
+                    notice(f"#{number}: not retrying obsolete CI head {head[:12]}")
+                    return "retry"
                 api("POST", f"/actions/runs/{run['id']}/rerun-failed-jobs")
             return "busy"
+        if enabled and kind == "validation" and any(why.startswith(name + ":") for name in FORMAT_JOB_STEPS):
+            try:
+                repaired = format_repair(pr, base, run)
+            except Exception as error:  # an unsuccessful repair must not stop other PRs
+                notice(f"#{number}: automatic formatting repair refused: {type(error).__name__}")
+                repaired = None
+            if repaired:
+                mark(pr, "queue:waiting", f"Prettier repair {repaired[:12]}; full applicable CI required again", enabled)
+                # The workflow token's push starts no workflow; explicitly request fresh exact-head CI.
+                if not dispatch_branch_ci(branch, repaired):
+                    notice(f"#{number}: repaired CI not listed yet; next sweep checks again")
+                return "busy"
         if kind == "infrastructure":
             mark(pr, "queue:blocked", f"Infrastructure failure persisted after {attempt} attempt(s) of "
                  f"{run['html_url']} ({why}); re-run it once the service recovers", enabled)
@@ -623,6 +972,12 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         # main it merged; this PR merges when the head has merged or stopped holding the queue.
         mark(pr, "queue:waiting", f"Ready to merge; waits for #{busy}, in flight at the head of the queue", enabled)
         return "skip"
+    if not required_check_ready(fresh, base):
+        mark(pr, "queue:waiting", "GitHub required aggregate check is not yet green on the tested commit", enabled)
+        return "busy" if check_propagating(run) else "skip"
+    if MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT:
+        mark(pr, "queue:waiting", "Required-check merge refusal retry budget exhausted; new CI or base required", enabled)
+        return "skip"
     DECISIONS.append((number, "merge" if enabled else "would merge", f"{head[:12]} on {base[:12]}"))
     notice(f"#{number}: {'merging' if enabled else 'would merge'} {head[:12]} on {base[:12]}")
     if not enabled:
@@ -633,8 +988,11 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
     except urllib.error.HTTPError as error:
         # GitHub's rules are the final gate (CI, conversations, reviews). A refusal blocks
         # this PR only, never the rest of the queue.
-        detail = error.read().decode(errors="replace")[:300]
-        mark(pr, "queue:blocked", f"GitHub refused the merge ({error.code}): {detail}", enabled)
+        detail = error.read().decode(errors="replace")
+        if merge_refusal_retry(fresh, base, run, error.code, detail):
+            mark(pr, "queue:waiting", "GitHub is still propagating the required check; bounded merge retry", enabled)
+            return "busy"
+        mark(pr, "queue:blocked", f"GitHub refused the merge ({error.code}): {detail[:300]}", enabled)
         return "skip"
     if not result.get("merged"):
         mark(pr, "queue:blocked", "GitHub did not merge", enabled)
@@ -648,6 +1006,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
 
 def main(continuous=False):
     DECISIONS.clear()
+    reset_immutable_cache()
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
     print("Queue writes enabled" if enabled else "Read-only dry run")
     rules = api("GET", "/rules/branches/main")
@@ -678,7 +1037,9 @@ def summary(enabled):
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
-    lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", ""]
+    lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", "",
+             f"Immutable API reads: {IMMUTABLE_CACHE_HITS} cache hit(s), {IMMUTABLE_CACHE_MISSES} miss(es).",
+             "Live head, checks, rules and reviews are never cached.", ""]
     if DECISIONS:
         lines += ["| PR | State | Reason |", "| --- | --- | --- |"]
         lines += [f"| #{n} | `{s}` | {r.replace('|', '/')} |" for n, s, r in DECISIONS]
@@ -701,7 +1062,7 @@ def pending_sync(pr, base):
 def in_flight_first(pulls):
     """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
     main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
-    each group the queue's own order (queue:priority, then age) holds. Without this, a PR labelled later but older,
+    each group the queue's effective priority/age order holds. Without this, a PR labelled later but older,
     or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
     base = main_sha()
     ranked = []
@@ -806,6 +1167,25 @@ def prefile_next(head, ordered, prefiles):
         return
 
 
+def policy_changed(verified):
+    """Yield to a fresh checkout after trusted queue implementation changes."""
+    if os.environ.get("QUEUE_RELOAD") != "true":
+        return False
+    base = main_sha()
+    if base == verified.get("base"):
+        return False
+    root = Path(__file__).resolve().parents[2]
+    for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
+                 ".github/scripts/ci-scope.py", ".github/workflows/merge-queue.yml"):
+        content = (root / name).read_bytes()
+        local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+        if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
+            notice("Trusted queue policy changed on main; yielding to a fresh worker")
+            return True
+    verified["base"] = base
+    return False
+
+
 def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     """Drain successive heads in one serialized job, bounded by the job and CI age limits.
 
@@ -816,6 +1196,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     deadline = monotonic() + budget_seconds
     prefiles = {}
     failures = 0
+    verified_policy = {}
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
         spec = importlib.util.spec_from_file_location(
@@ -823,6 +1204,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         batch = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(batch)
     while monotonic() < deadline:
+        if policy_changed(verified_policy):
+            request_followup(True)
+            return failures
         if batch is not None:
             try:
                 result = batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE)
@@ -850,6 +1234,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         attempted = set()
         while monotonic() < deadline:
             try:
+                if policy_changed(verified_policy):
+                    request_followup(True)
+                    return failures
                 pr = api("GET", f"/pulls/{number}")
                 if not candidates([pr]):
                     break

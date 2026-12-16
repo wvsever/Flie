@@ -1,0 +1,752 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a10600b470ff7893e5d93d59",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-abe9-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "864efe4eae454d53febc41e272caebcad0e0022e",
+  "startedAt": "2026-12-15T21:45:55Z",
+  "completedAt": "2026-12-15T21:48:50Z",
+  "assigned": [
+    "lk-0800be5b-b37a-4cf1-9494-1c2f9e40c194",
+    "lk-195f2be4-e23f-4c14-9f80-196aad4c5acc",
+    "lk-4f171887-890d-4694-9aad-91f296aa6168",
+    "lk-584fa5af-a224-4f07-93e1-a39a45d8087f",
+    "lk-91b924c8-d0fd-44fd-b948-7aec2195f82e",
+    "lk-9882c5aa-6d9d-4ae6-9030-971780feebf9",
+    "lk-a70cddcd-ba21-47a9-944f-627c4af862df",
+    "lk-cfbfe2ea-9948-478e-9756-07f9d9106222",
+    "lk-e54bfca3-43e4-4bb4-af28-72cb30143add",
+    "lk-ee3c6bad-7b41-46a8-a2cf-bfbe3de20d1c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0800be5b-b37a-4cf1-9494-1c2f9e40c194",
+      "inputSha256": "d382bf4c7210910247f1cf3df269e2ec9dc3bcbfea95219c4819ce178a232027",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation states that prior notification concerns deliberate use of biological agents and not typical construction work. Codex art. VII.1-18 (as replaced by the royal decree of 6 October 2024, in force 31 October 2024) obliges an employer whose risk analysis shows that the activity involves no deliberate intention to work with biological agents but may involve unintentional exposure (indicative list incl. waste processing and waste-water treatment installations) to apply arts. VII.1-10 to VII.1-13, VII.1-15 to VII.1-17 and VII.1-33 to VII.1-81 - which includes the notifications of arts. VII.1-77 to VII.1-80 - unless the risk assessment shows this is not necessary. The record neither cites nor reflects this scope provision and its risk-assessment exception, and its applicability statement contradicts the text.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. VII.1-18 (passage of art. VII.1-18 in wellbeing-at-work-code-2017). Replace the 'deliberate use, not typical construction work' sentence by: art. VII.1-18 applies arts. VII.1-33 to VII.1-81, including the notification and its renewal, also to activities with possible unintentional exposure unless the employer's risk assessment shows it is not necessary; how a notification of 'first use' applies to unintentional exposure is not settled by the text and is left unknown. Add the risk-assessment exception to /exceptions and a negative scenario (group 1 only, art. VII.1-17).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b050df0d528bca5f9bbb969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fcae9958bcfc8e2d636f7c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8704336d2f9d51d15d0b2191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e70a1865380e215119dee0af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb9ab5a79c742c3ac01f163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a308f2d651a0b23d89f4a21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-836a02cbd6f57e985bee5f73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d382bf4c7210910247f1cf3df269e2ec9dc3bcbfea95219c4819ce178a232027",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex book VII title 1 (art. VII.1-1) covers any work with actual or possible exposure to biological agents, and art. VII.1-18 extends arts. VII.1-33 to VII.1-81 to unintentional-exposure activities such as waste-water treatment plants, which construction work can involve.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-80 wording, trigger and the VII.1-79 ambiguity are correctly stated; only the scope via art. VII.1-18 is missing and misdescribed."
+    },
+    {
+      "propositionId": "lk-195f2be4-e23f-4c14-9f80-196aad4c5acc",
+      "inputSha256": "0a03279f5793f16266f9faf6db4ebb6c4f4530d134103495384d4880caea42ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e3a5b8472d3a7c730c8ccd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821653f0447b12326ef5d662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217afeae56babf0998ebcf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b08f3dbaaf740c7b8008bff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2d135e49d23dfe7f71eea00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b110dbbcd9244990b879efe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dda5cca0bd801e205206695f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fa70bd9bba2bfb4b15db769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aebf9c2a9e70f7d959465fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ccb5f905bf4e4148011a54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0a03279f5793f16266f9faf6db4ebb6c4f4530d134103495384d4880caea42ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds external prevention and protection services applying for recognition; a construction employer is only their client.",
+        "blind": true
+      },
+      "notes": "Arts. 64 and 66 of the 2024 decree and consolidated arts. II.3-44 and II.3-47 checked; one-year renewal deadline, Minister's discretion for recognitions of at most two years and in-force date correct."
+    },
+    {
+      "propositionId": "lk-4f171887-890d-4694-9aad-91f296aa6168",
+      "inputSha256": "cbf4d2bd62e7d02874440e3d1a80ee115cea13d7bbf1cb6cdbf4bd07c0e14b44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Under art. VI.4-1 (as amended 22 December 2025) the applicant and the 'sloop- of verwijderingswerkzaamheden' concerned are those where important quantities of asbestos may be released (art. 6bis of the Act); the actor speaks of demolition or asbestos-removal work generally.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Qualify the actor: an undertaking applying for accreditation to carry out demolition or removal work in which important quantities of asbestos may be released (art. VI.4-1, 1 and 2, art. 6bis Act).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b659ffd6d2786b72bec3cf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab3a0d07f6831d3fa8e02007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-732591e89edbf3cdd169b7c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd3cdbc6e3098192a3d1c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45a98a69b63c4a1f4588852e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3769324eb1928cbc0aaf20f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aebf9c2a9e70f7d959465fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ccb5f905bf4e4148011a54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 19 December 2025 (KB 2025-12-19/29) amending Codex book VI title 4 (only its Justel markers seen)"
+      ],
+      "attestation": {
+        "propositionSha256": "cbf4d2bd62e7d02874440e3d1a80ee115cea13d7bbf1cb6cdbf4bd07c0e14b44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or demolition undertaking that removes asbestos where important quantities may be released must hold this accreditation (Codex art. VI.4-2) and applies under art. VI.4-5.",
+        "blind": true
+      },
+      "notes": "Consolidated art. VI.4-5 (algemene directie HUA, 22 Dec 2025 marker) and art. 116 of the 2024 decree verified; procedure articles VI.4-6 to VI.4-11 read for context."
+    },
+    {
+      "propositionId": "lk-584fa5af-a224-4f07-93e1-a39a45d8087f",
+      "inputSha256": "cacc8bf1578c5b9fd2ea2c9ff616130c6c7135e60f7bd67a4c12c441134131d8",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Codex book II title 2 was restructured by the royal decree of 26 March 2024 (KB 2024-03-26/08, art. 1), in force 1 July 2024, i.e. after the 20 June 2024 entry into force of the 12 May 2024 wording of art. II.2-3 relied on. In the consolidated Codex the new title distinguishes a small common internal service, for which one of the employers only notifies the creation to the general directorate HUA as soon as possible with a list of employers (art. II.2-5), and a large one, for which the responsible employer acting for the group files an application for authorisation with HUA on the FPS form with the documents listed in art. II.2-10, section 2 (arts. II.2-9 to II.2-13). Art. II.2-3 is still displayed but sits outside the new chapter structure, and whether it survived the replacement of the title is not established. The record presents a single application duty for every common internal service by an unspecified 'applicant', omits the small/large distinction and the notification route, and states that the procedure articles were not re-read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Supersede with atomic records based on the current title II.2: (a) art. II.2-10 - the responsible employer for a group meeting a criterion of art. II.2-1, 1 (more than ten employers, more than 2000 workers or own medical-supervision department) files the application for a large common internal service with HUA on the FPS form, with the documents of section 2; (b) art. II.2-5 - for a small common internal service one of the employers notifies HUA of its creation as soon as possible with a current list of employers. Record the status of art. II.2-3 after 1 July 2024 as unknown, citing the KB 2024-03-26/08 markers, and archive that decree.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15dfcc4a7a51424610c26978",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34728f89d676e9fd1969eb7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5246aaa6e2a9e1c8912ba744",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aebf9c2a9e70f7d959465fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ccb5f905bf4e4148011a54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 26 March 2024 (KB 2024-03-26/08) replacing Codex book II title 2, in force 1 July 2024 (only its Justel markers seen)"
+      ],
+      "attestation": {
+        "propositionSha256": "cacc8bf1578c5b9fd2ea2c9ff616130c6c7135e60f7bd67a4c12c441134131d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A group of employers, possibly including construction companies, can set up a common internal prevention service under Codex book II title 2.",
+        "blind": true
+      },
+      "notes": "Quotation of art. 54 is accurate, but the rule as stated does not reflect the title II.2 in force since 1 July 2024."
+    },
+    {
+      "propositionId": "lk-91b924c8-d0fd-44fd-b948-7aec2195f82e",
+      "inputSha256": "daab2842a51cda621f9c49433406e9ac7957a3d3c623f4c7d1569c0b37f7ecf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a4324e9ea3f96e805f2346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03fb812d7c3bd2dc5881d35e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b21c9c207d02329b6933764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899b90bcd466a4ac03423699",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd71e6435acd4ea805a6587e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cd2bfcd3a1b7f5f275c0bf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-337ef87e212c2b81558e9a13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee31b677a785b7ecbf3c18f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "daab2842a51cda621f9c49433406e9ac7957a3d3c623f4c7d1569c0b37f7ecf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the private partner and superficiary under a pre-2020 four-party PPP agreement on the annex 15 model; the clause binds only through such an agreement, as the record says.",
+        "blind": true
+      },
+      "notes": "Art. II.9 quoted correctly and fully reflected; parties, art. 1.2, 103 (pre-2020 agreements) and repeal marker of art. 5.7 checked."
+    },
+    {
+      "propositionId": "lk-9882c5aa-6d9d-4ae6-9030-971780feebf9",
+      "inputSha256": "2bd2ef1671e9d14d7b39c6e5c28bc1baf5feeb7c849c0c1bc2b1039c28c3d827",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a4324e9ea3f96e805f2346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623cf50d690949522905ec66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b21c9c207d02329b6933764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899b90bcd466a4ac03423699",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd71e6435acd4ea805a6587e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cd2bfcd3a1b7f5f275c0bf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-337ef87e212c2b81558e9a13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee31b677a785b7ecbf3c18f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 20 March 1991 on recognition of contractors (contractor-recognition-act-1991, not read by the author either)"
+      ],
+      "attestation": {
+        "propositionSha256": "2bd2ef1671e9d14d7b39c6e5c28bc1baf5feeb7c849c0c1bc2b1039c28c3d827",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contract clause of the annex 15 model binding the private partner and, through it, the contractors it uses, only under a pre-2020 PPP agreement.",
+        "blind": true
+      },
+      "notes": "Art. II.8.3 quoted in full; the remark that registration was abolished in 2012 is explicitly flagged as unverified general knowledge and does not drive the rule."
+    },
+    {
+      "propositionId": "lk-a70cddcd-ba21-47a9-944f-627c4af862df",
+      "inputSha256": "dabcbcc4f4b4ed600aa591444828d20d9c946e3330641cafa47f33db0482f019",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. VII.1-76 lies in the range VII.1-33 to VII.1-81 that art. VII.1-18 (in force 31 October 2024) applies to activities without deliberate use but with possible unintentional exposure 'tenzij uit de risicobeoordeling blijkt dat dit niet noodzakelijk is'. For such activities - the typical construction case - the immediate notice duty therefore applies unless the risk assessment shows it is not necessary; art. VII.1-17 also limits group 1 exposure without identifiable risk to good safety and hygiene practice. The record states the duty for every employer within art. VII.1-1 with an empty exceptions array, so a reader cannot see the risk-assessment derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. VII.1-18 and add as exception: for activities that do not involve deliberate work with biological agents but may involve unintentional exposure, art. VII.1-76 applies unless the employer's risk assessment shows it is not necessary (art. VII.1-18). Mention art. VII.1-17 (group 1 without identifiable risk) as a non-triggering scenario.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbf52ac6ceec704ed159a042",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e70a1865380e215119dee0af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfb9ab5a79c742c3ac01f163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dabcbcc4f4b4ed600aa591444828d20d9c946e3330641cafa47f33db0482f019",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work can expose workers to biological agents (e.g. waste-water installations, contaminated demolition), bringing it within art. VII.1-1 and, for unintentional exposure, art. VII.1-18.",
+        "blind": true
+      },
+      "notes": "Quotation, actor, trigger and timing of art. VII.1-76 are correct; the cross-referenced derogation of art. VII.1-18 is missing."
+    },
+    {
+      "propositionId": "lk-cfbfe2ea-9948-478e-9756-07f9d9106222",
+      "inputSha256": "bdffb71f8a15a176fb09dc74b475786ada1eb3df2bd036bfe5ac5e44ebd90e1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents two separate entries of the infringement list (art. 5.4.15 renewal duty and art. 5.4.2 exemption sentence), while actor and action model only the renewal duty and treat art. 5.4.2 as an exception, which concerns holding a certificate at all rather than renewing it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Centre the title on the art. 5.4.15 listing and describe the art. 5.4.2 listing as context, or record it in its own proposition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2544eca13cd09b72fab724f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4ff264ea5735b07ab2361b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5997df877459836bd079ce46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cb2de3a3e14936a67e2471e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbce54e3799565cab9483f55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd7171fdd0dd4e5cf17d2232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fc46c872120638ce464ec78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7e51d92849ecc4672494e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f3f89a97f947f4bf6a02ee6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bdffb71f8a15a176fb09dc74b475786ada1eb3df2bd036bfe5ac5e44ebd90e1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning accessible constructions with a risk construction year in Flanders holds asbestos inventory certificates; the listing concerns owners, not contractors, as the record states.",
+        "blind": true
+      },
+      "notes": "Annex 1 art. 24 has only versions from 2026-04-01 and 2026-07-23 in the archive; VLAREMA arts. 5.4.2 and 5.4.15 and DABM art. 16.6.6 section 2 (EUR 50 to 400,000) verified; paragraph numbering discrepancy correctly flagged."
+    },
+    {
+      "propositionId": "lk-e54bfca3-43e4-4bb4-af28-72cb30143add",
+      "inputSha256": "a87c2238e9ff4e9c743c76b05b7d0b754dd665e53b87ec6967f843f7f720cb72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Points 3.2 and 8 of annex III.2-1 (unprotected circuits, signalling) are conditions that old installations may meet by way of derogation from art. III.2-6 (art. III.2-7), and art. III.2-8 excludes installations outside the AREI scope; the action states them as general employer duties, though the third condition gives the derogation context. The currency note also says force on 8 December 2026 was not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "In the action, say the annex III.2-1 points apply to old installations relying on the art. III.2-7 derogation, and mention the art. III.2-8 exclusion.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-203f8427398473e46e9ab342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-836c0a8d1e1b64423ffe9e7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30f7356d67018811d068dd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7b596ef6bfed3f8ad19be6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aebf9c2a9e70f7d959465fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ccb5f905bf4e4148011a54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e12ca28a563411dad684b477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4a392b466156a2335ea64d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40ada6457f132f7dc8608dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6535816b464c891e6ca3f2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5396b2eb7edf86e8e07e5f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb93acbb30197f540d3f5ed9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1568eb887b01a06a8323000f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643bc074ef6a1d9757888c7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e7158b3db93214d4b87f9c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Codex annexes III.2-1 and III.2-2 consolidated text (image only)", "AREI"],
+      "attestation": {
+        "propositionSha256": "a87c2238e9ff4e9c743c76b05b7d0b754dd665e53b87ec6967f843f7f720cb72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is an employer with electrical installations in its own buildings or grounds, within Codex art. III.2-1.",
+        "blind": true
+      },
+      "notes": "Arts. 84, 94 and 95 of the 2024 decree and Codex arts. III.2-6 to III.2-8 and III.2-21 verified."
+    },
+    {
+      "propositionId": "lk-ee3c6bad-7b41-46a8-a2cf-bfbe3de20d1c",
+      "inputSha256": "144988b0d84b9523323f6aed92a48ce61518ba39ec9208ec6e5b36cd1326ebd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a4324e9ea3f96e805f2346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623cf50d690949522905ec66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b21c9c207d02329b6933764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899b90bcd466a4ac03423699",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd71e6435acd4ea805a6587e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cd2bfcd3a1b7f5f275c0bf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-337ef87e212c2b81558e9a13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee31b677a785b7ecbf3c18f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "144988b0d84b9523323f6aed92a48ce61518ba39ec9208ec6e5b36cd1326ebd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the private partner under a pre-2020 annex 15 PPP agreement; the clause binds only through that agreement.",
+        "blind": true
+      },
+      "notes": "Art. II.8.1 quoted in full; one clause with one actor, kept as one record; currency limited to pre-2020 agreements as art. 1.2, 103 states."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.9,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.1,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

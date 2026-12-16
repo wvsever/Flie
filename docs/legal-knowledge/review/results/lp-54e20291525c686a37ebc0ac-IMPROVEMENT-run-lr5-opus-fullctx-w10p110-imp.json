@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-54e20291525c686a37ebc0ac",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w10p110-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:18:05Z",
+  "completedAt": "2026-12-15T21:20:25Z",
+  "assigned": [
+    "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
+    "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
+      "inputSha256": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275",
+      "outputSha256": "269087459eab9cc348a752c9a304ba8c13abe150fc699755212eacfe46e8cf10",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-fullctx-w10p110-a] Neither the title, actor nor conditions state what 'cleaning/maintenance' means. Art. 22, 2° of the Programme Act of 26 December 2022 (passage p-c5fc14d2c5c093cce4712085, as replaced by the Act of 5 November 2023, in force 3 December 2023) defines 'activiteit van reiniging en/of onderhoud' narrowly: a cleaning and/or maintenance activity within art. 1 § 1, fifth paragraph, of the royal decree of 9 February 1971 (cleaning joint committee), that is also work in immovable property under VAT Code art. 19 § 2, 2°, third paragraph, and is subject to a declaration under art. 30bis § 7 of the Act of 27 June 1969, whatever the joint committee of the performing company; art. 22, 3° defines the workplace as any immovable property where such activities are carried out. Read with its ordinary English meaning, 'maintenance workplace' would cover building maintenance and repair, which is construction work under the construction-site regime (art. 47 excludes only the persons and activities of art. 23). A company or Flie acting on this record could put construction maintenance under the cleaning registration regime instead of Checkinatwork. The record also links no scope record (for example lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'Applies only to cleaning and/or maintenance activities as defined in art. 22, 2° (cleaning activities within art. 1 § 1, fifth paragraph, of the royal decree of 9 February 1971 that are also work in immovable property under VAT Code art. 19 § 2, 2°, third paragraph, and subject to a declaration under art. 30bis § 7 of the Act of 27 June 1969), at a workplace as defined in art. 22, 3°'; cite passage p-c5fc14d2c5c093cce4712085; make the title say 'cleaning activities within art. 22, 2°'; add a DEPENDS_ON edge to the scope or definition record; and add a negative scenario (repair or maintenance of a building by a construction company is not within this regime).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archived HTML: art. 22, 2° (replaced by the Act of 5 November 2023, art. 17, in force 3 December 2023) defines the activity cumulatively (art. 1 § 1, fifth paragraph, RD 9 February 1971; work in immovable property under VAT Code art. 19 § 2, 2°, third paragraph; subject to an art. 30bis § 7 declaration; whatever the joint committee) and art. 22, 3° defines the workplace by those activities. Title and actor now name the art. 22, 2° definition; a new first condition states it (e7-e10); DEPENDS_ON edge to the scope record lk-f51f8e8a added; negative scenario (building repair or installation maintenance not covered by the word 'maintenance' alone) added as a limitation.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "p-c5fc14d2c5c093cce4712085"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-fullctx-w10p110-b] The title and actor apply the registration duty to any 'cleaning/maintenance workplace', but the chapter applies only to cleaning and/or maintenance activities as defined in art. 22, 2° of the Programme Act of 26 December 2022 (as replaced by the Act of 5 November 2023, art. 17, in force 3 December 2023; passage p-c5fc14d2c5c093cce4712085): a cleaning and/or maintenance activity within art. 1 § 1, fifth paragraph, of the royal decree of 9 February 1971 (joint committees) that is also work in immovable property within VAT Code art. 19 § 2, 2°, third paragraph, and that is subject to a declaration under art. 30bis § 7 of the Act of 27 June 1969, whatever the company's joint committee; art. 22, 3° defines the workplace by reference to those activities. The record neither states this nor links the scope record lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8. Read alone, it tells a field-service company that maintains installations (heating, electrical, lifts) that every person at its maintenance sites must be registered in the cleaning regime, which the definition does not support (self-contained probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle to 'Presence and rest breaks of every natural person at a workplace where cleaning and/or maintenance activities within Programme Act 2022 art. 22, 2° are carried out must be registered electronically'; add a condition quoting art. 22, 2° (passage p-c5fc14d2c5c093cce4712085: PC-121 sense cleaning/maintenance that is also immovable work and subject to an art. 30bis § 7 declaration, regardless of joint committee) with its 2023 amendment date; add a DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8; add a negative scenario (technical maintenance of installations outside that definition is not covered).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archived HTML: art. 22, 2° (replaced by the Act of 5 November 2023, art. 17, in force 3 December 2023) defines the activity cumulatively (art. 1 § 1, fifth paragraph, RD 9 February 1971; work in immovable property under VAT Code art. 19 § 2, 2°, third paragraph; subject to an art. 30bis § 7 declaration; whatever the joint committee) and art. 22, 3° defines the workplace by those activities. Title and actor now name the art. 22, 2° definition; a new first condition states it (e7-e10); DEPENDS_ON edge to the scope record lk-f51f8e8a added; negative scenario (building repair or installation maintenance not covered by the word 'maintenance' alone) added as a limitation.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "p-c5fc14d2c5c093cce4712085"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3763d4943f490eacf25d3347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3"
+      },
+      "unreadSources": [
+        "royal decree of 9 February 1971 establishing certain joint committees (art. 1 § 1, fifth paragraph) not analysed"
+      ],
+      "notes": "Scope limited to the cumulative art. 22, 2° definition; formal review reset to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531",
+      "inputSha256": "79b003ee17615271fe1fcae0924f1e196cbe876f87d04456a379cdab57ccc73a",
+      "outputSha256": "62dac1ff0a7510497b4d7d1fc788304bd79c1a41ac0d8f5522b94549015c8c5e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-fullctx-w10p110-a] The exception's reach is set by art. 23, which uses the defined term of art. 22, 2°. Art. 22, 2° of the Programme Act of 26 December 2022 (passage p-c5fc14d2c5c093cce4712085, as replaced by the Act of 5 November 2023, in force 3 December 2023) defines 'activiteit van reiniging en/of onderhoud' narrowly: a cleaning and/or maintenance activity within art. 1 § 1, fifth paragraph, of the royal decree of 9 February 1971 (cleaning joint committee), that is also work in immovable property under VAT Code art. 19 § 2, 2°, third paragraph, and is subject to a declaration under art. 30bis § 7 of the Act of 27 June 1969, whatever the joint committee of the performing company; art. 22, 3° defines the workplace as any immovable property where such activities are carried out. The record states the persons and activities as '(cleaning and/or maintenance activities)' with empty conditions and does not give this definition or link a definition record. A construction company reading 'maintenance' in its ordinary sense would treat its building maintenance or repair work as excluded from construction-site registration (Checkinatwork), which is a material wrong action: only defined cleaning activities, and the natural persons of art. 23 performing them, are excluded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'The excluded activities are only cleaning and/or maintenance activities as defined in art. 22, 2° (cleaning activities within art. 1 § 1, fifth paragraph, of the royal decree of 9 February 1971 that are also work in immovable property under VAT Code art. 19 § 2, 2°, third paragraph, and subject to a declaration under art. 30bis § 7), and the natural persons of art. 23 in that capacity; other works in immovable property, including building maintenance and repair, remain under Chapter V Section 4 of the Wellbeing Act.' Cite p-c5fc14d2c5c093cce4712085 and p-b4dba33c250c01ca9294a416, add a DEPENDS_ON edge to the scope or definition record, and add a negative scenario.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archived HTML: art. 47 excludes the persons and activities of art. 23, and art. 22, 2° (replaced by the Act of 5 November 2023, in force 3 December 2023) defines the activity cumulatively. Actor now refers to the art. 22, 2° definition; a new condition states the definition and that other works in immovable property, including building maintenance and repair outside it, stay under Chapter V Section 4 of the Wellbeing Act where its conditions are met (e2-e5); DEPENDS_ON edge to lk-f51f8e8a added; negative scenario added as a limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-c5fc14d2c5c093cce4712085",
+            "p-b4dba33c250c01ca9294a416"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-fullctx-w10p110-b] The actor glosses art. 23 activities as '(cleaning and/or maintenance activities)' without the art. 22, 2° definition (passage p-c5fc14d2c5c093cce4712085), so technical maintenance outside that definition could be read as excluded from Checkinatwork. The title's 'under the cleaning/maintenance regime' limits it sufficiently for a pass.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the actor, state 'cleaning and/or maintenance activities as defined in art. 22, 2°' and link lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archived HTML: art. 47 excludes the persons and activities of art. 23, and art. 22, 2° (replaced by the Act of 5 November 2023, in force 3 December 2023) defines the activity cumulatively. Actor now refers to the art. 22, 2° definition; a new condition states the definition and that other works in immovable property, including building maintenance and repair outside it, stay under Chapter V Section 4 of the Wellbeing Act where its conditions are met (e2-e5); DEPENDS_ON edge to lk-f51f8e8a added; negative scenario added as a limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-c5fc14d2c5c093cce4712085",
+            "p-b4dba33c250c01ca9294a416"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3"
+      },
+      "unreadSources": [
+        "royal decree of 9 February 1971 establishing certain joint committees (art. 1 § 1, fifth paragraph) not analysed"
+      ],
+      "notes": "Scope limited to the cumulative art. 22, 2° definition; formal review reset to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

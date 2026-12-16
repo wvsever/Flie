@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1d8cd4ec5ac772338266a8b5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-1d8c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e863dc9c8d5178523f311258f510af4785346ba",
+  "startedAt": "2026-12-16T01:18:35Z",
+  "completedAt": "2026-12-16T01:26:32Z",
+  "assigned": [
+    "lk-024a2515-e0e7-4a41-9f64-a4b7bad78aef",
+    "lk-1590aa2c-e766-4598-9c57-77c7824d1bd4",
+    "lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-024a2515-e0e7-4a41-9f64-a4b7bad78aef",
+      "inputSha256": "13516352645365a62fe7f736e3a21a93933f3f9d880cc7aece050fbf8d6e34d8",
+      "outputSha256": "559cbc6fd5cf26b1960e0c0a1f18a380418a80940be00cc9fcfee1dba4a84702",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines independently amendable rules from four articles: the menu of remedies and their non-cumulation (art. 5.224, first and second paragraphs), the notice-of-default requirement with its definition, the possible period and the exceptions where notice is useless (arts. 5.224 third paragraph, 5.231, 5.233, which per art. 5.231 second paragraph also govern dissolution under art. 5.83), and the separate right to claim performance in kind in court unless impossible or abusive (art. 5.234). The notice rules have their own trigger and exceptions and serve more than these remedies; the action field mixes a choice of remedies with a procedural prerequisite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e9", "e13"],
+          "proposedCorrection": "Split into (a) remedies available to the creditor for attributable non-performance and the ban on cumulating incompatible remedies (art. 5.224 first two paragraphs, with art. 5.234 first paragraph as the limit on performance in kind, or as its own record) and (b) the notice-of-default requirement for performance in kind and damages: definition (5.231 first paragraph), period required by law, contract or good faith (5.231 third paragraph) and the cases where notice is useless (5.233, all six points or explicitly bounded). Link successors to this record.",
+          "resolutionNote": "Split into three successors: lk-3575ed7b-7ae8-4d47-81c4-97c48dea740d (art. 5.224 first and second paragraphs, remedies and non-cumulation), lk-676e66a6-df99-446e-a5c8-c0caf9c35014 (notice of default: art. 5.224 third paragraph, arts. 5.231 and 5.233) and lk-db35bf7b-1fe5-4462-a2ed-c9f0d09ec581 (art. 5.234, both paragraphs); each with SPLIT_FROM, scope exception, the art. 64 transition and DEPENDS_ON from A and C to B.",
+          "resolutionEvidence": [
+            "p-6bb41cecc58406c53f501640",
+            "p-402b986f8f146875e5221b3d",
+            "p-8d0c6e33f5ef86d2fde1602a",
+            "p-a2b48fde1659ebd30c5479dc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f2] Art. 5.233 lists six cases; points 1 (breach of an obligation not to do, relevant for example to non-compete or non-solicitation clauses with subcontractors) and 6 (extracontractual liability) are omitted, and art. 5.234 second paragraph (no enforcement by coercion of the person) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "List all six cases of art. 5.233 in the notice-of-default successor.",
+          "resolutionNote": "The notice successor lk-676e66a6-df99-446e-a5c8-c0caf9c35014 lists all six cases of art. 5.233 (including 1 obligation not to do and 6 extra-contractual liability) and keeps 'met name' as non-exhaustive; the performance-in-kind successor lk-db35bf7b-1fe5-4462-a2ed-c9f0d09ec581 states art. 5.234 second paragraph.",
+          "resolutionEvidence": ["p-8d0c6e33f5ef86d2fde1602a", "p-a2b48fde1659ebd30c5479dc"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record bundles independently amendable rules from four articles with different consequences: the catalogue of remedies and non-cumulation (art. 5.224 first and second paragraphs), the notice-of-default requirement and its definition and period (arts. 5.224 third paragraph and 5.231), the exceptions to notice (art. 5.233) and the court claim for performance in kind unless impossible or abusive (art. 5.234). The limitation explains merging 5.231/5.233, but not why the remedy catalogue and art. 5.234 share the record; kind 'obligation' fits only the notice requirement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e9", "e13"],
+          "proposedCorrection": "Split into (a) remedies available on attributable non-performance and non-cumulation of incompatible remedies (5.224 first-second paragraphs); (b) notice of default before performance in kind or damages, its definition, the possible period and the art. 5.233 exceptions (5.224 third paragraph, 5.231, 5.233); (c) right to claim performance in kind in court unless impossible or abusive, and the bar on enforcement by personal coercion (5.234). Keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1, following the three-way proposal: remedies (lk-3575ed7b-7ae8-4d47-81c4-97c48dea740d), notice of default with art. 5.233 (lk-676e66a6-df99-446e-a5c8-c0caf9c35014), performance in kind and the bar on personal coercion (lk-db35bf7b-1fe5-4462-a2ed-c9f0d09ec581).",
+          "resolutionEvidence": [
+            "p-6bb41cecc58406c53f501640",
+            "p-402b986f8f146875e5221b3d",
+            "p-8d0c6e33f5ef86d2fde1602a",
+            "p-a2b48fde1659ebd30c5479dc"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] Art. 5.233 also lists breach of an obligation not to do (1°) and extra-contractual liability (6°); the record says 'other listed cases omitted'. Breach of a negative obligation is relevant to construction (for example a non-compete or a ban on certain works).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add art. 5.233 1° to the listed cases, or state the omitted cases explicitly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "All six art. 5.233 cases listed in lk-676e66a6-df99-446e-a5c8-c0caf9c35014.",
+          "resolutionEvidence": ["p-8d0c6e33f5ef86d2fde1602a"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f3] The limitation says amendments to the cited articles were not verified, but the archived Book 5 change list (Act 22 July 2026: 5.11, 5.74, 5.80, 5.89, 5.160; Act 7 Feb 2024: 5.89, 5.127, 5.237; Act 30 July 2022: 5.211, 5.245) and the archived 2026 Act show no amendment of arts. 5.224, 5.231, 5.233 or 5.234.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the archived change list and the 22 July 2026 Act do not amend these articles.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived Book 5 change list (Acts of 22 July 2026: 5.11, 5.74, 5.80, 5.89, 5.160; 7 February 2024: 5.89, 5.127, 5.237; 30 July 2022: 5.211, 5.245); each successor states that arts. 5.224-5.234 are not amended, and the original's split note says so.",
+          "resolutionEvidence": ["p-6bb41cecc58406c53f501640"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-356db569d390f66ddf77b491",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9358eb2ed9fafe4a2f45a3a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402b986f8f146875e5221b3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42311350b51cfa532c8aa924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b48fde1659ebd30c5479dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d8be5430205c37570fd38a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Book 7 of the Civil Code (special rules for works contracts from 1 September 2027) was not read for these articles"
+      ],
+      "notes": "Split on the two MAJOR atomicity findings; content verified correct against arts. 5.224, 5.231, 5.233 and 5.234. Original marked SPLIT with review null; successors carry the Book 5 transition (art. 64) and the scope exception of art. 5.224.",
+      "successorIds": [
+        "lk-3575ed7b-7ae8-4d47-81c4-97c48dea740d",
+        "lk-676e66a6-df99-446e-a5c8-c0caf9c35014",
+        "lk-db35bf7b-1fe5-4462-a2ed-c9f0d09ec581"
+      ]
+    },
+    {
+      "propositionId": "lk-1590aa2c-e766-4598-9c57-77c7824d1bd4",
+      "inputSha256": "1ad119ee9640ac47edc7c2d78a550462676f8803dd62e657e3329e85a7a3ec9c",
+      "outputSha256": "2beac575670f78f4542d300a085f84c69563d256cea544b87b4317109e4299a5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Two articles with different main actors and consequences are combined: art. 5.237 (the debtor owes full repair, in kind or money, with Book 6 applying by analogy) and art. 5.238 (the creditor must take reasonable measures to prevent and limit harm, may recover their reasonable costs and bears the damage from failing to do so). The actor field names both parties and the action joins two obligations of different persons.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the debtor's duty of full repair under art. 5.237 with Book 6 applying by analogy unless incompatible (Act of 7 February 2024, from 1 January 2025) and (b) the creditor's duty to mitigate under art. 5.238 with cost recovery and the consequence of failure. Link successors.",
+          "resolutionNote": "Split into lk-622618cf-97fb-4d5e-b9db-db3b70180f4e (art. 5.237, debtor's full repair, Book 6 by analogy unless incompatible, wording from 1 January 2025 with the previous reference to old arts. 1382-1386bis from art. 5 of the Act of 7 February 2024 and its art. 44 transition) and lk-e4eba544-e7a0-4788-afef-5a4d2d71bd67 (art. 5.238, creditor's duty to mitigate, cost recovery and consequence of failure).",
+          "resolutionEvidence": [
+            "p-0e1d116b7b0962fd599867c3",
+            "p-aceaf750f8e1b9fa23bd2f08",
+            "p-c0ad24671392490c6b2e83af",
+            "p-5c1b86978080b012ff456302"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Quote e2 stops before 'tenzij zijn aard en strekking hiermee onverenigbaar is', which the condition states; the words are in the cited passage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 to include the incompatibility proviso.",
+          "resolutionNote": "In lk-622618cf-97fb-4d5e-b9db-db3b70180f4e the quotation now includes 'tenzij [1 zijn]1 aard en strekking hiermee onverenigbaar is'.",
+          "resolutionEvidence": ["p-0e1d116b7b0962fd599867c3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Two articles with distinct actors and consequences are combined: the debtor's duty of full repair in kind or money with Book 6 by analogy (art. 5.237) and the creditor's duty to mitigate, recovery of mitigation costs and bearing of avoidable loss (art. 5.238). The actor field names both parties; under the ATOMICITY probe a distinct actor gets its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 5.237: on attributable non-performance the debtor owes full repair in kind or in money, Book 6 applying by analogy unless incompatible (wording in force 1 January 2025); (b) art. 5.238: the creditor must take reasonable measures to prevent and limit the harm, may recover their reasonable costs from the debtor and bears damage resulting from not taking them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1.",
+          "resolutionEvidence": ["p-0e1d116b7b0962fd599867c3", "p-aceaf750f8e1b9fa23bd2f08"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] 'Book 6 applies by analogy' and 'the creditor may recover reasonable costs' are consequences or rules, not conditions; 'damage from failure to mitigate is borne by the creditor' is a consequence rather than an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "proposedCorrection": "Move these statements to action or limitations in the split records.",
+          "rootCause": "OTHER",
+          "resolutionNote": "In the successors, Book 6 by analogy is a condition of the repair duty in lk-622618cf-97fb-4d5e-b9db-db3b70180f4e (it qualifies the duty), while cost recovery and bearing the avoidable loss are stated in the action of lk-e4eba544-e7a0-4788-afef-5a4d2d71bd67 as consequences, not as conditions or exceptions.",
+          "resolutionEvidence": ["p-0e1d116b7b0962fd599867c3", "p-aceaf750f8e1b9fa23bd2f08"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b50195357177fbe0143de91a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e1d116b7b0962fd599867c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aceaf750f8e1b9fa23bd2f08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e855560933a90dee4018f909",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0ad24671392490c6b2e83af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Content of Book 6 and its interaction with art. 44 of the Act of 7 February 2024 for contractual damages"
+      ],
+      "notes": "Split on the two MAJOR atomicity findings; art. 5.237 amendment by art. 5 of the Act of 7 February 2024 (in force 1 January 2025) verified, including the replaced reference to old arts. 1382-1386bis.",
+      "successorIds": [
+        "lk-622618cf-97fb-4d5e-b9db-db3b70180f4e",
+        "lk-e4eba544-e7a0-4788-afef-5a4d2d71bd67"
+      ]
+    },
+    {
+      "propositionId": "lk-b2ed16c4-e95e-45cf-b412-2b5b167e6055",
+      "inputSha256": "1ce6213691973e62dfa1afc35ae15dc478bde7e2a9262180b9548c1e5011ac77",
+      "outputSha256": "3842b8c0ffc216c15b245fd2be54fe3ccfccb79001a04e9551096a8674f11aea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The archived Breyne Act (breyne-act-1971, art. 5 second paragraph, p-4fb711a528114bb9444149a7) derogates from these articles for contracts within its scope (construction or sale of houses and apartments to be built, art. 1, with art. 3 making the Civil Code apply subject to its derogations): the risk under arts. 1788 and 1789 cannot pass before provisional acceptance of the works, or for an apartment before provisional acceptance of the private parts. This is a construction-specific, mandatory derogation that changes when the risk passes and is not mentioned; the limitations only say contract terms, insurance and case law were not researched.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add an exception or limitation citing Breyne Act art. 5, second paragraph (p-4fb711a528114bb9444149a7): for contracts within the Breyne Act's scope, risk under arts. 1788-1789 does not pass before provisional acceptance; note that art. 41 of the Act of 22 July 2026 replaces the reference with arts. 7.4.24-7.4.25 from 1 September 2027. Do not decide Breyne scope for a given contract.",
+          "resolutionNote": "Verified Breyne Act art. 5, second paragraph, with arts. 1 and 3: added an exception that for contracts within the Breyne Act the risk under arts. 1788-1789 cannot pass before provisional acceptance (for an apartment, of the private parts), without deciding scope; added timing that art. 41 of the Act of 22 July 2026 replaces the reference with arts. 7.4.24-7.4.25 from 1 September 2027. The derogation is not called mandatory because art. 13 of the Breyne Act was not re-read.",
+          "resolutionEvidence": [
+            "p-4fb711a528114bb9444149a7",
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-35878eea666dbbce4cb2c91c",
+            "p-51027582bc5fd5cd18d441bc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] The repeal and transition are described from the source registry as 'not verified', but the 2026 Act is archived: art. 45, points 48-50 repeal old arts. 1787 to 1799; art. 50 first paragraph puts them in force on 1 September 2027 (not among the early articles 6, 8, 11, 14, 15); art. 49 keeps the previous rules for future effects of earlier acts and later acts on earlier obligations unless the parties agreed otherwise.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite arts. 45 (48-50), 49 and 50 of civil-code-book-7-act-2026 as verified and phrase the transition in the words of art. 49.",
+          "resolutionNote": "Timing now cites art. 45, 48°, art. 49 and art. 50 of the archived Act of 22 July 2026 (publication 23 September 2026, in force 1 September 2027) in the words of art. 49; the unverified registry note was replaced.",
+          "resolutionEvidence": [
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-d281bc665e87b0d940f4d2a4",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] The repeal is stated from the source registry and called unverified, but the archived Act of 22 July 2026 confirms it: art. 45, 48° repeals arts. 1787 to 1797 (49° art. 1798 onwards), the Act enters into force on 1 September 2027 (art. 50, first paragraph; not among the early articles 6, 8, 11, 14, 15), and art. 49 keeps the previous rules for future effects of earlier acts and for later acts concerning obligations from them unless the parties agreed otherwise. Arts. 1787-1790 are therefore in force on the review date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite civil-code-book-7-act-2026 arts. 45 (48°), 49 and 50 directly and state that arts. 1787-1790 apply until 31 August 2027 and afterwards to earlier contracts under art. 49.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same as a/f2; the record states that arts. 1787-1790 are in force on 16 December 2026 and keep applying under art. 49 unless the parties agreed otherwise.",
+          "resolutionEvidence": [
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-d281bc665e87b0d940f4d2a4",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-a1b1b703e0b194d9db44abbe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c534f81de38ea1aa72b518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d872f15e2b2628863313ef09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e21e2127e22ed8341fd425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f208910214cc3ef32e286658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9530761b156a2f24d8f3c50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e9271c25e573f8b45a5246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb711a528114bb9444149a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51027582bc5fd5cd18d441bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Breyne Act art. 13 and implementing royal decree threshold for renovation works (not re-read)",
+        "Book 7 arts. 7.4.24-7.4.25 (not read)"
+      ],
+      "notes": "Kept as one record (both reviewers accept the material/labour pairing); MAJOR Breyne derogation added, transition verified in the archived 2026 Act."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-imp/run-lr5-opus-w8-1d8c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

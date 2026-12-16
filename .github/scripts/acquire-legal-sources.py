@@ -6,6 +6,7 @@ identity, completeness, dates and personal data before adding them to legal-sour
 """
 import concurrent.futures
 import hashlib
+import http.client
 import json
 import pathlib
 import re
@@ -69,6 +70,9 @@ def acquire(source, output, hosts):
     try:
         headers = {"User-Agent": "Flie-legal-source-acquisition/1.0", "Accept": "text/html,application/pdf,application/xhtml+xml"}
         publisher = urllib.parse.urlsplit(source["url"])
+        if (publisher.scheme != "https" or publisher.hostname not in hosts or publisher.username is not None
+                or publisher.password is not None or publisher.port not in (None, 443)):
+            raise ValueError("unapproved publisher URL")
         if publisher.hostname == "publications.europa.eu" and publisher.path.startswith("/resource/celex/"):
             # Official Publications Office REST interface (not the EUR-Lex browser).
             languages = urllib.parse.parse_qs(publisher.query).get("language", ["eng"])
@@ -81,6 +85,9 @@ def acquire(source, output, hosts):
         req = urllib.request.Request(source["url"], headers=headers)
         with urllib.request.build_opener(Redirects(hosts)).open(req, timeout=25) as response:
             data = response.read(LIMIT + 1)
+            declared = response.headers.get("Content-Length") if hasattr(response.headers, "get") else None
+            if response.status != 200 or (declared is not None and (not declared.isdecimal() or int(declared) != len(data))):
+                return dict(result, outcome="NOT_DOWNLOADED", reason="incomplete HTTP response", httpStatus=response.status)
             final_url = response.geturl()
             content_type = response.headers.get_content_type()
             result.update(finalUrl=final_url, contentType=content_type, httpStatus=response.status)
@@ -89,9 +96,13 @@ def acquire(source, output, hosts):
         if len(data) < 400:
             return dict(result, outcome="REJECTED", reason="response too short")
         if data.startswith(b"%PDF-") and content_type in ("application/pdf", "application/octet-stream"):
+            if not data.rstrip().endswith(b"%%EOF"):
+                return dict(result, outcome="REJECTED", reason="PDF end marker missing")
             ext = "pdf"
         elif content_type in ("text/html", "application/xhtml+xml"):
             ext = "html"
+            if not re.search(rb"</html\s*>\s*$", data, re.I):
+                return dict(result, outcome="REJECTED", reason="HTML closing marker missing")
             head = data[:25000].decode("utf-8", errors="replace")
             title = re.search(r"<title[^>]*>(.*?)</title>", head, flags=re.I | re.S)
             if result.get("requestedLanguage"):
@@ -119,13 +130,17 @@ def acquire(source, output, hosts):
             return dict(result, outcome="REJECTED", reason="unexpected media type")
         path = output / (source["id"] + "." + ext)
         path.write_bytes(data)
+        # Transport checks do not prove legal identity, version, annex completeness or lawful reuse.
+        result["validation"] = {"transport": "SCREENED", "identity": "UNVERIFIED",
+                                "version": "UNVERIFIED", "completeness": "UNVERIFIED",
+                                "privacyAndReuse": "UNVERIFIED", "legalForce": "UNVERIFIED"}
         return dict(result, outcome="DOWNLOADED_UNREVIEWED", file=path.name,
                     bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     except urllib.error.HTTPError as error:
         return dict(result, outcome="NOT_DOWNLOADED", reason="HTTP error", httpStatus=error.code)
     except ValueError:
         return dict(result, outcome="NOT_DOWNLOADED", reason="invalid URL or publisher redirect rejected")
-    except (OSError, urllib.error.URLError) as error:
+    except (OSError, urllib.error.URLError, http.client.HTTPException) as error:
         return dict(result, outcome="NOT_DOWNLOADED", reason=type(error).__name__)
 
 
