@@ -1,0 +1,884 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e77e50a6e9d1a1ec671c9bb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-9e77-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d6664b6438934b362009fedb64820a128727c32",
+  "startedAt": "2026-12-16T12:51:13Z",
+  "completedAt": "2026-12-16T13:08:48Z",
+  "assigned": [
+    "lk-1379d6f1-b7a5-4889-89c4-7e758404d2af",
+    "lk-aa7e2664-c016-42f2-bcfd-b9c71bdb9524",
+    "lk-bbad4485-bf29-4399-bd96-ea200047f577",
+    "lk-e3ea6334-05be-4c8f-aad9-3c11a99cb930",
+    "lk-ee8c998e-b53d-482a-b09a-e4e1713bdd9a",
+    "lk-f1b73b2c-49c0-480e-b11e-b46c1d59cf46",
+    "lk-f8965cd4-f1a5-4b97-a3fb-f7dbce9189f0",
+    "lk-fec0c2b8-a81c-4fb9-8938-0a900c0476b7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1379d6f1-b7a5-4889-89c4-7e758404d2af",
+      "inputSha256": "f6a8d764dad79bbf04bde49a6c83f890d39b4d675394bc32a2ea0b43e514b4ab",
+      "outputSha256": "7b5328ff0abd04561d1edbb9ab1719fb0721a7e121da20db057baaaba28dc49e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The limitation says the annual period in Article 37(4)(c) needs context beyond the truncated quotation; the cited passage p-e5eba2ac8f73340b35fe4a69 already contains 'per jaar', and Article 38(5) in the archived consolidation confirms the 'unless relying on Article 37(4)(c)' rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Extend quote e1 to '... of in een of meer mengsels per jaar' and drop the sentence about needing further context.",
+          "resolutionNote": "e1 extended to 'per jaar' and the stale sentence on needing further context removed from the limitation and applicability limits.",
+          "resolutionEvidence": ["e1", "p-e5eba2ac8f73340b35fe4a69"],
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-p1007-20261214-2110 f1] Evidence e1 truncates the annual and mixture qualifier of Article 37(4)(c), although the complete Dutch passage supports it. The Dutch and English SDS necessity qualifiers differ; do not extend the core duty into a definitive SDS content rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add complete exact evidence for the total annual substance threshold, bind Article 39(1) applicability deadline and Article 2 Title V exclusions where relevant; keep the disputed SDS qualifier explicitly separate and unresolved pending authentic multilingual/corrigendum verification.",
+          "resolutionNote": "Verified in Art. 37(4)(c) (p-e5eba2ac8f73340b35fe4a69): e1 now quotes the full qualifier including 'per jaar'. Added Art. 39(1) twelve-month compliance period (e4, p-f4a2eef3daa1605daeeef493) as timing and the Title V exclusions of Art. 2(5) and 2(7) (e5-e7) as exceptions. The SDS-qualifier divergence stays a separate, bounded limitation that is not automated; authentic multilingual OJ text remains unread.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-e5eba2ac8f73340b35fe4a69",
+            "p-f4a2eef3daa1605daeeef493",
+            "p-a7ea385996f766e3e8ff88ef",
+            "p-21c708815638de2519f21b00"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1907/2006, its amendments and corrigenda (only the archived Dutch EUR-Lex consolidation of 22 June 2026 was read)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: full Art. 37(4)(c) quotation, Art. 39(1) timing and Art. 2(5)/(7) Title V exclusions added; stale limitation removed."
+    },
+    {
+      "propositionId": "lk-aa7e2664-c016-42f2-bcfd-b9c71bdb9524",
+      "inputSha256": "da5fe2cc7cd4150b840118988795a1986816dd6c9470063fdfd21c92f3164673",
+      "outputSha256": "1b796b852d4c746ac58932ddf8ed4d51fbaca952e6923a91ae384e7e848dab12",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Agency web pages are guidance and never lead a normative record; where the binding text is archived it must lead. The Codex on well-being at work (wellbeing-at-work-code-2017, Justel consolidation incorporating RD 19 December 2025 in force 22 December 2025) and the Welfare Act (welfare-act-1996, updated to 1 June 2026) are archived but were not read or cited; the record is an obligation-type record whose operative duty rests only on fps-asbestos-faq. The binding texts address employers and 'ondernemingen': Welfare Act art. 6bis (employers using or being an accredited undertaking for removal releasing significant quantities), Codex art. VI.3-1 (title 3 extended to accredited undertakings under art. 6bis and to undertakings on the VI.4-23 list), VI.3-50 (removal only by undertakings accredited under title 4; simple handling also by listed undertakings and VI.4-20 second-paragraph employers) and VI.4-20. None of them expressly states that a self-employed person without staff must be accredited or listed where workers may later be exposed; that is the FPS's reading, and Directive (EU) 2023/2668 art. 15 is a directive addressed to Member States, not a duty on the self-employed person.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Re-base the record on Codex arts. VI.3-1, VI.3-50, VI.4-20 and Welfare Act art. 6bis as the leading evidence; state the self-employed extension as the FPS's interpretation (kind guidance/interpretation, not obligation), with legal force UNKNOWN where the Codex text does not state it; describe Directive art. 15 as a transposition obligation of the Member State.",
+          "resolutionNote": "Verified: Welfare Act art. 6bis addresses employers; Codex art. I.1-2 limits the Codex to employers, workers and assimilated persons; art. VI.3-1 extends title 3 to accredited and listed undertakings; art. VI.3-50 reserves removal. None states the self-employed extension. Record rebuilt with these texts leading (e6-e13), kind changed to reference, the extension stated as FPS reading with unknown legal force, and Directive art. 15 stated as a Member-State transposition duty (e14, e15).",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e13",
+            "e14",
+            "e15",
+            "p-3ab1e924d89b64a881e5081a",
+            "p-aef756fd49661ab3563aaa0f",
+            "p-16f8037e5e50330c83281713",
+            "p-5ff3104d6d2f6932944fab0c",
+            "p-61663027acf883c45b651e84"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Codex art. VI.4-20 second paragraph (in force 22 December 2025) lets employers that carry out simple-handling removal only in their own undertaking do so after notifying HUA and meeting section 2 conditions, without listing; the record's 'accredited or listed' alternative omits this route, and the private-home example is an FAQ illustration, not a legal exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the VI.4-20 second-paragraph route from the Codex and relabel the roof examples as FAQ illustrations.",
+          "resolutionNote": "Art. VI.4-20, second paragraph, own-undertaking route added as an exception (e11, e12); roof examples relabelled as FAQ illustrations, not legal exceptions.",
+          "resolutionEvidence": ["e11", "e12", "p-72e97cdb7fbaa679f6b0c058"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The archived Justel Codex consolidation already contains Book VI titles 3 and 4 as amended by the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) and the Welfare Act art. 6bis is archived (welfare-act-1996). Under the wave rule, where binding text exists in legal-sources/ it must lead; this record rests only on the FPS FAQ (INSTRUCTION) and states a legal duty ('must') from it, saying the Codex was not read. Binding text: Welfare Act art. 6bis (employer must use an accredited undertaking for demolition/removal that can release significant quantities of asbestos; an employer carrying out such works must be accredited), Codex VI.3-1 (title 3 also applies to accredited undertakings and to undertakings on the VI.4-23 list), VI.3-50 (removal only by accredited undertakings; simple handling also by listed undertakings and by employers under VI.4-20 second paragraph) and VI.4-20. None of these expressly addresses a self-employed person without staff; the extension to such persons where workers are or may later be exposed, and the private-home example, is the FPS's interpretation and must be presented as such, with the binding provisions leading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Lead with Welfare Act art. 6bis and Codex VI.3-1, VI.3-50 and VI.4-20 (version in force from 22 December 2025) as the binding rule for undertakings; state the self-employed-without-staff reading and the examples as FPS guidance (MODALITY: guidance, not a statutory 'must'); keep the record's 'guidance, not law' label and set authorityType accordingly.",
+          "resolutionNote": "Same as Opus a f1: binding Welfare Act art. 6bis and Codex arts. VI.3-1, VI.3-50 and VI.4-20 now lead; the self-employed extension and examples are FPS guidance; authorityType MIXED, kind reference.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-3ab1e924d89b64a881e5081a",
+            "p-aef756fd49661ab3563aaa0f",
+            "p-16f8037e5e50330c83281713"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] Directive (EU) 2023/2668 is archived (eu-asbestos-directive-2023-2668); its art. 15 (inserted in Directive 2009/148/EC) requires undertakings to hold a permit before demolition or asbestos removal works, which the FAQ cites. The record says the directive was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Cite the archived directive's art. 15 as context (not directly applicable to undertakings; transposed by the RD of 19 December 2025).",
+          "resolutionNote": "Directive (EU) 2023/2668 art. 15 (as inserted in Directive 2009/148/EC) and art. 2(1) transposition date cited as context, not as a duty on the self-employed; stale 'not read' note removed.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "p-61663027acf883c45b651e84",
+            "p-bd54c680983a53226077bb85"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef756fd49661ab3563aaa0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61663027acf883c45b651e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd54c680983a53226077bb85",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 January 2001 on temporary or mobile construction sites (not examined for the self-employed)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: rebuilt on Welfare Act art. 6bis and Codex arts. I.1-2, VI.3-1, VI.3-50, VI.4-20; self-employed extension stated as FPS reading with unknown legal force."
+    },
+    {
+      "propositionId": "lk-bbad4485-bf29-4399-bd96-ea200047f577",
+      "inputSha256": "c78bcda42fa8cef31f153214e6871fa44cab0b69dc7784595c350c028922532b",
+      "outputSha256": "fffacffde446486ef38a2cbeeed457ddb38415c36e40bf629acde95b9668a1e4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Agency web pages are guidance and never lead a normative record; where the binding text is archived it must lead. The Codex on well-being at work (wellbeing-at-work-code-2017, Justel consolidation incorporating RD 19 December 2025 in force 22 December 2025) and the Welfare Act (welfare-act-1996, updated to 1 June 2026) are archived but were not read or cited; the record is an obligation-type record whose operative duty rests only on fps-asbestos-faq. The duty is in Codex arts. VI.3-50 second paragraph, VI.4-20 (accredited or listed), VI.4-21 (conditions, including annex VI.4-2 reference framework, trained persons, no agency workers, validation of methods within two years) and VI.4-23 (notification to HUA on the FPS form, then listing).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Cite Codex arts. VI.3-50, VI.4-20, VI.4-21 and VI.4-23 as leading evidence; keep FAQ quotes only as guidance context.",
+          "resolutionNote": "Split into lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba and lk-058f0527-96e2-4d29-95b1-abff90178669. Successor lk-d2dbdb68 rests on Codex arts. VI.4-20, VI.4-21 and VI.4-23 (verified); FAQ quotes kept as guidance. The authorisation duty itself is already stated on the binding text in lk-2dc94770 (VI.3-50) and lk-a9bbe44e (VI.4-20/21), linked rather than duplicated.",
+          "resolutionEvidence": [
+            "p-68a7ada5eed0bc0e21a3165a",
+            "p-72e97cdb7fbaa679f6b0c058",
+            "p-26b62002128c9ed1198f9185"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Codex art. VI.4-20 second paragraph: employers doing simple-handling removal only in their own undertaking may do so after notifying HUA and meeting the section 2 conditions, are not listed and may not work for third parties. The record states listing as the only route besides accreditation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the own-undertaking exception of VI.4-20 second paragraph.",
+          "resolutionNote": "Split into lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba and lk-058f0527-96e2-4d29-95b1-abff90178669. Art. VI.4-20, second paragraph, own-undertaking route is an exception in lk-d2dbdb68.",
+          "resolutionEvidence": ["p-72e97cdb7fbaa679f6b0c058"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] The record combines the authorisation duty, the listing procedure (notification form), the quality-system point and FPS processing-time estimates for both listing and accreditation; these are distinct, independently amendable claims and the processing times are non-legal estimates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) Codex-based authorisation duty for simple handling (VI.3-50, VI.4-20), (b) listing procedure under VI.4-23, and keep processing times as a separate guidance note or drop them.",
+          "resolutionNote": "Split into lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba and lk-058f0527-96e2-4d29-95b1-abff90178669. Listing procedure and FPS processing-time estimates are separate records; the estimates are guidance (no Codex time limit found in arts. VI.4-5 to VI.4-11 and VI.4-23).",
+          "resolutionEvidence": ["p-68a7ada5eed0bc0e21a3165a", "p-b14af07954ba181225daf47c"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The archived Justel Codex consolidation already contains Book VI titles 3 and 4 as amended by the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) and the Welfare Act art. 6bis is archived (welfare-act-1996). Under the wave rule, where binding text exists in legal-sources/ it must lead; this record rests only on the FPS FAQ (INSTRUCTION) and states a legal duty ('must') from it, saying the Codex was not read. Binding text: Codex VI.3-50 and VI.4-20 (simple handling only by accredited undertakings or undertakings on the VI.4-23 list), VI.4-21 (eleven conditions for listing, among them technical ability to follow the referential of annex VI.4-2, durable cooperation, basic and annual training under VI.3-67 to VI.3-72, no posted/agency workers for the works, subcontractors also listed or accredited, validation of work methods within two years), VI.4-23 (notification to the general directorate HUA with the FPS form; listing with the material types of annex VI.4-3) and VI.4-24 (removal from the list).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Lead with Codex VI.3-50, VI.4-20, VI.4-21 and VI.4-23 (in force 22 December 2025); keep the FAQ's processing times and the 'no formal quality system' remark as FPS guidance.",
+          "resolutionNote": "Split into lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba and lk-058f0527-96e2-4d29-95b1-abff90178669. Codex VI.4-20, VI.4-21 and VI.4-23 lead in lk-d2dbdb68; processing times and the quality-system remark are FPS guidance.",
+          "resolutionEvidence": ["p-68a7ada5eed0bc0e21a3165a", "p-26b62002128c9ed1198f9185"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Codex VI.4-20 second paragraph (and VI.3-50 second paragraph) lets an employer that only carries out simple-handling removal within its own undertaking do so without being listed, if it meets the section 2 conditions and notifies the general directorate HUA; it may not work for third parties and is not put on the list. The record's exceptions array is empty, so it implies listing is always required for simple handling.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the own-undertaking derogation of Codex VI.4-20, second paragraph, as an exception.",
+          "resolutionNote": "Split into lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba and lk-058f0527-96e2-4d29-95b1-abff90178669. Own-undertaking derogation of art. VI.4-20, second paragraph, added as an exception in lk-d2dbdb68.",
+          "resolutionEvidence": ["p-72e97cdb7fbaa679f6b0c058"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] The only condition given (no formal quality system) is a FAQ remark; the binding listing conditions are the eleven items of VI.4-21, which the record omits.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "List or reference the VI.4-21 conditions; keep the quality-system remark as guidance.",
+          "resolutionNote": "Split into lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba and lk-058f0527-96e2-4d29-95b1-abff90178669. lk-d2dbdb68 states the VI.4-21 conditions (annex VI.4-2 referential, trained staff) and links lk-a9bbe44e for the full eleven; the quality-system remark is labelled guidance.",
+          "resolutionEvidence": ["p-26b62002128c9ed1198f9185"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68a7ada5eed0bc0e21a3165a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Codex annexes VI.4-2 and VI.4-3 (not read for this record)"],
+      "notes": "LR5 improvement 2026-12-16: split into lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba, lk-058f0527-96e2-4d29-95b1-abff90178669.",
+      "successorIds": [
+        "lk-d2dbdb68-951d-4a30-8f6e-3c9c7caffaba",
+        "lk-058f0527-96e2-4d29-95b1-abff90178669"
+      ]
+    },
+    {
+      "propositionId": "lk-e3ea6334-05be-4c8f-aad9-3c11a99cb930",
+      "inputSha256": "85c2bc1e1b6a9041d2ffc1978587be6c7d608595dab11bafe3e000e242cf177f",
+      "outputSha256": "b092e8f5d7a13f6c3396623c6b8fd300aad7861080303c330f33a02a98343d98",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The Member-State derogation is partly archived: reach-clp-implementation-royal-decree-2010-02-11 (implementing art. 31 REACH) art. 14 replaced art. 12 of the royal decree of 11 January 1993 so that the SDS is drawn up in the language(s) of the language area where the dangerous substances or mixtures are offered for sale. Whether that provision is still in force (or replaced by the royal decree of 7 September 2012 the record cites) was not verified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Mention the archived RD of 11 February 2010 art. 14 as the archived national language-area rule, with its current force marked unknown, alongside the unarchived RD of 7 September 2012.",
+          "resolutionNote": "Limitation now cites the archived RD 11 February 2010 art. 14 and shows that the rule it inserted (art. 12 of the RD of 11 January 1993) is no longer in force: RD 2010 art. 27 repealed the 1993 decree from 1 June 2015, as the archived 1993 consolidation notes.",
+          "resolutionEvidence": [
+            "p-ae75831b48acf13917864ead",
+            "p-510a78d6f7f6e0a6d35790d3",
+            "p-6c6f8dcdbdf738d15bd34070"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[GPT-6.2 chatgpt-p1007-20261214-2110 f1] Belgian market-region language requirements are material for the target jurisdiction; the EU default and national derogation are correctly separated, but the national authority remains unarchived in this record and its scope is only partial.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Acquire and archive the current Royal Decree 7 September 2012, NUMAC 2012024402, article 3, with amendments; create or link a distinct Belgian proposition, keeping the EU default and national exception separate. Verify title IV exclusions under Article 2(6).",
+          "resolutionNote": "Art. 2(6) Title IV exclusion added as an exception (e3, p-a7ea385996f766e3e8ff88ef). The record keeps the EU default and the national exception separate. The royal decree of 7 September 2012 is not archived and cannot be acquired in this session; the archived national predecessor (art. 12 of the RD of 11 January 1993 as replaced by RD 11 February 2010 art. 14) was checked and lapsed with that decree's repeal on 1 June 2015 (RD 2010 art. 27), so the current Belgian rule stays unknown and is recorded as a research lead needing its own record once archived.",
+          "resolutionEvidence": [
+            "e3",
+            "p-ae75831b48acf13917864ead",
+            "p-510a78d6f7f6e0a6d35790d3",
+            "p-6c6f8dcdbdf738d15bd34070"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae75831b48acf13917864ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-510a78d6f7f6e0a6d35790d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6f8dcdbdf738d15bd34070",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 7 September 2012 (NUMAC 2012024402), not archived",
+        "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amendments"
+      ],
+      "notes": "LR5 improvement 2026-12-16: Art. 2(6) exclusion added; archived national predecessor rule shown as repealed from 1 June 2015; current Belgian rule unknown (not archived)."
+    },
+    {
+      "propositionId": "lk-ee8c998e-b53d-482a-b09a-e4e1713bdd9a",
+      "inputSha256": "3cfd608f7ebedb1f71aab075ac43d96f5675fe9ad374dc6d86bbae14617123ca",
+      "outputSha256": "c468eb73cc58d7828d150b5e032193a24ccc4bd52d8b1c931df480579c577f3b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Agency web pages are guidance and never lead a normative record; where the binding text is archived it must lead. The Codex on well-being at work (wellbeing-at-work-code-2017, Justel consolidation incorporating RD 19 December 2025 in force 22 December 2025) and the Welfare Act (welfare-act-1996, updated to 1 June 2026) are archived but were not read or cited; the record is an obligation-type record whose operative duty rests only on fps-asbestos-faq. Codex art. VI.3-54 (simple handling exclusively for the cases of annex VI.3-2 A, with the measures of annex VI.3-2 B) and art. VI.3-2 2° (definition of bonded asbestos, including asbestos tiles and floor coverings with a glue binder that are not damaged) are archived and must lead. Annex VI.3-2 A itself is not in the archived consolidation (image not included), so the precise list of permitted cases is unknown from binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Lead with Codex VI.3-54 and VI.3-2 2°; record annex VI.3-2 A as not archived (unknown); keep the screw, vinyl-tile and bituminous-glue statements as FPS interpretation, not as law.",
+          "resolutionNote": "Split into lk-f2229055-7513-4e82-b1b6-ce95891bd8fb (VI.3-54 scope), lk-ab850c35-9fb4-424e-a4ef-39757e539fb0 (screwed sheets, guidance) and lk-fc3f4351-d745-48cf-8c78-66867aeb287e (vinyl tiles and bituminous glue, guidance). Verified VI.3-54 and VI.3-2, 2°; annex VI.3-2 A is not in the consolidation and the 2025 RD amends only point B (art. 35), so point A is recorded as unknown and the FAQ paraphrase as guidance. The hermetic-zone conclusion for glue is read with VI.3-61 § 1 and VI.3-50.",
+          "resolutionEvidence": [
+            "p-775d59d5ebdc98a4f22612b5",
+            "p-6fac31ca15e05925591276a7",
+            "p-59ab263d900a790e2990faf5",
+            "p-40150918f1635f8b4c68b2ca"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Three distinct rules (general simple-handling scope; screwed hard sheets; vinyl tiles and bituminous glue requiring accredited firm in a hermetic zone) are combined; each concerns different materials and can change independently.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e7"],
+          "proposedCorrection": "Split into one record for the general scope (Codex-led) and separate guidance records for screwed sheets and for tiles with asbestos glue.",
+          "resolutionNote": "Split into lk-f2229055-7513-4e82-b1b6-ce95891bd8fb (VI.3-54 scope), lk-ab850c35-9fb4-424e-a4ef-39757e539fb0 (screwed sheets, guidance) and lk-fc3f4351-d745-48cf-8c78-66867aeb287e (vinyl tiles and bituminous glue, guidance). One rule per successor.",
+          "resolutionEvidence": ["p-775d59d5ebdc98a4f22612b5"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record combines independent rules: the general scope of simple handling, the screwed-sheet condition with risk-analysis proof, the duty to keep fibre release as low as technically possible, simple handling of vinyl tiles without asbestos glue, and the hermetic-zone requirement for tiles laid with asbestos bituminous glue and the glue itself.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into at least: simple-handling scope (VI.3-54 / annex VI.3-2 A), screwed asbestos-cement sheets, vinyl tiles and asbestos bituminous glue; keep the composite as SPLIT with successor edges.",
+          "resolutionNote": "Split into lk-f2229055-7513-4e82-b1b6-ce95891bd8fb (VI.3-54 scope), lk-ab850c35-9fb4-424e-a4ef-39757e539fb0 (screwed sheets, guidance) and lk-fc3f4351-d745-48cf-8c78-66867aeb287e (vinyl tiles and bituminous glue, guidance). The fibre-release remark is a guidance condition in lk-f2229055 linked to the binding VI.3-38 record lk-3541f087.",
+          "resolutionEvidence": ["p-775d59d5ebdc98a4f22612b5", "p-b8eb4932f08e16edabcc571c"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The archived Justel Codex consolidation already contains Book VI titles 3 and 4 as amended by the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) and the Welfare Act art. 6bis is archived (welfare-act-1996). Under the wave rule, where binding text exists in legal-sources/ it must lead; this record rests only on the FPS FAQ (INSTRUCTION) and states a legal duty ('must') from it, saying the Codex was not read. Binding text available: Codex VI.3-53 (three techniques, chosen according to the state of the asbestos, after advice of the prevention advisers), VI.3-54 (simple handling only for the cases of annex VI.3-2 A, always with the annex VI.3-2 B measures), VI.3-50 and VI.4-20 (who may use it). Annex VI.3-2 A itself is not in the archived consolidation, so the FAQ's paraphrase of its point 1° cannot be verified and must be shown as unverified guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Lead with VI.3-53 and VI.3-54; mark annex VI.3-2 A content as not archived (unknown) and the screw, vinyl-tile and bituminous-glue positions as FPS guidance.",
+          "resolutionNote": "Split into lk-f2229055-7513-4e82-b1b6-ce95891bd8fb (VI.3-54 scope), lk-ab850c35-9fb4-424e-a4ef-39757e539fb0 (screwed sheets, guidance) and lk-fc3f4351-d745-48cf-8c78-66867aeb287e (vinyl tiles and bituminous glue, guidance). VI.3-54 leads; VI.3-53 is stated in lk-23f17391 (split of lk-f8965cd4) and linked; annex VI.3-2 A marked unknown.",
+          "resolutionEvidence": ["p-775d59d5ebdc98a4f22612b5", "p-ac97b1ac5ba49c1cc99468f5"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fac31ca15e05925591276a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40150918f1635f8b4c68b2ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex annex VI.3-2, point A (not in the archived consolidation; not amended by the royal decree of 19 December 2025)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-f2229055-7513-4e82-b1b6-ce95891bd8fb, lk-ab850c35-9fb4-424e-a4ef-39757e539fb0, lk-fc3f4351-d745-48cf-8c78-66867aeb287e.",
+      "successorIds": [
+        "lk-f2229055-7513-4e82-b1b6-ce95891bd8fb",
+        "lk-ab850c35-9fb4-424e-a4ef-39757e539fb0",
+        "lk-fc3f4351-d745-48cf-8c78-66867aeb287e"
+      ]
+    },
+    {
+      "propositionId": "lk-f1b73b2c-49c0-480e-b11e-b46c1d59cf46",
+      "inputSha256": "2a3498db74984f3fb0ebbade4ada3048cf84e853a93c6e64222c110045d8d7bd",
+      "outputSha256": "bbe03fe9321e8d8b11338f311292e8f526a4bed3252a0f62b0f6290cbb9496c1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Agency web pages are guidance and never lead a normative record; where the binding text is archived it must lead. The Codex on well-being at work (wellbeing-at-work-code-2017, Justel consolidation incorporating RD 19 December 2025 in force 22 December 2025) and the Welfare Act (welfare-act-1996, updated to 1 June 2026) are archived but were not read or cited; the record is an obligation-type record whose operative duty rests only on fps-asbestos-faq. The inventory, annual update and annual visual inspection duties are binding in Codex arts. VI.3-4 §1 (inventory updated yearly) and VI.3-11 §2 1° (management programme with at least yearly visual inspection); VI.3-14 prohibits high-pressure cleaners, abrasive discs and dry blasting on asbestos materials. The record cites only the FAQ for these.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Lead with Codex VI.3-4, VI.3-11 and VI.3-14 for the binding parts; keep 'avoid moss removal' as FAQ guidance.",
+          "resolutionNote": "Split into lk-b0e1cca2-ab3e-45d3-8946-54669694b528 (moss/re-coating guidance with VI.3-14 and VI.3-11) and lk-0983d77f-6ce9-482c-9faf-28788e2d2239 (undamaged roof: VI.3-4 and VI.3-11). Verified VI.3-4 § 1 (yearly update), VI.3-11 § 2, 1° (yearly visual inspection) and VI.3-14 (tool and blasting ban); they lead in the successors, which link lk-55be9bef, lk-bcaf6025 and lk-ade7ded6.",
+          "resolutionEvidence": [
+            "p-a46095c2e8cf0a7d7c82e7fc",
+            "p-c900bfec86466fd81b3f7f47",
+            "p-a951546ba7c47a5e220f9a98"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The FAQ's 'certainly not re-encapsulate with a coating' is stricter than the binding text: Codex VI.3-11 §2 (as amended from 22 December 2025) gives priority to removal but temporarily allows fixing, encapsulating, maintaining or repairing where the risk analysis shows better protection pending removal and removal is not made harder. The record (kind prohibition) does not show this divergence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "State the VI.3-11 §2 rule (removal priority; encapsulation temporarily allowed under conditions) and record the FAQ's stricter recommendation as guidance only; do not type the record as a prohibition.",
+          "resolutionNote": "Split into lk-b0e1cca2-ab3e-45d3-8946-54669694b528 (moss/re-coating guidance with VI.3-14 and VI.3-11) and lk-0983d77f-6ce9-482c-9faf-28788e2d2239 (undamaged roof: VI.3-4 and VI.3-11). VI.3-11 § 2 temporary encapsulation added as an exception in lk-b0e1cca2; the FAQ's 'certainly not re-encapsulate' is labelled guidance stricter than the Codex; successor typed reference, not prohibition.",
+          "resolutionEvidence": ["p-c900bfec86466fd81b3f7f47"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] Moss-removal advice, the coating recommendation and the inventory/inspection/information duties are distinct claims with different legal force and actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into a Codex-led management-programme record (or link existing VI.3-4/VI.3-11 records) and a guidance record on moss removal and coatings.",
+          "resolutionNote": "Split into lk-b0e1cca2-ab3e-45d3-8946-54669694b528 (moss/re-coating guidance with VI.3-14 and VI.3-11) and lk-0983d77f-6ce9-482c-9faf-28788e2d2239 (undamaged roof: VI.3-4 and VI.3-11). Moss/coating guidance and management duties are separate records.",
+          "resolutionEvidence": ["p-90de5414319118468b365f02"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record presents 'do not clean and re-coat; remove' as following from Codex VI.3-11. The archived VI.3-11 § 2 (as amended by the RD of 19 December 2025, in force 22 December 2025) gives priority to removal but expressly allows other measures, including fixing, encapsulating, maintaining or repairing, temporarily where the risk analysis of VI.3-15 shows they protect better pending removal and do not make later removal harder. The FAQ's 'zeker niet ... opnieuw in te kapselen' is stricter than the binding text and the exception is missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Lead with VI.3-11 § 2 including the temporary encapsulation exception; present the FAQ's advice against cleaning/re-coating and moss removal as FPS guidance; cite VI.3-14 (ban on high-pressure water cleaners and similar tools for cleaning asbestos-containing surfaces) as the binding prohibition relevant to roof cleaning.",
+          "resolutionNote": "Split into lk-b0e1cca2-ab3e-45d3-8946-54669694b528 (moss/re-coating guidance with VI.3-14 and VI.3-11) and lk-0983d77f-6ce9-482c-9faf-28788e2d2239 (undamaged roof: VI.3-4 and VI.3-11). Same as Opus a f2; VI.3-14 cited as the binding cleaning-tool ban.",
+          "resolutionEvidence": ["p-c900bfec86466fd81b3f7f47", "p-a951546ba7c47a5e220f9a98"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Combines the moss/cleaning advice with separate employer duties (inventory VI.3-4, annual visual inspection in the management programme VI.3-11 § 2 1°, worker information) for undamaged roofs; different triggers and actors (contractor cleaning a roof vs employer owning a building).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split the moss/cleaning guidance from the management-programme duties, the latter based on Codex VI.3-4 and VI.3-11.",
+          "resolutionNote": "Split into lk-b0e1cca2-ab3e-45d3-8946-54669694b528 (moss/re-coating guidance with VI.3-14 and VI.3-11) and lk-0983d77f-6ce9-482c-9faf-28788e2d2239 (undamaged roof: VI.3-4 and VI.3-11). Split by trigger and actor as proposed.",
+          "resolutionEvidence": ["p-a46095c2e8cf0a7d7c82e7fc", "p-c900bfec86466fd81b3f7f47"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a951546ba7c47a5e220f9a98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c900bfec86466fd81b3f7f47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a46095c2e8cf0a7d7c82e7fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa52c603c05858f286806d95",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-b0e1cca2-ab3e-45d3-8946-54669694b528, lk-0983d77f-6ce9-482c-9faf-28788e2d2239.",
+      "successorIds": [
+        "lk-b0e1cca2-ab3e-45d3-8946-54669694b528",
+        "lk-0983d77f-6ce9-482c-9faf-28788e2d2239"
+      ]
+    },
+    {
+      "propositionId": "lk-f8965cd4-f1a5-4b97-a3fb-f7dbce9189f0",
+      "inputSha256": "58af367cd84123cebe813c28f5fea8f68bd060fb711ea3e23fd2318f262bb808",
+      "outputSha256": "b948102f82dec90caf43e532c968fd7b2c9c91ce1a74ac016aa314395c2a3de1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Agency web pages are guidance and never lead a normative record; where the binding text is archived it must lead. The Codex on well-being at work (wellbeing-at-work-code-2017, Justel consolidation incorporating RD 19 December 2025 in force 22 December 2025) and the Welfare Act (welfare-act-1996, updated to 1 June 2026) are archived but were not read or cited; the record is an obligation-type record whose operative duty rests only on fps-asbestos-faq. The three techniques are in Codex art. VI.3-53; the glove-bag conditions in VI.3-55; the airtight enclosure with extraction in VI.3-45 (as amended from 22 December 2025).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Lead with Codex VI.3-53, VI.3-55 and VI.3-45; keep the 'semi-hermetic zone' remark as FPS guidance.",
+          "resolutionNote": "Split into lk-23f17391-9753-4f84-b299-dcb9abe06448 (VI.3-53), lk-1528fd17-3941-423f-b933-d30571e26240 (FAQ glove bag read with VI.3-55) and lk-b95e4f7d-7447-467b-873b-c627c06f1e2a (VI.3-41 and VI.3-45). Verified VI.3-53, VI.3-55 and VI.3-45 (amended from 22 December 2025, chapter IX scope by VI.3-41); each leads its successor; semi-hermetic remark kept as guidance.",
+          "resolutionEvidence": [
+            "p-ac97b1ac5ba49c1cc99468f5",
+            "p-575b3a7fbd7b03203d831793",
+            "p-db5bac49b398a531c9c2a9ab",
+            "p-313c70db84f1b5c0babc80f6"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Codex VI.3-55 §2 allows the glove bag indoors only where the risk analysis shows better guarantees than any other method ('enige andere methode', not only the hermetic zone as the FAQ says) and the derogation is stated and justified in the VI.3-27 notification together with incident measures; §1 also requires ambient concentration not above one tenth of the limit value, pipe diameter at most 60 cm and other cumulative conditions. The record follows the FAQ wording and omits the notification condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the indoor glove-bag conditions from VI.3-55 §2 (better than any other method; justified in the notification with incident measures) and reference the cumulative §1 conditions.",
+          "resolutionNote": "Split into lk-23f17391-9753-4f84-b299-dcb9abe06448 (VI.3-53), lk-1528fd17-3941-423f-b933-d30571e26240 (FAQ glove bag read with VI.3-55) and lk-b95e4f7d-7447-467b-873b-c627c06f1e2a (VI.3-41 and VI.3-45). lk-1528fd17 states VI.3-55 § 2 (better than any other method; reasoned derogation with incident measures in the VI.3-27 notification) and marks the FAQ's narrower wording as guidance; § 1 conditions linked to lk-0dbc7783.",
+          "resolutionEvidence": ["p-575b3a7fbd7b03203d831793"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] Technique list, glove-bag conditions, the semi-hermetic-zone remark and the enclosed-room rule for repair/maintenance (a different chapter and trigger) are combined.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into separate records for VI.3-53, VI.3-55 and VI.3-45.",
+          "resolutionNote": "Split into lk-23f17391-9753-4f84-b299-dcb9abe06448 (VI.3-53), lk-1528fd17-3941-423f-b933-d30571e26240 (FAQ glove bag read with VI.3-55) and lk-b95e4f7d-7447-467b-873b-c627c06f1e2a (VI.3-41 and VI.3-45). One rule per successor; the VI.3-45 enclosed-space rule is separate from the removal techniques.",
+          "resolutionEvidence": ["p-db5bac49b398a531c9c2a9ab"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Indoor glove-bag condition follows the FAQ ('better guarantees than a hermetically sealed zone'). The binding Codex VI.3-55 § 2 (in force 22 December 2025) requires that the risk analysis of VI.3-15 and VI.3-16 shows better guarantees 'dan de toepassing van enige andere methode' (than any other method) and that the derogation is stated and fully motivated in the VI.3-27 notification, with the measures foreseen for an incident. § 1 also sets eight cumulative outdoor conditions (pipe diameter up to 60 cm, single accessible pipe, temperature up to 30 °C, ambient concentration not above one tenth of the limit value, etc.).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the VI.3-55 conditions from the Codex, including the notification and motivation requirement for indoor use; keep the FAQ's 'open air' explanation as guidance.",
+          "resolutionNote": "Split into lk-23f17391-9753-4f84-b299-dcb9abe06448 (VI.3-53), lk-1528fd17-3941-423f-b933-d30571e26240 (FAQ glove bag read with VI.3-55) and lk-b95e4f7d-7447-467b-873b-c627c06f1e2a (VI.3-41 and VI.3-45). Same as Opus a f2.",
+          "resolutionEvidence": ["p-575b3a7fbd7b03203d831793"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The archived Justel Codex consolidation already contains Book VI titles 3 and 4 as amended by the royal decree of 19 December 2025 (in force 22 December 2025, art. 64) and the Welfare Act art. 6bis is archived (welfare-act-1996). Under the wave rule, where binding text exists in legal-sources/ it must lead; this record rests only on the FPS FAQ (INSTRUCTION) and states a legal duty ('must') from it, saying the Codex was not read. The three techniques are in Codex VI.3-53, and the airtight enclosure with mechanical extraction for repair or maintenance in enclosed spaces is in VI.3-45 (as amended in 2025) within chapter IX (VI.3-41).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Lead with VI.3-53, VI.3-55 and VI.3-45; keep the 'semi-hermetic zone' position as FPS guidance.",
+          "resolutionNote": "Split into lk-23f17391-9753-4f84-b299-dcb9abe06448 (VI.3-53), lk-1528fd17-3941-423f-b933-d30571e26240 (FAQ glove bag read with VI.3-55) and lk-b95e4f7d-7447-467b-873b-c627c06f1e2a (VI.3-41 and VI.3-45). Same as Opus a f1.",
+          "resolutionEvidence": ["p-ac97b1ac5ba49c1cc99468f5", "p-db5bac49b398a531c9c2a9ab"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f3] Techniques list, glove-bag use and repair/maintenance enclosure are separate rules with different triggers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Split the repair/maintenance enclosure (VI.3-45) from the removal-technique rules.",
+          "resolutionNote": "Split into lk-23f17391-9753-4f84-b299-dcb9abe06448 (VI.3-53), lk-1528fd17-3941-423f-b933-d30571e26240 (FAQ glove bag read with VI.3-55) and lk-b95e4f7d-7447-467b-873b-c627c06f1e2a (VI.3-41 and VI.3-45). VI.3-45 split from the removal-technique rules.",
+          "resolutionEvidence": ["p-db5bac49b398a531c9c2a9ab"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac97b1ac5ba49c1cc99468f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575b3a7fbd7b03203d831793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5bac49b398a531c9c2a9ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-23f17391-9753-4f84-b299-dcb9abe06448, lk-1528fd17-3941-423f-b933-d30571e26240, lk-b95e4f7d-7447-467b-873b-c627c06f1e2a.",
+      "successorIds": [
+        "lk-23f17391-9753-4f84-b299-dcb9abe06448",
+        "lk-1528fd17-3941-423f-b933-d30571e26240",
+        "lk-b95e4f7d-7447-467b-873b-c627c06f1e2a"
+      ]
+    },
+    {
+      "propositionId": "lk-fec0c2b8-a81c-4fb9-8938-0a900c0476b7",
+      "inputSha256": "d91b4258d9c4ee68b937e1c2a3639fad9e773e45f5e1c8f2f137c496bbf5d8d2",
+      "outputSha256": "12ac85c2429b54235a26950289d6a5c8b0a18e54ea641f6cc523f99e4c8065f9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 125 §§ 1-5 contain independently amendable rules with different actors: § 1 bar on civil claims (victim vs liable third party), § 2 intentional-causation exception and deemed intent, § 3 Fedris subrogation (Fedris's right), § 4 victim's information and prior-approval duty, § 5 five-year limitation (inserted 2019). One record holds all of them plus a lengthy cross-reference analysis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: (a) § 1 immunity with the stale cross-reference and NL/FR divergence; (b) § 2 exception linked EXCEPTION_TO (a); (c) § 3 subrogation; (d) § 4 victim duties; (e) § 5 limitation linked DEPENDS_ON (a)/(b).",
+          "resolutionNote": "Split into lk-51f48941-bf63-43de-b69d-6f9334ab2109 (§§ 1-2), lk-221ed8f8-4180-402c-9afc-dbee2253f082 (§ 3), lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8 (§ 4) and lk-e742b5f8-a095-451a-a00a-6f0db38473a5 (§ 5). Reviewers differed on § 2: it is the stated derogation of § 1 ('In afwijking van § 1') in the same article, so it is kept as the exception of the §§ 1-2 successor (reviewer b's proposal) rather than a separate EXCEPTION_TO record; §§ 3 to 5 have their own records with DEPENDS_ON edges.",
+          "resolutionEvidence": ["p-2447abbd8214799f21cc9463"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The archived Justel text is updated to 4 June 2024; amendments to art. 125 after that date are unchecked. Retain as stated and recheck on split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the limitation; recheck currency when splitting.",
+          "resolutionNote": "Currency limitation recorded in each successor: archive updated to 4 June 2024; a search of later archived acts on 16 December 2026 found no amendment to art. 125.",
+          "resolutionEvidence": ["p-2447abbd8214799f21cc9463"],
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record bundles five independently amendable rules of art. 125 with different actors and triggers: § 1 civil immunity of the liable third party, § 2 intentional-fault exception (with the deemed-intent rule for ignored authority orders), § 3 Fedris subrogation, § 4 victim's information duty and prior approval of settlements, and § 5 five-year limitation (added 2019). § 2 belongs with § 1 as its exception; §§ 3 to 5 are separate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep §§ 1-2 (immunity and exception) in this record; move § 3 subrogation, § 4 information/approval duty and § 5 limitation to their own records with EXCEPTION_TO/DEPENDS_ON edges; mark the composite as SPLIT.",
+          "resolutionNote": "Split into lk-51f48941-bf63-43de-b69d-6f9334ab2109 (§§ 1-2), lk-221ed8f8-4180-402c-9afc-dbee2253f082 (§ 3), lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8 (§ 4) and lk-e742b5f8-a095-451a-a00a-6f0db38473a5 (§ 5). As proposed by reviewer b.",
+          "resolutionEvidence": ["p-2447abbd8214799f21cc9463", "p-ffd948d6158d0332701825ef"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] The archived Justel text is updated to 4 June 2024. A search of later archived acts (programme acts 2025 and 2026, various-tax act of 18 December 2025, criminal-code harmonisation acts of 30 March 2026) found no amendment to art. 125, but this is not a full currency check.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Record the currency check date and that no later amendment to art. 125 was found in the archive.",
+          "resolutionNote": "Same as Opus a f2.",
+          "resolutionEvidence": ["p-2447abbd8214799f21cc9463"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 May 2019 (transitional rules for art. 125, § 5; not archived)",
+        "Amendments to the Programme Act (I) of 27 December 2006 after 4 June 2024 in the Official Gazette"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-51f48941-bf63-43de-b69d-6f9334ab2109, lk-221ed8f8-4180-402c-9afc-dbee2253f082, lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8, lk-e742b5f8-a095-451a-a00a-6f0db38473a5.",
+      "successorIds": [
+        "lk-51f48941-bf63-43de-b69d-6f9334ab2109",
+        "lk-221ed8f8-4180-402c-9afc-dbee2253f082",
+        "lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8",
+        "lk-e742b5f8-a095-451a-a00a-6f0db38473a5"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8159 propositions; no warning for the assigned or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 19 warnings, none for the assigned or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-imp/run-lr5-opus-w15-9e77-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 70
+  }
+}
