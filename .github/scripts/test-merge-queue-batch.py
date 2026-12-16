@@ -262,6 +262,8 @@ class BatchTests(unittest.TestCase):
         q = SimpleNamespace(main_sha=lambda: BASE, api=api, publication_id=lambda ref: ref.startswith("legal-factory/"))
         self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
         self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [1, 2])
+        ci.return_value = "success"
+        self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "ready")
 
     def test_adaptive_file_budget_keeps_small_batches_and_hard_cap(self):
         self.assertTrue(batch.within_file_budget(7, 28, 4))
@@ -429,7 +431,44 @@ class BatchTests(unittest.TestCase):
         unknown = batch.workload_profile(source(), changes)
         zero = batch.workload_profile(dict(source(), additions=0, deletions=0), changes)
         self.assertGreater(unknown["marginal"], zero["marginal"])
-        self.assertFalse(batch.workload_admits([zero], batch.workload_profile(pr, changes, [run]), 100, 100))
+        self.assertTrue(batch.workload_admits([zero], batch.workload_profile(pr, changes, [run]), 100, 100))
+        self.assertEqual(batch.workload_estimate([zero, batch.workload_profile(pr, changes, [run])]),
+                         batch.workload_estimate([zero, batch.workload_profile(pr, changes)]))
+
+    def test_heterogeneous_batch_compares_equivalent_independent_work(self):
+        small = {"paths": ["docs/legal-knowledge/review/runs/small.jsonl"], "mode": "legal",
+                 "marginal": 40, "observed": 0}
+        large = {"paths": ["docs/legal-knowledge/review/runs/large.jsonl"], "mode": "legal",
+                 "marginal": 464, "observed": 0}
+        self.assertTrue(batch.workload_admits([small], large, 63, 10000))
+        self.assertFalse(batch.workload_admits([small], large, 50, 10000))
+        self.assertFalse(batch.workload_admits([small], large, 100, 1))
+
+    def test_source_mergeability_unknown_requires_exact_proof_not_metadata(self):
+        q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
+                            owner_authored=lambda p, owner: True, labels=lambda p: set())
+        pr = dict(source(), mergeable=None)
+        self.assertTrue(batch.eligible(q, pr, "owner"))
+        self.assertFalse(batch.eligible(q, dict(pr, mergeable=False), "owner"))
+        self.assertIn("SOURCE_CONFLICT", batch.eligibility_failures(q, dict(pr, mergeable=False), "owner"))
+        self.assertFalse(batch.eligible(q, source(), "owner"))
+        q.owner_authored = lambda p, owner: False
+        self.assertIn("NOT_OWNER_AUTHORED", batch.eligibility_failures(q, pr, "owner"))
+
+    def test_green_preparation_reenters_exact_final_admission(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), main_sha=lambda: BASE, notice=Mock())
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", side_effect=[None, data]) as choose, \
+                patch.object(batch, "prepare", return_value="ready"), \
+                patch.object(batch, "untried_prefix", return_value=data), \
+                patch.object(batch, "record_deferrals", return_value=True), \
+                patch.object(batch._recovery, "blocker", return_value=False), \
+                patch.object(batch, "start", return_value="busy") as start:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "busy")
+        self.assertEqual(choose.call_count, 2)
+        start.assert_called_once_with(q, data, "owner")
 
     def test_workload_capacity_is_bounded_and_missing_is_conservative(self):
         q = SimpleNamespace(api=Mock(side_effect=[{"total_count": 2}, {"total_count": 2}]))
