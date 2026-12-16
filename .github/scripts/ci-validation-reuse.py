@@ -167,7 +167,11 @@ def identity(suite):
         manifest["browserRuntime"] = browser_runtime()
         # Browser checks use synthetic data and relative/current dates.
         manifest["belgianDate"] = datetime.datetime.now(ZoneInfo("Europe/Brussels")).date().isoformat()
-    return {"head": head, "tree": tree, "key": hashlib.sha256(canonical(manifest)).hexdigest()}
+    # Component digests diagnose invalidation without exposing environment values.
+    components = {name: hashlib.sha256(canonical(value)).hexdigest()
+                  for name, value in manifest.items()}
+    return {"head": head, "tree": tree, "key": hashlib.sha256(canonical(manifest)).hexdigest(),
+            "components": components}
 
 
 def gh(path, binary=False):
@@ -206,25 +210,49 @@ def valid(receipt, run, suite, key, tree):
             and type(seconds) is int and 0 <= seconds <= 1800)
 
 
+def reuse_diagnostic(suite, reason, current=None, **details):
+    data = dict(suite=suite, reason=reason, **details)
+    if current:
+        data.update(testedHead=current.get("head"), testedTree=current.get("tree"),
+                    inputKey=current.get("key"), components=current.get("components", {}))
+    line = "CI reuse diagnostic v1: " + json.dumps(data, sort_keys=True)
+    print(line, flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        try:
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                summary.write("\n" + line + "\n")
+        except OSError:
+            print("CI reuse summary unavailable; log retained", flush=True)
+
+
 def lookup(suite, current):
     repo = os.environ["GITHUB_REPOSITORY"]
     name = artifact_name(suite, current)
-    for artifact in gh(f"actions/artifacts?name={name}&per_page=10")["artifacts"][:10]:
+    artifacts = gh(f"actions/artifacts?name={name}&per_page=10")["artifacts"][:10]
+    rejected = {"metadata": 0, "producer": 0, "receipt": 0}
+    for artifact in artifacts:
         if (artifact.get("name") != name or artifact.get("expired")
                 or not isinstance(artifact.get("size_in_bytes"), int)
                 or not 0 < artifact["size_in_bytes"] <= LIMIT):
+            rejected["metadata"] += 1
             continue
         rid, aid = (artifact.get("workflow_run") or {}).get("id"), artifact.get("id")
         if type(rid) is not int or type(aid) is not int:
+            rejected["metadata"] += 1
             continue
         run = gh(f"actions/runs/{rid}")
         if not trusted(run, repo, rid):
+            rejected["producer"] += 1
             continue
         receipt = decode(gh(f"actions/artifacts/{aid}/zip", binary=True))
         commit = gh(f"git/commits/{run['head_sha']}")
         if commit.get("sha") == run["head_sha"] and valid(
                 receipt, run, suite, current["key"], commit["tree"]["sha"]):
+            reuse_diagnostic(suite, "HIT", current, sourceRun=rid, candidates=len(artifacts), rejected=rejected)
             return receipt
+        rejected["receipt"] += 1
+    reuse_diagnostic(suite, "NO_EXACT_KEY" if not artifacts else "NO_TRUSTED_RECEIPT", current,
+                     candidates=len(artifacts), rejected=rejected)
     return None
 
 
@@ -278,14 +306,28 @@ def prepare(suite):
     try:
         current = identity(suite)
     except ERRORS as exc:
+        known = {"explicit full validation": "EXPLICIT_FULL",
+                 "unverified checkout": "UNVERIFIED_CHECKOUT",
+                 "runner identity unavailable": "RUNNER_IDENTITY_UNAVAILABLE",
+                 "browser checkout differs from the event commit": "EVENT_HEAD_MISMATCH",
+                 "browser sparse index differs from dependency closure": "SPARSE_CLOSURE_MISMATCH",
+                 "excluded browser dependency is present in working tree": "SPARSE_FILE_PRESENT",
+                 "incomplete Playwright browser installation": "INCOMPLETE_BROWSER_BUNDLE",
+                 "unsupported browser symlink": "BROWSER_SYMLINK"}
+        reuse_diagnostic(suite, known.get(str(exc), "IDENTITY_ERROR"), errorType=type(exc).__name__)
         print(f"CI reuse disabled: {type(exc).__name__}", flush=True)
         output(hit="false")
         return
     try:
         # Keep main push browser tests fresh for deployment and continuous verification.
         main_push = os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/main"
-        previous = None if suite in BROWSER_SUITES and main_push else lookup(suite, current)
+        if suite in BROWSER_SUITES and main_push:
+            reuse_diagnostic(suite, "MAIN_FRESH_POLICY", current)
+            previous = None
+        else:
+            previous = lookup(suite, current)
     except ERRORS as exc:
+        reuse_diagnostic(suite, "LOOKUP_ERROR", current, errorType=type(exc).__name__)
         print(f"CI reuse lookup unavailable: {type(exc).__name__}", flush=True)
         previous = None
     elapsed = round(time.monotonic() - start)
@@ -326,6 +368,7 @@ def record(suite):
                        attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]))
         receipt_path(suite).write_bytes(canonical(receipt))
         output(publish="true", key=artifact_name(suite, current))
+        reuse_diagnostic(suite, "RECEIPT_READY", current, sourceRun=int(os.environ["GITHUB_RUN_ID"]))
     except ERRORS:
         print("CI verdict publication unavailable; no result stored", flush=True)
 

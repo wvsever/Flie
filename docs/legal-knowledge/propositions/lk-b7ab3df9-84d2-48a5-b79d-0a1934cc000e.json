@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e",
   "kind": "threshold",
-  "title": "Parking floor protection type threshold",
+  "title": "Parking: protection type on every parking storey above 250 m2 total area (625 m2 without car lift within 45 m) (annex 7 point 3.3.1)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
   "evidence": [
@@ -35,37 +35,128 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "van deze beveiligingstypes worden toegepast op iedere parkeerbouwlaag, zoals aangegeven in onderstaande tabel:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de op te richten gebouwen;\n- de uitbreidingen aan bestaande gebouwen maar beperkt tot het gedeelte van de uitbreiding."
+    },
+    {
+      "id": "e5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De basisnormen zijn niet van toepassing op bestaande gebouwen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-82402def7f88840bbc03af64",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "geldt dat een gebouw wordt verondersteld eveneens aan bepaalde technische specificaties te voldoen indien dit gebouw aan de overeenstemmende technische specificaties voldoet die van toepassing zijn op een willekeurig gebouw van dezelfde categorie waarvoor de aanvraag voor de bouw later werd ingediend."
+    },
+    {
+      "id": "e7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-0d598006d532b120476fadf5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de parkings bedoeld in het punt 5.2.4 van de bijlagen 2/1, 3/1 et 4/1 van dit besluit."
+    },
+    {
+      "id": "e8",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "KB 2022-05-20/16, art. 51, 010; Inwerkingtreding : 01-07-2022"
+    },
+    {
+      "id": "e9",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-5058ee12799d18401111187b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- RWA\n- Sprinkler\n- Ventilatieopening\n- Open"
+    },
+    {
+      "id": "e10",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-0d598006d532b120476fadf5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "op basis van het toegepaste brandbeveiligingsconcept:\n- RWA & Sprinkler"
     }
   ],
   "actor": {
-    "text": "Parking buildings covered by section 3.3.1",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Duty-holder not named in the text.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Apply a listed protection type on each parking floor when total area exceeds 250 m2, subject to the 625 m2 threshold for qualifying parking without car lifts.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "In parkings with a total area of more than 250 m2, one of the five protection types identified in point 3.3.1 (RWA & Sprinkler, RWA, Sprinkler, Ventilatieopening, Open) is applied to every parking storey as indicated in the table of point 3.3.1; which types are allowed on a storey follows that table, so the choice is not free.",
+    "evidenceIds": ["e1", "e3", "e10", "e9"]
   },
-  "conditions": [],
-  "exceptions": [
+  "conditions": [
     {
-      "text": "Threshold 625 m2 if no car lift and every point is within 45 m of the designated fire brigade entrance.",
-      "evidenceIds": ["e2"]
+      "text": "Chapter 3 of annex 7 applies only to the parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (point 3.2), that is parkings in low, medium-high and high buildings under those annexes; annexes 2/1-4/1 are archived only as images, so which parkings point 5.2.4 covers and from which building application date stays unknown.",
+      "evidenceIds": ["e7"]
+    },
+    {
+      "text": "Only new buildings and extensions (limited to the extension); not existing buildings (art. 1).",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "The threshold is the total area of the parking ('totale oppervlakte'), not the area of one storey: strictly more than 250 m2.",
+      "evidenceIds": ["e1"]
     }
   ],
-  "timing": [],
-  "quantities": [],
+  "exceptions": [
+    {
+      "text": "Raised threshold (footnote (*)): for parkings without a car lift, the limit is 625 m2 provided that no point of the parking lies further than 45 m from the parking entrance intended for fire-service intervention (annex 1 point 7.2, not archived). Both conditions are cumulative; 45 m is inclusive ('niet verder dan').",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Alternative: a building is presumed to meet a technical specification if it meets the corresponding specification that applies to any building of the same category whose building application was filed later (art. 2, second sentence, in force 1 April 2017).",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Chapter 3 of annex 7 was inserted by the royal decree of 20 May 2022 (art. 51), in force 1 July 2022 (Justel footnote). The chapter has no transitional rule of its own; whether it applies to buildings whose application was filed before 1 July 2022 depends on annexes 2/1-4/1, not archived as text, and stays unknown.",
+      "evidenceIds": ["e8"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Total parking area > 250 m2 (strict); raised to 625 m2 without car lift where every point is at most 45 m from the fire-service entrance.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
   "limitations": [
     "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing table images must be consulted in the authentic publication. Not a design certificate.",
+    "The table of point 3.3.1 (protection type per storey according to depth, sub-compartment size and total area) is an image not reproduced in the archive (B.St. 23-06-2022, p. 52259); the allowed types per storey stay unknown. Annex 1 terminology (e.g. 'parkeerbouwlaag', 'open bouwlaag', point 7.2 entrance) is not archived. The rule that all underground non-open storeys, and all above-ground non-open storeys, use the same protection type is a separate sentence of point 3.3.1, not covered here.",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w11-a672-imp): after blind initial reviews run-lr5-opus-w11-a672-a and -b and the GPT-6.2 review chatgpt-p1-009 (SCOPE and CONDITIONS, MAJOR), the chapter 3 scope (point 3.2, parkings of point 5.2.4 of annexes 2/1-4/1, unknown in content), art. 1, the art. 2 alternative, the 2022 text date, the total-area basis, the strict 250 m2 and inclusive 45 m boundaries and the unarchived table are stated; the actor no longer cites 'section 3.3.1' as scope.",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w11-a6721-fix): after blind final reviews run-lr5-opus-w11-a6721-fa and -fb (EVIDENCE, MAJOR/MINOR), the action lists all five protection types of point 3.3.1, including the combined 'RWA & Sprinkler' type, which sits in the preceding passage and is now quoted (e10).",
     "Research only; no effective period established. Empty claim arrays do not establish absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
-    "propositionSha256": "f09a642c08fd82f8a685710e333322aab3bd17db8d5df2690892658c0b3a279a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: point 3.3.1 (protection type per parking floor above 250 m2, or 625 m2 without car lift within 45 m; the table is an image not in the copy) read with chapter 3 of annex 7 (parkings, points 3.1 to 3.8) of the royal decree of 7 July 1994. Which parkings fall under point 5.2.4 of annexes 2/1, 3/1 and 4/1 is not in the copy and is kept as a condition; it is a fire safety design rule for buildings a contractor builds, which fits the fire safety entry."
-  }
+  "review": null
 }

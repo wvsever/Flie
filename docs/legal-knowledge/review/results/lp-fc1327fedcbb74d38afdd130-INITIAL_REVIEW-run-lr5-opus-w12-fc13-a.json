@@ -1,0 +1,781 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fc1327fedcbb74d38afdd130",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-fc13-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:55Z",
+  "completedAt": "2026-12-16T07:05:19Z",
+  "assigned": [
+    "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+    "lk-14428a5f-f7db-4233-bcae-ab21da44d9ca",
+    "lk-315c22c2-4a64-4d23-b9e8-e05b77206714",
+    "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+    "lk-9c098f56-e6c8-47a2-aeed-903ccefa8c05",
+    "lk-b4b5aa98-98f9-4845-ad8b-2e992222db1f",
+    "lk-c79f43a2-fceb-4829-bf96-500f48c9c39e",
+    "lk-eeb175ae-8e4e-4f0a-be28-8488160ab6ec",
+    "lk-f239fd15-b5ab-4a70-9dc7-3ca8a3c8eaec",
+    "lk-fd5fc5ff-b118-408c-870b-a93032328133"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+      "inputSha256": "31ccb5c7177e6ed99f554a3ecbfdcedef0554994247bea1fd52be06eb5aace9d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Every evidence item is the Flemish government web page (guidance); the duty is stated as law from it although the binding texts are archived: Foreign Workers Act art. 12/4 (Flemish Region version), § 1, second to sixth paragraphs, and Flemish Government decree of 7 December 2018 arts. 79/1 (version from 16 October 2026), 79/2 and 79/3. The binding text differs from the page: art. 79/1, 1°, a) requires proof of the right of residence or residence permit of more than three months in the EEA state or Switzerland, not 'valid residence of at least three months'; 1°, c) refers to the foreign institution's document stating its social security legislation stays applicable (with the receipt of its application sufficing at the start of the service), and 2° covers employment with an employer or a user of a service established in Belgium and professional-card activity, with Dimona or Limosa 'in voorkomend geval'. The actor in law is the principal, contractor and intermediate contractor for a direct (sub)contractor belonging to the risk sectors of art. 79/3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Rebase the record on Act art. 12/4 (Flemish Region) and decree arts. 79/1-79/3 as leading evidence, quote the decree's data list per situation in its own wording (residence right or permit of more than three months; foreign social-security document or receipt of its application; Dimona or Limosa where applicable), name the principal, contractor and intermediate contractor as actors, and keep the web page only as guidance in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "'Documents must be present before the works start' comes only from the web page. The Act requires the due diligence 'bij de aanstelling van hun rechtstreekse onderaannemer' (at the appointment of the direct subcontractor); the decree mentions the start of the service only for the alternative of the receipt of the social security document application (art. 79/1, last paragraph). The page's timing is stated as a legal deadline without binding support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State the binding trigger (at the appointment of the direct (sub)contractor, Act art. 12/4 § 1) and the art. 79/1 last-paragraph rule for the receipt; record the page's 'before the works start' only as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions array is empty although the neighbouring passages (and binding art. 79/3 with art. 30bis § 9 of the Act of 27 June 1969) exclude small works (under EUR 30,000 without subcontractor or under EUR 5,000 with one subcontractor, per the page) and the request-and-report duty of art. 79/2 (report to the Flemish Social Inspection when data are missing) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the risk-sector limitation and the threshold exclusions from art. 79/3 and its references, or link to the records holding them; mention the art. 79/2 reporting step or link its record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95bd1ddaefa0ebb428c49dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3a4c5eb5badcd45fcf4789a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13db2417f640c3b6fba77605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-634a153e1d0b03d9ec88ec35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fbcd76e7e7ca52d4a9e20e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 27 June 1969 art. 30bis § 9 and its implementing decrees (threshold exclusions referred to by decree art. 79/3) were not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "31ccb5c7177e6ed99f554a3ecbfdcedef0554994247bea1fd52be06eb5aace9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish chain-liability due diligence applies to principals and contractors of construction works (risk sector) carried out in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Guidance page leads; binding Act art. 12/4 and decree arts. 79/1-79/3 archived and differ in wording, actor and timing."
+    },
+    {
+      "propositionId": "lk-14428a5f-f7db-4233-bcae-ab21da44d9ca",
+      "inputSha256": "84e7c118cfa1bfc431946a3a01ffc3f18276773a3e605f10592a5831926d410c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor text adds enterprises using vehicles for itinerant activities and market stalls, which the title and the rest of the record exclude; the actor should match the title's employer-construction/cleaning limb.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to employers subject to registration whose vehicles are mainly used for civil or building construction or interior cleaning; mention itinerant activities only in limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-942f8df7963940869fc0d5dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028a82c90564cea435384db8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd0b2bd575fc65ff663caf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84e7c118cfa1bfc431946a3a01ffc3f18276773a3e605f10592a5831926d410c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers' company vehicles mainly used on building works must show the enterprise number.",
+        "blind": true
+      },
+      "notes": "Art. III.25 third paragraph verified in the consolidation to 4 August 2026; amendment notes 1-4 checked; sanction in art. XV.76 level 1 not needed for the claim."
+    },
+    {
+      "propositionId": "lk-315c22c2-4a64-4d23-b9e8-e05b77206714",
+      "inputSha256": "9c02dc8b9081c43f040df8621bf70250b66f865225ddd454156da40d103807a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The list of amending regulations in part A rests only on the non-binding EUR-Lex consolidation, although Joint Committee Decision No 1/2014 (archived as eu-switzerland-joint-committee-decision-1-2014, in force on the first day of the second month after 28 November 2014) is the binding text that inserted Regulations 1244/2010, 465/2012 and 1224/2012 into part A; the limitation that later decisions were not searched is stale for that decision. Art. 1 wording matches the binding Decision 1/2012 annex.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Cite Decision No 1/2014 (and Decision 1/2020 for Protocol II) as binding evidence for the part A amendments and its entry into force; keep the consolidation as a convenience copy.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7623fe7a56533f8a7cb2b6a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27fb0f0f22a4e75856690430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb2e926bbcac27732074b060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5599f935d9adc06f4ff10984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca008d3c5e62274ae4e761a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8fd3b7d719b2f141c1d61da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43fbe0aaa68548594c74ea15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3f58d2cc1968cfd1d2dd0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e85e6f867f61762194894d80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e21951a6f5758cda87856718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4fab7a97a892bc1cad974e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b98c370625e787d25c71aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb6536a4f4b186a20d8041b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e42b832b0df15a94e9201f0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64104cc97bc878cb52759591",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8110e6d90dcb63aad1e1b954",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d2553f3409290814dacca3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Joint Committee decision inserting Regulation (EU) No 517/2013 into part A (consolidation marker M10) is not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "9c02dc8b9081c43f040df8621bf70250b66f865225ddd454156da40d103807a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Social security coordination for postings between Belgium and Switzerland follows Annex II of the Agreement.",
+        "blind": true
+      },
+      "notes": "Reference record; content matches binding Decision 1/2012 annex art. 1 and Decision 1/2014."
+    },
+    {
+      "propositionId": "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+      "inputSha256": "344ad6009b9fa0f93518ec0952aef84246a1d6290fb1d72bf4a14a312e8b72dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record presents SSC.11 as applying to any employee or self-employed person posted between Belgium and the UK, but the TCA's own scope provisions limit the Protocol: art. 489(1) applies it only to persons legally residing in a Member State or the United Kingdom, and art. 490 only to situations between one or more Member States and the UK (not purely internal ones). For a construction company posting third-country nationals this legal-residence condition is material and is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add as conditions TCA art. 489(1) (legal residence in a Member State or the UK) and art. 490 (cross-border situations between Member States and the UK), citing the archived consolidation passages of Heading Four Title I.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the Withdrawal Agreement is not archived; it is archived (eu-uk-withdrawal-agreement-2020). Persons in a cross-border situation at the end of the transition period remain under its Part Two Title III rather than the Protocol; the limitation should point to it.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not archived' by a reference to the archived Withdrawal Agreement and state that persons covered by its Part Two Title III fall under that regime.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9abec6e7bd7703c160a6a06b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676dfe51b2609f38befaa07f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-549a2613ae7da64a34c653d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f8ae2b05674944bfcf93ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1beef7e60270d8b898018cb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5553230904e7b504df9150b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-565bdec9d93e0daf0b056752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c64cb0300239955d89aa40c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Specialised Committee Decision No 1/2021 (Annex SSC-8 update) as separately published; only the EUR-Lex consolidation (non-binding) is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "344ad6009b9fa0f93518ec0952aef84246a1d6290fb1d72bf4a14a312e8b72dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies posting workers to the UK, or receiving UK-posted workers on Belgian sites, fall under SSC.11.",
+        "blind": true
+      },
+      "notes": "SSC.11 text and Annex SSC-8 accurate; scope articles 489-490 of the TCA omitted."
+    },
+    {
+      "propositionId": "lk-9c098f56-e6c8-47a2-aeed-903ccefa8c05",
+      "inputSha256": "511c065bd93a8157feee4a8ebc83c4f1f6b9083bc06e36e988dd3af525b2c8a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title combines the authorities' derogation power (Act art. 21), the closed list of cases (decree art. 17) and the contractor's procedural step of attaching the request to its offer; the second sentence of decree art. 17's last paragraph (the authorities notify the Commission of derogation requests for admissible bids) is omitted. Acceptable as one derogation regime but the contractor step could be its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Optionally split the contractor's duty to attach the derogation request to the offer into a separate obligation and mention the authorities' notification to the Commission."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbcf97b309a5a6409deff756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae957a06709db2e312281a4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7aa5aadf9dd7bfc397dc7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08ff6418dada1460eb3b1e90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6dfdc9a07772c9b67eb1559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf225df84fb0510167c53ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "511c065bd93a8157feee4a8ebc83c4f1f6b9083bc06e36e988dd3af525b2c8a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns recognition of contractors for public works contracts that construction companies bid on.",
+        "blind": true
+      },
+      "notes": "Act art. 21 and decree art. 17 verified; Act art. 1-2 scope and definitions read; Proximus paragraph correctly excluded."
+    },
+    {
+      "propositionId": "lk-b4b5aa98-98f9-4845-ad8b-2e992222db1f",
+      "inputSha256": "e648a54c6fb8094dceffb5f88013c00ffee82ac63a49f97e44f4f959ef7dbb54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 5 § 4 (category recognition includes other categories three classes lower, e.g. D includes E and G) and the other § 2 and § 3 inclusions (B-B1, C-C1, C-C5, E-E1, F-F2, E1-C1, P2-P1/P3/S1) are not mentioned; the record lists only examples, which the title signals with 'e.g.'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the § 4 cross-category inclusions at three classes lower, at least for D (E and G), or state that only examples are given."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-328b055768ac116ca7d63218",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85ea68078574425bbafe21d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e944906e54cb2543939638b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335e54240ac92ba2409639a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bb3664b2bfbfea8c5a2a3b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e63a032f929af840b4ffe0d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c57399be7bde42f5907c3027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e648a54c6fb8094dceffb5f88013c00ffee82ac63a49f97e44f4f959ef7dbb54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognition categories D, G and P cover typical building trades of construction companies bidding for public works.",
+        "blind": true
+      },
+      "notes": "Arts. 4 and 5 verified against the consolidation to 26 April 2024."
+    },
+    {
+      "propositionId": "lk-c79f43a2-fceb-4829-bf96-500f48c9c39e",
+      "inputSha256": "6348de20bef2475dca5407a84bf87443412d55115f22c013a3f262a7fab732f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The second paragraph of art. III.23 is a separate duty of the designated authorities, not a condition of the registered entity's obligation; listing it under conditions suggests the entity's duty depends on it.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Move the authorities' key-number measures to limitations or context, leaving the entity's obligation unconditional."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b7d11b29569135bef1290f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd45b537d20957570f96354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-942f8df7963940869fc0d5dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2782542af267046fd61f838d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18689bb15bad5ab56a05b439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f53c647e1c999a1d226d1f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6348de20bef2475dca5407a84bf87443412d55115f22c013a3f262a7fab732f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company registered in the KBO must use its enterprise number in dealings with authorities, including official attendance and declarations.",
+        "blind": true
+      },
+      "notes": "Art. III.23 and definition in art. I.4, 1° verified in the consolidation to 4 August 2026."
+    },
+    {
+      "propositionId": "lk-eeb175ae-8e4e-4f0a-be28-8488160ab6ec",
+      "inputSha256": "4e52a9fd9380ccb39d494a5260697e6f1140fe536bdfb53f9d9cd6fb5315ba3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 15 states when a transfer 'can' take place (a permission with conditions), not an obligation; kind 'obligation' with the action 'request transfer' slightly overstates the modality. Act art. 12 (the King determines the cases of transfer) is the enabling provision and could be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Classify as a permission/entitlement (or keep and phrase the action as 'may obtain transfer'), and cite Act art. 12 as the legal basis."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2669377900c86bada6f13b69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08ff6418dada1460eb3b1e90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c57399be7bde42f5907c3027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be7e6fcff6f04f3d601b5f2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe96f066bd28f4407b21c67d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e52a9fd9380ccb39d494a5260697e6f1140fe536bdfb53f9d9cd6fb5315ba3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to recognised construction contractors undergoing merger, split or conversion.",
+        "blind": true
+      },
+      "notes": "Decree art. 15 and art. 7 verified; Act art. 12 read."
+    },
+    {
+      "propositionId": "lk-f239fd15-b5ab-4a70-9dc7-3ca8a3c8eaec",
+      "inputSha256": "72490acb0afd49f706f68f690d523ffabd73ebc0029784eb575c6e98a4312e83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says later EEA Joint Committee decisions taking in Regulation 465/2012 and later amendments were not searched and their application is unknown, but Decisions 14/2013 (465/2012, in force 2 February 2013 subject to notifications), 101/2015 (1372/2013 and 1368/2014, 1 May 2015), 246/2018 (2017/492, 6 December 2018) and 319/2023 are archived. The record's own claims about Decision 76/2011 are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the stale limitation by a reference to the archived later decisions (or to records covering them), keeping Regulation (EU) 2026/2359 as unknown.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-877e7effb3fa9aea000dbd08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-524a558205bc2f314b2c933c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f12fc28c6b8c5930d836c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2dfdcc77986a7e470ce08cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aec6a282459b6e7b2c41acd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f13175e8aaeb3139728361e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f62866f2c7ce9484676c085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5672d8627fde45ac2640e08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78d0b1f24d6aa61dcf2be2f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68441650c3e72169a0dffd37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630111affda3be787499a7f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7466f32d9657b2031955a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc3af708b4960f499bfb43d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3f6fff19f1534d9e8dbb3de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a2658698247537d84ff1620",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-636cba52d3666b4c3a5c5250",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8d877208da58291d34dcdf1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "72490acb0afd49f706f68f690d523ffabd73ebc0029784eb575c6e98a4312e83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Social security coordination for postings between Belgium and Iceland, Liechtenstein or Norway follows Annex VI of the EEA Agreement.",
+        "blind": true
+      },
+      "notes": "Decision 76/2011 arts. 1 and 4, annex and notice 2012/C 394/12 verified."
+    },
+    {
+      "propositionId": "lk-fd5fc5ff-b118-408c-870b-a93032328133",
+      "inputSha256": "f364395386c9422c85a6ee87e79f63b3b6ac6472249f0779462ff698aad4334a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says a deleted enterprise number is 'never reassigned'; art. 7 says it cannot be reassigned 'aan een derde' (to a third party). The quantities entry has it right. Art. 4 (legal persons' numbers not transferable) is not mentioned beside art. 5.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Write 'never reassigned to a third party' in the title and add art. 4 non-transferability for legal persons and associations, or drop the transfer rules to keep the record to the number format."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88225f8644d65d70c0d06fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9b0a4d220beb68c25e47fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1f25cf123509cd9e75acc44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b96cf896c7358b8bd52a244",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe21a0baf8136c6f4edb9558",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d088e60aa242c22cfa2dce0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85c0c1ac35ce1d05ae0b57db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dd51118eb512bf16da781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0168639f4b592c5b3b2ea20b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff015e6c1179b3530239d574",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f364395386c9422c85a6ee87e79f63b3b6ac6472249f0779462ff698aad4334a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flie stores enterprise numbers of the company, clients and subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 2-8 of the royal decree of 24 June 2003 verified in the consolidation to 7 August 2020."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

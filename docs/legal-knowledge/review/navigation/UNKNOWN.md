@@ -2,9 +2,9 @@
 
 [Back to the proposition index](../../propositions/README.md)
 
-## UNKNOWN (192)
+## UNKNOWN (195)
 
-### No register link (192)
+### No register link (195)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
@@ -80,7 +80,7 @@
 | [lk-acf16f9b-c8c9-4fc7-bdda-984b6aec4bd9](../../propositions/lk-acf16f9b-c8c9-4fc7-bdda-984b6aec4bd9.json) | Flemish Housing Code art. 1.8: framework enforcement decree applies to housing quality… | PROPOSED | ACTIVE |
 | [lk-3bee567f-d9da-48e5-9662-4a802f68d611](../../propositions/lk-3bee567f-d9da-48e5-9662-4a802f68d611.json) | Flemish Housing Code arts. 3.34 to 3.36: housing offences move to level 2/level 1 (EUR… | PROPOSED | ACTIVE |
 | [lk-664bb649-300d-499a-9685-fa9caaaa95c4](../../propositions/lk-664bb649-300d-499a-9685-fa9caaaa95c4.json) | Flemish inspection staff may use the decree's powers to assist OLAF | PROPOSED | ACTIVE |
-| [lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855](../../propositions/lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855.json) | Flemish penalties for bringing in foreign nationals for work, charging fees for jobs or… | PROPOSED | ACTIVE |
+| [lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855](../../propositions/lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855.json) | Flemish penalties (art. 12/3) for bringing in foreign nationals for work, charging fees… | PROPOSED | ACTIVE |
 | [lk-78833604-b92c-4bea-bb04-d39e7627f509](../../propositions/lk-78833604-b92c-4bea-bb04-d39e7627f509.json) | Flemish penalties for employing a foreign national without permit or card or outside its… | PROPOSED | ACTIVE |
 | [lk-4507ce66-a324-4708-b30a-779fc487d6cf](../../propositions/lk-4507ce66-a324-4708-b30a-779fc487d6cf.json) | Flemish work authorisation reform of 28 November 2025: in force 1 January 2026… | PROPOSED | ACTIVE |
 | [lk-e5d49643-38d4-4629-a05e-38c0e92e45bb](../../propositions/lk-e5d49643-38d4-4629-a05e-38c0e92e45bb.json) | For up to five years, officials previously competent keep or obtain supervisor, fining or… | PROPOSED | ACTIVE |
@@ -196,7 +196,10 @@
 | [lk-cc8ee435-4894-407d-942e-a2125643734b](../../propositions/lk-cc8ee435-4894-407d-942e-a2125643734b.json) | Unemployment royal decree art. 52bis: leaving a job, refusing work or outplacement can… | PROPOSED | ACTIVE |
 | [lk-c22859ae-a81d-499a-98d7-278a0f046960](../../propositions/lk-c22859ae-a81d-499a-98d7-278a0f046960.json) | Unemployment royal decree art. 79bis § 3: local employment agency (PWA) work is limited… | PROPOSED | ACTIVE |
 | [lk-27874e4c-fdcf-4c93-8b76-905d44eb4ee6](../../propositions/lk-27874e4c-fdcf-4c93-8b76-905d44eb4ee6.json) | Unemployment royal decree arts. 51 and 52: leaving a suitable job without legitimate… | PROPOSED | ACTIVE |
-| [lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0](../../propositions/lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0.json) | Walloon variant of art. 12: criminal or administrative fines for employing foreign… | PROPOSED | ACTIVE |
+| [lk-c48bbb15-d70e-41e8-9c09-71df020b3b32](../../propositions/lk-c48bbb15-d70e-41e8-9c09-71df020b3b32.json) | Walloon art. 12, § 1: an employer, its appointee or agent who has a foreign national work… | PROPOSED | ACTIVE |
+| [lk-24e3a3e8-e539-47f7-9341-dda506ab58ba](../../propositions/lk-24e3a3e8-e539-47f7-9341-dda506ab58ba.json) | Walloon art. 12, § 2: an employer of a third-country national who does not check the… | PROPOSED | ACTIVE |
+| [lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932](../../propositions/lk-a78f2e6e-096e-4f33-a2d5-97ba32b57932.json) | Walloon art. 12, § 3: an employer, its appointee or agent who has a foreign national work… | PROPOSED | ACTIVE |
+| [lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0](../../propositions/lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0.json) | Walloon variant of art. 12: criminal or administrative fines for employing foreign… | PROPOSED | SPLIT |
 | [lk-c05c33b8-a757-44e0-9943-e71a29498783](../../propositions/lk-c05c33b8-a757-44e0-9943-e71a29498783.json) | Work authorisation may be granted although the worker entered Belgium before the employer… | PROPOSED | ACTIVE |
 | [lk-3a6df6e4-79d4-40a9-9746-53c64e968125](../../propositions/lk-3a6df6e4-79d4-40a9-9746-53c64e968125.json) | Work authorisation scope: one authorisation at a time and one employer for fixed-duration… | PROPOSED | ACTIVE |
 | [lk-acd68984-3bc6-4533-b9d5-6138bfefc8df](../../propositions/lk-acd68984-3bc6-4533-b9d5-6138bfefc8df.json) | Working days with insufficient wage count once the employer has actually paid the… | PROPOSED | ACTIVE |

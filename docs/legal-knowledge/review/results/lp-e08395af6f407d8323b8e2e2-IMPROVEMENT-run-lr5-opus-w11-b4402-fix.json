@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e08395af6f407d8323b8e2e2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-b4402-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bf3be3d1c8d703a8e4f0375e709e8cac8a090d7c",
+  "startedAt": "2026-12-16T06:35:44Z",
+  "completedAt": "2026-12-16T06:45:11Z",
+  "assigned": [
+    "lk-f3149e24-c99e-44a9-b77e-5fec74f373c2",
+    "lk-aec55c85-e94f-49c9-ab30-ea67ee1bae94"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "items": [
+    {
+      "propositionId": "lk-f3149e24-c99e-44a9-b77e-5fec74f373c2",
+      "inputSha256": "d9b505ffeb1d083f97b1ab8de346b5442f285bcb550cc1064c633f4ba635d0d3",
+      "outputSha256": "14486a204eee3f8ab5642d53316c7fb0fa2fd49f18390d952185eb25375ea84f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w11-b4402-fa] The record bundles several independently amendable rules with different actors: the candidate's or tenderer's duty to submit the ESPD (art. 73 § 1) and its form (§ 2), the authority's power to ask for supporting documents at any time (§ 3, first paragraph), the authority's separate duty to ask the intended awardee for up-to-date supporting documents before award (§ 3, second paragraph), and the operator's exemptions from supporting documents (§ 4). The authority's pre-award duty is placed under 'conditions' of the operator's ESPD duty, although it is not a prerequisite of that duty, which misstates the logic of the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split: keep in this record the operator's ESPD duty of art. 73 §§ 1 and 2 with the art. 38/39 threshold scope and art. 92 exclusion; move the authority's power and duty to request supporting documents (art. 73 § 3) and the operator's exemptions (art. 73 § 4) into their own successor records with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 73 of the Act: § 1 and § 2 bind candidates and tenderers (ESPD), § 3 gives the authority a power to ask for supporting documents at any time and a separate duty to ask the intended awardee before award ('verzoekt de aanbestedende overheid vóór de gunning'), except framework call-offs under art. 43 § 4 or § 5, 1°, and § 4 exempts operators. Split into lk-2a31a264-1e38-46c8-95a9-ec790613f0ec (ESPD duty, §§ 1-2, decree art. 38 threshold and negotiated limits, art. 39 § 1 implicit statement and prohibition, art. 92, commencement incl. decree art. 132 for § 2), lk-314100b2-417c-4a4e-8a33-24d6f9288da9 (authority's power, § 3 first and third sentences) and lk-ecfb2e40-e35c-4100-b802-0db73df20013 (pre-award duty, § 3 second sentence, with the framework exception). The § 4 exemptions are stated as exceptions in both authority records, because § 4 applies 'niettegenstaande paragraaf 3' and only operates against a § 3 request; a free-standing exemption record would have no trigger of its own. Original marked SPLIT with successorIds; successors carry SPLIT_FROM.",
+          "resolutionEvidence": ["p-8eac3e0abf51e19952f2bf60"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w11-b4402-fb] The actor and the first condition confine the whole record to contracts at or above the European threshold (outside the listed negotiated cases), and the title says the implicit sworn statement applies 'instead' below it. That is right for the ESPD of art. 73 §§ 1-2 (decree art. 38 § 3, art. 39 § 1, fourth paragraph), but the decree's art. 39 § 1 applies the implicit statement 'onverminderd artikel 73, §§ 3 en 4, van de wet' (e2 of lk-f6a8b0ca): the authority's power to ask for supporting documents at any time, its duty to ask the intended awardee for up-to-date supporting documents before award (except call-offs under framework agreements of art. 43 § 4 or § 5, 1°) and the free-database and already-held exemptions of § 4 also govern title-2 contracts below the threshold (from EUR 30,000). The record misstates their scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e13", "e14"],
+          "proposedCorrection": "State art. 73 §§ 3 and 4 as applying to all title-2 contracts from EUR 30,000, whatever the procedure, citing decree art. 39 § 1 ('Onverminderd artikel 73, §§ 3 en 4'); keep the threshold limit only for the ESPD of §§ 1 and 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: decree of 18 April 2017 art. 39 § 1 reads (ISO-8859-1 original) 'Onverminderd artikel 73, §§ 3 en 4, van de wet, vormt het loutere feit van de indiening ... voor de opdrachten waarvan het geraamd bedrag lager is dan de drempels voor de Europese bekendmaking, de impliciete verklaring op erewoord', and art. 38 limits only the ESPD submission to the threshold. The successors lk-314100b2-417c-4a4e-8a33-24d6f9288da9 and lk-ecfb2e40-e35c-4100-b802-0db73df20013 state §§ 3-4 for all title-2 contracts from EUR 30,000, below as well as at or above the threshold and in the listed negotiated procedures, quoting art. 39 § 1; the threshold limit stays only on the ESPD record lk-2a31a264-1e38-46c8-95a9-ec790613f0ec.",
+          "resolutionEvidence": [
+            "p-8275e343a24204ee65edf0b4",
+            "p-3b7ca74810ac7c63ea25148e",
+            "p-8eac3e0abf51e19952f2bf60"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w11-b4402-fb] The record bundles the operator's ESPD duty (§§ 1-2, with reuse, electronic Commission model and data on entities relied on) with independent rules of other actors and scope: the contracting authority's power to ask for supporting documents at any time and its duty to ask the intended awardee for up-to-date supporting documents before award (§ 3, stated as a 'condition' although it is an obligation of the authority), and the operator's exemptions from supplying documents (§ 4). These have a distinct actor, trigger and scope (see f1) and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split: (a) this record keeps the ESPD submission of art. 73 §§ 1-2 with the decree art. 38 threshold and negotiated-procedure limits, the art. 39 § 1 below-threshold prohibition and the art. 92 exclusion; (b) a new record for the authority's request for supporting documents during the procedure and before award (art. 73 § 3, with the framework-agreement exception and the § 4 exemptions), applying also below the threshold.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 73 of the Act: § 1 and § 2 bind candidates and tenderers (ESPD), § 3 gives the authority a power to ask for supporting documents at any time and a separate duty to ask the intended awardee before award ('verzoekt de aanbestedende overheid vóór de gunning'), except framework call-offs under art. 43 § 4 or § 5, 1°, and § 4 exempts operators. Split into lk-2a31a264-1e38-46c8-95a9-ec790613f0ec (ESPD duty, §§ 1-2, decree art. 38 threshold and negotiated limits, art. 39 § 1 implicit statement and prohibition, art. 92, commencement incl. decree art. 132 for § 2), lk-314100b2-417c-4a4e-8a33-24d6f9288da9 (authority's power, § 3 first and third sentences) and lk-ecfb2e40-e35c-4100-b802-0db73df20013 (pre-award duty, § 3 second sentence, with the framework exception). The § 4 exemptions are stated as exceptions in both authority records, because § 4 applies 'niettegenstaande paragraaf 3' and only operates against a § 3 request; a free-standing exemption record would have no trigger of its own. Original marked SPLIT with successorIds; successors carry SPLIT_FROM.",
+          "resolutionEvidence": ["p-8eac3e0abf51e19952f2bf60"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8eac3e0abf51e19952f2bf60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865015621a5d1133245c9fea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b7ca74810ac7c63ea25148e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8275e343a24204ee65edf0b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f373e33eabc4f9caef8d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act art. 75 and art. 43 §§ 4-5 (supporting documents; framework agreements) not read",
+        "Royal decree of 15 April 2018 amending the award decree (not archived)",
+        "Decree of 18 April 2017 arts. 128-129 (transitional measures on electronic communication) not read in full"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-2a31a264-1e38-46c8-95a9-ec790613f0ec (operator's ESPD duty, art. 73 §§ 1-2, at or above the threshold), lk-314100b2-417c-4a4e-8a33-24d6f9288da9 (authority's power to request supporting documents, § 3 first and third sentences, with § 4) and lk-ecfb2e40-e35c-4100-b802-0db73df20013 (pre-award request to the intended awardee, § 3 second sentence, framework exception, § 4); §§ 3-4 now apply from EUR 30,000 below the threshold too (decree art. 39 § 1). Original schema 1.2.0, SPLIT lifecycle, limitation line; review null.",
+      "successorIds": [
+        "lk-2a31a264-1e38-46c8-95a9-ec790613f0ec",
+        "lk-314100b2-417c-4a4e-8a33-24d6f9288da9",
+        "lk-ecfb2e40-e35c-4100-b802-0db73df20013"
+      ]
+    },
+    {
+      "propositionId": "lk-aec55c85-e94f-49c9-ab30-ea67ee1bae94",
+      "inputSha256": "762020643a05b4b67f76eb8157b3e4b2747a4bc5b26819904a2f36f32e475978",
+      "outputSha256": "9a319f7740eceb1ea77c8924b5a4afbac040b737fcebf69fa585f17e3ce32ca8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w11-b4402-fa] Art. 150 § 1 grants an operator a permission (reliance) and the contracting entity a power (to require joint liability); 'obligation' as kind is loose. The paragraph is one coherent scheme, so keeping it in one record is acceptable, but the kind or a limitation should say that it states a permission and a power, not a duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "State in a limitation (or by kind) that the record describes a permission of the operator and a power of the contracting entity, not an obligation.",
+          "resolutionNote": "Each successor now carries a modality limitation: the reliance record states a permission of the operator and the joint-liability record a power of the contracting entity; 'obligation' is kept only because the schema has no permission or power kind.",
+          "resolutionEvidence": ["p-085f416429408b468a5cda2c"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w11-b4402-fb] Art. 150 § 3 empowers the King to set detailed rules on reliance, and the archived special-sector award decree of 18 June 2017 (public-procurement-placement-special-royal-decree-2017) does so in art. 72: for criteria on educational and professional qualifications of the provider or management, or on relevant professional experience, the operator may rely on other entities only if they themselves perform the works or services for which the capacity is required; the operator must prove it will have the necessary resources (e.g. an undertaking by those entities; for a qualification system, for its whole validity); the entity must verify the entities relied on against the selection criteria and exclusion grounds and require (or may require) their replacement, failing which the operator is not selected; § 3 sets what the ESPD and the tender must state. The record states the reliance right as unconditional ('whatever the legal nature of its links') and says the decree was not read, although it is archived; for a construction contractor relying on a subcontractor's experience the 'performs the works itself' condition is material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Read decree of 18 June 2017 art. 72 and add its binding conditions (own performance for qualification and experience criteria, proof of available resources, verification and replacement of the entities relied on, ESPD/tender statements) as conditions or a linked record, with evidence quoted from that archived text; remove the 'not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in the archived decree of 18 June 2017 art. 72 (passage p-42d1ad42856d6af1033a0ff8), made under art. 150 § 3 of the Act: own performance by the entities relied on for qualification and professional-experience criteria; proof of available resources (for a qualification system for its whole validity), e.g. by an undertaking; verification of the entities against selection criteria and invoked exclusion grounds, compulsory replacement (compulsory exclusion grounds; for a contract also failing the selection criterion), optional replacement for non-compulsory grounds, non-selection if not replaced; groupings on the same terms; § 3 ESPD part II C answer (only where an ESPD is required) and statement of the part of the contract and the entities, in the tender or in both request and tender. All stated as conditions, with quotes, in successor lk-e6bdb42d-ad14-4235-a044-c2a6b7172df5, with decree scope (art. 4 §§ 1 and 3) and commencement (arts. 129 and 131). The 'not read' limitation stays only in the historical original.",
+          "resolutionEvidence": [
+            "p-42d1ad42856d6af1033a0ff8",
+            "p-085f416429408b468a5cda2c",
+            "p-5560de89bc2d2047607af407",
+            "p-0c1c717aebee5f006e408168"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w11-b4402-fb] The operator's reliance right and the contracting entity's power to require joint and several liability have different actors; keeping them together is defensible because the written acceptance is a condition of the reliance itself (as in the classic counterpart lk-2febcd81), but the record should say why it is not split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Add a limitation explaining the deliberate non-split, or split the joint-liability power into its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split rather than explained: in line with the twin structure required for the classic-sector record lk-2febcd81-8b85-434e-ac91-e10d81d6abee, the operator's reliance right (art. 150 § 1, first and second paragraphs, with decree art. 72) is lk-e6bdb42d-ad14-4235-a044-c2a6b7172df5 and the contracting entity's power to require joint and several liability (third paragraph, with the written-acceptance condition and the other-schemes reservation) is lk-1d80481e-de29-4da8-9165-f84109fb7231; the written acceptance is also stated as a condition of the reliance record, with a cross-reference.",
+          "resolutionEvidence": ["p-085f416429408b468a5cda2c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-085f416429408b468a5cda2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d1ad42856d6af1033a0ff8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5560de89bc2d2047607af407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c1c717aebee5f006e408168",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2d97b2604bdd3e5468f9afd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 18 June 2017 art. 73 (subcontractors not relied on) read but not stated",
+        "Amending acts of art. 162 (Acts of 8 February 2023 and 22 December 2023) not read"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-e6bdb42d-ad14-4235-a044-c2a6b7172df5 (operator's reliance right, art. 150 § 1 first and second paragraphs, with the binding conditions of decree of 18 June 2017 art. 72) and lk-1d80481e-de29-4da8-9165-f84109fb7231 (contracting entity's joint-liability power, third paragraph), matching the twin structure set for lk-2febcd81-8b85-434e-ac91-e10d81d6abee; original SPLIT lifecycle and limitation line; review null.",
+      "successorIds": [
+        "lk-e6bdb42d-ad14-4235-a044-c2a6b7172df5",
+        "lk-1d80481e-de29-4da8-9165-f84109fb7231"
+      ]
+    }
+  ]
+}
