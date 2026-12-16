@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6d22fbffc80b524f225920fb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-6850-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "14b2f93968a09298080bd20b5db833edf8bccd20",
+  "startedAt": "2026-12-16T00:46:02Z",
+  "completedAt": "2026-12-16T00:52:23Z",
+  "assigned": [
+    "lk-454299dd-0a9e-45bf-956c-dcc770db654c",
+    "lk-eb28a4f1-0a30-4def-90ca-5676a9694e97",
+    "lk-5504185f-fd0c-41b3-9f8f-3bc447dbbcdd",
+    "lk-19bd1531-1897-4fd5-86fa-a87495e7f851"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-454299dd-0a9e-45bf-956c-dcc770db654c",
+      "inputSha256": "781f39ab92e304456882f3fdf7826eb62363efb244ac4f182479fe3aa08c1542",
+      "outputSha256": "8e54812f9c4bacec59d2359c9b676554af979cdecacc0e0ffc3c566f1e225129",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-6850-fin-b f1] The record's limitation states that the archived Belgian law of 30 July 2018 (privacy-act-2018) was searched for references to art. 33 of the Regulation and none was found. That is wrong: art. 24, para. 3, of that law (chapter V, processing for journalistic purposes and for academic, artistic or literary expression) provides 'De artikelen 30.4, 31, 33 en 36 van de Verordening zijn niet van toepassing op de verwerkingen voor journalistieke doeleinden en ten behoeve van academische, artistieke of literaire uitdrukkingsvormen wanneer door de toepassing ervan een voorgenomen publicatie in het gedrang wordt gebracht of het een controlemaatregel voorafgaandelijk aan de publicatie van een artikel zou uitmaken.' This national derogation (adopted under art. 85 GDPR) disapplies the whole of art. 33, including the paragraph this record states, and is missing from the exceptions while the record asserts its absence. It rarely reaches a construction company's ordinary processing, but the record's statement about the archived linked instrument is a verifiable evidence and scope error.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with an accurate statement and add an exception: under art. 24, para. 3, of the law of 30 July 2018 (art. 24, para. 1, defines journalistic purposes), art. 33 of the Regulation does not apply to processing for journalistic purposes or academic, artistic or literary expression where its application would jeopardise an intended publication or amount to prior control of an article; cite the archived passage of privacy-act-2018 art. 24 and note that this is not expected in a construction company's ordinary workforce processing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived text: art. 24, § 3, of the law of 30 July 2018 lists arts. 30.4, 31, 33 and 36 of the Regulation. The wrong 'no reference found' limitation was replaced; art. 24, § 3, is added as an exception with the § 1 definition of journalistic purposes (e14, e15) and a note that it is not expected in ordinary workforce processing.",
+          "resolutionEvidence": ["e14", "e15", "p-1670c8e7852fbcae2da9ca75"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-6850-fin-b f2] The record says the competent Belgian supervisory authority (art. 55) was not researched and stays unknown, but the Act of 3 December 2017 establishing the Data Protection Authority (data-protection-authority-act-2017) is archived and linked from the context bundle.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either read data-protection-authority-act-2017 and name the competent authority with evidence, or state that the archived act was not read for this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Read data-protection-authority-act-2017 art. 4: added a condition naming the Data Protection Authority as the Belgian supervisory authority for the Regulation throughout the Kingdom (art. 4, § 1, as replaced in part by the law of 25 December 2023, in force 1 June 2024), with the art. 4, § 2, carve-outs for courts and the public prosecutor and for police services; lead-authority competence under art. 56 and the notification form stay unknown.",
+          "resolutionEvidence": ["e16", "e17", "e18", "e19", "p-0db29de8cbd0055708a5c500"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888e75fd87c0e18a7ca3b330",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58edb8cc9e1eb49eb93b1fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba7370fc5b43a7d6df58b54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ca0541b970c8dbca0145be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1670c8e7852fbcae2da9ca75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0db29de8cbd0055708a5c500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda and later amendments of Regulation (EU) 2016/679 (not archived as separate versions)"
+      ]
+    },
+    {
+      "propositionId": "lk-eb28a4f1-0a30-4def-90ca-5676a9694e97",
+      "inputSha256": "9bf05fbb5d87e43f73d7e9e1467bb2db931e68c41d230334be54f5368360027e",
+      "outputSha256": "5ab11e2917e747011b1f003b0e0f553b587975471979099337642c5f839e5572",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-6850-fin-b f1] The record's limitation states that the archived Belgian law of 30 July 2018 (privacy-act-2018) was searched for references to art. 33 of the Regulation and none was found. That is wrong: art. 24, para. 3, of that law (chapter V, processing for journalistic purposes and for academic, artistic or literary expression) provides 'De artikelen 30.4, 31, 33 en 36 van de Verordening zijn niet van toepassing op de verwerkingen voor journalistieke doeleinden en ten behoeve van academische, artistieke of literaire uitdrukkingsvormen wanneer door de toepassing ervan een voorgenomen publicatie in het gedrang wordt gebracht of het een controlemaatregel voorafgaandelijk aan de publicatie van een artikel zou uitmaken.' This national derogation (adopted under art. 85 GDPR) disapplies the whole of art. 33, including the paragraph this record states, and is missing from the exceptions while the record asserts its absence. It rarely reaches a construction company's ordinary processing, but the record's statement about the archived linked instrument is a verifiable evidence and scope error.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with an accurate statement and add an exception: under art. 24, para. 3, of the law of 30 July 2018 (art. 24, para. 1, defines journalistic purposes), art. 33 of the Regulation does not apply to processing for journalistic purposes or academic, artistic or literary expression where its application would jeopardise an intended publication or amount to prior control of an article; cite the archived passage of privacy-act-2018 art. 24 and note that this is not expected in a construction company's ordinary workforce processing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived text (art. 24, § 3, lists art. 33 as a whole, including art. 33(2)). Wrong limitation replaced; art. 24, § 3, added as an exception with the § 1 definition (e7, e8).",
+          "resolutionEvidence": ["e7", "e8", "p-1670c8e7852fbcae2da9ca75"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888e75fd87c0e18a7ca3b330",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58edb8cc9e1eb49eb93b1fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba7370fc5b43a7d6df58b54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ca0541b970c8dbca0145be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1670c8e7852fbcae2da9ca75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda and later amendments of Regulation (EU) 2016/679 (not archived as separate versions)"
+      ]
+    },
+    {
+      "propositionId": "lk-5504185f-fd0c-41b3-9f8f-3bc447dbbcdd",
+      "inputSha256": "5fb1c5f1f1c5afd7203753261696fb5f6d6c12b4a91ce1239eeb4f83ca4753e7",
+      "outputSha256": "6695d30f52e558ff61edb463e2ffd3c6f9cbcd2954458aee28d4f83668756dc0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-6850-fin-b f1] The record's limitation states that the archived Belgian law of 30 July 2018 (privacy-act-2018) was searched for references to art. 33 of the Regulation and none was found. That is wrong: art. 24, para. 3, of that law (chapter V, processing for journalistic purposes and for academic, artistic or literary expression) provides 'De artikelen 30.4, 31, 33 en 36 van de Verordening zijn niet van toepassing op de verwerkingen voor journalistieke doeleinden en ten behoeve van academische, artistieke of literaire uitdrukkingsvormen wanneer door de toepassing ervan een voorgenomen publicatie in het gedrang wordt gebracht of het een controlemaatregel voorafgaandelijk aan de publicatie van een artikel zou uitmaken.' This national derogation (adopted under art. 85 GDPR) disapplies the whole of art. 33, including the paragraph this record states, and is missing from the exceptions while the record asserts its absence. It rarely reaches a construction company's ordinary processing, but the record's statement about the archived linked instrument is a verifiable evidence and scope error.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with an accurate statement and add an exception: under art. 24, para. 3, of the law of 30 July 2018 (art. 24, para. 1, defines journalistic purposes), art. 33 of the Regulation does not apply to processing for journalistic purposes or academic, artistic or literary expression where its application would jeopardise an intended publication or amount to prior control of an article; cite the archived passage of privacy-act-2018 art. 24 and note that this is not expected in a construction company's ordinary workforce processing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived text (art. 24, § 3, lists art. 33 as a whole, including art. 33(5)). Wrong limitation replaced; art. 24, § 3, added as an exception with the § 1 definition (e8, e9).",
+          "resolutionEvidence": ["e8", "e9", "p-1670c8e7852fbcae2da9ca75"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888e75fd87c0e18a7ca3b330",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58edb8cc9e1eb49eb93b1fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba7370fc5b43a7d6df58b54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ca0541b970c8dbca0145be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1670c8e7852fbcae2da9ca75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda and later amendments of Regulation (EU) 2016/679 (not archived as separate versions)"
+      ]
+    },
+    {
+      "propositionId": "lk-19bd1531-1897-4fd5-86fa-a87495e7f851",
+      "inputSha256": "6397cdfb90e9f2137422d85894f6fbf814501a6955636cf586852f0299025ab1",
+      "outputSha256": "75f4828431df73bd7cdf75c678296a0bf31d2e3635b755f8faae6e5b058de308",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w7-6850-fin-b f1] Art. 34(4) is a power of the supervisory authority (different actor and trigger) stated as a condition of the controller's duty and in the title. It is a closely linked enforcement rule, so not blocking, but it could be a separate record or be moved to limitations/relationships.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move art. 34(4) to a separate record or a limitation, and drop it from the title.",
+          "resolutionNote": "Art. 34(4) removed from the conditions and the title and stated in a limitation as the supervisory authority's power (passage p-19b6a4e03c497e3a68b91599); its evidence quote, no longer supporting a claim, was removed.",
+          "resolutionEvidence": ["p-19b6a4e03c497e3a68b91599"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "[Opus run-lr5-opus-w7-6850-fin-b f2] The art. 14 restriction of the law of 30 July 2018 applies only to data initially processed for the purposes of its art. 27 (art. 14, para. 3, last sentence); the record omits this limit. Archived Flemish decrees (e.g. the enforcement framework decree 2023) also restrict art. 34 for Flemish authorities; neither is expected to reach a construction company as controller.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the art. 27-purpose limit of art. 14 and note that other archived regional restrictions of art. 34 concern public authorities and were not stated.",
+          "resolutionNote": "Added the art. 14, § 3, last-sentence limit (data initially processed for the purposes of art. 27) to the art. 23 exception with evidence e16, noting that whether it limits every § 1 restriction or only the log-file extension was not settled; added a limitation that other archived restrictions of art. 34 (e.g. the Flemish enforcement framework decree 2023) concern public authorities and were not stated. Orchestrator check: art. 24, §§ 2 and 3, of the law of 30 July 2018 do not list art. 34, so the journalistic derogation does not reach art. 34; recorded as a limitation.",
+          "resolutionEvidence": ["e16", "p-e22d19f6c38dbd4bf08f60fe", "p-1670c8e7852fbcae2da9ca75"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b152b696e2d6fae2ea671dd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd474f9119dc66b1b8cff90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05894f4deb48ebdeb046a87b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979f0adedb0d85383c3d2aca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8650e1c11ffef2a0988c8030",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77561df9e8dbb9df174fc9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7910edae6b4c63e575722975",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df73efe0a0f16670d7d8d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e22d19f6c38dbd4bf08f60fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa9809f19c455a49327a4480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888e75fd87c0e18a7ca3b330",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58edb8cc9e1eb49eb93b1fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba7370fc5b43a7d6df58b54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ca0541b970c8dbca0145be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1670c8e7852fbcae2da9ca75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda and later amendments of Regulation (EU) 2016/679 (not archived as separate versions)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-fix/run-lr5-opus-w7-6850-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Fix round after blind Opus final reviews run-lr5-opus-w7-6850-fin-a and -fin-b. No split. Art. 24, § 3, of the law of 30 July 2018 added as an exception to the three art. 33 records; it does not list art. 34, recorded as a limitation in lk-19bd1531, whose MINORs were also fixed."
+}
