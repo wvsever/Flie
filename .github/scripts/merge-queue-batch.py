@@ -61,8 +61,8 @@ _recovery_spec.loader.exec_module(_recovery)
 # charged for every member, including repeated shared-path writes.
 # Legal tooling retains static checks and legal regressions but has no
 # application/browser jobs. Keep its budget conservative until sampled.
-WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "full": 600}
-WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "full": 2200}
+WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "queue-tooling": 180, "full": 600}
+WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "queue-tooling": 1100, "full": 2200}
 
 
 def nonnegative_int(value):
@@ -407,17 +407,6 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
                          mergeable=pr.get("mergeable"), mergeableState=pr.get("mergeable_state"))
         raise Ineligible("source PR is not eligible")
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
-    # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
-    if not preparing:
-        runs = q.ci_runs(head)
-        state = q.ci_state(runs, head, ref)
-        if state != "success":
-            batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
-        require(state == "success", "source CI is not green")
-        cache[("workload-ci", head)] = runs
-    require(not q.unresolved_threads(number), "source has unresolved conversations")
-    require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
-            "source has outstanding changes requested")
     comparison = comparison_for(q, base, head)
     require(comparison["ahead_by"] > 0, "source is already included")
     # Never substitute a batch merge for the Factory's fenced publish.sync.
@@ -433,6 +422,19 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
                          unsupportedCount=len(unsupported), unsupportedPaths=[p[:240] for p in unsupported[:20]],
                          duplicateCount=len(names) - len(set(names)), mixed=not unsupported and not supported_paths(names))
         raise Ineligible("source contains unsupported code, unknown paths or duplicate paths")
+    # Reject known-incompatible manifests before mutable CI/review queries.
+    # A supported manifest still has to pass every existing gate and exact tree check.
+    # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
+    if not preparing:
+        runs = q.ci_runs(head)
+        state = q.ci_state(runs, head, ref)
+        if state != "success":
+            batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
+        require(state == "success", "source CI is not green")
+        cache[("workload-ci", head)] = runs
+    require(not q.unresolved_threads(number), "source has unresolved conversations")
+    require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
+            "source has outstanding changes requested")
     ancestor = comparison["merge_base_commit"]["sha"]
     roots = [tree_of(q, sha, cache) for sha in (ancestor, base, head)]
     result = []
