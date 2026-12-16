@@ -1,0 +1,83 @@
+# One-off reviewed archive import; operations branch only.
+name: LR7 heritage reviewed source import
+on:
+  push:
+    branches: [ops/lr7-heritage-reviewed-import-20261216]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  import:
+    if: github.repository == 'wvsever/Flie' && github.ref == 'refs/heads/ops/lr7-heritage-reviewed-import-20261216'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 'f683461f68f9fb68f01eea1ff5efd8262438bf81'
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: legal-source-candidates
+          run-id: 49730031034
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/heritage
+      - name: Verify raw and script-free archive hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, os
+          root = pathlib.Path.cwd()
+          specs = json.loads("[{\"id\":\"flemish-heritage-subsidy-amendment-2026-04-03\",\"title\":\"Flemish Government decree of 3 April 2026 on heritage subsidies and premiums, Justel Dutch text, NUMAC 2026003125\",\"url\":\"https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel\",\"bytes\":42338,\"sha256\":\"a0d67dc4c966480e011578d1424f35576f3207bdf8c430044507e5888333b194\",\"cleanBytes\":42125,\"cleanSha\":\"610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c\"},{\"id\":\"flemish-heritage-enforcement-amendment-2025-12-12\",\"title\":\"Flemish Government decree of 12 December 2025 on heritage enforcement, Justel Dutch text including annex, NUMAC 2026000561\",\"url\":\"https://www.ejustice.just.fgov.be/eli/besluit/2025/12/12/2026000561/justel\",\"bytes\":68076,\"sha256\":\"7331fa4ce25271a16281a0d7b50ed7c0e80d9260d8c866a6d521aeed001a4f22\",\"cleanBytes\":67863,\"cleanSha\":\"5537621c31010708299b4f5cfd9116f2908b53b5da8838c0f1da9c711aba0947\"},{\"id\":\"flemish-heritage-local-policy-amendment-2022-09-02\",\"title\":\"Flemish Government decree of 2 September 2022 on local heritage policy, Codex Dutch consolidation applicable 16 December 2026, NUMAC 2022033522\",\"url\":\"https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457\",\"bytes\":136011,\"sha256\":\"56269e5fc7cb5917733dd51d71c17bb4b9b8b5c6b5f486fd800e9031bcd150b7\",\"cleanBytes\":133795,\"cleanSha\":\"dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629\"}]")
+          folder = pathlib.Path(os.environ["RUNNER_TEMP"]) / "heritage"
+          report = json.loads((folder / "acquisition-report.json").read_text())
+          records = {row["id"]: row for row in report["results"]}
+          registry = root / "scripts/legal-sources.ts"
+          docs = root / "docs/legal-sources.md"
+          rt, dt = registry.read_text(), docs.read_text()
+          marker = '  // Sources without a copy:'
+          assert rt.count(marker) == 1
+          entries, rows, provenance = [], [], []
+          for s in specs:
+              i = s["id"]
+              r = records[i]
+              assert r["outcome"] == "DOWNLOADED_UNREVIEWED"
+              assert r["file"] == i + ".html" and r["finalUrl"] == s["url"]
+              raw = (folder / r["file"]).read_bytes()
+              assert len(raw) == r["bytes"] == s["bytes"]
+              assert hashlib.sha256(raw).hexdigest() == r["sha256"] == s["sha256"]
+              clean = re.sub(rb'<script\b[^>]*>[\s\S]*?</script\s*>', b'', raw, flags=re.I)
+              assert len(clean) == s["cleanBytes"]
+              assert hashlib.sha256(clean).hexdigest() == s["cleanSha"]
+              assert not re.search(rb'<(?:script|iframe|form|object|embed)\b|\son[a-z]+\s*=|javascript\s*:',clean,re.I)
+              assert ("id: '" + i + "'") not in rt and not list((root / "legal-sources").glob(i + ".*"))
+              (root / "legal-sources" / (i + ".html")).write_bytes(clean)
+              entries.append("  {\n" + "\n".join("    " + k + ": '" + v + "'," for k,v in [("id",i),("title",s["title"]),("url",s["url"]),("how","browser"),("authority","LEGISLATION"),("status","VERIFIED"),("ext","html"),("sha256",s["cleanSha"])]) + "\n  },")
+              rows.append(f"| `{i}` | [{s['title']}]({s['url']}) | browser | LEGISLATION | VERIFIED | {s['cleanBytes']:,} | `{s['cleanSha']}` |")
+              provenance.append(f"| `{i}` | {s['bytes']:,} | `{s['sha256']}` |")
+          registry.write_text(rt.replace(marker, "\n".join(entries) + "\n" + marker))
+          docs.write_text(dt.rstrip() + "\n\n## Reviewed heritage source copies of 16 December 2026\n\nDutch official Justel texts and a dated Codex consolidation, not original Gazette manifestations. Reviewed against [acquisition artifact 16967931063](https://github.com/wvsever/Flie/actions/runs/49730031034/artifacts/16967931063). Only publisher script elements were removed from the HTML; independent screening confirmed all visible text and table counts unchanged. The enforcement annex is present as text and tables. Registry hashes bind the derived archive bytes; raw provenance is recorded separately below. Browser/manual acquisition mode prevents automatic comparison of transformed bytes with raw publisher HTML. Belgian official acts may be reused under article XI.172 § 2 of the Code of Economic Law. Source identity is not proof of legal force or closure of a finding; original publication remains a separate manifestation.\n\n| File id | Source | How | Authority | Status | Bytes | SHA-256 |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n\nRaw acquisition provenance:\n\n| Source | Raw bytes | Raw SHA-256 |\n|---|---|---|\n" + "\n".join(provenance) + "\n")
+          PY
+      - name: Rebuild and validate source navigation
+        run: |
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
+          node scripts/legal-sources.ts verify
+          python3 scripts/legal-index.py --build
+          python3 scripts/legal-index.py --check
+          python3 scripts/legal-review.py check --blind
+          python3 scripts/legal-factory.py graph
+          python3 scripts/legal-personal-data.py --check
+      - name: Publish reviewed changes to a new review branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c 'research/lr7-heritage-reviewed-import-20261216'
+          git add legal-sources/flemish-heritage-*-amendment-*.html scripts/legal-sources.ts docs/legal-sources.md docs/legal-knowledge/generated
+          git diff --cached --stat
+          git commit -m 'LR7: archive reviewed Flemish heritage amendment texts'
+          git push origin HEAD:refs/heads/research/lr7-heritage-reviewed-import-20261216
