@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-39527d3e18ec24aaaafe1b52",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-3952-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:25Z",
+  "completedAt": "2026-12-16T03:11:51Z",
+  "assigned": [
+    "lk-00a6cbea-3f45-4702-9a08-c0b27bfcbb57",
+    "lk-21bc765f-e615-4abd-a257-d3775ca82f8b",
+    "lk-3f45e2c8-7f0b-4aef-86c2-b22cda5a9aef",
+    "lk-724f8835-1a7f-4b2e-9f39-d13a4644afe0",
+    "lk-73313a0c-13d8-46cb-ac3e-7db3486c5590",
+    "lk-a8027026-dfe7-4b46-a5a1-ddf92f2b22f0",
+    "lk-b49a7243-381b-4893-a43b-523055cc0a17",
+    "lk-b59ab2f2-a9f2-46b3-8a45-54d6f13dd2f6",
+    "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c",
+    "lk-ff57c2ff-4f86-4a79-abbc-eb96e6bb407f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00a6cbea-3f45-4702-9a08-c0b27bfcbb57",
+      "inputSha256": "fe5e998c4e9c6c12348e6bb8a5df79b9f8e31a6de9cecd7720ebd6499cef7aa9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles four independently amendable rules of the royal decree of 14 January 2013: art. 38/1 (additional works by the original contractor, two cumulative conditions, 50% cap per modification), art. 38/2 (unforeseeable circumstances, three cumulative conditions, 50% cap), art. 38/5 (non-substantial modification whatever its value) and art. 38/6 (definition of a substantial modification). Each has its own trigger and conditions; the 50% cap and the special-sector exception attach only to arts. 38/1 and 38/2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into one record per article (38/1, 38/2, 38/5 with a DEPENDS_ON edge to a separate 38/6 definition record), keeping this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Related rules archived in the same instrument are not mentioned: art. 38/19 (publication of a modification under arts. 38/1 and 38/2 at or above the EU threshold), arts. 161 and 161/1 (arts. 38/1 and 38/2 also apply to contracts published before 30 June 2017), and art. 38/6, 1° also covers conditions that would have attracted additional participants.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Mention arts. 38/19, 161 and 161/1 in limitations of the successor records and complete the art. 38/6, 1° wording."
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Arts. 38/1 to 38/6 use 'aanbesteder', which covers contracting entities as well as contracting authorities; the actor names only contracting authorities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'the contracting authority or entity (aanbesteder)'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7363032e2d940d5a701dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7c4fac2ccac00c578999f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ed8686ff27a35991998cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-326a8c49d6cc4f5df8c63877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51078f4d9cdf3e4db1a3bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206f22d354fc22546e70a91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13312f274a00db87afcd463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the Justel update of 16 September 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fe5e998c4e9c6c12348e6bb8a5df79b9f8e31a6de9cecd7720ebd6499cef7aa9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public contracts within the 2013 execution rules are performed by Belgian construction contractors (public works), so the rule is relevant to such a company when it performs a public contract.",
+        "blind": true
+      },
+      "notes": "Compound of four articles; content otherwise accurate against the archived consolidated text (updated to 16 September 2024)."
+    },
+    {
+      "propositionId": "lk-21bc765f-e615-4abd-a257-d3775ca82f8b",
+      "inputSha256": "7c1133d77690227a0f7a1f60b0e346439d877e91ddd7a083f1c6ca46fd187835",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines four distinct rules with different actors and consequences: the prohibition of art. 5 (no practice without registration), the duty of art. 8 § 1 to apply for registration beforehand (architects and art. 2 § 2 legal persons), the criminal offence of art. 53 (drawing up plans requiring an architect without registration, plus civil liability of legal persons), and the Order's reporting task under art. 2. The Order's reporting task is placed under conditions although it is not a condition of the prohibition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e7", "e8"],
+          "proposedCorrection": "Split into at least: art. 5 prohibition; art. 8 § 1 registration duty; art. 53 offence and legal-person civil liability (penalty record). Drop or separately record the Order's art. 2 reporting task.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The penalty is stated as eight days to three months' imprisonment and a fine of EUR 200 to 1,000. From the entry into force of the new Criminal Code Book I (1 September 2026), art. 78 § 1 of Book I (archived, criminal-code-book-1-introduction-act-2024-02-29) requires a special-law penalty with a maximum of eight days to twelve months' imprisonment, or a fine above EUR 25, to be read as a level-1 penalty, and the special-law fine minimum and maximum to be multiplied by 8 (here EUR 1,600 to 8,000) unless the facts predate the Code, in which case the surcharges (opdeciemen) of the Act of 5 March 1952 apply. The record presents the pre-Code amounts as the applicable penalty and says the surcharges are not in the sources, although both texts are archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State the art. 53 base amounts as the text of the special law and add that, for facts from 1 September 2026, they are read under Criminal Code Book I art. 78 (level 1; fine EUR 200 x 8 to 1,000 x 8; judge may not exceed the special-law penalty, art. 78 § 6); for earlier facts the 1952 surcharges apply. Cite the archived Book I passage.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'including a construction or design-and-build company's staff' is an inference not in the text; art. 53 applies to anyone who draws up the plans.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Keep 'anyone who draws up plans for which an architect's cooperation is legally required' and move the design-and-build remark to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ed6c0c4cb759f69931e1f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37cbe24db9da2f18bc559084",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c27794ec4c2e08a8ecbeea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e0b77ec88c859dc4b0fb49c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38975c63abf6b13b410af6ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a894a8c3275769186462cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84632d6e690f26e0fe30a3f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7b54f9ea423c72f88ba466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b542e324c18318d5bfaab5d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54b2cfe404c28d8510163ee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd872e07c798716436ee401d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a0e262b41672c13b6e87c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dfd5aba76330a34938bb83b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb20bb88262eb4fdb5b50a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a424a3175c5157e54d82a602",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 20 February 1939 on the protection of the architect's title and profession (not re-read for this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "7c1133d77690227a0f7a1f60b0e346439d877e91ddd7a083f1c6ca46fd187835",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or design-and-build company may draw up plans for permit works, so the prohibition and offence are relevant to it.",
+        "blind": true
+      },
+      "notes": "Compound record and pre-Criminal-Code penalty reading; Book I art. 78 read in the archived source."
+    },
+    {
+      "propositionId": "lk-3f45e2c8-7f0b-4aef-86c2-b22cda5a9aef",
+      "inputSha256": "04271fe401db6b1e0bfa20133b48999f97774b006efc7137a23e25bb1ef96eb9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines art. 34 (conformity with the contract documents and the rules of the art, contractor) with art. 36 (detail and working drawings at the contractor's cost, approval periods binding the authority, proportional extension of the performance period, and a prohibition on the authority reproducing the drawings). These are distinct actors, triggers and consequences; the authority's reproduction ban is filed under quantities and the period extension under exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into: art. 34 conformity obligation (contractor); art. 36 drawings at own cost and submission (contractor); art. 36 approval periods and extension (authority, deadline); art. 36 reproduction and use ban (authority, prohibition).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 9 § 4 lets the contract documents derogate from art. 36 only in duly justified cases where the special requirements of the contract make it necessary; the generic limitation could name this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the art. 9 § 4 derogation rule in the successor records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6d2ee892029821a5abe586c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c98377efcde7b8b373d0af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6882f87e78dc4abd2e38dfdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64d48339daf443b37c2d6c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f26daa404897aa8ffbfea2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the Justel update of 16 September 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "04271fe401db6b1e0bfa20133b48999f97774b006efc7137a23e25bb1ef96eb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public contracts within the 2013 execution rules are performed by Belgian construction contractors (public works), so the rule is relevant to such a company when it performs a public contract.",
+        "blind": true
+      },
+      "notes": "Compound of arts. 34 and 36; wording matches the archived text."
+    },
+    {
+      "propositionId": "lk-724f8835-1a7f-4b2e-9f39-d13a4644afe0",
+      "inputSha256": "3a82cf966b1694c3ce9f62c82fc3c5e53271921aa467acc8ed4015aa6b9663b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 73 § 1 (prior written notice within the deadlines of arts. 50, 38/15 or 38/16 for claims based on arts. 38/9, 38/11 and 38/12 facts) and § 2-3 (thirty-month limit for summons) have different triggers; kept together here as one article on the contractor's forfeiture of claims, which is acceptable, but § 1 only works through the cross-referenced deadlines, which the record does not state.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally add DEPENDS_ON edges to the records on arts. 38/15 and 38/16 deadlines."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Under art. 9 § 4 a derogation from art. 73 must be expressly justified in the special specifications, otherwise it is deemed unwritten (except in a contract signed by the parties); the limitation only refers to art. 9 generally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. 9 § 4 express-justification rule for arts. 70 to 73."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e4c3b6401b08e883f89f1e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f65a08f489b19f3849912c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the Justel update of 16 September 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3a82cf966b1694c3ce9f62c82fc3c5e53271921aa467acc8ed4015aa6b9663b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public contracts within the 2013 execution rules are performed by Belgian construction contractors (public works), so the rule is relevant to such a company when it performs a public contract.",
+        "blind": true
+      },
+      "notes": "Accurate against art. 73 of the archived consolidated text; same actor and consequence (forfeiture), so not split."
+    },
+    {
+      "propositionId": "lk-73313a0c-13d8-46cb-ac3e-7db3486c5590",
+      "inputSha256": "502ec88a92659d02e9c63b121b9b0f8bc707a90a5dc30df3ef4abb2d8a8203e8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The record is an obligation built only on the FPS asbestos FAQ, while the binding text is archived and was not read: Welfare Act art. 6bis (welfare-act-1996) and the royal decree of 19 December 2025 (asbestos-codex-amendment-royal-decree-2025-12-19, in force 22 December 2025), which inserts in Codex art. VI.4-4 the approval conditions 9° (where several approved undertakings work on one site, each one's zones and tasks are clearly delimited and each deploys its own site manager) and 11° (an approved undertaking's subcontractors are also approved), and parallel conditions for listed undertakings (zones delimited where several listed undertakings work on one site; subcontractors listed or approved). The binding text must lead; the FAQ's 'temporary partnership' framing and its 'approved and/or listed' wording for zone delimitation are guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Rebase the record on Codex art. VI.4-4, 9° and 11° (approved undertakings) as amended by the royal decree of 19 December 2025, and on Welfare Act art. 6bis for the employer's duty to use an approved undertaking for demolition or removal where significant quantities of asbestos may be released; cite the FAQ only as explanation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Welfare Act art. 6bis speaks of demolition or removal work where significant quantities of asbestos may be released, not of the hermetic-zone technique; the FAQ's link to the hermetic zone is an interpretation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the statutory trigger and keep the hermetic-zone reading as FAQ guidance."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Approval conditions for several firms on one site and the subcontracting rule are separate conditions (VI.4-4, 9° and 11°) and differ for listed undertakings; consider separate records when rebasing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split by approved vs listed undertakings and by condition when rebasing."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, book VI, titles 3 and 4 (only the amending royal decree of 19 December 2025 is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "502ec88a92659d02e9c63b121b9b0f8bc707a90a5dc30df3ef4abb2d8a8203e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos removal and demolition subcontracting are construction activities of Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Guidance-only record although the binding Codex text and Welfare Act art. 6bis are archived and contain the rules."
+    },
+    {
+      "propositionId": "lk-a8027026-dfe7-4b46-a5a1-ddf92f2b22f0",
+      "inputSha256": "192b40784b9a233ba9a16d1725ce5eae0942399d3ccc3221cdbe5dad9c366daf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 61 (heirs' and survivors' notification after a natural-person contractor's death, authority's thirty-day decision, termination by law) and art. 62 (authority's power to terminate for exclusion grounds or incapacity measures, corrective measures, one-time regularisation of social and tax debts) are separate rules with different actors, triggers and consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into an art. 61 record (death of a natural-person contractor) and an art. 62 record (termination for exclusion or incapacity).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 62, second paragraph, also allows termination where the contractor was in a mandatory exclusion ground of art. 67 of the Act at award and should have been excluded; this is not in the record's conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the art. 62, second paragraph, case to the art. 62 successor record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08cbfb0340b78ae445077683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0dde166c587516efb2c62b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-081bf695a782c16c38659bec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7080302f5b36cc869bd9aa0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the Justel update of 16 September 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "192b40784b9a233ba9a16d1725ce5eae0942399d3ccc3221cdbe5dad9c366daf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public contracts within the 2013 execution rules are performed by Belgian construction contractors (public works), so the rule is relevant to such a company when it performs a public contract.",
+        "blind": true
+      },
+      "notes": "Compound of arts. 61 and 62; wording accurate."
+    },
+    {
+      "propositionId": "lk-b49a7243-381b-4893-a43b-523055cc0a17",
+      "inputSha256": "95eadbdaf264f7bfae0ff356a482dd16756e0b94db23850bf14f8a39bd5914bd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 11 (authority designates and may replace the leading official in writing; limits or mandate notified) and art. 39 (authority's supervision power, contractor's duty to give information and facilities, no release from liability) have different actors and consequences; the actor field already lists two parties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e7"],
+          "proposedCorrection": "Split into an art. 11 record (authority, designation of the leading official) and an art. 39 record (contractor, information and facilities for supervision; liability not reduced).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 11 lets the designation already be made in the contract documents; not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the designation may already appear in the contract documents."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02f587b72371cba856ebadbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f7eb757a5509d7280571874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-545e12fb15b9e17ee372b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0c21fba332112d6ec2898a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-225c89d741b8e0b6d291bb9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the Justel update of 16 September 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "95eadbdaf264f7bfae0ff356a482dd16756e0b94db23850bf14f8a39bd5914bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public contracts within the 2013 execution rules are performed by Belgian construction contractors (public works), so the rule is relevant to such a company when it performs a public contract.",
+        "blind": true
+      },
+      "notes": "Compound of arts. 11 and 39; wording accurate."
+    },
+    {
+      "propositionId": "lk-b59ab2f2-a9f2-46b3-8a45-54d6f13dd2f6",
+      "inputSha256": "5be3db75079600e531860698df148b689eb8691109e62b3d28fb397049763e64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The effects listed in timing come from the Report to the King (2013 draft) and are attributed to it; several have operative sources that are archived (art. 92 § 2: guarantee period starts at provisional acceptance; art. 93: release of the guarantee; Civil Code art. 1792/2270 and, for contracts from 1 September 2027, Book 7 art. 7.4.17 with its period from acceptance of the finished work). Moving these to limitations or citing the operative articles would avoid reading commentary as rule content.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the Report's list of effects to limitations or replace it with the operative articles."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The kind 'definition' fits poorly: art. 91 sets the authority's right to take finished parts into use subject to an inventory of condition, and a legal effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Consider kind 'permission' or 'rule'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6087ee65650b177bea414b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf70c2766a181d1cca752fd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435b0009936a31a0cfc40df6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70844f504179259591edfdd5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the Justel update of 16 September 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5be3db75079600e531860698df148b689eb8691109e62b3d28fb397049763e64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public contracts within the 2013 execution rules are performed by Belgian construction contractors (public works), so the rule is relevant to such a company when it performs a public contract.",
+        "blind": true
+      },
+      "notes": "Operative art. 91 correctly stated; Report content attributed as non-binding."
+    },
+    {
+      "propositionId": "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c",
+      "inputSha256": "943ea58f968e7a853edce79d75f8248133e470f283b79a90c0f31bb61ca5e0cf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Four articles with different actors and scopes are combined: art. 38/14 (either party, thirty-day written notice, clauses 38/9 to 38/12), art. 38/15 (contractor, brief statement of influence on pain of forfeiture, clauses 38/9 to 38/11; inadmissibility for 38/9 and 38/11; written orders), art. 38/16 (contractor, quantified justification deadlines, clauses 38/8, 38/9, 38/11, 38/12) and art. 38/17 (authority, ninety days for the clause of art. 38/10). The limitation itself notes that the articles cover different clauses; one record cannot state the scope of each claim correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5", "e8"],
+          "proposedCorrection": "Split into one record per article (38/14, 38/15, 38/16, 38/17) with DEPENDS_ON edges from 38/15 to 38/14.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc125b34e8d68c03ca816942",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the Justel update of 16 September 2024 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "943ea58f968e7a853edce79d75f8248133e470f283b79a90c0f31bb61ca5e0cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public contracts within the 2013 execution rules are performed by Belgian construction contractors (public works), so the rule is relevant to such a company when it performs a public contract.",
+        "blind": true
+      },
+      "notes": "Compound of four articles; each claim is accurate against the archived text."
+    },
+    {
+      "propositionId": "lk-ff57c2ff-4f86-4a79-abbc-eb96e6bb407f",
+      "inputSha256": "44ea353b9b87ea6e7804ac0bc002ea64c380b25462695c18cdaf78410e219b5f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 57 § 1 (authority may postpone the deadline when it learns the e-procurement platform is unavailable, minimum six or eight days, and must then publish an adjusted notice) and § 2 (late paper tender accepted if the contract is not concluded and the tender was sent by registered consignment at the latest four days before opening) have different triggers and consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Split into a § 1 record (postponement, including the adjusted-notice duty and 'without prejudice to art. 8 § 1, third paragraph') and a § 2 record (late tenders sent by registered consignment).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The four-day registered-consignment deadline and the knowledge condition rest on the Report to the King (e1, e2, e3: 'quatrième jour de calendrier'), although the operative art. 57 § 2 is archived and states it ('ten laatste vier dagen vóór de datum van de opening van de offertes als aangetekende zending is verzonden'); the operative words are not quoted for that boundary. Binding text must lead; the Report explains the 2017 original wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Quote the operative art. 57 § 1 and § 2 wording for the knowledge condition and the four-day boundary; keep the Report only as explanation in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 57 § 1, second paragraph (adjusted publication of the new date) and the reservation of art. 8 § 1, third paragraph, are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add both to the § 1 successor record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3067f2c7a23412d0d01f4b77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10318b81c60a49cca876c68a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-684ee7ffd4a4a4a5711a5b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78ec4dd4e4fe5c15c3d4c461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fcf0ecd5529ef9c9db6d5db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503e330f660f2f9672f0439",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44ea353b9b87ea6e7804ac0bc002ea64c380b25462695c18cdaf78410e219b5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works under the classic-sector award decree, so tender deadline rules are relevant to them.",
+        "blind": true
+      },
+      "notes": "Compound and Report-led evidence for the deadline; operative text archived (updated to 14 January 2026)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

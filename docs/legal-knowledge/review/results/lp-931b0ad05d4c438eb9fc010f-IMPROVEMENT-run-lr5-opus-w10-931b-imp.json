@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-931b0ad05d4c438eb9fc010f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-931b-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ae74eaf348e2f29f3ffa4682175cd15d2265f640",
+  "startedAt": "2026-12-16T03:16:47Z",
+  "completedAt": "2026-12-16T03:29:12Z",
+  "assigned": [
+    "lk-78264fa1-cccc-4809-8702-18c766507328",
+    "lk-8caeeb73-5f58-47b5-babf-2ba5eab45ae0",
+    "lk-8d699a05-4cbb-4b5b-b043-57811aca4c8e",
+    "lk-93a0c282-ef62-45c2-8205-ab7f57e73365",
+    "lk-ae93570c-ac8a-493a-81d2-38d25835c325"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-78264fa1-cccc-4809-8702-18c766507328",
+      "inputSha256": "6e04dd2d4348c94b4622ad090442015b5edd566921a9a1cea793631d50ca19cd",
+      "outputSha256": "cf45023361af32bb2c81100aa53a191ec2cefd5cd2eedd32822d3d658ea475d1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f1] The record combines the outcome of the art. 36 § 3 assessment (reject for substantial irregularity or motivate normality in the award decision, mandatory rejection for breaches of environmental, social or labour law) with three separate notification duties of § 5 (Competition Authority auditor-general for any abnormal high or low price rejection, Social Intelligence and Investigation Service for federal social or labour law breaches, Commission for the recognition of contractors for works rejected for abnormally low price). Each has its own trigger and recipient and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) art. 36 § 3 assessment outcome and mandatory rejection, and (b) the § 5 notifications (one record, or one per recipient), linked by DEPENDS_ON; mention the § 5 third paragraph notification to the European Commission for incompatible State aid or state that it is not covered.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against operative art. 36 §§ 3 and 5: the § 3 outcome and each § 5 notification have their own trigger and recipient. Split into lk-fae204c6-f737-4ed5-b6c0-b7ca3dbe79c8 (§ 3 outcome and mandatory rejection, DEPENDS_ON the inquiry record), lk-369159f1-a86d-4715-afeb-f89d32d33b57 (Auditor-General of the Competition Authority, every rejection for an abnormal high or low price), lk-f033175d-d7de-4e27-8a62-b99ccf2b066a (Social Intelligence and Investigation Service, federal social or labour law) and lk-024aa6e4-1eef-4b3a-89ab-f11fce7b04e4 (Commission for the recognition of contractors, works rejected for an abnormally low price), each DEPENDS_ON lk-fae204c6-f737-4ed5-b6c0-b7ca3dbe79c8. The § 5 third-paragraph European Commission notice and the State-aid rejection ground are stated as not covered.",
+          "resolutionEvidence": ["p-192d808ca745b0c4706b5b08", "p-552e2b0f3068709d0ce9e77e"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f2] Exceptions are empty although art. 36 § 6 of the decree (operative text, p-552e2b0f3068709d0ce9e77e) disapplies the whole article, unless the contract documents provide otherwise, in the competitive procedure with negotiation, the simplified negotiated procedure with prior publication and the negotiated procedure without prior publication for works contracts with an estimated value below 500,000 euro (supplies and services below the EU thresholds). This directly excludes many small construction tenders. Art. 4 § 3 of the decree (with art. 92 of the Act of 17 June 2016) applies only arts. 6, 7 and 124 to low-value contracts; the generic limitation on estimated value covers this only implicitly.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the § 6 exclusion (procedures, 500,000 euro works boundary, contract-document override) and the art. 4 § 3 low-value exclusion as exceptions, with a negative scenario.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 36 § 6 disapplies the article, unless the contract documents provide otherwise, in the three negotiated procedures for works below EUR 500,000 (supplies and services below the EU thresholds), and art. 4 § 3 with art. 92 of the Act limits low-value contracts (below EUR 30,000) to arts. 6, 7 and 124. Each successor states both as exceptions with the operative text, the Title 2 scope (art. 4 § 1), the entry into force (art. 133, art. 131) and a negative scenario.",
+          "resolutionEvidence": [
+            "p-552e2b0f3068709d0ce9e77e",
+            "p-75eaaf94e46e3ca9e5eb684e",
+            "p-a87745043ee071a5a07da9ba"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f3] The word 'only' in 'rejected ... only where' comes from the Report to the King; the operative § 3 lists three outcomes and, in its last paragraph, also allows rejection for incompatible State aid (above EU thresholds). State the State-aid ground or drop 'only'.",
+          "resolution": "RESOLVED",
+          "rootCause": "OTHER",
+          "resolutionNote": "'Only' (from the Report's 'uniquement') is dropped; the State-aid rejection ground of § 3 (at or above the EU thresholds) is named in a limitation of the successor as not covered.",
+          "resolutionEvidence": ["p-192d808ca745b0c4706b5b08"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f1] The record combines two independently amendable rules with different triggers and consequences: the outcome of the price inquiry (art. 36 § 3: reject for substantial irregularity, or motivate that the total is not abnormal, mandatory rejection for breaches of art. 7 obligations) and the notification duties of art. 36 § 5 (Competition Authority, Social Intelligence and Investigation Service, European Commission, Commission for the recognition of contractors).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) the § 3 outcome record and (b) a § 5 notification record; keep this composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against operative art. 36 §§ 3 and 5: the § 3 outcome and each § 5 notification have their own trigger and recipient. Split into lk-fae204c6-f737-4ed5-b6c0-b7ca3dbe79c8 (§ 3 outcome and mandatory rejection, DEPENDS_ON the inquiry record), lk-369159f1-a86d-4715-afeb-f89d32d33b57 (Auditor-General of the Competition Authority, every rejection for an abnormal high or low price), lk-f033175d-d7de-4e27-8a62-b99ccf2b066a (Social Intelligence and Investigation Service, federal social or labour law) and lk-024aa6e4-1eef-4b3a-89ab-f11fce7b04e4 (Commission for the recognition of contractors, works rejected for an abnormally low price), each DEPENDS_ON lk-fae204c6-f737-4ed5-b6c0-b7ca3dbe79c8. The § 5 third-paragraph European Commission notice and the State-aid rejection ground are stated as not covered.",
+          "resolutionEvidence": ["p-192d808ca745b0c4706b5b08", "p-552e2b0f3068709d0ce9e77e"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f2] Exceptions are empty although art. 36 § 6 (p-552e2b0f3068709d0ce9e77e, also explained in the cited Report passage p-c95a240340a5f2d86dc9650c) makes the whole article inapplicable, unless the contract documents provide otherwise, to the competitive procedure with negotiation, the simplified negotiated procedure with prior publication and the negotiated procedure without prior publication for works contracts with an estimated value below 500,000 euro (supplies/services below the EU thresholds). These procedures are common for small construction companies. In addition, art. 4 § 3 of the decree applies only arts. 6, 7 and 124 to low-value contracts under art. 92 of the Act (below 30,000 euro).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the § 6 exclusion (with the contract-documents override) and the art. 4 § 3 low-value exclusion as exceptions, citing the operative text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 36 § 6 disapplies the article, unless the contract documents provide otherwise, in the three negotiated procedures for works below EUR 500,000 (supplies and services below the EU thresholds), and art. 4 § 3 with art. 92 of the Act limits low-value contracts (below EUR 30,000) to arts. 6, 7 and 124. Each successor states both as exceptions with the operative text, the Title 2 scope (art. 4 § 1), the entry into force (art. 133, art. 131) and a negative scenario.",
+          "resolutionEvidence": [
+            "p-552e2b0f3068709d0ce9e77e",
+            "p-75eaaf94e46e3ca9e5eb684e",
+            "p-a87745043ee071a5a07da9ba"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f3] Under § 5 first paragraph the Auditor-General of the Competition Authority is informed of every rejection for an abnormal (high or low) price in works, supplies or services, not only alongside the recognition commission for low works prices; the European Commission notification for incompatible State aid (§ 5 third paragraph) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "In the successor notification record state each recipient with its own trigger as in § 5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each § 5 recipient now has its own successor with its own trigger; the Competition Authority notice covers every rejection for an abnormal high or low price in works, supplies or services; the European Commission notice is named as not covered.",
+          "resolutionEvidence": ["p-552e2b0f3068709d0ce9e77e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50e829ef0c59987cc964af58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065273c38984cff16b50b61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25d8b57b78fe783c12fca593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e118850de06db6f3f36bf95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce81017a3fec9a2fabdd3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-195f67827401392c3462faf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f574f1e9cee4ec3c57628bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c95a240340a5f2d86dc9650c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e17d26807945dac8696752f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcf5b45a82d29e2e529e5cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-192d808ca745b0c4706b5b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-552e2b0f3068709d0ce9e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d960735d9bbfe41437723566",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split; successors carry the scope, exclusions, transition and entry into force. Successor digests: lk-fae204c6-f737-4ed5-b6c0-b7ca3dbe79c8 4527065a55c39e44e05a7ae3972956bc982f9e9fa6380595a33993204dca6c3f, lk-369159f1-a86d-4715-afeb-f89d32d33b57 5b77a7221870e774a5e0ffa68e8cf4680af6e0a6c5d2b1d716ac8e0a2fe706f4, lk-f033175d-d7de-4e27-8a62-b99ccf2b066a a76ccffcdf7513b4b48509511a767079db86e733af87c1ed6757b6bc889138c3, lk-024aa6e4-1eef-4b3a-89ab-f11fce7b04e4 b03788b3fb33168becb572bfea395657985b475b48ffcfcd2b5b4d6bdb7bbfc5",
+      "successorIds": [
+        "lk-fae204c6-f737-4ed5-b6c0-b7ca3dbe79c8",
+        "lk-369159f1-a86d-4715-afeb-f89d32d33b57",
+        "lk-f033175d-d7de-4e27-8a62-b99ccf2b066a",
+        "lk-024aa6e4-1eef-4b3a-89ab-f11fce7b04e4"
+      ]
+    },
+    {
+      "propositionId": "lk-8caeeb73-5f58-47b5-babf-2ba5eab45ae0",
+      "inputSha256": "3077b9abd554112860066dc927404c889d3d866dcb2e3fc865932e36356a3495",
+      "outputSha256": "a37327259c9f82724cdb74df701d26ec08abb8308efa39f122aaeb0a07662b39",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f1] Three independently amendable rules are combined: art. 40 (group participants must designate a representative, entered in ESPD part II.B), art. 44 § 1 first and second paragraph first sentence (signature of the submission report under art. 43 by persons competent or mandated, for each participant), and art. 44 § 1 second paragraph second sentence and third paragraph (joint and several liability of the participants, except an architect in a group including a contractor). The liability rule has a different legal nature and consequence from the two formal duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e8", "e9"],
+          "proposedCorrection": "Split into a designation-of-representative record (art. 40), a signature record (art. 44 § 1, with the art. 43 qualified electronic signature context) and a joint-and-several-liability record with the architect exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in the 2017 publication and the consolidation: art. 40 (designation of the representative), art. 44 § 1 (signature by persons competent to bind each participant) and the joint and several liability with the architect exception are separately amendable rules. Split into lk-fe8b2b49-1c6a-4ecf-951e-4e6fe5d99442 (art. 40), lk-46f93450-2161-4571-ae98-b1e7d7436053 (art. 44 § 1 signature, with the art. 41 chapter scope, the art. 43 qualified electronic signature and the art. 42 § 3 and 43 § 3 limits) and lk-e489909a-8156-41e2-92ce-6751b24e87be (joint and several liability and architect exception), each with the Title 2 scope, the low-value exclusion and the entry into force.",
+          "resolutionEvidence": [
+            "p-c8751efddf98a2ae60a79ee7",
+            "p-b5c0e98fdb7893931b1a52a4",
+            "p-7e1eff995420e17f4edc2de4",
+            "p-f83a5ffc4f008b41a1c90a60"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f2] Art. 44 § 1 concerns the signatures referred to in art. 43, i.e. of the submission report (indieningsrapport), not 'the signatures of the tender' generally.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The signature successor lk-46f93450-2161-4571-ae98-b1e7d7436053 refers to the signatures of art. 43, i.e. of the submission report (indieningsrapport).",
+          "resolutionEvidence": ["p-7e1eff995420e17f4edc2de4", "p-f83a5ffc4f008b41a1c90a60"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f1] The record combines art. 40 (duty of group participants to designate a representative, entered in ESPD part II.B) with art. 44 § 1 (signature by persons authorised to bind each participant, joint and several liability of the participants, architect exception). These are different articles in different chapters with different consequences; the joint and several liability is an independently amendable consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e8", "e9"],
+          "proposedCorrection": "Split into an art. 40 representative-designation record and an art. 44 § 1 signature and joint-liability record (with the architect exception); keep this as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors as reviewer a proposed (the liability rule is kept apart from the signature rule because it has a different legal nature): lk-fe8b2b49-1c6a-4ecf-951e-4e6fe5d99442, lk-46f93450-2161-4571-ae98-b1e7d7436053, lk-e489909a-8156-41e2-92ce-6751b24e87be.",
+          "resolutionEvidence": ["p-c8751efddf98a2ae60a79ee7", "p-f83a5ffc4f008b41a1c90a60"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f2] Art. 44 § 1 concerns the signatures of art. 43, i.e. of the submission report (indieningsrapport), and sits in chapter 7, which art. 41 applies to procedures using the electronic platforms of art. 14 § 7 of the Act; 'signatures of the tender' is imprecise.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Refer to the signature of the submission report and note the art. 41 scope.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The signature successor lk-46f93450-2161-4571-ae98-b1e7d7436053 refers to the submission report and states that chapter 7 applies to procedures using the electronic platforms of art. 14 § 7 of the Act (art. 41); the liability successor lk-e489909a-8156-41e2-92ce-6751b24e87be states the same chapter scope.",
+          "resolutionEvidence": ["p-b5c0e98fdb7893931b1a52a4", "p-f83a5ffc4f008b41a1c90a60"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88f2fc01995b0e113c286e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4805d187b001b0e2ec68406f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbf922c2045ded7e6d6817dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6d7a51edcc3fa4369de8802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0301210d17a517658b3ae347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12c7fb09e2b81de2b392dd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split; successors carry the scope, exclusions, transition and entry into force. Successor digests: lk-fe8b2b49-1c6a-4ecf-951e-4e6fe5d99442 77dc87a6cf0389e8d6df8d6aa2b7dfcf06dcc9c6e8044b19112aa17ba4ae5429, lk-46f93450-2161-4571-ae98-b1e7d7436053 512434a228b2eb6e9194ddc743f740e3807fdd11d9c21996940b868d07f5f16c, lk-e489909a-8156-41e2-92ce-6751b24e87be f013f2931b7c2a5f4f907e321a75440242607d26af3f4c7b9e0cf0c3aa6b72c9",
+      "successorIds": [
+        "lk-fe8b2b49-1c6a-4ecf-951e-4e6fe5d99442",
+        "lk-46f93450-2161-4571-ae98-b1e7d7436053",
+        "lk-e489909a-8156-41e2-92ce-6751b24e87be"
+      ]
+    },
+    {
+      "propositionId": "lk-8d699a05-4cbb-4b5b-b043-57811aca4c8e",
+      "inputSha256": "5d18e372a423f2af5fa35034ce551159f77eda3d6639e8c62b7b25a62cd2f97f",
+      "outputSha256": "dcc67dd9b2f5e389cf31a2bd62398a10e0af189c12d57826f051bc5196df9144",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f1] The condition says the inquiry is mandatory 'except in the cases of § 6' but the exceptions array is empty and § 6 is never stated. Art. 36 § 6 (operative text, p-552e2b0f3068709d0ce9e77e) disapplies the article, unless the contract documents provide otherwise, in the competitive procedure with negotiation, the simplified negotiated procedure with prior publication and the negotiated procedure without prior publication for works below 500,000 euro (supplies and services below EU thresholds). The title 'Public works tenders ... must question' therefore overstates scope for typical small construction tenders. Art. 4 § 3 of the decree (with art. 92 of the Act of 17 June 2016) applies only arts. 6, 7 and 124 to low-value contracts; the generic limitation on estimated value covers this only implicitly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the § 6 exclusion with its procedures, the 500,000 euro works boundary and the contract-document override, plus the art. 4 § 3 low-value exclusion, and add a negative scenario.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against art. 36 § 6 and art. 4 § 3: the § 6 exclusion (three negotiated procedures, EUR 500,000 works boundary, supplies and services below the EU thresholds, contract-document override) and the low-value exclusion are now exceptions with the operative text; the title no longer limits the rule to works and names the exclusions; a negative scenario is added.",
+          "resolutionEvidence": [
+            "p-552e2b0f3068709d0ce9e77e",
+            "p-75eaaf94e46e3ca9e5eb684e",
+            "p-a87745043ee071a5a07da9ba"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f2] Examples in the title (decent lodging not on the site, working time, insufficiency of a subcontractor price plus margin, bare confirmation or vague justification) come from the Report to the King, whereas the decree only requires justification on compliance with art. 7 obligations including welfare, wages and social security. Mark these as explanatory examples from the Report.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The examples (wage costs, social contributions, prevention plan, lodging not on the site, working time, subcontractor price) and the insufficiency of a bare confirmation or vague justification are now attributed to the Report to the King as explanatory, in the title and a condition; the decree's requirement is stated from art. 36 § 2.",
+          "resolutionEvidence": ["p-192d808ca745b0c4706b5b08"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f1] The insufficiency of a bare confirmation or vague justification, the subcontractor-price-plus-margin point and the examples (wage costs, prevention plan, lodging not on the site, working time) come only from the Report to the King, while the action and conditions present them as content of the rule. The operative text requires justification of compliance with art. 7 obligations including welfare, wages and social security.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6", "e7", "e8", "e11"],
+          "proposedCorrection": "Mark these elements 'according to the Report to the King (explanatory)'; also name the § 6 cases and the art. 4 § 3 low-value exclusion.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "As a/f1 and a/f2: Report elements attributed to the Report, § 6 cases and the art. 4 § 3 low-value exclusion stated as exceptions.",
+          "resolutionEvidence": [
+            "p-192d808ca745b0c4706b5b08",
+            "p-552e2b0f3068709d0ce9e77e",
+            "p-75eaaf94e46e3ca9e5eb684e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa84dbb76f5018cdb458cdb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27051a7527239ce6572d4fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-768208048036857c46665923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e829ef0c59987cc964af58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065273c38984cff16b50b61c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25d8b57b78fe783c12fca593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e118850de06db6f3f36bf95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcf5b45a82d29e2e529e5cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-192d808ca745b0c4706b5b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-552e2b0f3068709d0ce9e77e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Corrected in place against the archived operative text."
+    },
+    {
+      "propositionId": "lk-93a0c282-ef62-45c2-8205-ab7f57e73365",
+      "inputSha256": "f2f8f70fd7fba8605a4a4148145fda3225b6c7ad9e14edc50089af2148005568",
+      "outputSha256": "8a1689e779c3708e52cb44e3881df52a9b950f46a95827fea643dbc9b3b5b7c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f1] The trigger of mandatory exclusion is omitted: art. 67 § 1 of the Act of 17 June 2016 (archived as public-procurement-act-2016) requires a conviction by final judgment (kracht van gewijsde) for one of the offences, which art. 61 of the decree only specifies; for employing illegally staying third-country nationals an administrative or judicial finding (including a notice under art. 49/2 of the Social Criminal Code) suffices. 'Expect exclusion where a mandatory exclusion ground applies' does not say when a ground applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "State that exclusion follows from a final conviction for an art. 61 offence, and for illegal third-country employment also from an administrative or judicial finding, citing art. 67 § 1 of the Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against art. 67 § 1 of the archived Act: exclusion requires a conviction by final judicial decision of which the authority is aware, at any stage; for 7° an administrative or judicial decision (including an art. 49/2 Social Criminal Code notice) suffices; the circle of persons includes members of the administrative, management or supervisory body and persons with powers of representation, decision or control. Action, conditions and title rewritten accordingly; the operator's prohibition to take part (art. 67 § 2, third paragraph) is the action.",
+          "resolutionEvidence": ["p-2b9cdc842c16c8eee9f2de68", "p-1d1f6863374733b672906076"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f2] Exceptions are empty although art. 67 of the Act provides that the exclusion does not apply where the operator proves sufficient corrective measures under art. 70 (self-cleaning), that the authority may exceptionally derogate for overriding reasons of general interest, and (§ 2) that exclusion lasts only five years from the conviction (grounds 1 to 6) or from the end of the infringement (ground 7). The limitation says art. 67 § 1 was 'not quoted' although the Act is archived.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 70 self-cleaning exception, the general-interest derogation and the five-year limits from the archived Act, with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added from the archived Act: art. 70 self-cleaning (proof judged sufficient by the authority, its content, unavailability during a judicial exclusion, own-initiative statement under § 2 as amended by the Act of 18 May 2022), the exceptional general-interest derogation (art. 67 § 1, fourth paragraph), the five-year limits (§ 2) and the low-value exclusion (art. 92, decree art. 4 § 3). The limitation that art. 67 was not quoted is replaced.",
+          "resolutionEvidence": [
+            "p-2b9cdc842c16c8eee9f2de68",
+            "p-05ef94cff7628ce3e4929b6c",
+            "p-a87745043ee071a5a07da9ba",
+            "p-75eaaf94e46e3ca9e5eb684e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f3] The condition 'below [the EU threshold], this is an option for the authority' misreads the binding text. Art. 67 § 1 fifth paragraph of the Act extends the duty to exclude to persons who are members of the administrative, management or supervisory body or have powers of representation, decision or control, without threshold; the sixth paragraph only relieves authorities below EU thresholds from the obligation to verify the absence of grounds for those persons. The Report's 'faculté' concerns verification (criminal record extracts), not exclusion. The record also omits the representation/decision/control limb.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Rephrase: the exclusion duty extends to board members and persons with representation, decision or control powers; below EU thresholds the authority is not obliged to verify those persons (verification, e.g. criminal record extracts, is optional), citing art. 67 § 1 fifth and sixth paragraphs of the Act.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: the exclusion duty for board members and persons with representation, decision or control powers applies without threshold; below the EU thresholds the authority is only not obliged to verify the grounds for those persons (art. 67 § 1, sixth paragraph). The condition is rewritten; the Report's 'faculté' is attributed to the Report and tied to verification.",
+          "resolutionEvidence": ["p-2b9cdc842c16c8eee9f2de68"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f4] The list of qualifying offences (art. 61) and the board-member extension with its verification regime (art. 67 § 1 fifth and sixth paragraphs of the Act) are distinct rules; consider splitting when correcting.",
+          "resolution": "DISMISSED",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept as one record: art. 61 of the decree only specifies the offences of the single art. 67 § 1 exclusion duty, and the board-member extension defines whose conviction triggers that same duty; splitting would separate the trigger from its consequence.",
+          "resolutionEvidence": ["p-1d1f6863374733b672906076", "p-2b9cdc842c16c8eee9f2de68"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f1] 'Expect exclusion where a mandatory exclusion ground applies' omits the trigger in art. 67 § 1 of the Act: a conviction by a final judicial decision (kracht van gewijsde) for one of the listed offences, of which the authority is aware; only for employment of illegally staying third-country nationals does an administrative or judicial finding (including a written notice under art. 49/2 Social Penal Code) suffice. The board-member extension also covers persons with powers of representation, decision or control.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "State the final-conviction trigger, the special rule for 7°, and the full circle of persons from art. 67 § 1 fifth paragraph, citing the Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against art. 67 § 1 of the archived Act: exclusion requires a conviction by final judicial decision of which the authority is aware, at any stage; for 7° an administrative or judicial decision (including an art. 49/2 Social Criminal Code notice) suffices; the circle of persons includes members of the administrative, management or supervisory body and persons with powers of representation, decision or control. Action, conditions and title rewritten accordingly; the operator's prohibition to take part (art. 67 § 2, third paragraph) is the action.",
+          "resolutionEvidence": ["p-2b9cdc842c16c8eee9f2de68", "p-1d1f6863374733b672906076"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f2] Exceptions are empty although art. 67 of the Act provides that exclusion does not apply where the tenderer proves sufficient corrective measures under art. 70 (self-cleaning), that grounds 1°-6° only count for five years from the conviction and 7° for five years from the end of the infringement (§ 2), and that the authority may allow a derogation for overriding reasons of general interest. A construction company with a past conviction could otherwise be shown as excluded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the art. 70 corrective-measures exception, the five-year limits and the general-interest derogation from arts. 67 and 70 of the Act of 17 June 2016.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added from the archived Act: art. 70 self-cleaning (proof judged sufficient by the authority, its content, unavailability during a judicial exclusion, own-initiative statement under § 2 as amended by the Act of 18 May 2022), the exceptional general-interest derogation (art. 67 § 1, fourth paragraph), the five-year limits (§ 2) and the low-value exclusion (art. 92, decree art. 4 § 3). The limitation that art. 67 was not quoted is replaced.",
+          "resolutionEvidence": [
+            "p-2b9cdc842c16c8eee9f2de68",
+            "p-05ef94cff7628ce3e4929b6c",
+            "p-a87745043ee071a5a07da9ba",
+            "p-75eaaf94e46e3ca9e5eb684e"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f3] 'Provide criminal record extracts for all board members' comes from the Report's 'in practice' remark, not from a binding duty; below the EU threshold the Act says authorities are not obliged to verify the grounds for those persons, rather than that exclusion is optional.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Attribute the extracts practice to the Report and restate the below-threshold rule as in art. 67 § 1 sixth paragraph.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The criminal record extracts practice is attributed to the Report's 'in practice' remark; the below-threshold rule is restated as in art. 67 § 1, sixth paragraph (no obligation to verify).",
+          "resolutionEvidence": ["p-2b9cdc842c16c8eee9f2de68"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58b1e12f73b74a5632f517de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1147adc2cd1945f4e71b83f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79230fbe9d6bd56db6e3ad0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1544bf157c6631979802f4b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d1f6863374733b672906076",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e007068f5693bd9acf58c3ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "New Criminal Code mapping of the former Criminal Code articles cited in art. 61 (137, 246, 250, 324bis, 433quinquies)"
+      ],
+      "notes": "Corrected in place against the archived operative text."
+    },
+    {
+      "propositionId": "lk-ae93570c-ac8a-493a-81d2-38d25835c325",
+      "inputSha256": "30c3406bf49d6bb4f5c019ee37f20a799b4f16d0c6237052250eea5ec4c11993",
+      "outputSha256": "6fba8ab4c84d52e15a93f599849defc503c5047242f81f52ba30fafe94c2ef7d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f1] Three distinct rules of art. 86 with different triggers are combined: § 1 second paragraph (an accepted reduction of a presumed quantity makes the total price for the reduced quantity a lump sum), § 4 (asymmetric treatment of accepted increases and reductions for ranking, with its three-case rule) and § 2 (an unpriced item: rejection as irregular or completion by formula P = L x Y / X). The § 2 rule is mislabelled as an 'exception' to the lump-sum rule, which it is not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) lump-sum effect of an accepted reduction, (b) ranking treatment of quantity corrections under § 4, (c) unpriced item under § 2 with its formula; add § 1 third paragraph (unverifiable changes revert to the original quantity) where relevant.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 86: § 1 (lump sum for an accepted reduction), § 4 (ranking) and § 2 (unpriced item) have different triggers, and § 2 is not an exception to § 1. Split into lk-5e23c5a5-d981-47fb-953f-310a8be6c499 (§ 1, with the art. 79 § 2, 2° conditions and the § 1 third-paragraph return to the original quantity), lk-cddd4a6c-e4b9-42a8-bd6c-228bc8e9437a (§§ 4-5 ranking with its three cases) and lk-15b39bcf-5a46-4eb3-84f3-fe171b875d84 (§ 2 rejection or formula P = L x Y / X with its definitions).",
+          "resolutionEvidence": [
+            "p-aef13f29d4e06ee3940a841a",
+            "p-6cfa39dc41e3f81151c43f23",
+            "p-f36d9c0f56e935158f68afe9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f2] A reduction of a presumed quantity can be proposed only under art. 79 § 2 2°: where the contract documents allow it and the correction is at least ten percent more or less of the item's quantity. Art. 86 stands in Title 2 (open or restricted procedure); state that scope.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-5e23c5a5-d981-47fb-953f-310a8be6c499 states the art. 79 § 2, 2° conditions (contract documents allow it, at least ten percent more or less) and the justifying note; all successors state the Title 2 (open or restricted procedure) scope.",
+          "resolutionEvidence": ["p-f36d9c0f56e935158f68afe9", "p-fdf16eb5138a13f1a6b9b87a"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-a f3] That the tenderer 'must perform the real quantity for that price' is the Report's explanation of the lump-sum character; the decree states only that the price becomes a lump sum. Attribute it to the Report.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "In lk-5e23c5a5-d981-47fb-953f-310a8be6c499 the duty to perform the real quantity for the lump-sum price and the risk of underestimation are attributed to the Report to the King.",
+          "resolutionEvidence": ["p-aef13f29d4e06ee3940a841a"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f1] The record joins three distinct rules: the lump-sum effect of an accepted quantity reduction (§ 1 second paragraph), the ranking treatment of accepted increases and reductions (§ 4), and the treatment of an unpriced item (§ 2: rejection or formula). The unpriced-item rule is presented as an 'exception' although it is a separate rule with a different trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into the § 1 lump-sum record, a § 4 ranking record and a § 2 unpriced-item record; keep this as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 86: § 1 (lump sum for an accepted reduction), § 4 (ranking) and § 2 (unpriced item) have different triggers, and § 2 is not an exception to § 1. Split into lk-5e23c5a5-d981-47fb-953f-310a8be6c499 (§ 1, with the art. 79 § 2, 2° conditions and the § 1 third-paragraph return to the original quantity), lk-cddd4a6c-e4b9-42a8-bd6c-228bc8e9437a (§§ 4-5 ranking with its three cases) and lk-15b39bcf-5a46-4eb3-84f3-fe171b875d84 (§ 2 rejection or formula P = L x Y / X with its definitions).",
+          "resolutionEvidence": [
+            "p-aef13f29d4e06ee3940a841a",
+            "p-6cfa39dc41e3f81151c43f23",
+            "p-f36d9c0f56e935158f68afe9"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-931b-b f2] Art. 86 is in Title 2 of the decree (award in the open or restricted procedure); the title 'Public tenders' and the limitations do not say so. In negotiated procedures art. 95 refers only to correction under art. 34, so the lump-sum and formula rules do not apply by their own terms there.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State in the title and a condition that art. 86 applies to the open and restricted procedures (Title 2), citing the Title 2 heading.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Each successor states in its title and a condition that art. 86 applies in the open or restricted procedure (Title 2 heading quoted), with a limitation that Title 3 negotiated procedures are outside its own terms (art. 95 refers to correction under art. 34).",
+          "resolutionEvidence": ["p-fdf16eb5138a13f1a6b9b87a", "p-a4e956f03786dcc3fd5f4ff8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b2bd6798811c1eb1e45e773",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40c1ff13a12ce02ad833b7b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4e7d44ded83f8c6020da1c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d84a96420e4d1ef2cb90ed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5c4b8d30a2df40d58b77908",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef13f29d4e06ee3940a841a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cfa39dc41e3f81151c43f23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06200130a8e28d20f6093f25",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split; successors carry the scope, exclusions, transition and entry into force. Successor digests: lk-5e23c5a5-d981-47fb-953f-310a8be6c499 971ea1cfc4246ec3ea93ffb2f6a513b206067d32e965424c23a0d36b39cead8c, lk-cddd4a6c-e4b9-42a8-bd6c-228bc8e9437a 1cdfc275d419a4f69ed2a45c53b16d37d764140a8c3bb51dad72ae082b272f32, lk-15b39bcf-5a46-4eb3-84f3-fe171b875d84 206b4825dec61569542837e8894098a7155b732a4e238cb92ffe419726e634d6",
+      "successorIds": [
+        "lk-5e23c5a5-d981-47fb-953f-310a8be6c499",
+        "lk-cddd4a6c-e4b9-42a8-bd6c-228bc8e9437a",
+        "lk-15b39bcf-5a46-4eb3-84f3-fe171b875d84"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned or successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 7767 records, 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-imp/run-lr5-opus-w10-931b-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

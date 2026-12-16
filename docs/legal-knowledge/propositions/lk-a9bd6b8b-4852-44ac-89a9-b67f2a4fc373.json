@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373",
   "kind": "obligation",
   "title": "Directive (EU) 2024/2853, disclosure of evidence and burden of proof (arts. 9 and 10): on request of a claimant who has presented facts and evidence sufficient to support the plausibility of the claim, the defendant must disclose relevant evidence at its disposal, limited to what is necessary and proportionate and with protection of trade secrets; the claimant proves defectiveness, damage and causation, but defectiveness is presumed when the defendant fails to disclose, the product does not comply with mandatory product-safety requirements meant to protect against the risk of the damage, or the damage was caused by an obvious malfunction during reasonably foreseeable use; causation is presumed when the product is defective and the damage is of a kind typically consistent with the defect; a court presumes either or both when, despite disclosure, the claimant faces excessive difficulties and shows they are likely; the defendant may rebut every presumption",
@@ -199,7 +199,8 @@
     "As of 9 December 2026 no Belgian act transposing the directive was found (source belgian-product-liability-transposition-2024-2853, EXISTENCE_UNCONFIRMED). Until Belgium amends them, Civil Code Book 6 arts. 6.41-6.53 remain the Belgian text on product liability (see lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102 and lk-be18b731-4734-456b-b56a-167beb541261); amendments to Book 6 after the archived consolidation were not verified. The effect of a late transposition (for example interpretation of Book 6 in line with the directive) was not researched.",
     "Art. 9(2) gives a defendant a similar right to evidence held by the claimant; art. 9(7) leaves national rules on pre-trial disclosure unaffected. Belgian procedural rules on producing documents (Judicial Code) were not read.",
     "For Flie: no new behaviour. Work-order records, photos and installed-material lists that a company keeps in Flie may be relevant evidence in such proceedings; the existing exports let the office produce them. Flie must not judge defectiveness or causation, and keeping or deleting records stays the company's retention decision.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into lk-fff11bed-2690-4dfa-be5a-f2077173a45a (art. 9, disclosure of evidence) and lk-b3e7455d-b062-4440-9962-3e5976d85438 (art. 10, burden of proof and presumptions), each stating that the directive covers only products placed on the market or put into service after 9 December 2026 (art. 2(1)) and that Directive 85/374/EEC continues for earlier products (art. 21); this record keeps its original meaning and history and is no longer the record to cite."
   ],
   "secondOpinions": [
     {
@@ -215,14 +216,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "b470c26ee89b786baa21c18b623b9c0d28dd4cec0e6246cf9892fdd64938b044",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 9 to 11 and recitals 42 and 46 of Directive (EU) 2024/2853 and Civil Code art. 6.47 were read; after the two missing parts of art. 10(4) were added (despite disclosure; the claimant shows likelihood), every claim has a quote that says it. It is qualified as a directive not yet transposed in Belgium and concerns a company that may be a defendant or hold records used as evidence."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 9 (disclosure by the defendant) with art. 10 (burden of proof and presumptions) listed as conditions, without the temporal scope of art. 2(1) and art. 21; two blind Opus initial reviews (run-lr5-opus-w10-c4d4-a and -b, package lp-c4d4dec00fbab84b0b6a36f6) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-fff11bed-2690-4dfa-be5a-f2077173a45a",
+      "lk-b3e7455d-b062-4440-9962-3e5976d85438"
+    ]
   }
 }

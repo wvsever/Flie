@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb",
   "kind": "obligation",
   "title": "Ex officio measures, exclusion and refund of delay fines in public contracts (royal decree of 14 January 2013, arts. 47, 48 and 50): when the defaulting contractor stays inactive after the defence period or its defence is rejected (or it admitted the shortcomings), the authority may terminate unilaterally and keep the whole bond as lump-sum damages, perform the work itself, or conclude contracts for the contractor's account, at the defaulting contractor's cost and risk, notified by registered or equivalent electronic mail; a contractor showing significant or persistent failure on an essential requirement may be excluded from the authority's contracts for three years after a hearing; delay fines are refunded wholly or partly if the delay is due to the authority or to unforeseeable circumstances before the contractual deadline, or partly if the unperformed part is below five percent of the total, the work done is normally usable and the contractor did everything to finish quickly, on a written request filed on pain of forfeiture within ninety days of the (balance) payment for works",
@@ -169,6 +169,7 @@
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
     "Read but not stated as claims: the bond is not forfeited in the case of art. 49, first paragraph, 1°; termination excludes delay fines on the terminated part; the defaulting contractor may no longer intervene after notification and bears the extra cost of performance for its account (art. 47 §§ 2 to 4); exclusion under art. 48 is also possible for breach of art. 5 § 1, second paragraph, of the Act; refunded fines under art. 50 § 1, 1° carry interest; for supplies and services the ninety days run from payment of the invoice on which the fines were withheld. The quote ending 'te be' is cut at a damaged character.",
     "For Flie: Flie does not manage public tenders; this rule matters only where a company performs a public contract and keeps its own records in Flie. Flie stores no contract terms as rules and never claims a contract obligation is met.",
+    "LR5 improvement 2026-12-16: split into lk-12c96671-48db-48f3-9dea-2a9b8a22c657 (art. 47 ex officio measures), lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1 (art. 48 exclusion) and lk-6218cd8e-aed6-48ef-94db-2efd92a59b11 (art. 50 refund of delay fines, with the art. 38/9 § 1 circumstances) after two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6) found the record compound; the original text is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -185,14 +186,14 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "c7d840ad1d1dcf92beb26cb92a27486efb62a881a48eee3d57760bdc872abd55",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 47, 48 and 50 of the royal decree of 14 January 2013 were read in full; the partial refund of delay fines lacked its condition that the contractor did everything to finish quickly, added with an exact quote. It applies to a company running Flie when it performs a public contract within the decree's scope."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three articles with different actors, triggers and consequences: ex officio measures (art. 47), three-year exclusion (art. 48) and refund of delay fines (art. 50); two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6), 16 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+      "lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1",
+      "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11"
+    ]
   }
 }

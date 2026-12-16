@@ -1,0 +1,699 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4dfc75d572da257e1bc43f7f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-4dfc-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:26Z",
+  "completedAt": "2026-12-16T03:11:31Z",
+  "assigned": [
+    "lk-a44e4890-285f-4c21-b672-bd07dcd46028",
+    "lk-a49141bb-7d26-480d-bab4-30cbac559f8d",
+    "lk-a9ce7f43-bdbe-4444-aef8-95df8cf1c717",
+    "lk-b2ef6fd4-3161-41b4-b65a-624d09ea7830",
+    "lk-b93b0dce-e4fa-4463-9ce4-dc10fd16015f",
+    "lk-bcf01f3e-67fa-4d33-9a00-8553989ccadc",
+    "lk-c2bbe524-2668-4e03-b520-33d2b4285f01",
+    "lk-cf77edfe-ac73-412e-beb4-0255c2b882e3",
+    "lk-d626c736-0065-4664-bf0a-78f6a80de9c4",
+    "lk-d88fc745-93ff-4101-8a8c-4db10ba9586f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a44e4890-285f-4c21-b672-bd07dcd46028",
+      "inputSha256": "a54308aa8744be3549c7b67d7d5cf5e22b36d4dc9a9221a34df0391322f679ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Only art. VI.73 is listed; the chapter scope exclusions of arts. VI.63/1 (notarial/bailiff deeds, lawyer legal assistance) and VI.66 § 1 (daily household deliveries, insurance, charity sales up to 50 euro, Book VII credit) are not mentioned. None concerns construction work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a short exception or limitation naming arts. VI.63/1 and VI.66 § 1 as chapter scope exclusions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef3e957016008f2336def534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d668bce55299532df0fab5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05bc11984b259793d642925f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update"
+      ],
+      "attestation": {
+        "propositionSha256": "a54308aa8744be3549c7b67d7d5cf5e22b36d4dc9a9221a34df0391322f679ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that concludes contracts with consumers away from its business premises (for example a quotation signed at the customer's home) is the enterprise facing this withdrawal period, subject to art. VI.73 14°.",
+        "blind": true
+      },
+      "notes": "VI.67 §§ 1-2 and VI.68 verified verbatim in the archived text. Combining the base period with the VI.68 extension is a justified non-split: both determine the same deadline and VI.68 has no meaning without VI.67 § 2. VI.73 14° (construction of new buildings, substantial conversion) correctly flagged as exclusion."
+    },
+    {
+      "propositionId": "lk-a49141bb-7d26-480d-bab4-30cbac559f8d",
+      "inputSha256": "4e65d423f43578848960f66b047e07dc657a38190d15bb852c849d13839ddfc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty. The function must be available 'gedurende de herroepingstermijn'; where no withdrawal right exists (art. VI.53 for non-financial distance contracts, art. VI.58 for financial services) there is no period, and the chapter excludes notarial deeds and lawyer assistance (art. VI.44/2). The record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that the duty presupposes a withdrawal right under arts. VI.47/VI.53 (or VI.58) and the chapter exclusions of art. VI.44/2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba41c3c910ff289c3758f1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-273b96e2a9c5fcbd6aae8bac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1973e6b5f9dedc08f040f1ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-819cbbcc8e4520ada908e9fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79eebc0184308edc87aa24d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc620d604177fb0cbbc3ac21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5ae2a4476ef02f8758f8be4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-737eb1c98a862348d8d7303d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7a06a481d5da5bdb0b57898",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-243c33cb1bc7caa824ecae3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update",
+        "Directive 2011/83/EU consolidated (art. 3(3) exclusions)"
+      ],
+      "attestation": {
+        "propositionSha256": "4e65d423f43578848960f66b047e07dc657a38190d15bb852c849d13839ddfc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any enterprise, including a construction company, that concludes distance contracts with consumers through an online interface; art. VI.61/1 applies the section to all distance contracts.",
+        "blind": true
+      },
+      "notes": "Arts. VI.61/1 and VI.61/2 §§ 1-4 and the commencement note (W 2026-07-19/05, 14 August 2026) verified. The directive dates are correctly presented as context and not as the company's duty."
+    },
+    {
+      "propositionId": "lk-a9ce7f43-bdbe-4444-aef8-95df8cf1c717",
+      "inputSha256": "c8ff9e15428f642ba8277af37e9fdea935765849ea9762322d7eb484384a80f0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines three independently amendable scope provisions with different triggers and consequences: art. VI.81/1 (unfair-terms chapter 6 of Title 3 applies to associations with 75% or more non-professional shares), art. VI.90/1 (tacit-renewal chapter 9 applies to the same associations) and art. VI.91/1 § 3 (the B2B Title 3/1 applies to associations with more than 25% professional shares). The B2B extension has a different trigger and leads to a different regime.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split into at least two records: (a) arts. VI.81/1 and VI.90/1 (or one per article) for the consumer-side extension; (b) art. VI.91/1 § 3 for the B2B title extension. Link them as related scope rules.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "These are scope (application) rules, not duties of the contracting enterprise; 'Applies the ... chapter' as the enterprise's action misstates modality. The title's 'treated like consumers' is broader than the text, which extends only the two named chapters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Phrase as a definition/scope rule: 'Chapter 6 (and separately chapter 9) of Title 3 also applies to contracts between an enterprise and ...'; drop 'treated like consumers'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e12d050dea5da0f095509d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a40a20fe3610be396ca8f5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a9eae3ff6fcaf681a8230a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update"
+      ],
+      "attestation": {
+        "propositionSha256": "c8ff9e15428f642ba8277af37e9fdea935765849ea9762322d7eb484384a80f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies contract with associations of co-owners for works on common parts, so the applicable contract regime depends on these thresholds.",
+        "blind": true
+      },
+      "notes": "Wording, thresholds (75% or more non-professional / more than 25% professional) and commencement 31 March 2024 verified."
+    },
+    {
+      "propositionId": "lk-b2ef6fd4-3161-41b4-b65a-624d09ea7830",
+      "inputSha256": "5d5f35c80015920e105e99b2060fbd83686798a4c09015c41a5bfb9975c40be4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independently amendable rules with different actors and triggers are combined: § 1 second and third paragraphs (the enterprise's formatting and content duty for the renewal clause), § 2 (the consumer's right to terminate after renewal with at most two months' notice; actor is the consumer) and § 1/1 (a separate enterprise warning duty inserted by W 2026-04-20/10, not in force until 1 May 2027). Mixing a future duty into a current obligation record also blurs its legal force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into: (a) § 1 clause formatting/content duty (in force); (b) § 2 consumer termination right after tacit renewal; (c) § 1/1 pre-renewal warning duty, commencing 1 May 2027, contracts of one month or less excluded.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. VI.90/1 extends chapter 9 to associations of co-owners with 75% or more non-professional shares; not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation referring to art. VI.90/1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update"
+      ],
+      "attestation": {
+        "propositionSha256": "5d5f35c80015920e105e99b2060fbd83686798a4c09015c41a5bfb9975c40be4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction or installation companies offering fixed-term maintenance service contracts with tacit renewal to consumers fall under art. VI.91.",
+        "blind": true
+      },
+      "notes": "Text of § 1, § 1/1 (entities misrendered in extraction), § 2 and the note giving 1 May 2027 verified."
+    },
+    {
+      "propositionId": "lk-b93b0dce-e4fa-4463-9ce4-dc10fd16015f",
+      "inputSha256": "b8399c5a147cad6e4d706732ec35a9e0f47c28688fcc9f76fe498fd6afee1414",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. XII.6 § 2 (services that refer to prices must state them clearly and say whether tax and delivery costs are included) is a separate duty with its own trigger, but it is recorded as a 'condition' of the § 1 identification duty. Read as a condition, it wrongly suggests the § 1 duty applies only where the service refers to prices.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Remove § 2 from conditions and title; keep this record for § 1 and create a separate record for § 2 (price indication by information society services), or state it as a second independent duty.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Title 1 of Book XII does not apply to taxes, data-protection matters, cartel law, notarial activities, court representation or gambling (art. XII.1 § 2); art. XII.10 lets non-consumer parties derogate only from § 1 8°. The scope exclusions are not recorded (none concerns construction).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. XII.1 § 2 as scope limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c1f283ae12edd36b6b863a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be812b72efb768f28ca6592f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b574d039c612fb065158b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update"
+      ],
+      "attestation": {
+        "propositionSha256": "b8399c5a147cad6e4d706732ec35a9e0f47c28688fcc9f76fe498fd6afee1414",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating a website or online client portal is an information society service provider established in Belgium.",
+        "blind": true
+      },
+      "notes": "§ 1 1°-8° and § 2 verified verbatim; in force since 31 May 2014."
+    },
+    {
+      "propositionId": "lk-bcf01f3e-67fa-4d33-9a00-8553989ccadc",
+      "inputSha256": "e27413db93668c9f3d86eaf2895839e50c5d1b7e810163c894b3577ee34e1448",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Two independently amendable duties with different triggers are combined: § 7 (confirmation of every concluded distance contract on a durable medium) and § 8 (only where the consumer wants services to start during the withdrawal period and must pay: require an express request and acknowledgement). § 8 was replaced separately in 2022.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. VI.46 § 7 confirmation duty and (b) art. VI.46 § 8 express-request duty for early start; link (b) to arts. VI.51 § 3-4 and VI.53 1°.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§ 7 also sets 'uiterlijk bij de levering van de goederen' for sales contracts and requires the confirmation to include, where applicable, the consent and acknowledgement under art. VI.53 13°; the action mentions only services.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the goods-delivery deadline and § 7 b).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b486450fa2c0652d6ea10fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c4804c10787c0c09983f33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-048ca0d4969ab32f1fcc952e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update"
+      ],
+      "attestation": {
+        "propositionSha256": "e27413db93668c9f3d86eaf2895839e50c5d1b7e810163c894b3577ee34e1448",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies concluding service contracts with consumers at a distance (e-mail, phone, web) are bound by these duties.",
+        "blind": true
+      },
+      "notes": "§§ 7 and 8 verified verbatim; section scope art. VI.44/4 (non-financial distance contracts)."
+    },
+    {
+      "propositionId": "lk-c2bbe524-2668-4e03-b520-33d2b4285f01",
+      "inputSha256": "919c658c9ac36e6e5a1735aad50787519ef1a09d82e1558378e40c7c7fb8870d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The burden of proof (§ 6) is recorded as a condition and the cost consequence of § 5 as an exception; neither restricts when the § 1 duty applies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move § 6 and § 5 to limitations or consequences.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "W 2026-07-22/06 (in force 27 September 2026) also amended item 6° and inserted § 1/1; the timing note lists only 11° and 21°-24°. Item 5° allows the method of price calculation where the price cannot be computed in advance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e3"],
+          "proposedCorrection": "Add 6° and § 1/1 to the timing note and the 5° alternative to the action.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65502869e973baea7c45e924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4549321d079c17dc2a3431",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19a6cad51a92b5b1c757de61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6dc9d49d3bff09a1971de9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225c6129bd1ec0e7c707cc0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4da9f3fe8c3d51afedf4682c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update"
+      ],
+      "attestation": {
+        "propositionSha256": "919c658c9ac36e6e5a1735aad50787519ef1a09d82e1558378e40c7c7fb8870d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Quotations accepted at a private customer's home are off-premises contracts typical for construction companies.",
+        "blind": true
+      },
+      "notes": "§ 1 1°-24°, §§ 3-7 and the art. I.8 31° definition verified. One information duty with a list; atomic enough."
+    },
+    {
+      "propositionId": "lk-cf77edfe-ac73-412e-beb4-0255c2b882e3",
+      "inputSha256": "49fc66e43d32e0e42d1a2549253c1675a8bbae5321bb73684c457e1499999880",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title limits the unfairness of changing essential characteristics (4°) and the delivery term (5°) to grounds 'depending only on its will'. That qualifier exists only in 2° and 3°; 4° covers any reserved right to change essential characteristics and 5° any unilateral setting or change of the delivery term. The title also cites 2°-5° while the action covers only 3°-5°, and omits that fixing the price at delivery (3°) is itself unfair.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Retitle per rule without the 'only on its will' qualifier for 4° and 5°, and align the cited items with the action.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. VI.83 3°, 4° and 5° are separate, independently amendable blacklist items with distinct triggers (price/conditions in fixed-term contracts; essential characteristics; delivery term).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "proposedCorrection": "Split into one record per item (3° with the indexation exception; 4°; 5°), and record 2° separately if needed.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The indexation exception applies only to 2° and, by the second paragraph of 3°, to 3°; it does not apply to 4° or 5°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Scope the exception to 3° (and 2°).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3483f830e4948e179052468c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04689b33130c7635a24141f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update"
+      ],
+      "attestation": {
+        "propositionSha256": "49fc66e43d32e0e42d1a2549253c1675a8bbae5321bb73684c457e1499999880",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies contracting with private customers use price, change and delivery-term clauses subject to art. VI.83.",
+        "blind": true
+      },
+      "notes": "VI.83 1°-33° read; 2° second paragraph and 3° second paragraph verified."
+    },
+    {
+      "propositionId": "lk-d626c736-0065-4664-bf0a-78f6a80de9c4",
+      "inputSha256": "caf991b44cf6b0a21e5c64364c0fdb7b9ab6c61f660afe572d4d2ca6d9a8cad7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. XI.167 §§ 1-3 holds several independently amendable rules with different consequences: proof in writing against the author (§ 1 second paragraph), express remuneration, scope and duration per mode (§ 1 fourth paragraph), nullity for unknown forms (§ 1 sixth paragraph), limits for future works (§ 2) and the employee/commissioned-work regime that disapplies § 1 fourth to sixth paragraphs and § 2 (§ 3). The 2022 Act amended these separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into: (a) written proof against the author; (b) per-mode express terms; (c) nullity of transfers for unknown forms; (d) future works; (e) commissioned works (and employees) exception, linked as EXCEPTION_TO (b)-(d).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Ten aanzien van de auteur worden alle contracten schriftelijk bewezen' is a rule of evidence against the author, not an obligation to record the transfer in writing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Phrase as an evidence rule.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e35ad3d33ff697a9944c7565",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-553d4ab3628f061ff4b3e3c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d119447efe3cdd8b4085ac34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87f52802d4aa10f5e07cfe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3428f59f6ccf91b30eca45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update"
+      ],
+      "attestation": {
+        "propositionSha256": "caf991b44cf6b0a21e5c64364c0fdb7b9ab6c61f660afe572d4d2ca6d9a8cad7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that commissions plans, photographs, logos or texts from self-employed authors acquires rights under art. XI.167.",
+        "blind": true
+      },
+      "notes": "§§ 1-3 and art. XI.167/6 verified; amendments by W 2022-06-19/03 in force 1 August 2022."
+    },
+    {
+      "propositionId": "lk-d88fc745-93ff-4101-8a8c-4db10ba9586f",
+      "inputSha256": "e1e919f451910388d1d49336da86636d1e65e386ce47fc9886b429a93d8514f8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Four independent exclusions of art. VI.73 with distinct triggers (1° fully performed services, 3° goods made to specification, 8° urgent repairs requested by the consumer with its own counter-exception, 14° construction of new buildings and substantial conversion) are combined in one exception record; each can be amended or applied on its own.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into one exception record per item (at least 14°, 8°, 1° and 3°), each as EXCEPTION_TO the art. VI.67 withdrawal right.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The art. VI.64 § 1 10° information duty is a separate enterprise duty, not a condition of the exclusion. In 1° the express consent and acknowledgement are required only where the contract imposes a payment obligation on the consumer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e5"],
+          "proposedCorrection": "Move the VI.64 reference to limitations and add the payment-obligation qualifier to 1°.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e598df035314ef254f43f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec90dd67be181151bc14ea9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65502869e973baea7c45e924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4549321d079c17dc2a3431",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the 4 August 2026 Justel update",
+        "Directive 2011/83/EU recital 26"
+      ],
+      "attestation": {
+        "propositionSha256": "e1e919f451910388d1d49336da86636d1e65e386ce47fc9886b429a93d8514f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Item 14° directly concerns construction contracts concluded off premises with consumers.",
+        "blind": true
+      },
+      "notes": "VI.73 1°-14° verified; 14° unamended since 31 May 2014."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

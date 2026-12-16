@@ -1,0 +1,657 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f26d104ea6081621a5d5eea9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-293f1-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "69728a8a34c71a69fe39c830f41813adb5e52811",
+  "startedAt": "2026-12-16T03:47:29Z",
+  "completedAt": "2026-12-16T03:49:06Z",
+  "assigned": [
+    "lk-0b88140c-cf0d-47de-8be1-e70cda6ad6b9",
+    "lk-1538b56c-b665-457d-a475-b8f2539825c1",
+    "lk-20043840-a06e-4288-8f76-35de90bd680b",
+    "lk-77c6bebf-408a-40f9-b172-16d5a54fe615",
+    "lk-9137c46e-2ee6-4922-8e1c-fcd1e217c4ca",
+    "lk-aaf46c7f-2408-48af-8de0-a0e24f39813d",
+    "lk-af8a9495-4132-45eb-a9c0-4722c2601c2d",
+    "lk-c5b64db3-ec87-43cd-b5d3-df08ca162007",
+    "lk-cbb67386-b115-4279-83b3-a1cab49fe0e4",
+    "lk-cc3e35f5-3deb-4298-be9b-2013895a6288",
+    "lk-f84bd07f-425d-4b4d-b865-02c48614bf3c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b88140c-cf0d-47de-8be1-e70cda6ad6b9",
+      "inputSha256": "36428239344f2f3352179365698752f596829227eb2b0d503f6ebafc29870195",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a6cad51a92b5b1c757de61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef3e957016008f2336def534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d668bce55299532df0fab5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726448d68da9af4d4b143b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92adad804eed7cc165cff70c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e598df035314ef254f43f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec90dd67be181151bc14ea9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-819cbbcc8e4520ada908e9fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65502869e973baea7c45e924",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4549321d079c17dc2a3431",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "36428239344f2f3352179365698752f596829227eb2b0d503f6ebafc29870195",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contract-law and consumer rules of the Code of Economic Law apply to Belgian construction and renovation firms dealing with consumers.",
+        "blind": true
+      },
+      "notes": "Checked VI.65 § 2 second subparagraph, VI.67, VI.71 §§ 3-4 (both limbs of 4, 1°), VI.73, 1°, 8° and 14°, VI.63/1 and VI.66 § 1 in the archived Justel text; all claims match. Bundling the duty with its VI.71 consequences and the VI.73 exclusion is one rule with its sanction and scope, acceptable."
+    },
+    {
+      "propositionId": "lk-1538b56c-b665-457d-a475-b8f2539825c1",
+      "inputSha256": "38c586ad211c447ff286f0ac0e2b94025fe8daf8dfec6788dfe16f75e72e4b8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§ 4, 3° reads 'de omgevingsvergunning ... zijn maximaal zes jaar oud ... als het project een nieuwbouw ... omvat'. The 'als' clause can condition the whole item (as in the parallel § 5, 3°, where the permit is required only for the listed types) or only the age limit. The action lists the permit as always required; the condition only says no age applies to a grondige renovatie. The ambiguity is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In the action or a limitation, say that the text does not settle whether a permit is required for a project that is only a grondige renovatie, and that § 5, 3° requires it only for the listed project types."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8dd752881562e2fb4969e3d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2cd5d1f368c7139696587d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05528fb9d30e33cb8802c28a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-decree-2010 (Energiebesluit art. 1.1.1 § 2 and art. 9.2.11): archived but not read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "38c586ad211c447ff286f0ac0e2b94025fe8daf8dfec6788dfe16f75e72e4b8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish housing-subsidy rule addressed to housing companies; it concerns a construction contractor only indirectly through provisional acceptance of works.",
+        "blind": true
+      },
+      "notes": "§ 4 matches the archived version 1530695 (only version); timing terms and appeal match."
+    },
+    {
+      "propositionId": "lk-20043840-a06e-4288-8f76-35de90bd680b",
+      "inputSha256": "b636e94c1be0ee9c7a19d5486b4bae3a335e30bfd437f4805b4704db6176ff0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6463d81a2201d0ea3e4dc9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04b8d8cab42cd11a3d122b5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b109c41c00671d1394cd0871",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17cb0f0f4fa15de026643ff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70446060632a1244e16507da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8a0b48b9a7c901e36b9133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-604611f2af038687e2c91510",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd752881562e2fb4969e3d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2cd5d1f368c7139696587d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-decree-2010 (Energiebesluit art. 1.1.1 § 2 and art. 9.2.11): archived but not read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "b636e94c1be0ee9c7a19d5486b4bae3a335e30bfd437f4805b4704db6176ff0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish housing-subsidy rule addressed to housing companies; it concerns a construction contractor only indirectly through provisional acceptance of works.",
+        "blind": true
+      },
+      "notes": "§ 3 amount, project types, 27-year term and indexation match version 1530695; Codex art. 4.42 §§ 1 and 4 checked."
+    },
+    {
+      "propositionId": "lk-77c6bebf-408a-40f9-b172-16d5a54fe615",
+      "inputSha256": "d062a71c29321926d84d33210fe98b6737bed7d30f17c2efab3b460aa72dad4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9100c36f23c18fa73bb439f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21ac27d6fb1bbf52375d036e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44641bc4b9ac36fbd24eb59b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b8fe1a2d2a46657e917a6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d062a71c29321926d84d33210fe98b6737bed7d30f17c2efab3b460aa72dad4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The KBO registration offences apply to any Belgian undertaking, including construction companies.",
+        "blind": true
+      },
+      "notes": "XV.78 both points and sealing measure, XV.70 level 3 and § 2, XV.69 and Criminal Code art. 78 and Act art. 38 checked; the uncertainty whether the Code's own level scale escapes art. 78 is stated in limitations and the arithmetic is labelled as the text's reading."
+    },
+    {
+      "propositionId": "lk-9137c46e-2ee6-4922-8e1c-fcd1e217c4ca",
+      "inputSha256": "cdefb58741c9b877ff6ebf53e76e642244dc79ed999efe335ed243b40b3a55a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a6cad51a92b5b1c757de61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-819cbbcc8e4520ada908e9fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65502869e973baea7c45e924",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4549321d079c17dc2a3431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef3e957016008f2336def534",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cdefb58741c9b877ff6ebf53e76e642244dc79ed999efe335ed243b40b3a55a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contract-law and consumer rules of the Code of Economic Law apply to Belgian construction and renovation firms dealing with consumers.",
+        "blind": true
+      },
+      "notes": "VI.65 § 2 first subparagraph matches; the 2022 amendment touched only the second subparagraph; chapter exclusions VI.63/1 and VI.66 § 1 complete."
+    },
+    {
+      "propositionId": "lk-aaf46c7f-2408-48af-8de0-a0e24f39813d",
+      "inputSha256": "323c4ced286ae465f0898b54b6bc36dd364203f01da11b9c0cefff9b1744c0bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ee5255265893412c20fad10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9100c36f23c18fa73bb439f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21ac27d6fb1bbf52375d036e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e077bc5c3297e02887ebf28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf1b7c17010c3a6f2ba98d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b844882c0869616b4a7374e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b8fe1a2d2a46657e917a6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "323c4ced286ae465f0898b54b6bc36dd364203f01da11b9c0cefff9b1744c0bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The KBO registration offences apply to any Belgian undertaking, including construction companies.",
+        "blind": true
+      },
+      "notes": "All seven points of XV.77 match; one penalty provision with an enumerated list is one sanction rule. Fine reading consistent with the XV.78 record. Art. III.25 note on construction vehicles verified in the archived text."
+    },
+    {
+      "propositionId": "lk-af8a9495-4132-45eb-a9c0-4722c2601c2d",
+      "inputSha256": "83b46001f74bb5d731c157256ba6e2473f864dce0ec61ec9b90c0cc3f2bd3163",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05528fb9d30e33cb8802c28a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68982e5d1b88febc895be375",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe03cd4569d24403cd5ed74b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd752881562e2fb4969e3d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2cd5d1f368c7139696587d8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-decree-2010 (Energiebesluit art. 1.1.1 § 2 and art. 9.2.11): archived but not read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "83b46001f74bb5d731c157256ba6e2473f864dce0ec61ec9b90c0cc3f2bd3163",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish housing-subsidy rule addressed to housing companies; it concerns a construction contractor only indirectly through provisional acceptance of works.",
+        "blind": true
+      },
+      "notes": "§ 6 matches; the condition linking it to §§ 4, 4° b) and 5, 6° b) is correct."
+    },
+    {
+      "propositionId": "lk-c5b64db3-ec87-43cd-b5d3-df08ca162007",
+      "inputSha256": "e62443b18b87853a412828a459145209aa9aa6f380e3fbdf832c0f8b45af79c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. VI.64 § 7 lets the King exempt from the § 1 information duty contracts for repair or maintenance work expressly requested by the consumer, performed immediately, at most EUR 200. This is relevant to small repair jobs and the form duty of VI.65 § 1 follows the § 1 information. Whether such a royal decree exists is not known.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: art. VI.64 § 7 allows royal exemptions for immediately performed repair or maintenance contracts up to EUR 200; whether any exemption decree exists was not researched and stays unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a6cad51a92b5b1c757de61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-819cbbcc8e4520ada908e9fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65502869e973baea7c45e924",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4549321d079c17dc2a3431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef3e957016008f2336def534",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e62443b18b87853a412828a459145209aa9aa6f380e3fbdf832c0f8b45af79c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contract-law and consumer rules of the Code of Economic Law apply to Belgian construction and renovation firms dealing with consumers.",
+        "blind": true
+      },
+      "notes": "VI.65 § 1 matches the archived text; chapter exclusions complete."
+    },
+    {
+      "propositionId": "lk-cbb67386-b115-4279-83b3-a1cab49fe0e4",
+      "inputSha256": "69ba7a2687b76528e51d0fa36396294810111ca2197cd9ba596350441ed17626",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dac090bb612c628e4e235156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83418f0ad020a68b910c4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a9e6359ff32a10e3ddfc7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05679021c8c8cf0f052094e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6665efdb0307821166abeb74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e06a942ee6a664367fe072",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "69ba7a2687b76528e51d0fa36396294810111ca2197cd9ba596350441ed17626",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contract-law and consumer rules of the Code of Economic Law apply to Belgian construction and renovation firms dealing with consumers.",
+        "blind": true
+      },
+      "notes": "XVI.4 §§ 1-2 and § 4, I.19 definitions match; the ODR repeal is archived (eu-odr-repeal-regulation-2024-3228) and labelled as interpretation."
+    },
+    {
+      "propositionId": "lk-cc3e35f5-3deb-4298-be9b-2013895a6288",
+      "inputSha256": "066cd1231734be18938ddbff5d17d6c907071a235e45382a6fdeaf3426efce9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2cd5d1f368c7139696587d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05528fb9d30e33cb8802c28a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68982e5d1b88febc895be375",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-decree-2010 (Energiebesluit art. 1.1.1 § 2 and art. 9.2.11): archived but not read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "066cd1231734be18938ddbff5d17d6c907071a235e45382a6fdeaf3426efce9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish housing-subsidy rule addressed to housing companies; it concerns a construction contractor only indirectly through provisional acceptance of works.",
+        "blind": true
+      },
+      "notes": "§ 5 matches version 1530695; the permit is correctly stated as required only for the listed project types with no age limit."
+    },
+    {
+      "propositionId": "lk-f84bd07f-425d-4b4d-b865-02c48614bf3c",
+      "inputSha256": "1bc4246b0e16068083ca85673ea564d69207ab33de32f39776e3211e2e29de80",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dac090bb612c628e4e235156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83418f0ad020a68b910c4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a9e6359ff32a10e3ddfc7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01c144b663840dae0fe59ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05679021c8c8cf0f052094e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6665efdb0307821166abeb74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e06a942ee6a664367fe072",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1bc4246b0e16068083ca85673ea564d69207ab33de32f39776e3211e2e29de80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contract-law and consumer rules of the Code of Economic Law apply to Belgian construction and renovation firms dealing with consumers.",
+        "blind": true
+      },
+      "notes": "XVI.4 § 3 and XVI.3 match; the duty is correctly not limited to undertakings bound to ADR."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

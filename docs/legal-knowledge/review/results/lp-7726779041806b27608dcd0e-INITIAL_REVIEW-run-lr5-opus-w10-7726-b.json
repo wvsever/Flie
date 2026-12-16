@@ -1,0 +1,914 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7726779041806b27608dcd0e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-7726-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:25Z",
+  "completedAt": "2026-12-16T03:10:55Z",
+  "assigned": [
+    "lk-039dd4be-7068-40e8-89fb-a361560272f4",
+    "lk-0a7645d9-aedb-4ab5-a721-1fad8c5c0cef",
+    "lk-0b30386d-b797-4cc3-8e74-a25d1d89b371",
+    "lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab",
+    "lk-16c0c153-cbda-4a83-9c57-65cd1dba6df6",
+    "lk-1daf7393-9e67-464e-bec5-c29d7a57374e",
+    "lk-3cdebe15-ee10-495a-9a62-18f18cd34e55",
+    "lk-4bb0ca0d-63fe-48b4-ab75-47435e5b0e62",
+    "lk-5a1885e3-2288-401c-9292-3ac30e689ff8",
+    "lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-039dd4be-7068-40e8-89fb-a361560272f4",
+      "inputSha256": "b55eb607a30a54cb797a3547f047b0a741b97b79dc2175be9dcc8e6e1e2a4c3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Operative art. 54 § 2 first paragraph limits the tenderer to one tender per contract 'or, in the case of competitive dialogue, per accepted solution'; the record omits the dialogue rule (only the Report mentions several solutions).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add 'or, in competitive dialogue, one tender per accepted solution' from art. 54 § 2.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9050fdbe06cfec6bba6c7359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf97fbbd23e3280626f727cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-639a0f4fab5c18faecb5fcd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c85188c55eb9dec6573c198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27edf54e9b5841cd9c25de08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899e04bcf19fb3c3653ac52f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a6abbe490de4472c5592da8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06ca399bd2de8b8fd824ab3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b55eb607a30a54cb797a3547f047b0a741b97b79dc2175be9dcc8e6e1e2a4c3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Art. 54 §§ 2-3 read in the consolidated Justel text (no amendment marker) and the original Gazette; grouping rule and the negotiated-procedure-without-publication exception are correct. Negative scenario: a negotiated procedure without prior publication where the documents are silent."
+    },
+    {
+      "propositionId": "lk-0a7645d9-aedb-4ab5-a721-1fad8c5c0cef",
+      "inputSha256": "7d23d531c4eebf172eeabe6f4a1cb33dadd05dbc7e70c72959cb68ea0a0449c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fab81862701604ce3a58921d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98fb064d0e4e989c80d7187e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d97c364d1a82ef78506f3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837788606339fe166a2ce1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc68af44690d9fa1a1e3f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec53d154dd9fdec4a45eb757",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7d23d531c4eebf172eeabe6f4a1cb33dadd05dbc7e70c72959cb68ea0a0449c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Art. 88 identical in the consolidated text (no amendment marker); art. 58 binding period 90 days unless documents deviate; art. 95 alternatives correctly left as limitation. Negative scenario: negotiated procedure without prior publication concluded by commercial correspondence (art. 95, 1°)."
+    },
+    {
+      "propositionId": "lk-0b30386d-b797-4cc3-8e74-a25d1d89b371",
+      "inputSha256": "c9cfabf239783a5a604d9456b81f1f5eb4b8f7ce5d96448b3297fbb464991314",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable rules with different triggers: art. 44 § 1 (signature by each grouping participant and joint and several liability, with the architect exception) and art. 44 § 2 (a signing mandatary names its principals and attaches proof of authority). The § 2 rule is in the title but not in the action, conditions or exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Keep this record for art. 44 § 1 (signature by each participant, joint and several liability, architect exception); create a successor record for art. 44 § 2 with its own exceptions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states without qualification that a mandatary must attach proof of its authority, but art. 44 § 2 (consolidated text) also lets the mandatary refer to the Official Gazette annex publishing the deed, lets a principal deposit a standing mandate with the contracting authority for later contracts (referred to in each tender), and says that a submission report signed with a certificate in the name of a legal person that commits only in its own name needs no additional mandate. These exceptions change the claim and are missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "In the art. 44 § 2 successor, add the Gazette-reference option, the deposited mandate and the no-additional-mandate rule for a legal-person certificate; remove the mandate clause from this record's title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36e690942c4c9f4da7d91f97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8d46c306845ce52ce9bbdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acd5a68296d0391be6ff518b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e1eff995420e17f4edc2de4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83a5ffc4f008b41a1c90a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c6268f7de6dbcc907edb18",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c9cfabf239783a5a604d9456b81f1f5eb4b8f7ce5d96448b3297fbb464991314",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Art. 44 § 1 content is correct against the consolidated text, including the architect exception (Report on Council of State judgment 225.191 is context only)."
+    },
+    {
+      "propositionId": "lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab",
+      "inputSha256": "9ed506e76d06408a724114257e97a70f464d48b374f350ceebae4513b07a0bdf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 67 §§ 2-5 contains several independently amendable rules with different actors and triggers: the assets/liabilities ratio condition (§ 2), the minimum turnover cap of twice the estimated value with its reasoned exception (§ 3, a limit on the contracting authority), the insurance level (§ 4, first paragraph), the mandatory annex 11 bank-declaration model (§ 4, second paragraph) and the per-lot rule (§ 5). The record, kind 'threshold', frames all of them as one operator action, so the binding cap on the authority is buried in an operator 'provides' action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e6", "e7", "e9", "e10"],
+          "proposedCorrection": "Split into at least: (a) turnover cap (authority, at most twice the estimated value unless duly reasoned, reasons in the documents or art. 164 records, groups of lots); (b) annex 11 model for a bank declaration; (c) assets/liabilities ratio only with transparent methods stated in the documents. Keep art. 93 second paragraph as exception on each. The turnover cap overlaps lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4 and should live in one record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 67 § 1 last paragraph (operator unable for valid reasons to produce the references may use other documents the authority considers suitable) qualifies the operator action and is only in the limitations; art. 70 recognition (contractors' accreditation may replace financial-capacity evidence in the open and simplified procedures) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Move the art. 67 § 1 alternative-proof rule into exceptions and add a limitation pointing to art. 70 (lk-0faa9958).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-522df91b7b83858f446d34cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68bdc23bf84b6698aadb860c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cbcab0ce197d75c478d5b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafb64ae794d3ac76b4b14a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0df0b1ae6c9d643e83723bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a17a0608b2eea052f7b5bc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d32e95015e602ae5634ba5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb3edad3d227b5add12355c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-872c958399bb790fcaebeb3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9710c9c21115f3ae82c3aec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3555284368c8bd37dcf5cff5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8271b54812afdd7eb2688110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6beead2b9bc362ba95772eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a94dfcfbdc96c40dd006344a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ed506e76d06408a724114257e97a70f464d48b374f350ceebae4513b07a0bdf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Wording of art. 67 matches the consolidated text; the defect is compounding, not accuracy."
+    },
+    {
+      "propositionId": "lk-16c0c153-cbda-4a83-9c57-65cd1dba6df6",
+      "inputSha256": "f56f850d61a3fb1212ee2ff06bc23cf7abe42362beb328e565ceb78c4684283e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 65 also requires each economic, financial or technical selection criterion to be tied to an appropriate minimum level (or paired with a criterion that is), and art. 68 § 3 says the means of proof depend on the nature, quantity or importance and use of the works; neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 65 second and third paragraphs and art. 68 § 3 as conditions or a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4d6f31fbb97d8105e7cfce8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06fc7f89a69ed0cb3dfc4d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36dcedaec8043a967661e532",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af73e413f7abfb7e6d39fc7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bebfb0aed914ab91088d5ce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c97f83339c46be528d6a32e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d014bf1224b25eb418d604df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e88adbe0c260d6b8e43469bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8271b54812afdd7eb2688110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6beead2b9bc362ba95772eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a94dfcfbdc96c40dd006344a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f56f850d61a3fb1212ee2ff06bc23cf7abe42362beb328e565ceb78c4684283e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Reference record listing the art. 68 § 4 menu; verified against the consolidated text, unamended. Omitted items 4°, 5°, 11° are disclosed. Negative scenario: below-threshold negotiated procedure without prior publication (art. 93)."
+    },
+    {
+      "propositionId": "lk-1daf7393-9e67-464e-bec5-c29d7a57374e",
+      "inputSha256": "d42553a9c46581f428867a304856e69ecce0a08b54789e18db98292ac8560dc1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The contracting authority's power to postpone the deadline when the platforms are unavailable (art. 57 § 1) is a separate power of another actor rather than an exception to the late-tender rule; it is acceptable here only because it moves the deadline the rule refers to.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Relabel the postponement as a timing qualifier of the deadline, not an exception.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5e534c964f5f217c3ee73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d835d287abbb9eac83ce13c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc80cda84956bbc3ef8bb862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e05084becf1b4dbbcef0eb61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8271b54812afdd7eb2688110",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6beead2b9bc362ba95772eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bc06b2d6732bdcefaa6272",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cfff161111199b4a362e0f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e151342028ce5ecdb09fa19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf6f28a6a8367d7c61f2b66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837788606339fe166a2ce1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc68af44690d9fa1a1e3f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec53d154dd9fdec4a45eb757",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d42553a9c46581f428867a304856e69ecce0a08b54789e18db98292ac8560dc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Arts. 57, 83 and 92 checked in the consolidated text: the 2018 amendments ('limietdatum en limietuur', deletion of 'uiterste') do not change substance."
+    },
+    {
+      "propositionId": "lk-3cdebe15-ee10-495a-9a62-18f18cd34e55",
+      "inputSha256": "ec967d1e8274b1a36fb35282e6214ed9b5f8e48cada99c5b5ebf45b568a36bdd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independently amendable rules from two articles with different actors: art. 25 (tenderer: prices in euro, total in words), art. 29 first paragraph (taxes other than VAT included in prices unless the documents provide otherwise) and art. 29 last paragraph (contracting authority evaluates tenders VAT included where VAT is a cost to it). The last paragraph was itself separately replaced by the royal decree of 15 April 2018, which shows independent amendability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. 25 price format, (b) art. 29 first paragraph tax inclusion, (c) art. 29 last paragraph VAT-inclusive evaluation in force since 28 April 2018 (authority actor).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Taxes in force when the tender is submitted, not later ones' is evidenced only by the Report to the King (explanatory, non-binding) but is stated as a timing rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Label it as the Report's explanation of art. 29 first paragraph, not operative wording.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0295a58d3390637bedf6b3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07149737733bc3f713ba69f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a339b275f692db2a56ffb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d61b4a3acd2aa3d2dd5426",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ff7b4fb31c79149751aab7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3ef6f91479982bf3089c1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f887ff5e8993853a6ded19e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edc54d6c95eca764be853387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d71fd0b03a88c625f3fcb412",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b4d1818bae6becda09842a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-558f45c8982da0e896bf2c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a7e4efb9c41698ea67a836",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec967d1e8274b1a36fb35282e6214ed9b5f8e48cada99c5b5ebf45b568a36bdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Operative wording of arts. 25 and 29 matches the consolidated text; the 2018 change to the VAT comparison is correctly identified."
+    },
+    {
+      "propositionId": "lk-4bb0ca0d-63fe-48b4-ab75-47435e5b0e62",
+      "inputSha256": "259b3c815b087f0825b2885adfbc591e0d728fec53daa1023bd227da5dada1aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The Report's reminder that general rules on abnormal prices (via art. 76 regularity) still apply is commentary, not an exception to art. 36 § 6; filing it under exceptions blurs binding text and explanation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Keep only 'the contract documents can make art. 36 applicable' as exception; move the Report point to limitations as non-binding explanation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f574f1e9cee4ec3c57628bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c95a240340a5f2d86dc9650c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e17d26807945dac8696752f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-192d808ca745b0c4706b5b08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-552e2b0f3068709d0ce9e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d960735d9bbfe41437723566",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "259b3c815b087f0825b2885adfbc591e0d728fec53daa1023bd227da5dada1aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Art. 36 § 6 verified in the consolidated text; EUR 500,000 works boundary (strictly below) and the three negotiated procedures are correct. Negative scenario: open procedure for works below EUR 500,000, where art. 36 does apply."
+    },
+    {
+      "propositionId": "lk-5a1885e3-2288-401c-9292-3ac30e689ff8",
+      "inputSha256": "e4dcb02b1d489611a7ae3590e69721281aee9fa40e486d3b06c5782e03ec96c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec53d154dd9fdec4a45eb757",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ddccec6714c4f500ba2b838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74c47cdd21409583159083ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c706d5cdc0e34e41a90f292b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88da1fa39e3e3476f7dbdaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f1908b26b2c0b4e13bbd70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837788606339fe166a2ce1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc68af44690d9fa1a1e3f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e4dcb02b1d489611a7ae3590e69721281aee9fa40e486d3b06c5782e03ec96c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Art. 78 compared with the consolidated text, unamended. Items 2° d) and e) (discount under art. 50, any other price data required) are summarised as 'price elements'; acceptable."
+    },
+    {
+      "propositionId": "lk-65bdd30f-c9a8-4c07-acb9-ec74aada35e4",
+      "inputSha256": "1c4aab729a56904e4923c8750244d0aac8f94f7ab3f4b0bd48551b457baae58d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The headline claim that a bank statement may not be the only economic criterion rests only on the Report to the King, and the record's limitation attributes it to 'the Report's reading of art. 66'. The Report uses draft numbering: the binding rule is art. 65, third paragraph, of the decree (a criterion that does not lend itself to a level must be paired with a second criterion of the same nature that does); art. 66 of the decree concerns professional registers. The title also states Report advice ('used with great caution', requirements 'linked and proportionate') as rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 65, second and third paragraphs (passage p-f0c15bc1e16f582291251d72) as binding evidence; state the rule as: a bank declaration, which cannot be tied to an appropriate level, may be used only together with a second economic or financial criterion that can; move 'great caution' and proportionality to limitations as Report commentary; fix the art. 66 reference.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins the bank-statement rule with the turnover cap of art. 67 § 3, which is also claimed by lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab; two independent rules in one record, and a duplicate claim across records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6", "e7"],
+          "proposedCorrection": "Limit this record to the bank-declaration rule; keep the turnover cap in a single record (the split successor of lk-119db3de) and link it.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree's scope article (art. 4 of the royal decree of 18 April 2017, consolidated text) limits it to Title 2 contracts of the Act and, by art. 4 § 3, applies only arts. 6, 7 and 124 to small-value contracts under art. 92 of the Act (and only selected articles to Annex III social services under art. 4 § 2). The record only says that the estimated value or applicability 'decides' or 'was not verified'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming art. 4 § 3: the rule does not apply to small-value contracts awarded by accepted invoice under art. 92 of the Act of 17 June 2016 (negative scenario).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f1f4f7bd2aa8b506c9369de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab8dcd787737c1a346059e4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-793eff95437e0c9c0fc5d9de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ee1e7ac225c7e777663464c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92d13c4c80ce6eb8e79bd5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aec265eeedadec7d6e0ca1bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c4aab729a56904e4923c8750244d0aac8f94f7ab3f4b0bd48551b457baae58d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for public works contracts awarded under the royal decree of 18 April 2017 (classic sectors), within the limits of its art. 4 scope.",
+        "blind": true
+      },
+      "notes": "Turnover cap wording itself is correct against art. 67 § 3 of the consolidated text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
