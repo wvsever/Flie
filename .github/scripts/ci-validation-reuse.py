@@ -105,6 +105,40 @@ def browser_bundle_digest(root):
     return h.hexdigest()
 
 
+def browser_runtime_inventory():
+    """Observational package/kernel inventory; never substitute for the full receipt identity."""
+    raw = command("dpkg-query", "-W")
+    if len(raw) > 1024 * 1024:
+        raise ValueError("package inventory exceeds diagnostic bound")
+    packages = {}
+    for line in raw.decode("utf-8").splitlines():
+        name, sep, version = line.partition("\t")
+        if (not sep or not re.fullmatch(r"[a-z0-9][a-z0-9+.-]*(?::[a-z0-9-]+)?", name)
+                or not re.fullmatch(r"[A-Za-z0-9.+:~_-]{1,200}", version) or name in packages):
+            raise ValueError("unexpected package inventory format")
+        packages[name] = version
+    if not packages or len(packages) > 10000:
+        raise ValueError("invalid package inventory size")
+    kernel = command("uname", "-sr").decode().strip()
+    if not re.fullmatch(r"Linux [A-Za-z0-9.+_-]{1,120}", kernel):
+        raise ValueError("unexpected kernel version")
+    return {"schemaVersion": 1, "kernel": kernel, "packages": packages,
+            "systemPackagesDigest": hashlib.sha256(raw).hexdigest(),
+            "kernelDigest": hashlib.sha256(canonical(kernel)).hexdigest()}
+
+
+def capture_runtime_inventory(suite):
+    if suite not in BROWSER_SUITES:
+        return
+    try:
+        data = browser_runtime_inventory()
+        path = Path(os.environ["RUNNER_TEMP"]) / f"ci-browser-runtime-{suite}.json"
+        path.write_bytes(canonical(data))
+        output(runtime_inventory=str(path))
+    except ERRORS:
+        print("Browser runtime inventory unavailable; receipt identity unchanged", flush=True)
+
+
 def browser_runtime():
     if os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
         raise ValueError("nonstandard Playwright installation")
@@ -244,7 +278,7 @@ def lookup(suite, current):
     repo = os.environ["GITHUB_REPOSITORY"]
     name = artifact_name(suite, current)
     artifacts = gh(f"actions/artifacts?name={name}&per_page=10")["artifacts"][:10]
-    rejected = {"metadata": 0, "producer": 0, "receipt": 0}
+    rejected = {"metadata": 0, "producer": 0, "receipt": 0, "unavailable": 0}
     # Spend at most ten seconds waiting for an already-uploaded exact-key receipt
     # whose trusted main producer is finishing. Never wait for arbitrary PRs.
     remaining_polls = 2
@@ -270,13 +304,18 @@ def lookup(suite, current):
                 pending_producers += 1
             rejected["producer"] += 1
             continue
-        receipt = decode(gh(f"actions/artifacts/{aid}/zip", binary=True))
-        commit = gh(f"git/commits/{run['head_sha']}")
-        if commit.get("sha") == run["head_sha"] and valid(
-                receipt, run, suite, current["key"], commit["tree"]["sha"]):
-            reuse_diagnostic(suite, "HIT", current, sourceRun=rid, candidates=len(artifacts), rejected=rejected)
-            return receipt
-        rejected["receipt"] += 1
+        try:
+            receipt = decode(gh(f"actions/artifacts/{aid}/zip", binary=True))
+            commit = gh(f"git/commits/{run['head_sha']}")
+            if commit.get("sha") == run["head_sha"] and valid(
+                    receipt, run, suite, current["key"], commit["tree"]["sha"]):
+                reuse_diagnostic(suite, "HIT", current, sourceRun=rid, candidates=len(artifacts), rejected=rejected)
+                return receipt
+            rejected["receipt"] += 1
+        except ERRORS:
+            # One expired/corrupt artifact must not hide an older valid receipt.
+            # Continue the bounded search; every candidate still requires full trust.
+            rejected["unavailable"] += 1
     reuse_diagnostic(suite, "NO_EXACT_KEY" if not artifacts else "NO_TRUSTED_RECEIPT", current,
                      candidates=len(artifacts), rejected=rejected, pendingProducers=pending_producers,
                      waitSeconds=5 * (2 - remaining_polls))
@@ -330,6 +369,8 @@ def prepare(suite):
     path.unlink(missing_ok=True)
     receipt_path(suite).unlink(missing_ok=True)
     start = time.monotonic()
+    if suite in BROWSER_SUITES and os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/main":
+        capture_runtime_inventory(suite)
     try:
         current = identity(suite)
     except ERRORS as exc:

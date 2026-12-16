@@ -450,6 +450,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/ci-validation-reuse.py prepare "$BROWSER_SUITE"
 
+      - name: Publish browser runtime inventory for diagnostics
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.browser_reuse.outputs.runtime_inventory != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-runtime-${{ matrix.project }}-shard-${{ matrix.shard }}
+          path: ${{ steps.browser_reuse.outputs.runtime_inventory }}
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
       - name: Build frontend for local Worker
         if: steps.browser_reuse.outputs.hit != 'true'
         run: npm run build -w frontend
