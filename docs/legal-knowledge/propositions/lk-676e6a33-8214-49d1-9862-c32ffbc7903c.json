@@ -2,38 +2,105 @@
   "schemaVersion": "1.1.0",
   "id": "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
   "kind": "financial",
-  "title": "RVA guidance (E29): late bad-weather communication accepted only from the working day before sending; wage due for the gap",
+  "title": "Bad weather: an employer that does not make the monthly RVA communication owes normal wage for the days of actual suspension, and after a late communication only for the period preceding it (Employment Contracts Act art. 50, last paragraph; royal decree of 3 May 1999: seven days' normal wage, then capped); RVA practice on the accepted start date",
   "actor": {
-    "text": "Employer that sends the monthly first-effective-day communication late (RVA guidance E29).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Employer that does not make, or makes late, the monthly communication of the first day of actual suspension for bad weather (Employment Contracts Act of 3 July 1978, art. 50, third paragraph).",
+    "evidenceIds": ["e7", "e5"]
   },
   "action": {
-    "text": "Must pay wage from the first day of actual suspension up to the day before the start date of temporary unemployment accepted by the RVA; the RVA accepts the unemployment from the working day before the day the late communication was sent.",
-    "evidenceIds": ["e2", "e3"]
+    "text": "Must pay the worker's normal wage for the days on which the contract is actually suspended for bad weather; where the communication was made late, this duty applies only for the period preceding the communication (art. 50, last paragraph).",
+    "evidenceIds": ["e5", "e6"]
   },
   "conditions": [
     {
-      "text": "A communication is late if made more than 1 working day after the first effective unemployment day.",
-      "evidenceIds": ["e1"]
+      "text": "The communication is due on the first day of actual suspension for bad weather in the calendar month or the following working day (royal decree of 14 November 2011, art. 1bis); a communication after that is late. RVA guidance (E29) phrases this as: late if made more than 1 working day after the first effective unemployment day.",
+      "evidenceIds": ["e8", "e1"]
+    },
+    {
+      "text": "RVA guidance (E29, not law): the RVA accepts the unemployment from the working day before the day the late communication was sent, and the employer pays wage from the first day of actual suspension up to the day before that accepted start. This can end the wage period one working day earlier than the Act's 'period preceding the communication'; the Act prevails.",
+      "evidenceIds": ["e2", "e3", "e6"]
     }
   ],
   "exceptions": [],
   "timing": [],
   "quantities": [
     {
-      "text": "Normal wage for the first 7 days; capped wage (unemployment-benefit ceiling, leaflet T66) for later unemployment days in the gap.",
-      "evidenceIds": ["e4"]
+      "text": "Normal wage within the meaning of art. 56 of the Act for seven days from the first day of actual suspension; for the following days of actual suspension, that normal wage capped at the wage ceiling used to calculate unemployment benefits (royal decree of 3 May 1999, art. 1, in force from 1 January 1999). RVA guidance (E29) refers to leaflet T66 for the ceiling.",
+      "evidenceIds": ["e9", "e10", "e4"]
     }
   ],
   "limitations": [
-    "Source is RVA information sheet E29 (archive title: update of 16 June 2026): administrative guidance (INSTRUCTION) stating the RVA's practice, not legislation. The underlying statutory rules (art. 50 of the Employment Contracts Act of 3 July 1978, the unemployment royal decree of 25 November 1991 and its ministerial decree) were not read for this proposition and prevail over the leaflet.",
-    "The leaflet's worked example (Monday sending for a period starting the previous Wednesday, accepted from Friday) is RVA practice; the statutory text was not read.",
-    "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist.",
-    "Second-reader check 2026-12-08: no claim changed; limitation added because the law text is archived and reads differently. Art. 50, last paragraph, of the Employment Contracts Act (employment-contracts-act-1978) says that where the employer complies late, the duty to pay wage applies only during the period preceding the communication ('enkel gedurende de periode voorafgaand aan de mededeling'). The leaflet's rule that the RVA accepts the unemployment from the working day before the day of sending is not in the Act, in the royal decree of 14 November 2011 (art. 1bis) or in the royal decree of 3 May 1999 defining the normal wage; it is RVA practice and can end the wage period one working day earlier than the Act's wording. Both readings are recorded; the law text prevails. Flie computes no wage from either."
+    "Text read in the archived Justel consolidation of the Employment Contracts Act of 3 July 1978 (employment-contracts-act-1978, Dutch; text updates to 15 June 2026); force on 16 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section and degree signs and some accented letters with U+FFFD, so quotes stop before them.",
+    "Royal decree of 14 November 2011 (rva-communications-royal-decree-2011) read in the archived Justel consolidation with text updates to 20 July 2016; art. 1bis was inserted by the royal decree of 20 September 2012 (in force 1 October 2012) and replaced by the royal decree of 3 February 2014 (in force 23 March 2014). Later amendments, if any, were not verified.",
+    "Royal decree of 3 May 1999 fixing the normal wage for art. 50, last paragraph (normal-wage-bad-weather-royal-decree-1999-05-03) read in the archive; it entered into force on 1 January 1999 (art. 2). The amount of the ceiling is not stated here.",
+    "The leaflet's worked example (Monday sending for a period starting the previous Wednesday, accepted from Friday) is RVA practice. The difference between the RVA's accepted start date and the Act's wording changes no Flie behaviour (Flie computes no wage), so under D-047877e9 it is recorded here as documentation only; the Act in force is the default.",
+    "RVA information sheet E29 (rva-infoblad-e29-construction-bad-weather, update of 16 June 2026) is administrative guidance (INSTRUCTION): it is cited only for the RVA's practice and examples, never as law; the binding texts cited lead and prevail.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w14-883a-a and -b, package lp-883a22178c7de68e96c5cc05) found the action stated RVA practice as the employer's duty although art. 50, last paragraph, reads differently, and that the seven-day rule is binding in the royal decree of 3 May 1999. Rebuilt on art. 50 (third and last paragraphs), art. 1bis of the royal decree of 14 November 2011 and art. 1 of the royal decree of 3 May 1999; the RVA's acceptance date stays labelled as guidance; the second-reader note is folded into this change.",
+    "Research proposition, not validated; not legal advice and not an executable rule; empty collections mean not recorded, not that none exist."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-14098c14dd502a9c0e98ccc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever die zich niet gedraagt naar de bepalingen van het derde lid is verplicht aan de werkman zijn normaal loon te betalen voor de dagen tijdens welke de uitvoering van de overeenkomst ingevolge het eerste lid werkelijk geschorst is."
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-14098c14dd502a9c0e98ccc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Leeft de werkgever de in het derde lid bedoelde verplichtingen laattijdig na, dan geldt de verplichting om het loon te betalen enkel gedurende de periode voorafgaand aan de mededeling."
+    },
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-14098c14dd502a9c0e98ccc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever is verplicht de eerste dag van de werkelijke schorsing van de uitvoering van de overeenkomst, krachtens dit artikel, in elke kalendermaand onmiddellijk op elektronische wijze mede te delen aan de Rijksdienst voor Arbeidsvoorziening."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61",
+      "passageId": "p-4dca780e033145e94c78620e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet verricht worden de eerste dag van de werkelijke schorsing van de uitvoering van de arbeidsovereenkomst wegens het slechte weder in elke kalendermaand of de werkdag die daarop volgt"
+    },
+    {
+      "id": "e9",
+      "sourceId": "normal-wage-bad-weather-royal-decree-1999-05-03",
+      "sourceSha256": "b544e1c6aaef146267d7200022002300be5ada4358d273c6521b477db5eaad6b",
+      "passageId": "p-8299b4540343c7ce4c2921ec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tijdens een periode van zeven dagen vanaf de eerste dag van de werkelijke schorsing van de uitvoering van de overeenkomst krachtens artikel 50 van de wet van 3 juli 1978, het normaal loon in de zin van artikel 56 van dezelfde wet;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "normal-wage-bad-weather-royal-decree-1999-05-03",
+      "sourceSha256": "b544e1c6aaef146267d7200022002300be5ada4358d273c6521b477db5eaad6b",
+      "passageId": "p-8299b4540343c7ce4c2921ec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het normaal loon in de zin van artikel 56 van dezelfde wet, met een maximum gelijk aan de grens tot beloop waarvan het loon in aanmerking wordt genomen voor de berekening van de werkloosheidsuitkeringen."
+    },
     {
       "id": "e1",
       "sourceId": "rva-infoblad-e29-construction-bad-weather",

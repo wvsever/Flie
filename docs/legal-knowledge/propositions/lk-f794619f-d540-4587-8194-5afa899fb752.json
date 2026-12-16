@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f794619f-d540-4587-8194-5afa899fb752",
+  "kind": "prohibition",
+  "title": "Social security portal guidance: a modification of a temporary-unemployment communication may not change the start date of the temporary unemployment; binding basis not located",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "socialsecurity-temporary-unemployment-application-about",
+      "sourceSha256": "3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889",
+      "passageId": "p-a5753c657a672bea6fa677c7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toutefois, une modification portant sur la date de début du chômage temporaire n’est pas autorisée."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infosheet-e21-construction-economic-causes",
+      "sourceSha256": "36725d15eb0aca7d4cd465134150f137b728e77025e6274e8e17aca3ea5c5971",
+      "passageId": "p-01a6584d7b2c5399bc6bfdbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Stelt de werkgever de werknemers later in de maand effectief tijdelijk werkloos, dan moet hij een nieuwe mededeling van de eerste effectieve werkloosheidsdag versturen aan de RVA."
+    }
+  ],
+  "actor": {
+    "text": "The employer modifying a temporary-unemployment communication through the online service (guidance).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Guidance (social security portal, INSTRUCTION, not law): may not change the start date of temporary unemployment by a modification.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Guidance (RVA leaflet E21 for construction, economic reasons; not law), consistent with this: where the employer made a wrong first-day communication and then actually suspends later in the month, it sends a new first-day communication (after cancelling the wrong one).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Legal basis unknown: no binding provision on modifying the start date was located in the archived Act of 3 July 1978 or royal decree of 14 November 2011; the rule is the portal's description of the application and must not be stated as law.",
+    "Social security portal page 'À propos du chômage temporaire' (socialsecurity-temporary-unemployment-application-about, French, archived; INSTRUCTION, not law); its publication date and currency were not verified.",
+    "LR5 improvement 2026-12-16: split from the compound record lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2, which two blind Opus initial reviews (run-lr5-opus-w14-2098-a and -b, package lp-209801bc84507e1f2521203b) found bundled separate rules (channel, cancellation and modification periods per communication type, start-date bar, strike and agency-worker communications) led by portal guidance although the binding texts are archived; this record holds one of them. Quotations re-checked against the archived texts; the original keeps its text and history. This record: the start-date bar (guidance only).",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: start date may not be modified (portal guidance)."
+    }
+  ],
+  "review": null
+}
