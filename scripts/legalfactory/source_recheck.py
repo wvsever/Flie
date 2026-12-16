@@ -1,5 +1,8 @@
 """Read-only, deterministic source recheck routing."""
 import re
+import hashlib
+import json
+from urllib.parse import urlsplit
 
 from . import protocol, queue, pilot
 
@@ -75,15 +78,88 @@ def validate_links(a, result, item, indexed, passages, raw):
     return reasons
 
 
+def instrument_labels(labels):
+    """Explicit statutory identifiers are review leads, not proof of legal version."""
+    out = set()
+    for label in labels:
+        out.update("BE:NUMAC:" + x.upper() for x in re.findall(
+            r"\bNUMAC\s*[:=]?\s*(\d{4}[A-Za-z0-9]\d{5})\b", label, re.I))
+        out.update("EU:CELEX:" + x.upper() for x in re.findall(
+            r"\bCELEX\s*[:=]?\s*(3\d{4}[RLD]\d{4})\b", label, re.I))
+        for kind, year, number in re.findall(
+                r"\b(Regulation|Directive|Decision|Verordening|Richtlijn|Règlement)\s*\((?:EU|UE)\)\s*(\d{4})/(\d{1,4})\b",
+                label, re.I):
+            letter = {"regulation":"R", "directive":"L", "decision":"D",
+                      "verordening":"R", "richtlijn":"L", "règlement":"R"}[kind.casefold()]
+            out.add(f"EU:CELEX:3{year}{letter}{int(number):04d}")
+    return out
+
+
+def registered_instrument(row):
+    from . import sourcecoverage
+    if row.get("status") not in sourcecoverage.AUTHORITATIVE or row.get("authority") not in {"LEGISLATION", "CAO"}:
+        return None
+    explicit = sourcecoverage.instrument(row)
+    if explicit:
+        return explicit
+    # Official Cellar manifestation URLs use UUIDs instead of CELEX. Only use
+    # a leading, exact instrument citation in the approved register title;
+    # never use later citations to amended acts or fuzzy title similarity.
+    url = urlsplit(row.get("url") or "")
+    if url.hostname != "publications.europa.eu" or not url.path.startswith("/resource/cellar/"):
+        return None
+    title = row.get("title", "")
+    match = re.match(r"^(?:(?:Commission|Council)\s+)?(?:(?:Implementing|Delegated)\s+)?"
+                     r"(Regulation|Directive|Decision)\s*\(EU\)\s*(\d{4})/(\d{1,4})(?!\d)", title, re.I)
+    keys = instrument_labels([match.group(0)]) if match else set()
+    return next(iter(keys)) if len(keys) == 1 else None
+
+
+def indexed_catalog(root, snapshot_sources, manifest_rows=None):
+    """Bind available recheck candidates to the existing registry and extracted index."""
+    from . import sourcecoverage
+    from pathlib import Path
+    root = Path(root)
+    registry = root / queue.SOURCES
+    if not registry.is_file():
+        return {}, {}
+    if manifest_rows is None:
+        manifest_rows = sourcecoverage.manifest(root) if (root / "scripts/legal-sources.ts").is_file() else []
+    listed = {row["id"]: row for row in manifest_rows}
+    sources, indexed = {}, {}
+    for line in registry.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        sid = row["id"]
+        saved = listed.get(sid, {})
+        digest = snapshot_sources.get(sid, {}).get("sha256")
+        if (not digest or row.get("sha256") != digest or saved.get("sha256") != digest
+                or row.get("extraction") != "EXTRACTED" or not row.get("passages")):
+            continue
+        file = saved.get("file")
+        if (not file or Path(file).name != file or not (root / "legal-sources" / file).is_file()
+                or (root / "legal-sources" / file).is_symlink()):
+            continue
+        index = root / "docs/legal-knowledge/generated/passages" / (sid + ".jsonl")
+        if not index.is_file() or index.is_symlink() or not index.stat().st_size:
+            continue
+        sources[sid] = dict(snapshot_sources[sid], instrumentId=registered_instrument(saved))
+        with index.open("rb") as stream:
+            indexed[sid] = hashlib.file_digest(stream, "sha256").hexdigest()
+    return sources, indexed
+
+
 def candidate_sources(labels, bindings, sources, indexed):
     """Exact identifiers only; availability never establishes legal correctness."""
     candidates = {}
+    instruments = instrument_labels(labels)
     for sid in indexed:
         source = sources.get(sid, {})
         digest = source.get("sha256")
         if sid not in indexed or not isinstance(digest, str) or not protocol.SHA.fullmatch(digest):
             continue
-        if not (sid in bindings and bindings[sid] != digest or any(
+        if not (source.get("instrumentId") in instruments or sid in bindings and bindings[sid] != digest or any(
                 re.search(r"(?<![A-Za-z0-9_-])" + re.escape(sid) + r"(?![A-Za-z0-9_-])", label)
                 for label in labels)):
             continue
