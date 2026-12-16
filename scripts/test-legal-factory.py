@@ -1034,6 +1034,12 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         self.assertEqual(len(blocked["recheckPackages"]), 1)
         self.assertFalse(blocked["packages"])
         self.assertEqual(blocked, improvement.remediation_plan(*args, indexed_sources=index))
+        discovery_args = list(args)
+        discovery_args[1:3] = [None, None]
+        discovered = improvement.remediation_plan(*discovery_args, indexed_sources=index)
+        self.assertEqual(discovered["recheckPackages"], blocked["recheckPackages"])
+        self.assertFalse(discovered["packages"])
+        self.assertEqual(discovered, improvement.remediation_plan(*discovery_args, indexed_sources=index))
         ledger["claims"] = [{"packageId": blocked["recheckPackages"][0]["packageId"], "state": "COMPLETE",
                              "members": package["members"]}]
         self.assertFalse(improvement.remediation_plan(*args, indexed_sources=index)["recheckPackages"])
@@ -1067,8 +1073,26 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         eligible = improvement.remediation_plan(*args, indexed_sources=index)
         self.assertEqual(eligible["counts"]["IMPROVE"], 1)
         self.assertEqual(len(eligible["items"][0]["findings"]), 1)
+        discovery = improvement.remediation_plan(*discovery_args, indexed_sources=index)
+        self.assertFalse(discovery["packages"])
+        self.assertFalse(discovery["recheckPackages"])
         self.assertFalse(eligible["recheckPackages"])
         self.assertEqual(old["items"][0]["unreadSources"], [source])
+
+    def test_discovery_empty_cohort_and_partial_arguments(self):
+        from legalfactory import improvement
+        args = list(self.make())
+        args[1] = None
+        with self.assertRaises(ValueError):
+            improvement.remediation_plan(*args)
+        args[2] = None
+        args[0]["records"] = {}
+        args[3]["records"] = []
+        args[4]["records"] = []
+        plan = improvement.remediation_plan(*args)
+        self.assertEqual(plan["items"], [])
+        self.assertEqual(plan["packages"], [])
+        self.assertEqual(plan["recheckPackages"], [])
 
     def test_exact_source_candidate_and_deterministic_batch(self):
         from legalfactory import source_recheck
