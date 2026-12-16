@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14d96a79edbb8957c8acaaaa",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-a8991-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1b2ed785fbbbb78d9a5906935fa6437a9c8a5694",
+  "startedAt": "2026-12-16T02:43:15Z",
+  "completedAt": "2026-12-16T02:44:22Z",
+  "assigned": [
+    "lk-5c060fc2-3025-4538-8985-d561027aa259",
+    "lk-8279c7d1-cdda-4fbb-875e-55f904d51832",
+    "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+    "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+    "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5c060fc2-3025-4538-8985-d561027aa259",
+      "inputSha256": "89c5588671319929ae95f8f16955f4b0c40270c869be5ed12c775f048485c3dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text and Official Gazette image of the Act of 22 July 2026"],
+      "attestation": {
+        "propositionSha256": "89c5588671319929ae95f8f16955f4b0c40270c869be5ed12c775f048485c3dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Civil Code contract rules that apply to Belgian construction companies as parties to sales, service and loan contracts from 1 September 2027 (art. 1649quater extension already).",
+        "blind": true
+      },
+      "notes": "Art. 49 both old-law cases, the contrary-agreement switch, Book 7-only scope and the art. 50 dates (1 September 2027; early articles 3 October 2026) match the archived Justel text; no other transitional article in the Act."
+    },
+    {
+      "propositionId": "lk-8279c7d1-cdda-4fbb-875e-55f904d51832",
+      "inputSha256": "bbe50bcb4c7ff9688a1f6bed7eb8e4bb11ae540617a65bd64a61b720f4386ae3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action also states the force-majeure consequence (second paragraph of the replaced art. 5.80), which is the separate rule of lk-af0d49c6; the two records overlap.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Keep the action to the risk-passing default and refer to lk-af0d49c6 for the force-majeure consequence.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says Book 5's own transitional rules were not researched; the archived Act of 28 April 2022 art. 64 is tied to that Act's own entry into force (1 January 2023) and so does not answer the 2027 replacement either.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Say that art. 64 of the Act of 28 April 2022 was read and governs only Book 5's 2023 entry into force, so the transition of the 2027 replacement remains unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebfe24441a9f734d245d20f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9018335caad3884ba01affb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7945411e2336a4bb984c1704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eea96d45fd3849fc3e201f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c3b237c160e582f8c32f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c584d975b91a895c423d64aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e23454aa567fc727f7e18d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a1672eb2d62337576c515b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ee1e9a67fe12177245ac23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text and Official Gazette image of the Act of 22 July 2026"],
+      "attestation": {
+        "propositionSha256": "bbe50bcb4c7ff9688a1f6bed7eb8e4bb11ae540617a65bd64a61b720f4386ae3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Civil Code contract rules that apply to Belgian construction companies as parties to sales, service and loan contracts from 1 September 2027 (art. 1649quater extension already).",
+        "blind": true
+      },
+      "notes": "Replaced art. 5.80 text, art. 50 start date, current art. 5.80 opposite default and art. 7.2.19 par. 2 consumer rule verified against the archived Act, consolidated Book 7 and Book 5."
+    },
+    {
+      "propositionId": "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+      "inputSha256": "2a4071cf855d1ab6e616fd6192b2209e0dde4cf210afee89546c42af5bd9b4fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebfe24441a9f734d245d20f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9018335caad3884ba01affb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7945411e2336a4bb984c1704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eea96d45fd3849fc3e201f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c3b237c160e582f8c32f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c584d975b91a895c423d64aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46a89d683ef904e9fa8495be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c0d7f1a9befb275cf15d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1d6294c5e1f584d3de335c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e23454aa567fc727f7e18d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a1672eb2d62337576c515b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ee1e9a67fe12177245ac23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text and Official Gazette image of the Act of 22 July 2026"],
+      "attestation": {
+        "propositionSha256": "2a4071cf855d1ab6e616fd6192b2209e0dde4cf210afee89546c42af5bd9b4fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Civil Code contract rules that apply to Belgian construction companies as parties to sales, service and loan contracts from 1 September 2027 (art. 1649quater extension already).",
+        "blind": true
+      },
+      "notes": "Force-majeure release before delivery, parties' derogation, consumer rule, 1 September 2027 start and current opposite rule verified; transition correctly marked unknown (art. 49 covers Book 7 only; Book 5 Act art. 64 is tied to 2023). Art. 7.4.25 service-contract risk rule correctly flagged as not analysed."
+    },
+    {
+      "propositionId": "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+      "inputSha256": "04668d053fc32f7561bb8bddc894e918b7410b4b62fb9f36f903ac096682fe91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The old Civil Code art. 1649quater extension inserted by art. 14 of the Act (in force 3 October 2026) is a separate rule in another instrument that applies now; it is stated only as a timing note of the Book 7 record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Consider a separate record for the art. 1649quater par. 1 repair extension in force from 3 October 2026 and keep a cross-reference here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-390e0805b7582151bd7f8986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cd9d0ddcc634f5eb610801b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b0d5fd79f5cf80f1d7f60d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8d3302465ad0bd53eeb65d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5640cb7f37f664b9a0f6970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91183db713c34dbf3392c9a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-780b8d2593fd5bcd9b01ba19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a29535d176f1bf54f81d3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d5905b977c2bb2624577ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text and Official Gazette image of the Act of 22 July 2026"],
+      "attestation": {
+        "propositionSha256": "04668d053fc32f7561bb8bddc894e918b7410b4b62fb9f36f903ac096682fe91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Civil Code contract rules that apply to Belgian construction companies as parties to sales, service and loan contracts from 1 September 2027 (art. 1649quater extension already).",
+        "blind": true
+      },
+      "notes": "Two-year period from delivery, one-time one-year repair extension, second-hand minimum of one year, suspension, scope of art. 7.2.39 and par. 5 fallback verified; art. 14 early commencement (3 October 2026) verified from art. 50 second paragraph."
+    },
+    {
+      "propositionId": "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be",
+      "inputSha256": "7b7f990476e361ec50bca42605cf50f942c5f3f98f1c48e8d612fb144e95dcd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 7.3.40 second paragraph (a borrower's obligation to bear costs of use does not prevent the loan-for-use qualification) and the specific loan rules of Chapter 2 (from art. 7.3.42) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add that bearing usage costs does not prevent qualification as a loan for use and that the specific rules of arts. 7.3.42 and following apply alongside the lease rules by analogy."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9422de6dc9e1422e0baed3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec86ca456dfb4619f95672c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc166a33c43364f71e7d2a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095c4d6669e91eebad7934ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text and Official Gazette image of the Act of 22 July 2026"],
+      "attestation": {
+        "propositionSha256": "7b7f990476e361ec50bca42605cf50f942c5f3f98f1c48e8d612fb144e95dcd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Civil Code contract rules that apply to Belgian construction companies as parties to sales, service and loan contracts from 1 September 2027 (art. 1649quater extension already).",
+        "blind": true
+      },
+      "notes": "Full nine-item exclusion list and the rent exclusion of art. 7.3.41, the art. 7.3.40 definition and the 1 September 2027 start with the art. 49 transition verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.2,
+      "detail": "run once by the orchestrator at 1b2ed785fbbbb78d9a5906935fa6437a9c8a5694 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 1b2ed785fbbbb78d9a5906935fa6437a9c8a5694 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

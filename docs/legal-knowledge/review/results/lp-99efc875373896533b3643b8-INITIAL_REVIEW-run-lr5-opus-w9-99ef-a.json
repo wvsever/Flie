@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-99efc875373896533b3643b8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-99ef-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:47Z",
+  "completedAt": "2026-12-16T02:15:56Z",
+  "assigned": [
+    "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+    "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+    "lk-b44c371c-9b96-4f90-bd7f-118fcb32e420",
+    "lk-b4ca03c1-8c63-4e31-b389-fcb01e01e7cb",
+    "lk-b8d14490-bbca-47bc-9537-ff4cd8117cc7",
+    "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be",
+    "lk-bfc3841a-a46f-4e47-928b-824b4d083c39",
+    "lk-c1db1e2b-84e8-4547-9bf8-e01862392425",
+    "lk-c2893cd9-dc89-4fc6-9344-1278f41ee3bc",
+    "lk-cc236136-87c2-4939-ae54-49b0db80ec77"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+      "inputSha256": "672ac38943752e3106f796dc30f25ff509ba1b2b8b84522c64ecc75f4ef9a443",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The cited art. 7 of the Act of 22 July 2026 replaces Civil Code art. 5.80; it is not among the early-commencement articles of art. 50 (6, 8, 11, 14, 15), so it applies only from 1 September 2027 (published 23 September 2026). The art. 5.80 in force since 1 January 2025 (archived Book 5) states the opposite rule: risk passes with transfer of ownership and, if the thing perishes by force majeure after the obligation to give is performed, the creditor remains bound to pay the price. The record states the future rule without any start date or mention of the contrary current text; a reader would apply the reverse of current law. The limitation also points to art. 49, which governs only Book 7 provisions, not this Book 5 amendment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set versionStart 2027-09-01 (art. 50, first paragraph) and state in timing/limitations that until then art. 5.80 (Book 5, in force) provides that risk passes with ownership and the creditor remains liable for the price; replace the art. 49 reference with 'transitional regime for the amended Book 5 article not stated in this Act; unknown'.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The release follows from the default that risk passes only on delivery, which applies 'tenzij anders bepaald door de partijen'; where the parties allocate risk differently the creditor is not released. Book 7 art. 7.2.19 par. 2 and 7.4.25 add special consumer risk-passing rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add condition: risk has not passed to the creditor under the parties' agreement or a special rule (e.g. art. 7.2.19 par. 2).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebfe24441a9f734d245d20f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9018335caad3884ba01affb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7945411e2336a4bb984c1704",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "672ac38943752e3106f796dc30f25ff509ba1b2b8b84522c64ecc75f4ef9a443",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.80 as replaced is general contract law that can apply to a construction company's supply contracts, but only from 1 September 2027; the current art. 5.80 reads the opposite.",
+        "blind": true
+      },
+      "notes": "Text matches the Act; record lacks commencement date and the contrary in-force art. 5.80. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+      "inputSha256": "e0e88434a4bb81d6c7d410a66b2c6bee4936ca000946daa0e988f3a8c2f3d8f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 7.2.39 par. 5: after the art. 7.2.50 periods expire the consumer keeps the common-law conformity warranty (arts. 7.2.30-7.2.37); par. 2 extends the section to goods to be manufactured. The two-year period limits only the consumer-sale section, not all conformity liability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add limitation: after expiry the common-law warranty of arts. 7.2.30-7.2.37 remains (art. 7.2.39 par. 5).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-390e0805b7582151bd7f8986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cd9d0ddcc634f5eb610801b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b0d5fd79f5cf80f1d7f60d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0e88434a4bb81d6c7d410a66b2c6bee4936ca000946daa0e988f3a8c2f3d8f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company selling or supplying movable consumer goods to consumers is covered from 1 September 2027.",
+        "blind": true
+      },
+      "notes": "Quotes match Act and consolidated Book 7; period, repair extension, second-hand floor and suspension correct; digital-element and pet periods flagged as excluded. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-b44c371c-9b96-4f90-bd7f-118fcb32e420",
+      "inputSha256": "689cdae03a0e3f903d2c3cceb5c2060033c98de5e03deef7d9a2052d1548c303",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.4.57 par. 2 second sentence disapplies the art. 7.4.18 notification period for these defects; art. 7.2.2 par. 3 applies art. 7.4.57 pars. 1-3 even where the contract is qualified as a sale. Neither is recorded. The commencement date (1 September 2027, art. 50) and art. 49 transition are referenced only generically.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add: art. 7.4.18 does not apply (art. 7.4.57 par. 2); scope extended by art. 7.2.2 par. 3; state application from 1 September 2027 to contracts concluded after that date (art. 49).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-445062ffc3c241e10f29c820",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc726d5a521de62433b65c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-089691fc0aea0c77499c8133",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "689cdae03a0e3f903d2c3cceb5c2060033c98de5e03deef7d9a2052d1548c303",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly governs construction contracts (art. 7.4.55) and the contractor's ten-year stability liability from 1 September 2027.",
+        "blind": true
+      },
+      "notes": "Ten years and three months from acceptance confirmed in Act and consolidated text. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-b4ca03c1-8c63-4e31-b389-fcb01e01e7cb",
+      "inputSha256": "5ad0aa363e1d0dd3bcea3ad75130802b340b127a468db4c2a4cbe55b3aff38d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d73d1b2f6c1ef951f0ee4f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095c4d6669e91eebad7934ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9422de6dc9e1422e0baed3e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5ad0aa363e1d0dd3bcea3ad75130802b340b127a468db4c2a4cbe55b3aff38d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company leasing premises or depots that are sold; regional residential and special lease regimes flagged.",
+        "blind": true
+      },
+      "notes": "All four paragraphs of art. 7.3.39 correctly rendered; matches consolidated text. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-b8d14490-bbca-47bc-9537-ff4cd8117cc7",
+      "inputSha256": "695b5748f25470f366d70e72825ab2afd4d5605f43373bf96820f91b179ca202",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-665d269422dd94f5d25862ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-445062ffc3c241e10f29c820",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc726d5a521de62433b65c05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "695b5748f25470f366d70e72825ab2afd4d5605f43373bf96820f91b179ca202",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.4.55 scope covers construction contracts and related intellectual services, so acceptance of works is relevant to contractors and architects.",
+        "blind": true
+      },
+      "notes": "Rebuttable presumption, separate-contract condition and 'up to the date of acceptance' correct. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be",
+      "inputSha256": "3be2e1dab9141abc2bf1daece4631a0b6a8bc65c55b3caa1462044940eff4d66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Only three of the nine excluded articles are quoted (7.3.28, 7.3.30, 7.3.34 first paragraph, 7.3.36, 7.3.37, 7.3.38 omitted); the limitation discloses this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the full list 1-9 of art. 7.3.41.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9422de6dc9e1422e0baed3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec86ca456dfb4619f95672c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc166a33c43364f71e7d2a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3be2e1dab9141abc2bf1daece4631a0b6a8bc65c55b3caa1462044940eff4d66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to gratuitous loans of equipment or premises between a construction company and others.",
+        "blind": true
+      },
+      "notes": "Action text is accurate; exclusions are disclosed as illustrative. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-bfc3841a-a46f-4e47-928b-824b4d083c39",
+      "inputSha256": "cbfd6189867145fb04bc3f60ad0348e386041a172db2ab2c1751c240daf3023e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1828c98c081b0c5167746da2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f7e9b60c62cd93d9307a9e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b59a146b41a7da63a795622a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cbfd6189867145fb04bc3f60ad0348e386041a172db2ab2c1751c240daf3023e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General services-contract rule; marginal for construction but correct.",
+        "blind": true
+      },
+      "notes": "Matches art. 7.4.4 and its shipping-code exception. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-c1db1e2b-84e8-4547-9bf8-e01862392425",
+      "inputSha256": "feabb3a824b99b220f8e505aa6f5e2ac3a09d7ce1eedbc093db844930610b25c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4827de633bf5579a68ec23f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c179fab95651a0fc1fd64e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f1dff88775f336b58eaa5a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "feabb3a824b99b220f8e505aa6f5e2ac3a09d7ce1eedbc093db844930610b25c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to sales by or to a construction company, including sales qualified under art. 7.2.2.",
+        "blind": true
+      },
+      "notes": "Both paragraphs of art. 7.2.24 correctly rendered. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-c2893cd9-dc89-4fc6-9344-1278f41ee3bc",
+      "inputSha256": "56c10a46bca930ebd8d7c812b2b1dabf2d9c89371aa4d2b75cf7dc9e6d1b8fa1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-404ab805486f278249b6f02d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e0b1cbc6f6c2cbf470b0069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-635eba51d4c740418be4a517",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "56c10a46bca930ebd8d7c812b2b1dabf2d9c89371aa4d2b75cf7dc9e6d1b8fa1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to settlement agreements a construction company makes in disputes with clients or subcontractors.",
+        "blind": true
+      },
+      "notes": "Both derogations (5.93 and 5.97 second paragraph) and the 5.92 reservation correct. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-cc236136-87c2-4939-ae54-49b0db80ec77",
+      "inputSha256": "ea9cf51abd793a519214a4c21224e78afe5a2017a593e64d0587e8c9471420f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bf5e6c435c95b6909f8f205e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1e981b9a600b87fbeb7f532",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d73d1b2f6c1ef951f0ee4f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ea9cf51abd793a519214a4c21224e78afe5a2017a593e64d0587e8c9471420f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to leases of premises by a construction company; regional lease regimes flagged.",
+        "blind": true
+      },
+      "notes": "Art. 7.3.37 correctly rendered, mandatory for both parties. Verified against archived Act of 22 July 2026 (arts. 49, 50) and consolidated Book 7."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}
