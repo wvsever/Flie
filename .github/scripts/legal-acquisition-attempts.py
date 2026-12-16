@@ -12,6 +12,9 @@ for result in json.loads(report.read_text())["results"]:
     row = planned[result["id"]]
     key = row["backlogKey"]
     old = state.get(key, {})
+    if result["outcome"] == "PUBLISHER_DEFERRED":
+        # No request was made: do not increment attempts or advance backoff.
+        continue
     count = old.get("attempts", 0) + 1
     outcome = result["outcome"]
     status = result.get("httpStatus")
@@ -27,7 +30,7 @@ for result in json.loads(report.read_text())["results"]:
     failed = set(old.get("failedLocations", []))
     if permanent:
         failed.add(row["url"])
-    state[key] = {"attempts": count, "outcome": outcome, "retryable": retryable,
+    state[key] = {"lastAttemptDay": today.isoformat(), "attempts": count, "outcome": outcome, "retryable": retryable,
                   "permanent": permanent, "httpStatus": status,
                   "reason": result.get("reason"), "sha256": result.get("sha256"),
                   "nextAttempt": (today + dt.timedelta(days=delay)).isoformat() if not permanent else None,

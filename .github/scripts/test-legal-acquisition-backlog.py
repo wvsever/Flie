@@ -161,6 +161,33 @@ class BacklogTests(unittest.TestCase):
             self.assertEqual(b.archive_state(root,row,index,set()), "SOURCE_NOT_REVIEWED")
             self.assertEqual(b.archive_state(root,row,index,{("test",digest)}), "ARCHIVED_INDEXED_REVIEW_REFERENCED")
 
+    def test_federal_budget_preserves_capacity_for_other_publishers(self):
+        rows = [self.row("https://www.ejustice.just.fgov.be/eli/wet/2023/01/01/20230012%02d/moniteur" % i, "be-%d" % i) for i in range(10)]
+        rows += [self.row("https://publications.europa.eu/resource/celex/32024L%04d" % i, "eu-%d" % i) for i in range(10)]
+        previous = {str(i):{"url":rows[i]["url"], "lastAttemptDay":"2026-12-15",
+                            "outcome":"NOT_DOWNLOADED"} for i in range(4)}
+        findings = {row["id"]:{"p"} for row in rows[:10]}
+        report, batch = b.build(pathlib.Path("."), [], rows, {}, set(), findings, set(), previous, "2026-12-16", 20)
+        self.assertEqual(sum(r["id"].startswith("be-") for r in batch), 3)
+        self.assertEqual(sum(r["id"].startswith("eu-") for r in batch), 10)
+        self.assertEqual(sum(r["status"] == "PUBLISHER_BUDGET_DEFERRED" for r in report), 7)
+        self.assertEqual(b.federal_budget(previous, "2027-01-01"), 6)
+
+    def test_deferred_request_does_not_consume_attempt(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            previous = root / "previous.json"
+            batch = root / "batch.json"
+            report = root / "report.json"
+            output = root / "attempts.json"
+            original = {"k":{"attempts":2,"nextAttempt":"2026-12-16"}}
+            previous.write_text(json.dumps(original))
+            batch.write_text(json.dumps({"sources":[{"id":"test","backlogKey":"k","url":"https://example.org/a"}]}))
+            report.write_text(json.dumps({"results":[{"id":"test","outcome":"PUBLISHER_DEFERRED"}]}))
+            subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name("legal-acquisition-attempts.py")),
+                            str(previous),str(batch),str(report),str(output)],check=True)
+            self.assertEqual(json.loads(output.read_text()), original)
+
 
 if __name__ == "__main__":
     unittest.main()
