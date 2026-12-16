@@ -59,10 +59,26 @@ class PolicyReload(unittest.TestCase):
         with patch.dict(os.environ, {"QUEUE_RELOAD": "true"}), \
                 patch.object(q, "main_sha", return_value="a"), patch.object(q, "api", side_effect=api) as read:
             self.assertFalse(q.policy_changed(verified))
-            self.assertEqual(read.call_count, 4)
+            expected = {
+                ".github/scripts/merge-queue.py",
+                ".github/scripts/merge-queue-batch.py",
+                ".github/scripts/merge-queue-git.py",
+                ".github/scripts/ci-scope.py",
+                ".github/workflows/merge-queue.yml",
+            }
+            self.assertCountEqual(
+                [call.args[1] for call in read.call_args_list],
+                [f"/contents/{name}?ref=a" for name in expected],
+            )
             self.assertFalse(q.policy_changed(verified))
-            self.assertEqual(read.call_count, 4)
-            with patch.object(q, "main_sha", return_value="b"), patch.object(q, "api", return_value={"sha": "changed"}):
+            self.assertEqual(read.call_count, len(expected))
+
+            def changed_git_policy(method, path):
+                if path == "/contents/.github/scripts/merge-queue-git.py?ref=b":
+                    return {"sha": "changed"}
+                return api(method, path)
+
+            with patch.object(q, "main_sha", return_value="b"), patch.object(q, "api", side_effect=changed_git_policy):
                 self.assertTrue(q.policy_changed(verified))
 
 
