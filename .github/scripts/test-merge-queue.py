@@ -1014,6 +1014,31 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.live(poll), 0)
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app"), ("/pulls/2/merge", "app")])
 
+    @patch.object(q, "SPECULATIVE_SYNC", False)
+    def test_live_poll_reads_reserved_pr_only_after_waiting(self):
+        self.gh.add(1)
+        first = self.pending(1)
+        before_poll = []
+        def poll(elapsed):
+            reads = [c for c in self.gh.calls if c[0] == "GET" and c[1] == "/pulls/1"]
+            before_poll.append(len(reads))
+            if elapsed == 40:
+                first.update(status="completed", conclusion="success")
+        self.assertEqual(self.live(poll), 0)
+        self.assertEqual(len(before_poll), 2)
+        self.assertEqual(before_poll[1] - before_poll[0], 1)
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_api_family_uses_fixed_names_without_query_or_identifiers(self):
+        request = q.urllib.request.Request(
+            "https://api.github.com/repos/example/private/pulls/42?token=redacted", method="GET")
+        self.assertEqual(q.api_family(request), "GET:pr_detail")
+        request = q.urllib.request.Request(
+            "https://api.github.com/repos/example/private/actions/workflows/ci.yml/runs?head_sha=private")
+        self.assertEqual(q.api_family(request), "GET:workflow_runs")
+        request = q.urllib.request.Request("https://api.github.com/graphql", method="POST")
+        self.assertEqual(q.api_family(request), "POST:graphql")
+
     def test_live_red_ci_never_merges(self):
         self.gh.add(1)
         run = self.pending(1)
