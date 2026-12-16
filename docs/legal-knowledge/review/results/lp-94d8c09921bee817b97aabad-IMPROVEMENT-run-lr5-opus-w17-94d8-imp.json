@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-94d8c09921bee817b97aabad",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-94d8-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cdaf6891690dbf770c0ec8f67f8b2e3d97243a24",
+  "startedAt": "2026-12-16T15:30:30Z",
+  "completedAt": "2026-12-16T15:37:15Z",
+  "assigned": [
+    "lk-2d8eff9d-01e9-4013-a9d5-ee188afdd761",
+    "lk-31b5aa34-fcb2-4725-aeaf-83a075bafedd",
+    "lk-3554a94a-8df8-419b-a830-d207e5424113"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d8eff9d-01e9-4013-a9d5-ee188afdd761",
+      "inputSha256": "d87d76d1de16dc74416439700196b36c8848d55bf66efd86899a4d4c5de9871b",
+      "outputSha256": "c34ccfe7ab836b523e4d955c8d7a829f853cac0cd1ed8df497b7685c1924870c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The record joins two actors and two independently amendable rules: the transferor's (or mandatary's) submission of a reasoned exemption position, and OVAM's duty to decide within 60 days. As kind 'deadline' with actor 'Transferor ... and OVAM', the 60-day timing can be read as a transferor deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) the transferor/mandatary submission rule and (b) OVAM's 60-day decision deadline running from receipt, each with its own actor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in VLAREBO art. 143 (p-77998c50b6b7b940c7ccf92c): first paragraph binds the transferor/mandatary, second paragraph binds OVAM with the 60-day period. Split into lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a (transferor's reasoned position) and lk-d834a168-e8cb-4c59-ab7e-915d883c3dc0 (OVAM decides within 60 days), each with its own actor.",
+          "resolutionEvidence": ["p-77998c50b6b7b940c7ccf92c"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] The linked Soil Decree arts. 105 §3 and 110 §3 (versions in force from 20 July 2024) require, on pain of inadmissibility, that a reasoned request for exemption on the grounds in §1 2° and 3° is filed with OVAM before the transfer takes place. The record states no submission timing and empty timing for the transferor. VLAREBO art. 144 also makes the transfer possible only after OVAM has communicated its decision.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the transferor record a timing/condition citing Bodemdecreet art. 105 §3 / 110 §3 (before transfer, inadmissible otherwise, for §1 2° and 3° grounds) and link art. 144 VLAREBO.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Soil Decree art. 105, § 3 (version 1511877) and art. 110, § 3 (version 1510479), both in force since 20 July 2024 with no future version archived, require the reasoned request for grounds 2° and 3° to be filed before the transfer on pain of inadmissibility. lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a now states this timing from those passages, the § 2 predecessor derogation as exception and VLAREBO art. 144 (transfer once OVAM has communicated its decision; existing record lk-cb0eb8a2-1c80-42ff-b3c4-f18f7c35c55c) as condition. § 3 names only grounds 2° and 3°; no deadline for ground 1° is claimed.",
+          "resolutionEvidence": [
+            "p-57b7c3e74700a3ce3dc6c76c",
+            "p-ef0a1ff512405e9cbd4fc1c5",
+            "p-60b98cefc002b168be51130b",
+            "p-406a0ecbb067e42a2119058e",
+            "p-3b651ae05f059a743c466d68"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] For a deadline record the only timing given is OVAM's 60 days. The linked Bodemdecreet arts. 105 §3 and 110 §3 (versions in force from 2024-07-20) require, on pain of inadmissibility, that the reasoned request for exemption based on §1, 2° and 3° be filed with OVAM before the transfer has taken place, and VLAREBO art. 144 allows the transfer only after OVAM has communicated its decision. Omitting the transferor's own pre-transfer deadline makes the record misleading for the actor who must act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add timing: the transferor's reasoned position for elements 2° and 3° of art. 105 §1 / 110 §1 Bodemdecreet must reach OVAM before the transfer, on pain of inadmissibility (arts. 105 §3, 110 §3), cite those Bodemdecreet passages, and note art. 144 VLAREBO (transfer only after OVAM decision); state that the 60 days is OVAM's decision period.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same defect as a/f2; resolved in lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a (pre-transfer inadmissibility deadline for grounds 2° and 3° from arts. 105, § 3, and 110, § 3; VLAREBO art. 144 linked) and lk-d834a168-e8cb-4c59-ab7e-915d883c3dc0 (60 days stated as OVAM's decision period). Reviewer b proposed correcting in place and reviewer a a split; the text has two actors with separately amendable rules, so the split was chosen.",
+          "resolutionEvidence": [
+            "p-57b7c3e74700a3ce3dc6c76c",
+            "p-ef0a1ff512405e9cbd4fc1c5",
+            "p-3b651ae05f059a743c466d68",
+            "p-77998c50b6b7b940c7ccf92c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The timing text 'Within 60 days of receipt of reasoned position' does not name OVAM as the party bound by it, while the actor combines transferor and OVAM.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write 'OVAM notifies its decision within 60 days of receipt of the reasoned position'.",
+          "resolutionNote": "lk-d834a168-e8cb-4c59-ab7e-915d883c3dc0 names OVAM as actor and states that OVAM notifies its decision within sixty days after receipt of the reasoned position.",
+          "resolutionEvidence": ["p-77998c50b6b7b940c7ccf92c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef0a1ff512405e9cbd4fc1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60b98cefc002b168be51130b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-406a0ecbb067e42a2119058e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96ad39b76af3009d5e3c281",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Soil Decree arts. 12, 23, 104 and 109 (user's and owner's conditions, transfer duties) not restated",
+        "Soil Decree arts. 153-155 (appeal procedure) not restated"
+      ],
+      "successorIds": [
+        "lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a",
+        "lk-d834a168-e8cb-4c59-ab7e-915d883c3dc0"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a and lk-d834a168-e8cb-4c59-ab7e-915d883c3dc0. Twin records holding ground 1° (lk-3e3d3584-9640-4857-83b6-8f016afb774a, lk-788cd132-6f44-4478-8b49-37ef823d5212) and art. 144 (lk-cb0eb8a2-1c80-42ff-b3c4-f18f7c35c55c) are referred to, not duplicated. No other proposition's relationships point at the split original."
+    },
+    {
+      "propositionId": "lk-31b5aa34-fcb2-4725-aeaf-83a075bafedd",
+      "inputSha256": "9e17d81961264373b2848a01b0d1ce356717e73d6f2f7bbe6079f51617d40c17",
+      "outputSha256": "b58c6f7559cddbe62547e198a3e5138a8a1bc066490964dd4b8baa5803111313",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The record combines two actors with separate deadlines and consequences: the operator's 90-day forfeiture deadline (from receipt of the OVAM summons) to send a reasoned position under Soil Decree art. 122 §5, and OVAM's 60-day deadline to decide. These are independently amendable rules and should be separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) operator: send reasoned position by letter within 90 days of receiving the summons, on pain of forfeiture; (b) OVAM: decide within 60 days of receipt. Add the cumulative conditions of art. 122 §5 (did not cause; contamination predates operation) and the predecessor override as linked context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in VLAREBO art. 152/1 (version 1356528, current; not amended by the decree of 16 October 2026): first paragraph binds the operator (letter, 90 days from receipt of the summons, on pain of forfeiture), second paragraph binds OVAM (60 days). Split into lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7 and lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3. lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7 cites Soil Decree art. 122, § 5 (version 1319827 in force): the cumulative conditions, partial exemption, the predecessor derogation and the Government's power to set the deadline, and art. 122, § 4 as trigger. lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3 adds the appeal of art. 122, § 6. The archived future version 1429130 of art. 122 (commencement to be set by the Flemish Government, placeholder 3000-01-01) leaves § 6 empty; it is recorded as unknown and not in force.",
+          "resolutionEvidence": [
+            "p-a37bd0d900424041353bf417",
+            "p-13e51997d1c93dcd4f24d7c6",
+            "p-aeb9447882a808f53b660a05",
+            "p-fee08f0fb91634344777a0e5",
+            "p-7382fbf8f2d5181244c81c88"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 122 §5 Bodemdecreet (version in force; a 3000-01-01 placeholder future version stays unknown) sets the cumulative conditions (not caused by the operator; contamination predates operation) and the derogation where OVAM shows a legal predecessor caused it; §6 gives an appeal to the Flemish Government. These are not mentioned even by reference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation referring to the art. 122 §5 cumulative conditions and predecessor derogation and the §6 appeal, or link the records that hold them.",
+          "resolutionNote": "Resolved together with a/f1: lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7 states the cumulative conditions of art. 122, § 5, first paragraph, the partial exemption and the predecessor derogation (second paragraph) from the Soil Decree; lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3 states the § 6 appeal to the Flemish Government under arts. 153-155, with the future version's empty § 6 recorded as unknown.",
+          "resolutionEvidence": ["p-13e51997d1c93dcd4f24d7c6", "p-fee08f0fb91634344777a0e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13e51997d1c93dcd4f24d7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7382fbf8f2d5181244c81c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7777ff230913bc131f77e9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Soil Decree arts. 153-155 (appeal procedure, time limit and effect) not restated"
+      ],
+      "successorIds": [
+        "lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7",
+        "lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7 and lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3. No other active record holds Soil Decree art. 122, §§ 5-6. No other proposition's relationships point at the split original."
+    },
+    {
+      "propositionId": "lk-3554a94a-8df8-419b-a830-d207e5424113",
+      "inputSha256": "a88b7a1d8e3b764ff213f42ad6d6429f796836dba42a0a4d3466215144305211",
+      "outputSha256": "d0340c7006807c0a19d0df5946b70d4d27db23bf5d1473ea1bd501b5365e23e0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The second subparagraph of art. 181 §2 (study for filling pits commissioned by operator or owner forms part of the rubric 60 permit application) is a separate rule, not a condition of the first subparagraph. Presented as the only condition, it suggests the contamination safeguards apply only to pit filling, whereas they apply to every receiving-land study (required for use as soil under art. 161 §2, arts. 177-179).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep the content requirement of art. 181 §2 first subparagraph in this record with no pit-filling condition; move the rubric 60 permit-application rule to its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in VLAREBO art. 181, § 2 (version 1526758, in force since 2 June 2025, no future version; not amended by the decree of 16 October 2026): the second paragraph is a separate rule for pit filling under rubric 60. Split into lk-fe42950a-a033-4972-a2bf-87fee35d18c0 (general content requirement, no pit-filling condition; trigger from art. 161, § 4, second paragraph) and lk-7e455415-2102-4648-a6b3-0dc6c10c05fb (pit-filling study forms part of the rubric 60 permit application).",
+          "resolutionEvidence": ["p-e50149cf17823eb94175777e", "p-219013ce0d38d0a56b7e895d"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 178 puts the duty to have the study made on the owner, operator or user of the receiving land who ordered the use; art. 181 §1 requires it to be made under a soil remediation expert ('bodemsaneringsdeskundige') following a ministerial standard procedure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the art. 178 responsible party and the expert requirement.",
+          "resolutionNote": "lk-fe42950a-a033-4972-a2bf-87fee35d18c0 names the owner, operator or user of the receiving land who ordered the use (art. 178) and the soil remediation expert with the ministerial standard procedure (art. 181, § 1), with timing before use (art. 179) and the § 3 content list.",
+          "resolutionEvidence": [
+            "p-0cd6e0f9ce2f1ef2ee74479a",
+            "p-5b3997170ee9cfef5e708127",
+            "p-076afcae3964e32dd8156f0e",
+            "p-0dfbed23beb1fdb6b44613b8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 181 §1 requires the study to be drawn up and submitted under the direction of a soil remediation expert following the ministerial standard procedure; 'person preparing the study' is vague, and when the study is required follows from art. 161 §4 (use as soil above Annex V values).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the soil remediation expert (art. 181 §1) and refer to art. 161 §4 as the trigger.",
+          "resolutionNote": "lk-fe42950a-a033-4972-a2bf-87fee35d18c0 names the expert of art. 181, § 1, and takes the trigger from art. 161, § 4, second paragraph (technical report and receiving-land study for use under § 2). Art. 177 has two open archived versions (one without start date), so it is mentioned but not quoted.",
+          "resolutionEvidence": ["p-5b3997170ee9cfef5e708127", "p-219013ce0d38d0a56b7e895d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e50149cf17823eb94175777e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dfbed23beb1fdb6b44613b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd6e0f9ce2f1ef2ee74479a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-076afcae3964e32dd8156f0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9781992a08b361cbe2e1c2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec5af8153da5412d4e43dc7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial standard procedure for the receiving-land study (not archived)",
+        "Rubric 60 of the classification list and the environmental permit procedure (not read)"
+      ],
+      "successorIds": [
+        "lk-fe42950a-a033-4972-a2bf-87fee35d18c0",
+        "lk-7e455415-2102-4648-a6b3-0dc6c10c05fb"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-fe42950a-a033-4972-a2bf-87fee35d18c0 and lk-7e455415-2102-4648-a6b3-0dc6c10c05fb. No other proposition's relationships point at the split original."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8208 propositions; no warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 19 warnings, 0 cycles; none on these records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

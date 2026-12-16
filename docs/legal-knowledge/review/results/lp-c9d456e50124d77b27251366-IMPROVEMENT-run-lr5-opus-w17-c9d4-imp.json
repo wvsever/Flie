@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c9d456e50124d77b27251366",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-c9d4-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cdaf6891690dbf770c0ec8f67f8b2e3d97243a24",
+  "startedAt": "2026-12-16T15:30:28Z",
+  "completedAt": "2026-12-16T15:35:45Z",
+  "assigned": [
+    "lk-1dcff6a0-7e86-43fb-b748-7173bab92ebc",
+    "lk-26249996-b7de-404a-a71f-3aff632d0127"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1dcff6a0-7e86-43fb-b748-7173bab92ebc",
+      "inputSha256": "332e2d4e65e644f5455576f8b61d3b0222e326e130547c4ce165a41a6c331665",
+      "outputSha256": "562fdb49a076f46ce3a3f20863c01101080a91320694af890304ef1a8b9be7f8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 167 applies only within a zone for on-site use (art. 158, 13°) delimited under the ministerial code of good practice for one of the five purposes of art. 166; the record had no conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 166 (version 1356537) and art. 158, 13° (version 1494947). Added four conditions with evidence e2-e9: materials put back at the same place, zone delimited under the code, one of the five listed purposes, use per the use code; action limited to arts. 161 and 162; negative scenario (ordinary backfill outside those purposes) in a limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-31a7c23e2c6b78c388223247",
+            "p-2d72bfa64d923795dc21819e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Conditions empty; derogation only works inside a zone delimited per the ministerial code for the five art. 166 purposes, materials put back in the same place (art. 158, 13°). Reads as a general on-site reuse derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as a/f1; the limitation states that ordinary backfill on a building site outside these purposes stays under arts. 161-162.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e9",
+            "p-31a7c23e2c6b78c388223247",
+            "p-2d72bfa64d923795dc21819e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Derogation from arts. 161-162 only; art. 160 mixing ban and traceability rules are not displaced; code of good practice not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation added: art. 160 not derogated (lk-45aa47c3), art. 173, first paragraph, 3° exemption is a separate rule (lk-3b97731e), both codes not archived and unknown.",
+          "resolutionEvidence": ["e1", "p-66cf8286c6f6643e76f6267d", "p-48c01337e07fd6fc22e13b6d"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Art. 160 mixing ban still applies; art. 173, first paragraph, 3° exemption is a separate rule; codes of good practice not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same limitation as a/f2, linking the existing active records for arts. 160 and 173 instead of restating them.",
+          "resolutionEvidence": ["e1", "p-66cf8286c6f6643e76f6267d", "p-48c01337e07fd6fc22e13b6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-947aa2e237806c240ebe27e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a7c23e2c6b78c388223247",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial code of good practice for delimiting a zone for on-site use (VLAREBO art. 166; not archived)",
+        "Ministerial code of good practice for the use of soil materials within a zone for on-site use (VLAREBO art. 167; not archived)"
+      ],
+      "notes": "Arts. 158 (1494947, from 2024-09-01), 166 (1356537) and 167 (1356538, both from 2019-04-01) have no archived end or future version; the archived decree of 16 October 2026 amends VLAREBO arts. 62, 135, 137, 140, 155, 157/1-2, 211 and 212, not arts. 158, 166, 167 or 173. No split needed; review set to null."
+    },
+    {
+      "propositionId": "lk-26249996-b7de-404a-a71f-3aff632d0127",
+      "inputSha256": "b0f779396c58cbb81ae04c80ad135cbcabb803f173cdda256a60372bcce89937",
+      "outputSha256": "05ee811a516f6d63b7b15b2c6d50046079b435213f4d780239ccbc41427b8cb6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Footnote (1) limits the conversion to arsenic, cadmium, copper and zinc (types I-II) and copper and zinc (type III), each with its own variables (arsenic clay only, cadmium pH-KCl only); conditions empty, generic actor, scope only in an unevidenced limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Annex IV version 1356702, footnote (1). Added evidence e4-e10 from p-682a9e55e9049414fa092eea (scope sentence, arsenic and cadmium formulas, the 'formules mogen alleen' ranges); conditions now state the substances, destination types, solid part of the earth and per-formula variables; actor and title narrowed; unevidenced scope warning replaced.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-682a9e55e9049414fa092eea"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The same footnote caps the converted type I-III standard at the type IV standard.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation links the existing active record lk-06ce493b for the type IV cap and lk-99f63570 for the footnote (3) organic-material conversion.",
+          "resolutionEvidence": ["p-1c5868c4e981ff95882954dd"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The bounds apply only within footnote (1); scope sits in limitations without linked evidence; mention the type IV cap.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as a/f1 and a/f2.",
+          "resolutionEvidence": ["e4", "p-682a9e55e9049414fa092eea", "p-1c5868c4e981ff95882954dd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c5868c4e981ff95882954dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-682a9e55e9049414fa092eea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Reviewers differed on disposition (INCOMPLETE vs PASS with MINOR); the footnote text confirms the scope is a material condition, so it was moved into conditions. Annex IV 1356702 is the only archived version. No split; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w17/stage-imp/run-lr5-opus-w17-c9d4-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}
