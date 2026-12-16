@@ -554,12 +554,24 @@ def open_findings(snap):
     return out
 
 
+def final_review_work(ex, request, wanted, ledger):
+    now = ex.now()
+    current = ex.current_digests()
+    occupied = {m["id"] for c in ledger["claims"] for m in c["members"]
+                if (c["state"] in claims.ACTIVE and protocol._instant(c["expiresAt"]) > now)
+                or (c["state"] == "BLOCKED" and current.get(m["id"]) == m["digest"])}
+    try:
+        return queue.final_review_work(ex.snapshot(True), wanted, request["sessionId"], occupied)
+    except ValueError as error:
+        raise Refusal("FAILED", "FINAL_REVIEW_DISCOVERY_REFUSED", str(error)) from None
+
+
 def op_packages_find(ex, request, given):
     p = params(given, optional={"queueRequestId": REQUEST_REF, "propositionIds": PROP_IDS_50,
                                 "registerIds": REGISTER_IDS, "priorities": id_list(re.compile(r"P[0-3]|UNKNOWN"),
                                                                                   "priorities", high=5),
                                 "researchBatch": pattern(BATCH, "a research batch such as p1-002"),
-                                "withOpenFindings": boolean, "limit": integer(1, 200)})
+                                "withOpenFindings": boolean, "pendingFinalReview": boolean, "limit": integer(1, 200)})
     snap = ex.snapshot(True)
     records = snap["records"]
     wanted = set(records)
@@ -574,6 +586,17 @@ def op_packages_find(ex, request, given):
     findings = open_findings(snap)
     if p.get("withOpenFindings"):
         wanted &= set(findings)
+    if p.get("pendingFinalReview"):
+        if "queueRequestId" in p:
+            raise invalid("pendingFinalReview discovers current work; omit queueRequestId")
+        data = final_review_work(ex, request, wanted, ex.ledger(request).load())
+        limit = p.get("limit", 50)
+        packages = data["packages"]
+        return ({"matchedPropositions": len(data["items"]), "packages": packages[:limit],
+                "packagesTruncated": len(packages) > limit, "items": data["items"][:limit],
+                "itemsTruncated": len(data["items"]) > limit,
+                "hint": "use claims.claim with REVIEWER and this response as queueRequestId; discovery is not approval"},
+               {"queue.json": dumps(data)})
     if "queueRequestId" in p:
         data = ex.stored_json(p["queueRequestId"], "queue.json")
         if data is None:
@@ -627,6 +650,13 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if package.get("scope", "").startswith("final-review:"):
+        if p["role"] != "REVIEWER":
+            raise invalid("final review packages require an independent REVIEWER claim")
+        work = final_review_work(ex, request, {m["id"] for m in package["members"]}, led.load())
+        if not any(k["packageId"] == package["packageId"] for k in work["packages"]):
+            raise Refusal("CONFLICT", "FINAL_REVIEW_CHANGED", "rediscover independent final review work",
+                          {"items": work["items"]})
     if package.get("scope", "").startswith("source-recheck:"):
         if p["role"] != "REVIEWER":
             raise invalid("source recheck packages require an independent REVIEWER claim")
