@@ -59,6 +59,33 @@ class SharedLedgerTest(unittest.TestCase):
     def ledger(self, clone, remote="origin"):
         return claims.Ledger(None, self.clock, backend=claims.GitBackend(clone, remote, BRANCH))
 
+    def test_retry_attempt_projection_preserves_history_and_independent_sessions(self):
+        self.a.claim(self.p1, "reviewer-a", "REVIEWER", 60)
+        self.clock.advance(61)
+        self.a.claim(self.p1, "reviewer-a", "REVIEWER", 60)
+        self.b.claim(self.p1, "reviewer-b", "REVIEWER", 60)
+        before = self.a.load()
+        summary = self.a.summary()
+        projection = summary["attemptProjection"]
+        self.assertEqual(summary["states"]["QUEUED"], 1)
+        self.assertEqual(projection["totalAttempts"], 3)
+        self.assertEqual(projection["distinctSessionPackageRoleDigestBindings"], 2)
+        self.assertEqual(projection["latestAttemptStates"]["QUEUED"], 0)
+        self.assertEqual(projection["latestAttemptStates"]["CLAIMED"], 2)
+        self.assertEqual(projection["earlierAttemptStates"]["QUEUED"], 1)
+        self.assertEqual(self.a.load(), before)
+
+    def test_attempt_projection_separates_changed_member_digests(self):
+        self.a.claim(self.p1, "reviewer-a", "REVIEWER", 60)
+        self.clock.advance(61)
+        revised = package(1, [1, 2])
+        revised["members"][0]["digest"] = "changed"
+        self.a.claim(revised, "reviewer-a", "REVIEWER", 60)
+        projection = self.a.summary()["attemptProjection"]
+        self.assertEqual(projection["distinctSessionPackageRoleDigestBindings"], 2)
+        self.assertEqual(projection["latestAttemptStates"]["QUEUED"], 1)
+        self.assertEqual(projection["earlierAttemptStates"]["QUEUED"], 0)
+
     def test_absent_branch_is_an_empty_ledger_and_first_claim_creates_it(self):
         self.assertEqual(self.a.load()["revision"], 0)
         self.assertEqual(self.a.claim(self.p1, "improver-1", "IMPROVER", 600), 1)
