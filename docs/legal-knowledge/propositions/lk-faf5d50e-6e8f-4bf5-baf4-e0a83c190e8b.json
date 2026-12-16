@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-faf5d50e-6e8f-4bf5-baf4-e0a83c190e8b",
   "kind": "obligation",
   "title": "Codex on well-being at work arts. VII.1-42 to VII.1-44: workers whose activities carry a health risk from biological agents get prior, periodic and, where relevant, return-to-work health assessments; before exposure to group 2, 3 or 4 agents each worker has a prior assessment with occupational history; periodic surveillance follows annex I.4-5 with targeted tests where relevant (blood or serum, microbiological tests, skin test), and a positive tuberculin test or conversion requires a yearly chest X-ray for five years; the physician then sets individual measures, possibly removal from exposure",
@@ -147,7 +147,8 @@
     "Research package rq-30aa1fb2b6778c3cda35e4dccadc0ea8 (wellbeing-at-work-code-2017). Assigned passages p-8710d00027eb07645c71d973, p-b740a80c2f1726a78a3e9612, p-f28dd0e0e048183ff003cb7e.",
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "Annex I.4-5 frequencies are covered by existing proposition lk-000ce0a7. Medical data stay with the prevention service.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w13-6765-imp): split into lk-6e4291a3-e154-4dd6-a2f9-e75051e51b28 (employer duty and prior assessment, VII.1-42 and VII.1-43), lk-efa9ee88-ac89-4771-b17d-4f1bdea04081 (periodic surveillance and targeted tests), lk-8af6b03f-9360-4bf8-bf3e-7304d21d1836 (yearly chest X-ray for five years after tuberculin conversion or a positive test) and lk-3ddd556f-e290-4e35-9230-d2db457416bf (occupational physician's measures, possibly removal from exposure). Each successor states the title VII.1 scope (VII.1-1), the unintended-exposure rule of VII.1-18 and the group 1 rule of VII.1-17, which this record omitted. Do not rely on this original."
   ],
   "secondOpinions": [
     {
@@ -157,14 +158,15 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "53e5147a14076b137c4d1d74e0b54fe9851920d492aa7ce96b2087f4dbc44bf4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. VII.1-42 to VII.1-44 of the Codex were read with the title's scope (art. VII.1-1); the assessments and targeted tests are quoted and removal from exposure is kept as a possibility; it applies where the risk analysis shows a biological risk, such as sewer work."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the employer's surveillance and prior-assessment duty (arts. VII.1-42, VII.1-43), periodic surveillance with targeted tests (art. VII.1-44), the separately triggered yearly chest X-ray after tuberculin conversion, and the occupational physician's pronouncement of measures (a different actor stated as a condition); two blind Opus initial reviews (run-lr5-opus-w13-6765-a and -b, 16 December 2026) required a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-6e4291a3-e154-4dd6-a2f9-e75051e51b28",
+      "lk-efa9ee88-ac89-4771-b17d-4f1bdea04081",
+      "lk-8af6b03f-9360-4bf8-bf3e-7304d21d1836",
+      "lk-3ddd556f-e290-4e35-9230-d2db457416bf"
+    ]
   }
 }

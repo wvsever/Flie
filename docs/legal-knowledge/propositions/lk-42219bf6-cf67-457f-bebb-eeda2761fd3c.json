@@ -35,24 +35,75 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De werkgever neemt de nodige maatregelen om de werknemers die worden blootgesteld aan musculoskeletale risico"
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-1c91bbd6631bd448a4cfb83a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "activiteit met welbepaald risico : elke activiteit of werkpost waarvoor uit de resultaten van de risicoanalyse het bestaan blijkt van :"
+    },
+    {
+      "id": "e5",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-1c91bbd6631bd448a4cfb83a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een verband tussen de blootstelling aan een belasting van ergonomische aard of die verbonden is aan de zwaarte van het werk of aan monotoon en tempogebonden werk en een identificeerbaar risico op een fysieke of mentale werkbelasting voor de werknemer;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-89e860f50072edaff5d037cc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij KB 2024-03-19/08, art. 6, 027; Inwerkingtreding : 25-05-2024>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-836a02cbd6f57e985bee5f73",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Daartoe voert de werkgever een risicoanalyse uit van de musculoskeletale risico's op het werk overeenkomstig artikel I.2-6"
     }
   ],
   "actor": {
-    "text": "The employer of workers exposed to musculoskeletal risks.",
-    "evidenceIds": ["e3"]
+    "text": "The employer of workers exposed to musculoskeletal risks at work as referred to in art. I.4-1, § 2, 3°, b) (an activity with a well-defined risk), not every worker who handles loads.",
+    "evidenceIds": ["e3", "e4", "e5"]
   },
   "action": {
     "text": "Place them under appropriate health surveillance under book I title 4.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Only where the results of the risk analysis show, for the activity or workstation, a link between exposure to an ergonomic load, a load linked to heavy work or monotonous and pace-bound work and an identifiable risk of physical or mental workload for the worker (art. I.4-1, § 2, 3°, b): activity with a well-defined risk); for musculoskeletal risks the employer makes that risk analysis under art. VIII.1-1, § 2.",
+      "evidenceIds": ["e4", "e5", "e7"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Inserted by the royal decree of 19 March 2024, in force 25 May 2024.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Research package rq-48642e6b823a86991b5dd6da7ca7661a (wellbeing-at-work-code-2017). Assigned passages p-89e860f50072edaff5d037cc.",
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
-    "Inserted by the royal decree of 19 March 2024 (in force 25 May 2024). Art. I.4-1 was not read for this proposition.",
+    "Negative scenario: a worker who handles loads or works in awkward postures, but for whose activity or workstation the risk analysis shows no such link and no identifiable risk, is not subject to this surveillance duty; book I title 4 may still apply on another ground (for example a safety function).",
+    "LR5 improvement 2026-12-16: a blind Opus review (run-lr5-opus-w13-874f-a, 16 December 2026; review b passed the record) found that the trigger was stated more broadly than the operative reference to art. I.4-1, § 2, 3°, b). The archived art. I.4-1 is now read and quoted; the condition and actor are narrowed to an activity with a well-defined risk shown by the risk analysis, with a negative scenario. The earlier note that art. I.4-1 was not read is removed.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -63,14 +114,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "36b49272408bda886b297ba6f63bb71ffce12b8a2de48be6493c0c554c416474",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. VIII.1-6 of the Codex was read with art. I.4-1 and says what is claimed. It applies to a company running Flie as an employer whose workers are exposed to musculoskeletal risks, as is common in construction."
-  }
+  "review": null
 }
