@@ -846,6 +846,22 @@ def op_source_context(ex, request, given):
         {"source-context.md": out.encode()}
 
 
+def op_source_dependencies(ex, request, given):
+    from . import source_dependencies
+    p = params(given, required={"sourceIds": id_list(SOURCE_ID, "source IDs", high=10)},
+               optional={"propositionIds": PROP_IDS})
+    snap = ex.snapshot(False)
+    for sid in p["sourceIds"]:
+        if sid not in snap["sources"]:
+            raise Refusal("NOT_FOUND", "SOURCE_NOT_FOUND", sid)
+    for pid in p.get("propositionIds", []):
+        if pid not in snap["records"]:
+            raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", pid)
+    report = source_dependencies.discover(ex.root, p["sourceIds"], p.get("propositionIds"))
+    return {"file": "dependencies.json", "edges": len(report["edges"]),
+            "diagnostics": len(report["diagnostics"])}, {"dependencies.json": dumps(report)}
+
+
 def op_source_search(ex, request, given):
     p = params(given, required={"query": text(200)},
                optional={"sourceId": pattern(SOURCE_ID, "a registered source ID"), "limit": integer(1, 50)})
@@ -1886,6 +1902,7 @@ OPERATIONS = {
     "bundle.review": (op_bundle_review, "blind review bundle (or findings-only improver bundle)"),
     "source.passages": (op_source_passages, "original passages by ID"),
     "source.context": (op_source_context, "surrounding provisions, definitions, amendments and cross-references"),
+    "source.dependencies": (op_source_dependencies, "discover candidate legal source dependencies"),
     "source.search": (op_source_search, "search the archived legal sources"),
     "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
     "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
