@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-94f5a56cbedecc9bd46ee9a8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-b4401-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bf3be3d1c8d703a8e4f0375e709e8cac8a090d7c",
+  "startedAt": "2026-12-16T06:35:47Z",
+  "completedAt": "2026-12-16T06:41:24Z",
+  "assigned": ["lk-2febcd81-8b85-434e-ac91-e10d81d6abee"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned record or its two successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w11/stage-fix/run-lr5-opus-w11-b4401-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "items": [
+    {
+      "propositionId": "lk-2febcd81-8b85-434e-ac91-e10d81d6abee",
+      "inputSha256": "21b1fc475c56123acc996bd0614c93fdfa533ffec19bf88122869ec6c4614d45",
+      "outputSha256": "2291a05e632cc716c0a2fc0f9d597fe57997a762b4d8570b41d55ce4bebb7b1f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] The record bundles two independent norms of art. 78 with different actors and deontic types: the operator's general permission to rely on other entities' economic, financial, technical and professional capacity (first paragraph), and the contracting authority's power to require joint and several liability where reliance concerns the economic and financial criteria, with the written-acceptance condition and the saving clause (second paragraph). The actor field names both the operator and the authority, and kind 'obligation' fits neither permission.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) a permission record for art. 78, first paragraph (actor: operator; may rely on other entities' capacity under art. 71, first paragraph, 2° and 3°, for a specific contract), and (b) a record for art. 78, second paragraph (actor: contracting authority; may require joint and several liability when the operator relies on others for the economic and financial criteria, unless excluded in the contract documents; effective only on the entity's written acceptance, without which the operator cannot rely on that entity; other statutory joint-liability schemes unaffected), with kind set accordingly and the art. 92 exclusion in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 78, first and second paragraphs, of the Act (p-fdbf943c15acaf6f12a06d14): the first paragraph grants the operator a permission, the second gives the contracting authority a power with its written-acceptance condition and saving clause. Split into lk-788f0a52-ed32-4c10-aaeb-e95110ebb23f (operator's reliance, actor operator, with the binding conditions of royal decree of 18 April 2017, art. 73 §§ 1 and 2: proof of resources by commitment, performance by the entity for qualifications and experience, verification and mandatory or optional replacement with non-selection, statement of part and entities in tender and, for two-stage procedures, request to participate, combinations; decree art. 4 §§ 1 and 3 scope and Act art. 92; commencement arts. 131 and 133) and lk-5bfbcc7b-880c-46b2-80df-ea8e0e95e7e9 (authority's joint-liability power, actor contracting authority, with the contract-document exclusion, written acceptance, the consequence of no acceptance, the saving clause for other joint-liability schemes and art. 92). The schema has no permission kind; both keep 'obligation' with a limitation saying the action is a 'may' rule.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "p-fdbf943c15acaf6f12a06d14",
+            "p-1e2472f6449727724a0f92d9",
+            "p-75eaaf94e46e3ca9e5eb684e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fdbf943c15acaf6f12a06d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e2472f6449727724a0f92d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda56fc67e1bde69dc46bd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50dd27c2643579a17c7af648",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Acts of 22 December 2023 and 8 February 2023 (amending art. 92): not read, per Justel markers only",
+        "Royal decree of 18 April 2017, arts. 67, 68 and 70: read only to identify the criteria named in art. 73",
+        "Commission Implementing Regulation (EU) 2016/7 (ESPD model): not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-788f0a52-ed32-4c10-aaeb-e95110ebb23f (art. 78, first paragraph, operator's reliance, with royal decree of 18 April 2017, art. 73) and lk-5bfbcc7b-880c-46b2-80df-ea8e0e95e7e9 (art. 78, second paragraph, authority's joint-liability power); lifecycle SPLIT, original text kept with a dated limitation; formal review null. Successor digests: lk-788f0a52-ed32-4c10-aaeb-e95110ebb23f ef144459648faf134cc5ef1795811a47cea5fff11333400d6cbde55fe0e46c8b; lk-5bfbcc7b-880c-46b2-80df-ea8e0e95e7e9 285953acd6ea99d450046ec6e4167db3f8edf4da94d63425e4f7305872870578. Reviewer fa returned PASS without findings. No unassigned record has a typed relationship to the original. Twin lk-aec55c85-e94f-49c9-ab30-ea67ee1bae94 (art. 150) belongs to another session; overlapping unassigned records lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a and lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e were not edited.",
+      "successorIds": [
+        "lk-788f0a52-ed32-4c10-aaeb-e95110ebb23f",
+        "lk-5bfbcc7b-880c-46b2-80df-ea8e0e95e7e9"
+      ]
+    }
+  ]
+}

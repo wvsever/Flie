@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a2b2d4083bdac9df3c94193a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-fin2-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66c2ff05c7bd8704c6aee7da24b7622de3755b06",
+  "startedAt": "2026-12-16T07:44:21Z",
+  "completedAt": "2026-12-16T07:47:19Z",
+  "assigned": [
+    "lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0",
+    "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+    "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+    "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+    "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+    "lk-6bccbf7d-2890-4358-8016-26daeeaeece4",
+    "lk-8da22f7f-5e43-4426-a45b-52d3aca305da",
+    "lk-a343c522-34d6-4ae6-a107-9a68e72084b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0",
+      "inputSha256": "a0a3b1ce74b4b16683a374ff15df520436f95cb32d9e386f5eb11810de328503",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e17", "e19"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "One record joins three offences of Walloon art. 12 with different penalties (§1 illegal stay, §2 residence-check duties, limited to third-country nationals, with 'afschrift of de gegevens', and §3 permit/card offences). Acceptable as a penalty schedule but the §2 limitation to third-country nationals and the copy-or-data alternative are not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e6"],
+          "proposedCorrection": "State that §2 concerns third-country nationals and the copy or the data of the permit, or split §§1-2 and §3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4241f98c545c711df590188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66ac7d49da23267eabb7c862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 28 February 2019 (chapter 9, administrative fines; possible Walloon exceptions to Book I)"
+      ],
+      "attestation": {
+        "propositionSha256": "a0a3b1ce74b4b16683a374ff15df520436f95cb32d9e386f5eb11810de328503",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer in the Walloon Region employing foreign nationals is within Walloon art. 12.",
+        "blind": true
+      },
+      "notes": "Statutory text and art. 78 reading verified; the post-1 September 2026 surcharge of the amended Act of 5 March 1952 is missing."
+    },
+    {
+      "propositionId": "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+      "inputSha256": "f226046d52e48cff18f0eea048eb6f82d4255f3939abf797bdb5d197062e6bda",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e14"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (known only through the Justel consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "f226046d52e48cff18f0eea048eb6f82d4255f3939abf797bdb5d197062e6bda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is the contractor of private principals in Flanders and may be asked about this regime.",
+        "blind": true
+      },
+      "notes": "§3 and §1 last paragraph match the TOEKOMSTIG RECHT consolidation; only the post-2026 surcharge is missing.",
+      "dependencyDigests": {
+        "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc"
+      }
+    },
+    {
+      "propositionId": "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+      "inputSha256": "4b3f903274a7bf0452598c057f6ada7b60a6503b94260fc4d6006024a5f33812",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title bundles art. 1bis, art. 2 half payment, art. 4 release and the posted-worker guidance reading; the content is correctly bounded but the title is long enough to read as several rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e17", "e21"],
+          "proposedCorrection": "Shorten the title to the art. 1bis entitlement and leave arts. 2-4 and the posting reading to the body."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c628d2f28c09adff6fb20e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef5d5705207b3c51cbb08ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4af0e179f7cfc5ed5c35569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c5be75bc9e4e7e002a5a28d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Fund for Security of Existence conditions for the bad-weather complement",
+        "Later amendments of the royal decree of 16 December 1981 after 23 June 1999"
+      ],
+      "attestation": {
+        "propositionSha256": "4b3f903274a7bf0452598c057f6ada7b60a6503b94260fc4d6006024a5f33812",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to manual workers of PC 124 undertakings with a listed normal activity, i.e. construction employers.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 1bis, 2, 3, 4 checked against the archived decree; guidance correctly labelled; posting classification left unknown."
+    },
+    {
+      "propositionId": "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+      "inputSha256": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e27", "e28", "e30"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09067feb4c0bcbacd3f64e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (known only through the Justel consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors and principals in Flanders whose direct (sub)contractor is in a risk activity are within art. 12/4, §1.",
+        "blind": true
+      },
+      "notes": "Conditions, prior-knowledge rule, private-principal exclusion and risk-activity scope match the binding texts; only the post-2026 surcharge is missing."
+    },
+    {
+      "propositionId": "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+      "inputSha256": "be42130d2d765ffbbab2f423b8cbc420eb5691d30f282d16d0cba04d8c804f67",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e12"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "be42130d2d765ffbbab2f423b8cbc420eb5691d30f282d16d0cba04d8c804f67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any person, including a construction company recruiting foreign workers through agents, in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 12/3 §1 1°-4° and art. 14 recidivism verified; only the post-2026 surcharge is missing."
+    },
+    {
+      "propositionId": "lk-6bccbf7d-2890-4358-8016-26daeeaeece4",
+      "inputSha256": "2a93ba15e62c9ee8b1983dd674c0e965944444b827906cd13fb5147a395eb800",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "CURRENCY: from 1 September 2026 art. 1 of the Act of 5 March 1952 on criminal surcharges, as amended by art. 2 of the Act of 16 March 2026 (in force on the day Book I enters into force, art. 64; Justel note: 1 September 2026; criminal-surcharges-act-1952-03-05 p-ffcd467d4bd7204ab2e43494, social-criminal-law-amendment-act-2026-03-16 p-c5d5cfd0758a573963a998bf), increases the criminal fines pronounced under the Criminal Code and special laws and regulations by 2.5 opdecimes (x1.25) and adds that art. 78, § 1, second paragraph applies to special laws that set no penalty level. The bill's explanatory memorandum (DOC 56 1373/001) gives the combined coefficient 8 x 1.25 = 10. The record presents the x8 amounts (EUR 4,800 to 48,000 / 800 to 8,000) as the criminal fine for facts from 1 September 2026 and says surcharges apply only to earlier facts; this omits the surcharge in force for later facts and contradicts the amended 1952 Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e16"],
+          "proposedCorrection": "Cite art. 1 of the Act of 5 March 1952 as amended by the Act of 16 March 2026 (in force 1 September 2026): state that for facts from 1 September 2026 the x8 fine amounts are further increased by 2.5 opdecimes (x1.25; e.g. EUR 600-6,000 becomes 4,800-48,000 before and 6,000-60,000 after the surcharge, per person concerned), and remove the statement that surcharges apply only to facts before 1 September 2026; keep the earlier-facts surcharge rule.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (known only through the Justel consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "2a93ba15e62c9ee8b1983dd674c0e965944444b827906cd13fb5147a395eb800",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Main and intermediate contractors in Flemish construction subcontracting chains are within art. 12/4, §2.",
+        "blind": true
+      },
+      "notes": "§2 wording and timing verified; only the post-2026 surcharge is missing."
+    },
+    {
+      "propositionId": "lk-8da22f7f-5e43-4426-a45b-52d3aca305da",
+      "inputSha256": "121c62b17193ea8a1fa9b2fb9a75a54a1931603aa6b283c24a420af0a0766f96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regional implementing rules on contractor recognition (Flemish, Walloon, Brussels)",
+        "Amendments of the royal decree of 26 September 1991 after 26 April 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "121c62b17193ea8a1fa9b2fb9a75a54a1931603aa6b283c24a420af0a0766f96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor holding provisional recognition for public works may renew it.",
+        "blind": true
+      },
+      "notes": "RD art. 14 §6 second paragraph matches; regional authority correctly left unknown."
+    },
+    {
+      "propositionId": "lk-a343c522-34d6-4ae6-a107-9a68e72084b9",
+      "inputSha256": "a0ba5cc8b40af70a883530bbd8afdfc4ffc1c9501f4bbbd2db58a08b5975ca4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regional implementing rules on contractor recognition (Flemish, Walloon, Brussels)",
+        "Amendments of the royal decree of 26 September 1991 after 26 April 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "a0ba5cc8b40af70a883530bbd8afdfc4ffc1c9501f4bbbd2db58a08b5975ca4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor holding provisional recognition for public works may renew it.",
+        "blind": true
+      },
+      "notes": "RD art. 14 §6 first and third paragraphs match; regional authority correctly left unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.9,
+      "detail": "run once by the orchestrator at 66c2ff05c7bd8704c6aee7da24b7622de3755b06 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 66c2ff05c7bd8704c6aee7da24b7622de3755b06 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

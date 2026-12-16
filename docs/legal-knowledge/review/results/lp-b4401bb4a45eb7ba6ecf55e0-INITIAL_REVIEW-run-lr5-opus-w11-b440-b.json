@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b4401bb4a45eb7ba6ecf55e0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-b440-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f538009c4e301947002cd5370e73286a9f33bfd7",
+  "startedAt": "2026-12-16T06:02:01Z",
+  "completedAt": "2026-12-16T06:04:43Z",
+  "assigned": [
+    "lk-0faa9958-ab8f-4b8a-87b9-e38424403c71",
+    "lk-22ee3c05-a395-4cff-b881-735c7c51d416",
+    "lk-2af511a5-e3dc-45ce-8dbb-9287b3f00319",
+    "lk-4e4f2021-b636-4185-85aa-66294586b02f",
+    "lk-5e70cf8a-9726-48f0-932a-58a519136e87",
+    "lk-945dc821-e21e-4d9e-a57f-d6aaa5e154d3",
+    "lk-c519893b-b944-4256-9149-e4e7bdd47a1c",
+    "lk-cb021da8-9626-4c37-bd24-00a2e51e8e4c",
+    "lk-e7c3362b-ee90-41d7-8cca-b728ee97d106",
+    "lk-f3149e24-c99e-44a9-b77e-5fec74f373c2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0faa9958-ab8f-4b8a-87b9-e38424403c71",
+      "inputSha256": "13e54d0b117a35d71e59ae80f2ce7083d7183bdc780495271b75068169129d25",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles at least four independently operable rules with different actors and triggers: the authority's duty to state the required recognition in the notice (art. 70 § 1, first paragraph); the candidate's or tenderer's statement of recognition, foreign certificate or reliance on art. 3, first paragraph, 2° of the 1991 Act with the authority's duty to inform the Recognition Commission (§ 1, second paragraph); the authority's option to select on recognition alone in open and simplified negotiated procedures (§ 1, third paragraph); and the ESPD regime for recognised, foreign-certified and unrecognised contractors including the below-threshold derogation (§§ 2-4).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into separate records: (1) authority states required recognition in notice or contract documents; (2) tender or request states recognition, foreign certificate with equivalence evidence, or reliance on art. 3, first paragraph, 2° (authority informs the Commission); (3) authority may select on recognition alone in open/simplified negotiated procedures; (4) ESPD treatment of recognised, EU-certified (§ 4, currently omitted) and unrecognised contractors with the below-threshold and listed negotiated-procedure derogation. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c732c5df78ff370e2f7c0f92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a6f7741d143511f5869b2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-741d35fe74d349fe645de397",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "13e54d0b117a35d71e59ae80f2ce7083d7183bdc780495271b75068169129d25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tendering for public works contracts that require contractor recognition are directly addressed by art. 70 of the royal decree of 18 April 2017.",
+        "blind": true
+      },
+      "notes": "Wording of art. 70 §§ 1-3 checked against the archived consolidated decree (no amending footnote on art. 70); content is correct but combines several independent rules with different actors."
+    },
+    {
+      "propositionId": "lk-22ee3c05-a395-4cff-b881-735c7c51d416",
+      "inputSha256": "4d37c35df8c4ec2c42ef6f6fc5643ef69f8e2ad40543178e64c0a9cde0e0dd73",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines the European threshold amounts of art. 11 (amended every two years by ministerial decree) with the estimation method and anti-splitting prohibition of art. 7 (stable royal-decree text, actor the contracting authority). These are independently amendable rules: the threshold amounts will change on the next EU revision while the estimation rules will not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7", "e14"],
+          "proposedCorrection": "Split into (1) the art. 11 European threshold amounts with their effective date and ministerial adjustment, and (2) the art. 7 estimation rules (elements counted, works including authority-supplied supplies and services, validity moment, no splitting or method choice to avoid publication rules). Link (2) to (1).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The action states that comparing the estimated value with the European threshold decides whether European publication applies, but art. 12 of the same decree (neighbouring passage p-e5ff6f4b4a29974ea3f5b215) lets the authority derogate from European publication for lots below EUR 1,000,000 (works) or EUR 80,000 (supplies and services) as long as their aggregate does not exceed 20 % of the total value of all lots; Belgian publication then applies to those lots. This derogation directly changes the consequence for lotted works contracts, which are common in construction. Art. 7 § 2 (operational units) is also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add an exception citing art. 12: for contracts at or above the threshold divided into lots, the authority may apply Belgian instead of European publication to lots below EUR 1,000,000 for works (EUR 80,000 for supplies and services) whose aggregate value does not exceed 20 % of all lots.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ea71b761d51c1e370a3d0d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-120d471b3cebf79da3a0886b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5ff6f4b4a29974ea3f5b215",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3857f7caf5a101e8add3b0a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64b290fc0c62084df8fa8a67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efbe7697bb3e4e026bddb59b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3b8c2acc112715b69d320d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3872d580ca33f148430de1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission Delegated Regulation setting the 2026-2027 EU procurement thresholds (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4d37c35df8c4ec2c42ef6f6fc5643ef69f8e2ad40543178e64c0a9cde0e0dd73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The European works threshold and estimation rules decide which publication and selection rules apply to public works tenders in which Belgian construction companies take part.",
+        "blind": true
+      },
+      "notes": "Amounts in art. 11 (MB 2026-01-05, in force 1 January 2026) and art. 7 §§ 1, 3, 4, 7 checked against the archived consolidated text; values are correct."
+    },
+    {
+      "propositionId": "lk-2af511a5-e3dc-45ce-8dbb-9287b3f00319",
+      "inputSha256": "6280e77e610192123af44b5a2a27ba15ca3a0712dcc86509c742d04f01f5ca6a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record merges independently operable rules with different actors and triggers: the tenderer's duty to submit the ESPD at or above the European threshold (art. 38 § 1, § 3); the prohibition on the authority to ask for the ESPD below the threshold (art. 39 § 1, fourth paragraph); the implicit sworn statement and its limitation to documents freely available in the art. 73 § 4 databases with the duty to submit other evidence before the deadline (art. 39 § 1, first and third paragraphs); the corrective-measures description (art. 39 § 1, second paragraph); and the selection-evidence deadline (art. 39 § 2). Art. 39 was amended separately in 2018.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e8", "e9"],
+          "proposedCorrection": "Split into: (1) ESPD submission at or above the threshold with the listed negotiated-procedure exceptions; (2) below the threshold the authority may not ask for the ESPD; (3) implicit sworn statement on exclusion grounds, limited to freely consultable databases unless the documents provide otherwise, other exclusion evidence before the deadline; (4) written description of corrective measures; (5) selection-criteria documents before the deadline in the implicit-statement contracts (subject to art. 93, second paragraph).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d960735d9bbfe41437723566",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b7ca74810ac7c63ea25148e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8275e343a24204ee65edf0b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8751efddf98a2ae60a79ee7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6280e77e610192123af44b5a2a27ba15ca3a0712dcc86509c742d04f01f5ca6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies bidding for classic-sector public contracts submit the ESPD or rely on the implicit sworn statement depending on the estimated value.",
+        "blind": true
+      },
+      "notes": "Arts. 38 and 39 (as amended by the royal decree of 15 April 2018) checked; art. 4 § 3 and Act art. 92 (EUR 30,000 limited value) confirmed. Content correct; the record combines distinct rules."
+    },
+    {
+      "propositionId": "lk-4e4f2021-b636-4185-85aa-66294586b02f",
+      "inputSha256": "0586857602a096ba74e98ad6a6dd5513667fe742a6e333c794b10ffae7d6233d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 81 (duty to report errors or omissions immediately and at the latest ten days before the tender deadline) and art. 82 (forfeiture, after the possibly extended deadline, of reliance on errors in the authority's bill of quantities or inventory and on formal defects, errors or omissions in one's own tender) are separate articles with different triggers and consequences; art. 82 was amended separately in 2018 and the forfeiture applies whether or not anything was reported.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6", "e7"],
+          "proposedCorrection": "Split the art. 82 forfeiture into its own record (deadline with the 2018 wording 'limietdatum en limietuur'), and keep this record for the art. 81 reporting duty, adding the authority's assessment and possible extension under art. 81, second paragraph, as context.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The ten-day timing and the action are evidenced partly by the non-binding Report to the King (e1, e2, e3), although binding art. 81 (p-aa93c6c1a929c1ab3fc2a51e, already cited) contains the same wording ('ten laatste tien dagen v... de uiterste datum voor de ontvangst van de offertes').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Quote the binding art. 81 text for the ten-day limit and keep the Report only as an explanatory example.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ce1e8376caad81f7bf3d9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1a29b6ebc809c5edf0ca19d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6d2b28c5ccbcf388b204119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4f18b4c311f5668d5183d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-090569e22b364bda5a499fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa93c6c1a929c1ab3fc2a51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4751e9858686f9e794d258d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f27a4069d75891ca333e8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0586857602a096ba74e98ad6a6dd5513667fe742a6e333c794b10ffae7d6233d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company pricing a public works tender must report errors in the bill of quantities and loses the right to rely on them after the tender deadline.",
+        "blind": true
+      },
+      "notes": "Binding arts. 81 and 82 (art. 82 as amended 15 April 2018) checked; Report to the King passages are in the registry source labelled as the Flemish LEZ annex (registry labelling issue already disclosed in the limitations)."
+    },
+    {
+      "propositionId": "lk-5e70cf8a-9726-48f0-932a-58a519136e87",
+      "inputSha256": "d702fd765c78e2e044825f3f0f4b95725c7c723656b77b0db093b83517af7d35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The required-option consequence (substantial irregularity of option and base tender) is evidenced only by the Report to the King (e1); binding art. 48 § 2, first paragraph, says it directly ('brengt de niet-inachtneming van de minimale vereisten de substanti... onregelmatigheid met zich mee van zowel de optie als van de basisofferte').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a quote of art. 48 § 2, first paragraph, from p-e5b32ba2f098e43d29a5b0b5 as the leading evidence.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e496148cece36bb3a32a4e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfe9eaf5af3ebbd5f0cdfb07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fff27285f88a81cfe82a800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cedc954591dea5e4c684349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b32ba2f098e43d29a5b0b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f62cb142563280bd9a692ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d702fd765c78e2e044825f3f0f4b95725c7c723656b77b0db093b83517af7d35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies submitting public works tenders with options are addressed by art. 48 of the royal decree of 18 April 2017.",
+        "blind": true
+      },
+      "notes": "Art. 48 §§ 1-3 checked; content correct. Not split: the three paragraphs govern one object (options in a tender), one main actor (the tenderer) and one article."
+    },
+    {
+      "propositionId": "lk-945dc821-e21e-4d9e-a57f-d6aaa5e154d3",
+      "inputSha256": "0dd871e7c725dc11af32c753ea382c34f5d1d7b748c16261debe7b8c0595cc21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Same-article qualifications are omitted: in the simplified negotiated procedure (and the competitive procedure with negotiation) only the deposit reports for the initial and final tender must be signed (art. 42 § 1, second paragraph, § 2, last paragraph); in the negotiated procedure without prior publication the authority decides whether and how to sign (art. 42 § 3); art. 43 does not apply to electronic auctions (art. 43 § 3); and a modification must state its object and scope precisely (art. 43 § 2, second paragraph). These reduce or detail the duty but do not reverse it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Add these as exceptions or conditions citing art. 42 § 1, second paragraph, § 3 and art. 43 § 2, second paragraph, and § 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e033ff3a78bbab69439c528f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0a79ef8df813a3b235427f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e690942c4c9f4da7d91f97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45b6c5197432dda2f1bfa26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e1eff995420e17f4edc2de4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83a5ffc4f008b41a1c90a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5c0e98fdb7893931b1a52a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0dd871e7c725dc11af32c753ea382c34f5d1d7b748c16261debe7b8c0595cc21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies submitting electronic tenders on the federal e-procurement platform sign the deposit report under arts. 42-43.",
+        "blind": true
+      },
+      "notes": "Arts. 41-44 checked; the stated QES rule, the default being overridable by the contract documents and the limited nullity are correct."
+    },
+    {
+      "propositionId": "lk-c519893b-b944-4256-9149-e4e7bdd47a1c",
+      "inputSha256": "83240bb17414798f3ab8b4e47da3a579958d778fbf107607a73902d2ec0cb675",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record states the special-sector rule (title 3, art. 150, actor 'aanbestedende entiteit') and folds the classic-sector rule (title 2, art. 78, actor 'aanbestedende overheid') into a condition. These are different scope titles, different actors and independently amendable articles; for most Belgian construction companies the classic-sector art. 78 is the more relevant rule, and as a 'condition' it reads as a prerequisite of the special-sector rule. The record also joins the reliance/joint-liability rule with the separate critical-tasks power.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e9"],
+          "proposedCorrection": "Split into a classic-sector record (art. 78) and a special-sector record (art. 150), each with the reliance and joint-liability rule; put the critical-tasks reservation (art. 78, third paragraph; art. 150 § 2) in its own record or records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The authority's power to require critical tasks to be performed by the tenderer or a member of the combination is not an exception to the reliance rule but a separate power; listing it under exceptions misstates the logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the critical-tasks rule out of exceptions (into its own record after the split).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c8e3f1d0ebf2e9b6c4a6952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-085f416429408b468a5cda2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4296f2065c28338a35f51c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7d24fd69c20041bfe9d5698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdbf943c15acaf6f12a06d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff9db88ad678df660ad612b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83240bb17414798f3ab8b4e47da3a579958d778fbf107607a73902d2ec0cb675",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies relying on other firms' capacity (or reserving critical tasks) in public works tenders are addressed by arts. 78 and 150 of the Act of 17 June 2016.",
+        "blind": true
+      },
+      "notes": "Arts. 78 and 150 checked; wording correct, including the supplies/services difference noted in the limitations."
+    },
+    {
+      "propositionId": "lk-cb021da8-9626-4c37-bd24-00a2e51e8e4c",
+      "inputSha256": "7a1c96b2554e49cae1b0cdacec2e3064f30154ab8ed9d4df0e07c504fee901c3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record combines the special-sector art. 145 (actor contracting entity) with the classic-sector art. 64 (actor contracting authority, different exceptions) as a 'condition', and within each article it combines three independent rules: free electronic access from publication, the five-day extension when documents are sent otherwise or need confidentiality measures, and the six-day (four-day accelerated) deadline for additional information. Different scope titles, actors, triggers and exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e9", "e10", "e11"],
+          "proposedCorrection": "Split by title (art. 64 classic sectors; art. 145 special sectors) and, within each, into (1) electronic access duty, (2) five-day extension with its exceptions, (3) additional-information deadline of six days (four days accelerated).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c850d20850b36ac049a267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a97ae5f5b7190caf397e644a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65fe763c324c5b7e1a3ecb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-135aed3020735190a7c27d36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c65337f55e3e09f410fe906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e71c83dee15ed332be774a5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a1c96b2554e49cae1b0cdacec2e3064f30154ab8ed9d4df0e07c504fee901c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tendering for public contracts rely on electronic access to contract documents and the deadlines for additional information.",
+        "blind": true
+      },
+      "notes": "Arts. 64 and 145 checked; the urgency exception, the mutual-consent exception only in art. 145 and the six/four-day periods are correctly stated."
+    },
+    {
+      "propositionId": "lk-e7c3362b-ee90-41d7-8cca-b728ee97d106",
+      "inputSha256": "8e70e42572258b26f411c9d5a0d1b06377d29aef5034e2f1b98347d6e6bde3f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1fcc3296e113f4628b9b407d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63f3009fddbc73d3d81c1b37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75748280eabcb4e3eda54b3e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e70e42572258b26f411c9d5a0d1b06377d29aef5034e2f1b98347d6e6bde3f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies commonly bid in temporary combinations for public works, to which art. 8 § 2 of the Act applies.",
+        "blind": true
+      },
+      "notes": "Art. 8 § 2 checked against the archived consolidated Act; all claims entailed. Kind 'exception' is unusual but not material."
+    },
+    {
+      "propositionId": "lk-f3149e24-c99e-44a9-b77e-5fec74f373c2",
+      "inputSha256": "88b2c00b77680101d0ddb87ffcca087e62e42a3e253ec6e3078b7cbcb5e10cf7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title, actor and action state the ESPD duty for every candidate and tenderer in every public procurement procedure. Binding implementing and statutory limits narrow it: art. 38 § 3 of the royal decree of 18 April 2017 confines the ESPD to contracts at or above the European threshold and excepts listed negotiated procedures without prior publication; art. 39 § 1, fourth paragraph, forbids the authority to ask for the ESPD below the threshold (Act art. 74 authorises this alternative regime); and Act art. 92 with decree art. 4 § 3 leaves contracts below EUR 30,000 outside these rules. These limits appear only in the limitations, so the self-contained statement overstates the duty for the many sub-threshold works tenders.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify title, actor and action: the ESPD duty applies to classic-sector contracts at or above the European threshold (decree art. 38 § 3), except the listed negotiated procedures without prior publication; add as exceptions that below the threshold the authority may not request the ESPD and the implicit sworn statement applies (decree art. 39, Act art. 74), and that limited-value contracts below EUR 30,000 are outside it (Act art. 92). Link lk-2af511a5-e3dc-45ce-8dbb-9287b3f00319.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d98ce624917695af3f3850c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac3e0abf51e19952f2bf60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865015621a5d1133245c9fea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "88b2c00b77680101d0ddb87ffcca087e62e42a3e253ec6e3078b7cbcb5e10cf7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies tendering for classic-sector public contracts at or above the European threshold submit the ESPD under art. 73.",
+        "blind": true
+      },
+      "notes": "Art. 73 wording checked and correctly reproduced; the defect is the unqualified scope in title, action and actor."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
