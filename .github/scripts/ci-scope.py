@@ -80,10 +80,30 @@ def legal_tooling_path(path):
             or LEGAL_ARCHIVE.fullmatch(path) is not None or LEGAL_GENERATED.fullmatch(path) is not None)
 
 
+# Exact standalone Python queue/metrics implementation and test files.
+# These have no application-runtime dependency; their callers are Actions
+# queue and reporting workflows. CI policy, workflows, dependencies, legal
+# records and unknown paths are deliberately not covered by this allowlist.
+QUEUE_TOOLING_EXACT = {
+    ".github/scripts/merge-queue.py",
+    ".github/scripts/merge-queue-batch.py",
+    ".github/scripts/merge-queue-git.py",
+    ".github/scripts/merge-queue-recovery.py",
+    ".github/scripts/queue-cancellation-report.py",
+    ".github/scripts/queue_performance.py",
+    ".github/scripts/test-merge-queue.py",
+    ".github/scripts/test-merge-queue-batch.py",
+    ".github/scripts/test-merge-queue-recovery.py",
+    ".github/scripts/test-queue-cancellation-report.py",
+}
+
+
 def classify_ci(paths):
     mode = classify(paths)
     if mode != "full":
         return mode
+    if paths and all(p in QUEUE_TOOLING_EXACT or classify([p]) == "markdown" for p in paths):
+        return "queue-tooling"
     if paths and all(classify([p]) != "full" or legal_tooling_path(p) for p in paths):
         return "legal-tooling"
     return "full"
@@ -199,11 +219,16 @@ def diff_mode(base, changed=None):
             existing.append(path)
     mode = classify_ci(paths)
     full_paths = [p for p in paths if classify_ci([p]) == "full"]
-    route_reason("FULL_PATHS" if full_paths else "VERIFIED_" + mode.upper().replace("-", "_") if paths else "EMPTY_DIFF",
+    reason = ("FULL_PATHS" if full_paths else "MIXED_VALIDATION_SCOPES" if paths and mode == "full"
+              else "VERIFIED_" + mode.upper().replace("-", "_") if paths else "EMPTY_DIFF")
+    route_reason(reason,
                  changedCount=len(paths), fullPathCount=len(full_paths),
                  fullPaths=[p[:240] for p in full_paths[:20]])
-    if changed is not None and mode == "legal":
-        changed.extend(existing)
+    if changed is not None and mode in ("legal", "queue-tooling"):
+        # Python queue tools are covered by their own regression tests, not
+        # Prettier. Verify formatting of accompanying documentation only.
+        changed.extend(existing if mode == "legal" else
+                       [p for p in existing if classify([p]) == "markdown"])
     return mode
 
 
@@ -212,7 +237,7 @@ def format_manifest(mode, changed):
     # too large, require repository-wide formatting without escalating unrelated
     # application tests. The scope was already proven against the tested tree.
     manifest = json.dumps(changed, ensure_ascii=True, separators=(",", ":"))
-    if mode == "legal":
+    if mode in ("legal", "queue-tooling"):
         return mode, manifest if len(manifest) <= 24000 else "ALL"
     return mode, "[]"
 
@@ -235,15 +260,15 @@ def main():
             route_reason("CHANGE_DETECTION_ERROR", errorType=type(exc).__name__)
             print(f"Change detection unavailable; full CI required: {type(exc).__name__}", file=sys.stderr)
     mode, manifest = format_manifest(mode, changed)
-    head = git("rev-parse", "HEAD").decode().strip() if mode == "legal" else ""
-    if mode == "legal" and not re.fullmatch(r"[0-9a-f]{40}", head):
-        mode, manifest, head = "full", "[]", ""
     try:
         tested_head = git("rev-parse", "HEAD").decode().strip()
     except (OSError, ValueError, subprocess.SubprocessError):
         tested_head = None
-    if mode == "full" and ROUTING.get("reason") == "VERIFIED_LEGAL":
-        route_reason("LEGAL_MANIFEST_OR_HEAD_ESCALATION")
+    if mode in ("legal", "legal-tooling", "queue-tooling") and not (
+            isinstance(tested_head, str) and re.fullmatch(r"[0-9a-f]{40}", tested_head)):
+        mode, manifest = "full", "[]"
+        route_reason("REDUCED_SCOPE_HEAD_UNVERIFIED")
+    head = tested_head if mode in ("legal", "queue-tooling") else ""
     data = routing_diagnostic(mode, event_name, tested_head, manifest)
     line = "CI routing v1: " + json.dumps(data, sort_keys=True, ensure_ascii=True)
     print(line, flush=True)
