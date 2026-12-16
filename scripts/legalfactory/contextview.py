@@ -103,10 +103,12 @@ def response_summary(response, canonical):
         item["code"] for item in errors[:MAX_FILES] if len(item.get("code", "")) <= 80
     ]
     raw = (compact_json(view) + "\n").encode()
-    if len(raw) > SUMMARY_LIMIT:
-        for key in ("resultCounts", "selectedScalars", "filePreview", "errorCodePreview",
-                    "responseRanges", "resultRanges"):
-            view.pop(key)
+    # Preserve the line locators before expendable previews whenever possible.
+    for key in ("filePreview", "resultCounts", "selectedScalars", "errorCodePreview",
+                "resultRanges", "responseRanges"):
+        if len(raw) <= SUMMARY_LIMIT:
+            break
+        view.pop(key)
         raw = (compact_json(view) + "\n").encode()
     # Invalid request filenames are not expected to need a summary; never block
     # a canonical response even if navigation metadata itself cannot be bounded.
@@ -119,9 +121,14 @@ def render_request_index(schema):
     parameters = {}
     for rule in schema["allOf"]:
         operation = rule["if"]["properties"]["operation"]["const"]
+        parameter = rule["then"]["properties"]["parameters"]
+        expected = {"if": {"properties": {"operation": {"const": operation}}},
+                    "then": {"properties": {"parameters": parameter}}}
+        if rule != expected:
+            raise ValueError(f"unsupported conditional schema for {operation}")
         if operation in parameters:
             raise ValueError(f"duplicate operation {operation}")
-        parameters[operation] = rule["then"]["properties"]["parameters"]
+        parameters[operation] = parameter
     if set(parameters) != set(operations) or len(operations) != len(parameters):
         raise ValueError("request schema operation/parameter mismatch")
     envelope = {key: value for key, value in schema.items() if key != "allOf"}
