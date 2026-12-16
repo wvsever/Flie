@@ -1,0 +1,72 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-16T03:45:25Z",
+  "executorCommit": "665059c08a9a5c5a622239690a7ac6999d54580b",
+  "requestCommit": "711ad1d9d12c01fa21de223252cd5c5faf10217e",
+  "runAttempt": "1",
+  "runId": "49712468698",
+  "startedAt": "2026-12-16T03:45:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 20551,
+   "path": "responses/fr-16d00001-1216-4d01-8000-000000000003/results.jsonl",
+   "sha256": "aee86f2e4605dcd7ec5dabb152796dd4825418d993f0bc2a4022d58549b36526"
+  }
+ ],
+ "operation": "retrieval.query",
+ "requestId": "fr-16d00001-1216-4d01-8000-000000000003",
+ "requestSha256": "6eda0b1fff1ba7526ac4f5587afabe63051d4e513c35108d17474455394aee16",
+ "result": {
+  "asOf": "2026-12-16",
+  "baseCommit": "665059c08a9a5c5a622239690a7ac6999d54580b",
+  "committedDomains": [
+   "construction"
+  ],
+  "corpusDigest": "758c388f0f49b50a3869e0df4e94fdb26d59463d8989b4993a10de575bf5596d",
+  "domain": "construction",
+  "domains": {
+   "cleaning": "CANDIDATE",
+   "construction": "CURRENT",
+   "employment-agencies": "CANDIDATE",
+   "logistics": "CANDIDATE",
+   "maintenance": "CANDIDATE",
+   "manufacturing": "CANDIDATE"
+  },
+  "evidenceValidationPerformed": true,
+  "file": "results.jsonl",
+  "modes": {
+   "ACTIONABLE": 43,
+   "CONTEXTUAL": 1,
+   "EXCLUDED": 0,
+   "HISTORICAL": 3,
+   "RESTRICTED": 7710
+  },
+  "modesAsked": [
+   "RESTRICTED"
+  ],
+  "notice": "Research only: no retrieval mode certifies compliance or permits an executable rule (ADR 0025); applicability to a scenario must still be confirmed; RESTRICTED records never support an affirmative answer.",
+  "policyVersion": "2.1.0",
+  "propositions": 7757,
+  "restrictedFirstReason": {
+   "formal status REJECTED": 1187,
+   "historical record without a passed review": 19,
+   "legal force UNKNOWN at 2026-12-16": 2969,
+   "lifecycle MERGED": 2,
+   "lifecycle SPLIT": 299,
+   "lifecycle SUPERSEDED": 9,
+   "not factory-ready": 2896,
+   "review status FAILED": 241,
+   "review status STALE": 88
+  },
+  "results": 25,
+  "retrievalVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "sourceRegistryDigest": "78a1350d8353c9e93e6394ea52fce362046f2ea0ac4a1c61b605e50b65910bc8"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-restricted-20261216",
+ "status": "OK"
+}
