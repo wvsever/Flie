@@ -850,6 +850,9 @@ def run(root, output, as_of, ledger=None, ledger_at=None, validate_evidence=Fals
     output.mkdir(parents=True, exist_ok=True)
     require(not retrieval_counts or (validate_evidence and not ledger and not ledger_at),
             "combined retrieval counts require evidence validation without a claims ledger")
+    if retrieval_counts:
+        # A failed rerun must not leave a previous successful diagnostic in place.
+        (output / "retrieval-counts.json").unlink(missing_ok=True)
     data = json.loads(pathlib.Path(ledger).read_bytes()) if ledger else None
     report = build(root, as_of, data, ledger_at, output / "evidence-cache.json" if validate_evidence else None)
     (output / "quality-projection.json").write_text(rejection_inventory.stable(report), encoding="utf-8")

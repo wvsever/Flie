@@ -231,7 +231,6 @@ class FreshProjectionCounts(unittest.TestCase):
                     quality.run(root, out, AS_OF, retrieval_counts=True)
                 with self.assertRaises(ValueError):
                     quality.run(root, out, AS_OF, ledger="ledger.json", validate_evidence=True, retrieval_counts=True)
-                (out / "retrieval-counts.json").unlink()
                 build.return_value = dict(self.report, invalidAssessments=[{"error": "invalid"}])
                 self.assertEqual(quality.run(root, out, AS_OF, validate_evidence=True, retrieval_counts=True), 1)
                 self.assertFalse((out / "retrieval-counts.json").exists())
