@@ -150,12 +150,25 @@ def build(root, as_of, validate_evidence=True, evidence_cache=None):
         cache = pathlib.Path(evidence_cache) if evidence_cache else root / EVIDENCE_CACHE
         cache.parent.mkdir(parents=True, exist_ok=True)
     report = quality.build(root, as_of, evidence_cache=cache)
+    return _from_fresh_report(root, report)
+
+
+def _from_fresh_report(root, report):
+    """Internal conversion of a freshly computed in-process report, never a caller-supplied verdict file."""
+    root = pathlib.Path(root)
     raw = {p.stem: json.loads(p.read_bytes()) for p in sorted((root / queue.PROP_DIR).glob("lk-*.json"))}
     rows = rows_from(root, report, raw, queue.read_sources(root))
     meta = {k: report[k] for k in ("schemaVersion", "baseCommit", "asOf", "policyVersion", "corpusDigest",
                                    "sourceRegistryDigest", "evidenceValidationPerformed", "domains")}
     committed = tuple(sorted(d for d, status in report["domains"].items() if status == "CURRENT"))
     return dict(meta, retrievalVersion=VERSION, committedDomains=list(committed)), rows
+
+
+def counts_from_fresh_report(root, report):
+    """CI diagnostic only: derive construction counts from the just-built evidence-validated report."""
+    quality.require(report["evidenceValidationPerformed"] is True, "retrieval counts require evidence validation")
+    meta, rows = _from_fresh_report(root, report)
+    return dumps(dict(meta, **counts(rows, meta["asOf"], "construction", tuple(meta["committedDomains"]))))
 
 
 def mode(row, as_of, domain, committed=COMMITTED):
