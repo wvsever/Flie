@@ -12702,6 +12702,50 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'aa58e27650a77c53e6bd7cdd0158f89dd2b032912920bd99e561b06cb0991aea',
   },
+  {
+    id: 'flemish-heritage-subsidy-amendment-2026-04-03',
+    title:
+      'Flemish Government decree of 3 April 2026 amending heritage subsidy and premium provisions, NUMAC 2026003125, Dutch Justel consolidation retrieved 16 December 2026',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a0d67dc4c966480e011578d1424f35576f3207bdf8c430044507e5888333b194',
+  },
+  {
+    id: 'flemish-heritage-enforcement-amendment-2025-12-12',
+    title:
+      'Flemish Government decree of 12 December 2025 implementing the Flemish enforcement framework for immovable and maritime heritage, NUMAC 2026000561, Dutch Justel consolidation retrieved 16 December 2026',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/12/2026000561/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7331fa4ce25271a16281a0d7b50ed7c0e80d9260d8c866a6d521aeed001a4f22',
+  },
+  {
+    id: 'flemish-heritage-local-policy-amendment-2022-09-02',
+    title:
+      'Flemish Government decree of 2 September 2022 amending the Immovable Heritage Decree for local heritage policy, NUMAC 2022033522, Dutch Codex consolidation applicable on 16 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '56269e5fc7cb5917733dd51d71c17bb4b9b8b5c6b5f486fd800e9031bcd150b7',
+  },
+  {
+    id: 'eu-fgas-implementing-regulation-2024-2174',
+    title:
+      'Commission Implementing Regulation (EU) 2024/2174 of 2 September 2024 on F-gas label format, Dutch Official Journal original, CELEX 32024R2174',
+    url: 'https://publications.europa.eu/resource/cellar/8abd3b9d-698c-11ef-a8ba-01aa75ed71a1.0018.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '082395c40e19c8d013f114793aeb8f3ad8697208d3c7436be928cc33200f425e',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
