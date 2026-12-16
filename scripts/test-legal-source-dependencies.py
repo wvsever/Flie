@@ -127,5 +127,45 @@ class Discovery(unittest.TestCase):
             source["extraction"] = "EXTRACTED_WITH_GAPS"
             self.assertIsNone(d.provision_catalog(root, source))
 
+    def test_explicit_identifiers_and_supported_eli(self):
+        for citation, key in [
+            ("NUMAC : 2013a11134", "numac:2013A11134"),
+            ("CELEX:32016R0679", "celex:32016R0679"),
+            ("CELEX:02004R0883-20190731", "celex:02004R0883-20190731"),
+            ("https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel", "numac:2013A11134"),
+            ("https://eur-lex.europa.eu/eli/reg/2016/679/oj/nld", "celex:32016R0679"),
+            ("https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:02004R0883-20190731", "celex:02004R0883-20190731"),
+        ]:
+            with self.subTest(citation=citation):
+                refs = d.identities(citation)
+                self.assertEqual(refs, [(0, len(citation), key)])
+                self.assertEqual(d.scan_passage(ROW, citation)[0]["targetKey"], key)
+        self.assertEqual(d.identities("2013A11134 and 32016R0679"), [])
+        self.assertEqual(d.identities("CELEX:02004R0883"), [])
+        self.assertIsNone(d.publisher_key("https://example.org/eli/reg/2016/679/oj"))
+        self.assertIsNone(d.publisher_key("https://eur-lex.europa.eu/eli/reg/2016/679/unknown"))
+
+    def test_manifest_aliases_keep_versions_and_languages_separate(self):
+        sources = [
+            {"id": sid, "authority": "LEGISLATION", "file": sid, "sha256": sid}
+            for sid in ("original-nl", "original-fr", "consolidated", "stale")
+        ]
+        rows = [dict(s, url=url) for s, url in zip(sources, [
+            "https://eur-lex.europa.eu/eli/reg/2004/883/oj/nld",
+            "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32004R0883",
+            "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:02004R0883-20190731",
+            "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32004R0883",
+        ])]
+        rows[-1]["sha256"] = "changed"
+        aliases = d.alias_index(sources, rows)
+        self.assertEqual(aliases["celex:32004R0883"], {"original-nl", "original-fr"})
+        self.assertEqual(aliases["celex:02004R0883-20190731"], {"consolidated"})
+        edge = d.scan_passage(ROW, "CELEX:32004R0883")[0]
+        self.assertEqual(d.resolve(edge, aliases, {s["id"]: s for s in sources})
+                         ["target"]["resolution"], "UNRESOLVED_SOURCE_IDENTITY")
+        self.assertNotIn("celex:32004R0883", d.alias_index([
+            {"id": "misleading", "authority": "LEGISLATION", "title": "CELEX:32004R0883 amending another act"}
+        ]))
+
 if __name__ == "__main__":
     unittest.main()

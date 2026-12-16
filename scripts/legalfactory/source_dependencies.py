@@ -10,8 +10,14 @@ import pathlib
 import re
 import sys
 import tempfile
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+# This file is also invoked directly by the dependency discovery workflow.
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+from legalfactory import sourcecoverage
+
 INDEX = ROOT / "scripts/legal-index.py"
 SPEC = importlib.util.spec_from_file_location("dependency_legal_index", INDEX)
 idx = importlib.util.module_from_spec(SPEC)
@@ -71,9 +77,50 @@ def encode(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+NUMAC = re.compile(r"\bNUMAC\s*[:=]?\s*(\d{4}[A-Za-z0-9]\d{5})\b", re.I)
+CELEX_VALUE = r"(?:3\d{4}[RLD]\d{4}|0\d{4}[RLD]\d{4}-\d{8})"
+CELEX = re.compile(r"\bCELEX\s*[:=]?\s*(" + CELEX_VALUE + r")(?![\w(-])", re.I)
+PUBLISHER_URL = re.compile(
+    r"https://(?:www\.)?ejustice\.just\.fgov\.be/eli/[^\s<>\"';,]+|"
+    r"https://(?:eur-lex\.europa\.eu|publications\.europa\.eu)/[^\s<>\"';,]+", re.I)
+
+
+def publisher_key(url):
+    """Exact identifiers from supported official URL forms, not fuzzy title aliases."""
+    u = urlsplit(url)
+    if u.scheme != "https" or u.username or u.password:
+        return None
+    if u.hostname in {"www.ejustice.just.fgov.be", "ejustice.just.fgov.be"}:
+        identity = sourcecoverage.instrument({"authority": "LEGISLATION", "url": url})
+        if identity:
+            return "numac:" + identity.rsplit(":", 1)[-1]
+    if u.hostname in {"eur-lex.europa.eu", "publications.europa.eu"}:
+        candidates = parse_qs(u.query).get("uri", []) + [u.path.rstrip("/").rsplit("/", 1)[-1]]
+        for candidate in candidates:
+            m = re.fullmatch(r"(?:CELEX:)?(" + CELEX_VALUE + r")", candidate, re.I)
+            if m:
+                return "celex:" + m[1].upper()
+        m = re.fullmatch(r"/eli/(reg|dir|dec)/(\d{4})/(\d{1,4})/oj(?:/[a-z]{3})?/?", u.path, re.I)
+        if m:
+            return "celex:3" + m[2] + {"reg": "R", "dir": "L", "dec": "D"}[m[1].lower()] + m[3].zfill(4)
+    return None
+
+
 def identities(text):
     """Literal instrument references; no fuzzy title match or guessed version."""
     out = []
+    url_spans = []
+    for m in PUBLISHER_URL.finditer(text):
+        literal = m[0].rstrip(".)]")
+        end = m.start() + len(literal)
+        url_spans.append((m.start(), end))
+        key = publisher_key(literal)
+        if key:
+            out.append((m.start(), end, key))
+    for regex, prefix in ((NUMAC, "numac:"), (CELEX, "celex:")):
+        for m in regex.finditer(text):
+            if not any(start <= m.start() < end for start, end in url_spans):
+                out.append((m.start(), m.end(), prefix + m[1].upper()))
     for m in DATED.finditer(text):
         kind = next(k for k, v in KINDS.items() if re.fullmatch(v, m[1], re.I))
         key = f"{kind}:{m[4]}-{MONTHS[m[3].lower()]:02}-{int(m[2]):02}"
@@ -89,17 +136,27 @@ def identities(text):
     return sorted(out)
 
 
-def alias_index(sources):
+def alias_index(sources, manifest_rows=()):
     aliases = collections.defaultdict(set)
+    registered = {row["id"]: row for row in manifest_rows}
     for s in sources:
         if s["authority"] not in AUTHORITIES:
             continue
+        # Bind official URL aliases to the same registered archive snapshot.
+        row = registered.get(s["id"])
+        if (row and row.get("authority") == s["authority"]
+                and row.get("sha256") == s.get("sha256")
+                and row.get("file") == s.get("file")):
+            key = publisher_key(row.get("url") or "")
+            if key:
+                aliases[key].add(s["id"])
         # The first instrument in a title is its own identity only if the title starts with it
         # (or a jurisdiction qualifier); never index later citations in amending titles.
         title = s.get("title", "")
         for start, _, key in identities(title):
             prefix = title[:start].strip().lower()
-            if prefix in {"", "the", "belgian", "federal", "national", "eu", "flemish", "walloon", "brussels"}:
+            if (not key.startswith(("numac:", "celex:"))
+                    and prefix in {"", "the", "belgian", "federal", "national", "eu", "flemish", "walloon", "brussels"}):
                 aliases[key].add(s["id"])
     return aliases
 
@@ -330,7 +387,8 @@ def discover(root=ROOT, source_ids=None, proposition_ids=None):
     root = pathlib.Path(root)
     registry = root / "docs/legal-knowledge/generated/sources.jsonl"
     sources = {s["id"]: s for s in map(json.loads, registry.read_text(encoding="utf-8").splitlines())}
-    aliases = alias_index(sources.values())
+    manifest_rows = idx.manifest(root)
+    aliases = alias_index(sources.values(), manifest_rows)
     diagnostics, edges, counts = [], {}, collections.Counter()
     catalogs = {}
 
@@ -371,6 +429,7 @@ def discover(root=ROOT, source_ids=None, proposition_ids=None):
             p = root / "docs/legal-knowledge/propositions" / (pid + ".json")
             props.append(json.loads(p.read_text(encoding="utf-8")))
     return {"schemaVersion": "1.0.0", "registrySha256": digest(registry.read_bytes()),
+            "manifestSha256": digest(encode(manifest_rows).encode()),
             "scope": sorted(source_ids) if source_ids is not None else "ALL_LEGISLATION_AND_CAO",
             "edges": ordered, "diagnostics": diagnostics, "propositions": project(ordered, props),
             "processing": dict(counts), "note": "Mechanical candidates only; no dependency or absence is legally established."}
