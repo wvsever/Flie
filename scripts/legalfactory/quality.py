@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck
+from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck, temporal_attestation
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -670,6 +670,18 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     # Retain exact indexed rows only for unversioned evidence explicitly cited
     # by an epoch; legacy records without epochs remain conservative.
     snapshot_passages = {}
+    attestation_rows, invalid_attestations = temporal_attestation.read_sidecars(root)
+    for _, att in attestation_rows:
+        # Untrusted shape: collect candidate IDs without accepting the record.
+        epochs = att.get("epochs")
+        if isinstance(epochs, dict):
+            for group in epochs.values():
+                if isinstance(group, list):
+                    for epoch in group:
+                        if isinstance(epoch, dict) and isinstance(epoch.get("evidence"), list):
+                            for binding in epoch["evidence"]:
+                                if isinstance(binding, dict) and isinstance(binding.get("passageId"), str):
+                                    snapshot_passages[binding["passageId"]] = None
     if paths:
         for p in raw.values():
             refs = {ref for epoch in (p.get("legalValidity") or {}).get("intervals", [])
@@ -677,7 +689,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
             for e in p.get("evidence", []):
                 if e["id"] in refs and e.get("versionId") == "" and e.get("passageId"):
                     snapshot_passages[e["passageId"]] = None
-    passages = index_passages(root, snapshot_passages) if paths else {}
+    passages = index_passages(root, snapshot_passages) if paths or attestation_rows else {}
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     for path in paths:
         try:
@@ -691,6 +703,11 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                               "temporalValidity":temporal})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
             invalid.append({"file":path.name, "error":str(e)})
+    temporal_report = temporal_attestation.report(
+        attestation_rows, invalid_attestations,
+        json.loads((root / REVIEW / "temporal-attestation.schema.json").read_bytes()) if attestation_rows else {},
+        {e["id"]: e["assessment"] for entries in by_pid.values() for e in entries}, indexed,
+        source_registry, snapshot_passages, policies, digests, as_of)
     history = rejection_inventory._index_results(results_entries)
     source_catalog = source_blockers.Catalog(root)
     rows = []
@@ -750,6 +767,12 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
+    summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
+    summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])
+    summary["invalidTemporalAttestations"] = len(temporal_report["invalid"])
+    summary["currentlyUsableTemporalAttestations"] = 0  # Fenced publication is not implemented yet.
+    summary["temporalAttestationBlockerCounts"] = dict(collections.Counter(
+        reason for entry in temporal_report["entries"] for reason in entry["reasons"]))
     # Live overlap is by proposition identity, even when a lease refers to an earlier digest.
     active_ids = {m["id"] for c in (ledger or {}).get("claims", []) for m in c["members"]
                   if c["state"] in claims.ACTIVE and protocol._instant(c["expiresAt"]) > protocol._instant(ledger_at)}
@@ -774,6 +797,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
             "corpusDigest":queue.sha(sorted(digests.items())),
             "evidenceValidationPerformed":evidence_cache is not None,
             "summary":summary, "invalidAssessments":invalid, "invalidResults":errors, "records":rows,
+            "temporalAttestations":temporal_report,
             "adversarialDiscovery":targeted}
 
 
@@ -784,6 +808,10 @@ def markdown(report):
     for k,v in s.items():
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")
+    lines += ["", "Temporal attestations are diagnostic until fenced publication is implemented.",
+              "", "| Temporal attestation blocker | Count |", "|---|---:|"]
+    for reason, count in sorted(s.get("temporalAttestationBlockerCounts", {}).items()):
+        lines.append(f"| {reason} | {count} |")
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")
@@ -820,4 +848,4 @@ def run(root, output, as_of, ledger=None, ledger_at=None, validate_evidence=Fals
     (output / "quality-projection.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
     (output / "quality-baseline.md").write_text(markdown(report), encoding="utf-8")
     print(markdown(report))
-    return 1 if report["invalidAssessments"] or report["invalidResults"] else 0
+    return 1 if report["invalidAssessments"] or report["invalidResults"] or report["temporalAttestations"]["invalid"] else 0

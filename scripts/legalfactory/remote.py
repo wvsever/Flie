@@ -949,7 +949,7 @@ def op_remediation_plan(ex, request, given):
 
 def op_remediation_discover(ex, request, given):
     """Find source-bound rechecks after acquisition/indexing, without making claims."""
-    p = params(given, required={"asOf": date, "sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
+    p = params(given, required={"asOf": date}, optional={"sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
     if p["asOf"] > ex.now().date().isoformat():
         raise invalid("asOf cannot lie in the future")
     snap = ex.snapshot(True)
@@ -957,13 +957,10 @@ def op_remediation_discover(ex, request, given):
         plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now())
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
-    ids = set(p["sourceIds"])
-    items = [i for i in plan["items"] if any(s["sourceId"] in ids for t in i["recheckTargets"] for s in t["sources"])]
-    affected = {i["id"] for i in items}
-    packages = [k for k in plan["recheckPackages"] if any(m["id"] in affected for m in k["members"])]
-    data = {"baseCommit": snap["baseCommit"], "asOf": p["asOf"], "sourceIds": sorted(ids),
-            "items": items, "packages": [], "recheckPackages": packages}
-    return {"affectedPropositions": len(items), "recheckPackages": packages, "sourceIds": sorted(ids)}, {"plan.json": dumps(data)}
+    data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
+    return {"affectedPropositions": len(data["items"]), "recheckPackages": data["recheckPackages"],
+            "sourceIds": data["sourceIds"], "matchedSourceIds": data["matchedSourceIds"],
+            "allIndexedSources": data["allIndexedSources"]}, {"plan.json": dumps(data)}
 
 
 # ---- operations: validation and checks ----------------------------------------------------------------------------

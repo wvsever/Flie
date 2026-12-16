@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8ada4f14bd4c0ba651f52bf2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-8ada-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6b963f0648b0bee510f7d5fe94d3ba97b39fbf66",
+  "startedAt": "2026-12-16T08:23:09Z",
+  "completedAt": "2026-12-16T08:28:01Z",
+  "assigned": [
+    "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+    "lk-d00e697b-397c-4417-9bb9-dd1ab133ff68",
+    "lk-f25a5845-cf0b-4211-8ad0-106ab19dd0dc",
+    "lk-f6ab9fb8-392a-4eb3-8786-0f7312e17667"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 (warnings only, none on the assigned records)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-imp/run-lr5-opus-w13-8ada-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "items": [
+    {
+      "propositionId": "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+      "inputSha256": "c1b4d110448e21f2f2b5c3d4df9755b6441df30b3847a11f9d2aeba81eef4b25",
+      "outputSha256": "70f52ae97d07049854e19a0f968b1bdaf51f59964b28aa095fb7c28111bbfc51",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The exception says the royal decree of 20 March 2007 was not read, but it is archived (limosa-royal-decree-2007-03-20): art. 1 excludes categories (international transport except cabotage, assembly/installation of up to eight days except construction, urgent repair up to 5 days per month, congresses, meetings and others). Art. 6 of that decree also requires cancelling a declaration when the posting does not take place.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Name the art. 1 exclusions of the Limosa royal decree (or link the existing exception records) and drop 'not read here'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified royal decree art. 1 (consolidated to 10 November 2022): the exception now names the 1°-11° exclusions from the whole chapter, the construction carve-out of 2° (art. 10) and links lk-64f26606 and the successors of lk-d2e06824; 'not read here' removed. The art. 6 duty to cancel is added to the timing.",
+          "resolutionEvidence": [
+            "p-d4495f87122afadeb081cf88",
+            "p-7eba38c3e8d5524148ea23f7",
+            "p-37df9272ebb51d2fc1e540d9",
+            "p-fbb20b225562a202705bfb59",
+            "p-b70c63f626fb5743a6c2a04e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The Limosa royal decree of 20 March 2007 (limosa-royal-decree-2007-03-20, Justel consolidated to 10 November 2022) is archived and binding. Its art. 1, adopted under Programme Act art. 138, excludes listed categories of posted employees and their employers from the whole Limosa chapter, so they make no art. 139 declaration. Some exclusions can arise around construction sites: urgent maintenance or repair of supplied machinery by specialised technicians (at most 5 days per calendar month, with no construction carve-out), international transport and closed meetings; the eight-day assembly exclusion does not apply to construction activities (art. 10). The record leaves the exceptions as an unread delegation and so states the obligation more broadly than the law in force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Add as exceptions, with EXCEPTION_TO edges to the existing records: Limosa royal decree art. 1 excludes listed categories of posted employees and their employers from the whole Limosa chapter (lk-64f26606-534d-467d-889d-16e7930340c6: international transport except cabotage outside road transport; assembly or first installation up to 8 days, not for construction activities as defined in art. 10; urgent maintenance or repair of machinery supplied by the employer, at most 5 days per calendar month, with no construction carve-out; scientific congresses; closed meetings; lk-d2e06824-c770-4fa7-b0c5-45f93ca6e68b: 6-11). Remove the statement that the decree was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As Opus a f1: art. 1 exclusions stated as an exception with the construction carve-out (art. 1, 2°, read with art. 10) and the 5-day urgent-repair exclusion without carve-out; record links given by ID (schema 1.1.0 carries no typed edges).",
+          "resolutionEvidence": [
+            "p-d4495f87122afadeb081cf88",
+            "p-7eba38c3e8d5524148ea23f7",
+            "p-fbb20b225562a202705bfb59",
+            "p-b70c63f626fb5743a6c2a04e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] Art. 139 lets the King set the cancellation period; Limosa royal decree art. 6 (from 1 July 2013) only requires the declarant to cancel the declaration if the posting does not take place in the declared period (lk-bf2d3057-78d6-42a9-af4b-28b21dd8ed4d) and sets no period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the art. 6 cancellation duty with a link to lk-bf2d3057.",
+          "resolutionNote": "Timing now states that art. 6 (from 1 July 2013) sets no period but a duty to cancel when the posting does not take place in the declared period, with lk-bf2d3057.",
+          "resolutionEvidence": ["p-37df9272ebb51d2fc1e540d9"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f3] lk-99b7f10a-841d-49bc-8c25-5127eca62621 also records art. 139 in the consolidated text (with the RSZ instructions as explanation). The two consolidated records overlap and no edge says how they relate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Link or merge the overlapping consolidated art. 139 records.",
+          "resolutionNote": "A limitation now names lk-99b7f10a as the overlapping art. 139 reading with RSZ guidance; no typed edge at schema 1.1.0."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2451785af2eaf4b45001c283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb20b225562a202705bfb59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551e07b5f5dfff13ca796013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53f4d577d01610752fb647a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae098b2f87ecc456bec4bbb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf4260176f58a6228b75671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577b34ffebd96c6c280f17ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eba38c3e8d5524148ea23f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b70c63f626fb5743a6c2a04e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived Programme Act (4 June 2024) and royal decree of 20 March 2007 (10 November 2022) (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: royal decree art. 1 exclusions added as exception, art. 6 duty to cancel in timing, source line names the decree, overlap with lk-99b7f10a noted."
+    },
+    {
+      "propositionId": "lk-d00e697b-397c-4417-9bb9-dd1ab133ff68",
+      "inputSha256": "b8d43a263e9083e9d4c7544ee0b2628747e7c9f10ccc40a61f300563d4b6d68e",
+      "outputSha256": "6403f08bf73546d7cb8ae9366e081d62ebbbdae26a675c7a9bfcc8abdd3e90dc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The King used the power: Limosa royal decree of 20 March 2007 art. 8 exempts any natural person for whom the posted workers or self-employed work for strictly private purposes; art. 7 sets the data of the art. 155 report. The record states only the power.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the art. 8 private-purpose exemption (not applicable to a construction company acting in business) and the art. 7 data list as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now state the art. 8 strictly-private-purpose exemption for natural persons (not a construction company acting in business, lk-9e090a82); the action names the art. 7 data.",
+          "resolutionEvidence": ["p-13461db86d1b0f1c0c8a5cf2", "p-33a20ccffeca2ab946a4ff73"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The Limosa royal decree of 20 March 2007 (limosa-royal-decree-2007-03-20, Justel consolidated to 10 November 2022) is archived and binding. Its art. 2 excludes listed categories of posted self-employed persons from the whole Limosa chapter (assembly up to 8 days except construction; urgent repairs of supplied machinery up to 5 days a month; conferences; closed meetings; business people and company directors up to 5 days a month), and art. 3 defines the risk sectors on which art. 137, 8° depends: construction is VAT royal decree No. 1 art. 20 § 2 works that also fall within one of four listed joint-committee scopes (cumulative), plus meat processing and cleaning. The record limits the obligation to \"risk sectors\" without saying what they are and omits the chapter-level exclusions, so a construction company cannot tell from the record whether a given foreign self-employed subcontractor triggers the report.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add the risk-sector definition of Limosa royal decree art. 3, 1° (cumulative VAT art. 20 § 2 works AND listed joint-committee scope; link lk-88bfb069-9fc6-4654-89cf-681963ecfae8 / lk-f77164ce-01a4-4c8a-b8c7-1229f386296f) and the art. 2 exclusions (lk-293d35e4-72e3-423f-ad1d-48a9e376bc96) as EXCEPTION_TO or DEPENDS_ON edges.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified royal decree arts. 2 and 3 (consolidated to 10 November 2022): a condition states the cumulative art. 3, 1° construction test (VAT royal decree no. 1 art. 20 § 2 works AND one of four listed joint-committee scopes) plus meat and cleaning sectors, with lk-88bfb069 and lk-f77164ce; an exception states the art. 2 exclusions (5°-7° repealed from 2019) with lk-293d35e4. Links by ID (schema 1.1.0).",
+          "resolutionEvidence": [
+            "p-92e2747bcaa214842902fd28",
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-023be845464bc5a72615278a",
+            "p-7eba38c3e8d5524148ea23f7",
+            "p-fbb20b225562a202705bfb59",
+            "p-b70c63f626fb5743a6c2a04e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The King has used the art. 155 power: Limosa royal decree art. 8 exempts any natural person engaging posted self-employed persons for strictly private purposes (lk-9e090a82-f863-4b13-b302-12c5aa2e9160). It does not cover a construction company acting for its business.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Name the art. 8 exemption and link lk-9e090a82.",
+          "resolutionNote": "As Opus a f1: art. 8 exemption named and lk-9e090a82 linked.",
+          "resolutionEvidence": ["p-13461db86d1b0f1c0c8a5cf2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2aa1f2b9222527f22a4189e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b7ad063f5d0db8646f82b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae098b2f87ecc456bec4bbb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb20b225562a202705bfb59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13461db86d1b0f1c0c8a5cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33a20ccffeca2ab946a4ff73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b70c63f626fb5743a6c2a04e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived Programme Act (4 June 2024) and royal decree of 20 March 2007 (10 November 2022) (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: cumulative art. 3 risk-sector condition, art. 8 and art. 2 exceptions and art. 7 data added from the royal decree of 20 March 2007."
+    },
+    {
+      "propositionId": "lk-f25a5845-cf0b-4211-8ad0-106ab19dd0dc",
+      "inputSha256": "f4ca5e34c3956617550d5c9d8ba6f8a15ada4e759fa1c70f8c3688762fe4b44f",
+      "outputSha256": "b1ab9de860e308cf49b125c12fac1979cd6342a81b858e24cdfece7099c2decc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Exceptions are empty although art. 138, third paragraph, lets the King exclude categories of posted self-employed persons and the archived Limosa royal decree of 20 March 2007, art. 2, does so (e.g. assembly/first installation of up to eight days, except construction activities; urgent repair of supplied machines up to 5 days per calendar month; and further categories). The obligation is therefore stated more broadly than the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 138, third paragraph, power and the art. 2 exclusions of the Limosa royal decree (noting that the assembly exclusion does not apply to construction as defined in its art. 10), or link the existing exception records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified Programme Act art. 138, third paragraph, and royal decree art. 2: the exceptions now state the 1°-4°, 8° and 9° exclusions (5°-7° repealed from 1 January 2019), the construction carve-out of the eight-day assembly exclusion (art. 10) and lk-293d35e4.",
+          "resolutionEvidence": [
+            "p-fbb20b225562a202705bfb59",
+            "p-023be845464bc5a72615278a",
+            "p-7eba38c3e8d5524148ea23f7",
+            "p-b70c63f626fb5743a6c2a04e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f2] The risk-sector decree is archived: Limosa royal decree art. 3, 1° defines construction as a risk sector only cumulatively, for works of VAT royal decree no. 1 art. 20 § 2 that also fall within the listed joint-committee scopes. The limitation says it was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "State the cumulative art. 3, 1° test for construction instead of 'not read here'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The 'not read here' limitation is replaced by a condition stating the cumulative art. 3, 1° test; the VAT and joint-committee contents are left to lk-88bfb069.",
+          "resolutionEvidence": ["p-92e2747bcaa214842902fd28", "p-b0ee9b76d7ce79af5da1b7fa"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f3] The cross-reference note on 'artikel 150' versus 'article 153' in art. 154 is not a condition of the obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Move it to limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The cross-reference note is removed from conditions; the existing limitation already holds it and now says so; e12 and e13 support the action."
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The Limosa royal decree of 20 March 2007 (limosa-royal-decree-2007-03-20, Justel consolidated to 10 November 2022) is archived and binding. Its art. 2 excludes listed categories of posted self-employed persons from the whole Limosa chapter (assembly up to 8 days except construction; urgent repairs of supplied machinery up to 5 days a month; conferences; closed meetings; business people and company directors up to 5 days a month), and art. 3 defines the risk sectors on which art. 137, 8° depends: construction is VAT royal decree No. 1 art. 20 § 2 works that also fall within one of four listed joint-committee scopes (cumulative), plus meat processing and cleaning. The record says the risk-sector decree was not read and leaves exceptions empty, so it omits the cumulative construction test and the exclusions that decide whether a posted self-employed person must declare.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Replace the not-read limitation with the art. 3, 1° cumulative construction definition (link lk-88bfb069-9fc6-4654-89cf-681963ecfae8 / lk-f77164ce-01a4-4c8a-b8c7-1229f386296f) and add the art. 2 exclusions (lk-293d35e4-72e3-423f-ad1d-48a9e376bc96) as exceptions with EXCEPTION_TO edges.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As Opus a f1 and f2: cumulative art. 3, 1° risk-sector condition (with lk-88bfb069, lk-f77164ce) and art. 2 exclusions (lk-293d35e4) added; links by ID (schema 1.1.0).",
+          "resolutionEvidence": [
+            "p-92e2747bcaa214842902fd28",
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-023be845464bc5a72615278a",
+            "p-7eba38c3e8d5524148ea23f7",
+            "p-fbb20b225562a202705bfb59",
+            "p-b70c63f626fb5743a6c2a04e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2abb0c90b0716c1e7bff40cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2451785af2eaf4b45001c283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eba9e25b0d7492a5e48327f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-def3153e633d38b2c8109f1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-494875a935f9e4ee1752cd9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10d6343da8952cda0030075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2aa1f2b9222527f22a4189e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae098b2f87ecc456bec4bbb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb20b225562a202705bfb59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf4260176f58a6228b75671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577b34ffebd96c6c280f17ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66040b870d2528b9e7f3a96c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30f0acd0e796f2dc578587f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30f0cbaf29de39f2755181a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa66e8ced311b1489cb337c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2be164e692999709275516a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2a55aa76faedee84cf11b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eba38c3e8d5524148ea23f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b70c63f626fb5743a6c2a04e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived Programme Act (4 June 2024) and royal decree of 20 March 2007 (10 November 2022) (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: cumulative art. 3 risk-sector condition and art. 2 exclusions added; cross-reference note moved from conditions to limitations."
+    },
+    {
+      "propositionId": "lk-f6ab9fb8-392a-4eb3-8786-0f7312e17667",
+      "inputSha256": "411c344acaf4d8d96010761288f2d24d33a10d86cc88789745fbae5c466ca948",
+      "outputSha256": "82420f6b5b78ee6972548ad71970175031be75b98814b263bfb24cf583fd7425",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The royal decree of 20 March 2007 is archived and was not 'not readable': art. 8 exempts natural persons using posted workers for strictly private purposes, and art. 7 sets the report's data. The record leaves it as 'not read here'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State the art. 8 private-purpose exemption (not available to a construction company) and drop 'not read here'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now state the art. 8 private-purpose exemption (not available to a construction company acting in business, but to a private household client), with lk-9e090a82; 'not read here' removed; the action names the art. 7 data.",
+          "resolutionEvidence": ["p-13461db86d1b0f1c0c8a5cf2", "p-33a20ccffeca2ab946a4ff73"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The Limosa royal decree of 20 March 2007 (limosa-royal-decree-2007-03-20, Justel consolidated to 10 November 2022) is archived and binding. Art. 141 covers persons of art. 137, 2° within the chapter; categories excluded from the chapter by Limosa royal decree art. 1 (for example urgent repair technicians up to 5 days a month, international transport, closed meetings) need no declaration, so a missing receipt for them does not trigger the user report. The record says the report applies to every posted employee who cannot show the receipt, which overstates the duty for a construction company receiving such workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add a condition that the worker belongs to a category not excluded by Limosa royal decree art. 1 (lk-64f26606-534d-467d-889d-16e7930340c6, lk-d2e06824-c770-4fa7-b0c5-45f93ca6e68b), with EXCEPTION_TO edges.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified royal decree art. 1 and Programme Act art. 138, second paragraph: the condition now limits the report to posted employees within the chapter, and an exception states that categories excluded by art. 1 need no declaration and so trigger no report (construction outside the eight-day assembly exclusion, art. 10), with lk-64f26606 and the successors of lk-d2e06824; kept as an exception, as in the twin record lk-1ba03ece.",
+          "resolutionEvidence": [
+            "p-d4495f87122afadeb081cf88",
+            "p-7eba38c3e8d5524148ea23f7",
+            "p-fbb20b225562a202705bfb59",
+            "p-b70c63f626fb5743a6c2a04e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The exemption power has been used: Limosa royal decree art. 8 exempts a natural person engaging posted workers for strictly private purposes (lk-9e090a82-f863-4b13-b302-12c5aa2e9160). It does not cover a construction company, but it covers its private clients.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Name the art. 8 exemption and link lk-9e090a82; drop \"not read here\".",
+          "resolutionNote": "As Opus a f1.",
+          "resolutionEvidence": ["p-13461db86d1b0f1c0c8a5cf2"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f3] lk-1ba03ece-a18f-4b53-ba04-6ee971a44f32 also records art. 141 in the consolidated text; the overlap has no edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Link or merge the overlapping consolidated art. 141 records.",
+          "resolutionNote": "A limitation now names lk-1ba03ece as the overlapping art. 141 reading with RSZ guidance; no typed edge at schema 1.1.0."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53f4d577d01610752fb647a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2451785af2eaf4b45001c283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551e07b5f5dfff13ca796013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7119f362778e61cd9ccc021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae098b2f87ecc456bec4bbb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb20b225562a202705bfb59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf4260176f58a6228b75671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577b34ffebd96c6c280f17ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13461db86d1b0f1c0c8a5cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33a20ccffeca2ab946a4ff73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b70c63f626fb5743a6c2a04e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived Programme Act (4 June 2024) and royal decree of 20 March 2007 (10 November 2022) (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: art. 8 private-purpose exemption, art. 1 chapter exclusions and art. 7 data added; overlap with lk-1ba03ece noted."
+    }
+  ]
+}
