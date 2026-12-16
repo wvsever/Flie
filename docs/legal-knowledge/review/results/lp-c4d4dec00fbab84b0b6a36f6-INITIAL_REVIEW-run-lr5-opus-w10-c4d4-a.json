@@ -1,0 +1,624 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4d4dec00fbab84b0b6a36f6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-c4d4-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:26Z",
+  "completedAt": "2026-12-16T03:11:44Z",
+  "assigned": [
+    "lk-23557173-22aa-4edc-8ba8-beabee751e3a",
+    "lk-411d3886-d4ab-45a5-bc74-5d36dfb578da",
+    "lk-4eac78d4-64d1-41ee-880e-2fa60ad670c1",
+    "lk-55b2605d-9165-45c5-96b7-71df0bd4735b",
+    "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+    "lk-7605bd0f-5659-4b0e-b82f-d7fb9043cfb6",
+    "lk-9d07c3bb-55cf-41b4-9bb4-72ce0f4f6c87",
+    "lk-9d5ec1f3-35f4-48a3-8421-093d6c7f3b03",
+    "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+    "lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-23557173-22aa-4edc-8ba8-beabee751e3a",
+      "inputSha256": "37be41a1cab0e0ec4e311565fe4ceb996c0cb56df20f760851dc000aa6ca2815",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Six definitions of art. 2, 16° to 21°, are grouped in one record; acceptable as a definition cluster from one paragraph of one article, but each term is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Optionally keep as a definition cluster and say so in the limitations, or split the contractor definition (16°) from the contract-type definitions (17°-21°).",
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title paraphrase drops elements of the text: art. 2, 18°, c) requires that the aanbesteder 'exercises a decisive influence on the type or design of the work', and 'aanbesteders' (art. 2, 5°) covers contracting entities as well as contracting authorities; 17° also includes title 3 contracts of public undertakings and holders of special or exclusive rights.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Render 18° c) with the decisive-influence condition and translate 'aanbesteder' as contracting authority or entity (art. 2, 5°).",
+          "rootCause": "TRANSLATION",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f2081cdf2e5ddbb9cf15f7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93e1f944893d367cae889a6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Annex I to the Act of 17 June 2016 (list of works activities; not reproduced in the archived Justel text)"
+      ],
+      "attestation": {
+        "propositionSha256": "37be41a1cab0e0ec4e311565fe4ceb996c0cb56df20f760851dc000aa6ca2815",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Definitions match art. 2, 16°-21°, of the archived Justel text (updated to 16 February 2026). Annex I is not reproduced in the archived Justel copy (image not included)."
+    },
+    {
+      "propositionId": "lk-411d3886-d4ab-45a5-bc74-5d36dfb578da",
+      "inputSha256": "c77837d03c40a564112852ee5eac63ffd85f770151e80a4b139849e9c147aeb8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record combines two independently amendable rules with different actors: art. 147 § 5, second paragraph (title 3, contracting entity, 'the economically most advantageous tender') and art. 66 § 1, third paragraph (title 2, contracting authority, 'the tender of the tenderer to whom it intends to award'). The title 2 rule is placed in /conditions as if it were a prerequisite of the title 3 rule, which misstates the logic; for most construction clients (municipalities, regions) the title 2 rule is the operative one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "SPLIT into a title 3 record (art. 147 § 5) and a title 2 record (art. 66 § 1, third paragraph), each with its own actor, with art. 7 as a linked dependency rather than a condition.",
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Arts. 66 and 147 are in titles 2 and 3 and therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it. Art. 7 (title 1) still applies below EUR 30,000.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Both rules apply 'without prejudice to' § 2 of art. 66 and § 6 of art. 147 (examination of tenders before checking suitability); the record mentions this only in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add the 'onverminderd' reference as an explicit limitation of the rule.",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa2f2eeb14707c2cfdf4961b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcc3296e113f4628b9b407d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e90b112d89e78f450ebf412",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c77837d03c40a564112852ee5eac63ffd85f770151e80a4b139849e9c147aeb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 147 § 5, 66 § 1 and 7 verified in the archived Justel text; content is correct but compound and lacks the art. 92/162 value exclusion."
+    },
+    {
+      "propositionId": "lk-4eac78d4-64d1-41ee-880e-2fa60ad670c1",
+      "inputSha256": "1b2ea95e11fd59aa3207388f7764bf9ff8a6bea604a74cb33e5c3913bbe51bbc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Art. 57 (title 2, chapter 3) therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' fits poorly: art. 57 is a permission for the authority with consequences (bound only by fixed parts) and limits on extensions.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Consider kind 'permission' or 'rule' as the schema allows.",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94fedc8845b0b4ffbf8cc5b8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1b2ea95e11fd59aa3207388f7764bf9ff8a6bea604a74cb33e5c3913bbe51bbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Art. 57 matches the archived text, including 'over het algemeen' four years and the duty to show the need."
+    },
+    {
+      "propositionId": "lk-55b2605d-9165-45c5-96b7-71df0bd4735b",
+      "inputSha256": "c60453d812d2527512346c4abed3aa6858ec47a8088423ec904f5d9b020f0f7e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 136 (title 3, contracting entity, choice stated in the contract documents) and art. 56 (title 2, contracting authority, choice stated in the contract notice, and 'without such statement no variants or options are allowed') are separate, independently amendable rules with different actors and different publication requirements; the title 2 rule is placed in /conditions of the title 3 rule. The record also bundles distinct consequences (statement of choice, free variants, base-tender requirement, no duty to order options).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "SPLIT into a title 2 record (art. 56) and a title 3 record (art. 136); consider a separate record for the free-variant rule below the EU thresholds.",
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Arts. 56 and 136; the 'free variants and free options below the EU publication thresholds' rule therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it. The record's statement that below the EU thresholds tenderers may submit free variants and options is thus wrong for contracts below EUR 30,000.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-783b4a8e8adaef0e499da8c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9abcd22fc5d0bfd4073946e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c60453d812d2527512346c4abed3aa6858ec47a8088423ec904f5d9b020f0f7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 56 and 136 verified; free-variant rule overstated for low-value contracts."
+    },
+    {
+      "propositionId": "lk-6351995a-ab0d-4b34-8a00-6b88e519b929",
+      "inputSha256": "74f482cdad517615712e1f618e382a9dceaaa673895a94ac0ab0aba5e7451c87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition on exclusion grounds of arts. 67-69 where the entity is a contracting authority comes from art. 151 § 1, second paragraph, and is a separate rule not needed for the ESPD submission duty; the title 2 timing line likewise belongs to a title 2 record on art. 73.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e10", "e11"],
+          "proposedCorrection": "Move the art. 151 § 1 sentence and the title 2 timing to separate or linked records.",
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "For title 3 the royal decree of 18 June 2017, art. 130, last paragraph (inserted from 18 April 2018), brings into force art. 73 § 2 'read together with art. 151 § 3, first and second paragraph' on 18 April 2018; the record attaches that date only to the electronic form, while the text can be read as also dating the art. 151 § 3 ESPD duty itself for title 3. Historical only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "State the decree wording verbatim and that the date may cover the art. 151 § 3 duty too.",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4296f2065c28338a35f51c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac3e0abf51e19952f2bf60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cb1d444b2024f1a1dd3399f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-320054ca94981f49b0e442ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f373e33eabc4f9caef8d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "EU publication thresholds (Commission delegated regulations; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "74f482cdad517615712e1f618e382a9dceaaa673895a94ac0ab0aba5e7451c87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Art. 151 § 3 and art. 73 § 2 verified; entry-into-force dates confirmed in both archived royal decrees (KB 15 April 2018 amendment). Rule applies only at or above the EU threshold, so the EUR 30,000 exclusion does not change it."
+    },
+    {
+      "propositionId": "lk-7605bd0f-5659-4b0e-b82f-d7fb9043cfb6",
+      "inputSha256": "4c5fb1d791b96aff6d5cb8208e255c4446a3fc5b02a3ea01480d37b607f94621",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 70 sits in title 2 and, like arts. 67 and 69, does not apply to contracts below EUR 30,000 (art. 92); in title 3 it applies through art. 151 § 1, third paragraph. Neither point is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add both scope notes to the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 70 § 2, second sentence ('De aanbestedende overheid geeft in de opdrachtdocumenten aan dat de onderhavige paragraaf van toepassing is') is an instruction to the authority; reading it as a condition ('where the contract documents say so') is one interpretation and should be marked as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Phrase as: the authority must state in the documents that § 2 applies; the effect of a missing statement was not researched.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05ef94cff7628ce3e4929b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c5fb1d791b96aff6d5cb8208e255c4446a3fc5b02a3ea01480d37b607f94621",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Art. 70 §§ 1-3 (as amended by the Act of 18 May 2022, from 31 May 2022) verified in the archived text."
+    },
+    {
+      "propositionId": "lk-9d07c3bb-55cf-41b4-9bb4-72ce0f4f6c87",
+      "inputSha256": "e0e5e9b7bf209b340aeb6b3018e1c27fabfbec7b26aa1c7951a7e5f91d38cd75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "Art. 14 does not apply to contracts below EUR 30,000 (arts. 92 and 162 exclude it), and art. 14 §§ 2-4 contain exceptions; the 1 January 2020 date for 'other contracts below the EU threshold' should say so.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add that the staged dates do not make art. 14 apply to contracts below EUR 30,000.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the Act's note 'is simply not updated'; the archived note in fact reproduces both the original 2017 wording and, under 'Art. 73, § 2,: 18-04-2018', the amended wording.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Correct the limitation.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Entry into force of the Act for titles 2 and 3 (KB arts. 131 and 129) and the staged dates of art. 14 § 1 (KB arts. 132 and 130) are separate provisions; tolerable for a historical date record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Optionally split.",
+          "rootCause": "COMPOUND",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12950f4a755d443510aa050f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9f4fc0af9f049ca57ecc3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34c1d3757b362750497f329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f373e33eabc4f9caef8d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4e6d6f301ab76dd56e99048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-320054ca94981f49b0e442ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0e5e9b7bf209b340aeb6b3018e1c27fabfbec7b26aa1c7951a7e5f91d38cd75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Dates verified in art. 193 notes and in arts. 129-132 of both archived royal decrees."
+    },
+    {
+      "propositionId": "lk-9d5ec1f3-35f4-48a3-8421-093d6c7f3b03",
+      "inputSha256": "43928bea7a394e501486c207f43f7ef085c2a008e6635d8c3b76aac1d45cd597",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Art. 135 (title 3) therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' fits poorly for a permission with consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Consider kind 'permission' or 'rule'.",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b240f044288134b19f3fa1c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "43928bea7a394e501486c207f43f7ef085c2a008e6635d8c3b76aac1d45cd597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Art. 135 matches the archived text (eight years, 'over het algemeen')."
+    },
+    {
+      "propositionId": "lk-a39828f4-af4d-49b4-be29-7108b916d043",
+      "inputSha256": "64fa224e161674613924627959ed37d1a33900180ab8266f4e19353b82805682",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Arts. 92 (title 2) and 162 (title 3) of the Act, as consolidated (amended by the Acts of 22 December 2023 and 8 February 2023, the latter from 1 January 2025), make public contracts with an estimated value below EUR 30,000 subject only to title 1 (except arts. 12 to 12/8 and 14), the personal and material scope rules of chapter 1 of title 2 or 3, and art. 165 § 2; such contracts may be concluded by accepted invoice. Art. 69 (title 2, chapter 4) therefore does not apply to contracts below EUR 30,000, a range in which many small construction contracts fall; the record states the rule without this value-based exclusion from its own title and neither its conditions nor its limitations mention it. In title 3 the grounds apply through art. 151 § 1, not mentioned either.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition (and a negative scenario) that the rule applies only to contracts with an estimated value of EUR 30,000 or more (art. 92, or art. 162 for title 3), citing the art. 92/162 passages, and state that below that value only title 1 and art. 165 § 2 apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 69, third paragraph (Act of 18 May 2022, from 31 May 2022) also allows the authority to exclude before the competent authority's decision if all conditions, including the three-year calculation, are met; ground 2° also covers comparable situations under foreign procedures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e3"],
+          "proposedCorrection": "Add both points.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2bad6f675c139df59307d7e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "64fa224e161674613924627959ed37d1a33900180ab8266f4e19353b82805682",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for and execute public works contracts, so the rule is relevant to them as tenderers or contractors, within the scope limits noted.",
+        "blind": true
+      },
+      "notes": "Grounds 1° to 9°, three-year limit and management-member rule verified in the archived text."
+    },
+    {
+      "propositionId": "lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373",
+      "inputSha256": "b470c26ee89b786baa21c18b623b9c0d28dd4cec0e6246cf9892fdd64938b044",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Art. 2(1) of Directive (EU) 2024/2853 limits the directive to products placed on the market or put into service after 9 December 2026, and art. 21 keeps Directive 85/374/EEC applying to products placed on the market before that date. The record gives only the transposition deadline and never states this temporal scope, so it presents the disclosure duty and presumptions as covering all products; for most products a construction company installs today the old regime (Civil Code Book 6, arts. 6.41 ff.) remains the relevant one.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition that the rules concern only products placed on the market or put into service after 9 December 2026 (art. 2(1)), and that art. 21 keeps the 1985 directive for earlier products, citing those passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 9 (a defendant's duty to disclose evidence on request) and art. 10 (the claimant's burden of proof and three separate court presumptions) are different articles with different actors (defendant, claimant, national court) and independently amendable consequences; the record's actor and action cover only art. 9 while most of its conditions state art. 10.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e13"],
+          "proposedCorrection": "SPLIT into a disclosure record (art. 9) and a burden-of-proof/presumptions record (art. 10), each addressed as what Member States must provide.",
+          "rootCause": "COMPOUND",
+          "id": "f2"
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The condition on documents to be created ex novo rests on recital 42, which is not an operative provision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mark it as recital (interpretive) text, not a binding condition.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d591b4c49667cc6cd7950339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39cc9d5e81be601ff9c9f6f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian act transposing Directive (EU) 2024/2853 (existence unconfirmed, not archived)",
+        "Belgian Judicial Code rules on production of documents"
+      ],
+      "attestation": {
+        "propositionSha256": "b470c26ee89b786baa21c18b623b9c0d28dd4cec0e6246cf9892fdd64938b044",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that places products on the market or is otherwise an economic operator under art. 8 can be a defendant, but only through national transposing law that is not yet archived.",
+        "blind": true
+      },
+      "notes": "Arts. 9 and 10 wording verified in the archived Dutch text; Civil Code art. 6.47 verified. No Belgian transposition archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

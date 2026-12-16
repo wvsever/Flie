@@ -1,0 +1,785 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-017ce9faa8b3b0a3979222b6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-017c-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "670cca295e92276c4ad784e79f9d66b19d287b8e",
+  "startedAt": "2026-12-16T03:08:26Z",
+  "completedAt": "2026-12-16T03:10:53Z",
+  "assigned": [
+    "lk-00a2255d-7fa7-4f4f-ac8a-e429f1196e95",
+    "lk-49c923a4-71cd-4d98-8e07-1b9cc926f59e",
+    "lk-7a38237a-2898-4f42-a740-cb3138384436",
+    "lk-86989a7f-7a73-4aee-8919-cb3384c07b4a",
+    "lk-beb46842-420c-42b7-bdd8-ed3e7fc30815",
+    "lk-c4245c9f-0e74-4480-99f2-46ae73d1eca5",
+    "lk-d40665f3-a040-437d-a65b-93d4e8a15f80",
+    "lk-dc4eb612-0a54-4662-aa8b-6d16f18bcef9",
+    "lk-eb394734-5bf4-44ef-81e8-600e71643919",
+    "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00a2255d-7fa7-4f4f-ac8a-e429f1196e95",
+      "inputSha256": "4a9806e22ecfeb445401b1df2d66b1b4ae9e68bacfcfc9a1a894fa0856226fb7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two independently amendable rules with different triggers and consequences: the three-year limitation period of art. 16 (runs from knowledge of damage, defect and liable operator; national suspension/interruption kept) and the ten-year expiry period of art. 17 (runs from placing on the market/putting into service or from the substantial modification, with the 25-year latent-injury derogation in art. 17(2)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5", "e8"],
+          "proposedCorrection": "Split into (a) art. 16 limitation period and (b) art. 17 expiry period with its 25-year derogation; keep the Book 6 art. 6.52 comparison as a limitation in each successor and retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor names injured persons and liable operators, but the directive's addressees are the member states (art. 24); the limitations say so, the actor text does not.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the actor that the member states must provide these periods; injured persons and operators are affected only through national law."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-085ea456612c944445c41b9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed3ac0901401908de8200c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfac0402d2629a560cc52714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19238a36cd1708820ae61c8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8249397155c39ce639b51484",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081a4372b3bb2dd5305f326c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7acc945cb623d1d13123b6e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (EXISTENCE_UNCONFIRMED; no Belgian transposition archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4a9806e22ecfeb445401b1df2d66b1b4ae9e68bacfcfc9a1a894fa0856226fb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive (EU) 2024/2853 binds the member states and, under art. 2(1), covers products placed on the market or put into service after 9 December 2026; a Belgian construction company is reached only through a transposing act, none of which is archived.",
+        "blind": true
+      },
+      "notes": "Quotes and periods match arts. 16-17 and Book 6 art. 6.52; arts. 2(1), 21, 22, 24 read. Compound of two articles."
+    },
+    {
+      "propositionId": "lk-49c923a4-71cd-4d98-8e07-1b9cc926f59e",
+      "inputSha256": "178eeadcaaec453c89cf89a3c22a3612b7b7c5e4e52bacc8e4945d884f6844de",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles several distinct actors and consequences: primary liability of manufacturers and component manufacturers (art. 8(1)(a)-(b)), subsidiary liability of importer, authorised representative and fulfilment service provider (art. 8(1)(c)), the substantial-modifier-as-manufacturer rule (art. 8(2) with art. 4(18) and the art. 11(1)(g) defence), the distributor's conditional liability after a one-month identification request (art. 8(3)), joint and several liability (art. 12(1)) and the ban on contractual limitation (art. 15). The action text covers only the distributor rule, so the title is broader than the operative claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e9", "e10"],
+          "proposedCorrection": "Split at least into: (a) liable operators under art. 8(1); (b) substantial modifier treated as manufacturer (art. 8(2), 4(18), 11(1)(g)); (c) distributor liability after an unanswered identification request (art. 8(3)); (d) joint and several liability and no contractual limitation (arts. 12(1), 15). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Recital 39 (repairs that are not substantial modifications) is placed among exceptions; a recital is interpretive, not an operative exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move it to limitations as interpretive context from recital 39."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8de4d2539b3e4cccc7f6d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac0cc1a9efb4bac3e329aa69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8a029233aa29041b5e207c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfac0402d2629a560cc52714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63b19bdbf9d52a16c33f876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d591b4c49667cc6cd7950339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df108af6a6ffbd33ab3cd4a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5be1e7329353f1063d3afc4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15319f30cad0af0277761bae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fa2847255fa314c73a8ec54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e104d3049f02542de80c596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61853a49db221ad2f60bb0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-085ea456612c944445c41b9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (EXISTENCE_UNCONFIRMED; no Belgian transposition archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "178eeadcaaec453c89cf89a3c22a3612b7b7c5e4e52bacc8e4945d884f6844de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive (EU) 2024/2853 binds the member states and, under art. 2(1), covers products placed on the market or put into service after 9 December 2026; a Belgian construction company is reached only through a transposing act, none of which is archived.",
+        "blind": true
+      },
+      "notes": "Art. 8, 4(18), 11(1)(g), 12(1), 15 quotes verified; content accurate but compound."
+    },
+    {
+      "propositionId": "lk-7a38237a-2898-4f42-a740-cb3138384436",
+      "inputSha256": "0243d8f999c5750adae153f404b19c6cf0debb7a76ce8fa7d5f3a43e3c40f268",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Besides the temporal scope and transposition deadline (arts. 2(1), 21, 22(1)), the record states two unrelated, independently amendable rules: maximum harmonisation (art. 3) and the preservation of national contractual and other extra-contractual liability (art. 2(4)(b)). They have no timing trigger and do not belong in a deadline record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Keep this record to transposition deadline, temporal scope and the repeal/transition of Directive 85/374/EEC (arts. 2(1), 21, 22(1), 24); move art. 3 (maximum harmonisation) and art. 2(4)(b) (rights under other national liability rules unaffected) to their own records with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65be69be7d06b0a1b2a4bc96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa2847255fa314c73a8ec54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7a4c65fa13fe146043a452c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dc81d54ab44c5f3c38ac619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (EXISTENCE_UNCONFIRMED; no Belgian transposition archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0243d8f999c5750adae153f404b19c6cf0debb7a76ce8fa7d5f3a43e3c40f268",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive (EU) 2024/2853 binds the member states and, under art. 2(1), covers products placed on the market or put into service after 9 December 2026; a Belgian construction company is reached only through a transposing act, none of which is archived.",
+        "blind": true
+      },
+      "notes": "Dates and wording of arts. 2(1), 21, 22(1), 24 and recital 63 verified; the 9 December 2026 boundary note is fair documentation."
+    },
+    {
+      "propositionId": "lk-86989a7f-7a73-4aee-8919-cb3384c07b4a",
+      "inputSha256": "3e5bd9959b6863552a008db902c3c3d5e978eb21ea42b6cf02affe7b3655a442",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "A definition record also states a substantive liability rule: the art. 11(2) carve-out from the art. 11(1)(c) defence (related service, software, missing safety updates, substantial modification under the manufacturer's control). That rule applies to any economic operator, not only the manufacturer as the title says, and is independently amendable from the art. 4 definitions; the art. 2(2) open-source exclusion is likewise a scope rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Keep the record to the definitions of product, related service, component and manufacturer's control (art. 4(1)-(5)) with the Book 6 art. 6.42 comparison; state art. 11(2) in its own record (actor: an economic operator, conditional on the manufacturer's control) and art. 2(2) as a scope record or linked exception; retain this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15319f30cad0af0277761bae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8a029233aa29041b5e207c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe27332304e4529be7f7d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac0cc1a9efb4bac3e329aa69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e93f3d5f8561298f37b40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5be1e7329353f1063d3afc4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b8e7c0c9bc2c9c0d3f0e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a973f6abcbe609f9885a72ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (EXISTENCE_UNCONFIRMED; no Belgian transposition archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3e5bd9959b6863552a008db902c3c3d5e978eb21ea42b6cf02affe7b3655a442",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive (EU) 2024/2853 binds the member states and, under art. 2(1), covers products placed on the market or put into service after 9 December 2026; a Belgian construction company is reached only through a transposing act, none of which is archived.",
+        "blind": true
+      },
+      "notes": "Art. 4 definitions, art. 2(2), 11(2) and Book 6 art. 6.42 verified."
+    },
+    {
+      "propositionId": "lk-beb46842-420c-42b7-bdd8-ed3e7fc30815",
+      "inputSha256": "4fbfb5a6958f92fa892c68135b55b5f70107b0038099944380805dc16656b3f3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 92 § 1 (contractor must demolish and rebuild non-conforming work; otherwise ex officio at its cost and risk, plus fines; also for non-accepted products or work done in a prohibited period) is a distinct actor, trigger and consequence from the acceptance procedure of §§ 2-4 (authority draws up acceptance reports within fixed periods, guarantee period, summons). Merging by article is not a justification under the atomicity probe; § 1's ex officio and penalty consequences are also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e6"],
+          "proposedCorrection": "Split into (a) art. 92 § 1 demolition and rebuilding of non-conforming work, including ex officio performance at the contractor's cost and risk, fines, and the non-accepted products/prohibited-period case; and (b) art. 92 §§ 2-4 provisional and final acceptance procedure and guarantee period. Retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The Report to the King's remark that demolition is unnecessary when requirements can be met otherwise is commentary, listed as an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Move it to limitations as Report commentary, not an operative exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70844f504179259591edfdd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435b0009936a31a0cfc40df6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a69f37793eb7ec68f91c64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the archived Justel consolidation (updated to 16 September 2024) were not available"
+      ],
+      "attestation": {
+        "propositionSha256": "4fbfb5a6958f92fa892c68135b55b5f70107b0038099944380805dc16656b3f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 14 January 2013 applies to public works contracts within arts. 5-6 (estimated at EUR 30,000 or more, subject to art. 6) and binds a construction company acting as contractor, subject to derogations under art. 9.",
+        "blind": true
+      },
+      "notes": "Art. 92 operative text and arts. 5, 6, 9 read; periods correct."
+    },
+    {
+      "propositionId": "lk-c4245c9f-0e74-4480-99f2-46ae73d1eca5",
+      "inputSha256": "74c816a44d99d0e22126e35aaca6e080c47e627187a7898fad5496f06aeac569",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 81 third paragraph limits revised prices to quantities above three times the presumed quantity only 'ingeval van overschrijding' (in case of excess); the title and condition state it without that qualifier, which reads as if it also governed the under-half case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Prefix with 'In case of excess,'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-389efb41789bc112d709e454",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-280b542e81ab5f26fcfc79c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540d0a114aa137d300373925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6debb0c81e0fa75d33f66e7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-973f649afb8c43b451c4f6d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1fe7aed4141ac03e98cc3b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the archived Justel consolidation (updated to 16 September 2024) were not available"
+      ],
+      "attestation": {
+        "propositionSha256": "74c816a44d99d0e22126e35aaca6e080c47e627187a7898fad5496f06aeac569",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 14 January 2013 applies to public works contracts within arts. 5-6 (estimated at EUR 30,000 or more, subject to art. 6) and binds a construction company acting as contractor, subject to derogations under art. 9.",
+        "blind": true
+      },
+      "notes": "Art. 81 is one mechanism (revision request and its resolution); non-split justified. Thresholds, 30-day notice and late-notice effect verified."
+    },
+    {
+      "propositionId": "lk-d40665f3-a040-437d-a65b-93d4e8a15f80",
+      "inputSha256": "94214395d3d8446c4d955e27424309d570b20acbfc95355883701088ba9c3cf4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 76 §§ 2-3 contains three rules with distinct actors and triggers: the contracting authority's duty to set the start date within the class-dependent window with at least fifteen days' notice (and its exceptions); the contractor's duty to start on the notified day and continue regularly; and the contractor's right to demand termination when no start date is set by day 120/150, by registered sending within thirty days of the start order. The record's actor and action cover only the contractor's start duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into (a) authority sets the start date within the window and sends the start letter at least fifteen days before (with winter, urgency, later-phase and framework exceptions); (b) contractor starts on the notified day and continues regularly; (c) contractor's right to demand termination (§ 3). Retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ad888300261b8e484c3f437",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b2002b20fb1dea971c759f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f5172e3ae390226685ef6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08df42e75f1d25dcdc55350b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the archived Justel consolidation (updated to 16 September 2024) were not available"
+      ],
+      "attestation": {
+        "propositionSha256": "94214395d3d8446c4d955e27424309d570b20acbfc95355883701088ba9c3cf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 14 January 2013 applies to public works contracts within arts. 5-6 (estimated at EUR 30,000 or more, subject to art. 6) and binds a construction company acting as contractor, subject to derogations under art. 9.",
+        "blind": true
+      },
+      "notes": "Windows, notice and termination periods verified against art. 76."
+    },
+    {
+      "propositionId": "lk-dc4eb612-0a54-4662-aa8b-6d16f18bcef9",
+      "inputSha256": "2f04fbb78bd72a091f0932a1ec25d11ce55f5cb6ea403e75df7f9b0fd3f33a1c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 75 § 1 (the authority controls the works through service orders and reports, and all contract documents are notified by registered or equivalent electronic sending or acknowledged written document) is a separate rule of a different actor, framed here as a 'condition' of the contractor's direction duty, which it does not condition; the authority's right to have the representative replaced is a separate right framed as an 'exception'. The notification rule is reused by many other articles and independently amended (KB 2017).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into (a) art. 75 § 1 control by the authority and notification modes for contract documents; and (b) art. 75 § 2 contractor directs personally or appoints a representative, communicates the mandate in writing, and the authority may have the representative replaced (state as a right, with the Report's 'well-founded reasons' as commentary). Retain as SPLIT.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f5172e3ae390226685ef6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11ca35a52895962138c55994",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ad888300261b8e484c3f437",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the archived Justel consolidation (updated to 16 September 2024) were not available"
+      ],
+      "attestation": {
+        "propositionSha256": "2f04fbb78bd72a091f0932a1ec25d11ce55f5cb6ea403e75df7f9b0fd3f33a1c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 14 January 2013 applies to public works contracts within arts. 5-6 (estimated at EUR 30,000 or more, subject to art. 6) and binds a construction company acting as contractor, subject to derogations under art. 9.",
+        "blind": true
+      },
+      "notes": "Art. 75 text and art. 9 § 4 derogation statement verified."
+    },
+    {
+      "propositionId": "lk-eb394734-5bf4-44ef-81e8-600e71643919",
+      "inputSha256": "dda64a90461860e99c5963a33103c2a715e6b7f9158d3fc9a71f0aa5281e0fe1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The exception 'art. 90 does not apply to a works promotion contract when the promoter owns the land' comes only from the Report to the King on art. 96; operative art. 96 and the whole promotion-contract section (arts. 96-103) were repealed by the royal decree of 22 June 2017, art. 46, in force 30 June 2017. The record states a repealed exception from commentary as current, contrary to its own limitation that the operative text is followed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Delete the promotion-contract exception (or move it to limitations as historical: the 2013 Report described an exception in art. 96, repealed by KB 22 June 2017 art. 46 from 30 June 2017).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6087ee65650b177bea414b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf70c2766a181d1cca752fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b6325311adb36538eb9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65abd6557213ee974f545c60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f1707ec1f288b5c99728187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435b0009936a31a0cfc40df6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7120ed71c87143950988a6a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3564ffcd2481d8b4d7c7bc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the archived Justel consolidation (updated to 16 September 2024) were not available"
+      ],
+      "attestation": {
+        "propositionSha256": "dda64a90461860e99c5963a33103c2a715e6b7f9158d3fc9a71f0aa5281e0fe1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 14 January 2013 applies to public works contracts within arts. 5-6 (estimated at EUR 30,000 or more, subject to art. 6) and binds a construction company acting as contractor, subject to derogations under art. 9.",
+        "blind": true
+      },
+      "notes": "Art. 90 operative text verified; art. 96 consolidated text shows repeal."
+    },
+    {
+      "propositionId": "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb",
+      "inputSha256": "c7d840ad1d1dcf92beb26cb92a27486efb62a881a48eee3d57760bdc872abd55",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three articles with different actors, triggers and consequences are combined: ex officio measures by the authority after an unanswered or rejected defence (art. 47), three-year exclusion after a hearing (art. 48), and the contractor's right to refund of delay fines with a ninety-day forfeiture period (art. 50). The action text mixes authority and contractor duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e8", "e10"],
+          "proposedCorrection": "Split into (a) art. 47 ex officio measures, (b) art. 48 exclusion, (c) art. 50 refund of delay fines (with § 3 forfeiture period); retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 50 § 1, 1° refers to the circumstances of art. 38/9 § 1 (circumstances foreign to the contracting authority), not simply 'unforeseeable circumstances'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Describe them as the circumstances of art. 38/9 § 1 (foreign to the contracting authority) arising before the contractual deadline.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74f4dacf3cbe99cea51b5afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b0d549d9254dd0a6e03fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c637bd9a99e2b743ead9cc5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the archived Justel consolidation (updated to 16 September 2024) were not available"
+      ],
+      "attestation": {
+        "propositionSha256": "c7d840ad1d1dcf92beb26cb92a27486efb62a881a48eee3d57760bdc872abd55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 14 January 2013 applies to public works contracts within arts. 5-6 (estimated at EUR 30,000 or more, subject to art. 6) and binds a construction company acting as contractor, subject to derogations under art. 9.",
+        "blind": true
+      },
+      "notes": "Arts. 47-50 and 38/9 read in the consolidated text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 670cca295e92276c4ad784e79f9d66b19d287b8e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}
