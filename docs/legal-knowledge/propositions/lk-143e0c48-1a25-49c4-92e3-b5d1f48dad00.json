@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-143e0c48-1a25-49c4-92e3-b5d1f48dad00",
   "kind": "prohibition",
   "title": "VLAREM II art. 5.38.0.3 (version from 1 October 2019): in rooms of a classified explosives installation (rubric 38), no flame heating, smoking, hot work, flammable pipes or other flammable products",
@@ -71,18 +71,10 @@
     "Chapter 5.38 applies to installations in rubric 38 and is without prejudice to the federal rules under the law of 28 May 1956 on explosives (article 5.38.0.1, read for context only).",
     "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists art. 5.38.0.3 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
     "Register entries: the environmental permit conditions of a classified installation (REG-21d350fa) and fire precautions during works such as hot work (REG-632154b9). A contractor working in such a room is bound by the smoking and hot-work ban as far as § 2 reaches 'in de lokalen'; the other paragraphs bind the operator.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines.",
+    "LR5 improvement 2026-12-15: split into lk-20d02243-ba79-4147-8ec6-4bad5a984ec8, lk-da620e4c-ed14-48f7-97df-49ff3da1c0c4, lk-d1fd0af1-34e2-4593-89a8-a3a178b523a5, lk-30307aa3-155e-42b8-aecf-b52f212697e0 (heating, § 1; smoking and hot work, § 2; pipes, § 3; storage of other combustibles and GHS01/GHS02 products, § 4). Correction carried into the successors: 'flammable pipes' and 'other GHS01 or GHS02 products' in this title are imprecise; § 3 names flammable gases of category 1 and flammable liquids of categories 1 to 3, and § 4 also names other easily combustible materials."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "780d8dc6adf644af0f04931bff18b51cedb52b3e1bf1009158c0756c11217c42",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.38.0.3, §§ 1 to 4 (version from 1 October 2019, no end date in the table of contents) was read in full and each ban is quoted. It bears on a company that keeps explosives in a rubric 38 installation and on a contractor doing hot work in such a room; only § 2 reaches everyone in the room, as the proposition says."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -90,5 +82,15 @@
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the four prohibitions of art. 5.38.0.3 §§ 1 to 4, which differ in room scope (§ 2 also covers rooms where explosives are prepared, handled or processed) and addressee; two blind Opus initial reviews (run-lr5-opus-w6-cab8-a and -b, 15 December 2026) asked for a split. Original meaning is kept unchanged.",
+    "successorIds": [
+      "lk-20d02243-ba79-4147-8ec6-4bad5a984ec8",
+      "lk-da620e4c-ed14-48f7-97df-49ff3da1c0c4",
+      "lk-d1fd0af1-34e2-4593-89a8-a3a178b523a5",
+      "lk-30307aa3-155e-42b8-aecf-b52f212697e0"
+    ]
+  }
 }

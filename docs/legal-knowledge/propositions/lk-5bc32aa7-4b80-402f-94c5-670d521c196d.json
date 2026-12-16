@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5bc32aa7-4b80-402f-94c5-670d521c196d",
   "kind": "obligation",
   "title": "Transformers, including mobile site transformers (VLAREM II art. 6.13.2.2 § 1 and, for rubric 12, art. 5.12.0.2 § 1): transformers containing PCBs or PCTs are prohibited (save those VLAREMA still allows), transformers are protected against rain and groundwater, a liquid-tight bund under the transformer collects leaking dielectric fluid (for existing transformers at the first renewal, change, replacement or move), and indoor transformer rooms have EI 60 walls and self-closing EI1 30 doors and windows, except outdoors or in closed metal cabinets",
@@ -105,7 +105,8 @@
   "limitations": [
     "The two chapters differ in scope: chapter 6.13 for the non-classified installations of art. 6.13.1.1 (including mobile site transformers) and chapter 5.12 for installations in rubric 12; the wording of the two § 1 texts is almost identical. The additional conditions for remaining PCB transformers in art. 5.12.0.2 § 2 and 6.13.2.2 § 2 were read and summarised only.",
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…), plain text without version IDs; the article heading gives the start date of the archived wording. Whether this wording is still in force on the date of use, and later amendments, were not verified against the Belgian Official Gazette.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked.",
+    "LR5 improvement 2026-12-15 (Opus): two blind initial reviews (run-lr5-opus-w6-9248-a and -b) found this record compound: art. 6.13.2.2 (Part 6, non-classified transformers of art. 6.13.1.1, 1°-2°, including mobile site transformers) and art. 5.12.0.2 (rubric 12 installations) are separately amendable articles with different scopes, and art. 5.12.0.2 also covers shunt reactors (rain protection and bund), which this record omits. Split into lk-222bbab8-d91c-4b3c-afc5-14136ee818d9 (art. 6.13.2.2) and lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b (art. 5.12.0.2). Use the successors; this text is kept for history only."
   ],
   "secondOpinions": [
     {
@@ -121,14 +122,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8c7e22f83aad1ac1ab7d785cb3de108365d6a01d0b570d83d9a32116be48f1fa",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: VLAREM II arts. 6.13.1.1, 6.13.2.1, 6.13.2.2, §§ 1 and 2 and 5.12.0.2, § 1 (versions from 12 December 2022) were read; the PCB ban with its VLAREMA exception, the rain and groundwater protection, the liquid-tight bund (for an existing transformer at the first renewal, change, replacement or move) and the EI 60 and EI1 30 room rule with its open-air and metal-cabinet exception are as quoted. It bears on a contractor with a mobile site transformer of 100 kVA or more."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 6.13.2.2 (non-classified transformers) and art. 5.12.0.2 (rubric 12 transformers and shunt reactors), two articles with different scopes; two blind Opus initial reviews (run-lr5-opus-w6-9248-a and -b, 15 December 2026) asked for one record per article. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-222bbab8-d91c-4b3c-afc5-14136ee818d9",
+      "lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b"
+    ]
   }
 }
