@@ -59,10 +59,20 @@ jobs:
               fi
               # Ignore unrelated or superseded source CI. Main completion still
               # wakes a nonempty queue; incomplete event data fails open.
-              if [[ -n "$CI_BRANCH" && "$CI_BRANCH" != main && "$CI_HEAD" =~ ^[0-9a-f]{40}$ ]] &&
-                 ! awk -F '\t' -v ref="$CI_BRANCH" -v sha="$CI_HEAD" '$1 == ref && $2 == sha { found=1 } END { exit !found }' <<<"$members"; then
-                echo "CI completion is not for a current queued head."
-                exit 0
+              if [[ -n "$CI_BRANCH" && "$CI_BRANCH" != main && "$CI_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+                matched=false
+                complete=true
+                while IFS=$'\t' read -r branch sha; do
+                  if [[ -z "$branch" || ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+                    complete=false
+                  elif [[ "$branch" == "$CI_BRANCH" && "$sha" == "$CI_HEAD" ]]; then
+                    matched=true
+                  fi
+                done <<<"$members"
+                if [[ "$complete" == true && "$matched" == false ]]; then
+                  echo "CI completion is not for a current queued head."
+                  exit 0
+                fi
               fi
             fi
           fi
