@@ -1,0 +1,851 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a2b2d4083bdac9df3c94193a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-fin2-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66c2ff05c7bd8704c6aee7da24b7622de3755b06",
+  "startedAt": "2026-12-16T07:44:22Z",
+  "completedAt": "2026-12-16T07:48:48Z",
+  "assigned": [
+    "lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0",
+    "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+    "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+    "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+    "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+    "lk-6bccbf7d-2890-4358-8016-26daeeaeece4",
+    "lk-8da22f7f-5e43-4426-a45b-52d3aca305da",
+    "lk-a343c522-34d6-4ae6-a107-9a68e72084b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0",
+      "inputSha256": "a0a3b1ce74b4b16683a374ff15df520436f95cb32d9e386f5eb11810de328503",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins three separately sanctioned offences of the Walloon art. 12: § 1 (employing a foreign national not allowed to stay more than three months), § 2 (failing, for a third-country national, to check the residence permit beforehand, keep a copy available and declare start and end; with the forged-document rule) and § 3 (employing without a work permit or card, beyond its limits, duration or after withdrawal, or not handing over the permit). They have distinct triggers and independently amendable penalties (§§ 1-2: six months to three years and/or EUR 600-6,000 or an administrative fine of EUR 300-3,000, read as level 2; § 3: fine only EUR 100-1,000 or EUR 50-500, read as level 1), and the court bans and closures of §§ 5-6 apply only to §§ 1, 2 and 4, with § 8 limiting them for § 3. The Flemish twins are separate records per offence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e8", "e11"],
+          "proposedCorrection": "Split into successors for § 1 (illegal-stay employment), § 2 (residence-check, copy and declaration duties with the forged-document exception) and § 3 (permit and card offences), each with its own statutory penalty, its art. 78 level reading (level 2 for §§ 1-2, level 1 for § 3), the per-worker multiplication and the §§ 5-8 court measures as they apply to it; keep this record as SPLIT with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e19"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3187ceea5465f99c66eb51f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4241f98c545c711df590188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66ac7d49da23267eabb7c862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dab5007acdd555dfc8cf9560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22e3b59151beee3b2beeb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee2c052d595af96a99dce4a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 28 February 2019 (administrative fines, possible exceptions)",
+        "Walloon amendments after the archived Justel copy (9 July 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "a0a3b1ce74b4b16683a374ff15df520436f95cb32d9e386f5eb11810de328503",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employers in Wallonia, including construction companies, that employ foreign nationals are directly within art. 12.",
+        "blind": true
+      },
+      "notes": "Quotes, the Walloon wording (in force 1 July 2019), the art. 78 level readings and the x8 arithmetic were verified against the archived Justel texts; Book I applies through Special Act art. 11 and Criminal Code art. 77. Blocking point is atomicity only."
+    },
+    {
+      "propositionId": "lk-2d87b730-d26c-4be5-90e3-dd942da75b56",
+      "inputSha256": "f226046d52e48cff18f0eea048eb6f82d4255f3939abf797bdb5d197062e6bda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-343c942157cccce7dcb8b0ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc"
+      },
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (amending art. 12/4; known only through the Justel consolidation)",
+        "Flemish decree of 30 April 2004 (possible administrative-fine alternative)"
+      ],
+      "attestation": {
+        "propositionSha256": "f226046d52e48cff18f0eea048eb6f82d4255f3939abf797bdb5d197062e6bda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors in Flanders are the contractors of such private principals; the rule is relevant context for them.",
+        "blind": true
+      },
+      "notes": "Art. 12/4, § 3 and § 1, last paragraph (TOEKOMSTIG RECHT version, note 4 in force 1 January 2026) verified; private-purpose natural-person principal punished only on prior knowledge; level-2 and x8 reading checked against art. 78 and Flemish art. 16."
+    },
+    {
+      "propositionId": "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+      "inputSha256": "4b3f903274a7bf0452598c057f6ada7b60a6503b94260fc4d6006024a5f33812",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title packs the art. 1bis entitlement, the art. 2 half-payment permission, the art. 4 release and the FPS posting-sheet reading into one sentence; art. 2 also has its own record (lk-c22ab872). The operative content is accurate and the guidance is labelled as such, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e17", "e21", "e3"],
+          "proposedCorrection": "Shorten the title to the art. 1bis entitlement and its scope; leave arts. 2-4 and the posted-worker reading to the exceptions, conditions and the linked records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64807aaa6661ed3ad0e1451c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c628d2f28c09adff6fb20e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13785ee87444126e867574d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2ada328570ae84734e66bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef5d5705207b3c51cbb08ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-820d5d803032517749df1787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4af0e179f7cfc5ed5c35569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-543f92f3e3fec5365f7c4107",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9dcd3047ed98ece95fd9a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4096babafaf3db1bf7e3ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c5be75bc9e4e7e002a5a28d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-011d22ad1db5bbeb5a0436dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f2e3f52dbab2158457bad7f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 16 December 1981 after 23 June 1999 (later amendments or repeal)",
+        "Fund for Security of Existence (construction) conditions for the complement"
+      ],
+      "attestation": {
+        "propositionSha256": "4b3f903274a7bf0452598c057f6ada7b60a6503b94260fc4d6006024a5f33812",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to manual workers and employers of PC 124 undertakings with a listed normal activity, i.e. construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 1bis, 2, 3, 4 of the royal decree of 16 December 1981 and art. 5, §§ 1-2 of the Posting Act verified; FPS sheet kept as guidance; the consolidation stops at 23 June 1999 and later amendments stay unknown as the record says."
+    },
+    {
+      "propositionId": "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+      "inputSha256": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 12/4, § 1, third and sixth paragraphs define how the due-diligence condition is met (having the direct (sub)contractor provide identification data and data on its foreign workers' residence and employment; asking for missing data and informing the social-law inspectors when it does not respond). The record states due diligence only as 'appropriate due diligence' and mentions the sixth-paragraph steps in passing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Add a sentence (or a link to the record that states it) that due diligence is met through the data of § 1, third paragraph, and the request-and-notify steps of the sixth paragraph, with the details set by the Flemish Government in art. 79/1 of the 2018 decree."
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e27", "e28"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f544342d50d21fece20ff34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09067feb4c0bcbacd3f64e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc7e09db768841fb7e6fe44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (amending art. 12/4; known only through the Justel consolidation)",
+        "Flemish decree of 30 April 2004 (possible administrative-fine alternative)"
+      ],
+      "attestation": {
+        "propositionSha256": "5e34d3395946a9b4a89c21e72b1e1931feb92b718f3ae7076a48b22621e670dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish contractors and principals of construction works, a listed risk sector, are directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 12/4, § 1 (TOEKOMSTIG RECHT; notes 4 and 5 in force 1 January and 19 July 2026), art. 79/3 of the 2018 decree with the 2025 and 4 September 2026 amendments (16 October 2026) and RD 27 December 2007 art. 31 verified. Guidance is labelled as guidance."
+    },
+    {
+      "propositionId": "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+      "inputSha256": "be42130d2d765ffbbab2f423b8cbc420eb5691d30f282d16d0cba04d8c804f67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e275a8584fc15f557e39f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee2c052d595af96a99dce4a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Criminal Code arts. 269-274 (reserved by art. 12/3)"],
+      "attestation": {
+        "propositionSha256": "be42130d2d765ffbbab2f423b8cbc420eb5691d30f282d16d0cba04d8c804f67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction companies recruiting foreign workers through intermediaries in Flanders.",
+        "blind": true
+      },
+      "notes": "Flemish art. 12/3, § 1 (1° to 4°, 4° as amended 26 July 2025) verified; the four acts share one penalty paragraph, so the non-split is justified. Art. 14 recidivism and the level-2/x8 reading checked."
+    },
+    {
+      "propositionId": "lk-6bccbf7d-2890-4358-8016-26daeeaeece4",
+      "inputSha256": "2a93ba15e62c9ee8b1983dd674c0e965944444b827906cd13fb5147a395eb800",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "From 1 September 2026 art. 1 of the Act of 5 March 1952 (as amended by art. 2 of the Act of 16 March 2026, archived criminal-surcharges-act-1952-03-05) raises criminal fines by 2.5 surcharge decimes and, in its new third paragraph, sends special laws without a penalty level to Criminal Code art. 78, § 1, second paragraph. The x8 reading stated here matches the settled register entry (open question 49: multiplication by 8; x10 is only a parliamentary reading), but the record does not cite this paragraph, which is the legal basis that no further surcharge is added.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Cite art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) for the x8 reading of facts from that date and link open question 49; keep x10 out as a parliamentary reading only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (amending art. 12/4; known only through the Justel consolidation)",
+        "Flemish decree of 30 April 2004 (possible administrative-fine alternative)"
+      ],
+      "attestation": {
+        "propositionSha256": "2a93ba15e62c9ee8b1983dd674c0e965944444b827906cd13fb5147a395eb800",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Main and intermediate contractors in Flemish construction chains are directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 12/4, § 2 (principal added by note 4, in force 1 January 2026) verified: indirect subcontractor, prior knowledge, proof by any means, per-national multiplication with the 100x cap."
+    },
+    {
+      "propositionId": "lk-8da22f7f-5e43-4426-a45b-52d3aca305da",
+      "inputSha256": "121c62b17193ea8a1fa9b2fb9a75a54a1931603aa6b283c24a420af0a0766f96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c02e87bf7fdb50ac0f5d82e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2669377900c86bada6f13b69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regional implementing rules on contractor recognition (Flemish, Walloon, Brussels)",
+        "Amendments to the royal decree after 26 April 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "121c62b17193ea8a1fa9b2fb9a75a54a1931603aa6b283c24a420af0a0766f96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors seeking or holding provisional recognition for public works.",
+        "blind": true
+      },
+      "notes": "RD 26 September 1991 art. 14, § 6, second paragraph verified verbatim; competent-authority and regional uncertainty correctly left unknown."
+    },
+    {
+      "propositionId": "lk-a343c522-34d6-4ae6-a107-9a68e72084b9",
+      "inputSha256": "a0ba5cc8b40af70a883530bbd8afdfc4ffc1c9501f4bbbd2db58a08b5975ca4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c02e87bf7fdb50ac0f5d82e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2669377900c86bada6f13b69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regional implementing rules on contractor recognition (Flemish, Walloon, Brussels)",
+        "Amendments to the royal decree after 26 April 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "a0ba5cc8b40af70a883530bbd8afdfc4ffc1c9501f4bbbd2db58a08b5975ca4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors holding provisional recognition for public works.",
+        "blind": true
+      },
+      "notes": "RD 26 September 1991 art. 14, § 6, first and third paragraphs verified; three-month limit and late-request effect stated as in the text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.9,
+      "detail": "run once by the orchestrator at 66c2ff05c7bd8704c6aee7da24b7622de3755b06 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 66c2ff05c7bd8704c6aee7da24b7622de3755b06 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
