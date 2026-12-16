@@ -582,6 +582,12 @@ class RequestValidationTest(Fixture):
         self.assertEqual(view["canonical"]["sha256"], remote.sha256(canonical))
         self.assertEqual(view["canonical"]["bytes"], len(canonical))
         self.assertEqual(view["resultCounts"]["packages"], 40)
+        lines = canonical.decode().split("\n")
+        start, end = view["resultRanges"]["packages"]
+        fragment = "\n".join(lines[start - 1:end]).rstrip(",")
+        self.assertEqual(json.loads("{" + fragment + "}")["packages"], payload["packages"])
+        start, end = view["responseRanges"]["status"]
+        self.assertEqual(json.loads("{" + "\n".join(lines[start - 1:end]).rstrip(",") + "}")["status"], "OK")
         self.assertNotIn("synthetic", sidecar.decode())
         self.assertIsNone(ex.answer(raw, body["requestId"] + ".json", SESSION_A))
         self.assertEqual(ex.store.read(contextview.response_summary_path(body["requestId"])), sidecar)
@@ -606,7 +612,7 @@ class RequestValidationTest(Fixture):
         self.assertEqual(view["status"], "FAILED")
         self.assertEqual(view["selectedScalars"]["allValid"], False)
         self.assertEqual(view["errorCodePreview"], ["FAILED_CHECK"])
-        self.assertIn("canonical response", view["notice"])
+        self.assertIn("required canonical fields", view["notice"])
 
     def test_request_is_answered_once(self):
         ex = self.runner()
