@@ -56,10 +56,7 @@
     "dependencyDigests": {
       "type": "object",
       "additionalProperties": {
-        "type": [
-          "string",
-          "null"
-        ],
+        "type": ["string", "null"],
         "pattern": "^[a-f0-9]{64}$"
       }
     },
@@ -148,10 +145,7 @@
               "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
             },
             "until": {
-              "type": [
-                "string",
-                "null"
-              ],
+              "type": ["string", "null"],
               "format": "date",
               "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
             },
@@ -167,17 +161,10 @@
               ]
             },
             "application": {
-              "enum": [
-                "APPLICABLE",
-                "NOT_APPLICABLE",
-                "UNKNOWN"
-              ]
+              "enum": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN"]
             },
             "condition": {
-              "type": [
-                "string",
-                "null"
-              ]
+              "type": ["string", "null"]
             },
             "boundaryKind": {
               "enum": [
@@ -199,13 +186,7 @@
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": [
-                  "sourceId",
-                  "sourceSha256",
-                  "versionId",
-                  "passageId",
-                  "provision"
-                ],
+                "required": ["sourceId", "sourceSha256", "versionId", "passageId", "provision"],
                 "properties": {
                   "sourceId": {
                     "type": "string",
@@ -242,11 +223,7 @@
       }
     },
     "continuity": {
-      "enum": [
-        "CONFIRMED",
-        "UNKNOWN",
-        "DISPUTED"
-      ]
+      "enum": ["CONFIRMED", "UNKNOWN", "DISPUTED"]
     },
     "methodology": {
       "type": "string",
