@@ -27,16 +27,6 @@
       "quote": "De bestuurder verleent zijn beslissing :"
     },
     {
-      "id": "e3",
-      "sourceId": "brussels-public-road-works-ordinance-2018",
-      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
-      "passageId": "p-cb399f8e40104e8f40a3f27e",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "De bestuurder motiveert zijn beslissing gelet op het advies van de Commissie."
-    },
-    {
       "id": "e4",
       "sourceId": "brussels-public-road-works-ordinance-2018",
       "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
@@ -65,6 +55,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "L'ordonnance du 3 mai 2018 relative aux chantiers en voirie publique entre en vigueur le 1er octobre 2019, sauf en ce qui concerne les dispositions suivantes"
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-dc724b7ba77b8e2727b468c1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij gebrek aan andersluidende bepaling, worden de door de huidige ordonnantie voorziene termijnen berekend in werkdagen, te rekenen vanaf de validering, in het informaticasysteem, van de betrokken stap in de procedure."
     }
   ],
   "actor": {
@@ -79,10 +79,6 @@
     {
       "text": "Applies to applications for the execution permit that art. 11 requires; which period applies depends on whether the application is referred to the Commission under art. 32 (lk-8aea765c-fc7d-472a-a8ac-382f32afd595).",
       "evidenceIds": ["e1", "e5"]
-    },
-    {
-      "text": "Where the Commission gave advice, the road manager states the reasons for the decision in the light of that advice.",
-      "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [],
@@ -102,8 +98,8 @@
   ],
   "quantities": [
     {
-      "text": "Working days exclude Saturdays, Sundays and public holidays.",
-      "evidenceIds": ["e4"]
+      "text": "Working days exclude Saturdays, Sundays and public holidays. Art. 4: absent a contrary provision, the periods of the ordinance are computed in working days counted from the validation, in the information system, of the step of the procedure concerned; art. 36, § 1 names its own start events (the acknowledgement, the end of the art. 31, § 1 period, receipt of the Commission's advice or the end of the art. 35, § 1 period), and how those events relate to their validation in the information system is not stated.",
+      "evidenceIds": ["e4", "e7", "e1"]
     }
   ],
   "limitations": [
@@ -112,9 +108,11 @@
     "The consequence of a missed decision period is in lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93. The conciliation and appeal routes of art. 36, § 4 are not covered here (art. 74: lk-1c37d8a1-e197-4268-94bd-fae2ce96723b; art. 75: lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4); art. 49, § 1, 5° of the decree of 4 April 2019 defers the appeals book.",
     "Transitional: art. 93, § 1 keeps the rules of the ordinance of 3 July 2008 for the content of files that received an acknowledgement of a complete file under art. 36 of that ordinance; such files date from before 1 October 2019. The Justel lists of implementing decrees name special-powers decrees 2020/034 and 2020/048 of the Brussels Government on an exceptional regime for execution permits (2020); they are not archived and their effect and duration are unknown.",
     "Context: an execution permit is required for any worksite on the public road unless urgent necessity is reasoned in the execution declaration or the Government exempted the worksite (art. 11; lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded). The related steps are split into lk-582adf48-2868-4479-8889-d0ddd9e9845c (acknowledgement, art. 31), lk-8aea765c-fc7d-472a-a8ac-382f32afd595 (Commission referral scope, art. 32), lk-1d94110c-0f79-47c7-980f-bef50c984c5c (road manager's proposal, art. 33), lk-ef39a076-254d-4aa7-875f-ca1915f10af8 (Commission advice period, arts. 34-35), lk-3952a88c-5694-4e8d-ad71-0283ff75b183 (decision periods, art. 36, § 1) and lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93 (silence, art. 36, § 2).",
+    "Context (art. 36, § 3, outside the scope of this record): where the Commission gave advice, the road manager states the reasons for the decision in the light of that advice ('De bestuurder motiveert zijn beslissing gelet op het advies van de Commissie', archived ordinance, passage p-cb399f8e40104e8f40a3f27e); this duty does not change the decision periods of § 1.",
     "A planning tool could show these periods as an estimate of when a decision can be expected; it must not treat a missed deadline as a permit except in the favourable-advice case of art. 36, § 2.",
     "LR5 improvement 2026-12-16: split from lk-2517d7ce-33da-46a8-bd10-1651d0206841 after a blind Opus review (run-lr5-opus-w21-03e4-a) found it joined four separately amendable rules with different actors and triggers (arts. 31, 32-35, 36 § 1 and 36 § 2); the other review (run-lr5-opus-w21-03e4-b) accepted the compound as one timeline, but the different actors (road manager, Commission) and consequences decide for the split. This record holds art. 36, § 1, now with both start points of the thirty-working-day period (review run-lr5-opus-w21-03e4-a, f2).",
     "LR5 improvement 2026-12-16 (run-lr5-opus-w21-fz-fix): lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f (arts. 32-35) was split; the referral condition and the DEPENDS_ON edges now point to its successors lk-8aea765c-fc7d-472a-a8ac-382f32afd595 (art. 32 referral) and lk-ef39a076-254d-4aa7-875f-ca1915f10af8 (art. 35, § 1 advice period), and the stale pointer to the split record lk-5c340243 is replaced by its successors lk-1c37d8a1 (art. 74) and lk-d4dcefa8 (art. 75), as found by final reviews run-lr5-opus-w21-r3-fa and -fb (f1 MINOR).",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w21-fw-fix): after blind final reviews run-lr5-opus-w21-r4-fa (f1, f2 MINOR) and -fb (f1 MINOR), the counting rule of ordinance art. 4 (working days from the validation in the information system of the step concerned, absent a contrary provision) is stated with evidence e7, and the art. 36, § 3 duty to give reasons moved from the conditions to a context limitation, which keeps its quotation (the evidence item e3 that supported only that condition was removed, since it no longer supports a claim); the § 1 periods are unchanged. Dependency lk-8aea765c changed (decree art. 20, 2° gloss corrected) without effect on this record.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "authorityType": "LEGISLATION",
