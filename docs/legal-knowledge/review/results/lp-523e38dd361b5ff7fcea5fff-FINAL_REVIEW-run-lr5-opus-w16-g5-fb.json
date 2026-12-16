@@ -1,0 +1,500 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-523e38dd361b5ff7fcea5fff",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-g5-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "19fd74475daea9d9bd218a6636209c087c67f0cc",
+  "startedAt": "2026-12-16T14:28:52Z",
+  "completedAt": "2026-12-16T14:30:57Z",
+  "assigned": [
+    "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+    "lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009",
+    "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+    "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
+    "lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007",
+    "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
+    "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009",
+    "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+      "inputSha256": "66a29c2c26c2fb15c5dc298104edb93f660197277e0e6a1a46332676d9187218",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "This record and lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013 now state the same Annex VI mixture-GWP rule with the same elements (weighted mass fractions incl. non-fluorinated substances, +/- 1 % tolerance, Annex VI table, default 0, emissive components with broadly the same function). Both are correct against the archived Annex VI and Article 3(1); the duplication is a graph/maintenance issue, not a legal defect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Merge the two records in a later step (keep this one, which also carries the worked example and the Article 3(1) link) and record a supersede/merge edge from lk-f2be4a58.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2286bc285d1013bedd6b7b35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "66a29c2c26c2fb15c5dc298104edb93f660197277e0e6a1a46332676d9187218",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Definition used to classify refrigerant mixtures against Annex IV GWP limits, relevant to HVAC/refrigeration installers in Belgian construction.",
+        "blind": true
+      },
+      "notes": "Annex VI text, formula, +/- 1 % tolerance, default 0 and worked example (60x1+10x124+30x0 = 1300 % = 13.0) checked against the archived consolidated Dutch text; HFC-152a GWP 124 matches Annex I and the Annex VI table gives isobutane 0. Article 3(1) link correct."
+    },
+    {
+      "propositionId": "lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009",
+      "inputSha256": "93b7effa55ee0ca34ef6a3574f585c037db994852cbd61a09aebaf25c3bfbbee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe7a9b03eb815628f1e1989",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93b7effa55ee0ca34ef6a3574f585c037db994852cbd61a09aebaf25c3bfbbee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators (including contractors acting as operator) commissioning Annex IV equipment relying on Article 13(19) must keep this documentation.",
+        "blind": true
+      },
+      "notes": "Article 13(19) as corrected by C2 and Article 13(20) checked; Annex IV point list, alternative grounds (a)/(b), operator actor, five-year minimum and recipients match. Start of the period correctly left unknown; Article 13(16) switchgear retention correctly excluded."
+    },
+    {
+      "propositionId": "lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a",
+      "inputSha256": "969470e8811ecfb0c0fbacba7527f7c5718cdc2771ba5e3fc68b30b75f4b9eb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition turns Annex IV footnote (1) into a firm classification ('such equipment falls under point 9 rather than point 8(d)'). The Dutch 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen' can be read either as all fixed heat pumps or as fixed double-duct units only; point 8 itself lists self-contained heat pumps (autonoom opererende warmtepompen), and the unarchived Implementing Regulation 2026/2486 is recorded as a point 8(d) derogation for indoor monoblock heat pumps. The limitation flags the untested language version, but the condition reads as settled. The point 9 dates differ (9(e) 2029, 9(f) 2033), so the reading matters for a fixed 12-50 kW monobloc heat pump.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Quote footnote (1) as text and state that whether a fixed self-contained (monobloc) heat pump falls under point 9 or 8(d) is unresolved until other language versions or Commission acts are archived; record both readings rather than the classification conclusion.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2026/1975",
+        "Commission Implementing Regulation (EU) 2026/2486",
+        "Commission Implementing Regulation (EU) 2026/2520",
+        "Other language versions of Regulation (EU) 2024/573 Annex IV footnote (1)"
+      ],
+      "attestation": {
+        "propositionSha256": "969470e8811ecfb0c0fbacba7527f7c5718cdc2771ba5e3fc68b30b75f4b9eb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Placing-on-the-market ban on medium self-contained AC and heat pumps affects HVAC installers and contractors supplying such equipment in Belgium.",
+        "blind": true
+      },
+      "notes": "Article 11(1) prohibition, Annex IV point 8(d) text and date 1 January 2027, the safety exception and 750 fallback, military exemption, repair-parts derogation, Article 11(2) ecodesign exception and Article 11(5) implementing exemptions checked. Unarchived 2026 implementing regulations correctly kept unknown (listed in docs/texts-to-download.md)."
+    },
+    {
+      "propositionId": "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
+      "inputSha256": "cd40f8921abb5072f9adc0d5477407df4c77a9778b92f034bb2d5a7689a986db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The personal-effects exclusion in Article 22(1) second sentence applies to the Article 22(1) licence-presentation duty, not to the Article 20(4)(a) registration duty that this record states. The text says 'separately', but listing it under this record's exceptions invites reading it as an exception to registration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the Article 22(1) personal-effects sentence to limitations as related context, keeping only the temporary-storage exclusion of Article 20(4)(a) as the exception.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d683eef18976729a43ce29ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2071a4eeb35607c0ab541495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Final act of procedure 2025/0130(COD) amending Article 20(4)(a) of Regulation (EU) 2024/573",
+        "Commission Implementing Regulation (EU) 2024/2473"
+      ],
+      "attestation": {
+        "propositionSha256": "cd40f8921abb5072f9adc0d5477407df4c77a9778b92f034bb2d5a7689a986db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or HVAC undertaking that itself imports or exports F-gas equipment is in scope; ordinary purchase within the EU is correctly excluded.",
+        "blind": true
+      },
+      "notes": "Article 20(4)(a), validity sentence, Article 20(5), Article 3(6)-(8) definitions and Article 38 (only 20(2), 20(3) and 23(5) deferred) checked. The 2025/0130(COD) amendment and Implementing Regulation 2024/2473 are correctly kept unknown."
+    },
+    {
+      "propositionId": "lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007",
+      "inputSha256": "dc5be6e3e687d8e83e672f5b2220d4f90c2579e9310165233ea5506f077fba15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc5be6e3e687d8e83e672f5b2220d4f90c2579e9310165233ea5506f077fba15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Classification affects leak-check and labelling duties for HVAC equipment installed by construction contractors.",
+        "blind": true
+      },
+      "notes": "Article 3(9) elements checked against the archived Dutch text; capped valves/ports correctly stated as permitted, not required; cumulative elements and 3 g/year at >= 1/4 maximum allowable pressure correct."
+    },
+    {
+      "propositionId": "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
+      "inputSha256": "8da50c645fe85ff7b4ed5c70afcc72cac32013d1b01ed43186953e91150dcd8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4b0924c5eed93d4a4666145",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6ddc02ae00df48cda1a69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Regulation (EU) No 517/2014 (repealed; governs earlier facts)"],
+      "attestation": {
+        "propositionSha256": "8da50c645fe85ff7b4ed5c70afcc72cac32013d1b01ed43186953e91150dcd8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that supply or offer F-gas-blown insulation foams or panels are in scope; removal alone is not.",
+        "blind": true
+      },
+      "notes": "Article 12(5) three sentences, Article 38 application date 1 January 2025 and Article 37(2) transitional rule checked; Implementing Regulation 2024/2174 Article 1(6) reference verified in the archived text."
+    },
+    {
+      "propositionId": "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009",
+      "inputSha256": "2539881a980c32d6c81884cbb30916fa3b1d4a8726e1cefffa67b808532db529",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4b0924c5eed93d4a4666145",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6ddc02ae00df48cda1a69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Regulation (EU) No 517/2014 (repealed; governs earlier facts)"],
+      "attestation": {
+        "propositionSha256": "2539881a980c32d6c81884cbb30916fa3b1d4a8726e1cefffa67b808532db529",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC contractors retrofitting equipment with a different refrigerant are affected, though the text does not name who relabels.",
+        "blind": true
+      },
+      "notes": "Article 12(1) categories (C2 wording), Article 12(3) contents and last sentence on retrofit relabelling, Article 38 and Article 37(2) checked; actor correctly left unnamed; both triggers cumulative."
+    },
+    {
+      "propositionId": "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+      "inputSha256": "b5b9d9f60c0d1907303b608842d46c4daed149727a2138633e68c73fe617bcee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says lk-9fe2a7c3 states the same rule 'without the tolerance and default-value elements'; that record now contains both, so the note is stale and the two records are full duplicates of the Annex VI rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Update the limitation to say both records state the full Annex VI rule and merge/supersede this record into lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2286bc285d1013bedd6b7b35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b0924c5eed93d4a4666145",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b5b9d9f60c0d1907303b608842d46c4daed149727a2138633e68c73fe617bcee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Definition used to classify refrigerant mixtures against Annex IV GWP limits, relevant to HVAC/refrigeration installers.",
+        "blind": true
+      },
+      "notes": "Annex VI method, tolerance, table use, default 0 and emissive-component sentence checked; Article 38 entry into force correctly stated without separate Annex VI date."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.4,
+      "detail": "run once by the orchestrator at 19fd74475daea9d9bd218a6636209c087c67f0cc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at 19fd74475daea9d9bd218a6636209c087c67f0cc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

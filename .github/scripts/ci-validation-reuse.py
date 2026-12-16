@@ -40,6 +40,7 @@ SHA = re.compile(r"[0-9a-f]{40}")
 RECORD = re.compile(
     r"docs/legal-knowledge/(?:propositions/lk-[0-9a-f-]+\.json|"
     r"review/assessments/qa-[0-9a-f]{64}\.json|"
+    r"review/temporal-attestations/ta-[0-9a-f]{64}\.json|"
     r"review/results/[A-Za-z0-9_.-]+\.json|"
     r"review/runs/[A-Za-z0-9_.-]+\.jsonl)"
 )
@@ -50,6 +51,7 @@ FIXTURE_RECORD = re.compile(
     r"docs/legal-knowledge/(?:propositions/lk-[0-9a-f]{8}-[0-9a-f]{4}-"
     r"4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.json|"
     r"review/assessments/qa-[0-9a-f]{64}\.json|"
+    r"review/temporal-attestations/ta-[0-9a-f]{64}\.json|"
     r"review/results/lp-[0-9a-f]{24}-[A-Z_]+-[A-Za-z0-9_-]+\.json|"
     r"review/runs/[A-Za-z0-9_-]+\.jsonl)"
 )
