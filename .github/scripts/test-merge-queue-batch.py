@@ -172,6 +172,33 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises(batch.Ineligible):
             batch.coalesce_changes(q, BASE, [dict(c, path="docs/legal-sources.md") for c in changes], {})
 
+    @patch.object(batch, "member_changes")
+    def test_structural_rejections_are_cached_only_for_exact_head_and_base(self, changes):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = Mock(side_effect=lambda method, path: next(p for p in prs
+                     if p["number"] == int(path.split("/")[-1])))
+        def member(q, pr, owner, base, cache, **kw):
+            if pr["number"] == 1:
+                raise batch.Ineligible("source contains unsupported code, unknown paths or duplicate paths")
+            return [{"path": "docs/ok.md"}]
+        changes.side_effect = member
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.reset_mock()
+        q.api.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.assert_not_called()
+        q.api.assert_not_called()
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
+        self.assertGreater(changes.call_count, 0)
+        prs[0]["head"]["sha"] = "e" * 40
+        changes.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        self.assertGreater(changes.call_count, 0)
+        batch.remember_structural(q, BASE, prs[1], batch.Ineligible("source CI is not green"))
+        self.assertNotIn((BASE, B), batch.structural_rejections(q))
+
     def test_cross_member_proposition_references_fail_closed(self):
         first = "lk-11111111-1111-4111-8111-111111111111"
         second = "lk-22222222-2222-4222-8222-222222222222"
@@ -663,6 +690,46 @@ class LocalGitTests(unittest.TestCase):
         # Compare cold and warm local latency; the real API benchmark is separate.
         print(f"Git fixture benchmark files=1200 cold_ms={cold_ms:.2f} warm_ms={warm_ms:.2f}")
 
+    def test_navigation_real_git_tree_and_trusted_renderer(self):
+        for path in batch.NAV_CODE:
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((Path(batch.__file__).resolve().parents[2] / path).read_bytes())
+        register = self.repo / batch.REGISTER
+        register.parent.mkdir(parents=True, exist_ok=True)
+        register.write_text("")
+        ids = ["lk-11111111-1111-4111-8111-111111111111",
+               "lk-22222222-2222-4222-8222-222222222222"]
+        props = {pid: {"id": pid, "title": f"Original {i}"} for i, pid in enumerate(ids)}
+        paths = {pid: self.repo / f"docs/legal-knowledge/propositions/{pid}.json" for pid in ids}
+        for pid, path in paths.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(props[pid]))
+        inputs = self.commit("trusted renderer and corpus")
+        q = SimpleNamespace(notice=Mock())
+        with patch.object(batch, "local_store", return_value=self.store):
+            renderer = batch.trusted_navigation(q, self.store.tree(inputs), {})
+            renderer.write(self.repo, renderer.build(self.repo, props))
+            base = self.commit("base navigation")
+            members = []
+            for i, pid in enumerate(ids):
+                self.git("checkout", "--detach", base)
+                modified = dict(props, **{pid: dict(props[pid], title=f"Updated {i}")})
+                paths[pid].write_text(json.dumps(modified[pid]))
+                renderer.write(self.repo, renderer.build(self.repo, modified))
+                head = self.commit(f"member {i}")
+                members.append([{"path": f["filename"], "sha": f["sha"], "mode": "100644", "type": "blob"}
+                                for f in self.store.compare(base, head)["files"]])
+            cache = {}
+            batch.member_dependency_check(q, members, cache)
+            combined = batch.coalesce_changes(q, base, members[0] + members[1], cache)
+            expected = renderer.build(self.repo, {pid: dict(props[pid], title=f"Updated {i}")
+                                                  for i, pid in enumerate(ids)})
+            generated = {c["path"]: c["content"].encode() for c in combined if "content" in c}
+            self.assertEqual(generated, expected)
+            tree = self.store.combined_tree(self.store.tree(base), combined)
+            self.assertEqual(len(self.store.diff(self.store.tree(base), tree)), 3)
+
     def test_exact_blob_read_from_filtered_store(self):
         (self.repo / "original.md").write_text("changed\n")
         head = self.commit("changed")
@@ -879,6 +946,20 @@ class SpeculativeTrainTests(unittest.TestCase):
             batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
             batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
         self.assertEqual(prepare.call_count, 1)
+
+    @patch.object(batch, "prepare_speculation")
+    def test_speculation_reconsiders_new_arrivals_but_is_bounded(self, prepare):
+        with patch.object(batch, "_speculation_attempt", None):
+            batch.maybe_speculate(self.q, self.active, self.sources[:1], "owner", 4)
+            prepare.assert_not_called()
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            self.assertEqual(prepare.call_count, 1)
+            changed = self.sources + [source(5, OLD)]
+            batch.maybe_speculate(self.q, self.active, changed, "owner", 4)
+            self.assertEqual(prepare.call_count, 2)
+            batch.maybe_speculate(self.q, self.active, changed + [source(6, BASE)], "owner", 4)
+            self.assertEqual(prepare.call_count, 2)
 
     def test_bounded_pipeline_timing_model(self):
         # Measured 271 s source CI on PR 504/run 49720323849, reused as a
