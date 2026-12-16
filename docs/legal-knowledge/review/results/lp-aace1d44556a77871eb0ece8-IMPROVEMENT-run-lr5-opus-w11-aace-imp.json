@@ -1,0 +1,670 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aace1d44556a77871eb0ece8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-aace-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cee53d3e4ff45f04bc00b57f59bd9e1531e50663",
+  "startedAt": "2026-12-16T06:10:40Z",
+  "completedAt": "2026-12-16T06:17:44Z",
+  "assigned": [
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80009",
+    "lk-c6551a35-e746-449d-97b1-056aa1a05aed"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+      "inputSha256": "84a3a128dadb58b1c7d990714b01d62cf80da516ca0f7601e43280b88e433f54",
+      "outputSha256": "e903a05b5efc48940cff63094aa1fb87803f4543c3ffc3f2ede6786f9e26f88c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record has no scope condition. Annex 5/1 applies only to buildings referred to in Annexes 2/1, 3/1 and 4/1 (point 1), and the annexes apply only to new buildings and the extension part of existing buildings (Art. 1), with the applicable version depending on the permit-application date (Art. 2; annex scope points not archived). Footnote (6) belongs to Table V of point 6.1, which since 1 July 2022 does not apply to facades of buildings whose permit application was filed before 1 July 2022 that use the point 6.4 regime (where instead at most 5% of the visible facade area is exempt from the cladding class requirement); this interplay is not mentioned. Without this, the requirement reads as applying to any building, including existing buildings and renovations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the scope condition used by the sibling Annex 5/1 records: the building or extension is a new building or the extension part of an existing one (Art. 1), falls within Annex 2/1, 3/1 or 4/1 (Annex 5/1 point 1), and the permit-application date makes this version of Annex 5/1 applicable (Art. 2 second paragraph; annex scope points not archived, so state as unknown); keep the exclusions of those annexes (e.g. industrial buildings under Annex 6, single-family houses) as unverified limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The action does not say what the items are exempt from: footnote (6) exempts them from the Table V facade requirements only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State 'exempt from the Table V requirements of Annex 5/1 point 6.1.1' and keep the strict boundary 'less than 5%' of the visible area of the facade concerned.",
+          "resolutionNote": "Action now says the items are exempt from the Table V outer-cladding requirements (footnote (6) sits on the 'Buitenbekleding (6)' row) and keeps the strict 'less than 5%' boundary.",
+          "resolutionEvidence": ["p-0d947975155735b1b0def7a2", "p-4f002fb0ff14e78f12f87843"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Unlike sibling record 0004 (footnote 5 of the same table), no Annex 5/1 / Art. 1 scope condition is stated; the actor 'applying Table V' limits the reach, so not material. Note also that the 6.4 derogation (applications before 1 July 2022) carries its own 5% facade allowance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Annex 5/1 scope condition used by sibling records: applies only where Annex 5/1 applies, i.e. buildings within Annexes 2/1, 3/1 or 4/1 (new buildings and the extension part only, Art. 1; permit-application date determines the annex version; Art. 2 second paragraph), and state that the scope exclusions of those annexes (e.g. single-family houses, industrial buildings under Annex 6) are not archived and remain unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 5/1 point 1 limits applicability to Annexes 2/1, 3/1 and 4/1 buildings, subject to Article 1 new-building/extension and Article 2 equivalence rules; permit regime and category exclusions require evidence. The proposition lacks a structured statutory scope condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] Footnote (6) is strictly less than 5% of the relevant facade's visible area, aggregating the listed items; exactly 5% does not qualify. The existing text is numerically correct but omits structured quantities and does not explicitly identify Table V as the limited exemption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Encode the strict threshold, denominator and aggregate numerator. Limit exemption to Table V and distinguish footnote (5) and the separate point 6.4 inclusive 5% derogation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quantity added: aggregate visible area strictly below 5% of the facade concerned; point 6.4's own inclusive 5% allowance recorded separately as an exception for pre-1 July 2022 applications; point 6.2 large-scale test exception added.",
+          "resolutionEvidence": [
+            "p-4f002fb0ff14e78f12f87843",
+            "p-4a78e8f2a68352b36815597f",
+            "p-f9a8ad2f57d010c53215eb33"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place against the archived text; no split; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+      "inputSha256": "ec13b7b0ce13e19f4ed1c2573f757b50405e888b81ca92ffd1991fe9fa91f2a5",
+      "outputSha256": "5cddc5d4347e46fc38e822a21a445fe7b4949998775820da8e5b415f2734b21b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Point 6.1.2 says that for medium-rise buildings the essential facade components may be class E if the facade meets one of the type solutions; the EPS/XPS exclusion in 6.1.2.1 is one requirement of that optional compliance route, not a stand-alone prohibition. A medium-rise facade that meets Table V by the A2-s3,d0 route or passes a large-scale test under 6.2 is not subject to it. Framed as kind 'prohibition' with action 'Do not use EPS or XPS', the record overstates the rule. The same exclusion also appears in type solution 1 without a continuous cavity (6.1.2.2.1), which the record does not cover.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Recast as a condition: 'For a medium-rise building whose essential facade components are class E under the type solution of point 6.1.2.1 (facade with continuous air cavity), the insulation must not be EPS or XPS; the type solution also requires fire barriers (not covered here).' Change kind to a condition or requirement of the type solution, and note the alternatives (Table V A2-s3,d0 route, 6.2 large-scale test, 6.4 derogation for applications before 1 July 2022).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Kind changed from prohibition to obligation and the action recast as a condition of the optional point 6.1.2.1 type solution; point 6.1.2 trigger (medium-rise, class E essential components) added as a condition; points 6.2 and 6.4 added as exceptions; the identical 6.1.2.2.1 restriction and the fire-barrier requirements named in limitations as not covered.",
+          "resolutionEvidence": [
+            "p-4f002fb0ff14e78f12f87843",
+            "p-86271f54fa3c25359dce8730",
+            "p-f9a8ad2f57d010c53215eb33",
+            "p-4a78e8f2a68352b36815597f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The record has no scope condition. Annex 5/1 applies only to buildings referred to in Annexes 2/1, 3/1 and 4/1 (point 1), and the annexes apply only to new buildings and the extension part of existing buildings (Art. 1), with the applicable version depending on the permit-application date (Art. 2; annex scope points not archived). The type solution exists only in the point 6 text in force from 1 July 2022, and point 6.4 lets facades of buildings with a permit application filed before 1 July 2022 use the older cladding rule instead. Without this, the requirement reads as applying to any building, including existing buildings and renovations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the scope condition used by the sibling Annex 5/1 records: the building or extension is a new building or the extension part of an existing one (Art. 1), falls within Annex 2/1, 3/1 or 4/1 (Annex 5/1 point 1), and the permit-application date makes this version of Annex 5/1 applicable (Art. 2 second paragraph; annex scope points not archived, so state as unknown); keep the exclusions of those annexes (e.g. industrial buildings under Annex 6, single-family houses) as unverified limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f1] The EPS/XPS exclusion is a condition of the optional 6.1.2.1 type solution (which allows class E essential components in medium-rise buildings), not a free-standing prohibition; facades under 6.2 testing or the 6.4 pre-1 July 2022 derogation are not affected. The action is already limited to the type solution, so not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Describe as a condition of using the 6.1.2.1 type solution; add Annex 5/1 scope condition and mention that 6.1.2.2.1 contains the same restriction.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Kind changed from prohibition to obligation and the action recast as a condition of the optional point 6.1.2.1 type solution; point 6.1.2 trigger (medium-rise, class E essential components) added as a condition; points 6.2 and 6.4 added as exceptions; the identical 6.1.2.2.1 restriction and the fire-barrier requirements named in limitations as not covered.",
+          "resolutionEvidence": [
+            "p-4f002fb0ff14e78f12f87843",
+            "p-86271f54fa3c25359dce8730",
+            "p-f9a8ad2f57d010c53215eb33",
+            "p-4a78e8f2a68352b36815597f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 5/1 point 1 limits applicability to Annexes 2/1, 3/1 and 4/1 buildings, subject to Article 1 new-building/extension and Article 2 equivalence rules; permit regime and category exclusions require evidence. The proposition lacks a structured statutory scope condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] The EPS/XPS restriction is specific to the medium-rise continuous cavity type solution permitting class E essential facade components; not a universal prohibition. Actor text names the solution but no operative condition or evidence for its class E context is encoded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite point 6.1.2 and structure the conditional type-solution trigger, reserve all other fire barrier requirements and the alternatives in points 6.2–6.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Point 6.1.2 trigger encoded as a condition with its own quotation; points 6.2 and 6.4 alternatives added as exceptions; other fire-barrier requirements reserved in limitations.",
+          "resolutionEvidence": [
+            "p-4f002fb0ff14e78f12f87843",
+            "p-f9a8ad2f57d010c53215eb33",
+            "p-4a78e8f2a68352b36815597f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place against the archived text; no split; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007",
+      "inputSha256": "92b35a67b5275a4ff095245c04301bcec65bffa1536d2a2b2375d8e3c76b1e23",
+      "outputSha256": "3687941d410be6937a06707ca29d437b1a4185829790bd9eafdc35e6d18c7595",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record has no scope condition. Annex 5/1 applies only to buildings referred to in Annexes 2/1, 3/1 and 4/1 (point 1), and the annexes apply only to new buildings and the extension part of existing buildings (Art. 1), with the applicable version depending on the permit-application date (Art. 2; annex scope points not archived). Without this, the requirement reads as applying to any building, including existing buildings and renovations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the scope condition used by the sibling Annex 5/1 records: the building or extension is a new building or the extension part of an existing one (Art. 1), falls within Annex 2/1, 3/1 or 4/1 (Annex 5/1 point 1), and the permit-application date makes this version of Annex 5/1 applicable (Art. 2 second paragraph; annex scope points not archived, so state as unknown); keep the exclusions of those annexes (e.g. industrial buildings under Annex 6, single-family houses) as unverified limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The exclusion of electrical and data cables is stated inside the action instead of in exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move 'the requirements do not apply to electrical and data cables' into exceptions.",
+          "resolutionNote": "Electrical and data cable exclusion moved from the action to exceptions.",
+          "resolutionEvidence": ["p-4a78e8f2a68352b36815597f"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] No applicability condition: point 7 of Annex 5/1 binds only buildings within Annexes 2/1, 3/1, 4/1 (new buildings/extension part, Art. 1, permit-date regime); the actor 'building designer selecting raised floor systems' presents it as applying to every building, including existing buildings, Annex 6 industrial buildings and excluded categories.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the Annex 5/1 scope condition used by sibling records: applies only where Annex 5/1 applies, i.e. buildings within Annexes 2/1, 3/1 or 4/1 (new buildings and the extension part only, Art. 1; permit-application date determines the annex version; Art. 2 second paragraph), and state that the scope exclusions of those annexes (e.g. single-family houses, industrial buildings under Annex 6) are not archived and remain unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The cable exclusion (third paragraph) is placed in the action instead of exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the electrical and data cable exclusion to exceptions.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Electrical and data cable exclusion moved from the action to exceptions.",
+          "resolutionEvidence": ["p-4a78e8f2a68352b36815597f"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 5/1 point 1 limits applicability to Annexes 2/1, 3/1 and 4/1 buildings, subject to Article 1 new-building/extension and Article 2 equivalence rules; permit regime and category exclusions require evidence. The proposition lacks a structured statutory scope condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] The two location-dependent classifications are correctly quoted; escape routes B-s1,d2 and other rooms C-s1,d2 are alternative branches, not cumulative. Electrical and data cables are excluded from both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Encode explicit mutually exclusive location branches and the common cable exception; split only if needed by schema/independent amendment policy, preserving original history.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Action now states the two location branches as alternatives (escape routes B-s1,d2; other rooms C-s1,d2) and the cable exception applies to both; no split needed.",
+          "resolutionEvidence": ["p-4a78e8f2a68352b36815597f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place against the archived text; no split; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008",
+      "inputSha256": "1268069b713a391039d2ae6606f68f7385088307dbd6f64c5ce7eeb9ec7ed7b0",
+      "outputSha256": "5c993cb30208c23392e5d2a3bd0cb0a8fb0cd32c4dec7aae2f900cf47a76e7ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record has no scope condition. Annex 5/1 applies only to buildings referred to in Annexes 2/1, 3/1 and 4/1 (point 1), and the annexes apply only to new buildings and the extension part of existing buildings (Art. 1), with the applicable version depending on the permit-application date (Art. 2; annex scope points not archived). Without this, the requirement reads as applying to any building, including existing buildings and renovations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the scope condition used by the sibling Annex 5/1 records: the building or extension is a new building or the extension part of an existing one (Art. 1), falls within Annex 2/1, 3/1 or 4/1 (Annex 5/1 point 1), and the permit-application date makes this version of Annex 5/1 applicable (Art. 2 second paragraph; annex scope points not archived, so state as unknown); keep the exclusions of those annexes (e.g. industrial buildings under Annex 6, single-family houses) as unverified limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The action refers to point 8.1 without saying what it requires: class BROOF(t1) or roof coverings referred to in point 3bis3 of Annex 1, with green roofs meeting point 5 of Annex 7 exempted (8.1, as amended 1 July 2022); the wooden flat-roof terrace presumption of 8.3 second paragraph has its own cumulative conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the 8.1 classification in the action or link a record for point 8.1, and note the wooden terrace presumption as a separate deemed-to-satisfy route.",
+          "resolutionNote": "Action states the point 8.1 class (BROOF(t1) or Annex 1 point 3bis3 roof coverings) with a quotation from 8.1, and the wooden flat-roof terrace presumption of 8.3 second paragraph with its cumulative conditions as quantities.",
+          "resolutionEvidence": ["p-4a78e8f2a68352b36815597f", "p-f0982cac7c39b2b9cf0c5204"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] No applicability condition: point 8.3 of Annex 5/1 binds only buildings within Annexes 2/1, 3/1, 4/1 (Art. 1 new buildings/extensions, permit-date regime); stated for all balcony, gallery and terrace coverings without scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Annex 5/1 scope condition used by sibling records: applies only where Annex 5/1 applies, i.e. buildings within Annexes 2/1, 3/1 or 4/1 (new buildings and the extension part only, Art. 1; permit-application date determines the annex version; Art. 2 second paragraph), and state that the scope exclusions of those annexes (e.g. single-family houses, industrial buildings under Annex 6) are not archived and remain unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The required class is not named: point 8.1 requires BROOF(t1) (or roof coverings under point 3bis3 of Annex 1); the wooden flat-roof terrace deemed-to-satisfy rule of 8.3 should be cited with its own evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State BROOF(t1) with evidence from point 8.1 and cite the 8.3 second paragraph.",
+          "rootCause": "OTHER",
+          "resolutionNote": "BROOF(t1) now stated with point 8.1 evidence; wooden-terrace route cited from 8.3 second paragraph.",
+          "resolutionEvidence": ["p-4a78e8f2a68352b36815597f", "p-f0982cac7c39b2b9cf0c5204"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 5/1 point 1 limits applicability to Annexes 2/1, 3/1 and 4/1 buildings, subject to Article 1 new-building/extension and Article 2 equivalence rules; permit regime and category exclusions require evidence. The proposition lacks a structured statutory scope condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a scope condition citing Annex 5/1 point 1 (buildings of Annexes 2/1, 3/1, 4/1) and Art. 1 (new buildings and only the extension part; existing buildings excluded), with the permit-application-date regime, Art. 2 second paragraph and the image-only annex scope stated as unknown.",
+          "resolutionEvidence": [
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] The reference to point 8.1 does not state the actual BROOF(t1) requirement or the alternatives and omits the detailed cumulative wooden rooftop terrace deemed-compliance route in 8.3. Point 8.1 refers to Annex 1 point 3bis3 and includes a green-roof exception; do not extend roof-only exceptions to arbitrary balconies without verifying applicability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite point 8.1, verify applicability of each incorporated alternative, and link or encode the conditional wood terrace route (density, dimensions, joints, fixing, support and roof slope/class). Search existing corpus before splitting; retain limitations on green roofs.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "8.1 class and alternatives stated; wooden terrace route encoded with all cumulative conditions (density, dimensions, joints, fixing, supports, roof slope and class). The 8.1 green-roof exemption is not extended to balconies or terraces: whether it reaches them through the 8.3 reference is recorded as unknown. Annex 1 point 3bis3 content stays unknown (image only).",
+          "resolutionEvidence": ["p-4a78e8f2a68352b36815597f", "p-f0982cac7c39b2b9cf0c5204"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place against the archived text; no split; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80009",
+      "inputSha256": "c94b81f09188cc6afde718bb8f954b14de3cbb872a6eb3063a6a85e44477b591",
+      "outputSha256": "851578fdf2bff65202dccea638e6e18c1caa1bf4782b2ad37c0d6fe660b099c7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] No scope condition. Annex 6 point 1.2.1 limits the annex to new industrial buildings and extensions (and certain non-industrial rooms of up to 500 m2 per compartment under cumulative conditions) whose permit application was filed from 15 August 2009, and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations and activities outside buildings, and other listed parts. Without this, the use restriction reads as applying to every industrial building.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: the building or extension falls within Annex 6 point 1.2.1 (new building or extension, permit application from 15 August 2009) and is not excluded under point 1.2.2; cite p-0c0fb7880965a83132f48876 and p-fcc659e703cd72986f0939b7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the Annex 6 point 1.2.1 scope (new buildings and extensions, applications filed from 15 August 2009; industrial buildings, extensions becoming industrial, conditional non-industrial rooms up to 500 m2 per compartment) and the point 1.2.2 exclusions as exceptions.",
+          "resolutionEvidence": ["p-0c0fb7880965a83132f48876", "p-fcc659e703cd72986f0939b7"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Point 2 lets the class be set per compartment, has the building owner set the class, and treats a building as class C (not exclusively storage) when none is set; these determine what the 'design' class is.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the per-compartment rule and the class C default as context or conditions.",
+          "resolutionNote": "Added the per-compartment class rule, the bouwheer's class setting and the class C default as a condition; the action states the two alternative criteria (same or lower design fire load, or same or lower class) without inferring a load cap from class.",
+          "resolutionEvidence": ["p-fcc659e703cd72986f0939b7"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] No applicability condition: Annex 6 point 1.2.1 limits the annex to industrial buildings and extensions for which the building application was filed from 15 August 2009, and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, certain non-industrial parts and the premises in point 0.2.1(3) of Annexes 2-4/1; the record applies to every industrial building operator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add condition: industrial building or extension within Annex 6 point 1.2.1 (application filed from 15 August 2009), not excluded under 1.2.2; add the default that, absent a class set by the bouwheer, the building is deemed class C (not exclusively storage) and that compartments may be classed separately.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the Annex 6 point 1.2.1 scope (new buildings and extensions, applications filed from 15 August 2009; industrial buildings, extensions becoming industrial, conditional non-industrial rooms up to 500 m2 per compartment) and the point 1.2.2 exclusions as exceptions.",
+          "resolutionEvidence": ["p-0c0fb7880965a83132f48876", "p-fcc659e703cd72986f0939b7"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f1] Annex 6 points 1.2.1–1.2.2 limit applicability to qualifying new industrial buildings/extensions with applications from 15 August 2009, conditionally included non-industrial spaces, and explicit exclusions (including small single-storey industrial buildings, outdoor installations and specified non-industrial parts). Article 1 and 2 also apply. The proposition lacks a structured statutory scope condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite and structure the applicable annex/permit scope; link relevant existing scope propositions or evidence and preserve exclusions and project-specific uncertainty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the Annex 6 point 1.2.1 scope (new buildings and extensions, applications filed from 15 August 2009; industrial buildings, extensions becoming industrial, conditional non-industrial rooms up to 500 m2 per compartment) and the point 1.2.2 exclusions as exceptions.",
+          "resolutionEvidence": ["p-0c0fb7880965a83132f48876", "p-fcc659e703cd72986f0939b7"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009-20261213 f2] The use restriction is substantively correct but point 2 allows fire-load/class determination separately for each compartment, with corresponding requirements confined to that compartment. The same-or-lower class route is an alternative to same-or-lower design fire load.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the separately determined compartment condition and preserve the two alternative criteria without inferring an exact-load cap from class alone.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the per-compartment class rule, the bouwheer's class setting and the class C default as a condition; the action states the two alternative criteria (same or lower design fire load, or same or lower class) without inferring a load cap from class.",
+          "resolutionEvidence": ["p-fcc659e703cd72986f0939b7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place against the archived text; no split; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-c6551a35-e746-449d-97b1-056aa1a05aed",
+      "inputSha256": "8c7ddfe54183a16b03745936551e77a275dbb5ac514fab891e3e19485d201729",
+      "outputSha256": "700223ff981fc581cff1aa5f6ec52910867762f00a49728878dde8882ab2f7c2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 179/2 para. 1 second subparagraph makes the insurer and its responsible representative jointly liable for every sum due; it is not an exception to the policyholder's liability. Para. 2 makes the policyholder liable when there is no responsible representative OR when the tax is not paid, so a representative's existence does not relieve the policyholder if the tax goes unpaid. Recording joint liability as an exception negates the 'tax not paid' branch of the condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Remove the exception; move the insurer/representative joint liability to limitations or context, and keep the alternative condition: (no responsible representative) OR (tax not paid).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Exception removed. The joint liability of insurer and responsible representative (§ 1 second paragraph) is now stated inside the alternative condition '(no responsible representative) OR (tax not paid)' as not relieving the policyholder.",
+          "resolutionEvidence": ["e1", "e4", "p-7bc26b44e3ad9c5eec0a0592"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The record combines the payment duty, the return duty with its own deadline and the late-filing fine; the title is a full paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Consider splitting payment and return/fine into separate records with a dependency, and shorten the title.",
+          "resolutionNote": "Title shortened. Not split: payment, return and late-filing fine are one paragraph (§ 2) with one trigger and the return deadline is defined by the payment deadline; recorded in a limitation.",
+          "resolutionEvidence": ["p-7bc26b44e3ad9c5eec0a0592"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The 'exception' (insurer and responsible representative jointly liable, Art. 179/2 § 1 second paragraph) is not an exception to the policyholder's duty: § 2 also makes the policyholder liable when the tax is not paid, even where a responsible representative exists. Listed as an exception it implies the policyholder is relieved whenever the insurer has a representative, contradicting the condition 'or the tax is not paid'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Remove it from exceptions; record § 1 joint liability as context or a separate proposition, and keep the condition 'no responsible representative OR tax not paid' with no exception.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Exception removed. The joint liability of insurer and responsible representative (§ 1 second paragraph) is now stated inside the alternative condition '(no responsible representative) OR (tax not paid)' as not relieving the policyholder.",
+          "resolutionEvidence": ["e1", "e4", "p-7bc26b44e3ad9c5eec0a0592"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bc26b44e3ad9c5eec0a0592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place against the archived text; no split; formal review set to null for re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7897 propositions; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w11/stage-imp/run-lr5-opus-w11-aace-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

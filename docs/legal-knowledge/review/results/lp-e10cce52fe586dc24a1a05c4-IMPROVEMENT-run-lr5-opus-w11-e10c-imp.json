@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e10cce52fe586dc24a1a05c4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-e10c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cee53d3e4ff45f04bc00b57f59bd9e1531e50663",
+  "startedAt": "2026-12-16T06:10:40Z",
+  "completedAt": "2026-12-16T06:16:14Z",
+  "assigned": [
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270002",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270002",
+      "inputSha256": "41af4a64aa6458fd8e31981407b0d4961e515a92ffb59cab8103a1d02b743119",
+      "outputSha256": "6a66b509d820922d86aad456bbc08f8d04d979a74c1641b2456cca7c7796a14d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Type solution A allows sealing with mortar OR stone wool (1.6.4), and point 1.6.5 accepts a mortar/stone wool combination where only one of the two materials meets its own conditions. The action states the mortar depth as what an installer applying type solution A must do, so a compliant stone wool or combination seal would be wrongly treated as non-compliant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Scope the action to a seal relying on mortar alone and add 1.6.5 as an exception: where stone wool satisfies 1.6.4 the mortar need not meet 1.6.3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Action now scoped to the mortar route; points 1.6.4 (stone wool, 50 mm total) and 1.6.5 (combination where one material meets its own conditions) added as an exception, so a compliant stone wool seal need not meet the mortar depth.",
+          "resolutionEvidence": ["e4", "e5", "e6", "p-4c0aaf50936615db468829ae"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Point 1.5 makes type solutions an optional deemed-to-satisfy route alongside proof under Annex 1 point 2.1; the 50/70 mm depth is a condition of that route, not a free-standing obligation. Conditions are empty although 1.6.1 (element of at least EI 60) and 1.6.2 (Table 7.1 maximum diameters, not reproduced) are cumulative prerequisites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the depth is a condition for relying on type solution A (point 1.5) and add 1.6.1 EI 60 and the Table 7.1 diameter limit (unknown, not archived) as conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Depth restated as a condition of the optional type solution A under point 1.5 (alternative: Annex 1 point 2.1); 1.6.1 EI 60 and 1.6.2 Table 7.1 (not reproduced, unknown) added as conditions with the 1.6.6 fixing distance.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-e46cdf67c030602e930fb46a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] Omits the one-sided rule (single-side depth A >= Lm) and that sealing on both sides is only preferred ('bij voorkeur').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the single-sided case.",
+          "resolutionNote": "Single-sided rule (A >= Lm) added to the action; both-sided sealing kept as preferred.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f4] Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 0.1 (low, medium-rise, high and industrial buildings) and chapter 1.1 (penetrations of pipes for fluids, solids, electricity or electromagnetic waves through elements with a required fire resistance; not air ducts, ventilation shafts, flues or fire dampers), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions now state point 0.1, chapter 1.1 scope and exclusions, and arts. 1-2 (new buildings and extensions; existing-building dates), with the art. 2 equivalence rule and the Annex 7 insertion date in timing.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e19",
+            "e20",
+            "p-e99e147582f9239107ca3408",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The type solution A prerequisites (building element at least EI 60 under 1.6.1, Table 7.1 diameter limits, fixings under 1.6.6) and the stone-wool alternatives of 1.6.4/1.6.5 are only flagged generically in limitations; conditions array is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: element at least EI 60; pipe diameter within Table 7.1 (table not archived, unknown); mortar route only, stone wool or combination may be used instead. Annex 7 (inserted by RD 12 July 2012, in force 1 December 2012) applies under art. 1 only to new buildings and extensions; point 1.1 excludes air ducts, ventilation shafts, flues and fire dampers; the type solutions are one optional route next to proof under annex 1 point 2.1 (point 1.5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions added: EI 60, Table 7.1 (unknown), fixings, chapter 1.1 scope and exclusions, point 1.5 optional route, arts. 1-2; stone wool and combination as exception.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7", "e9", "e10", "e13", "e14"]
+        },
+        {
+          "id": "f6",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f2] Point 1.6.3 is a condition of a deemed-to-satisfy type solution, not a freestanding installer duty; the imperative wording could read as mandatory mortar sealing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rephrase as: to rely on type solution A with mortar, the seal must ...",
+          "resolutionNote": "Rephrased: 'To rely on type solution A with a mortar seal, the pipes are fully sealed ...'.",
+          "resolutionEvidence": ["e1", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c0aaf50936615db468829ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annex 7 Tables 7.1 and 7.2 and plates 7.1-7.4 (not reproduced in the consolidated text; B.St. 21-09-2012)",
+        "fire-safety-royal-decree-1994 Annex 1 terminology incl. point 2.1 and 5.12 (not reproduced in the consolidated text)",
+        "Royal decree of 12 July 2012 transitional provisions (not archived)"
+      ],
+      "notes": "Findings verified against the archived Annex 7 points 0.1, 1.1, 1.5 and 1.6 and arts. 1-2; all resolved."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270006",
+      "inputSha256": "cf5dc42493599902049193c3a58234310f3b18b6cc0b55c8bb28dc9d568dde01",
+      "outputSha256": "cd036e6770afca05251838eeabef143a6516844cd7652245c27af2897782dbe2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Combines two independently amendable rules with different actors and timing: design/execution of active installations so components are compatible and act in synergy (designer/installer, at design and construction), and periodic inspection and maintenance by a competent organisation or person (operator/owner, recurring during use).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) component compatibility and synergy of active fire protection installations in parkings and (b) periodic inspection and maintenance by a competent body or person; keep 'op regelmatige tijdstippen' without inventing an interval.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-8a835fe2-d499-4d27-90c1-2283ecdd34b5 (component compatibility and synergy; designer/installer) and lk-267c0d4f-320c-4c56-b01f-44843e281977 (regular inspection and maintenance by a competent body or person; owner/operator; no interval invented).",
+          "resolutionEvidence": ["e1", "e2", "p-0d598006d532b120476fadf5"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 3.2 limits chapter 3 to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (the 2022 annexes, whose text is not archived), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successors state the point 3.2 scope (parkings of point 5.2.4 of Annexes 2/1, 3/1, 4/1; images only, unknown), arts. 1-2 and chapter 3 insertion by RD 20 May 2022 art. 51, in force 1 July 2022; transitional provisions unknown.",
+          "resolutionEvidence": [
+            "p-0d598006d532b120476fadf5",
+            "p-3ef6aee48e5bf3bcc7717fc2",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] Combines two independently amendable requirements of point 3.3 with different actors and timing: a design requirement (components compatible and working in synergy) and an operational duty (regular inspection and maintenance by a competent body or person); the combined actor 'designer and operator' shows the compound.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into (a) active fire protection components of the parking compatible so that one component's operation or failure does not compromise others (designer/installer), and (b) periodic inspection and maintenance by a competent organisation or person, frequency not stated in the text (owner/operator). Annex 7 chapter 3 (inserted by RD 20 May 2022, in force 1 July 2022) applies only to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (point 3.2); those annexes are archived only as images, so the building-level scope stays unverified.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into lk-8a835fe2-d499-4d27-90c1-2283ecdd34b5 and lk-267c0d4f-320c-4c56-b01f-44843e281977.",
+          "resolutionEvidence": ["e1", "e2", "p-0d598006d532b120476fadf5"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Chapter 3 scope not stated specifically.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Annex 7 chapter 3 (inserted by RD 20 May 2022, in force 1 July 2022) applies only to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (point 3.2); those annexes are archived only as images, so the building-level scope stays unverified.",
+          "resolutionNote": "Chapter 3 scope and timing stated in both successors.",
+          "resolutionEvidence": ["p-0d598006d532b120476fadf5", "p-3ef6aee48e5bf3bcc7717fc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annexes 2/1, 3/1 and 4/1 incl. points 5.2.4, 6.5.3 and 6.7.4 (images only in the consolidated text; B.St. 23-06-2022)",
+        "Royal decree of 20 May 2022 transitional provisions (not archived)",
+        "NBN S 21-208-2, NBN EN 12101 series (standards, not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-8a835fe2-d499-4d27-90c1-2283ecdd34b5, lk-267c0d4f-320c-4c56-b01f-44843e281977. No other record references the original.",
+      "successorIds": [
+        "lk-8a835fe2-d499-4d27-90c1-2283ecdd34b5",
+        "lk-267c0d4f-320c-4c56-b01f-44843e281977"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7899 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w11/stage-imp/run-lr5-opus-w11-e10c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ]
+}

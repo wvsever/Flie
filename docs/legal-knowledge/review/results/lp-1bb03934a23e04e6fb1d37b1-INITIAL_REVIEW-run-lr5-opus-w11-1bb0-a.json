@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1bb03934a23e04e6fb1d37b1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-1bb0-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f538009c4e301947002cd5370e73286a9f33bfd7",
+  "startedAt": "2026-12-16T06:02:01Z",
+  "completedAt": "2026-12-16T06:05:01Z",
+  "assigned": [
+    "lk-107e8672-5649-445c-bbf9-30a9d115cf9a",
+    "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+    "lk-35ab5f0f-d627-4ead-814e-44243d328da2",
+    "lk-389c1a2a-f445-48ea-a916-1dbb5573abab",
+    "lk-3bb1916e-f6cb-46c7-9ea9-18ad0374bda3",
+    "lk-70808b07-b008-41cc-92df-8de9303dfe02",
+    "lk-7e119de4-6724-4461-b5b0-c13e317367c0",
+    "lk-b2d63abd-529a-45d6-b7fe-6457fe605ca7",
+    "lk-dd3dc444-744b-493e-bb82-4221acdd1193",
+    "lk-e1d28ea6-6901-4394-be84-b8454e5e3e75"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-107e8672-5649-445c-bbf9-30a9d115cf9a",
+      "inputSha256": "73dd711f087fd0657dea6e1e2e7f0d0951b72d9f47f19ddaf661fcda5b9966e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5be9be1bc982d0615d1d9626",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "73dd711f087fd0657dea6e1e2e7f0d0951b72d9f47f19ddaf661fcda5b9966e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor doing immovable work on dwellings in Belgium for which an architect is compulsory is within the Act of 31 May 2017 (arts. 2 and 5); applicability per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 8 read in full with arts. 2-7 and 9; annual/project/global policy and exemption match the text; scope disclaimed in limitations."
+    },
+    {
+      "propositionId": "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+      "inputSha256": "1329f343f1a59a1e12e34254e5abbb9ba48ac60aa2e33f6316ab3d0d0ad5d141",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title and actor state that every contractual document drawn up by any architect, contractor or other construction service provider must carry the insurer details, and the 'For Flie' limitation proposes printing them on any private customer's quotation and contract. In art. 12 § 1/1 'aannemer' and 'andere dienstverlener' are the defined terms of art. 2, 1° and 3° (immovable work on dwellings in Belgium for which an architect is compulsory under art. 4 of the Act of 20 February 1939), and the details presuppose the compulsory insurance of art. 5. The scope is only stated in a limitation, so title and actor alone suggest a broader obligation than the operative text (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify title and actor: 'a contractor, architect or other construction service provider within the Act (work on dwellings in Belgium for which an architect is compulsory)'; state as unknown whether documents for works outside that scope are covered; limit the 'For Flie' note to contracts for in-scope projects, with the company deciding scope.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3a5d10aed5edf6ffc7b318a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1329f343f1a59a1e12e34254e5abbb9ba48ac60aa2e33f6316ab3d0d0ad5d141",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor doing immovable work on dwellings in Belgium for which an architect is compulsory is within the Act of 31 May 2017 (arts. 2 and 5); applicability per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Text of § 1/1 and its 1 July 2018 marker verified; scope of the defined actor not carried into title/actor."
+    },
+    {
+      "propositionId": "lk-35ab5f0f-d627-4ead-814e-44243d328da2",
+      "inputSha256": "0eb98aa5c44cabb4105eb1383e9b420aa8bf3ce970c62173a75189a4607ee3fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record presents the criminal fine as EUR 26 to 10,000 'before surcharges' (opdeciemen) and the settlement cap as the maximum fine plus opdeciemen, and says the multiplier was not researched. Since 1 September 2026 (art. 38 of the Act of 29 February 2024 introducing Book I of the Criminal Code) art. 78 § 1 of the new Criminal Code applies to special laws that set no penalty level: a maximum consisting of a fine above EUR 25 is read as a level 1 penalty, and the minimum and maximum fine are the amounts of the special law multiplied by 8, instead of opdeciemen, unless the facts predate the Code's entry into force (then the opdeciemen in force at the time of the facts apply). The art. 14 § 5 fine must be read through art. 78 for facts from 1 September 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add timing/quantity: for facts from 1 September 2026, art. 14 § 5 is read under Criminal Code art. 78 § 1 (level 1 penalty; fine EUR 26 x 8 to 10,000 x 8 = EUR 208 to 80,000, without opdeciemen); for earlier facts EUR 26 to 10,000 plus the opdeciemen then in force. Cite criminal-code-book-1-introduction-act-2024-02-29 art. 78 (p-2c025f9cf55afa75c207eb8e/p-106075a4d6f6db30207f0222) and its art. 38. Leave the effect on the 'verhoogd met de opdeciemen' settlement cap of § 4 as an open point.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Supervision, warning content, evidential value and service of the official report, settlement and the criminal fine are distinct consequences with partly different actors (officials vs offender) in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e7"],
+          "proposedCorrection": "Consider keeping this record to the sanction (fine and settlement) and moving the officials' procedure (warning, report) to limitations or a separate record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d8af8f09169ad230105d279",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 2024 fixing the settlement tariffs under art. 14 § 4 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0eb98aa5c44cabb4105eb1383e9b420aa8bf3ce970c62173a75189a4607ee3fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor doing immovable work on dwellings in Belgium for which an architect is compulsory is within the Act of 31 May 2017 (arts. 2 and 5); applicability per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 14 text verified; fine amount not read under the new Criminal Code art. 78."
+    },
+    {
+      "propositionId": "lk-389c1a2a-f445-48ea-a916-1dbb5573abab",
+      "inputSha256": "552757034412e8843cf23146b10810428b17da72e740fefb2a2d770859a78965",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f8ac7bb0d4007ea55ffbb9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Implementing royal decree on the surety of art. 13 (none found; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "552757034412e8843cf23146b10810428b17da72e740fefb2a2d770859a78965",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor doing immovable work on dwellings in Belgium for which an architect is compulsory is within the Act of 31 May 2017 (arts. 2 and 5); applicability per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 13 verified; unknown status of the surety decree correctly disclosed."
+    },
+    {
+      "propositionId": "lk-3bb1916e-f6cb-46c7-9ea9-18ad0374bda3",
+      "inputSha256": "55796ac3223f81c0f5919e0ef78fbe6766fc82dc3c1c80cb2ed6413e6812156e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the publication date 23 September 2026 comes only from the source registry title, but the archived Justel copy of the Book 7 Act itself states 'Publicatie: 23 september 2026' and 'Inwerkingtreding : 1 september 2027' in its header; art. 50, second paragraph, brings forward only arts. 6, 8, 11, 14 and 15, not arts. 38-39.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Cite the archived header for publication and entry-into-force dates and note that the early-entry exception of art. 50 does not cover arts. 38-39."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46474f927ee10df92f9b9ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a312a9d3346a8a92a60875d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca60cab7189bb50d0496d2fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed06e887faccc786deb35a7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55796ac3223f81c0f5919e0ef78fbe6766fc82dc3c1c80cb2ed6413e6812156e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor doing immovable work on dwellings in Belgium for which an architect is compulsory is within the Act of 31 May 2017 (arts. 2 and 5); applicability per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Arts. 3, 6, 7 of the 2017 Act and arts. 38, 39, 49, 50 of the Act of 22 July 2026 read; the art. 49 transition uncertainty and wording difference are preserved as open."
+    },
+    {
+      "propositionId": "lk-70808b07-b008-41cc-92df-8de9303dfe02",
+      "inputSha256": "a016d96cfe4d7967d882fa7ce95db49b7bc6c3566f05e8ea21cc33c29fb8ff56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 21, fourth paragraph (inserted by the Act of 9 May 2019, effective 1 July 2018), derogates for one year for Breyne Act contracts: the Act applies only to works whose planning permission application was filed after the entry into force. It is mentioned only in limitations, while the title states the permit-issued criterion unconditionally; art. 21 also ties the contract rule to the entry into force of the implementing decrees.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the Breyne one-year derogation as an exception (relevant for projects still within the ten-year period) and add 'and of its implementing decrees' to the contract criterion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1483bd9845a33ecda1a8f72f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f11a10424ff3fdb970c429d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfb8434f6b28a7693cba052f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a016d96cfe4d7967d882fa7ce95db49b7bc6c3566f05e8ea21cc33c29fb8ff56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor doing immovable work on dwellings in Belgium for which an architect is compulsory is within the Act of 31 May 2017 (arts. 2 and 5); applicability per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Arts. 21 and 22 and the Justel header verified."
+    },
+    {
+      "propositionId": "lk-7e119de4-6724-4461-b5b0-c13e317367c0",
+      "inputSha256": "31d6130b46d983c175cfd65896a1173a482699b3186b5539658078636e6da4bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The insurer's certification (art. 12 § 4) is a different actor's act and is listed as a condition of the contractor's duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the insurer's certification to limitations or context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ae061e0838f27ad45322ee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3a5d10aed5edf6ffc7b318a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree on the form of the certificate (art. 12 § 4; none found)",
+        "Register data of art. 19/2 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "31d6130b46d983c175cfd65896a1173a482699b3186b5539658078636e6da4bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor doing immovable work on dwellings in Belgium for which an architect is compulsory is within the Act of 31 May 2017 (arts. 2 and 5); applicability per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 12 §§ 1-4 and art. 5 verified; actor scoped to those subject to the insurance duty."
+    },
+    {
+      "propositionId": "lk-b2d63abd-529a-45d6-b7fe-6457fe605ca7",
+      "inputSha256": "c862a47bf5862770d3604c96526f2b4bbf0f909a0d963045ef6d527da497105e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 10 entered into force on 1 December 2017, but the sentences on risk-reducing conditions and reasoned refusal were inserted by the Act of 30 July 2018 (art. 97) in force 15 September 2018; the Bureau exists only once set up by the King (art. 10 § 1 'kan de Koning ... oprichten').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Date the inserted sentences from 15 September 2018 and note that the Bureau depends on its royal decree (2020 decree, not read)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59a3a09c342fa6efc29dc8be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfb8434f6b28a7693cba052f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Royal decree of 2020 setting up the Tariff Bureau (not read)"],
+      "attestation": {
+        "propositionSha256": "c862a47bf5862770d3604c96526f2b4bbf0f909a0d963045ef6d527da497105e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian contractor doing immovable work on dwellings in Belgium for which an architect is compulsory is within the Act of 31 May 2017 (arts. 2 and 5); applicability per project is left to the company.",
+        "blind": true
+      },
+      "notes": "Art. 10 § 2 verified."
+    },
+    {
+      "propositionId": "lk-dd3dc444-744b-493e-bb82-4221acdd1193",
+      "inputSha256": "3993f067ff3b29f6845676a639ba0d78b59e1ce8c151e65308181eda1c9b2f3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The Report to the King's 30 % recommendation is explanatory guidance but is listed among conditions and quantities; it is attributed, so not stated as law, yet it is not an operative condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the 30 % guidance to limitations."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The average rule omits that a quarter not divisible is rounded up, that the open procedure may use provisionally selected tenderers (art. 75), and that manifestly irregular tenders may be disregarded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add these three details from art. 36 § 4 to the condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-192d808ca745b0c4706b5b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-195f67827401392c3462faf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-552e2b0f3068709d0ce9e77e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3993f067ff3b29f6845676a639ba0d78b59e1ce8c151e65308181eda1c9b2f3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company bidding for public works contracts in the classic sectors is a tenderer under this rule; the contracting authority is the actor.",
+        "blind": true
+      },
+      "notes": "Art. 36 §§ 1-6 of the decree read in the consolidated text (no amendment marker); Report used only as explanation."
+    },
+    {
+      "propositionId": "lk-e1d28ea6-6901-4394-be84-b8454e5e3e75",
+      "inputSha256": "7a27bed923ebef9627c438523646228c76393c17f151668fb234fcf5d3130bf6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-120d471b3cebf79da3a0886b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b158e8fb7463e41042c84300",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b568078a589d4cbd37dfe5b2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a27bed923ebef9627c438523646228c76393c17f151668fb234fcf5d3130bf6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company bidding for public works contracts in the classic sectors is a tenderer under this rule; the contracting authority is the actor.",
+        "blind": true
+      },
+      "notes": "Act art. 42 § 1, 1° a) and decree arts. 11 (2026 amounts) and 90 verified; alternative thresholds correctly kept as one permission."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}
