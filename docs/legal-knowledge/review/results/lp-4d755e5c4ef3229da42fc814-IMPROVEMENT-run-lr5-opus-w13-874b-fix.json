@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4d755e5c4ef3229da42fc814",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-874b-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f55d3abbdea3fb1c2471cbaf5d0aee9cd848d4ad",
+  "startedAt": "2026-12-16T08:56:16Z",
+  "completedAt": "2026-12-16T09:00:11Z",
+  "assigned": [
+    "lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109",
+    "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ea3b821-078f-4b27-b2f3-d58f1c8b7109",
+      "inputSha256": "ba84b50055ce251ffe0bcee2da8f0667a2ba8351695826c7010b798b96c7635c",
+      "outputSha256": "5eb8ea9545c2ed85386bf87018d0004a44c97de918b95c79f4f1af8140e4dac9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fb f1] Art. VII.1-61 (chapter XII, section 1, general provisions on vaccinations, which covers the tetanus subsection) lets workers who are advised against a vaccination continue the work without undergoing it for as long as the temporary contra-indication lasts, and requires the vaccinating doctor to recall them in due time. The record states the ten-year booster duty of art. VII.1-67 as unconditional with an empty exceptions array; the limitations mention a contra-indication only for the first injection of art. VII.1-66.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. VII.1-61: while a temporary contra-indication lasts, the worker may continue the work without the booster; the vaccinating doctor recalls the worker in due time. Cite its passage in evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. VII.1-61 is in chapter XII, section 1 (general provisions), before the tetanus subsection; it lets a worker advised against a vaccination do or keep doing the work while the temporary contra-indication lasts, and the vaccinating doctor must call the worker back in due time. Added as an exception with quotes e6 and e7.",
+          "resolutionEvidence": ["p-078125df03800fbb177ac49e"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fb f2] Art. VII.1-55 (employer may not employ or keep at work a worker subject to compulsory vaccination without a valid vaccination card of art. VII.1-63) is the employer-side consequence of a missed booster and could be named as context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention art. VII.1-55 in the limitations as a related employer prohibition stated elsewhere.",
+          "resolutionNote": "Art. VII.1-55 (employer may not employ or keep at work workers without a valid card of art. VII.1-63) named in the limitations as context, not as a claim.",
+          "resolutionEvidence": ["p-6f8433e7545c1b70020c1128"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-141a9705f394f7afb09aaf45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-859d69ca649acc50257abb0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c10238ebbe50b3d77a2d592c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f132e517411d13cc3f2d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078125df03800fbb177ac49e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f8433e7545c1b70020c1128",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 annex VII.1-6 (image not extracted in the archive)"
+      ],
+      "notes": "Added the art. VII.1-61 temporary contra-indication exception; art. VII.1-55 named as context."
+    },
+    {
+      "propositionId": "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9",
+      "inputSha256": "c1558e26ccdb49b9a6e4473840289239052e6be4afe0ed8aae90cf1d593c1c0c",
+      "outputSha256": "96b84cbc659c8ff21c34bb17e4da8b5a10a911a81651e31ce61aabe40f482bea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fb f1] Art. VI.1-14 of the same title provides that, where the risk analysis of art. VI.1-6 shows only a slight risk given the quantities present and the measures of arts. VI.1-11 and VI.1-12 suffice, the measures of chapters IV, V and IX do not apply. Chapter IX contains art. VI.1-37, through whose third and fourth paragraphs the annex VI.1-2 surveillance cases and the information duty operate. The record states the surveillance in the listed cases (including every female worker of childbearing age) as unconditional with an empty exceptions array; the depended-on record lk-2ad3be53 states this exception, but this record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add an exception quoting art. VI.1-14 (passage p-076db34b10e8c097ef805278): chapter IX, and so the annex surveillance cases and the information duty, do not apply where the risk analysis shows only a slight risk and the measures of arts. VI.1-11 and VI.1-12 suffice.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. VI.1-14 disapplies chapters IV, V and IX of title VI.1 where the art. VI.1-6 risk analysis shows only a slight risk given the quantities present and the measures of arts. VI.1-11 and VI.1-12 suffice; chapter IX (Gezondheidstoezicht) begins with art. VI.1-37. Added as an exception (e10, e11), with the contestation route of art. VI.1-18 named but not stated (e12).",
+          "resolutionEvidence": ["p-076db34b10e8c097ef805278", "p-d10af1365064075f10b739fa"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] The duty to inform workers before assigning the task (art. VI.1-37, fourth paragraph) is a separate duty that the dependency target lk-2ad3be53 already states. Repeating it here is harmless but duplicates a claim. The slight-risk exception of art. VI.1-14 (which disapplies chapter IX) is also only in the target.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Optionally limit the action to the annex VI.1-2, point 1(b) triggers and point to lk-2ad3be53 for the information duty and the art. VI.1-14 exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Action and timing limited to the annex VI.1-2 point 1(b) surveillance; the art. VI.1-37 fourth-paragraph information duty is left to lk-2ad3be53 and named in the limitations; quote e8 removed; the art. VI.1-14 exception is now stated here too.",
+          "resolutionEvidence": ["p-d10af1365064075f10b739fa", "p-076db34b10e8c097ef805278"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7163b0b86fb5754f16358435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3daaf80c2ad935e4bc24e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10af1365064075f10b739fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f32f9af6e007a9277d34506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-076db34b10e8c097ef805278",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3": "e2f79f7ba3b4bd1e34af19010700651958a049882ef782e4b875b335e1e9839d"
+      },
+      "unreadSources": [],
+      "notes": "Added the art. VI.1-14 slight-risk exception; information duty left to lk-2ad3be53; force-check date aligned to 16 December 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-fix/run-lr5-opus-w13-874b-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}
