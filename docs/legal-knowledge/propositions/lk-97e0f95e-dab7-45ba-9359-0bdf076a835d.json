@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-97e0f95e-dab7-45ba-9359-0bdf076a835d",
   "kind": "definition",
   "title": "Electronic archiving under eIDAS as amended by Regulation (EU) 2024/1183: archived electronic data may not be denied legal effect solely for being electronic or not qualified; only a qualified electronic archiving service of a qualified trust service provider meeting art. 45 undecies gives a presumption of integrity and origin (eIDAS arts. 3(48)-(49), 45 decies and 45 undecies)",
@@ -165,6 +165,7 @@
     "Source: Regulation (EU) No 910/2014 (eIDAS), EUR-Lex Dutch consolidated text of 20 May 2024 including Regulation (EU) 2024/1183 (eidas-regulation-910-2014-consolidated-2024-05-20). EUR-Lex consolidations are not authentic; implementing acts adopted since (for example the reference standards due by 21 May 2025) are not archived and were not read.",
     "How this EU regime relates to the Belgian qualified electronic archiving rules of Code of Economic Law Book XII title 2 and annex I (including the self-operated variant of art. XII.28) and to Civil Code art. 8.25 was not verified; see the updated propositions on those articles. The application date of the amended provisions is taken from the consolidation date and was not checked in the amending Regulation’s own final provisions.",
     "For Flie: Flie’s storage (D1/R2 or S3-compatible) is an ordinary electronic archive at most; its records cannot be refused solely for being electronic, but carry no presumption of integrity or origin, and Flie must not present itself as a qualified archive. This is an interpretation.",
+    "LR5 improvement 2026-12-16: split into lk-10d3a4bf-1f15-49cf-820c-031fbc13dad1 (art. 3(48)-(49)), lk-6015d44f-2fbf-4d31-8e60-c65bdd5eaf36 (art. 45 decies(1)), lk-c347a841-9ee7-441e-8c5e-dc4612922228 (art. 45 decies(2)) and lk-778a969e-5d6d-42c0-9991-21dfb6a0fd68 (art. 45 undecies with art. 24 bis(10)) after two blind Opus initial reviews (run-lr5-opus-w7-a650-a and -b, package lp-a6502b1843bbdf9046e4a1be). The successors state the scope of art. 2(1) to (3), drop the unverified example of a company's own software from the actor, and keep the application date of the 2024 amendments unknown. This record keeps its text and history and should no longer be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -175,14 +176,15 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "1a49388a3d93fe2a83d4b72aee5d521f259ce2df7cb1a6c2d79e842530274e7c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: eIDAS art. 3(48)-(49), art. 24 bis(10), art. 45 decies and art. 45 undecies were read in the saved consolidation of 20 May 2024; definitions, legal effect and requirements match. It bears on how a company's electronically kept records count as evidence during their retention period."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record of kind definition joining the definitions of art. 3(48)-(49), the legal-effect rules of art. 45 decies(1) and (2) and the requirements of art. 45 undecies (with the standards presumption and art. 24 bis(10) recognition); two blind Opus initial reviews (run-lr5-opus-w7-a650-a and -b, package lp-a6502b1843bbdf9046e4a1be) found these independently amendable rules with different actors, and an overgeneralised actor. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-10d3a4bf-1f15-49cf-820c-031fbc13dad1",
+      "lk-6015d44f-2fbf-4d31-8e60-c65bdd5eaf36",
+      "lk-c347a841-9ee7-441e-8c5e-dc4612922228",
+      "lk-778a969e-5d6d-42c0-9991-21dfb6a0fd68"
+    ]
   }
 }

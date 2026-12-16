@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-531fac00ad9d060ca4d7b308",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-50bf2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "05f1947b469f2eb3dc76e31475420041242f7e46",
+  "startedAt": "2026-12-16T01:47:01Z",
+  "completedAt": "2026-12-16T01:50:58Z",
+  "assigned": ["lk-9f041e57-2cd4-41f0-8d60-640eb022db1f"],
+  "items": [
+    {
+      "propositionId": "lk-9f041e57-2cd4-41f0-8d60-640eb022db1f",
+      "inputSha256": "bcb730cb017ce78f31e67736d8e0733be6288b5c02bf37120a5c4dd121e4a1c7",
+      "outputSha256": "be677e56abc66c8f21ab924248e9af32427ba7e74ce34f6234c7d77146442f19",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w8-50bf2-fin-a f1] Art. VII.1-18 (as replaced by the royal decree of 6 October 2024, in force 31 October 2024), in the same title, provides that where the risk analysis shows the work does not involve a deliberate intention to work with or use a biological agent but may cause unintentional exposure, the employer applies arts. VII.1-10 to VII.1-13 (the exposed-worker list and its retention) unless the risk assessment shows this is not necessary. Construction exposure (sewer, waste-water installations, contaminated demolition), which the record itself names as its relevance, is unintentional exposure, so whether a list exists and must be kept at all depends on this exception. The record's exceptions are empty and its condition presents the list duty as applying to every worker exposed to a group 3 or 4 agent.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception citing art. VII.1-18, first paragraph (passage p-edf28d32bf0df7f72e2dab72): for work involving only unintentional exposure, arts. VII.1-10 to VII.1-13 apply unless the risk assessment shows they are not necessary; note in limitations that construction exposure is normally of this kind.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. VII.1-18, first paragraph (KB 2024-10-06, in force 31-10-2024), reads 'is de werkgever gehouden de maatregelen toe te passen van de artikelen VII.1-10 tot VII.1-13 ... tenzij uit de risicobeoordeling blijkt dat dit niet noodzakelijk is'. Added an exception quoting it (e5, e6), a limitation that construction work normally involves only unintended exposure so the list depends on the employer's risk analysis and assessment, and a DEPENDS_ON link to lk-04bd344e.",
+          "resolutionEvidence": ["e5", "e6", "p-edf28d32bf0df7f72e2dab72"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf2-fin-a f2] The quantity states as fact that agents marked D are kept thirty years under art. VII.1-11, second paragraph, while the limitations correctly say that reading note D as flagging the art. VII.1-11 cases is an interpretation; the note itself only says 'longer than ten years'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Phrase the first quantity as: note D requires more than ten years; read with art. VII.1-11, second paragraph, this is presumably thirty years (interpretation).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Quantity and action now say note D requires longer than ten years and that the thirty years of art. VII.1-11, second paragraph, applies to D agents only on an interpretation.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf2-fin-a f3] The title restates the whole of art. VII.1-11 (both retention periods and the keeping place), which is the content of the dependency lk-d30a1b50; the record's own rule is only the annex note D.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Shorten the title to note D and refer to lk-d30a1b50 for the art. VII.1-11 periods.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Title narrowed to annex note D; the art. VII.1-11 periods are referred to lk-d30a1b50.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w8-50bf2-fin-b f1] Art. VII.1-18 of the Code (read in the archived consolidation, amended by KB 2024-10-06 in force 31 October 2024) provides that where the risk analysis shows the activity involves no deliberate work with biological agents but may cause unintended exposure, the employer applies arts. VII.1-10 to VII.1-13 (the name list and its keeping) 'tenzij uit de risicobeoordeling blijkt dat dit niet noodzakelijk is'. Unintended exposure is exactly the construction case the record cites (sewer work, demolition, pigeon droppings), so the list, and with it the retention period, may lawfully be dispensed with by the risk assessment. The record states the list scope only through art. VII.1-10 and has an empty exceptions array; the derogation is recorded in lk-04bd344e-be10-4605-959a-2175a960d902 but not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exception: for activities with only unintended exposure (art. VII.1-18), arts. VII.1-10 to VII.1-13 apply unless the risk assessment shows they are not necessary; cite art. VII.1-18 (passage p-edf28d32bf0df7f72e2dab72) and add a relationship to lk-04bd344e-be10-4605-959a-2175a960d902, binding its digest.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as the other review's f1: exception citing art. VII.1-18, first paragraph (e5, e6) added, and DEPENDS_ON relationship to lk-04bd344e-be10-4605-959a-2175a960d902 (which records art. VII.1-18) added with evidence e5 and e6.",
+          "resolutionEvidence": ["e5", "e6", "p-edf28d32bf0df7f72e2dab72"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf2-fin-b f2] The quantity 'Agents marked D: thirty years' is stated as fact although the limitations rightly say that reading note D as flagging the art. VII.1-11 second-paragraph cases is an interpretation; the annex only says 'langer dan tien jaar'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Phrase the quantity as: annex note D: longer than ten years; art. VII.1-11, second paragraph: thirty years for the listed infection types (link between the two is an interpretation).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Quantity rephrased as proposed: annex note D longer than ten years; art. VII.1-11, second paragraph, thirty years for the listed infections; the link is marked as an interpretation.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus run-lr5-opus-w8-50bf2-fin-b f3] The general ten-year retention (art. VII.1-11, first paragraph) repeats the dependency lk-d30a1b50 and is not part of the annex note D rule; keep it as context only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the ten-year rule to limitations as context pointing to lk-d30a1b50.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The ten-year rule of art. VII.1-11, first paragraph, moved from quantities to a context limitation pointing to lk-d30a1b50.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01311236219cf1a29236daf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9975648468976dfda83dc37e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-574ab198184a62b6cc9ca565",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a7c418b2750113797b2d824",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da06249398f2b0290dc7ce3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-939f778ab5a640532927e9c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4953087724ae13c214291915",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Code on well-being at work after the archived consolidation (text updated to 3 June 2026)"
+      ],
+      "notes": "Art. VII.1-18 unintended-exposure exception added with DEPENDS_ON lk-04bd344e; title narrowed to note D; thirty-year reading marked as interpretation; ten-year rule moved to context. No split."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 150.0,
+      "detail": "exit 0 (duration not timed precisely); version-status warnings only, none on the assigned proposition"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

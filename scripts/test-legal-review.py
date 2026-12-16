@@ -31,6 +31,88 @@ def fixture():
 
 
 class ReviewTests(unittest.TestCase):
+    def test_structured_legal_validity_interval_validation(self):
+        source, p, reg, proposal = fixture()
+        args = ({source["id"]:source},{p["id"]:p},{reg},lambda sid,pid:"The worker must report.")
+        proposal["schemaVersion"] = "1.2.0"
+        interval = {"from":"2026-01-01","until":"2027-01-01","legalForce":"IN_FORCE",
+                    "application":"APPLICABLE","boundaryKind":"PARTIAL_COMMENCEMENT","evidenceIds":["e1"]}
+        proposal["legalValidity"] = {"verifiedOn":"2026-12-13","intervals":[interval]}
+        self.assertEqual(review.validate(proposal,*args),"PROPOSED")
+        digest = review.proposition_digest(proposal)
+        interval["until"] = "2028-01-01"
+        self.assertNotEqual(review.proposition_digest(proposal),digest)
+        for changes in ({"until":"2025-01-01"},{"evidenceIds":["e9"]},{"condition":"unresolved order"},
+                        {"legalForce":"SUSPENDED"}):
+            bad = copy.deepcopy(proposal)
+            bad["legalValidity"]["intervals"][0].update(changes)
+            with self.assertRaises(ValueError):
+                review.validate(bad,*args)
+
+    def test_cached_record_validation_binds_real_archive_and_passage(self):
+        source, passage, reg, proposal = fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "legal-sources").mkdir()
+            archive = root / "legal-sources/synthetic.txt"
+            archive.write_bytes(b"The worker must report.")
+            source.update(file=archive.name, sha256=review.digest(archive.read_bytes()))
+            passage["sourceSha256"] = source["sha256"]
+            proposal["evidence"][0]["sourceSha256"] = source["sha256"]
+            registry, indexed = {source["id"]: source}, {passage["id"]: passage}
+
+            def key(record=proposal):
+                return review.ArchiveValidationInputs(root, registry, indexed, {reg}).key(record)
+
+            first = key()
+            self.assertIsNotNone(first)
+            self.assertEqual(key(), first)
+            self.assertNotEqual(key(dict(proposal, title="Revised")), first)
+            passage["versionStart"] = "2026-02-01"
+            self.assertNotEqual(key(), first)
+            passage["versionStart"] = "2026-01-01"
+            self.assertEqual(key(), first)
+            source["status"] = "UNKNOWN"
+            self.assertNotEqual(key(), first)
+            source["status"] = "VERIFIED"
+            archive.write_bytes(b"Changed without updating registry.")
+            self.assertIsNone(key())
+            archive.write_bytes(b"The worker must report.")
+            self.assertEqual(key(), first)
+            archive.unlink()
+            self.assertIsNone(key())
+
+    def test_check_reuses_success_and_recomputes_temporal_report(self):
+        source, passage, reg, proposal = fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            folder = root / "docs/legal-knowledge/propositions"
+            folder.mkdir(parents=True)
+            (root / "docs/regulations-details.md").write_text(f"## {reg}\n", encoding="utf-8")
+            (root / "legal-sources").mkdir()
+            archived = root / "legal-sources/synthetic.txt"
+            archived.write_bytes(b"The worker must report.")
+            source.update(file=archived.name, sha256=review.digest(archived.read_bytes()))
+            passage["sourceSha256"] = source["sha256"]
+            proposal["evidence"][0]["sourceSha256"] = source["sha256"]
+            path = folder / (proposal["id"] + ".json")
+            path.write_bytes(review.encoded(proposal))
+            cache = root / "cache.json"
+            with patch.object(review, "Archive") as archive, patch.object(
+                    review.index, "read_passages", return_value=[passage]), patch.object(
+                    review, "validate", wraps=review.validate) as validator:
+                archive.return_value.registry = {source["id"]: source}
+                archive.return_value.text.return_value = "The worker must report."
+                archive.return_value.dates.return_value = ("2026-01-01", "")
+                before = review.check(root, today=review.datetime.date(2025, 12, 31), blind=True, cache_path=cache)
+                after = review.check(root, today=review.datetime.date(2026, 12, 31), blind=True, cache_path=cache)
+                self.assertEqual(validator.call_count, 1)
+                self.assertNotEqual(before["byVersionStatus"], after["byVersionStatus"])
+                proposal["title"] = "Changed"
+                path.write_bytes(review.encoded(proposal))
+                review.check(root, blind=True, cache_path=cache)
+                self.assertEqual(validator.call_count, 2)
+
     def test_strict_json_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "record.json"

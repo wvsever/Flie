@@ -1418,8 +1418,8 @@ async function workingTimeArrangements(): Promise<void> {
 
 /**
  * The social secretariat uses the construction committee for manual workers from 1 January of
- * this year (BC29, ADR 0050). Nothing is recorded for other staff, so the page shows the helper
- * that names no committee for them.
+ * this year (BC29, ADR 0050). Nothing is recorded for other staff, so the page says they are
+ * normally under 200 and the social secretariat confirms it.
  */
 async function jointCommittee(): Promise<void> {
   await api('admin', 'POST', '/joint-committees', {

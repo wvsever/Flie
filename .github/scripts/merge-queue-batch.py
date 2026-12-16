@@ -4,6 +4,8 @@ Only trusted main code runs here. Source PRs keep their own identities and green
 exact-head CI; the integration tree gets fresh required CI against current main.
 No branch is force-pushed, and no source PR is closed by this script.
 """
+import base64
+import difflib
 import hashlib
 import importlib.util
 import json
@@ -15,6 +17,19 @@ import urllib.parse
 PREFIX = "merge-queue/group/"
 BOT = "github-actions[bot]"
 MAX_FILES = 100
+# Keep larger groups for small changes and smaller groups for dense changes.
+# Two compatible members may exceed this soft target, but never MAX_FILES.
+SOFT_FILES = 40
+# Preparation is deliberately bounded more tightly than ordinary Factory recovery.
+PREPARE_MINUTES = 10
+# One durable bypass per skipped PR, at most three skipped PRs and twelve inspected per batch.
+LOOKAHEAD = 12
+MAX_DEFERRED = 3
+DEFER_MARKER = "<!-- flie-merge-queue:batch-deferral:v1 -->"
+# Only this human-readable acquisition backlog has an explicitly supported line merge.
+SHARED_TEXT = {"docs/texts-to-download.md"}
+TEXT_MAX_BYTES = 1024 * 1024
+TEXT_MAX_LINES = 4000
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 MARKER = "Flie merge group v1\n"
 
@@ -69,7 +84,7 @@ def parse(pr):
 
 def eligible(q, pr, owner):
     return (bool(q.candidates([pr])) and q.same_repo(pr) and q.owner_authored(pr, owner)
-            and not ({q.PRIORITY, "queue:blocked"} & q.labels(pr))
+            and "queue:blocked" not in q.labels(pr)
             and not pr["head"]["ref"].startswith(PREFIX)
             and pr.get("mergeable") is True)
 
@@ -108,23 +123,40 @@ def paths_overlap(first, second):
     return first == second or first.startswith(second + "/") or second.startswith(first + "/")
 
 
-def member_changes(q, pr, owner, base, cache):
+def within_file_budget(count, total, added):
+    """Adapt to the observed file workload while preserving the original hard limit."""
+    return total + added <= MAX_FILES and (count < 2 or total + added <= SOFT_FILES)
+
+
+def supported_paths(names):
+    """Allow reduced-CI content or narrowly scoped application source; never CI/workflow code."""
+    if _scope.classify(names) in ("legal", "markdown"):
+        return True
+    return all(_scope.classify([path]) in ("legal", "markdown")
+               or (re.fullmatch(r"(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)", path)
+                   and not re.search(r"(?:^|/)(?:test|tests|__tests__)(?:/|$)|\.(?:spec|test)\.", path))
+               for path in names)
+
+
+def member_changes(q, pr, owner, base, cache, preparing=False):
     require(eligible(q, pr, owner), "source PR is not eligible")
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
-    require(q.ci_state(q.ci_runs(head), head, ref) == "success", "source CI is not green")
+    # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
+    if not preparing:
+        require(q.ci_state(q.ci_runs(head), head, ref) == "success", "source CI is not green")
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
     comparison = q.api("GET", f"/compare/{base}...{head}?per_page=1")
     require(comparison["ahead_by"] > 0, "source is already included")
     # Never substitute a batch merge for the Factory's fenced publish.sync.
-    if q.publication_id(ref):
+    if q.publication_id(ref) and not preparing:
         require(comparison["behind_by"] == 0, "Factory publication needs fenced synchronization")
     changed = comparison.get("files", [])
     require(0 < len(changed) == pr["changed_files"] <= MAX_FILES, "incomplete or oversized diff")
     names = [f["filename"] for f in changed]
-    require(len(set(names)) == len(names) and _scope.classify(names) in ("legal", "markdown"),
-            "source contains code, unknown paths or duplicate paths")
+    require(len(set(names)) == len(names) and supported_paths(names),
+            "source contains unsupported code, unknown paths or duplicate paths")
     ancestor = comparison["merge_base_commit"]["sha"]
     roots = [tree_of(q, sha, cache) for sha in (ancestor, base, head)]
     result = []
@@ -143,17 +175,90 @@ def member_changes(q, pr, owner, base, cache):
     return result
 
 
+def blob_text(q, sha, cache):
+    require(isinstance(sha, str) and SHA.fullmatch(sha), "invalid blob identity")
+    key = ("blob-text", sha)
+    if key not in cache:
+        blob = q.api("GET", f"/git/blobs/{sha}")
+        require(blob.get("encoding") == "base64" and blob.get("size", TEXT_MAX_BYTES + 1) <= TEXT_MAX_BYTES,
+                "shared text is not bounded base64")
+        try:
+            raw = base64.b64decode("".join(blob["content"].split()), validate=True)
+            content = raw.decode("utf-8")
+        except (ValueError, KeyError, UnicodeError) as error:
+            raise Ineligible("shared text is not valid UTF-8") from error
+        digest = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+        require(len(raw) == blob["size"] and digest == sha and "\0" not in content,
+                "shared text blob failed identity verification")
+        require(len(content.splitlines()) <= TEXT_MAX_LINES, "shared text exceeds line bound")
+        cache[key] = content
+    return cache[key]
+
+
+def merge_text(base, versions):
+    """Combine exact nonoverlapping line edits against one common base; never guess conflict resolution."""
+    lines = base.splitlines(keepends=True)
+    edits = []
+    for version in versions:
+        other = version.splitlines(keepends=True)
+        for tag, start, end, first, last in difflib.SequenceMatcher(
+                None, lines, other, autojunk=False).get_opcodes():
+            if tag == "equal":
+                continue
+            edit = (start, end, tuple(other[first:last]))
+            if edit in edits:
+                continue
+            for old_start, old_end, _ in edits:
+                # A shared insertion boundary or insertion into a replaced span is ambiguous.
+                overlap = (max(start, old_start) < min(end, old_end)
+                           or (start == end and old_start <= start <= old_end)
+                           or (old_start == old_end and start <= old_start <= end))
+                require(not overlap, "shared text edits overlap")
+            edits.append(edit)
+    output, pos = [], 0
+    for start, end, replacement in sorted(edits):
+        output.extend(lines[pos:start])
+        output.extend(replacement)
+        pos = end
+    output.extend(lines[pos:])
+    result = "".join(output)
+    require(len(result.encode("utf-8")) <= TEXT_MAX_BYTES and len(result.splitlines()) <= TEXT_MAX_LINES,
+            "merged shared text exceeds bounds")
+    return result
+
+
+def coalesce_changes(q, base, changes, cache):
+    """Retain exact source blobs except for explicitly permitted deterministic shared-text edits."""
+    by_path = {}
+    for change in changes:
+        path = change["path"]
+        require(not any(path != other and paths_overlap(path, other) for other in by_path),
+                "source PR directory paths overlap")
+        by_path.setdefault(path, []).append(change)
+    result = []
+    for path, group in by_path.items():
+        if len(group) == 1:
+            result.append(group[0])
+            continue
+        require(path in SHARED_TEXT, "source PR paths overlap")
+        ancestor = entry(q, tree_of(q, base, cache), path, cache)
+        require(ancestor is not None and ancestor[:2] == ("100644", "blob"),
+                "shared text must exist as a regular file on current main")
+        content = merge_text(blob_text(q, ancestor[2], cache),
+                             [blob_text(q, change["sha"], cache) for change in group])
+        result.append({"path": path, "mode": "100644", "type": "blob", "content": content})
+    return result
+
+
 def combined_changes(q, data, owner):
     cache, changes = {}, []
     for number, head in data["members"]:
         pr = q.api("GET", f"/pulls/{number}")
         require(pr["head"]["sha"] == head, "source head changed")
         additions = member_changes(q, pr, owner, data["base"], cache)
-        require(not any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes),
-                "source PR paths overlap")
         changes.extend(additions)
         require(len(changes) <= MAX_FILES, "group exceeds file bound")
-    return tree_of(q, data["base"], cache), changes
+    return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
 
 def expected_tree(q, data, owner):
@@ -184,27 +289,88 @@ def prior_groups(q, name):
     return list(q.pages("/pulls?" + query))
 
 
-def choose(q, listed, owner, base, size):
-    """Take a bounded eligible prefix; never overtake a priority or in-flight candidate."""
+def may_defer(q, pr, skipped):
+    """Do not repeatedly overtake a PR, even across workers, heads or base changes."""
+    if len(skipped) >= MAX_DEFERRED:
+        return False
+    comments = q.pages(f"/issues/{pr['number']}/comments")
+    return not any((c.get("user") or {}).get("login") == BOT
+                   and (c.get("body") or "").startswith(DEFER_MARKER) for c in comments)
+
+
+def record_deferrals(q, skipped):
+    # Write before group creation: a crash can lose a batching opportunity, but
+    # cannot reset fairness. A previous group attempt counts even if it failed.
+    for pr in skipped:
+        if not may_defer(q, pr, []):
+            return False
+    for pr in skipped:
+        q.api("POST", f"/issues/{pr['number']}/comments", {
+            "body": DEFER_MARKER + "\nThe queue may overtake this PR once for a compatible integration batch. "
+            "Future batches must respect its place in the queue."})
+    return True
+
+
+def scan(q, listed, owner, base, size, preparing=False):
+    """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
-    if any(q.PRIORITY in q.labels(p) for p in queued):
-        return None
-    cache, members, changes = {}, [], []
-    for item in q.in_flight_first(queued):
+    cache, selected, changes, skipped = {}, [], [], []
+    committed_skips = []
+    for item in q.in_flight_first(queued)[:LOOKAHEAD]:
         pr = q.api("GET", f"/pulls/{item['number']}")
         try:
-            additions = member_changes(q, pr, owner, base, cache)
-            if (len(changes) + len(additions) > MAX_FILES
-                    or any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes)):
-                break
+            additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
+            require(within_file_budget(len(selected), len(changes), len(additions)),
+                    "group exceeds adaptive file budget")
+            coalesce_changes(q, base, changes + additions, cache)
         except (Ineligible, urllib.error.HTTPError) as error:
             q.notice(f"#{pr['number']}: not batching ({error})")
-            break
-        members.append([pr["number"], pr["head"]["sha"]])
+            if not may_defer(q, pr, skipped):
+                q.notice(f"#{pr['number']}: batch fairness fence; ordinary queue gets its turn")
+                break
+            skipped.append(pr)
+            continue
+        selected.append(pr)
         changes.extend(additions)
-        if len(members) == size:
+        committed_skips = list(skipped)
+        if len(selected) == size:
             break
-    return manifest(base, members) if len(members) >= 2 else None
+    q.notice(f"Batch admission: candidates={len(queued)} selected={len(selected)} "
+             f"deferred={len(committed_skips)} files={len(changes)} preparing={preparing}")
+    return selected, committed_skips
+
+
+def choose(q, listed, owner, base, size, deferred=None):
+    selected, skipped = scan(q, listed, owner, base, size)
+    if len(selected) < 2:
+        return None
+    if deferred is not None:
+        deferred.extend(skipped)
+    return manifest(base, [[p["number"], p["head"]["sha"]] for p in selected])
+
+
+def untried_prefix(q, data):
+    """Use durable PR tombstones to halve failed groups, never overtake the leading member.
+
+    The base and ordered exact heads are part of the group identity. A closed,
+    unmerged group on this snapshot is not attempted again, even after restart.
+    A two-member failure returns control to the single-PR queue.
+    """
+    while len(data["members"]) >= 2:
+        previous = prior_groups(q, branch(data))
+        if not previous:
+            return data
+        # An active or already merged group is not a failed validation to split.
+        if any(pr.get("state") != "closed" or pr.get("merged_at") for pr in previous):
+            return None
+        length = len(data["members"])
+        if length == 2:
+            q.notice("Two-member group previously abandoned; process leading PR individually")
+            return None
+        smaller = max(2, length // 2)
+        q.notice(f"Previously abandoned {length}-member group; trying ordered prefix of {smaller}")
+        data = manifest(data["base"], data["members"][:smaller])
+    return None
 
 
 def start(q, data, owner):
@@ -262,6 +428,36 @@ def group_ci(q, pr, workflow):
     return state
 
 
+def lr7_paths(paths):
+    """Match the legal-data trigger of legal-quality.yml, conservatively including legal research."""
+    return any(path.startswith(("docs/legal-knowledge/propositions/", "docs/legal-knowledge/review/",
+                                "docs/legal-knowledge/generated/", "docs/regulations"))
+               for path in paths) or _scope.classify(paths) != "markdown"
+
+
+def group_needs_lr7(q, pr):
+    # Missing, partial or ambiguous file information must not suppress validation.
+    files = list(q.pages(f"/pulls/{pr['number']}/files"))
+    if not files or len(files) != pr.get("changed_files"):
+        return True
+    paths = [file.get("filename") for file in files]
+    if not all(isinstance(path, str) and path for path in paths) or len(set(paths)) != len(paths):
+        return True
+    return lr7_paths(paths)
+
+
+def combined_validation(q, pr, needs_lr7):
+    """Start/approve both validation workflows before waiting for either to finish."""
+    state = group_ci(q, pr, "ci.yml")
+    require(state in ("busy", "success"), "combined CI failed")
+    if needs_lr7:
+        legal = group_ci(q, pr, "legal-quality.yml")
+        require(legal in ("busy", "success"), "combined LR7 reconciliation failed")
+        if legal == "busy":
+            return "busy"
+    return state
+
+
 def reconcile_group(q, pr, owner, owner_token):
     try:
         data = parse(pr)
@@ -276,15 +472,13 @@ def reconcile_group(q, pr, owner, owner_token):
             source = q.api("GET", f"/pulls/{number}")
             require(eligible(q, source, owner) and source["head"]["sha"] == head,
                     "source membership or head changed")
-        state = group_ci(q, pr, "ci.yml")
-        if state == "busy":
+        needs_lr7 = group_needs_lr7(q, pr)
+        if combined_validation(q, pr, needs_lr7) == "busy":
             return "busy"
-        require(state == "success", "combined CI failed")
         root, changes = combined_changes(q, data, owner)
-        # Match the LR7 workflow's legal-data paths; dispatch it explicitly if GitHub held/suppressed the event.
-        if any(c["path"].startswith(("docs/legal-knowledge/propositions/", "docs/legal-knowledge/review/",
-                                     "docs/legal-knowledge/generated/", "docs/regulations"))
-               for c in changes):
+        # Independently re-evaluate the exact combined tree. A partial or inaccurate
+        # file listing cannot bypass the original LR7 requirement.
+        if not needs_lr7 and lr7_paths([c["path"] for c in changes]):
             state = group_ci(q, pr, "legal-quality.yml")
             if state == "busy":
                 return "busy"
@@ -313,8 +507,22 @@ def reconcile_group(q, pr, owner, owner_token):
         require(q.main_sha() == data["base"], "main changed before merge")
         # Same review-only App used for owner-authored PRs; every constituent is independently owner-authored.
         # GitHub's strict required CI and other core rules still enforce the merge of the group head.
-        result = q.api("PUT", f"/pulls/{fresh['number']}/merge", {"sha": head, "merge_method": "merge"},
-                       token=owner_token)
+        run = q.latest_run(q.ci_runs(head), head, fresh["head"]["ref"])
+        require(run is not None, "combined CI disappeared")
+        if not q.required_check_ready(fresh, data["base"]):
+            if q.check_propagating(run):
+                q.notice(f"Merge group #{fresh['number']}: waiting for required check propagation")
+                return "busy"
+            raise Ineligible("combined required check is not green")
+        try:
+            result = q.api("PUT", f"/pulls/{fresh['number']}/merge", {"sha": head, "merge_method": "merge"},
+                           token=owner_token)
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode(errors="replace") if error.fp else ""
+            if q.merge_refusal_retry(fresh, data["base"], run, error.code, detail):
+                q.notice(f"Merge group #{fresh['number']}: bounded required-check retry")
+                return "busy"
+            raise Ineligible(f"GitHub refused group merge ({error.code}): {detail[:200]}") from error
         require(result.get("merged") is True, "GitHub refused combined merge")
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
         return "merged"
@@ -327,6 +535,94 @@ def reconcile_group(q, pr, owner, owner_token):
         raise
 
 
+def prepare_candidates(q, listed, owner, base, size):
+    """Preflight compatible sources before CI; fenced sync remains Factory-only."""
+    selected, _ = scan(q, listed, owner, base, size, preparing=True)
+    return selected if len(selected) >= 2 else []
+
+
+def prepare_syncs(q, stale, base):
+    """File independent exact-head/base requests, then wake the serialized Factory once.
+
+    Request IDs and the request files survive queue-worker restarts. A refusal or
+    timeout falls back to the existing single-PR path, never to an unfenced merge.
+    """
+    new, pending = [], []
+    for pr in stale:
+        head = pr["head"]["sha"]
+        publication = q.publication_id(pr["head"]["ref"])
+        rid = q.sync_request_id("batch:" + publication, head, base)
+        path = f"factory-requests/{rid}.json"
+        stored = q.read_file(f"responses/{rid}.json", q.FACTORY_RESPONSES)
+        if stored is not None:
+            # This head is still behind even though its request has an answer.
+            # Do not reinterpret a refusal or a stale response as readiness.
+            q.notice(f"#{pr['number']}: batch sync answered but head still behind; use ordinary queue")
+            return "fallback"
+        filed = q.read_file(path, q.FACTORY_BRANCH)
+        if filed is not None:
+            age = q.now() - q.parse_time(json.loads(filed)["createdAt"])
+            if age.total_seconds() >= PREPARE_MINUTES * 60:
+                q.notice(f"#{pr['number']}: batch sync timed out; use ordinary queue")
+                return "fallback"
+            pending.append(rid)
+            continue
+        created = q.now().strftime("%Y-%m-%dT%H:%M:%SZ")
+        request = q.sync_request(publication, rid, base, created)
+        request["parameters"].update(expectedHead=head, expectedBase=base)
+        request["note"] = "Merge group preparation: exact publication head and main base."
+        new.append((path, request))
+    if q.main_sha() != base:
+        return "fallback"
+    if new:
+        try:
+            q.api("GET", f"/git/ref/heads/{q.FACTORY_BRANCH}")
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+            q.api("POST", "/git/refs", {"ref": f"refs/heads/{q.FACTORY_BRANCH}", "sha": base})
+        for path, request in new:
+            if q.main_sha() != base:
+                return "fallback"
+            raw = (json.dumps(request, indent=2) + "\n").encode()
+            q.api("PUT", f"/contents/{path}", {
+                "message": f"Merge group: publish.sync {request['requestId']}",
+                "content": q.base64.b64encode(raw).decode(), "branch": q.FACTORY_BRANCH})
+        q.api("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
+              {"ref": "main", "inputs": {"mode": "serialized"}})
+        q.notice(f"Filed {len(new)} exact-base Factory sync request(s) in one sweep on {base[:12]}")
+    return "busy" if new or pending else "fallback"
+
+
+def prepare(q, listed, owner, base, size):
+    """Hold main while compatible members prepare; only Factory members need fenced sync."""
+    selected = prepare_candidates(q, listed, owner, base, size)
+    if not selected or q.main_sha() != base:
+        return "fallback"
+    stale, current = [], []
+    for pr in selected:
+        # Re-read membership and exact head before any write.
+        fresh = q.api("GET", f"/pulls/{pr['number']}")
+        if not eligible(q, fresh, owner) or fresh["head"]["sha"] != pr["head"]["sha"]:
+            return "fallback"
+        head = fresh["head"]["sha"]
+        comparison = q.api("GET", f"/compare/{base}...{head}?per_page=1")
+        (stale if comparison["behind_by"] and q.publication_id(fresh["head"]["ref"]) else current).append(fresh)
+    if q.main_sha() != base:
+        return "fallback"
+    # Start/approve checks on all current members, not just the first one.
+    # A red or unavailable source check abandons preparation; normal queue handles recovery.
+    waiting = False
+    for pr in current:
+        state = group_ci(q, pr, "ci.yml")
+        if state not in ("busy", "success"):
+            return "fallback"
+        waiting |= state == "busy"
+    if stale:
+        return prepare_syncs(q, stale, base)
+    return "busy" if waiting else "fallback"
+
+
 def step(q, owner, owner_token, size):
     if size < 2 or not owner_token:
         return "fallback"
@@ -337,10 +633,16 @@ def step(q, owner, owner_token, size):
     if active:
         return reconcile_group(q, q.api("GET", f"/pulls/{active[0]['number']}"), owner, owner_token)
     base = q.main_sha()
-    data = choose(q, listed, owner, base, size)
-    if data is None:
-        return "fallback"
+    deferred = []
+    data = choose(q, listed, owner, base, size, deferred)
     try:
+        if data is None:
+            return prepare(q, listed, owner, base, size)
+        data = untried_prefix(q, data)
+        if data is None or q.main_sha() != data["base"]:
+            return "fallback"
+        if not record_deferrals(q, deferred):
+            return "fallback"
         return start(q, data, owner)
     except (Ineligible, urllib.error.HTTPError) as error:
         q.notice(f"Merge group not started: {error}")

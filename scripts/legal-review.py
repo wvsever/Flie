@@ -9,6 +9,7 @@ import json
 import pathlib
 import re
 import sys
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("legal_index", pathlib.Path(__file__).with_name("legal-index.py"))
@@ -457,7 +458,7 @@ def optional_fields(proposal, evidence, used):
             text(item["limits"])
     if "legalValidity" in proposal:
         item = proposal["legalValidity"]
-        keys_within(item, ["verifiedOn"], LEGAL_DATES + ["transitional"])
+        keys_within(item, ["verifiedOn"], LEGAL_DATES + ["transitional", "intervals"])
         date(item["verifiedOn"])
         for key in LEGAL_DATES:
             if key in item:
@@ -467,6 +468,25 @@ def optional_fields(proposal, evidence, used):
                 raise ValueError("transitional must be an array")
             for c in item["transitional"]:
                 claim(c)
+        if "intervals" in item:
+            if not isinstance(item["intervals"], list) or not item["intervals"]:
+                raise ValueError("legal validity intervals must be a non-empty array")
+            for interval in item["intervals"]:
+                keys_within(interval, ["from", "until", "legalForce", "application", "boundaryKind", "evidenceIds"],
+                            ["condition"])
+                start = date(interval["from"])
+                if interval["until"] is not None and date(interval["until"]) <= start:
+                    raise ValueError("legal validity interval must have a positive duration")
+                choice(interval["legalForce"], ["IN_FORCE","FUTURE","REPEALED","EXPIRED","ANNULLED","SUSPENDED","UNKNOWN"])
+                choice(interval["application"], ["APPLICABLE","NOT_APPLICABLE","UNKNOWN"])
+                choice(interval["boundaryKind"], ["PUBLICATION","COMMENCEMENT","APPLICATION","PARTIAL_COMMENCEMENT","AMENDMENT","REPEAL","EXPIRATION","TRANSITION_START","TRANSITION_END","SUSPENSION","RESUMPTION","CONDITIONAL_COMMENCEMENT","HISTORICAL_VERSION"])
+                refs(interval["evidenceIds"], 1)
+                if "condition" in interval:
+                    text(interval["condition"])
+                    if interval["application"] != "UNKNOWN":
+                        raise ValueError("unresolved commencement/transition condition requires UNKNOWN application")
+                if interval["legalForce"] != "IN_FORCE" and interval["application"] == "APPLICABLE":
+                    raise ValueError("legal force does not support unconditional application")
     if "relationships" in proposal:
         if not isinstance(proposal["relationships"], list):
             raise ValueError("relationships must be an array")
@@ -771,7 +791,95 @@ def migrate(root, ids=(), package=None, everything=False, dry_run=False):
     return changed
 
 
-def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False):
+class ArchiveValidationInputs:
+    """Identity of the exact inputs of the local authoritative record validator.
+
+    Global graph/readiness, temporal projections and history are deliberately not
+    part of a cached verdict. The caller still evaluates them over current data.
+    Hash each referenced archive file once in this immutable validation context.
+    """
+
+    def __init__(self, root, registry, indexed, topics):
+        self.root, self.registry, self.indexed = pathlib.Path(root), registry, indexed
+        self.topics = sorted(topics)
+        self.sources = {}
+        h = hashlib.sha256(b"archive-validation-inputs-v2\0" + sys.version.encode())
+        for path in (pathlib.Path(__file__), pathlib.Path(index.__file__),
+                     pathlib.Path(graph.__file__), self.root / "scripts/legal-sources.ts"):
+            h.update(encoded([path.name, digest(path.read_bytes()) if path.is_file() else None]))
+        self.fingerprint = h.hexdigest()
+        self.topic_digest = digest(encoded(self.topics))
+
+    def source_key(self, sid):
+        if sid not in self.sources:
+            row = self.registry[sid]
+            name = row["file"]
+            if not isinstance(name, str) or pathlib.Path(name).name != name or pathlib.Path(name).stem != sid:
+                raise ValueError("invalid archive dependency")
+            path = self.root / "legal-sources" / name
+            actual = digest(path.read_bytes())
+            if actual != row.get("sha256"):
+                raise ValueError("archive dependency hash differs")
+            tool = index.pdftotext_version().hex() if path.suffix.lower() == ".pdf" else None
+            self.sources[sid] = digest(encoded([row, actual, tool]))
+        return self.sources[sid]
+
+    def key(self, proposal):
+        """Return None if an input is unknown, malformed or currently unverifiable."""
+        try:
+            bindings = []
+            evidence = proposal["evidence"]
+            if not isinstance(evidence, list) or not evidence:
+                return None
+            for item in evidence:
+                sid, pid = item["sourceId"], item["passageId"]
+                row = self.registry[sid]
+                passage = self.indexed[pid]
+                if row["sha256"] != item["sourceSha256"] or passage["source"] != sid:
+                    return None
+                bindings.append([sid, self.source_key(sid), pid, digest(encoded(passage))])
+            opinions = proposal.get("secondOpinions", [])
+            reports = []
+            reviewed = list(opinions)
+            if proposal.get("review") is not None:
+                reviewed.append(proposal["review"])
+            # The validator's only wall-clock predicate is reviewedOn <= today.
+            # Recheck it on every hit, even on a clock rollback; do not make a new
+            # date alone invalidate unchanged successful evidence validation.
+            if any(date(r["reviewedOn"]) > datetime.date.today() for r in reviewed):
+                return None
+            for opinion in opinions:
+                report = opinion["report"]
+                if not isinstance(report, str) or not REPORT.fullmatch(report):
+                    return None
+                name = report.split("#")[0]
+                reports.append([name, (self.root / name).is_file()])
+            return digest(encoded({"validator": self.fingerprint, "record": proposal,
+                                   "topics": self.topic_digest, "evidence": bindings, "reports": reports}))
+        except (ValueError, KeyError, TypeError, AttributeError, OSError, subprocess.SubprocessError):
+            return None
+
+
+def load_validation_passes(path):
+    if path is None:
+        return {}
+    try:
+        data = read(pathlib.Path(path))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def save_validation_passes(path, passes):
+    if path is None:
+        return
+    try:
+        write(pathlib.Path(path), encoded(passes))
+    except OSError:
+        pass  # a cache write failure only costs validation time next run
+
+
+def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False, cache_path=None):
     archive = Archive(root)
     registry = archive.registry
     today = today or datetime.date.today()
@@ -783,6 +891,9 @@ def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False):
         indexed[p["id"]] = p
     topics = set(index.REG.findall((root / "docs/regulations-details.md").read_text()))
     text = archive.text
+    inputs = ArchiveValidationInputs(root, registry, indexed, topics) if cache_path else None
+    cached = load_validation_passes(cache_path)
+    passes, hits, misses = {}, 0, 0
 
     report, seen, errors = [], set(), []
     folder = root / "docs/legal-knowledge/propositions"
@@ -795,8 +906,16 @@ def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False):
             if pid != path.stem or pid in seen:
                 raise ValueError("duplicate or misnamed proposition")
             seen.add(pid)
-            state = validate(proposal, registry, indexed, topics, text, lambda path: (root / path).is_file(),
-                             archive.dates)
+            key = inputs.key(proposal) if inputs is not None else None
+            if key is not None and cached.get(pid) == key:
+                state = proposal["review"]["decision"] if proposal["review"] is not None else "PROPOSED"
+                hits += 1
+            else:
+                state = validate(proposal, registry, indexed, topics, text, lambda path: (root / path).is_file(),
+                                 archive.dates)
+                misses += 1
+            if key is not None:
+                passes[pid] = key
         except (ValueError, KeyError, TypeError, OSError) as error:
             errors.append(f"{path.name}: {error}")
             continue
@@ -825,6 +944,9 @@ def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False):
                   f"{p['versionStart'] or '?'} to {p['versionEnd'] or '?'}): {p['title'][:100]}", file=sys.stderr)
     if output:
         write(output / "propositions.json", encoded(result))
+    if cache_path:
+        save_validation_passes(cache_path, passes)
+        print(f"Evidence validation: {hits} cache hit(s), {misses} full validation(s)", file=sys.stderr)
     print(json.dumps(shown_check(result, blind), ensure_ascii=False, sort_keys=True))
     return result
 
@@ -849,6 +971,7 @@ def main():
     c.add_argument("--today", type=datetime.date.fromisoformat, help="date to judge version periods on (YYYY-MM-DD)")
     c.add_argument("--ends-soon-days", type=int, default=ENDS_SOON_DAYS)
     c.add_argument("--blind", action="store_true", help="print totals only, without per-proposition review data")
+    c.add_argument("--validation-cache", type=pathlib.Path, help="trusted cache of exact-input successful validations")
     modes.add_parser("fill", help="write each quotation's archived version dates into the propositions")
     m = modes.add_parser("migrate", help="set schemaVersion 1.2.0 in selected propositions (only that line changes)")
     m.add_argument("--ids", nargs="+", metavar="ID", default=[])
@@ -869,7 +992,7 @@ def main():
     elif args.mode == "fill":
         fill(ROOT)
     else:
-        check(ROOT, args.output, args.today, args.ends_soon_days, args.blind)
+        check(ROOT, args.output, args.today, args.ends_soon_days, args.blind, args.validation_cache)
 
 
 if __name__ == "__main__":

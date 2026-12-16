@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a7b88b57-87c7-49d5-b499-29df14425f3e",
   "kind": "obligation",
   "title": "Before an electronic order, the provider must state the contract languages, technical steps, error-correction means and whether the contract is archived, and make the terms storable; B2B parties may contract out and e-mail-only contracts are excluded (Code of Economic Law arts. XII.7 and XII.10)",
@@ -132,6 +132,7 @@
     "The extracted text replaces accented characters, degree signs and the section sign with a replacement character; quotes are cut to avoid those characters, so some quotes stop mid-sentence. Read the original article before relying on the wording.",
     "Book VI rules on distance and off-premises contracts with consumers (arts. VI.44/2 ff. and VI.64 ff.) add further pre-contractual information and withdrawal rights and were not read here.",
     "For Flie a client-facing quote acceptance or sign-off page would need these disclosures; Flie's current customer sign-off scope (REG-50f8ba6a) was not compared with this article.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w7-1b18-imp, after blind initial reviews run-lr5-opus-w7-1b18-a and -b): split into lk-89492044-cf59-4950-ad4c-6e02e4cc9337 (art. XII.7 § 1 with the art. XII.10 derogation and e-mail exclusion) and lk-493af0bd-9bb4-47e0-b785-3f515c68fcdd (art. XII.7 § 2); this record keeps its text and history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -142,14 +143,13 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "34436dbca5c7c2c7778e775d6bc322cafc5e7317395690565e2cf1b2c3f6f9e6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. XII.7, XII.10 and XII.11 in full; the four items, the storable terms, the derogation for non-consumers limited to § 1, the e-mail-only exclusion and the burden of proof match. It applies to a company that lets clients order or accept a quote online."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Art. XII.7 § 1 (pre-order information) and § 2 (storable terms) carry different exceptions under art. XII.10, and the title presented the non-consumer derogation and e-mail exclusion as covering both; blind Opus initial review run-lr5-opus-w7-1b18-b asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-89492044-cf59-4950-ad4c-6e02e4cc9337",
+      "lk-493af0bd-9bb4-47e0-b785-3f515c68fcdd"
+    ]
   }
 }

@@ -15,37 +15,49 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze verzekeringen kunnen deel uitmaken van een globale verzekering onderschreven voor rekening van alle verzekeringsplichtigen die op een bepaalde werf moeten optreden. In dit geval is de verzekeringnemer, behoudens andersluidend beding, steeds verzekerd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+      "passageId": "p-c893744171e5782bdb819d14",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "onverminderd de mogelijkheid voor de werkgever om zichzelf of zijn werknemer een globale verzekering bepaald in artikel 8, tweede lid te laten genieten."
+    },
+    {
+      "id": "e3",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+      "passageId": "p-dcd339282cd53a018258d208",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verzekeringen bedoeld in deze wet en die de aansprakelijkheid dekken van de architecten, de landmeters-experten, de veiligheids- en gezondheidsco"
     }
   ],
   "actor": {
-    "text": "Policyholder and insured persons on a specified worksite.",
-    "evidenceIds": ["e1"]
+    "text": "Architects, surveyor-experts, safety and health coordinators and other construction service providers subject to the Act's professional liability insurance duty who must act on a specified worksite, and the policyholder of a global policy taken out for their account; an employer may also let itself or its employee benefit from such a policy.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "May use a global policy for all insurance-obligated persons operating on that site.",
+    "text": "May take out the professional liability insurance required by the Act as part of a global policy subscribed for the account of all persons subject to the insurance duty who must act on that worksite.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [
+  "conditions": [
     {
-      "text": "Policyholder is insured unless otherwise stipulated.",
+      "text": "Default consequence of using a global policy: the policyholder is always insured, unless the policy provides otherwise.",
       "evidenceIds": ["e1"]
     }
   ],
+  "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Verify article 2 definitions, current consolidation, implementing measures and separate ten-year insurance regime; ordinary execution contractors are not automatically within this intellectual-services regime.",
+    "LR5 improvement 2026-12-16: the record states a permitted form of cover (article 8, second paragraph), not an exception to a duty; the policyholder's cover is now stated as a default consequence ('behoudens andersluidend beding') instead of an exception, the actor is limited to persons subject to the Act's insurance duty (not every worker or visitor on the site), and the article 3, third paragraph, reference allowing the employer to use the global policy is added. The annual or per-project policy option of article 8, first paragraph, and the separate ten-year insurance regime are not stated here. Sources: two blind Opus initial reviews run-lr5-opus-w7-ffc1-a and -b (package lp-ffc1448fd17d8fe4be271e22); GPT-6.2 review chatgpt-p1002-20261214-ten.",
     "Partial package research; empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4",
-    "propositionSha256": "859010403325a65d4e85385f1c60b2ab33f783edbd3b72e7ef54c3833ccf390d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 8 of the Act of 9 May 2019 was read and allows a global policy for all persons with the insurance duty on one site, the policyholder being insured unless agreed otherwise. It applies to a company's sites where such a policy is taken."
-  }
+  "review": null
 }

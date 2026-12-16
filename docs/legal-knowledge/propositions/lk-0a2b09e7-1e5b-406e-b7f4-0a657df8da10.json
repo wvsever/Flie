@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0a2b09e7-1e5b-406e-b7f4-0a657df8da10",
   "kind": "obligation",
   "title": "Fixed battery-charging installations, including vehicle charging points above 10 kW (VLAREM II arts. 6.13.2.4 and 6.13.2.6, from 12 December 2022): they are at least 2.5 m from building materials not of fire class A1 or from combustible goods, or in a separate room; rooms with batteries or charging installations are ventilated per NBN EN 62485-3; a vehicle parked for charging above 10 kW is kept 5 m from above-ground storage of GHS02 products and flammable liquids and 7.5 m from large group 1 gas storage",
@@ -87,6 +87,7 @@
     "Passage p-fe38a89c61bd96dcf5a9d92d also contains the heading of annex 5.3.2, 48°, used in another proposition. Electrical and technical charging conditions under the Energy Decree are in other propositions (for example lk-9972e52d-3d6c-4c75-9e44-4c104986450e).",
     "Whether a charging point is 'fixed' and how installed power is counted across several points was not verified.",
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…), plain text without version IDs; the article heading gives the start date of the archived wording. Whether this wording is still in force on the date of use, and later amendments, were not verified against the Belgian Official Gazette.",
+    "LR5 improvement 2026-12-15: split into lk-ac6b03ad-0e0c-41a8-942b-36915c6f4c4f, lk-52c91f99-e62f-491c-8352-cacd052dd937, lk-56bae9d2-af87-4602-bb2b-d06c8d524195 (art. 6.13.2.6 § 1; art. 6.13.2.4; art. 6.13.2.6 § 2). The successors state that Part 6 and chapter 6.13 govern non-classified installations, that only fixed charging installations above 10 kW total installed power are covered, link art. 6.13.2.5 (lk-de557c70-7e07-4158-83a1-c55b6ebec0b9), and record that the transitional rules of the amending decree of 24 June 2022 were not read.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked."
   ],
   "secondOpinions": [
@@ -97,14 +98,14 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
-    "propositionSha256": "fd4f4586aab4bda494f0683dc6a0e4677d523b35d6864c74ebb3294b60bc5d9f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 6.13.1.1, 6.13.2.4 and 6.13.2.6 of VLAREM II (version from 12 December 2022) were read in full; distances, ventilation and the parking rule match the quotes. The 10 kW scope point named in the actor was not quoted, so art. 6.13.1.1, 4° was added. It bears on a company charging electric vehicles or machines at its depot."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record bundling three duties with different triggers from VLAREM II arts. 6.13.2.4 and 6.13.2.6 (2.5 m or separate room; ventilation of battery and charging rooms; separation of the vehicle charging place from dangerous storage), with a title that implied all fixed charging installations are covered and did not say that chapter 6.13 concerns non-classified installations; two blind Opus initial reviews (run-lr5-opus-w5-7e13-a and -b, 15 December 2026). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-ac6b03ad-0e0c-41a8-942b-36915c6f4c4f",
+      "lk-52c91f99-e62f-491c-8352-cacd052dd937",
+      "lk-56bae9d2-af87-4602-bb2b-d06c8d524195"
+    ]
   }
 }

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-be082641d9a65a9d2f82c3be",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11p117-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5329d379e7247fb7439a774606a6305881d5741a",
+  "startedAt": "2026-12-15T21:34:24Z",
+  "completedAt": "2026-12-15T21:36:00Z",
+  "assigned": ["lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd"],
+  "items": [
+    {
+      "propositionId": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+      "inputSha256": "100b5711ab08a7e675051c72957b598b1158ebce4876b11c6435850ea5c14fae",
+      "outputSha256": "534bb3f906dc14b97082503c789723d396aea81f7f074f5435173bb8781d566f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The record presents the user undertaking's duty only as RSZ guidance and says it must be verified against 'art. 31bis ff.' of the Welfare Act. The archived consolidated Welfare Act art. 31octies (inserted by the Act of 8 December 2013, art. 13, in force 1 April 2014, unchanged by the Programme Act of 30 May 2026) states that the presence-registration obligations resting on the employer under that section are, in accordance with art. 19 of the Act of 24 July 1987 on temporary work, borne by the user. The guidance therefore has a binding basis that the record does not cite; the claim itself is not wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Add a limitation or condition citing welfare-act-1996 art. 31octies (user bears the employer's registration obligations for temporary agency workers, art. 19 of the Act of 24 July 1987), noting art. 31sexies, § 1 (own registration) and § 2 (employer delivers registration means, borne by the user); keep the RSZ wording as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived consolidated act (art. 31octies, only amendment marker: inserted by the Act of 8 December 2013, art. 13, in force 1 April 2014). Added a condition with quotes e13-e16 from art. 31octies (p-47634b600e5998c07f35c260) and art. 31sexies, §§ 1-2 (p-8e9bd7ac6be1801242e271d9), noting that the law shifts the employer's duties to the user but does not itself say the user registers the presence; rewrote limitation 0 to name the binding basis and the unread art. 19 of the 1987 Act; added a dated LR5 limitation; review set to null.",
+          "resolutionEvidence": ["p-47634b600e5998c07f35c260", "p-8e9bd7ac6be1801242e271d9"]
+        }
+      ],
+      "notes": "Reviewer a passed with no findings; reviewer b's MINOR AUTHORITY finding was verified and resolved by adding the Welfare Act basis. Title and main RSZ claim unchanged. Art. 19 of the Act of 24 July 1987 is not archived and was not read.",
+      "passages": [
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf05d542fc380a6c0278a3ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddac79f3e0d35030fcc88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd65c389457370263d6b869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9373eed659b2de95b7ed0bdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Act of 24 July 1987 on temporary work, art. 19 (not archived)"]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

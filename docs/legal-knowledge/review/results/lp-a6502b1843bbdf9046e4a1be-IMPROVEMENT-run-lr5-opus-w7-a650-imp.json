@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a6502b1843bbdf9046e4a1be",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-a650-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "151239dbde0407530c2dabef522cfae1e62b193b",
+  "startedAt": "2026-12-16T00:22:29Z",
+  "completedAt": "2026-12-16T00:30:23Z",
+  "assigned": [
+    "lk-15b54cc4-97b4-4570-ace1-be833d1d4b97",
+    "lk-97e0f95e-dab7-45ba-9359-0bdf076a835d",
+    "lk-b4fbb1e8-e82f-412a-bba3-23d1d3bb4831"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15b54cc4-97b4-4570-ace1-be833d1d4b97",
+      "inputSha256": "4225e8af2b91023aee246f8df6a7cc0ae04e957453c2c7148ddde18bf49dba31",
+      "outputSha256": "f01fbc936849689fa8fe2402c651313205c7972a5ecc2cbe0e3b0e538c48cdd3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus run-lr5-opus-w7-a650-a f1] Art. 228 (civil liability of the controller, processor or Belgian representative for fines imposed on its appointee or agent) is a separate article with its own actor and consequence, independently amendable, and is filed as a 'quantity' of the art. 222 offence. The record also bundles 14 heterogeneous offences, six of which (9 to 14) concern certification and monitoring bodies, under one action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e1"],
+          "proposedCorrection": "Move the art. 228 civil-liability rule into its own proposition (context of arts. 222, 223, 226, 227) with successor edges; keep art. 222 as the penalty record, and either split points 9-14 (certification/monitoring bodies) into a separate record or explain the non-split.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. 228 is a separate article (civil liability of controller, processor or Belgian representative for fines of its appointee or agent) and points 9 to 14 of art. 222 concern certification and code-of-conduct monitoring. Split into lk-b2ac3a58-c9d8-4c3a-aaf0-902e63d1e932 (art. 222, 1 to 8), lk-15f6b333-bee1-4568-90da-c9b0de998b24 (art. 222, 9 to 14) and lk-24e86abd-861b-4ed4-b4f8-92a4a215a809 (art. 228), each with SPLIT_FROM; the original is SPLIT.",
+          "resolutionEvidence": ["p-d69a791731925672e87d4297", "p-75e7efc2c2d3fd690d8bd905"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-lr5-opus-w7-a650-a f2] Art. 194, 2° of the Act of 30 March 2026 replaces 'artikel 269' by 'artikel 644, eerste lid,' in point 8 of art. 222 (in force 1 September 2026); the archived Justel text (updated to 2 April 2026) still shows art. 269 and the record does not mention the change.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e25"],
+          "proposedCorrection": "Add that point 8 now refers to resistance within the meaning of art. 644, first paragraph, of the Criminal Code (art. 194, 2° of the Act of 30 March 2026).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed: art. 194, 2 of the Act of 30 March 2026 replaces 'artikel 269' by 'artikel 644, eerste lid,'; art. 260 of that Act puts it in force with Books I and II of the Criminal Code (1 September 2026); art. 644 of the Code defines resistance. The art. 222, 1-8 successor states this in timing and notes that the Justel consolidation lags.",
+          "resolutionEvidence": [
+            "p-2fc9fa9acc19e1dffb531618",
+            "p-87a02af45e3e60eec1d24311",
+            "p-4c60c872ad9fd22aac21df56"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus run-lr5-opus-w7-a650-b f1] Art. 228 (civil liability of the controller, processor or Belgian representative for fines imposed on its appointee or agent) is a distinct rule with its own actor and consequence and is not a quantity of the art. 222 penalty; it is bundled into this record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Move art. 228 into its own proposition (linked as related) and remove it from the quantities of this record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as reviewer a f1: art. 228 moved to its own successor lk-24e86abd-861b-4ed4-b4f8-92a4a215a809 and removed from the quantities of the art. 222 successors.",
+          "resolutionEvidence": ["p-75e7efc2c2d3fd690d8bd905"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-a650-b f2] Art. 194, 2° of the Act of 30 March 2026 (in force 1 September 2026 under its art. 260) replaces 'artikel 269' in art. 222, 8° by 'artikel 644, eerste lid' (of the new Criminal Code); the archived Justel consolidation still shows 'artikel 269' and marks only the change to the introductory sentence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e25"],
+          "proposedCorrection": "Note that point 8° now refers to art. 644, first paragraph, of the Criminal Code and that the consolidation lags on this point.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as reviewer a f2: art. 644, first paragraph reference stated in the art. 222, 1-8 successor with art. 194, 2 and art. 260 of the Act of 30 March 2026.",
+          "resolutionEvidence": ["p-2fc9fa9acc19e1dffb531618", "p-87a02af45e3e60eec1d24311"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-a650-b f3] Art. 229 (protocol between the DPA and prosecutors; two-month period after which the facts can only be punished administratively) governs whether art. 222 is prosecuted at all and is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention art. 229 as related procedure in a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 229, § 2 (two-month period after which the facts can only be punished administratively, absent a protocol) is quoted as a procedural exception in both art. 222 successors.",
+          "resolutionEvidence": ["p-0fd19d3cf5c7873aa86d6461"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d69a791731925672e87d4297",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75e7efc2c2d3fd690d8bd905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fc9fa9acc19e1dffb531618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87a02af45e3e60eec1d24311",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c60c872ad9fd22aac21df56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc34090c97f54c48e6d52ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38c8001bb3cd3598110bed43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8065743395230c54491edd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fd19d3cf5c7873aa86d6461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ea4c9161d0067fdb1c1ef8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5cdd8b34dc2904f7a1e8667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09892c27c0214f81e12315f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528951bb091f0dbc9c5cedba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91ad39c1d294233194014d48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d4a5fd7dc7660ab9e300765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc9f967423799130eb7a666",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-b2ac3a58-c9d8-4c3a-aaf0-902e63d1e932",
+        "lk-15f6b333-bee1-4568-90da-c9b0de998b24",
+        "lk-24e86abd-861b-4ed4-b4f8-92a4a215a809"
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2016/679 arts. 5, 6, 21, 41 to 49 and 58 (archived, not re-read for this improvement)",
+        "Protocol between the Data Protection Authority and the Board of Prosecutors-General under art. 229, § 1 (not archived; existence not checked)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into three atomic successors (art. 222, 1-8; art. 222, 9-14; art. 228). Added from the archived texts: art. 644 reference (art. 194, 2 and art. 260 of the Act of 30 March 2026), Criminal Code art. 2 temporal rule, Privacy Act arts. 2 and 4 scope with art. 4, § 3, and art. 229, § 2. No other record carries a typed relationship to the original."
+    },
+    {
+      "propositionId": "lk-97e0f95e-dab7-45ba-9359-0bdf076a835d",
+      "inputSha256": "1a49388a3d93fe2a83d4b72aee5d521f259ce2df7cb1a6c2d79e842530274e7c",
+      "outputSha256": "17c1cfeb360fe21f1f33bb48e329e07711628f997958bee040e01578f5c21eae",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-a650-a f1] One record of kind 'definition' combines two definitions (art. 3(48)-(49)), a non-discrimination rule on legal effect (art. 45 decies(1)), a presumption of integrity and origin (art. 45 decies(2)), requirements addressed to qualified providers (art. 45 undecies(1)), a Commission implementing-act mandate with presumption of conformity (art. 45 undecies(2)) and mutual recognition (art. 24 bis(10)). These have different actors (providers vs relying parties vs Commission) and are independently amendable; the kind 'definition' does not fit the legal-effect rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e9", "e10", "e12"],
+          "proposedCorrection": "Split into at least: (a) definitions art. 3(48)-(49); (b) art. 45 decies(1) no denial of legal effect; (c) art. 45 decies(2) presumption for qualified archiving; (d) art. 45 undecies requirements for qualified services (with standards presumption and art. 24 bis(10) recognition as context). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against the archived consolidation. Split into lk-10d3a4bf-1f15-49cf-820c-031fbc13dad1 (art. 3(48)-(49), definition), lk-6015d44f-2fbf-4d31-8e60-c65bdd5eaf36 (art. 45 decies(1), prohibition), lk-c347a841-9ee7-441e-8c5e-dc4612922228 (art. 45 decies(2), evidential presumption) and lk-778a969e-5d6d-42c0-9991-21dfb6a0fd68 (art. 45 undecies obligation, with the paragraph 2 standards presumption and art. 24 bis(10) recognition as context), each with SPLIT_FROM; the original is SPLIT.",
+          "resolutionEvidence": [
+            "p-bdf6fbf114d9c4903923cb55",
+            "p-bfcbf714b305cd30f6ed95c0",
+            "p-8b537aa1944dc6bd1a3b1ba9",
+            "p-f73bc961f64324137555f06d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-a650-b f1] One record combines distinct, independently amendable rules: the definitions of art. 3(48)-(49), the non-discrimination rule of art. 45 decies(1), the presumption of art. 45 decies(2), the requirements of art. 45 undecies(1), the implementing-act presumption of art. 45 undecies(2) and mutual recognition of art. 24 bis(10); kind 'definition' does not fit the legal-effect claims in the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e9", "e10"],
+          "proposedCorrection": "Split into at least: (a) definitions art. 3(48)-(49); (b) art. 45 decies(1) legal effect not denied; (c) art. 45 decies(2) presumption for qualified services; (d) art. 45 undecies requirements and standards presumption; mutual recognition (art. 24 bis(10)) as context or its own record. Link successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as reviewer a f1. Split into lk-10d3a4bf-1f15-49cf-820c-031fbc13dad1 (art. 3(48)-(49), definition), lk-6015d44f-2fbf-4d31-8e60-c65bdd5eaf36 (art. 45 decies(1), prohibition), lk-c347a841-9ee7-441e-8c5e-dc4612922228 (art. 45 decies(2), evidential presumption) and lk-778a969e-5d6d-42c0-9991-21dfb6a0fd68 (art. 45 undecies obligation, with the paragraph 2 standards presumption and art. 24 bis(10) recognition as context), each with SPLIT_FROM; the original is SPLIT.",
+          "resolutionEvidence": [
+            "p-bdf6fbf114d9c4903923cb55",
+            "p-bfcbf714b305cd30f6ed95c0",
+            "p-8b537aa1944dc6bd1a3b1ba9",
+            "p-f73bc961f64324137555f06d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w7-a650-b f2] The actor asserts that the rule covers 'a company keeping records in its own software'. Art. 45 decies(1) concerns data kept 'via een elektronische archiveringsdienst', a service (art. 3(48)) listed among trust services normally provided for remuneration (art. 3(16)(m)); art. 2(1) limits the Regulation to trust service providers established in the Union, art. 2(2) excludes services used only in closed systems, and art. 2(3) leaves national and sector form requirements unaffected. The scope article and exclusions are not stated and the in-house example overgeneralises.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add art. 2(1)-(3) eIDAS (archived consolidation) as scope and exclusions; restrict the actor to providers and users of an electronic archiving service; state that whether a company's own storage is such a service is unverified interpretation, not a claim.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed: art. 2(1) limits the Regulation to trust service providers established in the Union (and eID schemes and wallets), art. 2(2) excludes closed systems, art. 2(3) keeps national and sector form requirements, and art. 3(16)(m) lists electronic archiving as a trust service normally provided for remuneration. Every successor states art. 2(1) and the art. 3(16)(m) and (19) definitions as scope and art. 2(2)-(3) as exceptions; the in-house example is withdrawn from the actor and the question whether a company's own storage is such a service is stated as unknown interpretation.",
+          "resolutionEvidence": [
+            "p-78fab9a7c0806617578c78c7",
+            "p-6c6143bb73c1ee9d95953493",
+            "p-3751ccd00f67838fec67c226"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdf6fbf114d9c4903923cb55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcbf714b305cd30f6ed95c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b537aa1944dc6bd1a3b1ba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f73bc961f64324137555f06d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fab9a7c0806617578c78c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6143bb73c1ee9d95953493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3751ccd00f67838fec67c226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-102a28e447b1b0b4533cc85c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf5c0c574b6fc2107119ca36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3603bc5bb2514090f863d8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821577c9469bad5e7dddbfdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-10d3a4bf-1f15-49cf-820c-031fbc13dad1",
+        "lk-6015d44f-2fbf-4d31-8e60-c65bdd5eaf36",
+        "lk-c347a841-9ee7-441e-8c5e-dc4612922228",
+        "lk-778a969e-5d6d-42c0-9991-21dfb6a0fd68"
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal, including its final provisions on entry into force and application (not archived)",
+        "Commission implementing acts on reference standards for qualified electronic archiving services (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into four atomic successors; scope (art. 2(1)-(3)), trust-service definitions (art. 3(16)(m), (19)) and the unknown application date of the 2024 amendments added to each. No other record carries a typed relationship to the original."
+    },
+    {
+      "propositionId": "lk-b4fbb1e8-e82f-412a-bba3-23d1d3bb4831",
+      "inputSha256": "7390e7c52c85267b5b2b2695562f87f688cd7305ba2c7175c61d5dffd97fef46",
+      "outputSha256": "84522df457c6b2cb3a890b421285b455e69f8f538438f2bb684d491b51ab180c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-lr5-opus-w7-a650-a f1] The action states the routing rule with an apparently exhaustive list of exceptions (1° to 3°), but art. 14 also excepts 4° foreign institutions under international agreements, 5° social-security institutions in cases set by the King, 6° the Court of Audit (inserted by the Act of 28 June 2026, in force 18 July 2026), communications by insurers via the National Intermutualist College, exemptions granted by the social security and health chamber of the information security committee, and intra-Community/Region communications. As written, the rule overstates when the Crossroads Bank must intervene.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either list all exceptions of art. 14 (including 4°, 5°, 6°, the NIC paragraph, the committee exemption and the Community/Region paragraph) or state explicitly that only the exceptions relevant to employers (1° to 3°) are set out and that others exist.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 14 as consolidated also excepts 4 (foreign institutions under international agreements), 5 (cases set by the King), 6 (Court of Audit, inserted by the Act of 28 June 2026, in force 18 July 2026), the National Intermutualist College route, exemptions by the social security and health chamber of the information security committee and intra-Community/Region communications; 2 also covers persons expressly authorised. All are now quoted and stated (exceptions array, action and timing), and the action says the list of 1 to 3 is not complete.",
+          "resolutionEvidence": ["p-f2d1bffb5c3ec12168c08b8b"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-a650-b f1] Art. 14 also exempts communications to foreign institutions (4°), cases set by the King (5°), the Court of Audit (6°), exemptions granted by the information security committee, the NIC route for insurers and intra-Community/Region communications; and 2° also covers persons expressly authorised by the obliged persons. These are omitted without saying so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "State that the record covers only exceptions 1°-3° relevant to employers and list the omitted ones as not set out.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 14 as consolidated also excepts 4 (foreign institutions under international agreements), 5 (cases set by the King), 6 (Court of Audit, inserted by the Act of 28 June 2026, in force 18 July 2026), the National Intermutualist College route, exemptions by the social security and health chamber of the information security committee and intra-Community/Region communications; 2 also covers persons expressly authorised. All are now quoted and stated (exceptions array, action and timing), and the action says the list of 1 to 3 is not complete.",
+          "resolutionEvidence": ["p-f2d1bffb5c3ec12168c08b8b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2d1bffb5c3ec12168c08b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab0af36e3e46f33a81f5c4cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees setting the cases of art. 14, first paragraph, 5 and the rules of 6 (not read)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place: all exceptions of art. 14, the King's power on authorisations and the 18 July 2026 start of the Court of Audit exception added; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0, no errors; version-status warnings only, none for the assigned records or the 7 successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 14 warnings (none for the assigned records or successors), 0 cycles; register 0 errors"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

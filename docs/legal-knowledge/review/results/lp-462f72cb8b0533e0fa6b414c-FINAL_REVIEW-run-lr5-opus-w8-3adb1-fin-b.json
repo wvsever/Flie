@@ -1,0 +1,798 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-462f72cb8b0533e0fa6b414c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-3adb1-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6e8f8012d237eed27dd6f0238c4099937a9f1e4d",
+  "startedAt": "2026-12-16T01:41:42Z",
+  "completedAt": "2026-12-16T01:43:53Z",
+  "assigned": [
+    "lk-56a3a561-77c3-4583-8142-9fce101c9ece",
+    "lk-99b692b6-083c-4646-b092-4616c441d3f7",
+    "lk-ba0a34bc-97a1-48f7-ad5d-bd4229fdf3dc",
+    "lk-e550afa5-7e37-4ec5-af33-cbb38dd7b43a",
+    "lk-2fcfc967-51c8-47a8-a3d3-1594abb9c2aa",
+    "lk-5b696421-3d43-44f4-8226-cc8827659bf9",
+    "lk-8630eccf-8cc4-4a50-ac5b-ee316985fc48",
+    "lk-c84eba02-7a88-47ab-9628-d8678885c5e0",
+    "lk-4498f97d-836d-4a61-a001-8927131cf47c",
+    "lk-7d1bc145-bbaf-46e6-b04c-1f9c52ba88ef"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-56a3a561-77c3-4583-8142-9fce101c9ece",
+      "inputSha256": "150f1825fee6f0411b84c2dcb03b44ffecf70295240fb97452f72f8c9405ee63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The art. 219 saving clause on the jurisdiction of the court of first instance is not a prerequisite of the art. 216 damages claim; stated as a condition it reads as one. The limitations already explain it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 219 sentence from conditions to the scope limitation and leave conditions empty (or state only that the damages claim follows an art. 209 claim).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-597272f5274d4fceb529737b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810a48d443817788bdf19ef1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-809b7e24d1a3a92695dfe2f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2c972e0482301244bdbdc26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c77fde279d2bb96bd05669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ade23382b809d9b262fbb35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264ffe75aaa351d621def37b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "150f1825fee6f0411b84c2dcb03b44ffecf70295240fb97452f72f8c9405ee63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company processing personal data can be the defendant of an art. 209 claim followed by an art. 216 damages claim.",
+        "blind": true
+      },
+      "notes": "Art. 216 read in the archived Justel text; quote, actor (art. 211, § 3), timing (art. 281, arts. 282-286 checked) correct. Atomic successor; no blocking issue."
+    },
+    {
+      "propositionId": "lk-99b692b6-083c-4646-b092-4616c441d3f7",
+      "inputSha256": "cf0763b94c9a0793f27bdbad02d1a096bae082a30dab087434fa579f0de56b84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the court's jurisdiction (art. 209, two paragraphs) with the form of the petition (art. 211, § 1) and standing (art. 211, § 3), which are independently amendable; the venue rule of the same art. 211 was split off. Keeping them together is defensible as one procedural unit of the same action, but the non-split is not justified explicitly and the title is very long.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Add one sentence to the limitations stating why form and standing stay in this record (they apply only to the art. 209 claim and have no separate actor duty), or shorten the title to the art. 209 rule.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f5495ae667b7cc804271f04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779c44e5c9d337d63b85dd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2c972e0482301244bdbdc26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c77fde279d2bb96bd05669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ade23382b809d9b262fbb35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264ffe75aaa351d621def37b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf0763b94c9a0793f27bdbad02d1a096bae082a30dab087434fa579f0de56b84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company as controller can be the defendant of an art. 209 cessation claim, including for data kept longer than permitted.",
+        "blind": true
+      },
+      "notes": "Art. 209 both paragraphs, art. 210 exception, art. 211 §§ 1 and 3 and art. 219 match the archived text; art. 220 correctly cross-referenced. Arts. 213-215, 217-218 left out explicitly."
+    },
+    {
+      "propositionId": "lk-ba0a34bc-97a1-48f7-ad5d-bd4229fdf3dc",
+      "inputSha256": "d8565bd683da00c902923aa239f3c5f2a1bc65e2c979de7e1db41fdbfa3cc957",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d2c972e0482301244bdbdc26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c77fde279d2bb96bd05669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ade23382b809d9b262fbb35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264ffe75aaa351d621def37b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d8565bd683da00c902923aa239f3c5f2a1bc65e2c979de7e1db41fdbfa3cc957",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines where a claim against a Belgian construction company as controller can be brought.",
+        "blind": true
+      },
+      "notes": "Art. 211, § 2 (three alternative venues, Brussels rule, derogation from art. 624 Judicial Code) read correctly; alternatives correctly OR. Treating the Brussels rule as an exception is acceptable."
+    },
+    {
+      "propositionId": "lk-e550afa5-7e37-4ec5-af33-cbb38dd7b43a",
+      "inputSha256": "5ed4de8d48594d8d8ab7b3a4a77e60aaf7595ad93aade6521bf35ba026af8f2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946d5579f143bca8c09c0b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5ed4de8d48594d8d8ab7b3a4a77e60aaf7595ad93aade6521bf35ba026af8f2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company established in Belgium falls under case 1 of art. 212 for processing in the context of its Belgian establishment.",
+        "blind": true
+      },
+      "notes": "Art. 212 both cases and its saving clause read correctly; treaty, EU law and Code of Private International Law correctly left unanalysed."
+    },
+    {
+      "propositionId": "lk-2fcfc967-51c8-47a8-a3d3-1594abb9c2aa",
+      "inputSha256": "8a7798cd3204d0e38aa69fcab98cea612fa81ffb7640eac165b8863ea220aa52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents the royal-decree cases as an exception to the prior approval of changes, while the limitations rightly say it is unclear whether 'machtiging' in that sentence means the approval of changes or the authorisation itself. The title should not settle what the record leaves open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Reword the title to 'except where another competent authority authorised the connection; a royal decree may set cases in which an authorisation is not required' without stating it as an exception to the approval of changes.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ba614e5fb72acf6a03e0022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454c1ec471d505503a300a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7abdda0a01e8590ba4d95d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9176d21afaf7cba77e6c1a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3b8f4dc2e504570c4506ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921320cb5ed6a2ab70699e85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a7798cd3204d0e38aa69fcab98cea612fa81ffb7640eac165b8863ea220aa52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty applies only to an applicant for or holder of an art. 8 authorisation; the record correctly states that a construction company in Flie's design holds none.",
+        "blind": true
+      },
+      "notes": "Art. 8, § 7 three paragraphs read in the archived text (amended 2018, in force 23 December 2018); definition, prior approval and other-authority exclusion correct."
+    },
+    {
+      "propositionId": "lk-5b696421-3d43-44f4-8226-cc8827659bf9",
+      "inputSha256": "59310f7c890812e7bdb3e383df18f8407b30140c283ab862dc9936181b758c03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8203a9d727b8732655c06688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed894a002a53462446ca02c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0ec064ffd6e49b0e91ee70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ba614e5fb72acf6a03e0022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454c1ec471d505503a300a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7abdda0a01e8590ba4d95d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9176d21afaf7cba77e6c1a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3b8f4dc2e504570c4506ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921320cb5ed6a2ab70699e85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "59310f7c890812e7bdb3e383df18f8407b30140c283ab862dc9936181b758c03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a body relying on a National Register authorisation; the record correctly states that a construction company in Flie's design has none.",
+        "blind": true
+      },
+      "notes": "Art. 10 (as replaced by the Act of 25 November 2018) read in full; four cumulative duties stated as one precondition set, which is a justified non-split because the text makes them jointly the condition for relying on an authorisation."
+    },
+    {
+      "propositionId": "lk-8630eccf-8cc4-4a50-ac5b-ee316985fc48",
+      "inputSha256": "7e8f8a478ceff14d744521ba5bd7a23b4cfbaea051b1acbb5ae95a8dc3c7f9ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 13, fourth paragraph caps accomplices' penalties at two thirds of those of the perpetrator; the quantity states the art. 13 range and the mitigating-circumstances paragraph but not this cap.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add: penalties of accomplices do not exceed two thirds of those they would incur as perpetrator (art. 13, fourth paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82254d01597b7b72bd945013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ba614e5fb72acf6a03e0022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-454c1ec471d505503a300a2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7abdda0a01e8590ba4d95d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941ec1f47b1e649351559737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8200ecbf54e386a0e95771fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1ae896c7a5dd45c283148fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9176d21afaf7cba77e6c1a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3b8f4dc2e504570c4506ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921320cb5ed6a2ab70699e85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5b696421-3d43-44f4-8226-cc8827659bf9": "59310f7c890812e7bdb3e383df18f8407b30140c283ab862dc9936181b758c03",
+        "lk-c84eba02-7a88-47ab-9628-d8678885c5e0": "09b1acd51fc4e40c40f3f2ffb731f4ee9a07cffc2e39e3a9e17f3a6ec1fe83e8"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e8f8a478ceff14d744521ba5bd7a23b4cfbaea051b1acbb5ae95a8dc3c7f9ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The prohibition binds any person, so a construction company may not use a worker's National Register number without an authorisation or a legal basis.",
+        "blind": true
+      },
+      "notes": "Art. 8, §§ 1 and 8 and art. 13, second paragraph, read correctly; the record does not claim an art. 13 penalty for use without authorisation, which art. 13 does not provide. Dependency digests recomputed with scripts/legal-review.py and match."
+    },
+    {
+      "propositionId": "lk-c84eba02-7a88-47ab-9628-d8678885c5e0",
+      "inputSha256": "09b1acd51fc4e40c40f3f2ffb731f4ee9a07cffc2e39e3a9e17f3a6ec1fe83e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-941ec1f47b1e649351559737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8200ecbf54e386a0e95771fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1ae896c7a5dd45c283148fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09b1acd51fc4e40c40f3f2ffb731f4ee9a07cffc2e39e3a9e17f3a6ec1fe83e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines the fine range a court applies if company staff misuse National Register data or the number from 1 September 2026.",
+        "blind": true
+      },
+      "notes": "Art. 78, § 1, second paragraph (multiplication by 8, older facts with opdecimes), §§ 5 and 6, art. 38 (in force 1 September 2026) and art. 1, third paragraph of the Act of 5 March 1952 read correctly; the open prison-level point is honestly left unknown; parliamentary reading kept out of the law per closed row 49."
+    },
+    {
+      "propositionId": "lk-4498f97d-836d-4a61-a001-8927131cf47c",
+      "inputSha256": "cdaa43c93fc60844e47b01e90d243ceecc80fc294cee45ee8708ffd7c45f8e4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-603efce9e299c0f04265285e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73580544296c7dd00f07dcc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af5fcf072f205e6471c4881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-badb9f7c819a6271f9a94245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f2240b8152a5e63d28971b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d774e8e8b3e5707d4eff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45546c2627a74f9236685a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ef6d307d1a8e4e246cb8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8065743395230c54491edd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e71b83ac3b3fe58a5c94ef2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cdaa43c93fc60844e47b01e90d243ceecc80fc294cee45ee8708ffd7c45f8e4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company processing criminal data about workers (for example a certificate of good conduct) would need one of the art. 10, § 1 cases.",
+        "blind": true
+      },
+      "notes": "Art. 10, § 1 six alternative cases read correctly with their qualifiers; art. 10 GDPR and art. 6 lawful basis correctly linked. Art. 24, § 2 (journalistic, academic, artistic or literary purposes disapply art. 10 GDPR) is not mentioned; not relevant to construction and not worth an edit."
+    },
+    {
+      "propositionId": "lk-7d1bc145-bbaf-46e6-b04c-1f9c52ba88ef",
+      "inputSha256": "073fd5191be046d8dfebaf833e99e5bb5871db2b44b972649312c17437adf1d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-603efce9e299c0f04265285e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73580544296c7dd00f07dcc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af5fcf072f205e6471c4881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d774e8e8b3e5707d4eff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45546c2627a74f9236685a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ef6d307d1a8e4e246cb8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8065743395230c54491edd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e71b83ac3b3fe58a5c94ef2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "073fd5191be046d8dfebaf833e99e5bb5871db2b44b972649312c17437adf1d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it processes criminal-conviction data under art. 10, § 1.",
+        "blind": true
+      },
+      "notes": "Art. 10, § 2 duties (list of categories, availability to the supervisory authority, confidentiality) read correctly; atomic successor."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.8,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

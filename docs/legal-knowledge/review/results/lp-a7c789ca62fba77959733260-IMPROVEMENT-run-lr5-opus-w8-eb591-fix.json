@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a7c789ca62fba77959733260",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-eb591-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "05f1947b469f2eb3dc76e31475420041242f7e46",
+  "startedAt": "2026-12-16T01:46:53Z",
+  "completedAt": "2026-12-16T01:55:24Z",
+  "assigned": [
+    "lk-50a8bda0-117e-4e44-b703-1c628db46659",
+    "lk-fdce8a06-bd78-44f4-b198-856f112a1488",
+    "lk-136120c7-1c00-4dbd-88a3-c9b3d0d9e5a5",
+    "lk-9b90c3bf-9c24-4d03-bce0-ee31de95d513"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-50a8bda0-117e-4e44-b703-1c628db46659",
+      "inputSha256": "700193563dbab6a9967e06b928997b98f13a5f1e59381ce15813ff5305cd935a",
+      "outputSha256": "910ff4a679c907d15347ca8682761aede7a19bc7e973ccabd26bbecf9ad1717b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record still joins the liability rule of art. 1649quater § 1 with the evidential presumption of § 4 and the nullity rule of art. 1649octies, which are independently amendable; the nullity rule is also modelled as a 'condition' of liability although it is not a prerequisite. All statements are correct against the archived text and the qualifiers are closely tied to the liability period, so this is not blocking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e11", "e12"],
+          "proposedCorrection": "Optionally split the § 4 presumption into its own record, and move the art. 1649octies mandatory character from conditions to limitations or a separate record, explaining any justified non-split.",
+          "resolutionNote": "Verified in art. 1649quater (p-4a107b53078fd8ccf80a411e): § 1 states the liability, § 4 a separate rebuttable presumption ('tot bewijs van het tegendeel het vermoeden'), and art. 1649octies (p-47892035ea1b77ca16f1c3a8) a separate nullity rule. Split into lk-a034a8d5 (§ 1 liability with suspension, second-hand rule, art. 1649bis scope and exclusions, § 5 fallback), lk-0470db77 (§ 4 presumption) and lk-65fc2123 (art. 1649octies nullity and permitted more favourable clauses); each adds the art. 45, 7°, repeal and art. 49 transition of the Act of 22 July 2026.",
+          "resolutionEvidence": [
+            "p-4a107b53078fd8ccf80a411e",
+            "p-47892035ea1b77ca16f1c3a8",
+            "p-9e3c6add11779a780a5daded",
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record still joins independently amendable rules with different triggers and consequences: the seller's two-year liability (§ 1), the evidential presumption that a defect appearing within two years existed at delivery (§ 4, a burden-of-proof rule triggered by a dispute about the defect's timing), and the nullity of clauses that reduce the consumer's rights (art. 1649octies, triggered by a clause agreed before notification). The § 4 presumption is modelled as a 'condition' of liability, which it is not; the art. 1649octies nullity is likewise a separate rule stated as a condition. The title lists six distinct claims.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e9", "e11", "e12"],
+          "proposedCorrection": "Keep this record for the § 1 liability with its suspension, the second-hand reduction and the art. 1649bis scope exclusions; move the § 4 presumption and the art. 1649octies nullity of derogating clauses to their own records with SPLIT_FROM edges (the § 5 hidden-defect fallback may go with the § 1 record as a limitation or its own record), and shorten the title.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 1649quater (p-4a107b53078fd8ccf80a411e): § 1 states the liability, § 4 a separate rebuttable presumption ('tot bewijs van het tegendeel het vermoeden'), and art. 1649octies (p-47892035ea1b77ca16f1c3a8) a separate nullity rule. Split into lk-a034a8d5 (§ 1 liability with suspension, second-hand rule, art. 1649bis scope and exclusions, § 5 fallback), lk-0470db77 (§ 4 presumption) and lk-65fc2123 (art. 1649octies nullity and permitted more favourable clauses); each adds the art. 45, 7°, repeal and art. 49 transition of the Act of 22 July 2026.",
+          "resolutionEvidence": [
+            "p-4a107b53078fd8ccf80a411e",
+            "p-47892035ea1b77ca16f1c3a8",
+            "p-9e3c6add11779a780a5daded",
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5a1cbd5de4c265b3112fa72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-408a2115709d8832aecb3210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3c6add11779a780a5daded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19f3f6fe0c2ccca62234416a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21fd11cd0aef059717939bdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a107b53078fd8ccf80a411e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d6972401d357a000004fc3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f530f270fbf81ae28f257e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47892035ea1b77ca16f1c3a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82b5f6a50119ff5d8961add8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the old Civil Code (arts. 1641-1649octies) after the archived Justel consolidation of 28 May 2024, other than the Act of 22 July 2026",
+        "Official Gazette text of the old Civil Code articles (only the Justel consolidation is archived)"
+      ],
+      "successorIds": [
+        "lk-a034a8d5-c8ea-46cd-8f8f-45179bbcf3cd",
+        "lk-0470db77-fb6d-4295-b3e8-a05e4912ffd8",
+        "lk-65fc2123-f23e-431f-96ef-4e1dd3700d89"
+      ],
+      "notes": "Split into atomic successors (SPLIT_FROM); original marked SPLIT with successorIds and a dated limitation line. No other record has a typed relationship to this record; text mentions only."
+    },
+    {
+      "propositionId": "lk-fdce8a06-bd78-44f4-b198-856f112a1488",
+      "inputSha256": "841bdeb700f6953ab64e6a159b55eb21b4f96c52b810fc0578ebc4e321dcb3f6",
+      "outputSha256": "cdd5a9ebbb3790ac1c47cc13b2985e92119fff7f8a921c567d0b7de7a2329694",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record joins the provider's information and verification duties (art. 7.4.5, third paragraph, first two sentences) with a distinct rule triggered by a client instruction: follow the instructions of the second paragraph, with a permission to refuse inappropriate or manifestly unreasonable instructions or a duty to make reservations beforehand if it agrees to follow them. That rule has its own trigger, mixes an obligation and a permission, and is independently relevant for a contractor's duty to warn; it is stated partly as action and partly as an 'exception'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Split into (a) the provider's duty to inform the client and let it verify conforming performance, and (b) the provider's duty to follow the client's instructions within its independence, with the right to refuse inappropriate or manifestly unreasonable instructions or to make prior reservations when it follows them; add SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 7.4.5, third paragraph (p-b59a146b41a7da63a795622a): the first two sentences (information, verification) and the last two (follow instructions keeping independence; refuse or make prior reservations) are separate rules with different triggers. Split into lk-95bc14fd and lk-fe017448; both add the scope of arts. 7.4.1, 7.4.2 and 7.1.1 and the art. 49/50 timing.",
+          "resolutionEvidence": [
+            "p-b59a146b41a7da63a795622a",
+            "p-6c22875a1d9660681881618e",
+            "p-d9a4fd07ad5bb25f733d1a68",
+            "p-70414726f4a206692e8b0835",
+            "p-a1b1b703e0b194d9db44abbe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a6e0a84fb957094bd57bc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57a3fe8359c1eba3a389f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc96514e6d5857ae05d890f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458231c074e0647b6ca5184c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f7e9b60c62cd93d9307a9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b59a146b41a7da63a795622a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6477e2a43209710a6092a647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Act of 22 July 2026 as published in the Belgian Official Gazette (only the Dutch Justel text is archived)",
+        "Amendments to Book 7 after the archived Justel copy",
+        "French text of the Act of 22 July 2026 (not archived)"
+      ],
+      "successorIds": [
+        "lk-95bc14fd-8105-4416-9e87-a894f7445613",
+        "lk-fe017448-86e0-43e9-9fa5-a4d784a37ddd"
+      ],
+      "notes": "Split into atomic successors (SPLIT_FROM); original marked SPLIT with successorIds and a dated limitation line. No other record has a typed relationship to this record; text mentions only."
+    },
+    {
+      "propositionId": "lk-136120c7-1c00-4dbd-88a3-c9b3d0d9e5a5",
+      "inputSha256": "518db1331b3e35b0bfa3bc73fcf4f44f7e284e12b1faee31c2525143926f7c4b",
+      "outputSha256": "224aaabad89607c3814eefeb977cc615fd607f6851275820401addd942800d9b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The two permissions inserted by art. 15 (lending a replacement good during repair; supplying a refurbished good at the consumer's express request) are separate rules placed in 'conditions' of the information duty. The record labels them as permissions, not duties, so the modality is not misstated, but they are not prerequisites of the duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the two permissions to separate permission records or to limitations, keeping this record to the duty to inform the consumer of the choice between repair and replacement.",
+          "resolutionNote": "Verified in art. 15 of the Act of 22 July 2026 (p-30d5905b977c2bb2624577ed): three inserted paragraphs, a duty ('informeert') and two permissions ('kan'). Split into lk-3ec4e38c (information duty), lk-19cb1ca0 (loan of a replacement good during repair) and lk-0e0b160e (refurbished good at express request); each states art. 1649bis scope and exclusions, commencement on 3 October 2026 (art. 50, second paragraph), repeal by art. 45, 7°, and the unsettled transition.",
+          "resolutionEvidence": [
+            "p-30d5905b977c2bb2624577ed",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9e3c6add11779a780a5daded",
+            "p-231f8eb57d4d9d76bf27b425"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 15 inserts three separate paragraphs in art. 1649quinquies § 2: a duty to inform the consumer of the choice before bringing goods into conformity, a permission to lend a replacement good during repair, and a permission to supply a refurbished good on express request to meet the replacement obligation. Each has its own trigger and modality; the two permissions are recorded as a 'condition' of the information duty, which they are not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Keep this record for the information duty only; move the two permissions to one or two separate permission records with SPLIT_FROM edges, and remove them from conditions and the title.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 15 of the Act of 22 July 2026 (p-30d5905b977c2bb2624577ed): three inserted paragraphs, a duty ('informeert') and two permissions ('kan'). Split into lk-3ec4e38c (information duty), lk-19cb1ca0 (loan of a replacement good during repair) and lk-0e0b160e (refurbished good at express request); each states art. 1649bis scope and exclusions, commencement on 3 October 2026 (art. 50, second paragraph), repeal by art. 45, 7°, and the unsettled transition.",
+          "resolutionEvidence": [
+            "p-30d5905b977c2bb2624577ed",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9e3c6add11779a780a5daded",
+            "p-231f8eb57d4d9d76bf27b425"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a107b53078fd8ccf80a411e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d6972401d357a000004fc3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8d00bb785363e3cfaffbe1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a29535d176f1bf54f81d3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d5905b977c2bb2624577ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa8bf4a3a138e9aae98f69aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the old Civil Code (arts. 1641-1649octies) after the archived Justel consolidation of 28 May 2024, other than the Act of 22 July 2026",
+        "Official Gazette text of the old Civil Code articles (only the Justel consolidation is archived)",
+        "French text of the Act of 22 July 2026"
+      ],
+      "successorIds": [
+        "lk-3ec4e38c-cc64-47a4-ae98-7403bd033f15",
+        "lk-19cb1ca0-1afb-42b0-a75f-dc40a26c4f5c",
+        "lk-0e0b160e-e3f6-4667-a20b-6bb9460ee77a"
+      ],
+      "notes": "Split into atomic successors (SPLIT_FROM); original marked SPLIT with successorIds and a dated limitation line. No other record has a typed relationship to this record; text mentions only."
+    },
+    {
+      "propositionId": "lk-9b90c3bf-9c24-4d03-bce0-ee31de95d513",
+      "inputSha256": "82e8d0c9e13d8c3203a599ffea1b29e14b0d9109b10fc5aad97f8675db67e3c2",
+      "outputSha256": "794f2e12a5cbd4fd875b39629e318480afcb45f1ce4a71e8aa988f644187f098",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 1647 (risk of loss when the defective thing perishes: on the seller if through its poor quality, on the buyer if by accident) has its own trigger and consequence and is recorded as a 'condition' of the buyer's choice of remedy under art. 1644, which it is not. The record also joins the art. 1644 choice with the knowledge-dependent extent of the seller's liability (arts. 1645-1646).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split art. 1647 into its own record; keep art. 1644 (buyer's choice) with arts. 1645-1646 only if the knowledge-dependent damages are stated as consequences of the same action, otherwise split them too; add SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 1647 (p-59e4bc9ea01839efa611a6c2) allocates the risk of loss and is not a condition of the art. 1644 choice (p-a6d5f8605d833975b0a89ed5); arts. 1645-1646 set the extent of what the seller owes. Split into lk-23480106 (art. 1644), lk-ff1bba5d (arts. 1645-1646 kept together as two branches of one knowledge-dependent rule) and lk-a0833d1f (art. 1647); each adds art. 1641 scope, the art. 1649 exclusion, the art. 1643 stipulation where relevant and the art. 45, 6°, repeal and art. 49 transition.",
+          "resolutionEvidence": [
+            "p-59e4bc9ea01839efa611a6c2",
+            "p-a6d5f8605d833975b0a89ed5",
+            "p-f52ff220ac6a18d7d154adac",
+            "p-7399f8cae189ba95a72db54e",
+            "p-aed7086fec6f4a3646705ed0",
+            "p-623dcaf8e4bad772b3ed85a0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aed7086fec6f4a3646705ed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d5f8605d833975b0a89ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f52ff220ac6a18d7d154adac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7399f8cae189ba95a72db54e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e4bc9ea01839efa611a6c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292950b6f91e0a4ce60a5e7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5a1cbd5de4c265b3112fa72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-408a2115709d8832aecb3210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70a9addc495eb6389eccae37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0aa97535dcff3ab9446455a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the old Civil Code (arts. 1641-1649octies) after the archived Justel consolidation of 28 May 2024, other than the Act of 22 July 2026",
+        "Official Gazette text of the old Civil Code articles (only the Justel consolidation is archived)"
+      ],
+      "successorIds": [
+        "lk-23480106-5ed8-4d56-b839-ffc4b7dc1708",
+        "lk-ff1bba5d-b5ac-43f2-b7c0-c1d8c2fd6490",
+        "lk-a0833d1f-55ad-48ec-a5bb-0a9b4850f3c1"
+      ],
+      "notes": "Split into atomic successors (SPLIT_FROM); original marked SPLIT with successorIds and a dated limitation line. No other record has a typed relationship to this record; text mentions only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7684 propositions; no warning or error for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7684 records, 1281 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-fix/run-lr5-opus-w8-eb591-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

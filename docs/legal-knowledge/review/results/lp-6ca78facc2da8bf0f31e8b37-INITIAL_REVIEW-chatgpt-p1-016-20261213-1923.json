@@ -1,0 +1,595 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6ca78facc2da8bf0f31e8b37",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-016-20261213-1923"
+  },
+  "baseCommit": "c031cb02ac34921980926c688a98245b195f5da9",
+  "startedAt": "2026-12-15T18:35:08Z",
+  "completedAt": "2026-12-15T18:39:40.477Z",
+  "assigned": [
+    "lk-0b160003-a110-4e16-8016-00000000d995",
+    "lk-0b160003-a110-4e16-8016-00000000dacb",
+    "lk-0b160003-a110-4e16-8016-00000000dacd",
+    "lk-0b160003-a110-4e16-8016-00000000dbee",
+    "lk-0b160003-a110-4e16-8016-00000000dbfb",
+    "lk-0b160003-a110-4e16-8016-00000000dbfc",
+    "lk-0b160003-a110-4e16-8016-00000000dcc9",
+    "lk-0b160003-a110-4e16-8016-00000000dccf",
+    "lk-0b160003-a110-4e16-8016-00000000dcd0",
+    "lk-0b160003-a110-4e16-8016-00000000df0d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d995",
+      "inputSha256": "e189463323b3e6adaa9189b5d4c7aca81d934f1136336e18b1cd24814077ca00",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Both prior-advice rules are correct, including the strict > EUR 500,000 award threshold. Art. 30 of the amending BVR retains the previous rules for art. 10.3.6 calls launched before 15 April 2026; the record omits that temporal scope and art. 10.3.2 eligibility context.",
+          "proposedCorrection": "Add the call-launch transition, cite the establishing/amending instrument, anchor the two controls to arts. 10.3.2, 10.3.6 and 10.3.10, and distinguish prior Finance Inspectorate advice from other budget controls under BVCO art. 71.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 3 April 2026, NUMAC 2026003125, arts. 30 and 32; published statutory text mirror https://refli.be/nl/lex/2026003125"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6494cb0507b74b5a1c9b1320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07165031a254463291158cde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Current official Codex confirms unconditional call-launch advice and award advice only above the threshold. Exactly EUR 500,000 does not trigger the award-specific condition. Earlier calls stay governed by earlier rules, regardless of award date. BVCO art. 71 cross-reference identified but full budget-control regime not exhaustively assessed.",
+      "attestation": {
+        "propositionSha256": "e189463323b3e6adaa9189b5d4c7aca81d934f1136336e18b1cd24814077ca00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dacb",
+      "inputSha256": "a377460f0a107ca241e3ef9ec2ce762079411a83144d00db526fc719746c7ba1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 10.3.13 §3 accurately states discretionary reduction of unsupported costs after failure to supply documents within the requested period. The current record does not delimit the new call-based regime: amending BVR art. 30 preserves earlier rules for pre-15 April 2026 calls.",
+          "proposedCorrection": "Add call-launch transition; distinguish agency request (written or designated digital platform) from beneficiary response, and §2 reports and attachments. Separate possible reduction from §5 mandatory recovery of excess payments; no automatic reduction of all subsidy.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 3 April 2026, NUMAC 2026003125, arts. 30 and 32; published statutory text mirror https://refli.be/nl/lex/2026003125"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f16daf121e88784c9277c1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b372020f58867e622e9a5aab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03782631fcdef38084e23b09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07165031a254463291158cde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Substance of §3 correct. An adequately justified cost is not automatically reduced because the agency requests clarification; failure within the deadline can justify reduction for unsupported costs. Earlier calls not assumed governed by current provisions. Actual agency request and individual grant conditions not determined.",
+      "attestation": {
+        "propositionSha256": "a377460f0a107ca241e3ef9ec2ce762079411a83144d00db526fc719746c7ba1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dacd",
+      "inputSha256": "08bf4e439e688fd9b9daa5a2a8f77e0ee784a178ee2f91e99809fa386c26b194",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The minister's discretionary §4 power is accurately paraphrased, but art. 30 of the amending BVR keeps pre-15 April 2026 calls under prior rules. This record lacks that boundary and does not distinguish the ordinary call from the special art. 10.3.19 award-decision route.",
+          "proposedCorrection": "Add the transitional rule and anchor §4 to art. 10.3.2/6 ordinary calls and §2 mandatory report baseline. Distinguish minister's optional further details from a claim that the call itself determines every statutory reporting requirement.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 3 April 2026, NUMAC 2026003125, arts. 30 and 32; published statutory text mirror https://refli.be/nl/lex/2026003125"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4316a6e3300c809ae3e128b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b372020f58867e622e9a5aab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6494cb0507b74b5a1c9b1320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Current consolidated §4 supports the claim. A special exceptional-project grant under 10.3.19 instead uses the award decision for further rules. No particular project's payment modalities asserted.",
+      "attestation": {
+        "propositionSha256": "08bf4e439e688fd9b9daa5a2a8f77e0ee784a178ee2f91e99809fa386c26b194",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dbee",
+      "inputSha256": "91101bde16e7a9c76937e386b065f91bdfd6014ba7fa9222d392d5fce87433e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The 60–100% range is correct, but the action refers only to an unnamed paragraph 1 and omits the very next §2 limits: special minister-initiated exceptional, unforeseen or urgent projects within available appropriations; only the unfunded share of costs; total public contributions capped at 100% of demonstrated costs; purpose restriction and project receipts fully used for project.",
+          "proposedCorrection": "Encode §1 scope and §2 funding overlap, reduction and receipts conditions, preserving distinction between accepted costs and demonstrated costs. Retain the 60–100% base range without implying an unconditional 60% minimum after anti-cumulation reduction. Link separate reporting/control provisions rather than duplicating them.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f9810c74fc1742a3ef2d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Official current Codex confirms §1–2 and §7. Ordinary project expenditure is not eligible simply because it relates to heritage; minister initiative and special character are required. If other public support already covers costs, the rate alone cannot authorize overlapping funding. Art. 30 transition specifically concerns ordinary calls, not automatically these special grants.",
+      "attestation": {
+        "propositionSha256": "91101bde16e7a9c76937e386b065f91bdfd6014ba7fa9222d392d5fce87433e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dbfb",
+      "inputSha256": "5627b31e514a4eb749fdd64ecf410d63dc8b5e5c7a32993f53fd32bab2a0473d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The threshold is exact, but the action is generic and does not identify the specific art. 10.3.19 §1 minister-initiated exceptional, unforeseen or urgent grant. Ordinary call-based launch advice under art. 10.3.10/1 is a different control.",
+          "proposedCorrection": "Anchor the threshold to art. 10.3.19 §§1 and 5, use strict greater-than (not at least), and distinguish this award advice from the ordinary call-launch rule. Do not equate absence of this advice requirement with absence of every financial control.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a60d94269add89c9e541fa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "EUR 500,000 exactly is outside this threshold. The separate ordinary call launch always requires prior advice under its applicable regime. Contextual for contractors, not a contractor's tender threshold. Full BVCO budget procedures not exhaustively checked.",
+      "attestation": {
+        "propositionSha256": "5627b31e514a4eb749fdd64ecf410d63dc8b5e5c7a32993f53fd32bab2a0473d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dbfc",
+      "inputSha256": "a6ff65b844b1bd4516e1fa361383c8d446ed6a83ab239d229c680967ae76d2cb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "§6 requires not just the substantive final report but an accompanying financial final report. The quoted lead-in promises all the following content but the draft omits the three substantive elements and four financial elements, including the balance payment request, income and other public receipts.",
+          "proposedCorrection": "Add complete report contents and financial attachment, retain the award-decision deadline starting day after project ends and 70% of maximum award at start. Distinguish the beneficiary's reporting duty from authority payment, and add or link clarification, reduction and excess-payment recovery safeguards.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Current §6 specifies progress, intended and achieved outcomes, activities/performance; detailed financial account, balance application, actual income, and amounts under other legislation. A narrative report alone does not meet the statutory balance dossier. Do not substitute ordinary call deadline for special award-decision deadline.",
+      "attestation": {
+        "propositionSha256": "a6ff65b844b1bd4516e1fa361383c8d446ed6a83ab239d229c680967ae76d2cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dcc9",
+      "inputSha256": "59364d317351bda11963e0d5a825a30eb1bb0ce1174ca5a0f2f4e3ae1eec5770",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The delayed commencement is only for §2 modules 1–5 and §§5–6; module 6 is not included in that first sentence. Police exemption covers §§2 and 5, while art. 107 first/second paragraph, heritage decree art. 12.3.17 and qualifying post-1 April appointees have a distinct §§2,5,6 exception with summons duty. The current 'specified' wording obscures these different scopes.",
+          "proposedCorrection": "Enumerate precisely which training requirements, recognition under §§3 and 5, police and other grandfathered categories, and distinct summons duty. Cite the cross-referenced appointment status and preserve its own duration/conditions. Determine actual first recognition date from official published recognition decisions before assigning a calendar commencement; keep unknown if not established.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1688a50bc23bd59c321a8563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-004aafcaadb25446852234b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250dc40266384d8e4073a3c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3675e91c6db806c8684cd0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6460d490eaf7e9a76eaad087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d516645df2e616d08448ed08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8adbc43841ce8955c9f547bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Current official Codex §9 verified. 4 September 2026 amending BVR (NUMAC 2026006553) and current consolidation checked; training institutions' actual recognition decisions not verified, so no effective calendar date asserted. Module 6 not automatically delayed by first sentence. Transitional personnel status and training exemption are distinct. No direct construction-employer training obligation.",
+      "attestation": {
+        "propositionSha256": "59364d317351bda11963e0d5a825a30eb1bb0ce1174ca5a0f2f4e3ae1eec5770",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dccf",
+      "inputSha256": "4bc9dfe67f95b3f09e1941dcf61d7c9b4f79eddbf522849f61f8f37fdb68af91",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The five-year nonrenewable exception is correct. The actor and 'paragraph 9' are unanchored, and 'suitably knowledgeable' omits the separate necessary qualities condition. §11 derogates from §2 and preserves §9, not all appointment or special police-status prerequisites.",
+          "proposedCorrection": "Identify art. 12.4.1 §11 and both necessary knowledge and qualities; distinguish supervisor and heritage inspector appointment and link §9 exceptions and art. 12.3.1 appointment authority. State that the exception does not itself confer judicial police status or authorize a new five-year term.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-176f37940c6bc8c09f702a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3675e91c6db806c8684cd0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67eb5edc2721608cb23815f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25754708c1ca94c44241bdb1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Current §11 includes heritage inspectors and supervisors. No renewal is allowed; actual appointment decision/qualifications and interaction of §6 inspector requirement with the §11 exception require case-specific assessment. Do not interpret temporary appointment as automatically conferring all other powers.",
+      "attestation": {
+        "propositionSha256": "4bc9dfe67f95b3f09e1941dcf61d7c9b4f79eddbf522849f61f8f37fdb68af91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dcd0",
+      "inputSha256": "f1484abb62bc410cd3c9e239ab459f50750e0322bae0cc951e3c768e33882cd7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§12 accurately makes continuing training mandatory on summons, with operational police exclusion, but the action does not identify the covered §2 topics or expressly include transitional supervisors under KVH art. 107 first paragraph.",
+          "proposedCorrection": "Cite §2 items 1–6, state inclusion of art. 107 first-paragraph supervisors, limit exemption to operational police under Police Function Act art. 2, and distinguish §12 continuing training from §9 initial training on summons.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4bfb23d3c2d746b86d67265e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d516645df2e616d08448ed08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Official §12 agrees with archived text. No automatic periodic interval specified. An ordinary contractor is not covered; a transitional supervisor is included, unless operational police exception applies. Individual summons and appointment status not checked.",
+      "attestation": {
+        "propositionSha256": "f1484abb62bc410cd3c9e239ab459f50750e0322bae0cc951e3c768e33882cd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000df0d",
+      "inputSha256": "73f779dfaed7865078ce504255a44cc43c963ad698dfeadd702cf758b39261d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The narrow title/action correctly state the first three of nine mandatory award-decision elements, expressly 'among' minimum elements. The record should prevent a partial list from being retrieved as a complete award-decision checklist and make art. 10.1.44 scope explicit.",
+          "proposedCorrection": "State that this is a partial claim limited to first paragraph items 1–3, not full dossier completeness. Link or assess separately items 4–9 and the amount criteria/adjustment provisions; identify eligible art. 10.1.44 operating subsidies, distinguish special project grants.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47d40336cadd2450c2e15833",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20c4ef40ed914b607787d283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24edd3d08255af35aa6b27c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Belgian Official Gazette amendment chains and all implementing instruments not exhaustively examined. Archived statutory text and current official Codex consolidation checked; remaining uncertainties recorded per item."
+      ],
+      "notes": "Current Codex from 3 December 2026 confirms objectives, activities, evaluation indicators among nine minimum groups. A decision containing only these three is insufficient, but the three claims themselves are true. Authentic amending-act transition not exhaustively checked. Not a general contractor entitlement.",
+      "attestation": {
+        "propositionSha256": "73f779dfaed7865078ce504255a44cc43c963ad698dfeadd702cf758b39261d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c031cb02ac34921980926c688a98245b195f5da9",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c031cb02ac34921980926c688a98245b195f5da9",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.5
+    },
+    {
+      "command": "remote validate.proposition fr-5a3d0d52-b2a9-4e16-bc85-1f539cd99307",
+      "kind": "SCHEMA",
+      "result": "PASS",
+      "detail": "10/10 schema evidence graph validation on c031cb02ac34921980926c688a98245b195f5da9; 7a9775d0a43a75d3d616e3cda76668036479c540cb6cd260e591d4475020316f"
+    }
+  ]
+}

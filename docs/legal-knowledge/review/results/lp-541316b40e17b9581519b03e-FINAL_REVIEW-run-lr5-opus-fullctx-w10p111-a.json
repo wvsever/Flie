@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-541316b40e17b9581519b03e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w10p111-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc",
+  "startedAt": "2026-12-15T21:12:07Z",
+  "completedAt": "2026-12-15T21:14:57Z",
+  "assigned": [
+    "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+    "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+    "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+    "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+    "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+    "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+    "lk-f9bf7acb-87bd-4654-9972-b0dad6a92d07",
+    "lk-fc89900f-73c2-4a9a-aa86-b35699005c90",
+    "lk-ffc013b2-8064-498f-a437-0b4dacf3c525",
+    "lk-85e730cb-2391-4fba-b812-63f2c58e0cab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+      "inputSha256": "77f67eaa5bfb7968e9d546253438a8bab7a4f22ddf21ecf391258d2950bb9d5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Cleaning/maintenance activities' is the defined term of art. 22, 2° (as replaced by the Act of 5 November 2023): only cleaning in the sense of the joint-committee decree that is also work on immovable property and subject to an art. 30bis § 7 declaration. The record neither states this nor links the scope record lk-f51f8e8a (its sister records bf9ea381, d140d99d and f9bf7acb do), so the actor read alone suggests any maintenance contractor is bound.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or limitation that the duty applies only to activities within art. 22, 2° (passage p-c5fc14d2c5c093cce4712085) and a DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8 with its digest.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b16239fa7e5b7dacb5f8046a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db135e4eb3f35149dec6fb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c15ba6bd7cd876368ff73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "77f67eaa5bfb7968e9d546253438a8bab7a4f22ddf21ecf391258d2950bb9d5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is concerned only where it performs or engages cleaning/maintenance activities within Programme Act 2022 art. 22, 2°; otherwise the separate Checkinatwork regime applies (art. 47).",
+        "blind": true
+      },
+      "notes": "Arts. 34-35 read whole; actor, duties, pass-down chain and art. 24 § 1, 2° alternative match. Checked arts. 22-23, 41, 47, 48 and the 2026-03-16 Act (no change to arts. 34-35). Only gap: no link to the scope record."
+    },
+    {
+      "propositionId": "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+      "inputSha256": "30b0b4c5fb9c1599346b1c4e428030f4f3ec949b14e1392253fff39c29ac3992",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "30b0b4c5fb9c1599346b1c4e428030f4f3ec949b14e1392253fff39c29ac3992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is concerned only where it performs or engages cleaning/maintenance activities within Programme Act 2022 art. 22, 2°; otherwise the separate Checkinatwork regime applies (art. 47).",
+        "blind": true
+      },
+      "notes": "Art. 37 second to fourth paragraphs read; duties, alternative and sanction line (art. 137/3, 1°) correct; RD 15 May 2024 compatibility noted. No amendment found."
+    },
+    {
+      "propositionId": "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+      "inputSha256": "c5127bd9495ecd38ccf77e5b5f372717141ad45be8b545bc697f131bc07bdbbb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3"
+      },
+      "unreadSources": [
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "c5127bd9495ecd38ccf77e5b5f372717141ad45be8b545bc697f131bc07bdbbb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is concerned only where it performs or engages cleaning/maintenance activities within Programme Act 2022 art. 22, 2°; otherwise the separate Checkinatwork regime applies (art. 47).",
+        "blind": true
+      },
+      "notes": "Art. 37 first paragraph with art. 23, 2° scope and art. 39 user rule; sanction art. 137/3, 2° correct; dependency on scope record bound."
+    },
+    {
+      "propositionId": "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+      "inputSha256": "c43763b9f3f87910ad79fc086cc2de748652f1d6a3eb41edfc29d509fc26eace",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3763d4943f490eacf25d3347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d806d6b42985933bebc89ba2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "c43763b9f3f87910ad79fc086cc2de748652f1d6a3eb41edfc29d509fc26eace",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is concerned only where it performs or engages cleaning/maintenance activities within Programme Act 2022 art. 22, 2°; otherwise the separate Checkinatwork regime applies (art. 47).",
+        "blind": true
+      },
+      "notes": "Arts. 40-42 and the 2026-03-16 Act art. 36 checked: art. 137/3 not amended, art. 137/4 reworded only; sanction levels and per-person multiplication (art. 137/3 only) correct; fine arithmetic in limitations is consistent and not displayed as payable."
+    },
+    {
+      "propositionId": "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+      "inputSha256": "71c51f3cee1671bc9e79884f610fd2d89c59b1014df8baa06e48351de6dfbcc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "As for the sister records, the defined scope of art. 22, 2° and art. 23 (cleaning in the sense of the joint-committee decree that is work on immovable property subject to an art. 30bis § 7 declaration) is not stated or linked; the actor 'each contractor and each subcontractor in the cleaning/maintenance chain' read alone can be taken to cover any maintenance contractor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a scope limitation pointing to art. 22, 2° (passage p-c5fc14d2c5c093cce4712085) and a DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8 with its digest.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07c15ba6bd7cd876368ff73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "71c51f3cee1671bc9e79884f610fd2d89c59b1014df8baa06e48351de6dfbcc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is concerned only where it performs or engages cleaning/maintenance activities within Programme Act 2022 art. 22, 2°; otherwise the separate Checkinatwork regime applies (art. 47).",
+        "blind": true
+      },
+      "notes": "Art. 36 read whole; three duties and timing correct. Only gap: no link to the scope record."
+    },
+    {
+      "propositionId": "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+      "inputSha256": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7d96bbf0b5867d464604d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 19 § 2, 2°, third paragraph (not archived)",
+        "Belgian Official Gazette texts needed to settle the 'vijfde lid'/'zesde lid' reference to RD 9 February 1971",
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is concerned only where it performs or engages cleaning/maintenance activities within Programme Act 2022 art. 22, 2°; otherwise the separate Checkinatwork regime applies (art. 47).",
+        "blind": true
+      },
+      "notes": "Arts. 22-23 read whole, including the 2023 replacement of art. 22, 2° and the art. 90 WIB exclusion; art. 47 exclusion of the construction regime is held in a separate exception record. Open paragraph-number divergence and RSZ guidance correctly kept as limitations."
+    },
+    {
+      "propositionId": "lk-f9bf7acb-87bd-4654-9972-b0dad6a92d07",
+      "inputSha256": "e6c533f11cb461fc7be97f1d79baa0926a6206f8a365ed9f8d112279f25d0a28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe518561b9b366156288bdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-635972b9950236b8a8a65ea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e1850bf7d548cee05140b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3"
+      },
+      "unreadSources": [
+        "Original wording of Programme Act 2022 art. 38, second paragraph, before the Act of 16 March 2026 (not archived)",
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "e6c533f11cb461fc7be97f1d79baa0926a6206f8a365ed9f8d112279f25d0a28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is concerned only where it performs or engages cleaning/maintenance activities within Programme Act 2022 art. 22, 2°; otherwise the separate Checkinatwork regime applies (art. 47).",
+        "blind": true
+      },
+      "notes": "Art. 38 and the 2026-03-16 Act art. 60 read; replaced (not inserted) second paragraph correctly stated; RD 2024 arts. 1-2 and 6 consistent with 'at the moment'."
+    },
+    {
+      "propositionId": "lk-fc89900f-73c2-4a9a-aa86-b35699005c90",
+      "inputSha256": "f9ba2e1cb48e21be06e72a79d2682d70d8b10cecc23b263755951836869a4997",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7148898fa1096b613572df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-800d66ec6630d5f01c97a0a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e3d089523667a473a77568f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "f9ba2e1cb48e21be06e72a79d2682d70d8b10cecc23b263755951836869a4997",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is concerned only where it performs or engages cleaning/maintenance activities within Programme Act 2022 art. 22, 2°; otherwise the separate Checkinatwork regime applies (art. 47).",
+        "blind": true
+      },
+      "notes": "Art. 25 § 1-3 and art. 26 read; six data elements correct; RD 15 May 2024 arts. 6, 9 and 10 (incl. the declaration-of-works number) acknowledged in limitations."
+    },
+    {
+      "propositionId": "lk-ffc013b2-8064-498f-a437-0b4dacf3c525",
+      "inputSha256": "1d8c53c7f678cef0e3e3ca76ce6407b5452b709957a63ec28ed5cfe02cf74375",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d806d6b42985933bebc89ba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d7191bfc0011badab1e12c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d311cecdd0f71971e2263d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63bfc0831ceebbe3c3c790cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16afc7718a07d68bc23f3b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act 26 December 2022 consolidated text is archived only up to 1 April 2026; later amendments not verifiable"
+      ],
+      "attestation": {
+        "propositionSha256": "1d8c53c7f678cef0e3e3ca76ce6407b5452b709957a63ec28ed5cfe02cf74375",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns only an undertaking that applies the art. 24 presence registration, which a construction company does only where it performs cleaning/maintenance activities within art. 22, 2°.",
+        "blind": true
+      },
+      "notes": "Arts. 43-46 and consolidated 1989 arts. 157, 159-165 read; per-article conditions, including art. 164 a) to d) via 'onder de hierboven bedoelde voorwaarden', correct."
+    },
+    {
+      "propositionId": "lk-85e730cb-2391-4fba-b812-63f2c58e0cab",
+      "inputSha256": "f0cf27efc7fc5af078eebe27511a02037b5577ec8f17cb232d084d9c5f79ce18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e0263a4951bd59815820056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211107564e0fbc6000025f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3417b297e75d58c3d33c75b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0cf27efc7fc5af078eebe27511a02037b5577ec8f17cb232d084d9c5f79ce18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The RSVZ withholding of RD 38 art. 15/1 concerns contractors and principals for works under art. 30bis § 1, 1°, a), which covers construction.",
+        "blind": true
+      },
+      "notes": "Art. 77 of the 2023 Act and RD 38 art. 15/1 Justel note read; Programme Act 30 May 2026 arts. 142-144 amend art. 15/1 but not the commencement; guidance dates kept as guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.3,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.2,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

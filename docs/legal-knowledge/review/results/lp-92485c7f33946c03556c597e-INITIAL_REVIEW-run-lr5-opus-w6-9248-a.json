@@ -1,0 +1,802 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-92485c7f33946c03556c597e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-9248-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c6044fd28b0e668e020e26e9e3969b6067f3ee46",
+  "startedAt": "2026-12-15T22:44:24Z",
+  "completedAt": "2026-12-15T22:47:24Z",
+  "assigned": [
+    "lk-39f0b999-7cf9-497e-869b-12b17770078d",
+    "lk-3da13a0c-099f-4b26-89b2-5c2a4006fd92",
+    "lk-3ddd2dff-ede9-4733-8c31-a435c88180b5",
+    "lk-4d5b82ac-534d-4181-af60-a68009b434b2",
+    "lk-52d6593d-9b7f-4240-98e7-340757f083f1",
+    "lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564",
+    "lk-5bc32aa7-4b80-402f-94c5-670d521c196d",
+    "lk-639f2579-f4a1-4a6c-8e50-935d48f454ac",
+    "lk-66823804-3150-4460-9b0c-8e13b858e6f9",
+    "lk-6770bd2c-a40f-43f3-9631-4a31c8e288d1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-39f0b999-7cf9-497e-869b-12b17770078d",
+      "inputSha256": "c6a114310db5bea195cd99e704ba1a3aef50ef5dc07cea6446664c5f9a36f3af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32d1b431df1f0da22c14111f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9648e4f076aec008c66d34ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879662def1aa7a77cbb79392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc6d92a2ddc00c23bc8ea71d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de097f91043df45d9feee1bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cecbd5679aef46285dea741",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ad954ef01bfd461d07cb05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-159c6f8b2c506a1ff14ea4d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)",
+        "Code of good practice for fire-fighting organisation (not identified)"
+      ],
+      "attestation": {
+        "propositionSha256": "c6a114310db5bea195cd99e704ba1a3aef50ef5dc07cea6446664c5f9a36f3af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as operator of a classified installation (depot, fuel store); the record keeps that condition open in its limitations.",
+        "blind": true
+      },
+      "notes": "Text of art. 4.1.12.1 §§ 1-2 matches the 2026-12-13 Codex copy (version from 2013-09-20 still current); 'voorval' definition in art. 1.1.2 correctly quoted. Single article with one actor and trigger; the enumerated means are sub-items of one duty, so no split needed."
+    },
+    {
+      "propositionId": "lk-3da13a0c-099f-4b26-89b2-5c2a4006fd92",
+      "inputSha256": "60fe526f10155407a79844e7a18702eec35fa5ed9524fe1801e4b6acb649e73c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the next version of art. 1.1.2 is not saved and relies on a research-results note; the versions of art. 1.1.2 from 11 and 12 December 2026 are now archived (flemish-vlarem-ii-art-1-1-2-2026-12-11/-12), and the 2026-12-13 Codex copy shows art. 5.17.4.1.15 still in its version from 2017-02-23.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation to cite the archived art. 1.1.2 versions and the 2026-12-13 Codex copy instead of the research-results note.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aa7323248e31dd90f72d4bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2da195d947af433c887cd5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f6f5a03d467e1638dacd3a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)"
+      ],
+      "attestation": {
+        "propositionSha256": "60fe526f10155407a79844e7a18702eec35fa5ed9524fe1801e4b6acb649e73c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a company operates a rubric 17 store and decants group 1 liquids (e.g. petrol into jerrycans) at its depot.",
+        "blind": true
+      },
+      "notes": "§ 1 quoted verbatim; scope art. 5.17.4.1.1 cited; still current per 2026-12-13 Codex copy. §§ 2-6 left to limitations, acceptable."
+    },
+    {
+      "propositionId": "lk-3ddd2dff-ede9-4733-8c31-a435c88180b5",
+      "inputSha256": "91f85dcb088609dbf360209f7d6199c0f47aa426646365854cad25eeb42eb9cb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles five independently amendable articles of subsection 5.17.3.2 (2: safety screens; 5: open stores; 6: closed stores; 7: lighting; 8: heating), each with its own trigger and requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e9", "e17", "e19"],
+          "proposedCorrection": "Split into separate records: art. 5.17.3.2.2 (screen), 5.17.3.2.5 (open store), 5.17.3.2.6 (closed store), and 5.17.3.2.7-8 (lighting and heating), each with the scope art. 5.17.3.2.1 (rubric 17.1.2.1).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "For closed stores art. 5.17.3.2.6 § 2 also requires, for all gases, that the floor is nowhere lower than the adjoining ground and has no openings, cavities or gutters (also within the separation zone), and § 4 requires the walls to meet art. 5.17.3.2.2. The record attaches the floor-level rule only to open stores with heavier-than-air gases, so a reader would conclude closed stores of other gases have no such rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "In the closed-store record add the § 2 floor-level/no-openings rule without the gas-group limitation, and the § 4 wall requirement (walls meet art. 5.17.3.2.2), plus the rolling-panel allowance and 3 m / 1 m screen height of § 4.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950dbf47c240ce4bd0e433d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d8db85054efe8ad7c1ca11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33beaf826a54583fdf10ff9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f2ecc89c0ac40b86ad29b4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b62cfac12bd7ac69a5bac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-795791dc6947cbee9fcb35ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061c1eacd77b1e4a7d9def53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fd5c596781393e2a740047",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-282c01a56213940ae6d09c5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72401a8366bf991af7c2b787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4665d6b6ecf51740dfb890d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a6caea1ef42406a007a563",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e8493e4e545b289fb12986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7356460efaa38dfecacfb772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604beb5bd6a2eb30557634d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bcf00857e9a1063bbcad063",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)",
+        "Annex 5.17.1 separation distances (not needed for these claims)"
+      ],
+      "attestation": {
+        "propositionSha256": "91f85dcb088609dbf360209f7d6199c0f47aa426646365854cad25eeb42eb9cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a company's depot gas-cylinder store classified under rubric 17.1.2.1.",
+        "blind": true
+      },
+      "notes": "Quotes and numbers (18 cm, 10 cm, 2 m, 0.5 m, 10,000 l, 20 %) are correct and current per the 2026-12-13 Codex copy; defects are granularity and one omitted closed-store condition."
+    },
+    {
+      "propositionId": "lk-4d5b82ac-534d-4181-af60-a68009b434b2",
+      "inputSha256": "335565f8f6e9ecc811fe70aa46e23b17f15e8e377edfd4cc451547d027fbd6f1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two independently amendable articles are merged: art. 5.17.4.3.2 (tank construction under annex 5.17.2 and equipotential bonding) and art. 5.17.4.3.6 (bund and foundation, expert supervision and certificate, support and stability study, earth bunds, pipe passages, escape ladders). The actor field also names two actors (operator and supervising expert).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e6"],
+          "proposedCorrection": "Split art. 5.17.4.3.2 into its own record; keep art. 5.17.4.3.6 as the bund/foundation record with the operator as actor and the expert's supervision, certificate and stability study as conditions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.17.4.3.19 § 3 (version from 2026-12-06) exempts existing tanks (§§ 1-2) from the section's construction and installation rules; this is only mentioned in limitations, while exceptions[] is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Move the art. 5.17.4.3.19 § 3 exemption for existing tanks into exceptions with its own evidence (and § 6: a replacement tank must comply).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092cbc74343af72c257c494",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e62d95ccffd0aba44f67e897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d11404f59a251fa2544769c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ed5dd257ba3d9fa7a8bb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e127f17c10b0f05f73f2cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8445d48035b3d15a8ac0eafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09e80e1da2c71aeed0f89d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4cb1ce02c8b2f1d25f29ac3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71b781cd54512c4e2d078f40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de926d61478449a41b51358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f05fd85bb4b4746c75ab22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)",
+        "Annex 5.17.2 (tank construction code)",
+        "Code of good practice for bunds and foundations (not identified)"
+      ],
+      "attestation": {
+        "propositionSha256": "335565f8f6e9ecc811fe70aa46e23b17f15e8e377edfd4cc451547d027fbd6f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a company operating above-ground tanks at its depot and to contractors building bunds or tank foundations.",
+        "blind": true
+      },
+      "notes": "All quotes verified against the 2026-12-13 Codex copy; versions from 2015-06-01 still current."
+    },
+    {
+      "propositionId": "lk-52d6593d-9b7f-4240-98e7-340757f083f1",
+      "inputSha256": "7bce92a9dd8bfae91c9c2dd3baa873d295f288524b762bf7157c82315d9a456a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor text reads as if rubric 6.5 covers only class 3 installations with at most two hoses; rubric 6.5 also covers other installations (6.5, 2°), as the quantities entry says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Reword the actor: rubric 6.5 covers all fuel dispensing installations for motor vehicles; 1° (at most two hoses) is class 3, others fall under 2°.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20f73b464d0338049121fa9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7bb40509e778f8fc5bc94f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3db7d249a093044840a689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8553240409328b64741ee404",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58f2f50f913fb9a4ae3396c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1952e55cbef1a3bdbec58147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3f2bbbb5eb8d9759824ae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e9973dcf21be4c7b1a2020",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38541cd67662003d455be2d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)",
+        "Rubric 6.5, 2° row of annex 1 (not quoted)"
+      ],
+      "attestation": {
+        "propositionSha256": "7bce92a9dd8bfae91c9c2dd3baa873d295f288524b762bf7157c82315d9a456a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company's own petrol pump at its depot falls under rubric 6.5.",
+        "blind": true
+      },
+      "notes": "§§ 1-4 quoted verbatim; version from 2017-02-23 still current per 2026-12-13 Codex copy; § 5 (Bofas) correctly left out. One prohibition with its exceptions; atomic."
+    },
+    {
+      "propositionId": "lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564",
+      "inputSha256": "ad3daaf2578e00ba809ded9036a6c4d2e8abcc507803576d845d52457ada89a7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record merges three articles with different triggers and duties: art. 5.17.3.2.9 (electrical appliances, fire and smoking ban, pictograms), art. 5.17.3.2.10 (access limited to appointed staff, notice) and art. 5.17.3.2.11 (cross-reference applying subsection 5.16.4.2 to portable containers). The actor also mixes the operator and 'anyone'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e9"],
+          "proposedCorrection": "Split into: (a) art. 5.17.3.2.9 fire/smoking ban and pictograms, (b) art. 5.17.3.2.9 § 1 electrical appliances, (c) art. 5.17.3.2.10 access, and (d) a GRAPH edge for art. 5.17.3.2.11 to the subsection 5.16.4.2 records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.17.3.2.9 § 1 limits the minimum/AREI zone 2 rule to 'de elektrische apparaten, vermeld in paragraaf 1 en 2 van artikel 5.17.3.2.8', i.e. the electric heating appliances of the heating article, and applies 'met behoud van' art. 5.17.3.1.2. The record states it for electrical appliances in general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that, where group 1 gases are stored, the electrical (heating) appliances referred to in art. 5.17.3.2.8 §§ 1-2 are kept to a minimum and meet the AREI for zone 2, without prejudice to art. 5.17.3.1.2; quote the full sentence including the cross-reference.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.17.3.1.2 (version from 2019-10-01) sets overlapping general rules for places where group 1 gases are stored (smoking ban signage, no combustibles within 5 m, fire ban with a maintenance and construction-work exception under the operator's precautions); it is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Link the art. 5.17.3.1.2 proposition (or note it as unresolved) so the construction-work exception there is not lost.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bcf00857e9a1063bbcad063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072c896c429f8d036a3ac8fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498a0d45f8cdc2a79495e7a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c8a1330510a2c9e0910027b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba247681fefea1e3131dfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a549bf0ea64387f708ba7094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-679c6a4d79ba4806f1412156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18d37738d655e332f8a2a0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2baa2427b24a0171c9ae06fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)",
+        "AREI zone 2 requirements",
+        "Subsection 5.16.4.2 (portable containers) in substance"
+      ],
+      "attestation": {
+        "propositionSha256": "ad3daaf2578e00ba809ded9036a6c4d2e8abcc507803576d845d52457ada89a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a company's depot store of gas cylinders classified under rubric 17.1.2.1.",
+        "blind": true
+      },
+      "notes": "Quotes verbatim and current per the 2026-12-13 Codex copy."
+    },
+    {
+      "propositionId": "lk-5bc32aa7-4b80-402f-94c5-670d521c196d",
+      "inputSha256": "8c7e22f83aad1ac1ab7d785cb3de108365d6a01d0b570d83d9a32116be48f1fa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two articles from different chapters with different scopes are merged: art. 6.13.2.2 (non-classified transformers of art. 6.13.1.1, 1°-2°, incl. mobile site transformers of 100 kVA or more) and art. 5.12.0.2 (transformers and shunt reactors in rubric 12 installations). They are independently amendable and differ in wording: art. 5.12.0.2 also covers shunt reactors for rain protection and the bund, which the record drops.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into one record per article: art. 6.13.2.2 (scope art. 6.13.2.1/6.13.1.1, 1°-2°) and art. 5.12.0.2 (scope art. 5.12.0.1, rubric 12, including shunt reactors), linked as parallel rules.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6e80961ced80856567e1114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a03672c99efb4141d08120",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)",
+        "Royal decree of 9 July 1986 on PCBs/PCTs",
+        "VLAREMA art. 5.2.8.5 § 2 in substance (only its version entry was checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "8c7e22f83aad1ac1ab7d785cb3de108365d6a01d0b570d83d9a32116be48f1fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mobile transformers of 100 kVA or more on construction, demolition or road-works sites fall within art. 6.13.1.1, 1°.",
+        "blind": true
+      },
+      "notes": "Wording of both § 1 texts and the PCB exception verified; both versions from 2022-12-12 still current per the 2026-12-13 Codex copy."
+    },
+    {
+      "propositionId": "lk-639f2579-f4a1-4a6c-8e50-935d48f454ac",
+      "inputSha256": "1e45cceffb75b2283ab8bc8863678b7bcd88c2a539b7710c3a0a2857ba295f94",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.17.4.3.19 § 3 (version from 2026-12-06, same subsection) provides that the distance and prohibition rules ('afstands- en verbodsregels') of the section do not apply to existing tanks as defined in §§ 1-2 (e.g. permitted on 1 January 1993, in use on 1 September 1991, notified before 1 July 1993; group 3 tanks permitted at entry into force), and § 6 requires a replacement tank to comply. The fixed-tank ban is stated without this transitional exemption anywhere in the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing art. 5.17.4.3.19 §§ 1-3 and 6: the fixed-tank location ban does not apply to existing tanks within § 1, but a replacement tank must comply; keep it limited to fixed tanks (houders), not the portable-container ban.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says currency on 9 December 2026 was not verified; the 2026-12-13 Codex copy shows art. 5.17.4.3.1 still in its version from 2025-01-01.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation with the 2026-12-13 Codex check.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31b3bc72f222f22882ba606f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8d0bf10539dc2ec82eda533",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99410550b1163d0829f676d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f809e4d717a0251868026453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9578bb24cdca5cb7a4eb6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e45cceffb75b2283ab8bc8863678b7bcd88c2a539b7710c3a0a2857ba295f94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to the layout of a company depot or workshop that stores petrol in tanks or jerrycans under rubric 17.",
+        "blind": true
+      },
+      "notes": "§ 2 quoted verbatim; permit exception correctly limited to the fixed-tank ban."
+    },
+    {
+      "propositionId": "lk-66823804-3150-4460-9b0c-8e13b858e6f9",
+      "inputSha256": "5d5f5fc6f2f3b1e3cb7dcd88b24d7848531362305909588b5ea5ab86dd9ab796",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e7982394fbcb8339ab42f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea3a6976d956aa61866630c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-753e7c0528b92092bdd12c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eb0fe78995e24febe707f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e15c4e2489ceef55a1caced5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19b55427123c37ef75b107c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)",
+        "Directive 87/217/EEC",
+        "Codex on well-being at work title VI.3 (not needed for this environmental duty)"
+      ],
+      "attestation": {
+        "propositionSha256": "5d5f5fc6f2f3b1e3cb7dcd88b24d7848531362305909588b5ea5ab86dd9ab796",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition and asbestos removal by construction companies fall directly within art. 6.4.0.1 § 1, 4°.",
+        "blind": true
+      },
+      "notes": "§ 1 quoted verbatim; version from 2016-09-05 current per 2026-12-13 Codex copy; Part 6 conditions apply generally unless otherwise provided (art. 6.1.0.1). The m3/h reading of the garbled annex unit is flagged as an interpretation. One general duty with its enumerated means; atomic enough."
+    },
+    {
+      "propositionId": "lk-6770bd2c-a40f-43f3-9631-4a31c8e288d1",
+      "inputSha256": "f580bf1da1ae5d50a9d0e354d9a93de5b5d3b52d7dfc1ce9c625c77f1857929a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says currency on 9 December 2026 was not verified; the 2026-12-13 Codex copy shows art. 5.17.4.1.16 still in its version from 2025-01-01.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation with the 2026-12-13 Codex check, and mention whether art. 5.17.4.3.19 § 3 (existing tanks, installation rules) affects points 4°, 5° and 8° for old above-ground tanks.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a16eb178b88f5a202741afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)",
+        "Annex 5.17.7 (overfill systems)",
+        "Annex 5.17.2"
+      ],
+      "attestation": {
+        "propositionSha256": "f580bf1da1ae5d50a9d0e354d9a93de5b5d3b52d7dfc1ce9c625c77f1857929a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A depot that has its own fuel tank filled by a supplier is within the filling rules.",
+        "blind": true
+      },
+      "notes": "Points 1°-5° and 7°-9° quoted verbatim; 95 %/98 % and the alarm-whistle transition to 31 December 2027 correct. One trigger (filling) and one actor; the enumerated rules of one subparagraph are kept together, a justified non-split."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.8,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
