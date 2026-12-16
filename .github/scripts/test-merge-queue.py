@@ -66,6 +66,29 @@ class PolicyReload(unittest.TestCase):
                 self.assertTrue(q.policy_changed(verified))
 
 
+class DispatchDeduplication(unittest.TestCase):
+    def test_active_exact_head_prevents_dispatch(self):
+        for event in ("pull_request", "workflow_dispatch"):
+            for status in ("queued", "pending", "requested", "waiting", "in_progress"):
+                existing = {"id": 1, "head_sha": "a", "head_branch": "branch",
+                            "event": event, "status": status}
+                with self.subTest(event=event, status=status), \
+                        patch.object(q, "ci_runs", return_value=[existing]), \
+                        patch.object(q, "dispatch_ci") as dispatch:
+                    self.assertTrue(q.dispatch_branch_ci("branch", "a"))
+                    dispatch.assert_not_called()
+
+    def test_other_head_or_branch_does_not_prevent_dispatch(self):
+        other = {"id": 1, "head_sha": "b", "head_branch": "branch",
+                 "event": "workflow_dispatch", "status": "in_progress"}
+        other_branch = dict(other, id=2, head_sha="a", head_branch="other")
+        new = dict(other, id=3, head_sha="a")
+        with patch.object(q, "ci_runs", side_effect=[[other, other_branch], [other, other_branch, new]]), \
+                patch.object(q, "dispatch_ci") as dispatch:
+            self.assertTrue(q.dispatch_branch_ci("branch", "a"))
+            dispatch.assert_called_once_with("branch")
+
+
 class FailureClassification(unittest.TestCase):
     def test_run_49164526632_is_infrastructure(self):
         kind, why = q.classify_failure(RUN_49164526632, {4: EXIT_1, 6: EXIT_1})
