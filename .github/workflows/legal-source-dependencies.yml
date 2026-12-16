@@ -43,6 +43,30 @@ jobs:
           name: legal-source-dependencies
           path: ${{ runner.temp }}/dependencies.json
           retention-days: 14
+      - name: Extract compact review-only acquisition hints
+        run: |
+          python3 - "$RUNNER_TEMP/dependencies.json" "$RUNNER_TEMP/dependency-hints.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          seen = {}
+          for e in report["edges"]:
+              if e["basis"] != "EXPLICIT" or e["materiality"] != "POTENTIALLY_MATERIAL":
+                  continue
+              target = e["target"]
+              if target["resolution"] not in {"TARGET_NOT_IN_REGISTRY", "TARGET_NOT_ARCHIVED"}:
+                  continue
+              key = (e["targetKey"], target["sourceId"], e["relationship"], e["confidence"])
+              seen[key] = {"targetKey": e["targetKey"], "target": {"sourceId": target["sourceId"], "resolution": target["resolution"]},
+                           "relationship": e["relationship"], "confidence": e["confidence"], "basis": e["basis"],
+                           "materiality": e["materiality"]}
+          pathlib.Path(sys.argv[2]).write_text(json.dumps({"schemaVersion":report["schemaVersion"],
+              "registrySha256":report["registrySha256"], "edges":list(seen.values())}, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: legal-acquisition-dependency-hints
+          path: ${{ runner.temp }}/dependency-hints.json
+          retention-days: 14
       - name: Save reusable scans
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
