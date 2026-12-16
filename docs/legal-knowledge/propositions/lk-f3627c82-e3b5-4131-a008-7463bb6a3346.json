@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f3627c82-e3b5-4131-a008-7463bb6a3346",
   "kind": "exception",
   "title": "No prior consent is needed for e-mail advertising to own customers whose contact details were obtained directly at a sale, for similar own products or services, with a free and easy objection offered at collection, nor to impersonal addresses of legal persons (royal decree of 4 April 2003, art. 1)",
@@ -169,7 +169,8 @@
     "The report to the King explains the decree but is not its operative text; the readings taken from it (staff addresses, SMS, burden of proof, products meant for legal persons) are explanatory. What counts as a “similar” product or service is left to case law by the report itself.",
     "Each advertising e-mail must still carry the information on the right to object and an electronic means to exercise it (Code of Economic Law art. XII.13, separate proposition). The overlap with the GDPR and the Data Protection Authority’s guidance was not researched.",
     "For Flie: a customer-mailing feature, if ever built, would need to record for each address how it was obtained (directly at a sale or otherwise), whether an objection was offered at collection, and any later objection; whether a message is advertising is the company’s decision. This is an interpretation.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus): two blind Opus initial reviews (run-lr5-opus-w7-01ed-a and -b, package lp-01ed28393ed2074e575c474c) found this record compound; it bundled the two alternative exceptions of art. 1 of the royal decree of 4 April 2003 (1° own customers, three cumulative conditions; 2° impersonal addresses of legal persons), with readings of the report to the King held as conditions. Split into lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0, lk-5a83f675-4851-4c11-aed6-c6a4abcb4245, one rule each. This record is kept unchanged as history and should no longer be relied on."
   ],
   "secondOpinions": [
     {
@@ -179,5 +180,13 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; two blind Opus initial reviews (run-lr5-opus-w7-01ed-a and -b, package lp-01ed28393ed2074e575c474c) found it bundled the two alternative exceptions of art. 1 of the royal decree of 4 April 2003 (1° own customers, three cumulative conditions; 2° impersonal addresses of legal persons), with readings of the report to the King held as conditions. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0",
+      "lk-5a83f675-4851-4c11-aed6-c6a4abcb4245"
+    ]
+  }
 }

@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dc417d32e8ba20dda8fbe83b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-dc41-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:04Z",
+  "completedAt": "2026-12-16T01:11:40Z",
+  "assigned": [
+    "lk-0071098e-ff0b-40b7-a598-2c57e0caad04",
+    "lk-28e6b2d8-8bfd-44c8-81a0-02700936c515",
+    "lk-2ced9cc1-d2ab-4ca5-933e-0d3cfa70bd51",
+    "lk-52fb547c-0681-407b-aaca-1b4ffa3923fc",
+    "lk-b89bbc6c-ed5b-4564-976b-0617e89cd4e1",
+    "lk-cd2994b9-8dbe-4359-aca5-7a7cd78b7a58",
+    "lk-d48cb7f4-44df-4ead-af1f-4f5d3162810d",
+    "lk-e151a26d-fa5d-40b4-ba11-b8dc04def22e",
+    "lk-e20323f8-2496-4353-b62f-5a0ef3e6d2b2",
+    "lk-f4231580-20b5-4193-9461-b37fdce3c23d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0071098e-ff0b-40b7-a598-2c57e0caad04",
+      "inputSha256": "e29148fad2dda2746f12e09dbd2f9f3e33a3c0244c9230ef1630c04ea8e2676e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles at least three independently amendable rules with different actors: (a) the authorities keeping the art. 2 registers must communicate the art. 3 data ex officio and answer for their conformity (art. 4, first and second paragraphs); (b) the probative value of Register data until proof to the contrary and their lawful use instead of the register data (art. 4, third paragraph, first two sentences); (c) anyone who finds a difference must report it without delay, with the procedure of the royal decree of 19 March 2008, arts. 1-2. The actor field merges the authorities and 'anyone', so neither obligation is self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e8", "e9"],
+          "proposedCorrection": "Split into (a) the authorities' communication duty, (b) the probative-value rule (not an obligation) and (c) the reporting duty of anyone who finds a difference, with the RD 19 March 2008 procedure; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 6, par. 1 (authorised users may not ask the person or the municipality again for the data) is a separate rule of a different article and actor, not a condition of the art. 4 duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove the art. 6 item from conditions or move it to its own record/limitation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dda0818effcc4db74f98263e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a84f88bcc03e22ab6639b672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcbe3bad8953a363be502f44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436e79c4c146aa770bf01d32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a81cb54316900c8187af69f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82254d01597b7b72bd945013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b418985b614d315a77a3d2ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9965afbc5bc81ae4a0191206",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-311fa63c2dedb5a1fe8b40eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9420b08131a228d298694a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5c4e860638123c6b1bc0a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d9a6bd19e124acabbcce64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe1b6637c0bad16238cf7d77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59dc817dee6012c6b148b7ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d669113b0f44ea34674328a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3617d2d04a435745a48c85f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e29148fad2dda2746f12e09dbd2f9f3e33a3c0244c9230ef1630c04ea8e2676e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Art. 4 binds the register-keeping authorities and 'anyone' who finds a difference; whether a private employer without Register access can find such a difference is not answered by the texts.",
+        "blind": true
+      },
+      "notes": "Wording, dates (18 May 2007; RD in force 25 April 2008) and the Report to the King label verified against the archived texts; the content is correct but compound."
+    },
+    {
+      "propositionId": "lk-28e6b2d8-8bfd-44c8-81a0-02700936c515",
+      "inputSha256": "aea7f1d53d1e16c61deb870cc45b6ba382f9aec1981261dfe2de0f71a9d7243a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5ter also requires the institution to keep a reference directory of consenting persons (par. 2, 6°), to give its contact details and purposes to the Register before any communication for publication of the list (par. 4), and excludes purposes consisting of passing on updated personal data (par. 2, 2°, last sentence). 'Death' under art. 3, 6° also covers the transcription date of a declaration of absence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add par. 2, 6°, par. 4 and the excluded purpose as conditions; mention the absence-declaration element of art. 3, 6°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41a4b9d26c084b5e4c38f865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd629cbe6957777c57645f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-436e79c4c146aa770bf01d32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aea7f1d53d1e16c61deb870cc45b6ba382f9aec1981261dfe2de0f71a9d7243a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is a private institution under Belgian law and could use the consent mechanism for customers with ongoing contracts; personnel administration is not a listed purpose.",
+        "blind": true
+      },
+      "notes": "One consent mechanism with its conditions; non-split justified. Art. 3, 1°, 5°, 6° checked (names, main residence, death)."
+    },
+    {
+      "propositionId": "lk-2ced9cc1-d2ab-4ca5-933e-0d3cfa70bd51",
+      "inputSha256": "52dbb4f4bae411fcd0f7dc7ebd78b8370fcedc3b5a6ab24915d0fc9bb0960410",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and the Flie limitation state that access to or communication of Register data requires a ministerial authorisation given 'only' to the art. 5 recipients, and that a private construction company would need a general-interest task or a subcontracting role to receive Register data. Art. 5ter ('Onverminderd artikel 5') lets an adult authorise the Register to communicate changes of name, main residence and death to any private or public institution under Belgian law with which they have a qualifying contract, without a ministerial authorisation. The 'only' statement and the Flie conclusion overgeneralise.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify the title ('apart from the consent mechanism of art. 5ter'), add art. 5ter as an exception or linked record (lk-28e6b2d8-8bfd-44c8-81a0-02700936c515), and correct the Flie limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exemptions list omits par. 6 (FPS Interior for electoral lists, limited to art. 3, 1°, 4° and 5° data) and does not mention par. 2 (authorisation for municipal population data not kept in the Register).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add par. 6 to the list of exempt bodies and mention par. 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-364baf1bda95b33a450cb9f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1359ec4093b414f79d061fc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c3e391756918b03afd73c80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a4b9d26c084b5e4c38f865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1ae896c7a5dd45c283148fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bea69a8507c0c88b56fc73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07adfb0cbc8ecdb541d2301d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "52dbb4f4bae411fcd0f7dc7ebd78b8370fcedc3b5a6ab24915d0fc9bb0960410",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5 governs whether a private construction company may access Register data; it is not listed as such and art. 5ter offers only a narrow consent route.",
+        "blind": true
+      },
+      "notes": "Text of art. 5 pars. 1-9 and art. 15 checked in the consolidated version (last amendment 13 April 2026)."
+    },
+    {
+      "propositionId": "lk-52fb547c-0681-407b-aaca-1b4ffa3923fc",
+      "inputSha256": "a8101b583f1829964954caf17e182f8fcf6db3723da26505acaa497f08aa5fdf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record combines three independent rules with different actors: art. 8, par. 2 (taking note of the number when reading an eID or receiving a certificate is not a use needing authorisation; this applies to anyone, not only Belgian-law institutions), art. 8, par. 3 (authorisation-free use solely for identification and authentication in an IT application of a Belgian-law institution, with the conversion-file and no-other-use conditions and the foreign-undertaking rule) and art. 8, par. 5 (recognised eID services of level high or substantial and public user-and-access-management services). The action attributes par. 2 to the institution only, narrowing its scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Split into par. 2 (any reader), par. 3 (application providers, with the conversion file, the foreign-undertaking rule and the certificate-retention sentence) and par. 5 (eID service providers); keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Art. 8, par. 1, third paragraph (no authorisation is needed where the use is expressly provided for by or under a law, decree or ordinance) is the provision that governs Dimona or Checkinatwork-type uses mentioned in the Flie limitation; it is not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 8, par. 1, third paragraph in the limitation or link a record for it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82254d01597b7b72bd945013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ba614e5fb72acf6a03e0022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-454c1ec471d505503a300a2e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a8101b583f1829964954caf17e182f8fcf6db3723da26505acaa497f08aa5fdf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company offering an application to its workers is a private institution under Belgian law within par. 3 on the ordinary reading; OIDC through a foreign provider remains open as the record says.",
+        "blind": true
+      },
+      "notes": "Quotes verified; the conversion-file and foreign-undertaking statements are accurate."
+    },
+    {
+      "propositionId": "lk-b89bbc6c-ed5b-4564-976b-0617e89cd4e1",
+      "inputSha256": "b6639cdd174c697048dfd915bf28870f782a192a6bddebac4c2417fcaaf44f34",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 37(4) lets member-state law make designation mandatory, and the archived Belgian Act of 30 July 2018 (privacy-act-2018) does so in art. 21: a private body that processes personal data on behalf of a federal public authority, or to which a federal public authority transfers personal data, must designate a DPO where the processing may entail a high risk within art. 35 GDPR. The record says this Act was not read and concludes in its limitations that a construction company usually needs no DPO, which omits an archived Belgian mandatory case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the Belgian art. 21 case (privacy-act-2018) as a condition or linked record, cite its text, and qualify the Flie limitation: a DPO may be mandatory where the company receives personal data from, or processes them for, a federal public authority and the processing may be high risk.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The designation duty, the qualification and status of the DPO (art. 37(5)-(6)) and the duty to publish and communicate contact details (art. 37(7)) are separable obligations; acceptable as one record only if the title stays readable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Consider splitting art. 37(7) into its own record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b112bd0c3508f10ff6a1c59b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82530e8d6c8fcb5907aadfbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-268947697d54a693efea77ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3f3e2f2648859e54cbd8418",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f9101c82b45df617d8a0758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac36c0a53a98dbb5e05227cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6639cdd174c697048dfd915bf28870f782a192a6bddebac4c2417fcaaf44f34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller; whether a DPO is mandatory depends on its core activities and on Belgian art. 21.",
+        "blind": true
+      },
+      "notes": "Art. 37 and recital 97 quotes verified; recital labelled as interpretive."
+    },
+    {
+      "propositionId": "lk-cd2994b9-8dbe-4359-aca5-7a7cd78b7a58",
+      "inputSha256": "df0b0a34c48e33c00480c5243f73d1ec452049776cb5e17370ae04dd857a4e77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c73dd093f68d1a997372d53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99b57e5c732394fca20b3efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44294a4bd25253feb1360a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df0b0a34c48e33c00480c5243f73d1ec452049776cb5e17370ae04dd857a4e77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Workers of a Belgian construction company are data subjects who may complain to a supervisory authority under art. 77.",
+        "blind": true
+      },
+      "notes": "Art. 77(1)-(2) accurately stated; the right and the authority's duty to inform belong to one article and one procedure, non-split justified. Belgian DPA procedure not needed for the claim."
+    },
+    {
+      "propositionId": "lk-d48cb7f4-44df-4ead-af1f-4f5d3162810d",
+      "inputSha256": "948b0211eeb3a6619d621d6776de674cc8494ddfa1db3c72b93392e19e317e0f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a35241fbf868851479181db0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92227810ee17702c9d9d9c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974ddbe718a738e1aba65024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "948b0211eeb3a6619d621d6776de674cc8494ddfa1db3c72b93392e19e317e0f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company as controller must handle restriction requests from workers under art. 18.",
+        "blind": true
+      },
+      "notes": "Art. 18(1)-(3) accurately stated including the four alternative grounds and the stored-only rule; art. 19 notification of recipients is a separate rule."
+    },
+    {
+      "propositionId": "lk-e151a26d-fa5d-40b4-ba11-b8dc04def22e",
+      "inputSha256": "fd352bbb1b307f66b0fa216affbfcd39c86101a0c81e45aa9726ae3a9b27c862",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 15(2) (the right to be informed of the art. 46 safeguards where data are transferred to a third country or international organisation) is not stated, although it is in the cited passage and relevant to cloud-hosted deployments. The art. 12(5) refusal or fee for manifestly unfounded or excessive requests is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 15(2) to the action and mention art. 12(5) as a linked limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-11aab8da75cc8971a38d9694",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-194e1dc808954ffe655edc85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55e6a575bfaf0e16c4004815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5691c121954097f46f094f30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-685ea66d115c4026ccf20561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605adfcbd6f6729041ffc637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5348d796a151a33d4e8b3b57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ece6a8190f5e740abea91e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd352bbb1b307f66b0fa216affbfcd39c86101a0c81e45aa9726ae3a9b27c862",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company as controller must answer workers' access requests under art. 15.",
+        "blind": true
+      },
+      "notes": "Art. 15(1), (3), (4), art. 12(3) and recital 63 (labelled as recital) verified."
+    },
+    {
+      "propositionId": "lk-e20323f8-2496-4353-b62f-5a0ef3e6d2b2",
+      "inputSha256": "475fc3bf2b334ade0fc82802f8eaff64d276ee3c09870cc4979741123334d2af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 21(1) (objection with balancing), art. 21(2)-(3) (absolute objection to direct marketing) and art. 21(4) (information duty) have different triggers and consequences; the content is accurate, but the direct-marketing rule could be split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Consider separate records for the art. 21(1) objection and the direct-marketing objection."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-831e9a3e36574444e45b880f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19d3ae34a2d7168472543f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd474f9119dc66b1b8cff90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "475fc3bf2b334ade0fc82802f8eaff64d276ee3c09870cc4979741123334d2af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer relying on art. 6(1)(f) for worker data must handle objections under art. 21(1).",
+        "blind": true
+      },
+      "notes": "Art. 21(1)-(4) verified; the Flie limitation correctly notes that contract or legal-obligation processing is outside art. 21(1)."
+    },
+    {
+      "propositionId": "lk-f4231580-20b5-4193-9461-b37fdce3c23d",
+      "inputSha256": "35a3a286c0099c16322d059e4336801f295bb56f94f5e11561c88dc67f769a7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The under-250 exemption of art. 30(5) is a provision that EU simplification proposals of 2025 aimed to amend (threshold and risk wording). No amending regulation is archived, so the archived original text is the default, but the record should state that the current wording of art. 30(5) was not verified against a consolidated version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add a limitation that the currency of art. 30(5) is unknown pending a check of any amending regulation, without changing the stated rule."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action applies the controller's art. 30(1) content list to processors as well; art. 30(2) prescribes a different, shorter content for the processor's record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State the processor's record content under art. 30(2) separately or restrict the action to controllers."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac1e0bd09f2cf3701e730d06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d97c35d47d756abe699d14d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5a1c59951a9b775775f0720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae2aeb2f8358322e056d7f10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726004c15952506b5af61495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb157d4d9150692b2139784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0b074f7a3a3e81739f7cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EU regulation amending GDPR art. 30(5) (2025 simplification proposals): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "35a3a286c0099c16322d059e4336801f295bb56f94f5e11561c88dc67f769a7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with regular payroll and time processing is a controller to which art. 30 applies unless the exemption is met.",
+        "blind": true
+      },
+      "notes": "Art. 30(1)-(5) and recital 13 verified against the archived text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

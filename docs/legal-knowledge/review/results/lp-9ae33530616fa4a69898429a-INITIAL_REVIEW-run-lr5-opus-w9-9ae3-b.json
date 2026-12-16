@@ -1,0 +1,606 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9ae33530616fa4a69898429a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-9ae3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:14:12Z",
+  "completedAt": "2026-12-16T02:16:49Z",
+  "assigned": [
+    "lk-039e11d8-561d-4d4a-9bce-75c298cb312f",
+    "lk-0a62b2bf-2bf0-46eb-ac97-31151188cd76",
+    "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+    "lk-16c4a987-5270-4fab-9b7c-ac2ec14e8f88",
+    "lk-34df206e-03fe-46a5-a774-3825e0055d61",
+    "lk-495c081d-b365-446a-a6dc-56202c62b98a",
+    "lk-84bb6072-3bca-4d6e-ab85-2b163eb4f891",
+    "lk-8fb6b26b-d925-47ec-baad-2273ef287a16",
+    "lk-96d2302b-1924-4272-ae8c-9ff5e1b12873",
+    "lk-e57aa5bf-b911-4d10-96ae-aa91f5fc2c22"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-039e11d8-561d-4d4a-9bce-75c298cb312f",
+      "inputSha256": "f16d6583cda7a34a90f928c2096a9935d40ad12268634809e87f844d7e149f5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9d10be99b53e41ff53a7152e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1df6a0a04fa197d28726208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-184c695eafc28881d9907384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f16d6583cda7a34a90f928c2096a9935d40ad12268634809e87f844d7e149f5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company executes works to which NBN/EN standards refer, so the general rule on voluntary compliance unless a law, regulation or contract imposes it applies.",
+        "blind": true
+      },
+      "notes": "Art. VIII.1 read in full with VIII.2 (public authorities may make a standard compulsory); claim matches the text. Single rule; exception correctly framed. Non-triggering scenario: no contract or regulation refers to the standard, so compliance remains voluntary."
+    },
+    {
+      "propositionId": "lk-0a62b2bf-2bf0-46eb-ac97-31151188cd76",
+      "inputSha256": "4cf3e9a40ef3a3e14a175ba62932d29fadc543830f345a1b080de106b907228e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action lists the grey-list items with 'including' but leaves out art. VI.91/5 4 (inappropriately excluding or limiting a party's legal remedies for non-performance), 5 (binding the parties without a reasonable notice period, without prejudice to Civil Code arts. 5.90-5.96) and the second limb of 6 (exemption, save force majeure, for non-performance of the essential obligations). The scope extension of art. VI.91/1 par. 3 (associations of co-owners with more than 25% professional lots) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List all eight items of art. VI.91/5 (or state that the list is incomplete and name 4, 5 and 6 second limb) and mention the co-ownership extension of art. VI.91/1 par. 3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6a9eae3ff6fcaf681a8230a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-681bf3454a2014e4680937cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 4 April 2019 amending the Code of Economic Law on abuse of economic dependence, unfair terms and unfair market practices between enterprises (transitional rule; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4cf3e9a40ef3a3e14a175ba62932d29fadc543830f345a1b080de106b907228e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Main contractors and subcontractors or suppliers are enterprises contracting with each other, outside the public-contract and financial-service exclusions of art. VI.91/1.",
+        "blind": true
+      },
+      "notes": "Art. VI.91/5 read with VI.91/1 (scope), VI.91/3, VI.91/6 and VI.91/7. Rebuttable presumption correctly stated; one rule (grey list). The transitional rule of the 2019 Act is not archived and is bounded in the limitations."
+    },
+    {
+      "propositionId": "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+      "inputSha256": "23455f7ad7f483ca180daffe6404b922c5aa35d022c2c1db2e3be73f80a548d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Note 5 (W 2026-07-22/06, in force 27 September 2026) also amended item 7 (payment and delivery arrangements, environmentally friendly delivery options) and inserted par. 1/1 (harmonised notice and label of Implementing Regulation (EU) 2025/1960); the limitation names only items 12 and 22 to 25.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Say that items 7, 12 and 22 to 25 and par. 1/1 changed with effect from 27 September 2026."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Par. 5 (consumer does not bear undisclosed extra charges or return costs) is a consequence of non-compliance, not an exception to the duty; the exclusions of art. VI.44/2 (contracts drawn up by a notary or bailiff, lawyers' legal assistance) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e13"],
+          "proposedCorrection": "Move par. 5 to a consequence or limitation, and add the art. VI.44/2 par. 1 and 2 exclusions of the chapter."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7075bb4c2744bd5b5d01845",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e31d9180c5f305c5825fb75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9794f1b7686cf48995297390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b486450fa2c0652d6ea10fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b5f32578c84bcbf56762c5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "23455f7ad7f483ca180daffe6404b922c5aa35d022c2c1db2e3be73f80a548d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company concluding a quotation or contract with a private customer at a distance falls within art. VI.45 (Book VI chapter 2 section 2 has no construction-contract exclusion).",
+        "blind": true
+      },
+      "notes": "Art. VI.45 read in full in the 27 September 2026 version with VI.44/2-VI.44/4 and VI.45/2. Single information duty; the listed items are its content, a justified non-split. Non-triggering scenario: contract concluded in the simultaneous physical presence of both parties."
+    },
+    {
+      "propositionId": "lk-16c4a987-5270-4fab-9b7c-ac2ec14e8f88",
+      "inputSha256": "a580b8fefd0900b56956fbaf33834dffda0ba9f82a5fc74ff7cb42e2bf37b198",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The fine is stated as EUR 26 to EUR 10,000 (or 4% of turnover) from art. XV.70 as if those were the amounts a court applies. Art. XV.69 applies Book I of the Criminal Code to Code offences, and from 1 September 2026 Criminal Code Book I art. 78 par. 1 governs special-law penalties not described as a level 1 to 8 penalty of the Criminal Code: a fine-only maximum above EUR 25 is read as a level-1 penalty with the minimum and maximum multiplied by 8 (EUR 208 to EUR 80,000) for facts from 1 September 2026, and increased by the surcharges (opdeciemen) of the Act of 5 March 1952 for earlier facts. The record neither applies nor bounds this, and says only that opdeciemen were 'not checked'. Whether art. 78 applies to the Code's own 'level 2' scale and how it treats the turnover ceiling and the EUR 2 million cap of art. XV.70 par. 2 is not established in the archived texts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "State the art. XV.70 amounts as the nominal amounts in the Code (adding 'in the last closed financial year' and the EUR 2 million maximum when turnover is unknown), then add that under Criminal Code Book I art. 78 (in force 1 September 2026) fine amounts in special laws are multiplied by 8 for facts from that date and by the opdeciemen for earlier facts; mark the application to the Code's level scale and to the turnover ceiling as unknown rather than computing a final amount."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e266a52a4b3d1b2bbf3ec61b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e56f34efb6f6a7d0712dd74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc1ca7e20f616f0e229e9bbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da731f6f2779a552d2467c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a580b8fefd0900b56956fbaf33834dffda0ba9f82a5fc74ff7cb42e2bf37b198",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies contracting with consumers at a distance or off premises, or using contract terms with other enterprises, fall within the penalised Book VI provisions.",
+        "blind": true
+      },
+      "notes": "Art. XV.83 read in full with XV.69, XV.70 and XV.82/1; offence list accurate; one sanction rule over a list of offences is a justified non-split. Criminal Code Book I (Act of 29 February 2024, art. 2, Book 1 art. 78; in force 1 September 2026) read in the archive."
+    },
+    {
+      "propositionId": "lk-34df206e-03fe-46a5-a774-3825e0055d61",
+      "inputSha256": "57c16e160d667e67e8025028d7d061fe8299956722d8dc13883ee2cdbcaa29a0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The level-3 fine is stated as EUR 26 to EUR 25,000 (or 6% of turnover) from art. XV.70 as if final. From 1 September 2026 Criminal Code Book I art. 78 par. 1 (applied through art. XV.69) reads a special-law fine-only maximum above EUR 25 as level 1 with the minimum and maximum multiplied by 8 (EUR 208 to EUR 200,000) for facts from that date, and increased by the 1952 opdeciemen for earlier facts. The record does not apply or bound this; whether art. 78 applies to the Code's own level scale and to the turnover-based ceiling is not established.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Present the XV.70 amounts as nominal, add 'last closed financial year' and the EUR 2 million cap of XV.70 par. 2, and add the Criminal Code Book I art. 78 reading (x8 from 1 September 2026; opdeciemen for earlier facts), marking its application to the Code's level scale and the turnover ceiling as unknown."
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. XV.84 penalises bad-faith breaches of Book VI and its implementing decrees, so a bad-faith breach of a provision listed in XV.83 is penalised at level 3; the record leaves the relation to XV.83 as an unverified reading although the text itself is general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that bad faith is the distinguishing condition and that the exclusions are limited to XV.85, XV.85/1, XV.86, XV.126 and VI.104."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da731f6f2779a552d2467c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aa71b45078ca770e08397ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d67c526ef7f6d5230d56ce18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "57c16e160d667e67e8025028d7d061fe8299956722d8dc13883ee2cdbcaa29a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company bound by Book VI (pricing, consumer contracts, B2B terms) is a possible offender under art. XV.84.",
+        "blind": true
+      },
+      "notes": "Art. XV.84 read with XV.69, XV.70, XV.85 and XV.85/1; exclusions and 2023 amendment correct. Criminal Code Book I art. 78 (in force 1 September 2026) read in the archive."
+    },
+    {
+      "propositionId": "lk-495c081d-b365-446a-a6dc-56202c62b98a",
+      "inputSha256": "1c98196dc57f0930666d408915e099b0c7c7ca62c4d2e3b704704e88004c4fa9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-048ca0d4969ab32f1fcc952e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0466a7265e2ca8d1f77e705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb8a661d11754190c25e82f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f586e6a94b2489e48c57bbc6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c98196dc57f0930666d408915e099b0c7c7ca62c4d2e3b704704e88004c4fa9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company concluding a distance contract with a consumer for services or goods falls within arts. VI.47-VI.48; art. VI.53 contains no construction-contract exclusion (that exclusion exists only for off-premises contracts in art. VI.73 14).",
+        "blind": true
+      },
+      "notes": "Arts. VI.47, VI.48, VI.49 and VI.53 read. 14-day period, start points and 12-month extension correct; VI.48 is a dependent timing rule (justified non-split). Utility contracts (VI.47 par. 2 3) not mentioned, immaterial. Non-triggering scenario: service fully performed with the consumer's express prior consent and acknowledgement (VI.53 1)."
+    },
+    {
+      "propositionId": "lk-84bb6072-3bca-4d6e-ab85-2b163eb4f891",
+      "inputSha256": "918771da14db367fb46e400ff23753574aeeb239ab30d27faf50bea6ea901eea",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines three limitation rules with distinct triggers: actions from carriage of goods (six months domestic, one year international, with their own start points), actions from carriage of persons (two years, independently amended by the Act of 5 November 2023, in force 21 December 2023) and recourse actions (one month from the summons, on pain of forfeiture). The passenger rule is independently amendable and has no bearing on goods claims; under the LR5 atomicity probe it needs its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) goods carriage limitation with start points and exclusions (sick transport, criminal offence), with the recourse-action period either kept as a linked sub-rule or as its own record, and (b) passenger carriage limitation of two years from the event (since 21 December 2023), excluding actions from a criminal offence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0835eda27c306e9750c28c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91942ed99eb83887d2f38389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2db3473d45141bba673a6c93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "918771da14db367fb46e400ff23753574aeeb239ab30d27faf50bea6ea901eea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that has materials or equipment carried under a domestic carriage contract could bring a goods-carriage claim subject to art. X.49.",
+        "blind": true
+      },
+      "notes": "Art. X.49 read in full with X.41, X.48 and X.50; the Title 4 of Book X has no separate scope article. Quotes and periods are correct; the defect is granularity only. CMR and road-haulage-act relationships correctly bounded as unverified."
+    },
+    {
+      "propositionId": "lk-8fb6b26b-d925-47ec-baad-2273ef287a16",
+      "inputSha256": "f0945a48080d42a005ce4a67903a7bf77ab2ab04bee499b494a11d1def1c176f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. XVI.2 contains two rules: an information duty (give the complaints service's telephone and fax number and e-mail address, in addition to the art. III.74 data) and a naming prohibition (the service's name may not refer to ombuds, mediation, conciliation, arbitration, qualified entity or out-of-court dispute resolution). The record files the prohibition as a 'condition' of the information duty, which inverts the logic: the duty does not depend on the name, and the prohibition applies to any complaints service whether or not the contact details are given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Split into (a) the information duty, conditional on a complaints service existing, and (b) a prohibition on naming the complaints service with the listed terms; remove the prohibition from conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0866e8bde94bee302c133a4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01c144b663840dae0fe59ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac090bb612c628e4e235156",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0945a48080d42a005ce4a67903a7bf77ab2ab04bee499b494a11d1def1c176f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with a complaints service for its private customers is within art. XVI.2.",
+        "blind": true
+      },
+      "notes": "Art. XVI.2 read with XVI.1 and XVI.3; quotes and amendment dates correct."
+    },
+    {
+      "propositionId": "lk-96d2302b-1924-4272-ae8c-9ff5e1b12873",
+      "inputSha256": "5a4f64e23b82fcc86d9bcd9cfcd2c4817354d33446590f28f2fc4798d7c594d3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record merges the general open norm of art. VI.91/3 (a term creating a manifest imbalance is unfair, assessed on all circumstances under par. 2) with the per-se blacklist of art. VI.91/4. They have different triggers and different consequences: only art. VI.91/4 (and decrees completing it) is criminally penalised at level 2 by art. XV.83 12/1, while a VI.91/3 term is only void under art. VI.91/6. The nullity rule is also filed as a 'condition', which it is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "Split into (a) art. VI.91/3 general unfairness test with the par. 2 assessment criteria and the main-subject/price exclusion, and (b) art. VI.91/4 blacklist; state art. VI.91/6 nullity and severability as the consequence in both, not as a condition; keep the art. VI.91/1 scope exclusions and add the par. 3 extension to associations of co-owners."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a9eae3ff6fcaf681a8230a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-681bf3454a2014e4680937cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 4 April 2019 amending the Code of Economic Law on abuse of economic dependence, unfair terms and unfair market practices between enterprises (transitional rule; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5a4f64e23b82fcc86d9bcd9cfcd2c4817354d33446590f28f2fc4798d7c594d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A main contractor and its subcontractors or suppliers are enterprises contracting with each other, outside the public-contract exclusion of art. VI.91/1 par. 2.",
+        "blind": true
+      },
+      "notes": "Arts. VI.91/1-VI.91/7 read; quotes, exclusions and 1 December 2020 commencement correct."
+    },
+    {
+      "propositionId": "lk-e57aa5bf-b911-4d10-96ae-aa91f5fc2c22",
+      "inputSha256": "b27be7c11a6ac0c50d1b927e1f4bff7bd894228b7c10f3819f93bcc38847d8b7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record bundles at least six independently amendable rules with different actors: euro-only acceptance with the securities derogation (art. 1), the Minister's power to set consignment data and release documents (arts. 2 first par. and 3), the filer's duty to give national register/KBO numbers (art. 2 second par.), the interest rate and its monthly calculation (arts. 4, 4/1), the repeal of the 1935 ministerial decree and entry into force (art. 6 and header), and the compulsory electronic application of the Act of 11 July 2018 art. 6. Arts. 4 and 4/1 were amended separately in 2023 and 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8", "e9", "e12", "e15", "e19"],
+          "proposedCorrection": "Split into separate records at least for: art. 1 (euro only, securities derogation, valueless securities struck off); art. 2 second par. (identification numbers by the filer); arts. 4-4/2 (interest); and link the existing Act art. 6 record instead of restating it. Ministerial powers and the repeal can be limitations or context."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The title and quantity say consignments earn interest equal to the one-year OLO yield, but since 1 March 2026 art. 4 second par. sets 0% for consignments of dormant assets (Act of 24 July 2008, chapter V) and assets of vanished holders or of deceased holders whose heirs vanished, and art. 4/1 now applies only to the first paragraph. These are listed only as 'not claimed' in the limitations, so the stated rule is overbroad; Act of 11 July 2018 art. 20 cases without interest are likewise only bounded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "In the interest record, add the art. 4 second par. 0% exception (from 1 March 2026) as an exception and the art. 20 Act cases as an explicit exception or bounded limitation, and state that the 0%-2.50% floor and cap apply to the first-paragraph rate."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa9e0b3ea3f0898df2b6c815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb40b1a7d871f741e636fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd67ca4c9a72d6ff4e30691c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49c18066566be682ed57f20d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a8638af7cf1bd43fe11dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2cf2dc336c958f84a96386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46464f0d5f9b41e30bbbe4af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ea84f22d0cb5477dac872a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4166b83ce4600911a58fec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0c2d947c3946666ff26deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0be1452dfaa329f9d3d0c29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20522f99cb9a08f432a5e6e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6faf3e7b18a755a08e4163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59f397fe2d28eb307d5f80a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07dac3f1964645482a9d41d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82a372d51fa58778b9163b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af677fd2f0d4e39082b1f885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93a43e4e645f3ac39608c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2e0daa43fa2535efeb9725",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree setting the data and documents for consignment and release under arts. 2 and 3 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b27be7c11a6ac0c50d1b927e1f4bff7bd894228b7c10f3819f93bcc38847d8b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company lodging or releasing a Breyne or public-procurement security with the Deposit and Consignment Office is a depositor or filer under the decree.",
+        "blind": true
+      },
+      "notes": "Royal decree of 4 May 2020 read in full (arts. 1-7, header, amendment list) with Act of 11 July 2018 arts. 5-7; quotes correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

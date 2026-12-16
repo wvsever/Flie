@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d38bce91-69d6-4306-aa01-b363c676f841",
+  "kind": "obligation",
+  "title": "Employer: where two or more pieces of equipment for lifting non-guided loads are installed or assembled at a workplace so that their working areas overlap, appropriate measures are taken to prevent collisions between the loads and/or parts of the equipment (Codex art. IV.4-11)",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+    "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-4050d668394067574cf5365e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever treft de nodige maatregelen opdat de arbeidsmiddelen voor het hijsen of heffen van lasten worden gebruikt in overeenstemming met de bepalingen van de hoofdstukken II tot V van deze titel."
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-57e16c0d26bb090dc4cc95a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "twee of meer arbeidsmiddelen die dienen voor het hijsen of heffen van niet-geleide lasten"
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-57e16c0d26bb090dc4cc95a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dat hun werkgebieden elkaar overlappen"
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-57e16c0d26bb090dc4cc95a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moeten passende maatregelen worden genomen om botsingen tussen de lasten en/of delen van de arbeidsmiddelen zelf te voorkomen."
+    }
+  ],
+  "actor": {
+    "text": "The employer using work equipment for lifting non-guided loads (art. IV.4-5; art. IV.4-11 is in chapter III of Book IV title 4).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Take appropriate measures to prevent collisions between the loads and/or parts of the lifting equipment itself.",
+    "evidenceIds": ["e4"]
+  },
+  "conditions": [
+    {
+      "text": "Two or more pieces of equipment for lifting non-guided loads are installed or assembled at a workplace so that their working areas overlap.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 15 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
+    "Split in LR5 from lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243. Actor context: art. IV.4-5 (p-4050d668394067574cf5365e). Passage: p-57e16c0d26bb090dc4cc95a4 (art. IV.4-11).",
+    "Art. IV.4-15 (planning, supervision and a coordination procedure for joint lifts) is recorded in lk-8ef26ffb-1707-402c-9b53-645bafea1c78 and lk-4976c492-cd82-403a-8a17-4f2174e56294. The ARAB inspection rules for lifting equipment were not read.",
+    "Not triggered: a single crane on a site, or several cranes whose working areas do not overlap.",
+    "For Flie: a lifting plan or signaller field on a work order is a possible optional office feature; Flie must not certify that lifting work is safe.",
+    "LR5 improvement 2026-12-15 (run-lr5-opus-w5-6966-imp): split from the compound record lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243, which two blind Opus initial reviews (run-lr5-opus-w5-6966-a and -b, package lp-69667dde4af361e4767cb279) found bundled five articles with separate triggers (ATOMICITY, MAJOR). Actor context art. IV.4-5 added; quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-cfa06dcd-d3c4-47b3-90fb-3cb8a4a81243",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: collision measures for overlapping lifting equipment (art. IV.4-11)."
+    }
+  ],
+  "review": null
+}

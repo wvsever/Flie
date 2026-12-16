@@ -155,6 +155,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Zij is van toepassing met ingang van 25 mei 2018."
+    },
+    {
+      "id": "e16",
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+      "passageId": "p-b152b696e2d6fae2ea671dd5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De toezichthoudende autoriteit kan ook een lijst opstellen en openbaar maken van het soort verwerking waarvoor geen gegevensbeschermingseffectbeoordeling is vereist."
+    },
+    {
+      "id": "e17",
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+      "passageId": "p-4e36b8bc3e1c39037e415844",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt de naleving van de in artikel 40 bedoelde goedgekeurde gedragscodes naar behoren in aanmerking genomen"
+    },
+    {
+      "id": "e18",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-1f50bbe367431b63d431b4c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In uitvoering van artikel 35.10 van de Verordening wordt een specifieke gegevensbeschermingseffectbeoordeling verricht"
+    },
+    {
+      "id": "e19",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-1f50bbe367431b63d431b4c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ook al werd reeds een algemene gegevensbeschermingseffectbeoordeling uitgevoerd in het kader van de vaststelling van de wettelijke grondslag"
+    },
+    {
+      "id": "e20",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-39306ae0ba3ea3be3017ab07",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afdeling 2. - Publieke sector"
+    },
+    {
+      "id": "e21",
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+      "passageId": "p-63d30d204adad61af351dabe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de politiediensten"
     }
   ],
   "actor": {
@@ -162,7 +222,7 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Carries out, before the processing, a data protection impact assessment containing at least a systematic description of the processing and purposes, an assessment of necessity and proportionality, an assessment of the risks to data subjects and the measures envisaged to address them; seeks the DPO's advice where one is designated and, where appropriate, the views of data subjects or their representatives; and reviews compliance at least when the risk changes.",
+    "text": "Carries out, before the processing, a data protection impact assessment containing at least a systematic description of the processing and purposes, an assessment of necessity and proportionality, an assessment of the risks to data subjects and the measures envisaged to address them; seeks the DPO's advice where one is designated and, where appropriate, the views of data subjects or their representatives; and, where necessary, reviews whether the processing is performed in accordance with the assessment, at least when the risk represented by the processing changes.",
     "evidenceIds": ["e1", "e6", "e7", "e8", "e9", "e10", "e11", "e12"]
   },
   "conditions": [
@@ -173,12 +233,20 @@
     {
       "text": "One assessment may address a set of similar processing operations with similar high risks.",
       "evidenceIds": ["e14"]
+    },
+    {
+      "text": "The supervisory authority may also establish and publish a list of the kinds of processing for which no impact assessment is required (art. 35(5)); compliance with approved codes of conduct under art. 40 is duly taken into account in assessing the impact (art. 35(8)).",
+      "evidenceIds": ["e16", "e17"]
     }
   ],
   "exceptions": [
     {
-      "text": "Paragraphs 1 to 7 do not apply where the processing has a legal basis under art. 6(1)(c) or (e) that regulates it and a DPIA was already done when adopting that basis, unless member states decide otherwise.",
+      "text": "Paragraphs 1 to 7 do not apply where the processing has a legal basis under art. 6(1)(c) or (e) in Union or member-state law that regulates the specific processing and a DPIA was already carried out as part of a general impact assessment when adopting that basis, unless member states deem a prior assessment necessary (art. 35(10)).",
       "evidenceIds": ["e13"]
+    },
+    {
+      "text": "Belgium used that option: art. 23 of the Act of 30 July 2018 provides, in execution of art. 35(10), that a specific impact assessment is carried out before the processing activity even if a general one was already carried out when the legal basis was adopted. Art. 23 sits in Title 1, Chapter IV, Section 2 'Publieke sector' (arts. 19 to 23; art. 19 declares the section applicable to the police services considered as an authority); whether it reaches a private controller such as a construction company was not verified. A Belgian controller should therefore not rely on the art. 35(10) exemption without checking art. 23.",
+      "evidenceIds": ["e18", "e19", "e20", "e21"]
     }
   ],
   "timing": [
@@ -191,8 +259,9 @@
   "limitations": [
     "Research packages rq-09e73926aa09ac91a5950dc3ead80889 (art. 35(7)(c)-(11); art. 35(1)-(7)(b) from passage p-b152b696e2d6fae2ea671dd5 read as context) and rq-65dd6c57e7b73ce36ef9f93f004246c1 (recitals 89 to 91 read, not quoted).",
     "Source: Regulation (EU) 2016/679 (gdpr-2016-679), Dutch text as published in OJ L 119 of 4 May 2016, applicable from 25 May 2018. The passages have no version ID and the registry records no effective dates; corrigenda and any later amendment were not checked. Recitals are cited as interpretive aids only; they are not binding.",
-    "The Belgian law of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (archived as privacy-act-2018) and any Belgian employment-specific rules, such as collective agreements on camera surveillance or monitoring, were not read for this proposition.",
+    "The Belgian law of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (archived as privacy-act-2018, Justel consolidated text updated to 2 April 2026; in force 5 September 2018 per the Justel annotation) was read for art. 23 and the structure of Title 1, Chapter IV only; its other provisions and any Belgian employment-specific rules, such as collective agreements on camera surveillance or monitoring, were not read for this proposition.",
     "The Belgian supervisory authority's list of processing requiring a DPIA is covered by the dpa-dpia-list-2019 propositions; whether a given Flie installation needs a DPIA depends on the features the company enables and was not assessed.",
+    "LR5 improvement 2026-12-16 (Opus): after two blind Opus initial reviews (run-lr5-opus-w7-c961-a and -b), the art. 35(10) exception now states that Belgium used the member-state option in art. 23 of the archived Act of 30 July 2018 (specific DPIA before the processing even after a general one); verified against the archived text that art. 23 sits in Section 2 'Publieke sector' (not Section 1 'Algemene bepaling', as one review said), so its reach to private controllers is left unverified. Art. 35(5) and (8) were added as conditions and the art. 35(11) review is now stated as 'where necessary, at least when the risk changes'.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -203,14 +272,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "98b0b619b668a542c7495e9b5e506d45ee4095c0c4a69ae89ba9b16aef051f05",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 35(1)-(11) read in the saved Dutch text of Regulation (EU) 2016/679; the trigger, the minimum content, the listed cases and the paragraph 10 exception match. It applies to a company deciding whether a Flie feature it enables needs an impact assessment."
-  }
+  "review": null
 }

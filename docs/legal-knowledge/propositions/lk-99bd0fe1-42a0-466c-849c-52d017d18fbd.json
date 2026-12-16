@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
   "kind": "obligation",
   "title": "Mijn VerbouwPremie heat pump certificate for a residential building MVP-03-260501 (official form, not law), read with the ministerial decree of 25 February 2026, art. 2, 1° (from 1 March 2026): the heat pump must be validated by a person holding the certificate of competence of Energiebesluit art. 8.5.1, § 1, 6° (or 7° for geothermal), whose RESCERT number is given; the form asks the refrigerant, replacement of electric heating, gas-grid connectability, sole central heating (always so for an air-water heat pump) and fossil-free status; an air-air heat pump may actively cool only if it is the sole central heating and the building is fully fossil-free, otherwise under the decree cooling must be irreversibly disabled, shown only by a unit without the 'reversible' option or not reversible as standard (software or temporary limits do not count), whereas the form also offers 'an option bought and installed' (form wording, guidance only); the contractor declares on-site control by a certified installer and a 110% package label for hybrids; the form's declaration that the efficiency requirement is COP divided by 2.5 for every heat pump differs from the decree's annex 1, which requires product labels up to 70 kW (geothermal A++, air-water A+) or 12 kW (air-air A+), 150% and 123% above 70 kW under Regulation (EU) No 813/2013, 160% under Regulation (EU) No 206/2012 for air-air without a combination label, and COP/2.5 only for air-air above 12 kW (137%)",
@@ -597,7 +597,8 @@
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
     "LR5 improvement 2026-12-11: the sole-central-heating condition for air-water heat pumps and the alternative for air-air heat pumps that are not the sole central heating (cooling unavailable by default or permanently disabled) added with their form and category-page quotes; the COP/2.5 condition reworded as the form's calculation method rather than a minimum value.",
     "LR5 improvement 2026-12-11: the binding ministerial decree of 25 February 2026, art. 2, 1°, a)-d), f)-h) and i), 9)-11) and 14), added as LEGISLATION evidence with Energiebesluit art. 8.5.1, § 1, 6°; the air-air cooling condition now states the decree's narrower proof of irreversible disabling (no 'reversible' product option or not reversible as standard; software or temporary limits do not count) as the default, and the form's 'option bought and installed' route as form wording only (D-047877e9); the hybrid definition, the 55°C limit and the gas-grid question added; the decree conditions are linked to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 rather than repeated.",
-    "LR5 improvement 2026-12-11 (efficiency): per two LR5 final reviews, the efficiency condition now states the binding ministerial decree of 25 February 2026, art. 2, 1°, e) and i), 8), and annex 1 as the default (product labels up to 70 kW or 12 kW; 150% and 123% above 70 kW under Regulation (EU) No 813/2013; 137% with Ns = COP/2.5 only for air-air above 12 kW; 160% under Regulation (EU) No 206/2012 for air-air without a combination label; 110% package label for hybrids), quoted as LEGISLATION evidence; the form's general COP/2.5 declaration is kept as form wording that differs from the decree (D-047877e9); title, quantities, the category-page condition and limitation 4 corrected accordingly. Regulations 813/2013, 206/2012 and 2016/2281 and EN 14511 are not archived or read."
+    "LR5 improvement 2026-12-11 (efficiency): per two LR5 final reviews, the efficiency condition now states the binding ministerial decree of 25 February 2026, art. 2, 1°, e) and i), 8), and annex 1 as the default (product labels up to 70 kW or 12 kW; 150% and 123% above 70 kW under Regulation (EU) No 813/2013; 137% with Ns = COP/2.5 only for air-air above 12 kW; 160% under Regulation (EU) No 206/2012 for air-air without a combination label; 110% package label for hybrids), quoted as LEGISLATION evidence; the form's general COP/2.5 declaration is kept as form wording that differs from the decree (D-047877e9); title, quantities, the category-page condition and limitation 4 corrected accordingly. Regulations 813/2013, 206/2012 and 2016/2281 and EN 14511 are not archived or read.",
+    "LR5 improvement 2026-12-15: split into lk-5d754906-0da6-49f9-aeff-02812bbf8afc (the form's own questions and declarations and the validator certificate requirement), lk-6f2f05d8-a0e9-4d11-9334-10a67374926d (the binding air-air active-cooling rule and the form's divergent route) and lk-2012e33e-179e-4109-979d-ad65cd9fa16c (the binding annex 1 efficiency minima and the form's general COP/2.5 declaration), after an LR5 initial review found that the one-form justification no longer held once binding, independently amendable decree conditions with different subjects were stated here; this record keeps its text, evidence and history."
   ],
   "secondOpinions": [
     {
@@ -607,5 +608,14 @@
       "report": "docs/legal-knowledge/research-results/p1-124-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record bundling the form declarations with independently amendable binding conditions of the ministerial decree of 25 February 2026 (validator certificate, air-air cooling rule, annex 1 efficiency minima); LR5 initial review. Original meaning kept unchanged.",
+    "successorIds": [
+      "lk-5d754906-0da6-49f9-aeff-02812bbf8afc",
+      "lk-6f2f05d8-a0e9-4d11-9334-10a67374926d",
+      "lk-2012e33e-179e-4109-979d-ad65cd9fa16c"
+    ]
+  }
 }

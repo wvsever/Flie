@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0825683e-1d02-4eb3-a2b6-fff9a9ebe0b0",
   "kind": "threshold",
   "title": "Recognition threshold and classes (royal decree of 26 September 1991, arts. 2 and 3): recognition is required above EUR 75,000 excluding VAT for works classified in categories and EUR 50,000 for subcategories; recognised contractors are classed in eight classes per category or subcategory, with maximum contract amounts excluding VAT of EUR 162,000 (class 1), 330,000 (2), 600,000 (3), 1,080,000 (4), 2,172,000 (5), 3,870,000 (6) and 6,396,000 (7); the required class is the one matching the bid amount to be approved, and a class allows works of lower classes; total simultaneous public and private works in Belgium and abroad are capped per class (EUR 819,000 for class 1 up to EUR 312,000,000 for class 8)",
@@ -186,6 +186,7 @@
     "Source: royal decree of 26 September 1991 laying down implementing measures of the Act of 20 March 1991 on the recognition of contractors of works, archived Justel consolidated Dutch text (text updated to 26 April 2024; in force 1 November 1991). The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid them. Amendments after 26 April 2024 and any regional rules were not verified.",
     "Intermediate class amounts (classes 2-6) are in the same passage: EUR 330,000, 600,000, 1,080,000, 2,172,000 and 3,870,000; simultaneous-work limits for classes 2-7: EUR 2,640,000, 4,800,000, 8,400,000, 17,400,000, 31,200,000 and 51,600,000. Quotes 'in categorie', 'in ondercategorie' and 'in Belgi' are cut at damaged characters.",
     "For Flie: recognition (erkenning) is a status of the company, not of a worker. At most Flie could store the company's recognition certificate (number, categories, classes, dates) as the administrator's own record and remind the office before a revision; Flie never decides whether a contract needs recognition.",
+    "LR5 improvement 2026-12-16: split into lk-143f7fe4-3b4a-428f-930f-9fa8f95b5152, lk-4b7be1c4-6676-4c85-9669-c579b9976192, lk-5161c42c-df55-4f2a-af16-0acd47443e5b after two blind Opus initial reviews (run-lr5-opus-w9-d69a-a and -b, package lp-d69a70e48d7c0e5971ebb463). This record keeps its text, evidence and history; read the successors for the current statement of each rule.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -196,14 +197,14 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "b6b08ca2ba396660c4358cc622345a31dbf8a03022dbb1534a038d4303cabcd5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 2 and 3 of the royal decree of 26 September 1991 were read in full, with all eight class amounts and the amendment note of the royal decree of 14 April 2024 (in force 1 June 2024); every amount in the proposition matches the text. It applies to a construction company that bids for public works above the thresholds; whether a contract needs recognition is for the contracting authority and the company, as the limitations say."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the threshold (royal decree art. 2), the classes and required class (art. 3 §§ 1, 2, 4, 5) and the cap on simultaneous works (art. 3 § 3), and overstating recognition as the only route above the threshold. Two blind Opus initial reviews (run-lr5-opus-w9-d69a-a and -b, package lp-d69a70e48d7c0e5971ebb463) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-143f7fe4-3b4a-428f-930f-9fa8f95b5152",
+      "lk-4b7be1c4-6676-4c85-9669-c579b9976192",
+      "lk-5161c42c-df55-4f2a-af16-0acd47443e5b"
+    ]
   }
 }

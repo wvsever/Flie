@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
   "kind": "obligation",
-  "title": "VLAREM II art. 6.12.7 and annex 6.12: the executor of the works makes procedures and instructions available to its own staff and third parties' staff for transporting, loading and unloading dusty materials and for demolition, crushing, sandblasting, polishing, grinding, drilling, milling and sawing; they contain at least the relevant elements of annex 6.12 (regular clearing of rubble, wetting, enclosing the dust source, extra care in dry or windy weather, rules for grabs, wheel loaders and trucks, dust hoods, extraction and water for tools)",
+  "title": "VLAREM II art. 6.12.7 and annex 6.12 (chapter 6.12: outdoor building, demolition and infrastructure works carried out by a contractor, art. 6.12.1): the executor of the works makes procedures and instructions available to its own staff and third parties' staff for transporting, loading and unloading dusty materials and for demolition, crushing, sandblasting, polishing, grinding, drilling, milling and sawing; they contain at least the relevant elements of annex 6.12, a list of elements to be considered (regular clearing of rubble, wetting, enclosing the dust source, extra care in dry or windy weather, rules for grabs, wheel loaders and trucks, dust hoods, extraction and water for tools)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -141,8 +141,8 @@
     }
   ],
   "actor": {
-    "text": "The executor of the works.",
-    "evidenceIds": ["e1"]
+    "text": "The executor of the works, for outdoor building, demolition and infrastructure works carried out by a contractor (art. 6.12.1); indoor works are outside chapter 6.12.",
+    "evidenceIds": ["e1", "e13"]
   },
   "action": {
     "text": "Make procedures and instructions available to its own staff and to third parties' staff for transporting, loading and unloading dusty materials and for demolition, crushing, sandblasting, polishing, grinding, drilling, milling and sawing.",
@@ -179,25 +179,17 @@
   ],
   "quantities": [
     {
-      "text": "Wheel loaders unload at most 1 metre above the storage heap.",
-      "evidenceIds": ["e5"]
+      "text": "Annex 6.12 element for the instructions, not a standalone numerical rule: wheel loaders unload as low as possible and at most 1 metre above the storage heap; it binds through art. 6.12.7 only as far as it is a relevant element for the works.",
+      "evidenceIds": ["e5", "e1", "e2"]
     }
   ],
   "limitations": [
     "Annex 6.12 elements are to be 'considered'; which are 'relevant' for a given site is the executor's judgement. The form (written, language, how they are made available) is not prescribed in these passages. The annex holds more detail than is quoted here (other rules for grabs and wheel loaders, grinding and milling, drilling, polishing, wetting during demolition).",
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-15: the title and actor now carry the chapter 6.12 scope of art. 6.12.1 (outdoor building, demolition and infrastructure works by a contractor; indoor works are a negative case) and the wheel-loader quantity is qualified as an annex element to be considered where relevant, as raised by the GPT-6.2 final review of 14 December. The exception in art. 6.12.3 for sites whose works last less than a day ('Dit artikel is niet van toepassing', passage p-319024e51a70d8bfa3b292e9) is limited to that article and is not applied to art. 6.12.7."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 6.12.7 with arts. 6.12.1 and 6.12.8 and the whole of annex 6.12 (three passages). The duty to make procedures and instructions available and the annex elements match; two quotes on grabs were added because the title named them without a quote. It applies to a construction company as the contractor carrying out outdoor works in Flanders. On the merge with the concurrent Opus review the chapter scope of art. 6.12.1 was added as a condition with its quote (e13), as Opus had done."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

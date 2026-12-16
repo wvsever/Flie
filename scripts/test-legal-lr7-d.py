@@ -56,6 +56,12 @@ class RoutingTests(unittest.TestCase):
         r["conflicts"] = ["scope"]
         self.assertEqual(mod.route(r, {}), "ASSESS_OR_RESOLVE_CONFLICT")
 
+    def test_restricted_legal_defect_routes(self):
+        r = row()
+        r["productRelevance"]["construction"] = "CONTEXTUAL"
+        r["structuredFindingLinks"] = [{"finding":{"resolution":"OPEN","severity":"MAJOR","code":"MODALITY"}}]
+        self.assertEqual(mod.route(r, {}), "CLAIM_MATERIAL_REMEDIATION_RESTRICTED")
+
     def test_future_restricted(self):
         r = row()
         r["productRelevance"] = {"construction":"IRRELEVANT","logistics":"DIRECT"}

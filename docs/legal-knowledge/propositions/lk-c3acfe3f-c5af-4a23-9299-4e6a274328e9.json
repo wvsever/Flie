@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c3acfe3f-c5af-4a23-9299-4e6a274328e9",
   "kind": "obligation",
   "title": "VLAREM II art. 5.16.4.4.8 §§ 1-2 (LPG refuelling stations, repair and maintenance): every damage is repaired as quickly as possible; in the no-open-fire zone, repair and maintenance work on the station installation that uses open fire or can cause sparks may only be done after the installation is shut down and while the flammable gas content in the work zone is below one fifth of the lower flammability limit, checked continuously during the work",
@@ -71,6 +71,7 @@
     "Archived VLAREM II consolidation (Codex Vlaanderen open data) as plain text; the article header shows '(vanaf 2019-10-01)' but the archive records no effective dates and holds several historical versions. Force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
     "Paragraph § 1bis (risk analysis and written instructions, e.g. a permit for dangerous work, when work in zoned areas departs from the explosion-safety document) sits between them in the archive and was read as context only; the no-open-fire zone is defined in art. 5.16.4.4.3 § 1 (outside this batch).",
     "Who bears the duty when a contractor performs the work (operator, contractor or both) is not stated in the passage and was not determined.",
+    "LR5 improvement 2026-12-15: split into lk-70feceeb-715c-42bd-8de8-4bfa092e5579 (§ 1) and lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8 (§ 2), each with the section scope of art. 5.16.4.1.1 and the exceptions of arts. 5.16.4.1.1 and 5.16.4.4.0, 6°, after two blind Opus initial reviews (run-lr5-opus-w6-35ef-a and -b, package lp-35ef9e1cae05297609850fcc). This record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company's installation is classified, which class or rubric applies, or that it complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -81,14 +82,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
-    "propositionSha256": "d44398cca81cc408b474812d6b78b17360e8d2589264f1254fbea30271644068",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.16.4.4.8 §§ 1 and 2 of VLAREM II (version from 1 October 2019) was read with § 1bis; the repair duty, the shutdown and the limit of one fifth of the lower flammability limit with continuous checking are as quoted. It concerns a company doing repair or maintenance at an LPG refuelling station."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 5.16.4.4.8, § 1 (repair of damage) and § 2 (hot or spark-producing work in the no-open-fire zone), which have different triggers and consequences; two blind Opus initial reviews (run-lr5-opus-w6-35ef-a and -b, package lp-35ef9e1cae05297609850fcc) asked for a split by paragraph. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-70feceeb-715c-42bd-8de8-4bfa092e5579",
+      "lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8"
+    ]
   }
 }

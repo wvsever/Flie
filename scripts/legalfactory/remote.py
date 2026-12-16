@@ -283,6 +283,7 @@ class Executor:
         self.ledger_factory, self.store = ledger_factory, store
         self._snapshot_fn = snapshot
         self._snapshots = {}
+        self._staged_cache = {}
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -333,6 +334,7 @@ class Executor:
     # -- entry point --------------------------------------------------------------------------------------------
     def process(self, raw, file_name, branch_session, request_commit=None, branch_problem=None):
         """Answer one request. Returns (response, files {store path: bytes}). Never raises for a bad request."""
+        self.pending_publication = None
         started = self.now()
         request_id = file_name[:-5] if file_name.endswith(".json") else file_name
         response = {"schemaVersion": SCHEMA_VERSION, "requestId": request_id, "sessionId": branch_session,
@@ -384,7 +386,17 @@ class Executor:
         response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
         files[response_path(request_id)] = dumps(response)
         try:
-            self.store.write(files, f"respond {request_id} {response['status']}")
+            if self.pending_publication and response["status"] == "OK":
+                branch, commit, base = self.pending_publication
+
+                def recheck_main():
+                    if remote_branch_tip(self, self.main_ref) != base:
+                        raise claims.LedgerError("main advanced before atomic publication; retry original request")
+
+                self.store.write(files, f"respond {request_id} OK", publication=(branch, commit),
+                                 before_push=recheck_main)
+            else:
+                self.store.write(files, f"respond {request_id} {response['status']}")
         except AlreadyExists as clash:
             self.store.refresh()
             if self.store.exists(response_path(request_id)):
@@ -395,7 +407,13 @@ class Executor:
             response["errors"] = [{"code": "ALREADY_STORED", "message": f"{clash}: another request stored this first; "
                                                                         "nothing was stored for this request"}]
             response["files"] = []
-            self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+            try:
+                self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+            except AlreadyExists:
+                self.store.refresh()
+                if self.store.exists(response_path(request_id)):
+                    return None
+                raise
         return response
 
     # -- helpers ------------------------------------------------------------------------------------------------
@@ -428,7 +446,7 @@ class Executor:
                 data = self.stored_json(p["queueRequestId"], name)
                 if data is None:
                     continue
-                for pack in data.get("packages", [data]):
+                for pack in data.get("packages", [data]) + data.get("recheckPackages", []):
                     if pack.get("packageId") == package_id:
                         return pack
             raise Refusal("NOT_FOUND", "PACKAGE_NOT_FOUND", f"{package_id} is not in the files of {p['queueRequestId']}")
@@ -464,16 +482,20 @@ class Executor:
 
     def staged_results(self):
         """Result files staged by earlier submissions and not yet in main: [(file name, result)]."""
+        # Reuse parsed results only for the exact blob identities in the current response snapshot.
+        # The store is append-only, but keying by blob rather than name also handles a pruned/rebuilt tree.
         out = []
-        for path in self.store.list("submissions"):
-            if path.endswith("/result.json"):
-                raw = self.store.read(path)
-                try:
-                    result = json.loads(raw)
-                    out.append((results_mod.RESULT_NAME.format(package=result["packageId"], phase=result["phase"],
-                                                               session=result["actor"]["sessionId"]), result))
-                except (ValueError, KeyError, TypeError):
-                    continue
+        current = {}
+        for path, sha in sorted(self.store.blobs("submissions").items()):
+            if not path.endswith("/result.json"):
+                continue
+            if sha not in self._staged_cache:
+                result = json.loads(self.store.read_blob(sha))
+                self._staged_cache[sha] = (results_mod.RESULT_NAME.format(
+                    package=result["packageId"], phase=result["phase"], session=result["actor"]["sessionId"]), result)
+            current[sha] = self._staged_cache[sha]
+            out.append(current[sha])
+        self._staged_cache = current
         return out
 
 
@@ -605,6 +627,17 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if package.get("scope", "").startswith("source-recheck:"):
+        if p["role"] != "REVIEWER":
+            raise invalid("source recheck packages require an independent REVIEWER claim")
+        try:
+            recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
+                                                [m["id"] for m in package["members"]],
+                                                package["assessmentAsOf"], led.load(), ex.now())
+        except ValueError as error:
+            raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+        if not any(k["packageId"] == package["packageId"] for k in recheck["recheckPackages"]):
+            raise Refusal("CONFLICT", "SOURCE_RECHECK_CHANGED", "replan the source recheck")
     if package.get("scope", "").startswith("remediation:"):
         if p["role"] != "IMPROVER":
             raise invalid("LR7-D remediation packages require an IMPROVER claim")
@@ -813,6 +846,22 @@ def op_source_context(ex, request, given):
         {"source-context.md": out.encode()}
 
 
+def op_source_dependencies(ex, request, given):
+    from . import source_dependencies
+    p = params(given, required={"sourceIds": id_list(SOURCE_ID, "source IDs", high=10)},
+               optional={"propositionIds": PROP_IDS})
+    snap = ex.snapshot(False)
+    for sid in p["sourceIds"]:
+        if sid not in snap["sources"]:
+            raise Refusal("NOT_FOUND", "SOURCE_NOT_FOUND", sid)
+    for pid in p.get("propositionIds", []):
+        if pid not in snap["records"]:
+            raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", pid)
+    report = source_dependencies.discover(ex.root, p["sourceIds"], p.get("propositionIds"))
+    return {"file": "dependencies.json", "edges": len(report["edges"]),
+            "diagnostics": len(report["diagnostics"])}, {"dependencies.json": dumps(report)}
+
+
 def op_source_search(ex, request, given):
     p = params(given, required={"query": text(200)},
                optional={"sourceId": pattern(SOURCE_ID, "a registered source ID"), "limit": integer(1, 50)})
@@ -845,7 +894,27 @@ def op_remediation_plan(ex, request, given):
                                          p["asOf"], ex.ledger(request).load(), ex.now())
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
-    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"]}, {"plan.json": dumps(plan)}
+    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"],
+            "recheckPackages": plan["recheckPackages"]}, {"plan.json": dumps(plan)}
+
+
+def op_remediation_discover(ex, request, given):
+    """Find source-bound rechecks after acquisition/indexing, without making claims."""
+    p = params(given, required={"asOf": date, "sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
+    if p["asOf"] > ex.now().date().isoformat():
+        raise invalid("asOf cannot lie in the future")
+    snap = ex.snapshot(True)
+    try:
+        plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now())
+    except ValueError as error:
+        raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+    ids = set(p["sourceIds"])
+    items = [i for i in plan["items"] if any(s["sourceId"] in ids for t in i["recheckTargets"] for s in t["sources"])]
+    affected = {i["id"] for i in items}
+    packages = [k for k in plan["recheckPackages"] if any(m["id"] in affected for m in k["members"])]
+    data = {"baseCommit": snap["baseCommit"], "asOf": p["asOf"], "sourceIds": sorted(ids),
+            "items": items, "packages": [], "recheckPackages": packages}
+    return {"affectedPropositions": len(items), "recheckPackages": packages, "sourceIds": sorted(ids)}, {"plan.json": dumps(data)}
 
 
 # ---- operations: validation and checks ----------------------------------------------------------------------------
@@ -1305,7 +1374,8 @@ def op_submit_result(ex, request, given):
         raise Refusal("INVALID", "ASSIGNMENT_MISMATCH", "assigned must list exactly the claimed package's members")
     name = results_mod.RESULT_NAME.format(package=result["packageId"], phase=phase, session=request["sessionId"])
     data = pretty(result)
-    for staged_name, staged in ex.staged_results():
+    staged_results = ex.staged_results()
+    for staged_name, staged in staged_results:
         if staged_name == name:
             if pretty(staged) == data:
                 raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{name} is already staged with the same content",
@@ -1325,7 +1395,7 @@ def op_submit_result(ex, request, given):
         raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
                       {"stale": stale})
     files = {}
-    known = results_mod.plain(snap["results"]) + [r for _, r in ex.staged_results()]
+    known = results_mod.plain(snap["results"]) + [r for _, r in staged_results]
     if phase in REVIEW_PHASES:
         if p.get("propositions"):
             raise invalid("a review submits findings only; corrections are an IMPROVEMENT under an IMPROVER claim")
@@ -1355,6 +1425,8 @@ def op_submit_result(ex, request, given):
                 raise Refusal("FAILED", "PROPOSITION_INVALID", f"{pid}: " + "; ".join(problems)[:1500],
                               {"id": pid, "problems": problems})
             files[f"/submissions/{request['requestId']}/propositions/{pid}.json"] = pretty(prop)
+    # Long evidence validation must not turn a once-live fence into a valid late submission.
+    ex.require_live_claim(request, result["packageId"], p["fence"], role)
     files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
     files[f"/staged-names/{name}"] = request["requestId"].encode()  # a concurrent duplicate collides here
     return {"resultFile": name, "phase": phase, "packageId": result["packageId"],
@@ -1379,7 +1451,8 @@ def check_assessments(ex, snap, result, name, known, assessments):
     from . import policy, quality
     schema, domains = quality.load_contract(ex.root)
     reference = f"{queue.RESULTS}/{name}"
-    indexed = {reference: result}
+    indexed = {f"{queue.RESULTS}/{filename}": previous for filename, previous in snap["results"]}
+    indexed[reference] = result
     policies = policy.load(ex.root / quality.REVIEW / "policy")
     registry = queue.read_sources(ex.root)
     passages = quality.index_passages(ex.root)
@@ -1497,18 +1570,11 @@ def format_files(ex, cwd, paths):
         ex.formatter(paths, cwd)
 
 
-def commit_and_push(ex, cwd, branch, message, paths, new_branch=True):
+def commit_publication(ex, cwd, message, paths):
+    """Prepare a local commit only. Executor.answer publishes it atomically with the response."""
     ex.git("add", "--", *paths, cwd=cwd)
     ex.git("commit", "--quiet", "--no-verify", "-m", message, cwd=cwd)
-    commit = ex.git("rev-parse", "HEAD", cwd=cwd)
-    done = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=cwd,
-                          capture_output=True, env=git_env())
-    if done.returncode:
-        err = done.stderr.decode(errors="replace")
-        if any(t in err for t in ("rejected", "non-fast-forward", "fetch first", "already exists")):
-            raise Refusal("CONFLICT", "BRANCH_CHANGED", f"{branch} changed or already exists; fetch its response")
-        raise claims.LedgerError(f"git push failed: {err.strip()[:300]}")
-    return commit
+    return ex.git("rev-parse", "HEAD", cwd=cwd)
 
 
 def remote_branch_tip(ex, branch):
@@ -1529,8 +1595,8 @@ def op_publish_prepare(ex, request, given):
     branch = PUBLISH_PREFIX + request["requestId"]
     tip = remote_branch_tip(ex, branch)
     if tip:  # an interrupted run pushed the branch but stored no response: answer from the branch
-        ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"refs/heads/{branch}")
-        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..FETCH_HEAD"):
+        ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, tip)
+        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..{tip}"):
             return {"branch": branch, "commit": tip, "replayed": True, "compareUrl": compare_url(ex, branch)}, \
                 {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
         raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} already exists")
@@ -1552,9 +1618,12 @@ def op_publish_prepare(ex, request, given):
             assessments.append(("docs/legal-knowledge/review/assessments/" + pathlib.PurePosixPath(path).name,
                                 ex.store.read(path)))
         staged.append((rid, response["result"]["resultFile"], result_raw, props))
-    ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"+refs/heads/{ex.main_ref}:refs/remotes/{ex.remote}/"
-                                                       f"{ex.main_ref}")
-    base_ref = f"{ex.remote}/{ex.main_ref}"
+    # Pin the exact base object, not a shared remote-tracking ref that another
+    # publication worker can move while this worker validates.
+    base_ref = remote_branch_tip(ex, ex.main_ref)
+    if base_ref is None:
+        raise claims.LedgerError("main not available for publication")
+    ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, base_ref)
     with Worktree(ex, base_ref) as wt:
         main_commit = ex.git("rev-parse", "HEAD", cwd=wt)
         digest = ex.digest_fn
@@ -1606,7 +1675,12 @@ def op_publish_prepare(ex, request, given):
         title = p.get("title") or f"Legal factory: publish {len(staged)} remote result(s)"
         message = (f"{title}\n\nPublished by the remote factory executor for request {request['requestId']}.\n"
                    f"Submissions: {', '.join(p['submissionRequestIds'])}\nSessions: {', '.join(sessions)}\n")
-        commit = commit_and_push(ex, wt, branch, message, changed)
+        # Validation is bound to the exact main tree. Retry the original request rather than
+        # publishing a branch validated against a superseded tree.
+        if remote_branch_tip(ex, ex.main_ref) != main_commit:
+            raise claims.LedgerError("main advanced during publication checks; retry the same request")
+        commit = commit_publication(ex, wt, message, changed)
+        ex.pending_publication = (branch, commit, main_commit)
     body = (f"Remote factory publication {request['requestId']} on main {main_commit[:12]}.\n\n"
             + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
             + "\n\nDeterministic checks run by the executor: "
@@ -1650,6 +1724,7 @@ def op_publish_sync(ex, request, given):
                                                                          f"{branch}")
     base_ref = f"{ex.remote}/{ex.main_ref}"
     actual_base = ex.git("rev-parse", base_ref)
+    base_ref = actual_base
     if bound and actual_base != p["expectedBase"]:
         raise Refusal("STALE", "SYNC_BASE_CHANGED", "main no longer matches the batch base; nothing was pushed")
     with Worktree(ex, f"{ex.remote}/{branch}") as wt:
@@ -1690,6 +1765,8 @@ def op_publish_sync(ex, request, given):
                 raise Refusal("STALE", "SYNC_BASE_CHANGED", "main advanced during batch sync; nothing was pushed")
             if bound and remote_branch_tip(ex, branch) != p["expectedHead"]:
                 raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication advanced during batch sync; nothing was pushed")
+            if not bound and remote_branch_tip(ex, ex.main_ref) != actual_base:
+                raise claims.LedgerError("main advanced during publication sync; retry the same request")
             pushed = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=wt,
                                     capture_output=True, env=git_env())
             if pushed.returncode:
@@ -1803,6 +1880,14 @@ def op_retrieval_query(ex, request, given):
 
 # ---- allowlist ----------------------------------------------------------------------------------------------------
 
+def op_executor_report(ex, request, given):
+    p = params(given, optional={"hours": integer(1, 168), "sampleLimit": integer(1, 200)})
+    run = ex.tools.run("legal-factory-remote.py", "--remote", ex.remote, "--main", ex.main_ref, "report",
+                       "--hours", str(p.get("hours", 6)), "--sample-limit", str(p.get("sampleLimit", 100)))
+    report = json.loads(tool_output(run, "executor report"))
+    return report, {"executor-report.json": pretty(report)}
+
+
 OPERATIONS = {
     "queue.build": (op_queue_build, "build the deterministic review queue"),
     "packages.find": (op_packages_find, "find packages by proposition, register, priority, batch or open finding"),
@@ -1817,9 +1902,11 @@ OPERATIONS = {
     "bundle.review": (op_bundle_review, "blind review bundle (or findings-only improver bundle)"),
     "source.passages": (op_source_passages, "original passages by ID"),
     "source.context": (op_source_context, "surrounding provisions, definitions, amendments and cross-references"),
+    "source.dependencies": (op_source_dependencies, "discover candidate legal source dependencies"),
     "source.search": (op_source_search, "search the archived legal sources"),
     "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
     "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
+    "remediation.discover": (op_remediation_discover, "source-specific LR7-D reassessment discovery"),
     "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
     "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
     "validate.digests": (op_validate_digests, "current proposition digests"),
@@ -1832,6 +1919,7 @@ OPERATIONS = {
     "publish.prepare": (op_publish_prepare, "build, check and push a pull-request branch from staged submissions"),
     "publish.sync": (op_publish_sync, "merge the latest main into a publication branch and re-run the checks"),
     "metrics.report": (op_metrics, "readiness, coverage, findings and progress metrics"),
+    "executor.report": (op_executor_report, "durable executor backlog, latency and operation throughput"),
     "validate.schema": (op_validate_schema, "proposition contract check with structured diagnostics"),
     "validate.evidence": (op_validate_evidence, "per-evidence source, passage, quotation and date diagnostics"),
     "validate.proposition": (op_validate_proposition, "schema, evidence and graph diagnostics for 1 to 200 records"),
@@ -1842,12 +1930,14 @@ OPERATIONS = {
     "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
 
-# Operations that change shared state run one at a time in the serialized lane; every other operation only reads
-# main, the ledger snapshot or stored responses, and may run concurrently in the read-only lane.
+# Claim/submission transitions share a single writer. Publications read immutable accepted submissions and
+# write distinct publication branches; a separate single-writer group protects publication markers/replay.
+# Never run an all-lane worker concurrently with these two writer groups.
+PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
 SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claims.complete", "claims.expire",
-                        "submit.result", "publish.prepare", "publish.sync"})
-READ_ONLY = frozenset(OPERATIONS) - SERIALIZED
-LANES = ("all", "read-only", "serialized")
+                        "submit.result"})
+READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
+LANES = ("all", "read-only", "serialized", "publication", "core")
 
 
 def lane_of(raw):
@@ -1857,4 +1947,9 @@ def lane_of(raw):
         operation = json.loads(raw).get("operation") if len(raw) <= MAX_REQUEST_BYTES else None
     except (ValueError, AttributeError, UnicodeDecodeError):
         operation = None
-    return "serialized" if isinstance(operation, str) and operation in SERIALIZED else "read-only"
+    if isinstance(operation, str):
+        if operation in PUBLICATION:
+            return "publication"
+        if operation in SERIALIZED:
+            return "serialized"
+    return "read-only"

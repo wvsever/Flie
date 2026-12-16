@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e8b35863307ee8399c9ff2e8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11p119-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5329d379e7247fb7439a774606a6305881d5741a",
+  "startedAt": "2026-12-15T21:34:23Z",
+  "completedAt": "2026-12-15T21:37:06Z",
+  "assigned": ["lk-2551526e-3b3f-4686-8dfe-486144fecdae"],
+  "items": [
+    {
+      "propositionId": "lk-2551526e-3b3f-4686-8dfe-486144fecdae",
+      "inputSha256": "f6c59f64f3061c8febef0d0f370d2485392c259a731afc7ea360051d1cb77d43",
+      "outputSha256": "d1516bbde508a08176d10bf799389638be3a0dfeba2f3c180f7355647a91611c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f1] The timing claim presents the 1 January 2027 changes to the Welfare Act provisions sanctioned by items 9 to 11 as consisting of art. 126, 1 and art. 127, 1, 2 and 4 of the Programme Act of 30 May 2026, and the first condition summarises art. 31quater without its par. 2 and art. 31sexies as making the employer supply the registration means. The saved Programme Act (passages p-53b2450c31c8663d5ce8efed and p-28c919c227d4b4a905e3c395, same Afdeling 1, same art. 129 commencement) also (a) art. 125: replaces art. 31quater, par. 2, first paragraph so that the persons of par. 1 (execution management, contractors, subcontractors) are responsible for the delivery, placement and proper working of the registration device on the site, and repeals its second paragraph; art. 31quater par. 2 is cited by items 9 and 10; (b) art. 127, 3: adds to art. 31sexies, par. 2 a paragraph under which, when the registration means used on the site is the social security online application, every person presenting on the site must, in derogation from the preceding paragraphs, have a registration means of their own; this derogates from the employer's supply duty sanctioned by item 11 (and the contractor's duty for self-employed persons in items 9 and 10). Art. 124 (new data items in art. 31ter, par. 2) and art. 126, 2 (new third paragraph of art. 31quinquies) also change provisions items 9 and 10 cite. A contractor relying on the record would miss its new device responsibility from 2027, and an employer would misread its supply duty where the online application is used.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26", "e28", "e32", "e33", "e35"],
+          "proposedCorrection": "In the 2027 timing claim, list all changes of Afdeling 1 of the Programme Act of 30 May 2026 that touch provisions cited by items 9 to 11: art. 124 (art. 31ter par. 2 data, incl. time of each arrival and departure and the works notification number), art. 125 (art. 31quater par. 2: the persons of par. 1 responsible for delivery, placement and proper working of the registration device; second paragraph repealed), art. 126, 2 (art. 31quinquies third paragraph replaced) and art. 127, 3 (art. 31sexies par. 2: where the social security online application is the registration means, each person must have their own registration means, in derogation from the preceding paragraphs), quoting the Act; qualify the condition's summary of art. 31sexies (employer supplies the means) with that 2027 derogation and add art. 31quater par. 2. Note that Justel's consolidation does not show the art. 127, 3 paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the saved Programme Act of 30 May 2026 (arts. 124, 125, 126 2°, 127 3°, all in section 1 commenced by art. 129 and RD 16 September 2026 art. 8) and the consolidated Welfare Act (arts. 31ter § 2, 31quater § 2, 31quinquies, 31sexies § 2, each with footnote W 2026-05-30/01, in force 1 January 2027). The 2027 timing claim now lists arts. 124 to 127 with the new art. 31quater § 2 duty quoted, the repealed second paragraph, the replaced third paragraph of art. 31quinquies and the online-application derogation in art. 31sexies § 2; the first condition now states art. 31quater § 2 and qualifies the employer's supply duty with that derogation. One part of the proposed correction was not followed: the consolidated Welfare Act in the archive does show the paragraph added by art. 127, 3° (and the new arts. 31ter § 2, 6°-7° and 31quater § 2), so no note that Justel omits it was added; what it omits is only the words 'bij elke aankomst en vertrek' in art. 31sexies § 1, already recorded.",
+          "resolutionEvidence": [
+            "e47",
+            "e48",
+            "e49",
+            "e50",
+            "e51",
+            "e52",
+            "e53",
+            "e54",
+            "e55",
+            "e56",
+            "e57",
+            "e58",
+            "e59",
+            "e60",
+            "p-6393a50b6bff817441c78085",
+            "p-53b2450c31c8663d5ce8efed",
+            "p-641cebde95f9dd3aa4ddd8f1",
+            "p-28c919c227d4b4a905e3c395",
+            "p-08e7192b9c52777d0f568d10",
+            "p-8e9bd7ac6be1801242e271d9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-621a99075fc591780ef6e9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d77c0e52bdc7abce03cc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c642a0746a68a49f06dbb14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: 2027 timing claim and first condition now cover Programme Act arts. 124 to 127 (new art. 31ter data, art. 31quater § 2 device responsibility, art. 31quinquies third paragraph, art. 31sexies § 2 online-application derogation); art. 31sexies § 1 marked as outside items 9 to 11; review stays null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

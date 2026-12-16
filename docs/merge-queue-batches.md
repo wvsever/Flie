@@ -8,17 +8,22 @@ The queue may combine up to four existing ready, owner-authored source PRs (conf
 
 - Same repository, non-draft, unblocked main PRs with successful CI on each exact head.
 - No unresolved conversations or outstanding changes requested. External contributors retain the ordinary review path.
-- Priority is a selection order, not a global batching veto. The current in-flight ordering is retained; an
-  incompatible first candidate proceeds individually, never overtaken by a batch.
-- Only normal added/modified Markdown or authored legal-record files recognized by CI routing, up to 100 total.
-- No overlapping paths, deletions, renames, executable files, symlinks, generated JSON or application/workflow code.
+- Priority is a selection order, not a global batching veto. Search the first twelve candidates and skip at most
+  three incompatible PRs. Before creating a group, a bot-authored durable comment reserves each skipped PR's
+  next turn; no subsequent batch may overtake it, even after worker restart or source-head change.
+- Normal added/modified Markdown, authored legal records, and narrowly scoped frontend/backend application
+  source files are eligible, up to 100 total. Application changes require full combined CI.
+- Overlapping paths are refused except for deterministic, nonoverlapping UTF-8 line edits to
+  `docs/texts-to-download.md` against the exact current main blob. Competing edits or insertion boundaries
+  are refused. No deletions of files, renames, executable files, symlinks, generated JSON, test source,
+  workflow, dependency or Factory executor code.
 - A source path must be unchanged in main since its merge base. Factory publications must include current main
   before final admission. The preparation phase below may synchronize several stale Factory publications together.
 
 ## Factory batch preparation
 
-If fewer than two compatible green PRs are ready for a combined merge, the queue can prepare a prefix of two to
-eight compatible Factory publication PRs without moving main. It files individual durable `publish.sync` requests
+If fewer than two compatible green PRs are ready for a combined merge, the queue can prepare two to eight
+compatible source PRs without moving main. For stale Factory publications it files individual durable `publish.sync` requests
 with `expectedHead` and `expectedBase`, and dispatches one serialized sweep for all new requests. The Factory refuses
 a mismatched base or head before running publication checks and verifies both again before pushing. The legacy
 unbound request contract remains unchanged for individual processing. Requests are separately idempotent and fenced
@@ -26,12 +31,13 @@ by the exact head/base; no agent or queue process bypasses publication validatio
 
 The queue starts or approves CI on all prepared current heads, so their runs can overlap. Final admission repeats
 the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A refusal, timeout
-(10 minutes per pending preparation request), red CI or an incompatible leading PR returns control to the ordinary queue. This is
+(10 minutes per pending preparation request), red CI or an exhausted fairness fence returns control to the ordinary queue. This is
 not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 
 ## Execution
 
-The queue constructs the exact union tree on the current main tree, with a commit whose ordered parents are main
+The queue constructs the exact union tree on the current main tree (including the independently recomputed
+shared-backlog line merge if applicable), with a commit whose ordered parents are main
 and every exact source head. Its deterministic integration branch and PR body bind the base and source heads.
 The branch is not admitted to the ordinary queue. Fresh required CI runs on the combined tree; the LR7 pipeline
 also passes for relevant legal data. Existing source PR checks are not replaced by a green group check.
@@ -55,3 +61,6 @@ authority. The specific HTTP 405 "Required status check ... is expected" may be 
 the successful CI run, up to three refusals per exact head/base/run in one worker. Other ruleset failures remain
 blocking. A missing or non-green check never authorizes a merge. Retry counters are per worker, not durable;
 the CI age bound prevents indefinite immediate retries across restarts.
+
+The worker logs batch candidate, selected, deferred and file counts with rejection reasons. After trusted queue
+policy files change on main, a running worker yields at the next safe polling boundary and requests a fresh checkout.

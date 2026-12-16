@@ -41,6 +41,7 @@
         "claims.release",
         "claims.renew",
         "claims.status",
+        "executor.report",
         "improvement.plan",
         "metrics.report",
         "packages.define",
@@ -50,8 +51,10 @@
         "quality.report",
         "queue.build",
         "remediation.plan",
+        "remediation.discover",
         "retrieval.query",
         "source.context",
+        "source.dependencies",
         "source.coverage",
         "source.passages",
         "source.search",
@@ -101,6 +104,81 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "remediation.discover"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,159}$"
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              }
+            },
+            "required": ["asOf", "sourceIds"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "source.dependencies"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,159}$"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              },
+              "propositionIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+                },
+                "minItems": 1,
+                "maxItems": 25,
+                "uniqueItems": true
+              }
+            },
+            "required": ["sourceIds"]
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -778,7 +856,19 @@
               "publicationRequestId": {
                 "type": "string",
                 "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "expectedHead": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "expectedBase": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
               }
+            },
+            "dependentRequired": {
+              "expectedHead": ["expectedBase"],
+              "expectedBase": ["expectedHead"]
             },
             "required": ["publicationRequestId"]
           }
@@ -1532,6 +1622,36 @@
               }
             },
             "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "executor.report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hours": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 168
+              },
+              "sampleLimit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              }
+            },
+            "required": []
           }
         }
       }

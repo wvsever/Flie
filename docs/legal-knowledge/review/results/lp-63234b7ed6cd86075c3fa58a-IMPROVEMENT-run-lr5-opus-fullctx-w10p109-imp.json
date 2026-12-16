@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-63234b7ed6cd86075c3fa58a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w10p109-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:18:04Z",
+  "completedAt": "2026-12-15T21:20:36Z",
+  "assigned": ["lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a"],
+  "items": [
+    {
+      "propositionId": "lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a",
+      "inputSha256": "380dbf8ef848142e2065985530fac7968c5043caa8fc02ba5b13dd9d38fad954",
+      "outputSha256": "110bac257b05daf215d662ccfc339c0ea61adedbd4ac0e820bc8d3c2424f68ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f1] The record presents the 0.2 percent daily penalty as the consequence of any breach (title: 'any breach is penalised at 0.2 percent ...'). A linked instrument adds a criminal sanction aimed directly at subcontractors: Social Penal Code art. 184/1/3, inserted by art. 176 of the Act of 15 May 2024 (archived subcontracting-act-2024-05-15, art. 176; consolidated in social-penal-code-2010, PDF page 104, passages p-ca8ab964f76e25f7b00311ac to p-5722fff3851f343155f22b92; 'Inwerkingtreding : 21-07-2024'), punishes with a level 4 sanction the subcontractor, its appointee or agent that, contrary to the royal decree of 14 January 2013, subcontracts the whole of its contract or keeps only the coordination (§ 1), or subcontracts beyond the third level (art. 12/3 § 2, 1°) or the second level (§ 2, 2° or 3°) outside the situations the King allows (§§ 2-3); a § 4 added by the Act of 16 March 2026 (in force 11 April 2026) lets the court also impose the penalties of arts. 106 and 107. A subcontractor reading this record would underestimate its own exposure, which is criminal and personal, not only the contractual penalty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e18"],
+          "proposedCorrection": "Add a quantity/condition and amend the title: 'Since 21 July 2024, a breach by a subcontractor of the whole-share ban or of the chain limits is also punishable with a level 4 sanction of the Social Penal Code (art. 184/1/3, inserted by the Act of 15 May 2024, art. 176), against the subcontractor, its appointee or its agent; since 11 April 2026 the court may also impose the penalties of arts. 106 and 107.' Cite the archived Social Penal Code passage (p-cb5d25fba466333dc76c201f, p-7ef1d5d5bb39d0117b6ed12a, p-5722fff3851f343155f22b92) and add a REFERENCES or related relationship to any record of art. 184/1/3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Social Penal Code (social-penal-code-2010, PDF page 104, art. 184/1/3, inserted by W 2024-05-15/19 art. 176, in force 21-07-2024; § 4 by W 2026-03-16/16 art. 48, in force 11-04-2026). Added a second quantity stating the level 4 sanction against the subcontractor, its appointee or agent for §§ 1-3, and § 4 as literally worded ('paragrafen 2, 3 en 4', so not § 1). Title and actor amended; dated limitation added. No existing record of art. 184/1/3 exists, so no relationship was added. Amounts of level 4 (art. 101) and arts. 106-107 are left unstated.",
+          "resolutionEvidence": [
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "p-cb5d25fba466333dc76c201f",
+            "p-7ef1d5d5bb39d0117b6ed12a",
+            "p-5722fff3851f343155f22b92"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f2] The 0.2 percent daily 'straf' is, under art. 2, 12° of the same decree, a financial sanction against the opdrachtnemer (the main contractor), also when the breach is a subcontractor's. The record does not say who bears it, while its actor names subcontractors. The record also does not say that art. 12/3 cannot be derogated from in the contract documents (art. 9 § 1, 2°), while its generic limitation says many provisions may be derogated from.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "State in the quantity: 'imposed on the contractor (opdrachtnemer), art. 2, 12°', citing p-845bc1b8d414d430e5ebe823; add to the limitations: 'Art. 9 § 1, 2° lists art. 12/3 among the provisions from which the contract documents may not derogate.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 2, 12° (p-845bc1b8d414d430e5ebe823) defines straf as a financial sanction against the opdrachtnemer; quantity and actor now say the daily penalty is imposed on the contractor. Non-derogability under art. 9 § 1, 2° added as a condition and limitation.",
+          "resolutionEvidence": ["e29", "e30", "e31"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The shared limitation says many provisions may be derogated from in the contract documents under art. 9. For this article that is incomplete: art. 9 § 1, first paragraph, 2° of the same decree (as replaced by royal decree of 22 June 2017) lists art. 12/3 among the provisions from which no derogation is allowed, so contract documents cannot relax the whole-share ban, the chain limits or the penalty. The record does not claim derogability, so this is a clarifying edit, not a material error.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add to limitations: 'Art. 9, § 1, first paragraph, 2° (passage p-5c2d4a798845aba6825096cd) forbids any derogation from art. 12/3 in the contract documents, where the decree applies under arts. 5, 6 and 7.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 9 § 1, first paragraph, 2° (p-5c2d4a798845aba6825096cd) lists art. 12/3 among non-derogable provisions; added as a condition (e30, e31) and a dated limitation qualifying the generic derogation remark.",
+          "resolutionEvidence": ["e30", "e31", "p-5c2d4a798845aba6825096cd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94cd42a1a71ea52b01e0aabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5d25fba466333dc76c201f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef1d5d5bb39d0117b6ed12a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5722fff3851f343155f22b92",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Social Penal Code art. 101 (level 4 amounts) and arts. 106-107 not restated.",
+        "Art. 78/1 of the decree and the royal decree of 26 September 1991 not read."
+      ],
+      "notes": "Both reviews' findings applied: added Social Penal Code art. 184/1/3 criminal sanction, contractor as bearer of the decree penalty, and art. 9 non-derogability. Review stays null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

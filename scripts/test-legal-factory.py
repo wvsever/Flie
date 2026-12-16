@@ -996,9 +996,96 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
                 self.assertEqual(all(b["blocksConstructionCorrection"] for b in row["sourceBlockers"]),
                                  scope != "future")
 
+    def test_contextual_legal_defect_routes_without_retrieval_promotion(self):
+        from legalfactory import improvement
+        args = self.make()
+        args[3]["records"][0]["productRelevance"]["construction"] = "CONTEXTUAL"
+        plan = improvement.remediation_plan(*args)
+        self.assertEqual(plan["counts"]["IMPROVE"], 1)
+        self.assertFalse(plan["items"][0]["retrievalPromotionAuthorized"])
+
+    def test_source_blocker_lifecycle(self):
+        import copy
+        from legalfactory import improvement, source_recheck, quality, queue
+        args = list(self.make())
+        snap, package, selected, projection, inv, read, ledger, now = args
+        pid_ = selected[0]
+        q = projection["records"][0]
+        old_ref = q["assessments"][0]["resultReference"]
+        old = copy.deepcopy(read(old_ref))
+        old["actor"] = {"sessionId": "prior-reviewer"}
+        old["completedAt"] = "2026-12-13T10:00:00Z"
+        old["items"][0]["disposition"] = "INCOMPLETE"
+        old["items"][0]["unreadSources"] = ["act-2025"]
+        old["items"][0]["findings"][0]["path"] = "/action"
+        old_sidecar = copy.deepcopy(read(quality.ASSESSMENTS + "/" + q["assessments"][0]["id"] + ".json"))
+        old_sidecar["resultSha256"] = queue.sha(old)
+        old_id = quality.assessment_id(old_sidecar)
+        q["assessments"][0]["id"] = old_id
+        files = {old_ref: old, quality.ASSESSMENTS + "/" + old_id + ".json": old_sidecar}
+        args[5] = files.__getitem__
+        snap["results"] = [(old_ref, old)]
+        source = "act-2025"
+        snap["sources"] = {source: {"sha256": "b" * 64}}
+        index = {source: "c" * 64}
+        self.assertFalse(improvement.remediation_plan(*args)["recheckPackages"])
+        blocked = improvement.remediation_plan(*args, indexed_sources=index)
+        self.assertEqual(blocked["counts"]["RECHECK"], 1)
+        self.assertEqual(len(blocked["recheckPackages"]), 1)
+        self.assertFalse(blocked["packages"])
+        self.assertEqual(blocked, improvement.remediation_plan(*args, indexed_sources=index))
+        ledger["claims"] = [{"packageId": blocked["recheckPackages"][0]["packageId"], "state": "COMPLETE",
+                             "members": package["members"]}]
+        self.assertFalse(improvement.remediation_plan(*args, indexed_sources=index)["recheckPackages"])
+        new_ref = "review/recheck.json"
+        new = copy.deepcopy(old)
+        new["actor"]["sessionId"] = "independent-recheck"
+        new["completedAt"] = "2026-12-14T10:00:00Z"
+        new["sourceSnapshot"] = [{"sourceId": source, "sourceSha256": "b" * 64}]
+        item = new["items"][0]
+        item["disposition"] = "CORRECT"
+        item.pop("unreadSources")
+        passage = "p-" + "0" * 24
+        item["passages"] = [{"passageId": passage, "outcome": "YIELDED_CLAIMS"}]
+        new_sidecar = copy.deepcopy(old_sidecar)
+        new_sidecar.update({"resultReference": new_ref, "resultSha256": queue.sha(new),
+                            "sourceDigests": {source: "b" * 64},
+                            "findingSubcodes": [{"findingId": "f1", "subcode": "INCORRECT_INTERPRETATION"}],
+                            "sourceRechecks": [{"resultReference": old_ref, "resultSha256": queue.sha(old),
+                                                 "sourceIds": [source], "reviewedBlockers": [source],
+                                                 "findingMap": {"f1": "f1"}, "rationale": "Read the authoritative source."}]})
+        self.assertFalse(source_recheck.validate_links(new_sidecar, new, item, {old_ref: old},
+                                                        {passage: source}, snap["raw"]))
+        invalid = copy.deepcopy(new_sidecar)
+        invalid["sourceRechecks"][0]["findingMap"] = {}
+        with self.assertRaises(ValueError):
+            source_recheck.validate_links(invalid, new, item, {old_ref: old}, {passage: source}, snap["raw"])
+        new_id = quality.assessment_id(new_sidecar)
+        files.update({new_ref: new, quality.ASSESSMENTS + "/" + new_id + ".json": new_sidecar})
+        q["assessments"].append(dict(q["assessments"][0], id=new_id, resultReference=new_ref))
+        snap["results"].append((new_ref, new))
+        eligible = improvement.remediation_plan(*args, indexed_sources=index)
+        self.assertEqual(eligible["counts"]["IMPROVE"], 1)
+        self.assertEqual(len(eligible["items"][0]["findings"]), 1)
+        self.assertFalse(eligible["recheckPackages"])
+        self.assertEqual(old["items"][0]["unreadSources"], [source])
+
+    def test_exact_source_candidate_and_deterministic_batch(self):
+        from legalfactory import source_recheck
+        sources = {"act-2025": {"sha256": "a" * 64}, "act": {"sha256": "b" * 64}}
+        index = {"act-2025": "c" * 64, "act": "d" * 64}
+        self.assertEqual(source_recheck.candidate_sources(["Need act-2025 Art 2"], {}, sources, index),
+                         [{"sourceId": "act-2025", "sourceSha256": "a" * 64, "indexSha256": "c" * 64}])
+        self.assertFalse(source_recheck.candidate_sources(["unidentified legislation"], {}, sources, index))
+        items = [{"id": pid(n), "currentDigest": "a" * 64, "recheckTargets": [{"sourceId": "act"}]}
+                 for n in range(1, 23)]
+        packs = source_recheck.packages(items, "source-recheck", "2026-12-14")
+        self.assertEqual([len(p["members"]) for p in packs], [10, 10, 2])
+        self.assertEqual(packs, source_recheck.packages(items, "source-recheck", "2026-12-14"))
+
     def test_refuses_stale_conflicting_scope_only_missing_source_and_claims(self):
         from legalfactory import improvement
-        for defect in ("stale", "conflict", "scope", "missing", "claim", "unassessed", "blocked", "scope_finding"):
+        for defect in ("stale", "conflict", "missing", "claim", "unassessed", "blocked", "scope_finding"):
             with self.subTest(defect=defect):
                 args = self.make()
                 snap, package, selected, projection, inv, read, ledger, now = args
@@ -1007,8 +1094,6 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
                     package["members"][0]["digest"] = "b" * 64
                 elif defect == "conflict":
                     q["conflicts"] = [{"dimension": "correctness"}]
-                elif defect == "scope":
-                    q["productRelevance"]["construction"] = "CONTEXTUAL"
                 elif defect == "missing":
                     inv["records"][0]["sourceRegistryIssues"] = ["missing"]
                 elif defect == "claim":

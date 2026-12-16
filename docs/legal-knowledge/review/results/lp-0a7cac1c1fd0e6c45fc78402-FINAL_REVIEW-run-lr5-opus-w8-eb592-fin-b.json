@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0a7cac1c1fd0e6c45fc78402",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-eb592-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6e8f8012d237eed27dd6f0238c4099937a9f1e4d",
+  "startedAt": "2026-12-16T01:41:44Z",
+  "completedAt": "2026-12-16T01:43:44Z",
+  "assigned": [
+    "lk-36f658e0-d98a-4754-86e9-33d6b2bf473e",
+    "lk-cbfc32ef-12af-4ca5-99ae-9d94fd8238c2",
+    "lk-bc7efd92-7d8c-43e7-bbc8-e2c59386ab39",
+    "lk-da2eceb7-ca89-43a0-8ab7-65a137575944"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-36f658e0-d98a-4754-86e9-33d6b2bf473e",
+      "inputSha256": "1a274a46db2c76d931bb0015c7700fed6e31d36e3b12a5f31e2f19f250ba11ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Two archived context points are not mentioned: (a) until 1 September 2027, and for contracts kept under the old rules by art. 49, old Civil Code art. 1793 (archived, civil-code-1804-contracts-part) governs the lump-sum building contract and, unlike art. 7.4.8, allows a price increase for changes or additions authorised in writing with an agreed price; art. 45, 48°, of the Act repeals arts. 1787-1797; (b) under art. 7.2.2 § 2 a contract to build combined with transfer of the land or volume is a sale, so Title 4 and art. 7.4.8 do not govern it (only art. 7.4.57 applies by § 3). Neither changes the stated rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Add a limitation comparing old art. 1793 (incl. the written-authorisation exception for changes) and noting that build-and-transfer contracts qualified as sale under art. 7.2.2 § 2 fall outside art. 7.4.8.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0611cef31cc0f304d98c1e22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895c52d1f0b3955bd301a8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54b1c222d781d3e7bc10f889",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a274a46db2c76d931bb0015c7700fed6e31d36e3b12a5f31e2f19f250ba11ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.4.8 is a common rule for all service contracts (Title 4, Subtitle 2) and so governs construction works contracts (aanneming van bouwwerken, art. 7.4.2) from 1 September 2027; no derogation in arts. 7.4.55-7.4.57.",
+        "blind": true
+      },
+      "notes": "Checked against the enacted Dutch Justel text: Title 4 scope (7.4.1-7.4.2), construction section 7.4.55-7.4.57 (no derogation), 7.1.1 supplementary, arts. 45, 49, 50. First and second paragraphs form one price rule; the renegotiation right is correctly split out. Quotes match."
+    },
+    {
+      "propositionId": "lk-cbfc32ef-12af-4ca5-99ae-9d94fd8238c2",
+      "inputSha256": "3e2163245510b7473c57eb0ebbc078429034dfcfead779ceec64bca863f9baa2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0611cef31cc0f304d98c1e22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54b1c222d781d3e7bc10f889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895c52d1f0b3955bd301a8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-36f658e0-d98a-4754-86e9-33d6b2bf473e": "1a274a46db2c76d931bb0015c7700fed6e31d36e3b12a5f31e2f19f250ba11ba"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3e2163245510b7473c57eb0ebbc078429034dfcfead779ceec64bca863f9baa2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Common service-contract rule applying to construction contractors as providers from 1 September 2027; no construction-specific derogation in arts. 7.4.55-7.4.57.",
+        "blind": true
+      },
+      "notes": "Five cumulative conditions, continued performance and judicial powers match art. 7.4.8 third to fifth paragraphs. Compared with archived Book 5 art. 5.74 (supervening change of circumstances; judge may act at either party's request and end from the change): 7.4.8 covers pre-existing circumstances, provider-only request, end date not before the renegotiation request; the record reflects this correctly and treats 5.74 as a saving. Paragraphs 3-5 are one renegotiation mechanism."
+    },
+    {
+      "propositionId": "lk-bc7efd92-7d8c-43e7-bbc8-e2c59386ab39",
+      "inputSha256": "1a6ecc297295caedd0df7ff9b705a159a16a94f74182209004cede74ade8efae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61c15f16c841707be71030c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72d9efadc9233822126f2a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad6b47254772facee67ce58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e07a3ea7381e92db5fabd7bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-da2eceb7-ca89-43a0-8ab7-65a137575944": "7f5b8ad356997cde258521b1e888962ee9716e50d6bcea4a40230ba2853d85c7"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a6ecc297295caedd0df7ff9b705a159a16a94f74182209004cede74ade8efae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as client (bouwheer/principal) of a contractor with subcontractors can be asked in writing to deposit the disputed amount.",
+        "blind": true
+      },
+      "notes": "Art. 7.4.31 § 3 Dutch Act text and old art. 1798 third paragraph (Justel: in force 1 January 2018) verified; repeal by art. 45, 49 deg, and arts. 49-50 correct."
+    },
+    {
+      "propositionId": "lk-da2eceb7-ca89-43a0-8ab7-65a137575944",
+      "inputSha256": "7f5b8ad356997cde258521b1e888962ee9716e50d6bcea4a40230ba2853d85c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Book 5 is archived (civil-code-book-5-obligations-2022): art. 5.110 lets the sub-debtor raise against the direct creditor the defences it has against its own creditor at the time the exercise is notified, and those of the main debtor, unless the law provides otherwise. The record defers to a separate proposition and says 5.110 was not read; stating this content would make the condition usable without being wrong as it stands.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20"],
+          "proposedCorrection": "Replace the limitation that art. 5.110 was not read with a one-sentence summary of art. 5.110, second and third paragraphs, from the archived Book 5 text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61c15f16c841707be71030c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6898e7498fc05e07a6eb5e87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82b9200c4b6e927a7e1dbdf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a60dcc83d699be749fa9aa3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3623672e50c81e25d88189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad6b47254772facee67ce58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e07a3ea7381e92db5fabd7bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7f5b8ad356997cde258521b1e888962ee9716e50d6bcea4a40230ba2853d85c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Subcontractors of a construction contractor are auxiliaries (art. 7.4.30) with a direct claim against the principal from 1 September 2027; old art. 1798 applies meanwhile.",
+        "blind": true
+      },
+      "notes": "Art. 7.4.31 §§ 1, 2, 4 verified against the Act text; one direct-claim right with its exercise, limits and mandatory status. Comparison with old art. 1798 accurate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.8,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

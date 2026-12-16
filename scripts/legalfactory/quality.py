@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, graph, policy, protocol, queue, rejection_inventory, results
+from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -19,6 +19,7 @@ VERSION = "1.0.0"
 DIMENSIONS = {"correctness":["CORRECT","INCORRECT","PARTIALLY_CORRECT","UNVERIFIED","DISPUTED"],"contextCompleteness":["COMPLETE","PARTIAL","MISSING","UNKNOWN"],"evidenceCompleteness":["COMPLETE","PARTIAL","MISSING","CONTRADICTORY","UNKNOWN"],"legalForce":["IN_FORCE","FUTURE","REPEALED","EXPIRED","ANNULLED","UNKNOWN"],"applicability":["VERIFIED","PARTIAL","UNKNOWN","NOT_APPLICABLE"],"atomicity":["ATOMIC","COMPOUND","UNKNOWN"],"uniqueness":["UNIQUE","DUPLICATE","OVERLAPPING","UNKNOWN"],"logicalCompleteness":["COMPLETE","PARTIAL","AMBIGUOUS","UNKNOWN"]}
 RELEVANCE = ["DIRECT","CONDITIONAL","INDIRECT","CONTEXTUAL","IRRELEVANT","UNKNOWN"]
 SUBCODES = {"MISSING_SOURCE":["EVIDENCE"],"INSUFFICIENT_EVIDENCE":["EVIDENCE"],"EXTRACTION_ERROR":["EVIDENCE"],"MISSING_CONTEXT":["COVERAGE"],"MISSING_DEFINITION":["COVERAGE"],"MISSING_EXCEPTION":["EXCEPTIONS"],"MISSING_CONDITION":["CONDITIONS"],"INCORRECT_INTERPRETATION":["MODALITY"],"OUTDATED_LEGISLATION":["CURRENCY"],"INCORRECT_LEGAL_FORCE":["CURRENCY"],"INCORRECT_ACTOR":["ACTOR"],"INCORRECT_SCOPE":["SCOPE"],"INCORRECT_QUANTITY":["QUANTITY"],"INCORRECT_TIMING":["TIME"],"AMBIGUOUS_LOGIC":["LOGIC"],"AUTHORITY_MISMATCH":["AUTHORITY"],"NON_ATOMIC":["ATOMICITY"],"DUPLICATE":["GRAPH"],"MISSING_DEPENDENCY":["GRAPH"],"OUTSIDE_PRODUCT_SCOPE":["RELEVANCE"],"CONTRADICTORY_SOURCES":["EVIDENCE","AUTHORITY"]}
+SUBCODES.update(source_blockers.SEMANTIC_SUBCODES)
 UNKNOWN = {k: "UNVERIFIED" if k == "correctness" else "UNKNOWN" for k in DIMENSIONS}
 UNQUALIFIED = {"CORRECT", "COMPLETE", "IN_FORCE", "VERIFIED", "ATOMIC", "UNIQUE"}
 CONTEXT_DEFECTS = {"COVERAGE", "EXCEPTIONS", "CONDITIONS"}
@@ -55,6 +56,7 @@ def validate_schema(value, spec, where="$"):
         if spec.get("format") == "date":
             day(value)
     if isinstance(value, list):
+        require(len(value) >= spec.get("minItems", 0), f"{where}: too few items")
         if spec.get("uniqueItems"):
             require(len({rejection_inventory.stable(v) for v in value}) == len(value), f"{where}: duplicate items")
         for i, item in enumerate(value):
@@ -157,7 +159,60 @@ def check_validity(value, p, as_of):
 TEMPORAL_KEYS = ("entryIntoForce", "applicationFrom", "applicationUntil", "repeal")
 
 
-def temporal_validity(assessment, result, raw, as_of):
+# Each epoch applies to the whole proposition, with source/version/passage evidence.
+INTERVAL_AUTHORITIES = {"LEGISLATION", "CAO", "CASE_LAW"}
+
+
+def compile_intervals(record, registry):
+    evidence = {e["id"]: e for e in record.get("evidence", [])}
+    compiled = []
+    for interval in (record.get("legalValidity") or {}).get("intervals", []):
+        start = day(interval["from"])
+        end = day(interval["until"]) if interval["until"] is not None else datetime.date.max
+        refs = interval["evidenceIds"]
+        bindings = []
+        supported = bool(refs) and start < end
+        for ref in refs:
+            e = evidence.get(ref, {})
+            source = (registry or {}).get(e.get("sourceId"), {})
+            if (not e.get("sourceSha256") or e["sourceSha256"] != source.get("sha256")
+                    or source.get("authority") not in INTERVAL_AUTHORITIES
+                    or source.get("status") != "VERIFIED" or not e.get("passageId") or not e.get("versionId")):
+                supported = False
+            bindings.append({k: e.get(k) for k in ("id", "sourceId", "sourceSha256", "passageId", "versionId")})
+        compiled.append((start, end, interval, supported, bindings))
+    return compiled
+
+
+def interval_projection(compiled, applicable, evaluated):
+    """Reuse only within a single uncontested, evidenced half-open epoch."""
+    first, last = min(applicable, evaluated), max(applicable, evaluated)
+    intersecting = [x for x in compiled if x[0] <= last and first < x[1]]
+    active = [x for x in intersecting if x[0] <= evaluated < x[1]]
+    overlapping = any(max(a[0], b[0], first) <= last and
+                      max(a[0], b[0], first) < min(a[1], b[1])
+                      for i, a in enumerate(intersecting) for b in intersecting[i+1:])
+    reasons = set()
+    if overlapping:
+        reasons.add("TEMPORAL_SOURCE_CONFLICT")
+    if len(active) != 1:
+        reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+    if len(intersecting) != 1 or not active or not (active[0][0] <= first and last < active[0][1]):
+        if first != last:
+            reasons.add("LEGAL_TRANSITION_CROSSED")
+    if any(not x[3] for x in intersecting):
+        reasons.add("TEMPORAL_EVIDENCE_UNVERIFIED")
+    if any(x[2].get("condition") or x[2]["legalForce"] in ("UNKNOWN", "SUSPENDED")
+           or x[2]["application"] == "UNKNOWN" for x in intersecting):
+        reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+    selected = None
+    if len(active) == 1 and not reasons:
+        x = active[0]
+        selected = {**x[2], "sourceEvidence": x[4]}
+    return selected, reasons
+
+
+def temporal_validity(assessment, result, raw, as_of, registry=None, interval_cache=None):
     """Project immutable attestations against the checked-out legal timeline.
 
     Legacy assessments have no independent prospective validity attestation.
@@ -168,7 +223,7 @@ def temporal_validity(assessment, result, raw, as_of):
     evaluated = day(as_of)
     applicable = day(assessment["asOf"])
     completed = protocol._instant(result["completedAt"]).date()
-    reasons, boundaries, verified = set(), [], {}
+    reasons, boundaries, verified, intervals = set(), [], {}, {}
     if evaluated < applicable:
         reasons.add("AFTER_PROJECTION_DATE")
     if evaluated < completed:
@@ -189,6 +244,40 @@ def temporal_validity(assessment, result, raw, as_of):
                 boundaries.append({"propositionId": pid, "kind": key, "date": when.isoformat()})
                 if applicable < when <= evaluated:
                     reasons.add("LEGAL_TRANSITION_CROSSED")
+        if "intervals" in lv:
+            if interval_cache is not None:
+                if pid not in interval_cache:
+                    interval_cache[pid] = compile_intervals(record, registry)
+                compiled = interval_cache[pid]
+            else:
+                compiled = compile_intervals(record, registry)
+            selected, interval_reasons = interval_projection(compiled, applicable, evaluated)
+            reasons.update(interval_reasons)
+            intervals[pid] = selected
+            for start, end, interval, supported, _ in compiled:
+                if supported:
+                    boundaries.append({"propositionId": pid, "kind": interval["boundaryKind"], "date": start.isoformat()})
+                    if interval["until"] is not None:
+                        boundaries.append({"propositionId": pid, "kind": "INTERVAL_END", "date": end.isoformat()})
+            if not verification or day(verification) > completed:
+                reasons.add("TEMPORAL_VERIFICATION_UNKNOWN")
+            if selected:
+                force = selected["legalForce"]
+                if (force == "IN_FORCE" and
+                        (("entryIntoForce" in known and evaluated < known["entryIntoForce"]) or
+                         ("repeal" in known and evaluated >= known["repeal"]))):
+                    reasons.add("TEMPORAL_SOURCE_CONFLICT")
+                if selected["application"] == "APPLICABLE" and (
+                        ("applicationFrom" in known and evaluated < known["applicationFrom"]) or
+                        ("applicationUntil" in known and evaluated >= known["applicationUntil"])):
+                    reasons.add("TEMPORAL_SOURCE_CONFLICT")
+                if pid == assessment["propositionId"]:
+                    asserted = assessment.get("dimensions", {}).get("legalForce", {}).get("value")
+                    if asserted not in (None, "UNKNOWN", force):
+                        reasons.add("TEMPORAL_SOURCE_CONFLICT")
+            if lv.get("transitional"):
+                reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+            continue
         if evaluated <= applicable:
             continue
         if not verification or day(verification) > completed:
@@ -209,6 +298,7 @@ def temporal_validity(assessment, result, raw, as_of):
             "reviewCompletedOn": completed.isoformat(),
             "sourceVerificationDate": None,
             "legalValidityVerifiedOnByProposition": verified,
+            "verifiedIntervalsByProposition": intervals,
             "evaluatedAsOf": as_of,
             "status": "REASSESS" if reasons else "VALID",
             "reasons": sorted(reasons),
@@ -261,6 +351,9 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
         require(fid in findings and findings[fid]["code"] in SUBCODES[subcode], "subcode/primary finding mismatch")
         require((fid, subcode) not in seen, "duplicate finding subcode")
         seen.add((fid, subcode))
+        if subcode in source_blockers.SEMANTIC_SUBCODES:
+            require(findings[fid].get("missingSource") or findings[fid].get("evidenceIds"),
+                    "specific source finding requires a named source or evidence")
         if subcode == "CONTRADICTORY_SOURCES":
             require(item["disposition"] == "CONFLICT", "contradictory sources require CONFLICT disposition")
     open_codes = {f["code"] for f in findings.values() if f["severity"] in protocol.BLOCKING and
@@ -366,6 +459,7 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
             stale.append("SOURCE_DIGEST_CHANGED_OR_MISSING")
         if any(v is None for v in expected_sources.values()) or any(v is None for v in a["sourceDigests"].values()):
             stale.append("SOURCE_UNKNOWN")
+    stale.extend(source_recheck.validate_links(a, result, item, indexed_results, passages, raw))
     return sorted(set(stale))
 
 
@@ -395,6 +489,7 @@ def review_status(record, observations, live=False, blocked=False):
 def project(pid, entries, domains, as_of):
     """No latest-writer wins. Different scopes are not conflated into a global conclusion."""
     out, conflicts, references, scope_by_dimension = {}, [], {}, {}
+    current_entries = [e for e in entries if assessment_current(e, as_of)]
     for key, unknown in {**UNKNOWN, **{f"productRelevance/{d}": "UNKNOWN" for d in domains}}.items():
         candidates = []
         for entry in entries:
@@ -402,7 +497,20 @@ def project(pid, entries, domains, as_of):
             d = (a["productRelevance"].get(key.split("/", 1)[1]) if key.startswith("productRelevance/")
                  else a["dimensions"].get(key))
             if d and assessment_current(entry, as_of):
-                candidates.append((entry["id"], d))
+                # Supersede only the source-blocked dimension with an explicitly
+                # rechecked dimension of identical scope. All other attestations remain.
+                def replaced_by(other):
+                    newer = other["assessment"]
+                    replacement = (newer["productRelevance"].get(key.split("/", 1)[1])
+                                   if key.startswith("productRelevance/") else newer["dimensions"].get(key))
+                    return (newer.get("sourceRechecks") and replacement and replacement["value"] != unknown and replacement["evidenceRefs"]
+                            and not replacement["missingSources"] and d["missingSources"]
+                            and all(d.get(k) == replacement.get(k) for k in ("reviewedScope", "scenario", "canonicalId"))
+                            and any(link["resultReference"] == a["resultReference"]
+                                    and set(d["missingSources"]) <= set(link["reviewedBlockers"])
+                                    for link in newer.get("sourceRechecks", [])))
+                if not any(replaced_by(other) for other in current_entries):
+                    candidates.append((entry["id"], d))
         known = [(i,d) for i,d in candidates if d["value"] != unknown]
         values = {d["value"] for _,d in known}
         scopes = {rejection_inventory.stable({k:d[k] for k in ("reviewedScope","scenario","canonicalId") if k in d}) for _,d in known}
@@ -465,18 +573,20 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     invalid = []
     paths = sorted((root / ASSESSMENTS).glob("*.json"))
     passages = index_passages(root) if paths else {}
+    interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     for path in paths:
         try:
             a = json.loads(path.read_bytes())
             require(path.stem == assessment_id(a), "filename must be content-addressed assessment ID")
             reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies, passages)
-            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of)
+            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry, interval_cache)
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
             by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":reasons,
                                               "temporalValidity":temporal})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
             invalid.append({"file":path.name, "error":str(e)})
     history = rejection_inventory._index_results(results_entries)
+    source_catalog = source_blockers.Catalog(root)
     rows = []
     for pid, record in records.items():
         row = project(pid, by_pid[pid], domains, as_of)
@@ -494,6 +604,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                     "adversarialReview":{k:v["outcome"] for k,v in
                                                          e["assessment"].get("adversarialReview", {}).items()},
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
+        row["sourceBlockerDiagnostics"] = source_blockers.project(
+            pid, raw, source_catalog, [e for e in by_pid[pid] if assessment_current(e, as_of)], indexed)
         rows.append(row)
     finding_links = {(e["assessment"]["resultReference"], f["findingId"], f["subcode"], e["assessment"]["propositionId"])
                      for entries in by_pid.values() for e in entries if assessment_current(e, as_of)
@@ -530,7 +642,9 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
-    return {"schemaVersion":VERSION, "geographicalScope":"BE", "domains":domains,
+    summary["sourceBlockerCounts"] = source_blockers.counts(rows)
+    summary["propositionsWithSourceBlockers"] = sum(bool(r["sourceBlockerDiagnostics"]) for r in rows)
+    return {"schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
             "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
             "sourceRegistryDigest":queue.sha(sorted([k,v["sha256"]] for k,v in source_registry.items())),

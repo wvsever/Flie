@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7017c4119bfdaaa9d460d7ea",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11p112-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5329d379e7247fb7439a774606a6305881d5741a",
+  "startedAt": "2026-12-15T21:34:24Z",
+  "completedAt": "2026-12-15T21:36:45Z",
+  "assigned": ["lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a"],
+  "items": [
+    {
+      "propositionId": "lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a",
+      "inputSha256": "688a2e9d644ba3ddf5960147f91e44c1d96acf990b4451d3be9ca5c71c9d0b3d",
+      "outputSha256": "f2d00ab86ead267f27684e641b40ce8202ae19a74821d24d5b3426b9a5ee67f9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-fullctx-w11p112-a] The title and action present reliance on other entities' technical and professional ability as unconditional. Royal decree of 18 April 2017 art. 73 § 1 (public-procurement-award-royal-decree-2017-04-18, p-1e2472f6449727724a0f92d9), which implements this art. 78 and is archived, restricts it. For the criteria on educational and professional qualifications or relevant professional experience (art. 68 § 4, 6°), the operator may rely on other entities only where those entities will perform the works or services concerned. The operator must also show it will have their resources, for instance by their commitment. The authority checks the entities against the selection criteria and exclusion grounds, and must require replacement of an entity with a mandatory exclusion ground or one that fails a selection criterion. Refusing replacement leads to non-selection. A tenderer reading this record would wrongly rely on a group company's references without that company performing the work. The limitation that the implementing royal decrees were not read is stale, because the decree is archived and a sibling record (lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e) covers art. 73 without being linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions from RD 18 April 2017 art. 73 § 1 (p-1e2472f6449727724a0f92d9): reliance for qualification and experience criteria only if the entity performs the works; proof of available resources (commitment); entities checked against selection criteria and exclusion grounds, with mandatory replacement and non-selection on refusal. Narrow the title. Link lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e and replace the 'royal decrees not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against public-procurement-award-royal-decree-2017-04-18 art. 73 (p-1e2472f6449727724a0f92d9): § 1 limits reliance for qualification and professional-experience criteria to entities that will perform the works or services, requires proof of available resources notably by the entities' commitment, and requires the authority to check the entities and require (arts. 67-68 grounds, failed selection criterion) or allow (art. 69 grounds) their replacement, refusal leading to non-selection; § 2 requires stating the part of the contract and the entities. Added as four conditions with quotes e7-e11 (and e13 for the King's power in art. 78), narrowed title and action to the classic sectors with these conditions, added the art. 4, § 3 limited-value exclusion (e12, p-75eaaf94e46e3ca9e5eb684e), replaced the stale 'royal decrees not read' limitation, linked lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e by DEPENDS_ON and reset review to null.",
+          "resolutionEvidence": [
+            "p-1e2472f6449727724a0f92d9",
+            "p-75eaaf94e46e3ca9e5eb684e",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-fullctx-w11p112-b] The record states without limit that an operator may rely on other entities' technical and professional ability. Art. 78, last paragraph, leaves the detailed rules to the King, and the archived royal decree of 18 April 2017 (public-procurement-award-royal-decree-2017-04-18, art. 73 section 1, applying art. 78 of the Act) sets binding conditions: for criteria on educational and professional qualifications (art. 68 section 4, 6) or relevant professional experience, the operator may rely on other entities only if they will perform the works or services for which that capacity is required; the operator must show it will have the necessary resources, notably by producing those entities' commitment; the authority checks that those entities meet the selection criteria and have no exclusion grounds, must require replacement of an entity with a mandatory exclusion ground or that fails a selection criterion, and may require replacement for optional exclusion grounds, and refusal leads to non-selection. Section 2 requires the operator to state for which part it relies and which entities. A tenderer following the record could cite a group company's or subcontractor's references without that entity carrying out the work, or without a written commitment, and be rejected. The limitation that the royal decrees were not read does not make the unconditioned title correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions citing public-procurement-award-royal-decree-2017-04-18 art. 73 sections 1 and 2: (a) for qualification and relevant professional experience criteria, reliance only if the entity will itself perform the works or services concerned; (b) the operator proves it will have the resources, e.g. by the entity's commitment; (c) the authority verifies the entity against selection criteria and exclusion grounds and must or may require its replacement, failing which the operator is not selected; (d) the operator states the part of the contract and the entities in the ESPD and tender. Narrow the title accordingly, note that for limited-value contracts (art. 4 section 3 of the RD) art. 73 does not apply, and replace the limitation saying the implementing royal decrees were not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against public-procurement-award-royal-decree-2017-04-18 art. 73 (p-1e2472f6449727724a0f92d9): § 1 limits reliance for qualification and professional-experience criteria to entities that will perform the works or services, requires proof of available resources notably by the entities' commitment, and requires the authority to check the entities and require (arts. 67-68 grounds, failed selection criterion) or allow (art. 69 grounds) their replacement, refusal leading to non-selection; § 2 requires stating the part of the contract and the entities. Added as four conditions with quotes e7-e11 (and e13 for the King's power in art. 78), narrowed title and action to the classic sectors with these conditions, added the art. 4, § 3 limited-value exclusion (e12, p-75eaaf94e46e3ca9e5eb684e), replaced the stale 'royal decrees not read' limitation, linked lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e by DEPENDS_ON and reset review to null.",
+          "resolutionEvidence": [
+            "p-1e2472f6449727724a0f92d9",
+            "p-75eaaf94e46e3ca9e5eb684e",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fdbf943c15acaf6f12a06d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e2472f6449727724a0f92d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda56fc67e1bde69dc46bd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63f3009fddbc73d3d81c1b37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac3e0abf51e19952f2bf60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e99bbc5f-3b0e-4d4b-a52d-145580f4c68e": "340d4ec22c2182952d59e98956f76453a973822ec71df531c32ab47f0acee649"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: royal decree of 18 April 2017 art. 73 §§ 1-2 conditions and art. 4 § 3 limited-value exclusion added; title narrowed; stale limitation replaced; DEPENDS_ON lk-e99bbc5f; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 40
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

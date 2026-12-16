@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9d0eec0047f16c25bb02dd1c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-9d0e-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:48Z",
+  "completedAt": "2026-12-16T02:16:09Z",
+  "assigned": [
+    "lk-075caa73-7776-484e-91f7-f97c601844ad",
+    "lk-0b0fc21e-e5ea-4f4e-8963-6eb1ff9b0e19",
+    "lk-0cb01daa-a9a8-4219-8502-3ca91545ca3c",
+    "lk-1304f507-8dac-4801-93ef-e01956c58dd0",
+    "lk-145898ea-629c-4368-b0c0-7ba52fdaf3e3",
+    "lk-1750ba1d-9e45-4cb7-89bf-26b420f4d0a6",
+    "lk-1dc44907-8b5d-4c0c-94e3-6cd6b7b927e6",
+    "lk-24ac21db-4c48-432e-9ef0-c2d8ed5d95a2",
+    "lk-be18b731-4734-456b-b56a-167beb541261",
+    "lk-c2ebf3c4-7a89-4765-aa5d-9f624fea63d3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-075caa73-7776-484e-91f7-f97c601844ad",
+      "inputSha256": "90c42552ca265fde245147553f43908ba489b93ac02debc4e996665e734621fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 7.2.2 § 3 (Act of 22 July 2026) applies art. 7.4.57 §§ 1-3 also to construction contracts qualified as a sale under art. 7.2.2 § 2 (construction plus transfer of the land or volume); the scope record does not mention this cross-reference, so sale-qualified construction contracts may appear outside the construction rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: art. 7.2.2 § 3 extends art. 7.4.57 §§ 1-3 to construction contracts qualified as a sale.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation asks to verify commencement but does not state it: art. 50 of the Act (published 23 September 2026) gives 1 September 2027, and art. 49 keeps contracts concluded before then under the previous rules unless the parties agree otherwise.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State commencement 1 September 2027 (art. 50) and the art. 49 transition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-579a0f8bb3a4b251143b7d6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-665d269422dd94f5d25862ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-445062ffc3c241e10f29c820",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "90c42552ca265fde245147553f43908ba489b93ac02debc4e996665e734621fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.4.55 defines the scope of the construction-contract section, directly relevant to Belgian construction companies once Book 7 applies.",
+        "blind": true
+      },
+      "notes": "Wording matches art. 7.4.55 in the Act and the consolidated Book 7; 'or a significant part' qualifies the works contract limb only, which the action text reflects acceptably."
+    },
+    {
+      "propositionId": "lk-0b0fc21e-e5ea-4f4e-8963-6eb1ff9b0e19",
+      "inputSha256": "0e460d8cdf5e230365c1c66c23d79d94f077839c8577c7f475a305976cc4f093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ef221d7fa5d0584697d7bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6376cc903fdab347e9e9e474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de80515f8b19f05aff5a3d9e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0e460d8cdf5e230365c1c66c23d79d94f077839c8577c7f475a305976cc4f093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company buying materials is a buyer under Title 2 sale rules once Book 7 applies.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.14 first paragraph correctly stated; supplementary per art. 7.1.1; text identical in consolidated Book 7; commencement and art. 49 transition correctly given."
+    },
+    {
+      "propositionId": "lk-0cb01daa-a9a8-4219-8502-3ca91545ca3c",
+      "inputSha256": "bb57a72d7eb374aefeef9465300ef08e0efb2887e06a3afa7383a746fe049341",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines two independently amendable rules from different titles with different actors and contract types: art. 7.3.43 (lender under bruikleen, a gratuitous loan for use per art. 7.3.40) and art. 7.4.13 (provider under a gratuitous services contract). The actor field cites only e1 although the action and exception rely on both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into one record for art. 7.3.43 (uitlener, bruikleen) and one for art. 7.4.13 (opdrachtnemer, dienstencontract ten kosteloze titel), each with its own actor and evidence; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "For art. 7.4.13 the gratuitous character is a condition; art. 7.4.3 presumes a services contract is onerous when the provider is a business, unless proven otherwise, which matters for a construction company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the art. 7.4.13 successor, add the art. 7.4.3 rebuttable presumption as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fc166a33c43364f71e7d2a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52baade6e2aa58d41fe29696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0835d697ef28ff8e6f2fc82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6172bf4061593befbdc45de4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-febefbfdec5dc1db373c03b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40708305c0ff4a439c14c3e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb57a72d7eb374aefeef9465300ef08e0efb2887e06a3afa7383a746fe049341",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may lend equipment or render gratuitous services, so both mitigation rules can apply once Book 7 applies.",
+        "blind": true
+      },
+      "notes": "Both quotes verified verbatim in the Act and consolidated Book 7; substance correct, only granularity blocks."
+    },
+    {
+      "propositionId": "lk-1304f507-8dac-4801-93ef-e01956c58dd0",
+      "inputSha256": "cfe799f08e7741b2c0ce3afabb64b3fe534fb09691ccff1f76cf6c7c5fcc71c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Two sentences of art. 7.4.7 § 1 are combined (payment at time and place of delivery; rebuttable presumption that the price includes execution costs). Acceptable as one price rule, but the presumption is rebuttable ('wordt vermoed') and the action text should say so; art. 7.4.3 (business provider presumed onerous) is useful context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'rebuttably presumed' and add art. 7.4.3 as context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6477e2a43209710a6092a647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dae21a6032876b4d0bbc7922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895c52d1f0b3955bd301a8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cfe799f08e7741b2c0ce3afabb64b3fe534fb09691ccff1f76cf6c7c5fcc71c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.4.7 § 1 is the default payment rule for remunerated works and services contracts of construction companies once Book 7 applies.",
+        "blind": true
+      },
+      "notes": "Text verified in Act and consolidated Book 7; delivery and acceptance link to arts. 7.4.9 and 7.4.21; supplementary per art. 7.1.1, as the limitation says."
+    },
+    {
+      "propositionId": "lk-145898ea-629c-4368-b0c0-7ba52fdaf3e3",
+      "inputSha256": "857829487d7283d993a7c299e94d489204e4cc2665cf3bbf12343ab60b09411c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6477e2a43209710a6092a647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dae21a6032876b4d0bbc7922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895c52d1f0b3955bd301a8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "857829487d7283d993a7c299e94d489204e4cc2665cf3bbf12343ab60b09411c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may render or receive gratuitous services; the reimbursement default of art. 7.4.7 § 2 would then apply once Book 7 applies.",
+        "blind": true
+      },
+      "notes": "Art. 7.4.7 § 2 correctly stated, including the imprudence exclusion for losses; text identical in consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-1750ba1d-9e45-4cb7-89bf-26b420f4d0a6",
+      "inputSha256": "92e49b2fed65cb5b3d37ec039cfc543a0c4e9a5b4b894d46bf9136d882db8c4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Kind 'exception' fits poorly: art. 7.4.30 is a permission with a limit. For mandates, art. 7.4.35 sets its own regime (substitution presumed permitted, liability depending on permission), and art. 7.4.31 gives the auxiliary a non-excludable direct claim against the client; neither is referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Consider kind 'permission' and add references to arts. 7.4.31 and 7.4.35.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-833684110a2fe32f64f4dae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85b726e57decb73e71512963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad6b47254772facee67ce58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "92e49b2fed65cb5b3d37ec039cfc543a0c4e9a5b4b894d46bf9136d882db8c4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Use of subcontractors (hulppersonen) is central to construction contracting.",
+        "blind": true
+      },
+      "notes": "Art. 7.4.30 verified verbatim in the Act and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-1dc44907-8b5d-4c0c-94e3-6cd6b7b927e6",
+      "inputSha256": "8fe630a9c07836c5386a1b167a10ca832d66088c794cde36bf58f6f245c938ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7.4.40 lets the mandatary (lasthebber) terminate the mandate at any time unless the mandate was concluded in the common interest of both parties, with art. 7.4.33 § 2 second paragraph applying by analogy. Mandates are services contracts (art. 7.4.2), so this special rule displaces the § 1 prohibition for remunerated fixed-term mandates; the record states the prohibition for every provider and only mentions 'special mandates' vaguely.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: for a mandate (lastgeving), art. 7.4.40 allows the mandatary to terminate at any time unless concluded in the common interest of both parties, with compensation as in art. 7.4.33 § 2 second paragraph; art. 7.4.41 requires continuing urgent matters.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7.4.33 § 2 (gratuitous fixed-term contracts may be terminated at any time, with compensation) is not an exception to § 1 but a separate rule for a different contract type; it is better kept as context or its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move § 2 to a limitation or a separate record and keep this record on § 1.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f6dd7219c06e0dea0aed233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526e8b0da7f02542b5d84c64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a26caba63ac8eab90ee72f47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8fe630a9c07836c5386a1b167a10ca832d66088c794cde36bf58f6f245c938ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works contracts are remunerated services contracts; the provider-termination rule matters for fixed-term contracts once Book 7 applies.",
+        "blind": true
+      },
+      "notes": "Art. 7.4.33 quotes verified in the Act and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-24ac21db-4c48-432e-9ef0-c2d8ed5d95a2",
+      "inputSha256": "98969faa2a0a512ce5a0a932b2d52fbf4555952a708b0d89f1394c033a12059a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca00c2ed5de294e9aa927de6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3faa97d46fe19eb6e45d1b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb6141fe96a7257d486fdc6a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree designating animal species and defects under art. 7.2.31 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "98969faa2a0a512ce5a0a932b2d52fbf4555952a708b0d89f1394c033a12059a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company buying materials relies on the general sale conformity warranty, where it bears this burden of proof once Book 7 applies.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.31 correctly stated; consumer presumptions in arts. 7.2.47-7.2.49 verified as referenced (art. 7.2.41 makes that section mandatory for consumers). The animal list depends on a royal decree not archived."
+    },
+    {
+      "propositionId": "lk-be18b731-4734-456b-b56a-167beb541261",
+      "inputSha256": "1dc10df552ea80b446bf2259cefac5e9daa66cdc71fd02c822688df394b93d4f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins several independently amendable rules from three articles: compensable damage and the EUR 500 deductible (art. 6.51, amendable by the King under § 3), the ten-year lapse (art. 6.52 § 1), the three-year limitation (art. 6.52 § 2) and the nuclear exclusion (art. 6.55). Kind 'deadline' covers only part of it and the title is a multi-rule summary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into: (1) art. 6.51 compensable damage, private-use condition, defective-product exclusion and EUR 500 deductible; (2) art. 6.52 § 1 ten-year lapse; (3) art. 6.52 § 2 three-year limitation with old Civil Code suspension and interruption rules; (4) art. 6.55 nuclear exclusion as a scope limit. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 44 of the Act of 7 February 2024 applies Book 6 only to facts that occurred after 1 January 2025; earlier facts stay under the repealed Act of 25 February 1991 (art. 43). Art. 6.52 § 2 second paragraph (old Civil Code suspension and interruption rules apply) is omitted. The archived old Civil Code art. 2277ter concerns claims by public authorities for environmental damage costs, so 'not read' can be resolved.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 44 transition, the suspension/interruption sentence, and the content of art. 2277ter.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf37b46b3bc6f262ce0cfb77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081a4372b3bb2dd5305f326c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed3ac0901401908de8200c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7acc945cb623d1d13123b6e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a8a7aef831473e18fa9c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256d14015834de5090430f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71f9c62f562492e056cd2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 22 July 1985 on nuclear third-party liability (not archived)",
+        "Belgian transposition of Directive (EU) 2024/2853 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1dc10df552ea80b446bf2259cefac5e9daa66cdc71fd02c822688df394b93d4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that installs products can be a producer or supplier, or an injured party, under the product liability section.",
+        "blind": true
+      },
+      "notes": "All quotes verified in the archived Act of 7 February 2024; substance correct, only granularity blocks. Later Book 6 amendments and transposition of Directive 2024/2853 not verifiable in the archive."
+    },
+    {
+      "propositionId": "lk-c2ebf3c4-7a89-4765-aa5d-9f624fea63d3",
+      "inputSha256": "393839c26722092e41e8a0c01fe66856298075a51fd5f5a15304bb3844fe4568",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a99cd88a282a45bbd63d964e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a61f30b85b4318fd1f9eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-151eea8559310327779b8d3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "393839c26722092e41e8a0c01fe66856298075a51fd5f5a15304bb3844fe4568",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies selling and installing consumer goods may give commercial guarantees covered by arts. 7.2.63-7.2.67 once Book 7 applies.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.67 verified verbatim in consolidated Book 7 and the Act; 1 September 2027 and art. 49 correct; old Civil Code art. 1649septies is the archived rule now in force."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

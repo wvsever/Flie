@@ -1,0 +1,530 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9ae33530616fa4a69898429a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-9ae3-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ed52c778b3dbefb0e7494ea506d618673c7c270",
+  "startedAt": "2026-12-16T02:21:22Z",
+  "completedAt": "2026-12-16T02:30:53Z",
+  "assigned": [
+    "lk-16c4a987-5270-4fab-9b7c-ac2ec14e8f88",
+    "lk-34df206e-03fe-46a5-a774-3825e0055d61",
+    "lk-84bb6072-3bca-4d6e-ab85-2b163eb4f891",
+    "lk-8fb6b26b-d925-47ec-baad-2273ef287a16",
+    "lk-96d2302b-1924-4272-ae8c-9ff5e1b12873",
+    "lk-e57aa5bf-b911-4d10-96ae-aa91f5fc2c22"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-16c4a987-5270-4fab-9b7c-ac2ec14e8f88",
+      "inputSha256": "a580b8fefd0900b56956fbaf33834dffda0ba9f82a5fc74ff7cb42e2bf37b198",
+      "outputSha256": "6abf8fe4fa8c4267836b3d9e2601e2d82deffcb1052cda3ebfc9eeeb1bb9a76d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] Criminal Code Book I (Act of 29 February 2024, in force 1 September 2026; archived criminal-code-book-1-introduction-act-2024-02-29) art. 78 § 1 reads a penalty in a special law that is not described as a Criminal Code level 1-8 penalty according to its maximum; a maximum fine above EUR 25 is read as a level-1 penalty, and the minimum and maximum fine amounts set in the special law are multiplied by 8 for facts after its entry into force (opdeciemen of the Act of 5 March 1952 only for earlier facts). The ELC 'sanction levels' of art. XV.70 are the Code's own scale of fines, not the Criminal Code levels of art. 36, and the archived harmonisation acts of 3 and 30 March 2026 do not adapt art. XV.70. The record states the nominal XV.70 amounts as the fine and leaves the multiplier as an unchecked opdeciemen point, so the amount it gives for current facts is stale and about one eighth of the applicable range.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Replace the quantity by: for facts from 1 September 2026, Criminal Code Book I art. 78 § 1, 9° and second paragraph: read as a level-1 penalty, fine EUR 208 to EUR 80,000 (26 and 10,000 multiplied by 8); for earlier facts EUR 26 to 10,000 increased by the opdeciemen in force at the time; whether the turnover-percentage maximum is also multiplied is not stated and stays unknown. Cite art. 78 as evidence and drop the 'opdeciemen not checked' limitation.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified Criminal Code art. 78 § 1, first paragraph 9° and second paragraph (passage p-2c025f9cf55afa75c207eb8e), in force 1 September 2026 under art. 38 of the Act of 29 February 2024 (p-f0803676ea34e8a468ce19c1), and ELC art. XV.69 (p-60e437bbe9db01a9118aaf24). The quantity now states the art. XV.70 nominal amount and separately the art. 78 reading: level 1, EUR 208 to EUR 80,000 for facts from 1 September 2026, opdeciemen for earlier facts; the 'opdeciemen not checked' limitation is replaced. The turnover maximum's multiplication stays unknown, and because the ELC's own 'niveau' scale is not expressly equated with the Criminal Code levels in any archived text, the reading is stated as the text's reading, not a settled payable amount.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-60e437bbe9db01a9118aaf24",
+            "p-bab0aa799dbf90193488db04"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The fine is stated as EUR 26 to EUR 10,000 (or 4% of turnover) from art. XV.70 as if those were the amounts a court applies. Art. XV.69 applies Book I of the Criminal Code to Code offences, and from 1 September 2026 Criminal Code Book I art. 78 par. 1 governs special-law penalties not described as a level 1 to 8 penalty of the Criminal Code: a fine-only maximum above EUR 25 is read as a level-1 penalty with the minimum and maximum multiplied by 8 (EUR 208 to EUR 80,000) for facts from 1 September 2026, and increased by the surcharges (opdeciemen) of the Act of 5 March 1952 for earlier facts. The record neither applies nor bounds this, and says only that opdeciemen were 'not checked'. Whether art. 78 applies to the Code's own 'level 2' scale and how it treats the turnover ceiling and the EUR 2 million cap of art. XV.70 par. 2 is not established in the archived texts.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "State the art. XV.70 amounts as the nominal amounts in the Code (adding 'in the last closed financial year' and the EUR 2 million maximum when turnover is unknown), then add that under Criminal Code Book I art. 78 (in force 1 September 2026) fine amounts in special laws are multiplied by 8 for facts from that date and by the opdeciemen for earlier facts; mark the application to the Code's level scale and to the turnover ceiling as unknown rather than computing a final amount.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As proposed: art. XV.70 amounts stated as nominal with 'last closed financial year' and the EUR 2 million cap of § 2; Criminal Code art. 78 reading added (times 8 from 1 September 2026, opdeciemen for earlier facts), with application to the Code's level scale and to the turnover ceiling marked unknown; art. 78 § 6 noted.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-bab0aa799dbf90193488db04",
+            "p-60e437bbe9db01a9118aaf24"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e56f34efb6f6a7d0712dd74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc1ca7e20f616f0e229e9bbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code of Economic Law administrative fine and settlement procedure (arts. XV.60/1 ff., XV.61), archived, not analysed"
+      ],
+      "notes": "LR5 improvement 2026-12-16: quantity split into the nominal art. XV.70 amount (with last-closed-financial-year basis and EUR 2 million cap) and the Criminal Code art. 78 reading from 1 September 2026; stale opdeciemen limitation replaced; formal review set to null."
+    },
+    {
+      "propositionId": "lk-34df206e-03fe-46a5-a774-3825e0055d61",
+      "inputSha256": "57c16e160d667e67e8025028d7d061fe8299956722d8dc13883ee2cdbcaa29a0",
+      "outputSha256": "2f567678cfc444f7ad8480ca2219d0e44cb7889075f9b6d6ff076e22ed2c38bd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] Criminal Code Book I (Act of 29 February 2024, in force 1 September 2026; archived criminal-code-book-1-introduction-act-2024-02-29) art. 78 § 1 reads a penalty in a special law that is not described as a Criminal Code level 1-8 penalty according to its maximum; a maximum fine above EUR 25 is read as a level-1 penalty (the XV.70 level-3 sanction is a fine only), and the minimum and maximum fine amounts set in the special law are multiplied by 8 for facts after its entry into force (opdeciemen of the Act of 5 March 1952 only for earlier facts). The ELC 'sanction levels' of art. XV.70 are the Code's own scale of fines, not the Criminal Code levels of art. 36, and the archived harmonisation acts of 3 and 30 March 2026 do not adapt art. XV.70. The record states the nominal XV.70 amounts as the fine and leaves the multiplier as an unchecked opdeciemen point, so the amount it gives for current facts is stale and about one eighth of the applicable range.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Replace the quantity by: for facts from 1 September 2026, Criminal Code Book I art. 78 § 1, 9° and second paragraph: read as a level-1 penalty, fine EUR 208 to EUR 200,000 (26 and 25,000 multiplied by 8); for earlier facts EUR 26 to 25,000 increased by the opdeciemen in force at the time; whether the turnover-percentage maximum is also multiplied is not stated and stays unknown. Cite art. 78 as evidence and drop the 'opdeciemen not checked' limitation.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified Criminal Code art. 78 § 1 9° and second paragraph (p-2c025f9cf55afa75c207eb8e) with art. 38 (p-f0803676ea34e8a468ce19c1) and ELC art. XV.69: the quantity now states the XV.70 nominal level-3 amount and the art. 78 reading, level 1, EUR 208 to EUR 200,000 for facts from 1 September 2026 and opdeciemen for earlier facts; turnover maximum and the Code-level equivalence stay unknown.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-60e437bbe9db01a9118aaf24",
+            "p-bab0aa799dbf90193488db04"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The level-3 fine is stated as EUR 26 to EUR 25,000 (or 6% of turnover) from art. XV.70 as if final. From 1 September 2026 Criminal Code Book I art. 78 par. 1 (applied through art. XV.69) reads a special-law fine-only maximum above EUR 25 as level 1 with the minimum and maximum multiplied by 8 (EUR 208 to EUR 200,000) for facts from that date, and increased by the 1952 opdeciemen for earlier facts. The record does not apply or bound this; whether art. 78 applies to the Code's own level scale and to the turnover-based ceiling is not established.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Present the XV.70 amounts as nominal, add 'last closed financial year' and the EUR 2 million cap of XV.70 par. 2, and add the Criminal Code Book I art. 78 reading (x8 from 1 September 2026; opdeciemen for earlier facts), marking its application to the Code's level scale and the turnover ceiling as unknown.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As proposed: nominal XV.70 amount with last closed financial year and the EUR 2 million cap, plus the Criminal Code art. 78 reading with its application to the Code's level scale and the turnover ceiling marked unknown.",
+          "resolutionEvidence": ["p-2c025f9cf55afa75c207eb8e", "p-bab0aa799dbf90193488db04"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] Art. XV.84 penalises bad-faith breaches of Book VI and its implementing decrees, so a bad-faith breach of a provision listed in XV.83 is penalised at level 3; the record leaves the relation to XV.83 as an unverified reading although the text itself is general.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that bad faith is the distinguishing condition and that the exclusions are limited to XV.85, XV.85/1, XV.86, XV.126 and VI.104.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation now says that on its wording art. XV.84 covers bad-faith breaches of Book VI generally, so a bad-faith breach of a provision listed in XV.83 falls under level 3, subject only to the listed exclusions; case law not verified.",
+          "resolutionEvidence": ["p-9aa71b45078ca770e08397ad"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aa71b45078ca770e08397ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code of Economic Law administrative fine and settlement procedure (arts. XV.60/1 ff., XV.61), archived, not analysed"
+      ],
+      "notes": "LR5 improvement 2026-12-16: quantity split into nominal art. XV.70 level-3 amount and the Criminal Code art. 78 reading; bad-faith relation to art. XV.83 clarified; formal review set to null."
+    },
+    {
+      "propositionId": "lk-84bb6072-3bca-4d6e-ab85-2b163eb4f891",
+      "inputSha256": "918771da14db367fb46e400ff23753574aeeb239ab30d27faf50bea6ea901eea",
+      "outputSha256": "55981a75179ae511ff2a295ad14e1075cb17e0b6ac20f8a08a3216582ff6fa84",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record combines three limitation rules with distinct triggers: actions from carriage of goods (six months domestic, one year international, with their own start points), actions from carriage of persons (two years, independently amended by the Act of 5 November 2023, in force 21 December 2023) and recourse actions (one month from the summons, on pain of forfeiture). The passenger rule is independently amendable and has no bearing on goods claims; under the LR5 atomicity probe it needs its own record.",
+          "evidenceIds": ["e1", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) goods carriage limitation with start points and exclusions (sick transport, criminal offence), with the recourse-action period either kept as a linked sub-rule or as its own record, and (b) passenger carriage limitation of two years from the event (since 21 December 2023), excluding actions from a criminal offence.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. X.49 (p-91942ed99eb83887d2f38389): three paragraphs with distinct triggers. Split into lk-4ebfbfe8 (goods carriage, first and second paragraphs, exclusions of sick transport and criminal offences), lk-541aa75a (passenger carriage, two years since 21 December 2023) and lk-5aa5e873 (recourse actions, one month, forfeiture), each with the Title 4 heading as scope (no separate scope article), the 1 November 2018 insertion and the unread transitional rules stated as unknown.",
+          "resolutionEvidence": ["p-91942ed99eb83887d2f38389", "p-46630e795877f465f9b9234d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91942ed99eb83887d2f38389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46630e795877f465f9b9234d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5466b2c4795067f9c8ec6b9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "CMR Convention (limitation rules for international road carriage), not analysed",
+        "Act of 15 July 2013 on road haulage, not analysed",
+        "Transitional provisions of the Acts of 15 April 2018 and 5 November 2023 (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into goods-carriage, passenger-carriage and recourse-action records; original keeps its claims with lifecycle SPLIT and a dated limitation line; formal review set to null.",
+      "successorIds": [
+        "lk-4ebfbfe8-0876-4295-959d-731932469161",
+        "lk-541aa75a-d7a3-4e80-b59a-50530cb259b4",
+        "lk-5aa5e873-8819-49ea-a72f-1c458b56dd85"
+      ]
+    },
+    {
+      "propositionId": "lk-8fb6b26b-d925-47ec-baad-2273ef287a16",
+      "inputSha256": "f0945a48080d42a005ce4a67903a7bf77ab2ab04bee499b494a11d1def1c176f",
+      "outputSha256": "4fcc2a5c50588368d90f45c878bb7d616c95884438ab5f219a8c49e5a08fb527",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. XVI.2 contains two rules: an information duty (give the complaints service's telephone and fax number and e-mail address, in addition to the art. III.74 data) and a naming prohibition (the service's name may not refer to ombuds, mediation, conciliation, arbitration, qualified entity or out-of-court dispute resolution). The record files the prohibition as a 'condition' of the information duty, which inverts the logic: the duty does not depend on the name, and the prohibition applies to any complaints service whether or not the contact details are given.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Split into (a) the information duty, conditional on a complaints service existing, and (b) a prohibition on naming the complaints service with the listed terms; remove the prohibition from conditions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. XVI.2 (p-e01c144b663840dae0fe59ff): the second sentence ('Deze dienst mag in zijn benaming geen verwijzing maken...') is a prohibition independent of the contact-details duty. Split into lk-09695876 (information duty, conditional on a complaints service existing) and lk-6768b662 (naming prohibition, full list of terms quoted); the prohibition is no longer a condition. Scope (Title 2 of Book XVI, art. XVI.1) and the art. XV.125 penalty are stated as context.",
+          "resolutionEvidence": [
+            "p-e01c144b663840dae0fe59ff",
+            "p-0866e8bde94bee302c133a4b",
+            "p-5b2717aa984a06c7d2b8b7e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e01c144b663840dae0fe59ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0866e8bde94bee302c133a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac090bb612c628e4e235156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b2717aa984a06c7d2b8b7e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Transitional provisions of the Acts of 4 April 2014 and 26 October 2015 (not archived separately)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into the information duty and the naming prohibition; original keeps its claims with lifecycle SPLIT; formal review set to null. Review a passed the record without findings.",
+      "successorIds": [
+        "lk-09695876-f7b0-414a-bd77-ea33bb2be85a",
+        "lk-6768b662-200b-4b99-a5c0-deaf4fdb26ae"
+      ]
+    },
+    {
+      "propositionId": "lk-96d2302b-1924-4272-ae8c-9ff5e1b12873",
+      "inputSha256": "5a4f64e23b82fcc86d9bcd9cfcd2c4817354d33446590f28f2fc4798d7c594d3",
+      "outputSha256": "22d43e3c2dc4c8ef7ff0a8aec438b04d114efd85b1736768f0d3f07d251d2c15",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins the general clause (VI.91/3), the blacklist (VI.91/4), the sanction (VI.91/6) and the scope (VI.91/1). These form one coherent rule on B2B unfair terms with one actor and consequence, so no split is needed; the § 3 extension to co-owners' associations with more than 25% professional lots is not mentioned.",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Optionally add the art. VI.91/1 § 3 extension to the scope text.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. VI.91/1 § 3 (p-33928fffd760cb8a5204a764, in force 31 March 2024): the co-ownership extension is now in the actor of both successors. Review a's view that no split is needed is outweighed by review b's finding that arts. VI.91/3 and VI.91/4 have different triggers and penalties (only VI.91/4 is listed in art. XV.83).",
+          "resolutionEvidence": ["p-33928fffd760cb8a5204a764", "p-bc1ca7e20f616f0e229e9bbb"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record merges the general open norm of art. VI.91/3 (a term creating a manifest imbalance is unfair, assessed on all circumstances under par. 2) with the per-se blacklist of art. VI.91/4. They have different triggers and different consequences: only art. VI.91/4 (and decrees completing it) is criminally penalised at level 2 by art. XV.83 12/1, while a VI.91/3 term is only void under art. VI.91/6. The nullity rule is also filed as a 'condition', which it is not.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "Split into (a) art. VI.91/3 general unfairness test with the par. 2 assessment criteria and the main-subject/price exclusion, and (b) art. VI.91/4 blacklist; state art. VI.91/6 nullity and severability as the consequence in both, not as a condition; keep the art. VI.91/1 scope exclusions and add the par. 3 extension to associations of co-owners.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. VI.91/1-VI.91/7 and XV.83 12°/1: split into lk-20d86327 (art. VI.91/3 general test with the § 2 assessment criteria and the main-subject/price exclusion) and lk-bde6ae5c (art. VI.91/4 blacklist, penalised under art. XV.83, completable by royal decree under art. VI.91/7); art. VI.91/6 nullity and severability stated as the consequence in the action of each, not as a condition; art. VI.91/1 §§ 1-2 exclusions and § 3 extension kept.",
+          "resolutionEvidence": [
+            "p-33928fffd760cb8a5204a764",
+            "p-6d8df4f7a057398820f3eded",
+            "p-f6a9eae3ff6fcaf681a8230a",
+            "p-bc1ca7e20f616f0e229e9bbb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a9eae3ff6fcaf681a8230a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc1ca7e20f616f0e229e9bbb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 4 April 2019 (transitional rule for Title 3/1; not archived)",
+        "Royal decrees under art. VI.91/7 completing arts. VI.91/4 and VI.91/5 (none archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into the general unfairness test (VI.91/3) and the blacklist (VI.91/4), nullity as consequence, co-ownership extension added; original keeps its claims with lifecycle SPLIT; formal review set to null.",
+      "successorIds": [
+        "lk-20d86327-ecf3-4026-9d57-e1dcf3c36118",
+        "lk-bde6ae5c-0b64-4ca1-82d7-de24809e2f6f"
+      ]
+    },
+    {
+      "propositionId": "lk-e57aa5bf-b911-4d10-96ae-aa91f5fc2c22",
+      "inputSha256": "b27be7c11a6ac0c50d1b927e1f4bff7bd894228b7c10f3819f93bcc38847d8b7",
+      "outputSha256": "e7471601e217a3021a57e42220d79dbe39e8163d3f1c6208156abef980b6db39",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles at least six independently amendable rules with different actors and instruments: euro-only consignment and the securities derogation (art. 1), data and documents set by the Minister for consignment and release (arts. 2-3), identification numbers by the filer (art. 2 second paragraph), the interest rate and its monthly calculation with floor and cap (arts. 4, 4/1), the repeal and entry into force (art. 6, header), and the compulsory electronic application under the Act of 11 July 2018, art. 6. Arts. 4 and 4/1 were already amended separately in 2023 and 2026, which shows they change independently.",
+          "evidenceIds": ["e1", "e8", "e9", "e12", "e15", "e19"],
+          "proposedCorrection": "Split into: (a) euro-only consignment with the securities derogation (art. 1); (b) Minister sets consignment and release documents, filer gives national register and KBO numbers (arts. 2-3); (c) interest rate (arts. 4, 4/1, 4/2) with the art. 4 second-paragraph 0% derogation; keep the electronic application in the existing Act record (lk-1c7ae15d-e5a6-4496-aa20-e9f6078ea29a) and the repeal/entry into force as timing of each.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 1-7 of the royal decree of 4 May 2020: split into lk-79c95f16 (art. 1, with the art. 5 conversion of existing foreign-currency consignments as transition), lk-bee8b19f (art. 2 second paragraph) and lk-1145e98d (arts. 4, 4/1, 4/2); the Minister's powers (arts. 2 first paragraph, 3), the repeal (art. 6) and the electronic application (Act art. 6, lk-1c7ae15d) are context.",
+          "resolutionEvidence": [
+            "p-1bb40b1a7d871f741e636fa7",
+            "p-fd67ca4c9a72d6ff4e30691c",
+            "p-48a8638af7cf1bd43fe11dc4",
+            "p-0f2cf2dc336c958f84a96386",
+            "p-46464f0d5f9b41e30bbbe4af",
+            "p-0ea84f22d0cb5477dac872a9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] The title states without qualification that consignments earn interest equal to the one-year OLO yield, but art. 4 second paragraph (in force 1 March 2026) sets 0% for dormant assets and assets of vanished holders, and art. 4/1 applies only to the first paragraph. The derogation is only listed in the limitations as 'not claimed', so the interest claim is overgeneralised.",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "In the interest record, add the art. 4 second-paragraph 0% derogation as an exception with evidence from p-48a8638af7cf1bd43fe11dc4, and state that the rate set under art. 4/1 applies to the month after the calculation (art. 4/2).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 4 second paragraph (p-48a8638af7cf1bd43fe11dc4, from 1 March 2026): stated as an exception in lk-1145e98d; art. 4/1 stated to apply to the first-paragraph rate, and art. 4/2 (rate applies to the month after the calculation) added.",
+          "resolutionEvidence": [
+            "p-48a8638af7cf1bd43fe11dc4",
+            "p-0f2cf2dc336c958f84a96386",
+            "p-46464f0d5f9b41e30bbbe4af"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus a f3] The compulsory electronic application under Act art. 6 is subject to art. 7 § 1, third paragraph (persons established abroad may be exempted if they show they lack the means).",
+          "evidenceIds": ["e20"],
+          "proposedCorrection": "Mention the art. 7 § 1 exemption or leave the e-application to the Act record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Left to the Act record lk-1c7ae15d as proposed; lk-bee8b19f refers to Act arts. 6 and 7 for the electronic application instead of restating it.",
+          "resolutionEvidence": ["p-ff2e0daa43fa2535efeb9725"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] One record bundles at least six independently amendable rules with different actors: euro-only acceptance with the securities derogation (art. 1), the Minister's power to set consignment data and release documents (arts. 2 first par. and 3), the filer's duty to give national register/KBO numbers (art. 2 second par.), the interest rate and its monthly calculation (arts. 4, 4/1), the repeal of the 1935 ministerial decree and entry into force (art. 6 and header), and the compulsory electronic application of the Act of 11 July 2018 art. 6. Arts. 4 and 4/1 were amended separately in 2023 and 2026.",
+          "evidenceIds": ["e1", "e8", "e9", "e12", "e15", "e19"],
+          "proposedCorrection": "Split into separate records at least for: art. 1 (euro only, securities derogation, valueless securities struck off); art. 2 second par. (identification numbers by the filer); arts. 4-4/2 (interest); and link the existing Act art. 6 record instead of restating it. Ministerial powers and the repeal can be limitations or context.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split as proposed into art. 1 (euro only, securities derogation, valueless securities struck off), art. 2 second paragraph (identification numbers) and arts. 4-4/2 (interest); the Act art. 6 record is linked, not restated; Minister's powers and repeal are context.",
+          "resolutionEvidence": [
+            "p-1bb40b1a7d871f741e636fa7",
+            "p-fd67ca4c9a72d6ff4e30691c",
+            "p-48a8638af7cf1bd43fe11dc4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] The title and quantity say consignments earn interest equal to the one-year OLO yield, but since 1 March 2026 art. 4 second par. sets 0% for consignments of dormant assets (Act of 24 July 2008, chapter V) and assets of vanished holders or of deceased holders whose heirs vanished, and art. 4/1 now applies only to the first paragraph. These are listed only as 'not claimed' in the limitations, so the stated rule is overbroad; Act of 11 July 2018 art. 20 cases without interest are likewise only bounded.",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "In the interest record, add the art. 4 second par. 0% exception (from 1 March 2026) as an exception and the art. 20 Act cases as an explicit exception or bounded limitation, and state that the 0%-2.50% floor and cap apply to the first-paragraph rate.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-1145e98d states the art. 4 second-paragraph 0% exception from 1 March 2026 and the Act of 11 July 2018 art. 20 no-interest cases as exceptions, and the 0%-2.50% floor and cap as applying to the first-paragraph rate calculated under art. 4/1.",
+          "resolutionEvidence": [
+            "p-48a8638af7cf1bd43fe11dc4",
+            "p-0f2cf2dc336c958f84a96386",
+            "p-afc1715419f378e768aa0903"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bb40b1a7d871f741e636fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd67ca4c9a72d6ff4e30691c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49c18066566be682ed57f20d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a8638af7cf1bd43fe11dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2cf2dc336c958f84a96386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46464f0d5f9b41e30bbbe4af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ea84f22d0cb5477dac872a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4166b83ce4600911a58fec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20522f99cb9a08f432a5e6e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6b5902ac6a23ffc8b49a1e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afc1715419f378e768aa0903",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d93a43e4e645f3ac39608c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff2e0daa43fa2535efeb9725",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree under arts. 2 and 3 of the royal decree of 4 May 2020 (not archived)",
+        "Royal decrees of 7 April 2023 and 23 January 2026 as separate texts (not archived)",
+        "National Register Act (archived, not analysed for the identification-number record)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into euro-only (art. 1), identification numbers (art. 2 second paragraph) and interest (arts. 4-4/2 with the 0% derogation and Act art. 20 cases); original keeps its claims with lifecycle SPLIT; formal review set to null.",
+      "successorIds": [
+        "lk-79c95f16-2dfb-49a1-a579-515ffe4c7e35",
+        "lk-bee8b19f-735f-431d-b1e7-17c5b87c201a",
+        "lk-1145e98d-7171-4835-8258-0fc368a706f5"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7700 propositions; no error or warning for the edited or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7700 records, 1303 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w9/stage-imp/run-lr5-opus-w9-9ae3-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

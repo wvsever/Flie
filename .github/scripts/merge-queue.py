@@ -2,6 +2,7 @@
 import base64
 from collections import OrderedDict
 import datetime
+import decimal
 import hashlib
 import importlib.util
 import json
@@ -9,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -368,6 +370,197 @@ def run_failure(run):
     return classify_failure(jobs, annotations)
 
 
+
+# Formatting recovery is opt-in via queue:ready, uses trusted main's formatter/configuration,
+# and never checks out or executes a PR. The workflow token cannot trigger ordinary push CI;
+# after a repair the existing exact-head CI dispatch path is used.
+FORMAT_REPAIR_MESSAGE = "style: repair Prettier formatting (merge queue)"
+FORMAT_REPAIR_ATTEMPTED = set()
+FORMAT_JOB_STEPS = {
+    "Static and repository checks": "Audit, format, lint, type check, demo quota tests and repository checks",
+    "Legal formatting and repository checks": "Format legal JSON",
+}
+FORMAT_SUFFIXES = {".json", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".scss", ".html"}
+FORMAT_MAX_FILES = 12
+FORMAT_MAX_BYTES = 512 * 1024
+
+
+def format_repair_path(path):
+    """Exclude legal records, source archives, workflow/config files and generated material."""
+    parts = path.split("/")
+    if any(part in {"", ".", "..", "node_modules", "dist", "coverage", ".angular", ".wrangler"} for part in parts):
+        return False
+    if any(part.startswith(".") for part in parts):
+        return False
+    if path.startswith("docs/legal-knowledge/"):
+        return path.endswith(".schema.json") and not path.startswith("docs/legal-knowledge/generated/")
+    if path.startswith(("legal-sources/", "legal-factory/", "docs/")):
+        return False
+    name = parts[-1]
+    if name in {"package.json", "package-lock.json", "npm-shrinkwrap.json"}:
+        return False
+    return Path(path).suffix.lower() in FORMAT_SUFFIXES
+
+
+def format_config_changed(files):
+    return any(Path(f["filename"]).name.startswith((".prettier", "prettier.config", ".editorconfig"))
+               or Path(f["filename"]).name in {"package.json", "package-lock.json", ".npmrc", ".nvmrc"}
+               for f in files)
+
+
+def format_jobs_only(jobs):
+    """Only these failed job/step shapes are candidates; the combined static step is
+    ambiguous, so actual formatting changes must be demonstrated independently."""
+    failed = [j for j in jobs if j.get("conclusion") not in {"success", "skipped", "neutral"}
+              and j.get("name") != CHECK]
+    if len(failed) != 1:
+        return False
+    job = failed[0]
+    bad = [step["name"] for step in job.get("steps", []) if step.get("conclusion") in FAILED]
+    return (job.get("conclusion") == "failure" and job.get("name") in FORMAT_JOB_STEPS
+            and bad == [FORMAT_JOB_STEPS[job["name"]]])
+
+
+def strict_json(data):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("duplicate JSON key")
+            result[key] = value
+        return result
+
+    def reject_constant(value):
+        raise ValueError("invalid JSON constant: " + value)
+
+    return json.loads(data, object_pairs_hook=pairs, parse_float=decimal.Decimal,
+                      parse_int=decimal.Decimal, parse_constant=reject_constant)
+
+
+def same_json(left, right):
+    """Check values, types and object order, without floating-point rounding."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return list(left) == list(right) and all(same_json(left[k], right[k]) for k in left)
+    if isinstance(left, list):
+        return len(left) == len(right) and all(same_json(a, b) for a, b in zip(left, right))
+    return left == right
+
+
+def prettier_bytes(path, original):
+    root = Path(__file__).resolve().parents[2]
+    version = json.loads((root / "package.json").read_text())["devDependencies"]["prettier"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("Prettier must have an exact trusted version")
+    # Do not expose write tokens or environment secrets to the formatter/npm.
+    env = {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "TEMP", "CI", "SYSTEMROOT")
+           if k in os.environ}
+    env["npm_config_ignore_scripts"] = "true"
+    result = subprocess.run(
+        ["npx", "--yes", "--package", "prettier@" + version, "--", "prettier",
+         "--config", str(root / ".prettierrc"), "--no-editorconfig",
+         "--ignore-path", str(root / ".prettierignore"), "--stdin-filepath", path],
+        input=original, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=root, env=env,
+        timeout=60, check=True)
+    return result.stdout
+
+
+def format_tree_entry(root, path):
+    """Resolve the actual Git entry, never follow a symlink or submodule."""
+    tree = root
+    for i, part in enumerate(path.split("/")):
+        entries = api("GET", f"/git/trees/{tree}")
+        if entries.get("truncated"):
+            return None
+        entry = next((e for e in entries["tree"] if e["path"] == part), None)
+        if entry is None:
+            return None
+        if i == len(path.split("/")) - 1:
+            return entry if entry["type"] == "blob" and entry["mode"] in {"100644", "100755"} else None
+        if entry["type"] != "tree":
+            return None
+        tree = entry["sha"]
+    return None
+
+
+def format_repair(pr, base, run):
+    """Return a new head after an atomic, non-forced formatting-only repair, or None.
+    One automatic repair per consecutive head; normal agent edits/new base may retry.
+    All original CI gates are still required on the resulting commit."""
+    number, head, branch = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
+    # Factory publications are manifest-controlled; the Factory already formats their JSON.
+    if branch.startswith((PUBLISH_PREFIX, BATCH_PREFIX, "legal-factory/")):
+        return None
+    key = (head, base)
+    if key in FORMAT_REPAIR_ATTEMPTED:
+        return None
+    FORMAT_REPAIR_ATTEMPTED.add(key)
+    if len(FORMAT_REPAIR_ATTEMPTED) > 256:
+        FORMAT_REPAIR_ATTEMPTED.clear()
+        FORMAT_REPAIR_ATTEMPTED.add(key)
+    response = api("GET", f"/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
+    jobs = response["jobs"]
+    if response.get("total_count", len(jobs)) != len(jobs) or not format_jobs_only(jobs):
+        return None
+    commit = api("GET", f"/git/commits/{head}")
+    if commit["message"].splitlines()[0] == FORMAT_REPAIR_MESSAGE:
+        return None
+    files = list(pages(f"/pulls/{number}/files"))
+    if len(files) != pr["changed_files"] or format_config_changed(files):
+        return None
+    selected = [f for f in files if f.get("status") in {"added", "modified", "renamed"}
+                and format_repair_path(f["filename"])]
+    if not selected or len(selected) > FORMAT_MAX_FILES:
+        return None
+    root = commit["tree"]["sha"]
+    changes = []
+    for file in selected:
+        path = file["filename"]
+        entry = format_tree_entry(root, path)
+        if not entry or entry["sha"] != file.get("sha"):
+            return None
+        blob = api("GET", f"/git/blobs/{entry['sha']}")
+        if blob.get("encoding") != "base64" or blob.get("size", FORMAT_MAX_BYTES + 1) > FORMAT_MAX_BYTES:
+            return None
+        original = base64.b64decode(blob["content"])
+        if len(original) > FORMAT_MAX_BYTES:
+            return None
+        try:
+            original.decode("utf-8")
+            formatted = prettier_bytes(path, original)
+            content = formatted.decode("utf-8")
+            if not formatted or len(formatted) > FORMAT_MAX_BYTES:
+                return None
+            if formatted == original:
+                continue
+            if path.endswith(".json") and not same_json(strict_json(original), strict_json(formatted)):
+                return None
+        except (ValueError, OSError, subprocess.SubprocessError) as error:
+            notice(f"#{number}: formatter could not safely process {path}: {type(error).__name__}")
+            return None
+        changes.append({"path": path, "mode": entry["mode"], "type": "blob", "content": content})
+    if not changes:
+        return None
+    # Recheck the exact head, queue opt-in, base and repository immediately before writing.
+    fresh = api("GET", f"/pulls/{number}")
+    if (not candidates([fresh]) or not same_repo(fresh) or fresh["head"]["sha"] != head
+            or fresh["head"]["ref"] != branch or main_sha() != base):
+        return None
+    ref = urllib.parse.quote("heads/" + branch, safe="/")
+    if api("GET", f"/git/ref/{ref}")["object"]["sha"] != head:
+        return None
+    tree = api("POST", "/git/trees", {"base_tree": root, "tree": changes})["sha"]
+    new = api("POST", "/git/commits", {"message": FORMAT_REPAIR_MESSAGE, "tree": tree,
+                                     "parents": [head]})["sha"]
+    # GitHub refuses a non-fast-forward update if an agent/Factory has moved the branch.
+    if api("GET", f"/git/ref/{ref}")["object"]["sha"] != head:
+        return None
+    api("PATCH", f"/git/refs/{ref}", {"sha": new, "force": False})
+    notice(f"#{number}: formatted {len(changes)} changed file(s) in {new[:12]}")
+    return new
+
+
 def ci_runs(head):
     return api("GET", f"/actions/workflows/ci.yml/runs?head_sha={head}&per_page=100")["workflow_runs"]
 
@@ -725,6 +918,18 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
                     return "retry"
                 api("POST", f"/actions/runs/{run['id']}/rerun-failed-jobs")
             return "busy"
+        if enabled and kind == "validation" and any(why.startswith(name + ":") for name in FORMAT_JOB_STEPS):
+            try:
+                repaired = format_repair(pr, base, run)
+            except Exception as error:  # an unsuccessful repair must not stop other PRs
+                notice(f"#{number}: automatic formatting repair refused: {type(error).__name__}")
+                repaired = None
+            if repaired:
+                mark(pr, "queue:waiting", f"Prettier repair {repaired[:12]}; full applicable CI required again", enabled)
+                # The workflow token's push starts no workflow; explicitly request fresh exact-head CI.
+                if not dispatch_branch_ci(branch, repaired):
+                    notice(f"#{number}: repaired CI not listed yet; next sweep checks again")
+                return "busy"
         if kind == "infrastructure":
             mark(pr, "queue:blocked", f"Infrastructure failure persisted after {attempt} attempt(s) of "
                  f"{run['html_url']} ({why}); re-run it once the service recovers", enabled)
@@ -962,6 +1167,25 @@ def prefile_next(head, ordered, prefiles):
         return
 
 
+def policy_changed(verified):
+    """Yield to a fresh checkout after trusted queue implementation changes."""
+    if os.environ.get("QUEUE_RELOAD") != "true":
+        return False
+    base = main_sha()
+    if base == verified.get("base"):
+        return False
+    root = Path(__file__).resolve().parents[2]
+    for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
+                 ".github/scripts/ci-scope.py", ".github/workflows/merge-queue.yml"):
+        content = (root / name).read_bytes()
+        local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+        if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
+            notice("Trusted queue policy changed on main; yielding to a fresh worker")
+            return True
+    verified["base"] = base
+    return False
+
+
 def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     """Drain successive heads in one serialized job, bounded by the job and CI age limits.
 
@@ -972,6 +1196,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     deadline = monotonic() + budget_seconds
     prefiles = {}
     failures = 0
+    verified_policy = {}
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
         spec = importlib.util.spec_from_file_location(
@@ -979,6 +1204,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         batch = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(batch)
     while monotonic() < deadline:
+        if policy_changed(verified_policy):
+            request_followup(True)
+            return failures
         if batch is not None:
             try:
                 result = batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE)
@@ -1006,6 +1234,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         attempted = set()
         while monotonic() < deadline:
             try:
+                if policy_changed(verified_policy):
+                    request_followup(True)
+                    return failures
                 pr = api("GET", f"/pulls/{number}")
                 if not candidates([pr]):
                     break

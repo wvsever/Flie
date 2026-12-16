@@ -537,6 +537,8 @@ export const pagesFr: PageMessages = {
   'committees.todayValue': '{group} : commission paritaire {committee}, depuis le {from}',
   'committees.notConstruction':
     'Les notes construction de Flie sont écrites pour la commission paritaire 124 (construction) et peuvent ne pas s’appliquer à ces travailleurs.',
+  'committees.otherUsually':
+    'Pour les employés d’une entreprise de construction, c’est normalement la commission paritaire 200 ; votre secrétariat social le confirme.',
   'committees.group.manual': 'Ouvriers',
   'committees.group.other': 'Autre personnel',
   'committees.listTitle': 'Valeurs enregistrées',
@@ -578,12 +580,12 @@ export const pagesFr: PageMessages = {
     'Nettoyage (arrêté royal du 9 février 1971, art. 1) : la commission du nettoyage n’est pas compétente pour les travaux de construction.',
   'committees.help.otherTitle': 'Autre personnel',
   'committees.help.other':
-    'Flie ne nomme aucune commission pour le reste du personnel. L’arrêté royal du 4 novembre 1974 décrit une commission auxiliaire pour les employés qui ne relèvent d’aucune commission propre, et ne nomme pas la construction. Votre secrétariat social confirme la commission applicable.',
+    'Pour les employés d’une entreprise de construction, c’est normalement la commission paritaire 200, la commission paritaire auxiliaire pour employés : les accords sectoriels des employés de la construction y sont conclus, depuis le 1er janvier 2026 la convention de pension 192922/CO/200 pour « les employés de la CP 200 occupés dans l’Activité d’entreprise Construction ». L’arrêté royal du 4 novembre 1974 (art. 1er, tel que remplacé à partir du 17 avril 2014) couvre les employés qui effectuent principalement un travail intellectuel et ne relèvent d’aucune commission propre, et ne nomme pas la construction. Le SPF ETCS (pas une loi) indique que l’activité principale de l’employeur détermine la commission. Votre secrétariat social confirme la commission applicable.',
   'committees.help.weatherTitle': 'Salaire en cas d’intempéries',
   'committees.help.weather':
     'L’arrêté royal du 16 décembre 1981, art. 1, vise les ouvriers des employeurs de la construction dont l’activité normale figure sur sa liste, entre autres terrassement, fondations, routes et pavage, maçonnerie, béton et égouts, démolition, asphalte, échafaudage, conduites souterraines, clôtures, rejointoiement et toiture. La peinture, le carrelage, la menuiserie et le sanitaire ou le chauffage n’y figurent pas. Flie ne compare pas cette liste à votre activité.',
   'committees.source':
-    'Arrêtés royaux du 4 mars 1975, 18 mai 1973, 5 juillet 1978, 13 mars 1985, 9 février 1971, 4 novembre 1974 et 16 décembre 1981, tels que le projet les a lus ; non vérifié par un spécialiste.',
+    'Arrêtés royaux du 4 mars 1975, 18 mai 1973, 5 juillet 1978, 13 mars 1985, 9 février 1971, 4 novembre 1974 et 16 décembre 1981, et convention 192922/CO/200, tels que le projet les a lus ; non vérifié par un spécialiste.',
   'corrections.open': 'Corriger',
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',

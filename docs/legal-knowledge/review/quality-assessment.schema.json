@@ -479,6 +479,61 @@
         }
       }
     },
+    "sourceRechecks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resultReference",
+          "resultSha256",
+          "sourceIds",
+          "reviewedBlockers",
+          "findingMap",
+          "rationale"
+        ],
+        "properties": {
+          "resultReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resultSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "sourceIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reviewedBlockers": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "findingMap": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^f[1-9][0-9]*$"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
     "findingSubcodes": {
       "type": "array",
       "uniqueItems": true,
@@ -513,7 +568,10 @@
               "DUPLICATE",
               "MISSING_DEPENDENCY",
               "OUTSIDE_PRODUCT_SCOPE",
-              "CONTRADICTORY_SOURCES"
+              "CONTRADICTORY_SOURCES",
+              "AMENDMENT_CHAIN_INCOMPLETE",
+              "IMPLEMENTING_INSTRUMENT_MISSING",
+              "SOURCE_IDENTITY_UNVERIFIED"
             ]
           }
         }

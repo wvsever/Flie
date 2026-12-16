@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b82d3e75029f2ed2c0d211f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w12fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cf1503d79c5c39f4ac544fdd1cf6201f1ef17535",
+  "startedAt": "2026-12-15T21:50:39Z",
+  "completedAt": "2026-12-15T21:53:28Z",
+  "assigned": [
+    "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+    "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+    "lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+      "inputSha256": "80c30e7f00367d539987c7dc3f86f2d77bac251545c4bca40bea243494fc41d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The correction asserts that from 1 January 2027 'the law then puts no duty on the user to make the registration means available to the agency worker' and that RSZ's guidance 'differs from the law in force from that date', and the exception says only the worker's own duty remains. It misses Welfare Act art. 31quinquies (same section, context passage p-d8919dc1c0c81555db9cadb4): first paragraph, each contractor and subcontractor ensures that the art. 31ter, § 2 data relating to its enterprise are effectively and correctly registered and (from 1 January 2027) immediately sent; third paragraph as replaced by Programme Act of 30 May 2026 art. 126, 2° (in force 1 January 2027, royal decree of 16 September 2026 art. 8): 'Elke aannemer en elke onderaannemer neemt de nodige maatregelen opdat elke persoon die in zijn opdracht de tijdelijke of mobiele bouwplaats betreedt, zich kan registreren, vooraleer deze bouwplaats te betreden of te verlaten.' The online-application derogation of art. 31sexies, § 2, last paragraph only displaces the duty to deliver the registratiemiddel (the identity means of art. 31ter, § 1, 3°); it does not displace art. 31quinquies. A user undertaking working as contractor or subcontractor therefore still has to take the necessary measures so that the agency worker can register (RSZ also treats the agency as the user's subcontractor for 30bis, e1, which brings art. 31quinquies, second paragraph into play). RSZ's 'make the registration means available and/or lay down the registration method by contract' is consistent with that duty, so the guidance-versus-law conflict the record announces is not established, and a company reading the record would conclude that from 2027 it has no registration-related duty towards agency workers beyond the worker's own.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e13"],
+          "proposedCorrection": "Add a binding-law condition citing Welfare Act art. 31quinquies, first and third paragraphs (passage p-d8919dc1c0c81555db9cadb4; Programme Act of 30 May 2026 art. 126, passage p-641cebde95f9dd3aa4ddd8f1; in force 1 January 2027 by the royal decree of 16 September 2026 art. 8): every contractor and subcontractor ensures that the data relating to its enterprise are effectively and correctly registered and immediately sent, and from 1 January 2027 takes the necessary measures so that each person entering the site on its behalf can register before entering and leaving. In the RSZ-guidance condition and the exception, replace 'the law then puts no duty on the user ... this guidance differs from the law in force from that date' by: with the social security online application the user no longer has to deliver the registration means (art. 31sexies, § 2, last paragraph), but as contractor or subcontractor it must still take the measures of art. 31quinquies so that the agency worker can register; RSZ's 'make available and/or lay down by contract' wording is guidance on how to do so and is not shown to conflict with the law. State as unknown whether an agency worker enters the site 'in opdracht' of the user, of the agency (RSZ: the agency's 30bis subcontractor status) or both, and that the wording of art. 31quinquies, third paragraph before 2027 was not read in the consolidation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38872d2e908bcb3b8ed23e19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04c412ac08a22063bc698f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3a1b710f41ddb664565ce87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf05d542fc380a6c0278a3ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1150bcaaffdd114b7255fb08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d11dd9ba88f9340595c091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddac79f3e0d35030fcc88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd65c389457370263d6b869",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570e9f1a7a71062027cf3ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df8753d33f184739255ac32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b110ea43f6575c2a46fbc045",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9373eed659b2de95b7ed0bdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ea66b0ef22f0889aa2ba239",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-759e811ed8ffedaf490a8bdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree under art. 19, third paragraph, 2° of the Act of 24 July 1987 dividing obligations between user and agency (not archived)",
+        "Text of Welfare Act art. 31quinquies, third paragraph before its replacement on 1 January 2027 (the consolidation shows only the new wording)"
+      ],
+      "attestation": {
+        "propositionSha256": "80c30e7f00367d539987c7dc3f86f2d77bac251545c4bca40bea243494fc41d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Presence registration on temporary or mobile construction sites with works of EUR 500,000 or more excluding VAT applies directly to a Belgian construction company that uses agency workers.",
+        "blind": true
+      },
+      "notes": "Verified arts. 31bis, 31sexies, 31octies, 31quinquies, Programme Act 2026 arts. 126-129, royal decree 16 September 2026 (full text, arts. 1-9) and temporary work act art. 19 against archived originals; the 2026 erratum does not touch these articles. The correction of art. 31sexies wording and in-force dates is right; the guidance-law conflict omits art. 31quinquies."
+    },
+    {
+      "propositionId": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+      "inputSha256": "b78c75e1a3e8fb09674ad0d68214e2511474b8ee3ccd86fad5cf10a14f2f8a1c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The contrast with consumer credit is literally right (art. VII.89, § 1 refers to arts. 27 to 35 without excluding art. 34), but art. VII.89, § 1 covers only an assignment of the amounts of Judicial Code art. 1410, § 1 (replacement incomes), whereas art. VII.147/2, § 1 covers arts. 1409, 1409bis and 1410, § 1, so wages included. As written, a reader may think art. VII.89 governs wage assignments under consumer credit; such wage assignments fall under arts. 27 to 35 directly, including art. 34. Both articles also limit execution to the amounts due on the day of notice of the assignment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "In the second exception, say that art. VII.147/2, § 1 applies to the amounts of Judicial Code arts. 1409, 1409bis and 1410, § 1 (wages included) and that art. VII.89, § 1 concerns only the amounts of art. 1410, § 1; a wage assignment under a consumer credit agreement remains governed by arts. 27 to 35 directly, art. 34 included."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed197da2adc8ccb9e20bcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27baa1cffeed00317cdfa227",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ed90fade99ee01dc70fd89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea6425a92b9d4a2cb480f259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d05ad117aced2a9a4cbf50f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe15cea126f232f9e1b5f95e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa3518853be798493d58d31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-378b5a1e4e41743313023759",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b78c75e1a3e8fb09674ad0d68214e2511474b8ee3ccd86fad5cf10a14f2f8a1c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company as employer is the ceded debtor when a worker's wage is assigned and must apply the opposition and no-withholding rules.",
+        "blind": true
+      },
+      "notes": "Verified VII.147/2 sits in Book VII, title 4, chapter 2 (mortgage credit, Onderafdeling 4 'Ongeoorloofde waarborgen'), in force 1 December 2016, and VII.3 limits that chapter to mortgage credit; the correction is right. Art. 27, third paragraph is not in force (onbepaald) and is correctly not used."
+    },
+    {
+      "propositionId": "lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b",
+      "inputSha256": "0318166d4cd7237fdd49612cb2e36ae4ca9b841dbba6c53d5c062f2b056735ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor names 'for other persons, whoever the King designates'. The same chapter 4 of the royal decree (art. 15, context passage p-f912da2f754f71af75f9143b) is that designation: the declaring contractor (meldingsplichtige aannemer) must make sure that the client, the public-authority representative, the construction management in charge of design and of control, and the safety coordinator have a compatible registration means, or provide one or contractually provide for another automatic registration method.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "In the actor, replace 'whoever the King designates' by 'the declaring contractor, designated by art. 15 of the same royal decree for the client, the public-authority representative, the construction management in charge of design and of control and the safety coordinator'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f912da2f754f71af75f9143b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6308b1783fcaa4e9c3dc3a29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-35dba91e-200a-4627-ae4d-00bff61477f4": "84a7afa7f0221867da8a9f93602195d8a88db6191a808759364c4cf5bd02e5f9"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0318166d4cd7237fdd49612cb2e36ae4ca9b841dbba6c53d5c062f2b056735ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and contractors on sites with works of EUR 500,000 or more excluding VAT are persons of Welfare Act art. 31sexies, § 2.",
+        "blind": true
+      },
+      "notes": "Verified the EUR 500,000 threshold (art. 31bis, § 2; royal decree of 15 February 2016) is unchanged by the Programme Act of 30 May 2026 (arts. 124 to 131 read) and that the royal decree of 16 September 2026 amends arts. 1, 4, 7, 8, 9, 10 and 11 of the 2014 decree but not art. 3 or 16. The correction is right and complete."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.2,
+      "detail": "run once by the orchestrator at cf1503d79c5c39f4ac544fdd1cf6201f1ef17535 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.5,
+      "detail": "run once by the orchestrator at cf1503d79c5c39f4ac544fdd1cf6201f1ef17535 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

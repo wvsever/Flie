@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8ea71f17-660b-49a7-a2eb-613aed6a00b9",
   "kind": "obligation",
   "title": "Annex I requirements for qualified electronic archiving, including self-operated services: keep data readable for the retention period, protect integrity, irreversible destruction, qualified timestamps, and controlled scanning with document metadata and a digitisation log (Code of Economic Law annex I to title 2 of Book XII)",
@@ -212,6 +212,7 @@
     "Point b) still refers to art. 5 of the repealed privacy law of 8 December 1992; how that reference is read under the GDPR was not checked.",
     "For Flie: the metadata list (retention period, final destination, author, date) and irreversible deletion are useful design references for document and photo retention, but Flie is not a qualified archive and these requirements do not bind it as such. This is an interpretation.",
     "8 December 2026 follow-up: the royal decree of 29 March 2019 setting the reference numbers of standards (qualified-archiving-standards-royal-decree-2019-03-29, Justel text, in force 16 April 2019) is now archived. Its annex is a table mapping each requirement to clauses of the listed standards; the extracted table loses its layout, so which standard covers which annex I point was not read reliably. The decree cites the 2014 text of Regulation (EU) 910/2014; Regulation (EU) 2024/1183 later introduced EU-level qualified electronic archiving (separate proposition), and how the two regimes relate was not verified.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w7-1b18-imp, after blind initial reviews run-lr5-opus-w7-1b18-a and -b): split into lk-6f828473-b855-459e-934d-0da84b03b8eb (annex I points a) to g) and i) to k)), lk-fbac7753-6292-4d50-9d43-d2570d878e98 (point h)) and lk-ec314bec-c404-4ca2-a521-8c0776b3607a (royal decree of 29 March 2019, art. 1); this record keeps its text and history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -222,14 +223,14 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "3fc9da3b7a1759bbd8752f1bb81f8650c3bbe91cb57bcbe4a441985fa22add89",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read annex I to title 2 of Book XII across its three passages and art. 1, the annex and the recitals of the royal decree of 29 March 2019; the requirements, the self-operated exemption and the presumption match, and the recital is marked as not operative. It binds only a qualified archiving service; for a company running Flie it is a reference for retention and deletion, not a duty."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the annex I operating requirements with the separately triggered scanning duties of point h) and the presumption of conformity of the royal decree of 29 March 2019 (a separate instrument, filed as a condition); blind Opus initial review run-lr5-opus-w7-1b18-a asked for a split and -b flagged the presumption as a separate rule. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-6f828473-b855-459e-934d-0da84b03b8eb",
+      "lk-fbac7753-6292-4d50-9d43-d2570d878e98",
+      "lk-ec314bec-c404-4ca2-a521-8c0776b3607a"
+    ]
   }
 }
