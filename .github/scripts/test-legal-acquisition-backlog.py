@@ -3,6 +3,9 @@ import pathlib
 import tempfile
 import unittest
 import hashlib
+import json
+import subprocess
+import sys
 
 spec = importlib.util.spec_from_file_location("backlog", pathlib.Path(__file__).with_name("legal-acquisition-backlog.py"))
 b = importlib.util.module_from_spec(spec)
@@ -12,6 +15,15 @@ spec.loader.exec_module(b)
 class BacklogTests(unittest.TestCase):
     def row(self, url, id_="test", **kw):
         return dict(id=id_, url=url, mode="fetch", authority="LEGISLATION", **kw)
+
+    def test_discover_dated_manifests(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            docs = root / "docs"
+            docs.mkdir()
+            for name in ("legal-acquisition-2026-12-16.json", "legal-acquisition-retry-2026-12-07.json", "legal-acquisition-backlog.json", "legal-acquisition-2026-12-16.json.bak"):
+                (docs / name).write_text("{}")
+            self.assertEqual([p.name for p in b.manifest_paths(root)], ["legal-acquisition-2026-12-16.json", "legal-acquisition-retry-2026-12-07.json"])
 
     def test_equivalent_original(self):
         a = self.row("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024L0869")
@@ -42,6 +54,84 @@ class BacklogTests(unittest.TestCase):
             self.assertEqual(rows[1]["status"], "SOURCE_NOT_INDEXED")
             (root / "legal-sources/test.html").write_bytes(b"bad")
             self.assertEqual(b.archive_state(root,r,{},set()), "ARCHIVE_INVALID")
+
+    def test_identity_hints_and_priority(self):
+        a = self.row("https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel", "heritage")
+        c = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=nld", "clp")
+        self.assertEqual(b.match_labels(["NUMAC 2026003125", "Regulation (EU) 2024/2865"], [a,c]), {"heritage","clp"})
+        self.assertFalse(b.match_labels(["NUMAC 20260031250", "unidentified act"], [a,c]))
+        consolidated = self.row("https://publications.europa.eu/resource/celex/02024R2865-20261201?language=nld")
+        self.assertEqual(b.instrument_keys(consolidated), {("CELEX","32024R2865")})
+        impact = {"heritage":{"p1":{"priority":"P1","activeRejected":True,"historicalConstructionLead":True}},
+                  "clp":{"p2":{"priority":"P2","historicalConstructionLead":True},
+                         "p3":{"priority":"P2","historicalConstructionLead":True}}}
+        rows, _ = b.build(pathlib.Path("."), [], [a,c], {}, set(), {"heritage":{"p1"},"clp":{"p2","p3"}},
+                          set(), {}, "2026-12-16", 10, impact)
+        self.assertEqual(rows[0]["sourceIds"], ["heritage"])
+        self.assertEqual(rows[0]["historicalP0P1ConstructionLeadCount"], 1)
+
+    def test_coverage_leads_deduplicate_and_preserve_unknown_relevance(self):
+        a = self.row("https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel", "heritage")
+        pid = "lk-11111111-1111-4111-8111-111111111111"
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            props = root / "docs/legal-knowledge/propositions"
+            props.mkdir(parents=True)
+            (props / (pid+".json")).write_text(json.dumps({"priority":{"level":"P0"},"review":{"decision":"REJECTED"}}))
+            path = root / "coverage.json"
+            row = {"source":"NUMAC 2026003125","materialFindings":2,"directPropositionIds":[pid]}
+            path.write_text(json.dumps({"version":"1.0.0","sourceRegistryDigest":"a","priorities":[row,row]}))
+            impact = {}
+            self.assertEqual(b.load_coverage(path, root, [a], impact, "b")["status"], "STALE_REGISTRY")
+            self.assertFalse(impact)
+            self.assertEqual(b.load_coverage(path, root, [a], impact, "a")["distinctMatchedPropositions"], 1)
+            self.assertTrue(impact["heritage"][pid]["activeRejected"])
+            self.assertFalse(impact["heritage"][pid]["historicalConstructionLead"])
+
+    def test_native_dependency_hints_are_digest_bound(self):
+        a = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=nld", "clp")
+        edge = {"basis":"EXPLICIT","confidence":"MEDIUM","materiality":"POTENTIALLY_MATERIAL",
+                "relationship":"AMENDS","targetKey":"eu-regulation:2024/2865",
+                "target":{"sourceId":None,"resolution":"TARGET_NOT_IN_REGISTRY"}}
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "dependencies.json"
+            path.write_text(json.dumps({"schemaVersion":"1.0.0","registrySha256":"a","edges":[edge]}))
+            self.assertEqual(b.load_dependencies(path, {}, [a], "a"), ([], {"clp"}))
+            self.assertFalse(b.load_dependencies(path, {}, [a], "b")[1])
+            edge["basis"] = "INFERRED_OR_UNCERTAIN"
+            path.write_text(json.dumps({"schemaVersion":"1.0.0","registrySha256":"a","edges":[edge]}))
+            self.assertFalse(b.load_dependencies(path, {}, [a], "a")[1])
+
+    def test_reused_id_different_manifestation_requires_review(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "legal-sources").mkdir()
+            (root / "legal-sources/test.html").write_bytes(b"sample")
+            archived = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=nld",
+                                file="test.html", sha256=hashlib.sha256(b"sample").hexdigest(), status="VERIFIED")
+            candidate = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=eng")
+            rows, batch = b.build(root, [archived], [candidate], {}, set(), {}, set(), {}, "2026-12-16", 10)
+            self.assertEqual(rows[0]["status"], "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW")
+            self.assertFalse(batch)
+
+    def test_attempts_distinguish_temporary_transport_and_manual_failures(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            batch = root / "batch.json"
+            report = root / "report.json"
+            output = root / "attempts.json"
+            batch.write_text(json.dumps({"sources":[{"id":s,"backlogKey":s,"url":"https://example.org/"+s}
+                                                    for s in ["challenge","truncated","wrong-language"]]}))
+            report.write_text(json.dumps({"results":[
+                {"id":"challenge","outcome":"REJECTED","reason":"access challenge or error page","httpStatus":200},
+                {"id":"truncated","outcome":"REJECTED","reason":"PDF end marker missing"},
+                {"id":"wrong-language","outcome":"REJECTED","reason":"official journal language mismatch"}]}))
+            subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name("legal-acquisition-attempts.py")),
+                            str(root/"previous.json"),str(batch),str(report),str(output)],check=True)
+            data = json.loads(output.read_text())
+            self.assertTrue(data["challenge"]["retryable"])
+            self.assertTrue(data["truncated"]["retryable"])
+            self.assertTrue(data["wrong-language"]["permanent"])
 
     def test_retry_and_manual(self):
         self.assertEqual(b.failure_state({"k":{"nextAttempt":"2026-12-16"}}, "k", "2026-12-15"), "RETRY_DEFERRED")

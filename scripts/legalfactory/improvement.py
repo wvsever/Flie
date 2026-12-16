@@ -120,8 +120,21 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
         raise ValueError("invalid review or assessment data")
     if snap["baseCommit"] != projection["baseCommit"] or snap["baseCommit"] != inventory["baseCommit"]:
         raise ValueError("snapshot, projection and inventory must share a checkout")
+    # Discovery has no caller-owned package. Pin the active rejected cohort from
+    # the authoritative snapshot; explicit improvement planning remains strict.
+    discovery = package is None and selected is None
+    if discovery:
+        members = [{"id": pid, "digest": rec["digest"]}
+                   for pid, rec in sorted(snap["records"].items())
+                   if rec["lifecycle"] == "ACTIVE" and rec["status"] == "REJECTED"]
+        package = {"members": members, "packageId": pilot.package_id(
+            "remediation-discovery", [(m["id"], m["digest"]) for m in members],
+            protocol.CURRENT_PROTOCOL_VERSION)}
+        selected = [m["id"] for m in members]
+    elif package is None or selected is None:
+        raise ValueError("package and selected IDs must be supplied together")
     pins = {m["id"]: m.get("digest", m.get("sha256")) for m in package["members"]}
-    if (len(pins) != len(package["members"]) or not selected or len(selected) != len(set(selected))
+    if (len(pins) != len(package["members"]) or (not selected and not discovery) or len(selected) != len(set(selected))
             or set(selected) - pins.keys()):
         raise ValueError("select distinct IDs explicitly from the pinned package")
     projected = {r["propositionId"]: r for r in projection["records"]}
@@ -235,7 +248,8 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                       "recheckTargets": sorted(targets, key=lambda x: x["assessmentId"]),
                       "sourceBlockers": sorted(blockers, key=lambda b: (b["assessmentId"], b["source"],
                                                                         b["category"], b["scope"]))})
-    edits = [{"id": i["id"], "digest": i["currentDigest"]} for i in items if i["route"] == "IMPROVE"]
+    edits = [] if discovery else [{"id": i["id"], "digest": i["currentDigest"]}
+                                  for i in items if i["route"] == "IMPROVE"]
     for i in items:
         q = projected.get(i["id"], {})
         # Do not publish diagnostics for a different revision than the pinned item.
@@ -273,8 +287,8 @@ def plan_rejected(root, snap, package, selected, as_of, ledger, now):
             raise ValueError("unsafe assessment/result reference")
         return json.loads(path.read_bytes())
 
-    import hashlib
-    indexed_sources = {p.stem: hashlib.sha256(p.read_bytes()).hexdigest()
-                       for p in (root / "docs/legal-knowledge/generated/passages").glob("*.jsonl")
-                       if p.stat().st_size}
-    return remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now, indexed_sources)
+    catalog, indexed_sources = source_recheck.indexed_catalog(root, snap.get("sources", {}))
+    # Keep the canonical snapshot and all existing checks unchanged. Only the
+    # source discovery view gains exact, version-bound statutory identity hints.
+    routing_snapshot = dict(snap, sources=catalog)
+    return remediation_plan(routing_snapshot, package, selected, projection, inventory, read_record, ledger, now, indexed_sources)

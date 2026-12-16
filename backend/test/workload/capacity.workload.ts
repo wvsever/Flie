@@ -10,6 +10,8 @@
 import { MATERIAL_ROWS_PER_ORDER } from '../../src/domain/materials';
 import { env } from 'cloudflare:workers';
 import { afterAll, describe, expect, it, vi } from 'vitest';
+import { startOfLocalDay } from '../../src/domain/dates';
+import { firstKeptWeek } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, resetDatabase, signIn, workerEnv } from '../support/api';
@@ -403,6 +405,12 @@ describe('REL1 capacity', () => {
     const eventsBefore = await env.DB.prepare('SELECT count(*) AS n FROM time_events').first<{
       n: number;
     }>();
+    const cutoff = startOfLocalDay(firstKeptWeek(addDays(MONDAY, 1), 1), 'Europe/Brussels');
+    const expiredEvents = () =>
+      env.DB.prepare('SELECT count(*) AS n FROM time_events WHERE occurred_at < ?')
+        .bind(cutoff)
+        .first<number>('n');
+    expect(await expiredEvents()).toBe(CREW * EXPIRED_WEEKS.length * 10);
     let nights = 0;
     let timeNights = 0;
     let worstNightWritten = 0;
@@ -429,9 +437,6 @@ describe('REL1 capacity', () => {
       scenarios.set('nightly run, all periods set', tally);
       worstNightWritten = Math.max(worstNightWritten, meter.rowsWritten);
       nights += 1;
-      const last = await env.DB.prepare(
-        "SELECT metadata FROM audit_events WHERE action = 'retention.sweep' ORDER BY rowid DESC LIMIT 1",
-      ).first<{ metadata: string }>();
       const records = await env.DB.prepare(
         "SELECT metadata FROM audit_events WHERE action = 'retention.records-sweep' ORDER BY rowid DESC LIMIT 1",
       ).first<{ metadata: string }>();
@@ -449,7 +454,10 @@ describe('REL1 capacity', () => {
         (swept.audit?.deleted ?? 0) > 0 ||
         swept.audit?.passComplete !== true;
       if (recordsLeft) recordNights = nights;
-      const timeDone = (JSON.parse(last?.metadata ?? '{}') as { workers?: number }).workers === 0;
+      // The production sweep samples a bounded random worker window. An empty sample does
+      // not prove that the entire backlog is gone. Check the actual expired fixture rows
+      // outside the metered invocation, without weakening any retention or cost assertion.
+      const timeDone = (await expiredEvents()) === 0;
       if (timeDone && timeNights === 0) timeNights = nights;
       if (timeDone && !recordsLeft) break;
       expect(nights).toBeLessThan(120);

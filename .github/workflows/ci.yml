@@ -38,6 +38,8 @@ jobs:
     timeout-minutes: 10
     outputs:
       mode: ${{ steps.scope.outputs.mode }}
+      format_paths: ${{ steps.scope.outputs.format_paths }}
+      format_head: ${{ steps.scope.outputs.format_head }}
     steps:
       # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
       # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
@@ -60,6 +62,8 @@ jobs:
         run: python3 .github/scripts/test-ci-infra.py
       - name: Test publication CI dispatch
         run: python3 .github/scripts/test-dispatch-publication-ci.py
+      - name: Test validation receipt trust and invalidation
+        run: python3 .github/scripts/test-ci-validation-reuse.py
       - name: Test merge queue policy
         run: |
           python3 .github/scripts/test-merge-queue.py
@@ -111,6 +115,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
+          ref: ${{ needs.scope.outputs.format_head }}
       - name: Set up Node.js for reduced checks
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -118,22 +123,11 @@ jobs:
           cache: npm
       - name: Documentation, secret, licence and release-note checks
         run: npm run check:repo
-      - name: Install locked dependencies for legal JSON formatting
-        run: python3 .github/scripts/ci-retry.py -- npm ci
-      - name: Restore content-addressed formatting cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: node_modules/.cache/prettier
-          key: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-${{ github.run_id }}
-          restore-keys: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-
-      - name: Format legal JSON
-        run: npm run format:check
-      - name: Save formatting cache on main
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: node_modules/.cache/prettier
-          key: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-${{ github.run_id }}
+      - name: Check changed legal files with locked Prettier
+        env:
+          FORMAT_PATHS: ${{ needs.scope.outputs.format_paths }}
+          FORMAT_HEAD: ${{ needs.scope.outputs.format_head }}
+        run: python3 .github/scripts/ci-format-changed.py
 
   static:
     needs: scope
@@ -234,6 +228,9 @@ jobs:
     name: Angular unit tests
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
     env:
       WRANGLER_SEND_METRICS: 'false'
     steps:
@@ -255,11 +252,37 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      - name: Look up trusted frontend validation receipt
+        id: frontend_reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_REUSE_DISABLED: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-validation-reuse.py prepare frontend
+
       - name: Install the locked dependency tree
+        if: steps.frontend_reuse.outputs.hit != 'true'
         run: python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Angular unit tests
+        if: steps.frontend_reuse.outputs.hit != 'true'
         run: npm run test -w frontend
+
+      - name: Record fresh frontend validation
+        if: steps.frontend_reuse.outputs.hit != 'true'
+        id: frontend_record
+        env:
+          CI_REUSE_DISABLED: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-validation-reuse.py record frontend
+      - name: Publish trusted frontend validation receipt on main
+        if: success() && steps.frontend_record.outputs.publish == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.frontend_record.outputs.key }}
+          path: ${{ runner.temp }}/ci-verdict-frontend/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
 
   operations:
     needs: scope
@@ -312,6 +335,9 @@ jobs:
     name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -319,6 +345,8 @@ jobs:
         shard: [1, 2, 3]
     env:
       WRANGLER_SEND_METRICS: 'false'
+      BROWSER_SUITE: browser-${{ matrix.project }}-shard-${{ matrix.shard }}
+      CI_REUSE_DISABLED: ${{ inputs.full }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -329,6 +357,17 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/.github/scripts/merge-queue.py
+            !/.github/scripts/merge-queue-batch.py
+            !/.github/scripts/test-merge-queue.py
+            !/.github/scripts/test-merge-queue-batch.py
+            !/.github/scripts/queue-cancellation-report.py
+            !/.github/scripts/test-queue-cancellation-report.py
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -340,9 +379,6 @@ jobs:
 
       - name: Install the locked dependency tree
         run: python3 .github/scripts/ci-retry.py -- npm ci
-
-      - name: Build frontend for local Worker
-        run: npm run build -w frontend
 
       - name: Find the Playwright version
         id: playwright
@@ -357,8 +393,37 @@ jobs:
       - name: Install Chromium for browser tests
         run: bash .github/scripts/install-chromium.sh
 
+      # Verify actual installed browser and native library inputs before
+      # accepting a receipt. Each matrix shard has its own receipt.
+      - name: Look up trusted browser shard validation receipt
+        id: browser_reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/ci-validation-reuse.py prepare "$BROWSER_SUITE"
+
+      - name: Build frontend for local Worker
+        if: steps.browser_reuse.outputs.hit != 'true'
+        run: npm run build -w frontend
+
       - name: Browser tests
+        if: steps.browser_reuse.outputs.hit != 'true'
         run: npm run e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3
+
+      - name: Record fresh browser shard validation
+        if: steps.browser_reuse.outputs.hit != 'true'
+        id: browser_record
+        run: python3 .github/scripts/ci-validation-reuse.py record "$BROWSER_SUITE"
+
+      - name: Publish trusted browser shard validation receipt on main
+        if: success() && steps.browser_record.outputs.publish == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.browser_record.outputs.key }}
+          path: ${{ runner.temp }}/ci-verdict-${{ env.BROWSER_SUITE }}/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
 
       - name: Keep the browser test report
         if: failure()
@@ -421,6 +486,9 @@ jobs:
     name: Legal knowledge index
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -531,16 +599,43 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
+      - name: Look up trusted archive validation receipt
+        id: archive_reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_REUSE_DISABLED: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-validation-reuse.py prepare archive
+
       - name: Validate archive and isolated Factory fixtures in parallel
-        # The remote, ledger and validation fixtures use temporary Git repositories and do not write to the
-        # checked-out corpus. Overlap one fixture lane with the three existing archive checks.
-        # run-parallel preserves every command's exit status and prints each lane's elapsed time.
+        id: archive_record
+        # Only the deterministic archive scans may be reused. Evidence,
+        # temporal predicates, history and Factory fixtures always run.
+        env:
+          ARCHIVE_REUSE: ${{ steps.archive_reuse.outputs.hit }}
+          CI_REUSE_DISABLED: ${{ inputs.full }}
         run: |
-          bash .github/scripts/run-parallel.sh \
-            'Evidence::python3 scripts/legal-review.py check --validation-cache .cache/legal-review/passes.json' \
-            'Navigation index::python3 scripts/legal-index.py --check' \
-            'Archived-source personal data::python3 scripts/legal-personal-data.py --check' \
+          set -euo pipefail
+          checks=(
+            'Evidence::python3 scripts/legal-review.py check --validation-cache .cache/legal-review/passes.json'
             'Factory fixtures::failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed"'
+          )
+          if [[ "$ARCHIVE_REUSE" != true ]]; then
+            checks+=(
+              'Archive scans::python3 .github/scripts/ci-validation-reuse.py begin archive && bash .github/scripts/run-parallel.sh "Navigation index::python3 scripts/legal-index.py --check" "Archived-source personal data::python3 scripts/legal-personal-data.py --check" && python3 .github/scripts/ci-validation-reuse.py record archive'
+            )
+          fi
+          bash .github/scripts/run-parallel.sh "${checks[@]}"
+
+      - name: Publish trusted archive validation receipt on main
+        if: success() && steps.archive_record.outputs.publish == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.archive_record.outputs.key }}
+          path: ${{ runner.temp }}/ci-verdict-archive/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
 
       # The checks above read every archived source and mark the extracted sources they used; drop the rest before
       # the cache is saved, so entries for replaced sources or older extraction code do not accumulate. pdftotext
