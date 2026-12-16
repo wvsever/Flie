@@ -59,11 +59,34 @@ class PolicyReload(unittest.TestCase):
         with patch.dict(os.environ, {"QUEUE_RELOAD": "true"}), \
                 patch.object(q, "main_sha", return_value="a"), patch.object(q, "api", side_effect=api) as read:
             self.assertFalse(q.policy_changed(verified))
-            self.assertEqual(read.call_count, 4)
+            self.assertEqual(read.call_count, 5)
             self.assertFalse(q.policy_changed(verified))
-            self.assertEqual(read.call_count, 4)
+            self.assertEqual(read.call_count, 5)
             with patch.object(q, "main_sha", return_value="b"), patch.object(q, "api", return_value={"sha": "changed"}):
                 self.assertTrue(q.policy_changed(verified))
+
+
+class DispatchDeduplication(unittest.TestCase):
+    def test_active_exact_head_prevents_dispatch(self):
+        for event in ("pull_request", "workflow_dispatch"):
+            for status in ("queued", "pending", "requested", "waiting", "in_progress"):
+                existing = {"id": 1, "head_sha": "a", "head_branch": "branch",
+                            "event": event, "status": status}
+                with self.subTest(event=event, status=status), \
+                        patch.object(q, "ci_runs", return_value=[existing]), \
+                        patch.object(q, "dispatch_ci") as dispatch:
+                    self.assertTrue(q.dispatch_branch_ci("branch", "a"))
+                    dispatch.assert_not_called()
+
+    def test_other_head_or_branch_does_not_prevent_dispatch(self):
+        other = {"id": 1, "head_sha": "b", "head_branch": "branch",
+                 "event": "workflow_dispatch", "status": "in_progress"}
+        other_branch = dict(other, id=2, head_sha="a", head_branch="other")
+        new = dict(other, id=3, head_sha="a")
+        with patch.object(q, "ci_runs", side_effect=[[other, other_branch], [other, other_branch, new]]), \
+                patch.object(q, "dispatch_ci") as dispatch:
+            self.assertTrue(q.dispatch_branch_ci("branch", "a"))
+            dispatch.assert_called_once_with("branch")
 
 
 class FailureClassification(unittest.TestCase):
@@ -1176,6 +1199,15 @@ class FormattingRepair(unittest.TestCase):
         self.assertEqual(writes[-1], ("PATCH", "/git/refs/heads/research/format", {"sha": "new", "force": False}))
         self.assertEqual(writes[1][2]["parents"], [head])
         self.assertEqual(writes[0][2]["tree"][0]["path"], path)
+
+
+# The existing required CI explicitly invokes this file. Include the recovery
+# tests here so they run before merge, not only in the trusted queue worker.
+_recovery_test_spec = importlib.util.spec_from_file_location(
+    "queue_recovery_tests", pathlib.Path(__file__).with_name("test-merge-queue-recovery.py"))
+_recovery_tests = importlib.util.module_from_spec(_recovery_test_spec)
+_recovery_test_spec.loader.exec_module(_recovery_tests)
+RecoveryTests = _recovery_tests.RecoveryTests
 
 
 if __name__ == "__main__":
