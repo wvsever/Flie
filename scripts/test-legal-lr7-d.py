@@ -166,5 +166,53 @@ class FindingLedgerTests(unittest.TestCase):
         self.assertEqual(mod.finding_ledger.build(p, rows, history)["observations"],[])
 
 
+class SourceIdentityRecheckTests(unittest.TestCase):
+    def test_explicit_instrument_labels_keep_all_candidate_manifestations(self):
+        from legalfactory import source_recheck
+        sources = {
+            "belgian-act": {"sha256":"a"*64,"instrumentId":"BE:NUMAC:2023045404"},
+            "eu-original": {"sha256":"b"*64,"instrumentId":"EU:CELEX:32024R2865"},
+            "eu-consolidated": {"sha256":"c"*64,"instrumentId":"EU:CELEX:32024R2865"},
+            "unrelated": {"sha256":"d"*64,"instrumentId":"EU:CELEX:32024R2866"},
+        }
+        indexed = {sid:"e"*64 for sid in sources}
+        labels = ["NUMAC 2023045404 arts. 1–2", "Regulation (EU) 2024/2865 and later amendments"]
+        found = source_recheck.candidate_sources(labels, {}, sources, indexed)
+        self.assertEqual([x["sourceId"] for x in found], ["belgian-act","eu-consolidated","eu-original"])
+        self.assertFalse(source_recheck.candidate_sources(["NUMAC 20230454040","unidentified regulation"], {}, sources, indexed))
+
+    def test_cellar_title_must_start_with_exact_instrument(self):
+        from legalfactory import source_recheck
+        row = {"authority":"LEGISLATION","status":"VERIFIED",
+               "url":"https://publications.europa.eu/resource/cellar/example",
+               "title":"Regulation (EU) 2024/2865 amending Regulation (EC) No 1272/2008"}
+        self.assertEqual(source_recheck.registered_instrument(row), "EU:CELEX:32024R2865")
+        self.assertIsNone(source_recheck.registered_instrument(dict(row, title="Guide to Regulation (EU) 2024/2865")))
+        self.assertIsNone(source_recheck.registered_instrument(dict(row, status="RELATED_DOCUMENT_FOUND")))
+
+    def test_catalog_requires_matching_archive_registry_and_extracted_index(self):
+        import json
+        import tempfile
+        from legalfactory import source_recheck
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            generated = root / "docs/legal-knowledge/generated"
+            (generated / "passages").mkdir(parents=True)
+            (root / "legal-sources").mkdir()
+            (root / "legal-sources/act.html").write_text("act")
+            (generated / "passages/act.jsonl").write_text("{}\n")
+            row = {"id":"act","sha256":"a"*64,"extraction":"EXTRACTED","passages":1}
+            (generated / "sources.jsonl").write_text(json.dumps(row)+"\n")
+            saved = dict(row, file="act.html", authority="LEGISLATION",status="VERIFIED",
+                         url="https://www.ejustice.just.fgov.be/eli/besluit/2023/09/14/2023045404/justel")
+            sources, indexed = source_recheck.indexed_catalog(root, {"act":{"sha256":"a"*64}}, [saved])
+            self.assertEqual(sources["act"]["instrumentId"], "BE:NUMAC:2023045404")
+            self.assertIn("act", indexed)
+            self.assertEqual(source_recheck.indexed_catalog(root, {"act":{"sha256":"b"*64}}, [saved]), ({}, {}))
+            row["extraction"] = "NO_TEXT"
+            (generated / "sources.jsonl").write_text(json.dumps(row)+"\n")
+            self.assertEqual(source_recheck.indexed_catalog(root, {"act":{"sha256":"a"*64}}, [saved]), ({}, {}))
+
+
 if __name__ == "__main__":
     unittest.main()
