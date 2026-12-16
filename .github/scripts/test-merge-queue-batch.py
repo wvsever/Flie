@@ -78,6 +78,10 @@ class BatchTests(unittest.TestCase):
             self.assertFalse(batch.supported_paths([path]), path)
         record = "docs/legal-knowledge/review/results/x.json"
         self.assertTrue(batch.supported_paths([record]))
+        acquisition = "docs/legal-acquisition-2026-12-16.json"
+        self.assertTrue(batch.supported_paths([acquisition, "docs/texts-to-download.md"]))
+        self.assertTrue(batch.supported_paths([record, "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16-0630z.json"]))
+        self.assertFalse(batch.supported_paths([acquisition, "frontend/src/a.ts"]))
         self.assertFalse(batch.supported_paths(["scripts/legalfactory/quality.py", record]))
         self.assertFalse(batch.supported_paths(["frontend/src/a.ts", record]))
 
@@ -400,6 +404,19 @@ class BatchTests(unittest.TestCase):
         self.assertLessEqual(len(pack(code, 50)), len(pack(code)))
         self.assertFalse(batch.workload_admits(docs, docs[0], 100, 80))
         self.assertEqual(pack(docs), pack(docs))
+
+    def test_large_legal_batches_keep_reduced_ci_and_bounded_cost(self):
+        def profile(number):
+            pr = dict(source(number, format(number, "040x")), additions=8000, deletions=0)
+            changes = [{"path": f"docs/legal-knowledge/review/assessments/qa-{number * 1000 + i:064x}.json"}
+                       for i in range(80)]
+            return batch.workload_profile(pr, changes)
+        profiles = [profile(i) for i in range(1, 5)]
+        self.assertTrue(all(p["mode"] == "legal" for p in profiles))
+        self.assertEqual(batch.workload_estimate(profiles)[0], "legal")
+        self.assertTrue(batch.workload_admits(profiles[:1], profiles[1], 100, 400))
+        self.assertFalse(batch.workload_admits(profiles[:3], profiles[3], 100, 300))
+        self.assertGreater(batch.workload_estimate(profiles)[1], batch.workload_estimate(profiles[:1])[1])
 
     def test_workload_uses_exact_head_successful_timing_and_conservative_defaults(self):
         pr = dict(source(), additions=100, deletions=10)

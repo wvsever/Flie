@@ -24,7 +24,7 @@ PROPOSITION = re.compile(
 # evidence validation still run in legal mode.
 LEGAL_RECORD = re.compile(
     r"docs/legal-knowledge/review/(?:"
-    r"lr7-c-acceptance-[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|"
+    r"lr7-c-acceptance-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[0-9]{4}z)?\.json|"
     r"results/[A-Za-z0-9_.-]+\.json|"
     r"assessments/qa-[0-9a-f]{64}\.json|"
     r"runs/[A-Za-z0-9_.-]+\.jsonl|"
@@ -32,6 +32,7 @@ LEGAL_RECORD = re.compile(
     r"trials/[0-9]{4}-[0-9]{2}-[0-9]{2}/(?:results/[A-Za-z0-9_.-]+\.json|runs\.jsonl)"
     r")"
 )
+ACQUISITION_MANIFEST = re.compile(r"docs/legal-acquisition-(?:retry-)?[0-9]{4}-[0-9]{2}-[0-9]{2}\.json")
 LEGAL_DOCS = {"docs/legal-sources.md", "docs/regulations.md", "docs/regulations-details.md"}
 
 
@@ -42,7 +43,7 @@ def classify(paths):
     for path in paths:
         if path == "docs/demo-guide.md":
             return "full"
-        if PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path):
+        if PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path) or ACQUISITION_MANIFEST.fullmatch(path):
             mode = "legal"
         elif not (ROOT_MARKDOWN.fullmatch(path) or DOC_MARKDOWN.fullmatch(path)):
             return "full"
@@ -170,11 +171,13 @@ def diff_mode(base, changed=None):
 
 
 def format_manifest(mode, changed):
-    # Bound job output and environment size; unusually large batches run full CI.
+    # Bound job output and environment size. If the exact legal path list is
+    # too large, require repository-wide formatting without escalating unrelated
+    # application tests. The scope was already proven against the tested tree.
     manifest = json.dumps(changed, ensure_ascii=True, separators=(",", ":"))
-    if mode == "legal" and len(manifest) <= 24000:
-        return mode, manifest
-    return ("full" if mode == "legal" else mode), "[]"
+    if mode == "legal":
+        return mode, manifest if len(manifest) <= 24000 else "ALL"
+    return mode, "[]"
 
 
 def main():
