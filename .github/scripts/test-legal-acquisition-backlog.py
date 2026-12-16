@@ -59,6 +59,20 @@ class BacklogTests(unittest.TestCase):
         self.assertEqual(rows[0]["sourceIds"], ["heritage"])
         self.assertEqual(rows[0]["historicalP0P1ConstructionLeadCount"], 1)
 
+    def test_native_dependency_hints_are_digest_bound(self):
+        a = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=nld", "clp")
+        edge = {"basis":"EXPLICIT","confidence":"MEDIUM","materiality":"POTENTIALLY_MATERIAL",
+                "relationship":"AMENDS","targetKey":"eu-regulation:2024/2865",
+                "target":{"sourceId":None,"resolution":"TARGET_NOT_IN_REGISTRY"}}
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "dependencies.json"
+            path.write_text(json.dumps({"schemaVersion":"1.0.0","registrySha256":"a","edges":[edge]}))
+            self.assertEqual(b.load_dependencies(path, {}, [a], "a"), ([], {"clp"}))
+            self.assertFalse(b.load_dependencies(path, {}, [a], "b")[1])
+            edge["basis"] = "INFERRED_OR_UNCERTAIN"
+            path.write_text(json.dumps({"schemaVersion":"1.0.0","registrySha256":"a","edges":[edge]}))
+            self.assertFalse(b.load_dependencies(path, {}, [a], "a")[1])
+
     def test_reused_id_different_manifestation_requires_review(self):
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d)
