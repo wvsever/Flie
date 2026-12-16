@@ -2343,6 +2343,12 @@ export const pagesFr: PageMessages = {
     "Ce jour ou cette heure est encore à venir. Enregistrez ce qui s'est passé.",
   'groundWorks.error.before-request':
     "Les plans ne peuvent pas être reçus avant d'avoir été demandés.",
+  'groundWorks.walloon':
+    'Wallonie : la personne qui exécute les travaux en avise, au plus tard dans les 24 heures, le maître de l’ouvrage, le coordinateur-pilote et le bénéficiaire de l’autorisation d’exécution de chantier lorsqu’elle découvre une installation non renseignée sur les documents ou absente de l’endroit indiqué (décret du 30 avril 2009, art. 34, § 1er, en vigueur depuis le 1er avril 2018). S’applique aux chantiers sous, sur ou au-dessus des voiries ou des cours d’eau. Non validé par un spécialiste.',
+  'groundWorks.receivedAt':
+    'Flie a reçu ce constat le {date}. Les 24 heures courent à partir de la découverte, que Flie ne connaît pas.',
+  'groundWorks.early':
+    'Demande faite plus de 40 jours ouvrables avant le jour prévu ; le décret KLIP demande d’introduire la demande au plus tôt 40 jours ouvrables à l’avance (art. 8). Non validé par un spécialiste.',
   'snags.title': 'Réserves',
   'snags.titleFor': 'Réserves sur {site}',
   'snags.cardTitle': 'Réserves',
@@ -2781,6 +2787,11 @@ export const pagesFr: PageMessages = {
   'ready.noClaim':
     'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux figure sur la page Obligations ; ce contrôle ne la liste pas encore.',
   'ready.openSite': 'Ouvrir le chantier',
+  'ready.openGroundWorks': 'Ouvrir les terrassements',
+  'ready.code.ground-plans-missing':
+    'Terrassements prévus sur {site}, aucun plan enregistré comme reçu. En Flandre, les terrassements ne peuvent commencer qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2, en vigueur au moins depuis le 1er janvier 2016). Les travaux manuels et la force majeure ne demandent pas de demande de plans (art. 8) ; Flie n’en décide pas. Non validé par un spécialiste.',
+  'ready.code.ground-region-unknown':
+    'Terrassements prévus sur {site} ; la région du chantier n’est pas enregistrée. En Flandre, les terrassements ne commencent qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2). Non validé par un spécialiste.',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).

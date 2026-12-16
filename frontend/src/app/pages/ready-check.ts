@@ -145,7 +145,7 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
                     i18n.t(item.kind === 'gap' ? 'ready.gap' : 'ready.unknown')
                   }}</span>&ngsp;<strong>{{ item.name }}</strong
                 >: {{ text(item) }}
-                @if ((item.subject === 'site' || !published()) && !welcomeCode(item)) {
+                @if ((item.subject !== 'worker' || !published()) && !welcomeCode(item)) {
                   <a [routerLink]="link(item)">{{ i18n.t(linkKey(item)) }}</a>
                 }
               </li>
@@ -308,6 +308,10 @@ export class ReadyCheckSection {
           label: item.label ?? '',
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
+      // BC27, ADR 0069: advice with its source, no penalty and no exemption decided.
+      case 'ground-plans-missing':
+      case 'ground-region-unknown':
+        return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
       case 'safety-missing':
         return this.i18n.t('ready.code.safety-missing', {
           site: item.site ?? '',
@@ -343,11 +347,13 @@ export class ReadyCheckSection {
   }
 
   protected link(item: ReadyItem): string {
+    if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
     if (item.subject === 'site') return `/sites/${item.id}`;
     return item.code === 'no-engagement' ? '/workers' : '/dossier';
   }
 
   protected linkKey(item: ReadyItem): MessageKey {
+    if (item.subject === 'order') return 'ready.openGroundWorks';
     if (item.subject === 'site') return 'ready.openSite';
     return item.code === 'no-engagement' ? 'ready.openWorkers' : 'ready.openDossier';
   }

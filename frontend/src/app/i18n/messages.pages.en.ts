@@ -2277,6 +2277,12 @@ export const pagesEn = {
   'groundWorks.error.too-many-photos': 'A finding can have at most 6 photos.',
   'groundWorks.error.future': 'That day or time is still to come. Record what has happened.',
   'groundWorks.error.before-request': 'The plans cannot arrive before they were requested.',
+  'groundWorks.walloon':
+    'Wallonia: the company doing the works tells the client (maître de l’ouvrage), the coordinator-pilot and the holder of the site execution permit at the latest within 24 hours of finding an installation not on the documents or not where they show it (decree of 30 April 2009, art. 34, § 1, in force since 1 April 2018). Applies to sites under, on or above roads and waterways. Not validated by a specialist.',
+  'groundWorks.receivedAt':
+    'Flie received this finding on {date}. The 24 hours run from the discovery, which Flie does not know.',
+  'groundWorks.early':
+    'Requested more than 40 working days before the planned day; the KLIP decree asks for the request at the earliest 40 working days before (art. 8). Not validated by a specialist.',
   'snags.title': 'Snag list',
   'snags.titleFor': 'Snags at {site}',
   'snags.cardTitle': 'Snag list',
@@ -2706,6 +2712,11 @@ export const pagesEn = {
   'ready.noClaim':
     'Flie checks only what is recorded here. It does not check with any government service and never says that a declaration, Limosa notification or Dimona exists. Whether a declaration of works is required is shown on the Obligations page; this check does not list it yet.',
   'ready.openSite': 'Open the site',
+  'ready.openGroundWorks': 'Open the ground works',
+  'ready.code.ground-plans-missing':
+    'Ground works planned at {site}, no plans recorded as received. In Flanders, ground works may start only after the KLIP plans are received (KLIP decree, art. 11, § 2, in force at least since 1 January 2016). Works done by hand and force majeure need no plan request (art. 8); Flie does not decide this. Not validated by a specialist.',
+  'ready.code.ground-region-unknown':
+    'Ground works planned at {site}; the site’s region is not recorded. In Flanders, ground works start only after the KLIP plans are received (KLIP decree, art. 11, § 2). Not validated by a specialist.',
   'ready.openWorkers': 'Open Workers',
   'ready.openDossier': 'Open the dossier',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).

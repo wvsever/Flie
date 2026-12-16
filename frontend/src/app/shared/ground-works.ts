@@ -57,6 +57,11 @@ export interface GroundWorksPage {
     readonly worksiteLabel: string;
     readonly plannedOn: string;
     readonly state: string;
+    /**
+     * The site's region, to administrators and the site's supervisor only (ADR 0069); absent on
+     * the assigned worker's page, null when not recorded.
+     */
+    readonly region?: 'flanders' | 'brussels' | 'wallonia' | null;
   };
   readonly record: GroundWorks | null;
   readonly findings: readonly GroundFinding[];

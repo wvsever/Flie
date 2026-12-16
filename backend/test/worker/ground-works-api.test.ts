@@ -451,3 +451,31 @@ describe('retention', () => {
     expect(audit?.n).toBe(0);
   });
 });
+
+// ADR 0069: the page gives the site's region to the office (administrators and the site's
+// supervisor) for the Walloon 24-hour note and the KLIP early-request note; the assigned worker's
+// page does not change, and others still get 404.
+describe("the site's region on the ground-works page", () => {
+  it('is given to the office only', async () => {
+    await env.DB.prepare('UPDATE worksites SET region = ? WHERE id = ?')
+      .bind('wallonia', HARBOUR)
+      .run();
+    for (const cookie of [admin, sam]) {
+      const response = await page(cookie);
+      expect(response.status).toBe(200);
+      expect(
+        (await json<{ workOrder: { region?: string | null } }>(response)).workOrder.region,
+      ).toBe('wallonia');
+    }
+    const own = await json<{ workOrder: Record<string, unknown> }>(await page(robin));
+    expect(own.workOrder).not.toHaveProperty('region');
+    expect((await page(ali)).status).toBe(404);
+    expect((await page(lee)).status).toBe(404);
+  });
+
+  it('is null where nobody recorded it', async () => {
+    await env.DB.prepare('UPDATE worksites SET region = NULL WHERE id = ?').bind(HARBOUR).run();
+    const read = await json<{ workOrder: { region?: string | null } }>(await page(admin));
+    expect(read.workOrder.region).toBeNull();
+  });
+});

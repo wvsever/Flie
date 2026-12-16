@@ -836,6 +836,11 @@ export const GROUND_WORKS: Record<
     readonly waterNote: string;
     readonly telecomNote: string;
     readonly toldWhom: string;
+    /** ADR 0069: an order at the Gent flats planned for tomorrow, plans requested, not received. */
+    readonly klipTitle: string;
+    /** ADR 0069: an order at the Namur offices, with a finding the office sees the 24-hour note on. */
+    readonly walloonTitle: string;
+    readonly walloonNote: string;
   }
 > = {
   nl: {
@@ -845,6 +850,9 @@ export const GROUND_WORKS: Record<
     waterNote: 'Waterleiding 40 cm naast de plaats op het plan. Met de hand vrijgelegd.',
     telecomNote: 'Oranje mantelbuis op 50 cm diepte, niet op de plannen.',
     toldWhom: 'Voorbeeld Waternet (demo), storingslijn',
+    klipTitle: 'Sleuf voor de nieuwe elektriciteitsaansluiting',
+    walloonTitle: 'Uitgraving voor de regenwaterput',
+    walloonNote: 'Gasleiding op 70 cm diepte, niet op de plannen. Werk stilgelegd.',
   },
   fr: {
     title: 'Tranchée pour l’évacuation vers la rue',
@@ -853,6 +861,9 @@ export const GROUND_WORKS: Record<
     waterNote: 'Conduite d’eau à 40 cm de l’endroit indiqué sur le plan. Dégagée à la main.',
     telecomNote: 'Gaine orange à 50 cm de profondeur, absente des plans.',
     toldWhom: 'Réseau d’eau Exemple (démo), ligne de dépannage',
+    klipTitle: 'Tranchée pour le nouveau raccordement électrique',
+    walloonTitle: 'Fouille pour la citerne d’eau de pluie',
+    walloonNote: 'Conduite de gaz à 70 cm de profondeur, absente des plans. Travail arrêté.',
   },
 };
 

@@ -12,13 +12,16 @@
  * safety records (BC8, ADR 0039) only the kind and its days, with the planned sites' required
  * kinds; never the issuer, reference or reason for an exemption. An administrator, who reads the
  * whole dossier anyway, also gets an A1 entry's issuing country (BC28, ADR 0048).
+ * Of the work orders planned that day (BC27, ADR 0069) only those marked as mechanical ground
+ * works, in the same scope, with their site's region and whether a plans-received day is
+ * recorded; never the day, the KLIP reference or a finding.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import { isActiveOn, isLocalDate } from '../domain/dates';
 import { diffShifts, type PlannedShift } from '../domain/planning';
 import { hasPermission } from '../domain/roles';
 import type { SitePermit } from '../domain/site-permits';
-import type { Worksite } from '../domain/sites';
+import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { addDays } from '../domain/timesheets';
 import type { DossierStore } from './dossier';
 import type { Actor } from './identity-ports';
@@ -34,6 +37,7 @@ import { fail, ok, type Result } from './result';
 import type { SitePermitStore } from './site-permits';
 import { today, type SiteDeps } from './sites';
 import type { WelcomeStore } from './welcome';
+import type { WorkOrderStore } from './work-order-ports';
 
 export interface ReadyCheckDeps extends SiteDeps {
   readonly planning: PlanningStore;
@@ -41,6 +45,7 @@ export interface ReadyCheckDeps extends SiteDeps {
   readonly permits: SitePermitStore;
   readonly safety: SafetyStore;
   readonly welcome: WelcomeStore;
+  readonly workOrders: WorkOrderStore;
 }
 
 /** The dossier kinds the check reads. */
@@ -122,6 +127,22 @@ export interface ReadyWelcome {
   } | null;
 }
 
+/**
+ * A work order planned that day and marked as mechanical ground works (BC27, ADR 0069), not yet
+ * accepted. Whether the note "no plans recorded as received" applies is worked out in the browser.
+ */
+export interface ReadyGroundWorks {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  /** The site's region; null when nobody recorded it, so the rule stays unknown. */
+  readonly region: SiteRegion | null;
+  /** The site's country (BC28): a site outside Belgium has no region, and KLIP does not apply. */
+  readonly country: string;
+  readonly plansReceived: boolean;
+}
+
 export interface ReadyCheckAnswer {
   readonly date: string;
   /** Which plan was read: the draft (administrators) or the latest published one (supervisors). */
@@ -144,6 +165,8 @@ export interface ReadyCheckAnswer {
   };
   /** The planned workers' engagements that day with their welcome (BC44, ADR 0065). */
   readonly welcome: readonly ReadyWelcome[];
+  /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
+  readonly groundWorks: readonly ReadyGroundWorks[];
 }
 
 /** The ready-to-start check's reads for one day, today or tomorrow, within the caller's scope. */
@@ -163,6 +186,8 @@ export async function readyCheckInputs(
 
   let shifts: readonly PlannedShift[];
   let unpublished = false;
+  /** A supervisor's own sites that day; null for an administrator, who sees every site. */
+  let scope: ReadonlySet<string> | null = null;
   if (admin) {
     const [draft, [latest], upcoming] = await Promise.all([
       deps.planning.shiftsBetween(date, date),
@@ -177,9 +202,10 @@ export async function readyCheckInputs(
       deps.planning.latestRevisions(1),
       deps.store.worksiteIdsForUser(actor.userId, date, 'supervisor'),
     ]);
-    const scope = new Set(supervised);
+    const own = new Set(supervised);
+    scope = own;
     shifts = (latest?.shifts ?? []).filter(
-      (shift) => shift.date === date && scope.has(shift.worksiteId),
+      (shift) => shift.date === date && own.has(shift.worksiteId),
     );
   }
 
@@ -222,10 +248,25 @@ export async function readyCheckInputs(
   const agencyIds = covering
     .filter((engagement) => agencies.has(engagement.employerId))
     .map((engagement) => engagement.id);
-  const [welcomes, sheets] = await Promise.all([
+  const [welcomes, sheets, orders] = await Promise.all([
     deps.welcome.forEngagements(coveringIds),
     admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
+    deps.workOrders.listPlannedOn(date),
   ]);
+
+  // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
+  const marked = orders.filter(
+    (order) =>
+      order.groundWorks &&
+      order.state !== 'accepted' &&
+      (scope === null || scope.has(order.worksiteId)),
+  );
+  const siteOf = new Map(worksites.map((site) => [site.id, site]));
+  const unread = [...new Set(marked.map((order) => order.worksiteId))].filter(
+    (id) => !siteOf.has(id),
+  );
+  if (unread.length > 0)
+    for (const site of await deps.store.listWorksites(unread)) siteOf.set(site.id, site);
 
   return ok({
     date,
@@ -321,5 +362,14 @@ export async function readyCheckInputs(
           : {}),
       };
     }),
+    groundWorks: marked.map((order) => ({
+      workOrderId: order.id,
+      title: order.title,
+      worksiteId: order.worksiteId,
+      worksiteLabel: order.worksiteLabel,
+      region: siteOf.get(order.worksiteId)?.region ?? null,
+      country: siteOf.get(order.worksiteId)?.country ?? HOME_COUNTRY,
+      plansReceived: order.groundPlansReceived,
+    })),
   });
 }

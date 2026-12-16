@@ -3294,6 +3294,71 @@ async function groundWorks(): Promise<{ findings: number; told: number }> {
 }
 
 /**
+ * The office's ground-works notes (BC27, ADR 0069). At the Gent flats (Flanders), an order
+ * planned for tomorrow is marked as mechanical ground works with the plans requested and not yet
+ * received: tomorrow's ready-to-start check shows "ground works planned, no plans recorded as
+ * received" to the office and to the site's supervisor. At the Namur offices (Wallonia), the
+ * site's supervisor recorded a gas pipe not on the plans: the office and the supervisor see the
+ * 24-hour note on it; the worker's screens show nothing new. Invented reference, no photos.
+ */
+async function groundWorksNotes(): Promise<{ klip: boolean; walloon: boolean }> {
+  const content = GROUND_WORKS[language];
+  interface Order {
+    readonly id: string;
+  }
+  const klip = (
+    await api<{ workOrder: Order }>('admin', 'POST', `/worksites/${siteIds.ghent}/work-orders`, {
+      id: randomUUID(),
+      title: content.klipTitle,
+      plannedOn: addDays(today, 1),
+    })
+  ).workOrder;
+  await api('admin', 'PUT', `/work-orders/${klip.id}/ground-works`, {
+    version: 0,
+    flagged: true,
+    klipReference: 'DEMO-KLIP-0002',
+    requestedOn: addDays(today, -3),
+    plansReceivedOn: null,
+  });
+  const walloon = (
+    await api<{ workOrder: Order }>('admin', 'POST', `/worksites/${siteIds.namur}/work-orders`, {
+      id: randomUUID(),
+      title: content.walloonTitle,
+      plannedOn: today,
+    })
+  ).workOrder;
+  await api('admin', 'PUT', `/work-orders/${walloon.id}/ground-works`, {
+    version: 0,
+    flagged: true,
+    klipReference: null,
+    requestedOn: null,
+    plansReceivedOn: null,
+  });
+  await api('sup2', 'POST', `/work-orders/${walloon.id}/ground-findings`, {
+    id: randomUUID(),
+    installation: 'gas',
+    situation: 'not-on-plan',
+    damaged: false,
+    note: content.walloonNote,
+  });
+  const check = await api<{
+    groundWorks: { workOrderId: string; region: string | null; plansReceived: boolean }[];
+  }>('admin', 'GET', `/ready-check?date=${addDays(today, 1)}`);
+  const page = await api<{ workOrder: { region?: string | null }; findings: unknown[] }>(
+    'sup2',
+    'GET',
+    `/work-orders/${walloon.id}/ground-works`,
+  );
+  return {
+    klip: check.groundWorks.some(
+      (entry) =>
+        entry.workOrderId === klip.id && entry.region === 'flanders' && !entry.plansReceived,
+    ),
+    walloon: page.workOrder.region === 'wallonia' && page.findings.length === 1,
+  };
+}
+
+/**
  * A read-only snag link for the roofer at the Bruges house (BC19 second slice), opened twice and
  * then revoked: the office's list shows how it was used. A snapshot holds no working link, as it
  * holds no working project link; a link made locally works until it expires.
@@ -3677,6 +3742,7 @@ async function main(): Promise<void> {
     const messaged = await crewMessages();
     const snagged = await snags();
     const grounded = await groundWorks();
+    const groundNotes = await groundWorksNotes();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
@@ -3935,6 +4001,10 @@ async function main(): Promise<void> {
       [
         'a ground-works order at the Bruges house with two findings, one reported',
         grounded.findings === 2 && grounded.told === 1,
+      ],
+      [
+        'ground works at the Gent flats tomorrow with no plans received, and a Walloon finding (ADR 0069)',
+        groundNotes.klip && groundNotes.walloon,
       ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],

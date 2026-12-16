@@ -2861,6 +2861,12 @@ paths:
                       worksiteLabel: { type: string }
                       plannedOn: { type: string, format: date }
                       state: { type: string }
+                      region:
+                        type: [string, 'null']
+                        enum: [flanders, brussels, wallonia, null]
+                        description: >-
+                          The site's region, to administrators and the site's supervisor only (ADR 0069); absent for the
+                          assigned worker. Null when not recorded.
                   record:
                     oneOf:
                       - $ref: '#/components/schemas/GroundWorks'
@@ -7049,6 +7055,7 @@ paths:
                     permits,
                     safety,
                     welcome,
+                    groundWorks,
                   ]
                 properties:
                   date: { type: string, format: date }
@@ -7180,6 +7187,35 @@ paths:
                           oneOf:
                             - type: 'null'
                             - $ref: '#/components/schemas/WorkstationSheet'
+                  groundWorks:
+                    type: array
+                    description: >-
+                      The work orders planned that day, in the caller's scope, marked as mechanical ground works and not
+                      accepted (BC27, ADR 0069), with the site's region (null when not recorded) and whether a
+                      plans-received day is recorded; never the day, the KLIP reference or a finding. The note "ground
+                      works planned, no plans recorded as received" is worked out in the browser, as advice.
+                    items:
+                      type: object
+                      required:
+                        [
+                          workOrderId,
+                          title,
+                          worksiteId,
+                          worksiteLabel,
+                          region,
+                          country,
+                          plansReceived,
+                        ]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        region:
+                          { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+                        country:
+                          { type: string, description: ISO code of the site's country (BC28). }
+                        plansReceived: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -8240,6 +8276,10 @@ components:
           type: integer
           minimum: 0
           description: Findings of unexpected cables or pipes on this order with nobody recorded as told yet.
+        groundPlansReceived:
+          type: boolean
+          description: >-
+            Marked as mechanical ground works with a plans-received day recorded (BC27, ADR 0069); never the day itself.
     GroundWorks:
       type: object
       description: The office's ground-works record of a work order, typed by hand (BC27, ADR 0066). Not checked against KLIP.

@@ -417,4 +417,51 @@ describe('ReadyCheckSection for a new worker', () => {
     ).toEqual(['Print the statement', 'Withdraw']);
     http.verify();
   });
+
+  // BC27, ADR 0069: a marked order planned tomorrow on a Flemish site with no plans day, shown
+  // with its source and a link to its ground-works page, also on a supervisor's published check.
+  it('shows ground works with no plans recorded as received, with the source and a link', async () => {
+    const { fixture, http, root, text, open } = await render();
+    await open();
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush(
+      readyAnswer({
+        date: TOMORROW,
+        plan: 'published',
+        groundWorks: [
+          {
+            workOrderId: 'o1',
+            title: 'Trench (synthetic)',
+            worksiteId: 's1',
+            worksiteLabel: 'Harbour Lane',
+            region: 'flanders',
+            country: 'BE',
+            plansReceived: false,
+          },
+          {
+            workOrderId: 'o2',
+            title: 'Cable route (synthetic)',
+            worksiteId: 's2',
+            worksiteLabel: 'Mill Road',
+            region: 'wallonia',
+            country: 'BE',
+            plansReceived: false,
+          },
+        ],
+      }),
+    );
+    http.expectOne(`/api/v1/compliance?date=${TOMORROW}`).flush(compliance([]));
+    await settle(fixture);
+    expect(text()).toContain('1 gaps and 0 open questions.');
+    expect(text()).toContain(
+      'Trench (synthetic): Ground works planned at Harbour Lane, no plans recorded as received.',
+    );
+    expect(text()).toContain('KLIP decree, art. 11, § 2, in force at least since 1 January 2016');
+    expect(text()).toContain('Not validated by a specialist.');
+    expect(text()).not.toContain('Cable route');
+    expect(text()).not.toMatch(/fine|penalt|€/i);
+    expect(root.querySelector('.items a')?.getAttribute('href')).toBe(
+      '/work-orders/o1/ground-works',
+    );
+    http.verify();
+  });
 });

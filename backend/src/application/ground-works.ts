@@ -32,6 +32,7 @@ import type {
   GroundWorks,
   GroundWorksStore,
 } from './ground-works-ports';
+import type { SiteRegion } from '../domain/sites';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { PhotoStore } from './photo-ports';
@@ -54,7 +55,14 @@ export interface GroundWorksPage {
   readonly workOrder: Pick<
     WorkOrder,
     'id' | 'title' | 'worksiteId' | 'worksiteLabel' | 'plannedOn' | 'state'
-  >;
+  > & {
+    /**
+     * The site's region, to administrators and the site's supervisor only (ADR 0069): the office's
+     * notes read it (the Walloon 24-hour note on a finding, the KLIP early-request note). Absent
+     * for the assigned worker, whose page does not change; null when nobody recorded it.
+     */
+    readonly region?: SiteRegion | null;
+  };
   readonly record: GroundWorks | null;
   readonly findings: readonly GroundFinding[];
   /** Administrators type the office's record. */
@@ -93,12 +101,15 @@ export async function readGroundWorksPage(
   const found = await visibleOrder(deps, actor, workOrderId);
   if (!found.ok) return found;
   const { order, relation } = found.value;
-  const [record, findings] = await Promise.all([
+  const [record, findings, site] = await Promise.all([
     deps.groundWorks.get(order.id),
     deps.groundWorks.listFindings(order.id),
+    manages(relation) ? deps.store.getWorksite(order.worksiteId) : Promise.resolve(null),
   ]);
   return ok({
-    workOrder: orderView(order),
+    workOrder: manages(relation)
+      ? { ...orderView(order), region: site?.region ?? null }
+      : orderView(order),
     record,
     findings,
     canEdit: relation.admin,

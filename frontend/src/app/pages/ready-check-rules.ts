@@ -13,6 +13,7 @@ import type {
   FirstSiteDay,
   SafetyRequirements,
   SafetyValidity,
+  SiteRegion,
   SiteTemporaryMobile,
   Worksite,
 } from '../api/models';
@@ -56,11 +57,16 @@ export type ReadyCode =
   // Health surveillance recorded as yes and no sheet number recorded: the sheet is due (art.
   // X.2-3, § 2; migration 0097 made the number optional).
   | 'sheet-due'
-  | 'health-surveillance-unknown';
+  | 'health-surveillance-unknown'
+  // BC27, ADR 0069: a work order marked as mechanical ground works planned that day on a Flemish
+  // site with no day recorded for the plans received; on a site with no region, an unknown.
+  | 'ground-plans-missing'
+  | 'ground-region-unknown';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
-  readonly subject: 'worker' | 'site';
+  /** 'order': a work order (BC27, ADR 0069); `id` is the order's, `site` its site's label. */
+  readonly subject: 'worker' | 'site' | 'order';
   readonly id: string;
   readonly name: string;
   readonly code: ReadyCode;
@@ -151,6 +157,21 @@ export function isNewcomer(entry: Pick<ReadyWelcome, 'startsOn'>, date: string):
   return entry.startsOn <= date && entry.startsOn >= shiftDays(date, -NEW_ENGAGEMENT_DAYS);
 }
 
+/**
+ * A work order planned that day and marked as mechanical ground works (BC27, ADR 0069), not yet
+ * accepted, in the caller's scope: the site's region, and whether a plans-received day is recorded.
+ */
+export interface ReadyGroundWorks {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly region: SiteRegion | null;
+  /** The site's country (BC28): KLIP is Flemish, so a site outside Belgium gives nothing. */
+  readonly country?: string;
+  readonly plansReceived: boolean;
+}
+
 /** What `GET /ready-check` returns for one day: the plan and what it names, in the caller's scope. */
 export interface ReadyCheckAnswer {
   readonly date: string;
@@ -166,6 +187,8 @@ export interface ReadyCheckAnswer {
   readonly safety: ReadySafety;
   /** The planned workers' engagements that day with their welcome (BC44, ADR 0065). */
   readonly welcome?: readonly ReadyWelcome[];
+  /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
+  readonly groundWorks?: readonly ReadyGroundWorks[];
 }
 
 /** What the safety gaps read (BC8, ADR 0039): never an issuer, reference or reason. */
@@ -192,6 +215,8 @@ export interface ReadyInputs {
   readonly permits?: readonly SitePermit[];
   /** The planned workers' engagements with their welcome (BC44); none read, none checked. */
   readonly welcome?: readonly ReadyWelcome[];
+  /** The day's marked ground-works orders (BC27, ADR 0069); none read, none checked. */
+  readonly groundWorks?: readonly ReadyGroundWorks[];
 }
 
 const current = (document: ReadyDocument, date: string): boolean => {
@@ -412,6 +437,32 @@ function welcomeItems(workerId: string, name: string, inputs: ReadyInputs): Read
   return items;
 }
 
+/**
+ * BC27, ADR 0069: a work order planned that day, marked as mechanical ground works, with no day
+ * recorded for the plans received. On a Flemish site it is a gap from the company's own records:
+ * "mag slechts een aanvang nemen met de uitvoering van de desbetreffende grondwerken nadat hij
+ * [...] de in paragraaf 1 bedoelde informatie ontvangen heeft" (KLIP decree of 14 March 2008,
+ * art. 11, § 2, in force at least since 1 January 2016). On a site with no region recorded it is
+ * an unknown; a Brussels or Walloon site gives nothing, as KLIP is Flemish. Advice only, no
+ * penalty and no exemption decided (art. 8 exempts works by hand and force majeure).
+ */
+function groundWorksItems(inputs: ReadyInputs): ReadyItem[] {
+  return (inputs.groundWorks ?? []).flatMap((order): ReadyItem[] => {
+    if (order.plansReceived || (order.country ?? BELGIUM) !== BELGIUM) return [];
+    if (order.region !== null && order.region !== 'flanders') return [];
+    return [
+      {
+        subject: 'order',
+        id: order.workOrderId,
+        name: order.title,
+        site: order.worksiteLabel,
+        kind: order.region === null ? 'unknown' : 'gap',
+        code: order.region === null ? 'ground-region-unknown' : 'ground-plans-missing',
+      },
+    ];
+  });
+}
+
 /** Each planned worker and site once, in the order first planned, with what is not ready. */
 export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const shifts = inputs.shifts.filter((shift) => shift.date === inputs.date);
@@ -434,11 +485,18 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     if (found.length === 0) readyWorkers.push(name);
     items.push(...found);
   }
+  const ground = groundWorksItems(inputs);
+  const groundSites = new Set(
+    (inputs.groundWorks ?? [])
+      .filter((order) => ground.some((item) => item.id === order.workOrderId))
+      .map((order) => order.worksiteId),
+  );
   for (const [id, name] of sites) {
     const found = siteItems(id, name, inputs);
-    if (found.length === 0) readySites.push(name);
+    if (found.length === 0 && !groundSites.has(id)) readySites.push(name);
     items.push(...found);
   }
+  items.push(...ground);
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]

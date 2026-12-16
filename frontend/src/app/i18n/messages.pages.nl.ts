@@ -2309,6 +2309,12 @@ export const pagesNl: PageMessages = {
   'groundWorks.error.future': 'Die dag of dat uur moet nog komen. Leg vast wat gebeurd is.',
   'groundWorks.error.before-request':
     'De plannen kunnen niet ontvangen zijn voor ze aangevraagd werden.',
+  'groundWorks.walloon':
+    'Wallonië: wie de werken uitvoert, verwittigt uiterlijk binnen 24 uur de bouwheer (maître de l’ouvrage), de coördinator-piloot en de houder van de vergunning voor de uitvoering van de werf, wanneer een installatie gevonden wordt die niet op de documenten staat of niet op de aangegeven plaats ligt (decreet van 30 april 2009, art. 34, § 1, van kracht sinds 1 april 2018). Geldt voor werven onder, op of boven wegen en waterlopen. Niet gevalideerd door een specialist.',
+  'groundWorks.receivedAt':
+    'Flie ontving deze vaststelling op {date}. De 24 uur lopen vanaf de ontdekking, die Flie niet kent.',
+  'groundWorks.early':
+    'Meer dan 40 werkdagen vóór de geplande dag aangevraagd; het KLIP-decreet vraagt de planaanvraag ten vroegste 40 werkdagen op voorhand (art. 8). Niet gevalideerd door een specialist.',
   'snags.title': 'Opleverpunten',
   'snags.titleFor': 'Opleverpunten op {site}',
   'snags.cardTitle': 'Opleverpunten',
@@ -2746,6 +2752,11 @@ export const pagesNl: PageMessages = {
   'ready.noClaim':
     'Flie controleert alleen wat hier is ingevuld. Het controleert niets bij een overheidsdienst en zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat. Of een aangifte van werken nodig is, staat op de pagina Verplichtingen; deze controle toont het nog niet.',
   'ready.openSite': 'De werf openen',
+  'ready.openGroundWorks': 'De grondwerken openen',
+  'ready.code.ground-plans-missing':
+    'Grondwerken gepland op {site}, geen plannen geregistreerd als ontvangen. In Vlaanderen mogen grondwerken pas starten nadat de KLIP-plannen ontvangen zijn (KLIP-decreet, art. 11, § 2, minstens sinds 1 januari 2016 van kracht). Manuele grondwerken en overmacht vragen geen planaanvraag (art. 8); Flie beslist dat niet. Niet gevalideerd door een specialist.',
+  'ready.code.ground-region-unknown':
+    'Grondwerken gepland op {site}; het gewest van de werf is niet geregistreerd. In Vlaanderen starten grondwerken pas nadat de KLIP-plannen ontvangen zijn (KLIP-decreet, art. 11, § 2). Niet gevalideerd door een specialist.',
   'ready.openWorkers': 'Medewerkers openen',
   'ready.openDossier': 'Het dossier openen',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).

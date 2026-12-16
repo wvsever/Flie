@@ -37,6 +37,8 @@ import {
   type Situation,
 } from '../shared/ground-works';
 import { resizeForUpload } from '../shared/photo-resize';
+import { shiftDays } from '../shared/today';
+import { requestedTooEarly, walloonNotice } from './ground-works-notes';
 
 const KNOWN_REASONS = new Set([
   'stale-version',
@@ -216,6 +218,9 @@ function reasonKey(status: number, reason: string | null): MessageKey {
                     />
                   </div>
                 </div>
+                @if (early()) {
+                  <p class="notice small" role="note">{{ i18n.t('groundWorks.early') }}</p>
+                }
                 <button type="submit" class="btn btn-primary" [disabled]="busy()">
                   {{ i18n.t('groundWorks.save') }}
                 </button>
@@ -275,6 +280,14 @@ function reasonKey(status: number, reason: string | null): MessageKey {
               </p>
               @if (finding.waiting) {
                 <p class="small" role="status">{{ i18n.t('groundWorks.waiting') }}</p>
+              }
+              @if (walloon() && !finding.waiting) {
+                <div class="notice small" role="note">
+                  <p>{{ i18n.t('groundWorks.walloon') }}</p>
+                  <p>
+                    {{ i18n.t('groundWorks.receivedAt', { date: moment(finding.recordedAt) }) }}
+                  </p>
+                </div>
               }
               @if (finding.photos.length > 0) {
                 <ul class="thumbs">
@@ -535,6 +548,31 @@ export default class GroundWorksPageComponent implements OnInit, OnDestroy {
     new Intl.DateTimeFormat('en-CA', { timeZone: this.company.timeZone() }).format(new Date()),
   );
   protected readonly canReport = computed(() => this.page()?.canReport ?? false);
+  /**
+   * ADR 0069 (b): the Walloon 24-hour note on each finding, for the office only. The region comes
+   * only to administrators and the site's supervisor, so a worker's page never shows it. The
+   * note is the same before and after 24 hours: no countdown, no "late".
+   */
+  protected readonly walloon = computed(() => {
+    const p = this.page();
+    return p !== null && p.canReport && walloonNotice(p.workOrder.region);
+  });
+  /** The company calendar's public holidays around the planned day, for the KLIP count. */
+  private readonly holidays = signal<ReadonlySet<string>>(new Set());
+  /** ADR 0069 (c): the early-request note on the office's form, on a Flemish site only. */
+  protected readonly early = computed(() => {
+    const p = this.page();
+    return (
+      p !== null &&
+      p.canEdit &&
+      requestedTooEarly(
+        p.workOrder.region,
+        this.requestedOn(),
+        p.workOrder.plannedOn,
+        this.holidays(),
+      )
+    );
+  });
   protected readonly backLink = computed(() => {
     const p = this.page();
     return p !== null && (p.canEdit || p.canReport) ? `/sites/${p.workOrder.worksiteId}` : '/';
@@ -611,6 +649,8 @@ export default class GroundWorksPageComponent implements OnInit, OnDestroy {
 
   private setPage(data: GroundWorksPage): void {
     const first = this.page() === null;
+    if (first && data.canEdit && data.workOrder.region === 'flanders')
+      void this.loadHolidays(data.workOrder.plannedOn);
     this.page.set(data);
     if (first || !this.busy()) this.fillRecord(data.record);
   }
@@ -620,6 +660,26 @@ export default class GroundWorksPageComponent implements OnInit, OnDestroy {
     this.reference.set(record?.klipReference ?? '');
     this.requestedOn.set(record?.requestedOn ?? '');
     this.plansReceivedOn.set(record?.plansReceivedOn ?? '');
+  }
+
+  /**
+   * The company calendar's public holidays in the months before the planned day (administrators
+   * read it). Unread, only Saturdays, Sundays and the ten statutory holidays are left out.
+   */
+  private async loadHolidays(plannedOn: string): Promise<void> {
+    try {
+      const { entries } = await this.api.get<{
+        entries: { kind: string; startsOn: string; endsOn: string }[];
+      }>(`/calendar?from=${shiftDays(plannedOn, -120)}&to=${plannedOn}`);
+      const days = new Set<string>();
+      for (const entry of entries) {
+        if (entry.kind !== 'public-holiday') continue;
+        for (let day = entry.startsOn; day <= entry.endsOn; day = shiftDays(day, 1)) days.add(day);
+      }
+      this.holidays.set(days);
+    } catch {
+      // The note then counts without the company's own holidays.
+    }
   }
 
   protected async save(event: Event): Promise<void> {
