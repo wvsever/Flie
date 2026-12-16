@@ -13,6 +13,11 @@ spec = importlib.util.spec_from_file_location(
 )
 scope = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(scope)
+format_spec = importlib.util.spec_from_file_location(
+    "ci_format", Path(__file__).with_name("ci-format-changed.py")
+)
+formatter = importlib.util.module_from_spec(format_spec)
+format_spec.loader.exec_module(formatter)
 
 
 class ScopeTests(unittest.TestCase):
@@ -222,6 +227,76 @@ class DispatchAgainstRealGit(unittest.TestCase):
         self.commit("docs/example.md", "x")
         with self.assertRaises(subprocess.SubprocessError):
             self.dispatch("feature")
+
+
+class FormatterTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.head = "a" * 40
+        self.path = "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16.json"
+        file = self.root / self.path
+        file.parent.mkdir(parents=True)
+        file.write_text("{}")
+        self.package = {"devDependencies": {"prettier": "3.10.1"}}
+        self.entry = {"version": "3.10.1", "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.10.1.tgz",
+                      "integrity": "sha512-test", "bin": {"prettier": "bin/prettier.cjs"}}
+        self.lock = {"lockfileVersion": 3, "packages": {"": self.package, "node_modules/prettier": self.entry}}
+        (self.root / "package.json").write_text(json.dumps(self.package))
+        (self.root / "package-lock.json").write_text(json.dumps(self.lock))
+
+    def test_only_one_changed_file_and_locked_install(self):
+        calls = []
+        def command(args, **kwargs):
+            calls.append(args)
+            self.assertTrue(kwargs["check"])
+            self.assertEqual(kwargs["cwd"], self.root)
+            if args[0] == "git":
+                return subprocess.CompletedProcess(args, 0, stdout=self.head + "\n")
+            if args[0] == "python3":
+                target = Path(args[args.index("--prefix") + 1])
+                lock = json.loads((target / "package-lock.json").read_text())
+                self.assertEqual(set(lock["packages"]), {"", "node_modules/prettier"})
+                self.assertEqual(lock["packages"]["node_modules/prettier"], self.entry)
+                self.assertIn("--ignore-scripts", args)
+            return subprocess.CompletedProcess(args, 0)
+        formatter.run(self.root, json.dumps([self.path]), self.head, command)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(calls[-1][2:], ["--check", "--ignore-unknown", "--", "./" + self.path])
+        self.assertNotIn(".", calls[-1])
+
+    def test_no_files_does_not_install_and_invalid_head_fails(self):
+        with patch.object(subprocess, "run") as command:
+            command.return_value.stdout = self.head + "\n"
+            formatter.run(self.root, "[]", self.head, command)
+            self.assertEqual(command.call_count, 1)
+            with self.assertRaises(ValueError):
+                formatter.run(self.root, "[]", "b" * 40, command)
+
+    def test_invalid_paths_fail(self):
+        for manifest in ('null', '["../outside.json"]', '["missing.json"]',
+                         json.dumps([self.path, self.path])):
+            with self.assertRaises(ValueError):
+                formatter.paths_from_manifest(manifest, self.root)
+
+    def test_unsupported_lock_runs_full_check(self):
+        self.entry["dependencies"] = {"other": "1.0.0"}
+        (self.root / "package-lock.json").write_text(json.dumps(self.lock))
+        with patch.object(subprocess, "run") as command:
+            command.return_value.stdout = self.head + "\n"
+            formatter.run(self.root, json.dumps([self.path]), self.head, command)
+            self.assertEqual(command.call_args_list[-1].args[0], ["npm", "run", "format:check"])
+
+    def test_format_failure_propagates(self):
+        def command(args, **kwargs):
+            if args[0] == "git":
+                return subprocess.CompletedProcess(args, 0, stdout=self.head + "\n")
+            if args[0] == "node":
+                raise subprocess.CalledProcessError(1, args)
+            return subprocess.CompletedProcess(args, 0)
+        with self.assertRaises(subprocess.CalledProcessError):
+            formatter.run(self.root, json.dumps([self.path]), self.head, command)
 
 
 if __name__ == "__main__":
