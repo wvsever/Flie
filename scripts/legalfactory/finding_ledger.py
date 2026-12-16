@@ -107,6 +107,44 @@ def source_candidates(rows, ledger, history, as_of, registry, checklist):
     return sorted(gaps.values(), key=lambda g:(-g["materialFindingImpact"], -len(g["propositionIds"]), g["candidateId"]))
 
 
+def scope_metrics(ledger, gaps, rows):
+    """Distinguish corpus-wide historical observations from the LR7 reconciliation population."""
+    cohort = set(rows)
+    rejected = {pid for pid, row in rows.items() if row.get("currentlyRejected") is True}
+
+    def aggregate(observations):
+        return {
+            "materialObservations": len(observations),
+            "affectedPropositions": len({o["propositionId"] for o in observations}),
+            "validatedAssessmentLinkedObservations": sum(
+                o["provenance"] == "VALIDATED_ASSESSMENT_LINK" for o in observations),
+            "currentDigestObservations": sum(o["currentDigestMatches"] for o in observations),
+            "states": dict(sorted(collections.Counter(o["state"] for o in observations).items())),
+            "byPriority": dict(sorted(collections.Counter(o["priority"] for o in observations).items())),
+            "bySeverity": dict(sorted(collections.Counter(o["finding"]["severity"] for o in observations).items())),
+        }
+
+    within = [o for o in ledger if o["propositionId"] in cohort]
+    outside = [o for o in ledger if o["propositionId"] not in cohort]
+    source_scopes = collections.Counter()
+    for gap in gaps:
+        ids = set(gap["propositionIds"])
+        scope = ("SHARED" if ids & cohort and ids - cohort else
+                 "COHORT_ONLY" if ids & cohort else "OUTSIDE_COHORT_ONLY")
+        source_scopes[scope] += 1
+    return {
+        "corpus": aggregate(ledger),
+        "reconciliationCohort": dict(aggregate(within), population=len(cohort)),
+        "currentlyRejected": dict(aggregate([o for o in within if o["propositionId"] in rejected]),
+                                  population=len(rejected)),
+        "outsideReconciliationCohort": aggregate(outside),
+        "sourceCandidatesByScope": {s: source_scopes[s] for s in
+                                    ("COHORT_ONLY", "SHARED", "OUTSIDE_COHORT_ONLY")},
+        "notice": ("Counts are historical observations, not distinct defects, confirmed "
+                   "current blockers or authorized remediation candidates.")
+    }
+
+
 def build(projection, report_rows, history, registry=None, checklist=""):
     """Use the existing result index and projection; no additional corpus or source parsing."""
     as_of = projection["asOf"]
@@ -169,7 +207,10 @@ def build(projection, report_rows, history, registry=None, checklist=""):
             "summary":{"materialObservations":len(ledger),"validatedAssessmentLinkedObservations":len(validated),
                        "validatedOpenObservationsBySeverity":dict(collections.Counter(f["finding"]["severity"] for f in validated)),
                        "states":dict(collections.Counter(f["state"] for f in ledger)),
-                       "verifiedClosures":0,"sourceCandidates":len(gaps),
+                       "verifiedClosures":0,"closureVerificationStatus":"NOT_IMPLEMENTED",
+                       "scopeMetrics":scope_metrics(ledger, gaps, rows),
+                       "sourceCandidates":len(gaps),
+                       "constructionBlockingClassification":"CONSERVATIVE_CANDIDATE_NOT_VERIFIED",
                        "constructionBlockingSourceCandidates":sum(g["constructionBlocking"] for g in gaps),
                        "indexedAwaitingIndependentReview":sum(g["acquisitionState"]=="INDEXED_NEEDS_INDEPENDENT_REVIEW" for g in gaps)},
             "observations":ledger,
@@ -190,5 +231,18 @@ def markdown(report):
              f"- Indexed but not independently reviewed: {s['indexedAwaitingIndependentReview']}","",
              "| Observation state | Count |","|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in sorted(s["states"].items())]
-    lines += ["","See finding-ledger.json for observation IDs, reviewer/digest provenance, candidate correction links and ranked source gaps.",""]
+    scope = s.get("scopeMetrics")
+    if scope:
+        lines += ["", "## Population scope (historical observations)", "",
+                  "| Scope | Observations | Affected propositions | Assessment-linked observations |",
+                  "|---|---:|---:|---:|"]
+        for key in ("corpus", "reconciliationCohort", "currentlyRejected", "outsideReconciliationCohort"):
+            m = scope[key]
+            lines.append(f"| {key} | {m['materialObservations']} | {m['affectedPropositions']} | {m['validatedAssessmentLinkedObservations']} |")
+        lines += ["", "Source candidate scopes: " + ", ".join(
+            f"{k}={v}" for k, v in scope["sourceCandidatesByScope"].items()),
+            "", scope["notice"]]
+    lines += ["", "Verified-closure measurement is not implemented; legacy zero counts only closures verified by this ledger.",
+              "Construction-blocking source flags are conservative candidates, not independently verified relevance.",
+              "", "See finding-ledger.json for observation IDs, reviewer/digest provenance, candidate correction links and ranked source gaps.", ""]
     return "\n".join(lines)
