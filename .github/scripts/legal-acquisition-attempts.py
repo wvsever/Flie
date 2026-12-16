@@ -15,10 +15,15 @@ for result in json.loads(report.read_text())["results"]:
     count = old.get("attempts", 0) + 1
     outcome = result["outcome"]
     status = result.get("httpStatus")
-    retryable = outcome == "NOT_DOWNLOADED" and (result.get("reason") == "incomplete HTTP response" or (result.get("reason") != "invalid URL or publisher redirect rejected" and (status is None or status in {408, 425, 429} or status >= 500)))
+    reason = result.get("reason")
+    access_blocked = reason == "access challenge or error page" or (outcome == "NOT_DOWNLOADED" and status in {401, 403})
+    incomplete = reason in {"incomplete HTTP response", "response too short", "PDF end marker missing", "HTML closing marker missing"}
+    retryable = access_blocked or incomplete or (outcome == "NOT_DOWNLOADED"
+        and reason != "invalid URL or publisher redirect rejected"
+        and (status is None or status in {408, 425, 429} or status >= 500))
     candidate = outcome == "DOWNLOADED_UNREVIEWED"
     permanent = not candidate and not retryable
-    delay = 7 if candidate else min(30, 2 ** min(count, 5))
+    delay = 7 if candidate else min(30, max(7 if access_blocked else 1, 2 ** min(count, 5)))
     failed = set(old.get("failedLocations", []))
     if permanent:
         failed.add(row["url"])
