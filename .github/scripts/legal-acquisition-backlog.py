@@ -240,9 +240,30 @@ def load_dependencies(path, findings, candidates=(), registry_sha=None):
     return unresolved, critical
 
 
+def publisher_key(url):
+    return (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
+
+
+def federal_budget(previous, day):
+    """Bound pressure on the repeatedly failing Belgian federal service.
+
+    Use only recent actual attempts, not scheduler deferrals or an inferred
+    conclusion about document existence. A small probe budget always remains.
+    """
+    cutoff = (dt.date.fromisoformat(day) - dt.timedelta(days=7)).isoformat()
+    recent = [row for row in previous.values()
+              if publisher_key(row.get("url") or "") == "ejustice.just.fgov.be"
+              and cutoff <= row.get("lastAttemptDay", "") <= day
+              and row.get("outcome") != "PUBLISHER_DEFERRED"]
+    failures = sum(row.get("outcome") != "DOWNLOADED_UNREVIEWED" for row in recent)
+    return 3 if len(recent) >= 3 and failures * 4 >= len(recent) * 3 else 6
+
+
 def failure_state(previous, key, day):
     old = previous.get(key, {})
     if old.get("nextAttempt") and old["nextAttempt"] > day:
+        if old.get("outcome") == "DOWNLOADED_UNREVIEWED":
+            return "CANDIDATE_AWAITING_REVIEW"
         return "RETRY_DEFERRED"
     if old.get("permanent"):
         return "MANUAL_FAILURE_REVIEW"
@@ -322,15 +343,25 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
     report.sort(key=lambda r: (-r["historicalP0P1ConstructionLeadCount"], -r["constructionFindingCount"],
                                -len(r["historicalAffectedPropositionIds"]), -r["criticalDependency"], r["key"]))
     selected, used = [], set()
+    publisher_counts = collections.Counter()
+    federal_limit = federal_budget(previous, day)
     for row in report:
         if row["status"] != "READY_FOR_CANDIDATE_FETCH" or len(selected) >= limit:
             continue
         available = [r for r in row["candidates"] if r["id"] not in used]
         if not available:
             continue
-        # One request per ID per batch; alternate manifestations stay visible.
-        candidate = sorted(available, key=lambda r: ("publications.europa.eu" not in r["url"], r["url"]))[0]
+        # Cap federal requests, allowing lower-ranked work at other publishers
+        # to use otherwise wasted batch slots. Priority order within each
+        # publisher is unchanged and the next run always retains probe capacity.
+        permitted = [r for r in available if publisher_key(r["url"]) != "ejustice.just.fgov.be"
+                     or publisher_counts["ejustice.just.fgov.be"] < federal_limit]
+        if not permitted:
+            row["status"] = "PUBLISHER_BUDGET_DEFERRED"
+            continue
+        candidate = sorted(permitted, key=lambda r: ("publications.europa.eu" not in r["url"], r["url"]))[0]
         used.add(candidate["id"])
+        publisher_counts[publisher_key(candidate["url"])] += 1
         selected.append(dict(candidate, backlogKey=row["key"]))
     return report, selected
 

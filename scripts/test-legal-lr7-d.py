@@ -75,6 +75,25 @@ class RoutingTests(unittest.TestCase):
     def test_not_ready_without_existing_gate(self):
         self.assertEqual(mod.route(row(), {"existingFactoryReady":None}), "RECONCILE_RESTRICTIONS_AND_REVIEW")
 
+    def test_audit_does_not_conflate_history_or_final_review_with_acceptance(self):
+        r = {"priority": "P0", "currentlyRejected": True, "assessmentHistory": [{"id": "old"}],
+             "currentAssessments": [], "missingDimensions": ["legalForce"], "unknownDimensions": ["legalForce"],
+             "conflicts": [], "currentRevisionChangeKinds": ["SUBSTANTIVE"],
+             "currentDigestFinalReviewResults": [{"phase": "FINAL_REVIEW"}],
+             "readinessVerifiedByExistingGate": False, "propositionDigest": "new",
+             "publishedHistory": [{"phase": "IMPROVEMENT", "completedAt": "2026-12-13T10:00:00Z",
+                                   "item": {"inputSha256": "old", "outputSha256": "new"}}]}
+        m = mod.audit_metrics([r])
+        self.assertEqual(m["total"]["historicalAssessmentCoverageOfRejected"], 1)
+        self.assertEqual(m["total"]["currentAssessmentCoverage"], 0)
+        self.assertEqual(m["total"]["completeCurrentDimensionCoverage"], 0)
+        self.assertEqual(m["total"]["improvedWithCurrentDigestFinalReview"], 1)
+        self.assertEqual(m["total"]["improvedWithExistingGateReady"], 0)
+        self.assertEqual(m["total"]["improvementCompletionDateObservations"], {"2026-12-13": 1})
+        self.assertEqual(m["formalLR7Acceptance"], "NOT_ATTESTED")
+        r["currentDigestFinalReviewResults"] = []
+        self.assertEqual(mod.audit_metrics([r])["total"]["improvedWithoutCurrentDigestFinalReview"], 1)
+
     def test_all_priorities_and_retained_baseline(self):
         i = {"propositionId":"lk-test","currentDigest":"x","priority":"P3","candidateReasons":[],
              "sourceRegistryIssues":[],"unresolvedDependencies":[]}
@@ -111,6 +130,28 @@ class FindingLedgerTests(unittest.TestCase):
         p = {"baseCommit":"commit","asOf":"2026-12-13","records":[q]}
         r = {"propositionId":pid,"propositionDigest":"a","route":"ACQUIRE_OR_VERIFY_SOURCE"}
         return p, [r], {pid:[h]}
+
+    def test_scope_metrics_separate_rejected_cohort_and_other_corpus_records(self):
+        import copy
+        p, rows, history = self.make()
+        rows[0]["currentlyRejected"] = True
+        other = copy.deepcopy(p["records"][0])
+        other.update(propositionId="lk-outside", priority="P2", assessments=[])
+        p["records"].append(other)
+        history["lk-outside"] = copy.deepcopy(history["lk-test"])
+        report = mod.finding_ledger.build(p, rows, history)
+        m = report["summary"]["scopeMetrics"]
+        self.assertEqual(m["corpus"]["materialObservations"], 2)
+        self.assertEqual(m["reconciliationCohort"]["materialObservations"], 1)
+        self.assertEqual(m["currentlyRejected"]["affectedPropositions"], 1)
+        self.assertEqual(m["outsideReconciliationCohort"]["validatedAssessmentLinkedObservations"], 0)
+        self.assertEqual(m["sourceCandidatesByScope"]["SHARED"], 1)
+        self.assertEqual(report["summary"]["closureVerificationStatus"], "NOT_IMPLEMENTED")
+        self.assertEqual(report["summary"]["verifiedClosures"], 0)
+        rows[0]["currentlyRejected"] = False
+        m = mod.finding_ledger.build(p, rows, history)["summary"]["scopeMetrics"]
+        self.assertEqual(m["currentlyRejected"]["materialObservations"], 0)
+        self.assertEqual(m["reconciliationCohort"]["materialObservations"], 1)
 
     def test_findings_preserved_across_date_and_digest_change(self):
         p, rows, history = self.make()
@@ -189,6 +230,21 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         self.assertEqual(source_recheck.registered_instrument(row), "EU:CELEX:32024R2865")
         self.assertIsNone(source_recheck.registered_instrument(dict(row, title="Guide to Regulation (EU) 2024/2865")))
         self.assertIsNone(source_recheck.registered_instrument(dict(row, status="RELATED_DOCUMENT_FOUND")))
+
+    def test_codex_explicit_numac_and_exact_url_hints(self):
+        from legalfactory import source_recheck
+        row = {"authority":"LEGISLATION","status":"VERIFIED",
+               "url":"https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457",
+               "title":"Flemish Government decree of 2 September 2022, NUMAC 2022033522, Dutch consolidation"}
+        identity = source_recheck.registered_instrument(row)
+        self.assertEqual(identity, "BE:NUMAC:2022033522")
+        self.assertIsNone(source_recheck.registered_instrument(dict(row, title="Amending act with reference to NUMAC 2022033522")))
+        self.assertIsNone(source_recheck.registered_instrument(dict(row, title=row["title"]+", NUMAC 2022033523")))
+        sources = {"act":{"sha256":"a"*64,"instrumentId":identity,"registeredUrl":row["url"]}}
+        indexed = {"act":"b"*64}
+        self.assertEqual(len(source_recheck.candidate_sources(["NUMAC 2022033522"], {}, sources, indexed)), 1)
+        self.assertEqual(len(source_recheck.candidate_sources(["Official copy ("+row["url"]+")"], {}, sources, indexed)), 1)
+        self.assertFalse(source_recheck.candidate_sources([row["url"]+"0"], {}, sources, indexed))
 
     def test_catalog_requires_matching_archive_registry_and_extracted_index(self):
         import json

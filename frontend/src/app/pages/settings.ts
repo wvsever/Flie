@@ -112,6 +112,7 @@ export class Settings implements OnInit {
   protected readonly pages: readonly { path: string; title: MessageKey; hint: MessageKey }[] = [
     { path: '/settings/choices', title: 'choices.title', hint: 'choices.linkHint' },
     { path: '/settings/working-time', title: 'arrangements.title', hint: 'arrangements.linkHint' },
+    { path: '/settings/work-rules', title: 'workRules.title', hint: 'workRules.linkHint' },
     { path: '/settings/joint-committee', title: 'committees.title', hint: 'committees.linkHint' },
     {
       path: '/settings/permit-reminders',

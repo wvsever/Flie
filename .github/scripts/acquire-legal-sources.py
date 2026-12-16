@@ -184,6 +184,39 @@ def acquire_manifestation(source, output, hosts, cellar_pdf=False):
         return dict(result, outcome="NOT_DOWNLOADED", reason=type(error).__name__)
 
 
+def federal_batch_worker(output, hosts):
+    """Stop sending requests after repeated federal transport failures.
+
+    A rate limit or access challenge closes the publisher for this batch
+    immediately. No alternate route is attempted in response to a denial.
+    """
+    failures = 0
+    closed = False
+    lock = threading.Lock()
+
+    def run(source):
+        nonlocal failures, closed
+        if urllib.parse.urlsplit(source["url"]).hostname not in BELGIAN_HOSTS or source["mode"] != "fetch":
+            return acquire(source, output, hosts)
+        with lock:
+            if closed:
+                return dict(source, outcome="PUBLISHER_DEFERRED",
+                            reason="federal publisher circuit open; no request made")
+            result = acquire(source, output, hosts)
+            status = result.get("httpStatus")
+            reason = result.get("reason")
+            if status in {401, 403, 429} or reason == "access challenge or error page":
+                closed = True
+            elif (result["outcome"] == "NOT_DOWNLOADED"
+                  and (status is None or status >= 500 or status == 408)):
+                failures += 1
+                closed = failures >= 3
+            else:
+                failures = 0
+            return result
+    return run
+
+
 def main():
     output = pathlib.Path(sys.argv[1])
     output.mkdir(parents=True, exist_ok=True)
@@ -198,7 +231,7 @@ def main():
     # Allow www/non-www redirects for listed publishers, but no unrelated hosts.
     hosts |= {h.removeprefix("www.") for h in hosts} | {"www." + h for h in hosts if not h.startswith("www.")}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        results = list(pool.map(lambda s: acquire(s, output, hosts), sources))
+        results = list(pool.map(federal_batch_worker(output, hosts), sources))
     for result in results:
         print(result["id"], result["outcome"], result.get("reason", ""))
     counts = {outcome: sum(r["outcome"] == outcome for r in results)

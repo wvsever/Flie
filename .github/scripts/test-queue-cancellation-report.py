@@ -61,6 +61,21 @@ class PerformanceTest(unittest.TestCase):
         self.assertEqual(result["factorySynchronizationDurationSeconds"]["samples"], 0)
         self.assertIsNone(result["factorySynchronizationDurationSeconds"]["p50"])
 
+    def test_structured_diagnostics_distinguish_miss_and_missing_logs(self):
+        import queue_performance as perf
+        log = 'prefix CI routing v1: {"reason":"FULL_PATHS","mode":"full"}\n'
+        records = perf.diagnostic_records(log, "CI routing v1: ")
+        self.assertEqual(len(records), 1)
+        self.assertEqual(perf.diagnostic_records("bad CI routing v1: {", "CI routing v1: "), [])
+        data = perf.ci_diagnostics([{"routing": records, "reuse": [
+            {"suite": "browser-mobile-chromium-shard-1", "reason": "HIT"},
+            {"suite": "browser-desktop-chromium-shard-2", "reason": "NO_EXACT_KEY"},
+            {"suite": "browser-desktop-chromium-shard-3", "reason": "RECEIPT_READY"},
+            {"suite": "browser-desktop-chromium-shard-3", "reason": "MAIN_FRESH_POLICY"}]}])
+        self.assertEqual(data["routingReasons"], {"FULL_PATHS": 1})
+        self.assertEqual(data["browserReuseRate"], 0.5)
+        self.assertIsNone(perf.ci_diagnostics([])["reuseRate"])
+
     def test_timeline_and_incomplete_data(self):
         import queue_performance as perf
         at = perf.instant("2026-12-15T12:05:00Z")

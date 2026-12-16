@@ -376,6 +376,59 @@ def build_queue(snap, scope="all", size=20, max_size=25, protocol_version=protoc
     }
 
 
+def final_review_work(snap, wanted, session, occupied=()):
+    """Discovery only: a changed, published digest without a subsequent independent final review.
+    A recorded non-PASS is an observation, not acceptance; it belongs to existing remediation routing.
+    One stable package per revision prevents unrelated records from changing its identity.
+    """
+    if snap.get("resultErrors"):
+        raise ValueError("invalid published result files")
+    indexed = collections.defaultdict(list)
+    for name, result in snap["results"]:
+        for pid in {i["propositionId"] for i in result["items"]} | {
+                s for i in result["items"] for s in i.get("successorIds", [])}:
+            indexed[pid].append((name, result))
+    packages, rows = [], []
+    for pid in sorted(wanted, key=lambda i: (ORDER.index(snap["records"][i]["priority"]), i)):
+        record = snap["records"][pid]
+        digest = record["digest"]
+        entries = indexed.get(pid, [])
+        improvements = [(name, r) for name, r in entries if r["phase"] == "IMPROVEMENT"
+                        and any(i["propositionId"] == pid and i.get("outputSha256") == digest
+                                and i["inputSha256"] != digest for i in r["items"])]
+        if not improvements or record["lifecycle"] != "ACTIVE":
+            continue
+        latest = max(protocol._instant(r["completedAt"]) for _, r in improvements)
+        writers = protocol.writers([r for _, r in entries], pid, digest)
+        observations = [name for name, r in entries if r["phase"] == "FINAL_REVIEW"
+                        and r["actor"]["sessionId"] not in writers
+                        and protocol._instant(r["completedAt"]) >= latest
+                        and any(i["propositionId"] == pid and i["inputSha256"] == digest for i in r["items"])]
+        targets = [{"resultReference": RESULTS + "/" + name, "resultSha256": sha(r)}
+                   for name, r in sorted(improvements, key=lambda pair: pair[0])]
+        reasons = []
+        if observations:
+            reasons.append("FINAL_REVIEW_OBSERVED")
+        if session in writers:
+            reasons.append("SELF_REVIEW")
+        if pid in occupied:
+            reasons.append("LIVE_OR_BLOCKED_CLAIM")
+        if record["structural"] != "PASS" or record["graph"] != "PASS" or record["sourceDrift"]:
+            reasons.append("EVIDENCE_GRAPH_OR_SOURCE_CHECK_FAILED")
+        row = {"id": pid, "digest": digest, "priority": record["priority"], "formalStatus": record["status"],
+               "improvements": targets, "finalReviewResults": sorted(observations), "reasons": reasons,
+               "factoryReady": record["ready"]}
+        rows.append(row)
+        if reasons:
+            continue
+        scope = "final-review:" + sha(targets)
+        version = protocol.CURRENT_PROTOCOL_VERSION
+        packages.append({"packageId": package_id(scope, [(pid, digest)], version), "scope": scope,
+                         "protocolVersion": version, "priority": record["priority"], "size": 1,
+                         "members": [{"id": pid, "digest": digest}], "improvements": targets})
+    return {"baseCommit": snap["baseCommit"], "packages": packages, "items": rows}
+
+
 def dump(queue):
     return (json.dumps(queue, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode()
 

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b4b5aa98-98f9-4845-ad8b-2e992222db1f",
   "kind": "definition",
   "title": "Categories and subcategories of works for recognition (royal decree of 26 September 1991, arts. 4 and 5): works are classified by nature into lettered categories (e.g. D general building works) and numbered subcategories (e.g. D 11 plastering, D 13 painting, D 16 sanitary and gas heating, D 17 central heating, D 18 ventilation and air conditioning, D 20 metal joinery, D 22 metal roofing and zinc work, D 24 restoration of monuments, G 5 demolition, P 1 electrical installations in buildings); a category recognition does not include its subcategories except as listed (e.g. D includes D 1; P 1 includes P 2, P 3 and S 1 at two classes lower); unless the specifications say otherwise, recognition for a contract also covers complementary works of another (sub)category, and a mixed contract is classified by the part with the largest share of the price",
@@ -257,7 +257,8 @@
     "Source: royal decree of 26 September 1991 laying down implementing measures of the Act of 20 March 1991 on the recognition of contractors of works, archived Justel consolidated Dutch text (text updated to 26 April 2024; in force 1 November 1991). The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid them. Amendments after 26 April 2024 and any regional rules were not verified.",
     "Only examples are listed; the full list runs from A (dredging) to V (water treatment) and the Minister 'nader bepaalt' the categories. Several quotes are cut at damaged characters (categorieën, één).",
     "For Flie: a company could tag its own recognised (sub)categories; Flie does not classify sites or work orders into recognition categories.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus, after blind reviews run-lr5-opus-w12-fc13-a and -b): split into four atomic successors because the record bundled independently amendable rules with different actors: lk-179c31cc-632e-4450-b034-90f2ee0ca8ba (art. 4 categories and subcategories), lk-d503fbef-5ad6-4c33-9ad7-39c73ec1d823 (art. 5 §§ 1-5 included recognitions, now listing every § 2-4 inclusion, including the § 4 cross-category inclusions three classes lower), lk-439671e0-d0e5-4b78-9545-22cec7548306 (art. 5 § 6 complementary works) and lk-674bdbbf-d294-497f-ad2c-d9bd0db1e300 (art. 5 § 7 mixed contracts). This record keeps its text and history and is no longer maintained."
   ],
   "secondOpinions": [
     {
@@ -273,14 +274,15 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "e648a54c6fb8094dceffb5f88013c00ffee82ac63a49f97e44f4f959ef7dbb54",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 4 and 5 of the royal decree of 26 September 1991 were read in full, including the whole list of categories; quotes were added for subcategories D 20 and D 22 and for the two-class reduction under P 1, which the title named without a quote. It applies to a construction company that holds or seeks recognition for public works; the list is given as examples only, as the limitations say."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 4 classification, the art. 5 §§ 1-5 inclusions, the art. 5 § 6 permission for complementary works and the art. 5 § 7 rule for mixed contracts; the blind Opus initial review run-lr5-opus-w12-fc13-b (16 December 2026) found these independently amendable with different actors. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-179c31cc-632e-4450-b034-90f2ee0ca8ba",
+      "lk-d503fbef-5ad6-4c33-9ad7-39c73ec1d823",
+      "lk-439671e0-d0e5-4b78-9545-22cec7548306",
+      "lk-674bdbbf-d294-497f-ad2c-d9bd0db1e300"
+    ]
   }
 }

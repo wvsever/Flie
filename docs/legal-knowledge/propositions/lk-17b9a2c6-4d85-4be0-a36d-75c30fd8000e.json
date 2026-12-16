@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e",
   "kind": "exception",
   "title": "Industrial building sprinkler separation distance",
@@ -41,16 +41,16 @@
   "quantities": [],
   "limitations": [
     "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing table images require authentic publication. Not a design certificate.",
-    "Unreviewed research; no effective period established. Empty claim arrays are not proof of no conditions or exceptions."
+    "Unreviewed research; no effective period established. Empty claim arrays are not proof of no conditions or exceptions.",
+    "LR5 improvement 2026-12-16: split into lk-3a9b329e-89d8-4778-afec-8e8347b726ce (halving for sprinklered facades) and lk-6805c1ec-ee05-485e-99ec-9a0563780cb9 (same plot, both buildings with an automatic extinguishing installation); each successor states the annex 6 scope and exclusions. This record is kept for history only."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
-    "propositionSha256": "90267f7fdf69a126086a4da0e23d2e8e007eaf041a27ec52f4b35420c818a9a5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: annex 6 point 6.4 of the royal decree of 7 July 1994 was read with points 6.1 to 6.6 and both sentences are quoted exactly; Table 4 is an image not saved. It is reference data for industrial buildings a contractor builds."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the two reliefs of annex 6 point 6.4, which have different triggers (sprinklered facade; same plot with both buildings protected by an automatic extinguishing installation); blind Opus reviews run-lr5-opus-w11-afbb-a/-b and GPT-6.2 review chatgpt-p1-009 found them separately amendable. Original meaning and history kept.",
+    "successorIds": [
+      "lk-3a9b329e-89d8-4778-afec-8e8347b726ce",
+      "lk-6805c1ec-ee05-485e-99ec-9a0563780cb9"
+    ]
   }
 }

@@ -10,6 +10,9 @@ import sys
 spec = importlib.util.spec_from_file_location("backlog", pathlib.Path(__file__).with_name("legal-acquisition-backlog.py"))
 b = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b)
+review_spec = importlib.util.spec_from_file_location("review_queue", pathlib.Path(__file__).with_name("legal-acquisition-review-queue.py"))
+review_queue = importlib.util.module_from_spec(review_spec)
+review_spec.loader.exec_module(review_queue)
 
 
 class BacklogTests(unittest.TestCase):
@@ -160,6 +163,67 @@ class BacklogTests(unittest.TestCase):
             index = {"test":{"sha256":digest,"extraction":"EXTRACTED","passages":1}}
             self.assertEqual(b.archive_state(root,row,index,set()), "SOURCE_NOT_REVIEWED")
             self.assertEqual(b.archive_state(root,row,index,{("test",digest)}), "ARCHIVED_INDEXED_REVIEW_REFERENCED")
+
+    def test_federal_budget_preserves_capacity_for_other_publishers(self):
+        rows = [self.row("https://www.ejustice.just.fgov.be/eli/wet/2023/01/01/20230012%02d/moniteur" % i, "be-%d" % i) for i in range(10)]
+        rows += [self.row("https://publications.europa.eu/resource/celex/32024L%04d" % i, "eu-%d" % i) for i in range(10)]
+        previous = {str(i):{"url":rows[i]["url"], "lastAttemptDay":"2026-12-15",
+                            "outcome":"NOT_DOWNLOADED"} for i in range(4)}
+        findings = {row["id"]:{"p"} for row in rows[:10]}
+        report, batch = b.build(pathlib.Path("."), [], rows, {}, set(), findings, set(), previous, "2026-12-16", 20)
+        self.assertEqual(sum(r["id"].startswith("be-") for r in batch), 3)
+        self.assertEqual(sum(r["id"].startswith("eu-") for r in batch), 10)
+        self.assertEqual(sum(r["status"] == "PUBLISHER_BUDGET_DEFERRED" for r in report), 7)
+        self.assertEqual(b.federal_budget(previous, "2027-01-01"), 6)
+
+    def test_deferred_request_does_not_consume_attempt(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            previous = root / "previous.json"
+            batch = root / "batch.json"
+            report = root / "report.json"
+            output = root / "attempts.json"
+            original = {"k":{"attempts":2,"nextAttempt":"2026-12-16"}}
+            previous.write_text(json.dumps(original))
+            batch.write_text(json.dumps({"sources":[{"id":"test","backlogKey":"k","url":"https://example.org/a"}]}))
+            report.write_text(json.dumps({"results":[{"id":"test","outcome":"PUBLISHER_DEFERRED"}]}))
+            subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name("legal-acquisition-attempts.py")),
+                            str(previous),str(batch),str(report),str(output)],check=True)
+            self.assertEqual(json.loads(output.read_text()), original)
+
+    def test_candidate_review_handoff_persists_until_archive(self):
+        row = {"key":"k","identity":["EU"],"sourceIds":["test"],"status":"CANDIDATE_AWAITING_REVIEW",
+               "constructionFindingCount":2,"propositionIds":["p1","p2"]}
+        artifact = {"sourceId":"test","sha256":"a"*64,"runId":"123","expectedExpiryDay":"2026-12-22"}
+        state = {"k":{"outcome":"DOWNLOADED_UNREVIEWED","sha256":"a"*64,"candidateArtifact":artifact,
+                      "nextAttempt":"2026-12-22"}}
+        self.assertEqual(b.failure_state(state,"k","2026-12-16"),"CANDIDATE_AWAITING_REVIEW")
+        result = review_queue.project({"rows":[row]}, state, "2026-12-16")
+        self.assertEqual(result["items"][0]["status"],"AWAITING_INDEPENDENT_SOURCE_REVIEW")
+        self.assertEqual(result["items"][0]["legalForce"],"UNVERIFIED")
+        self.assertEqual(review_queue.project({"rows":[row]},state,"2026-12-22")["items"][0]["status"],
+                         "REVIEW_ARTIFACT_EXPECTED_EXPIRED")
+        row["status"] = "SOURCE_NOT_INDEXED"
+        self.assertFalse(review_queue.project({"rows":[row]},state,"2026-12-16")["items"])
+
+    def test_candidate_digest_checked_before_recording_artifact(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            script = pathlib.Path(__file__).with_name("legal-acquisition-attempts.py")
+            batch, report, output = root/"batch.json",root/"report.json",root/"attempts.json"
+            batch.write_text(json.dumps({"sources":[{"id":"test","backlogKey":"k","url":"https://example.org/a"}]}))
+            raw = b"candidate"
+            (root/"test.html").write_bytes(raw)
+            result = {"id":"test","outcome":"DOWNLOADED_UNREVIEWED","file":"test.html","bytes":len(raw),
+                      "sha256":hashlib.sha256(raw).hexdigest()}
+            report.write_text(json.dumps({"results":[result]}))
+            command = [sys.executable,str(script),str(root/"previous.json"),str(batch),str(report),str(output)]
+            subprocess.run(command,check=True)
+            data = json.loads(output.read_text())
+            self.assertEqual(data["k"]["candidateArtifact"]["sha256"],result["sha256"])
+            self.assertEqual(data["k"]["candidateArtifact"]["validation"],"TRANSPORT_ONLY_UNREVIEWED")
+            (root/"test.html").write_bytes(b"corrupted")
+            self.assertNotEqual(subprocess.run(command,capture_output=True).returncode,0)
 
 
 if __name__ == "__main__":

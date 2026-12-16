@@ -112,6 +112,13 @@ class ReuseTests(unittest.TestCase):
             responses["actions/runs/123"] = run(conclusion="failure")
             self.assertIsNone(reuse.lookup("archive", {"key": KEY}))
 
+    def test_lookup_logs_miss_without_weakening_trust(self):
+        with patch.dict(reuse.os.environ, {"GITHUB_REPOSITORY": REPO}), patch.object(
+                reuse, "gh", return_value={"artifacts": []}), patch.object(reuse, "reuse_diagnostic") as diagnostic:
+            self.assertIsNone(reuse.lookup("archive", {"key": KEY}))
+            self.assertEqual(diagnostic.call_args.args[1], "NO_EXACT_KEY")
+            self.assertEqual(diagnostic.call_args.kwargs["candidates"], 0)
+
     def test_toolchain_and_environment_invalidation(self):
         env = {"ImageOS": "ubuntu24", "ImageVersion": "20261216.1",
                "RUNNER_OS": "Linux", "RUNNER_ARCH": "X64", "CI_REUSE_DISABLED": ""}
