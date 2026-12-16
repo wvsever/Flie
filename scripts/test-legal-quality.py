@@ -290,6 +290,35 @@ class QualityTests(unittest.TestCase):
         self.registry["s"].update(authority="LEGISLATION",sha256=OTHER)
         self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED",self.temporal_entry("2026-12-14")["staleReasons"])
 
+    def test_unversioned_epoch_requires_exact_indexed_archive_snapshot(self):
+        self.set_known_interval()
+        self.set_epochs(PID, self.epoch("2026-01-01", "2026-12-17"))
+        evidence = self.raw[PID]["evidence"][0]
+        evidence["versionId"] = ""
+        row = {"id": evidence["passageId"], "source": "s", "sourceSha256": SHA,
+               "authority": "LEGISLATION", "status": "VERIFIED", "versionId": ""}
+        snapshot = {row["id"]: row}
+        before = copy.deepcopy(self.raw)
+        def project(rows):
+            return q.temporal_validity(self.a, self.result, self.raw, "2026-12-14",
+                                       self.registry, snapshot_passages=rows)
+        valid = project(snapshot)
+        self.assertEqual(valid["status"], "VALID")
+        self.assertEqual(valid["verifiedIntervalsByProposition"][PID]["sourceEvidence"][0]["bindingKind"],
+                         "INDEXED_ARCHIVE_SNAPSHOT")
+        self.assertEqual(self.raw, before)
+        self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED", project({})["reasons"])
+        for key, wrong in (("id", "p-"+"b"*24), ("source", "other"), ("sourceSha256", OTHER),
+                           ("versionId", "v2"), ("authority", "SECONDARY"), ("status", "UNKNOWN")):
+            with self.subTest(key=key):
+                self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED",
+                              project({row["id"]: {**row, key: wrong}})["reasons"])
+        beyond = q.temporal_validity(self.a, self.result, self.raw, "2026-12-17",
+                                    self.registry, snapshot_passages=snapshot)
+        self.assertIn("TEMPORAL_COVERAGE_UNKNOWN", beyond["reasons"])
+        del self.raw[PID]["legalValidity"]
+        self.assertIn("TEMPORAL_COVERAGE_UNKNOWN", project(snapshot)["reasons"])
+
     def test_explicit_transition_period_and_expiry(self):
         self.set_known_interval()
         self.set_epochs(PID,self.epoch("2026-01-01","2026-12-15","TRANSITION_START"),
