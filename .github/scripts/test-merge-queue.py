@@ -6,6 +6,8 @@ import io
 import json
 import os
 import pathlib
+import shutil
+import subprocess
 import tempfile
 from unittest.mock import patch, Mock
 import unittest
@@ -46,6 +48,47 @@ RUN_49164526632 = [
     job(6, q.CHECK, "failure", ["Require every selected job to succeed"]),
 ]
 EXIT_1 = [{"title": "", "message": "Process completed with exit code 1."}]
+
+
+class WakeRouting(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("jq") and shutil.which("bash"), "wake workflow tools unavailable")
+    def test_exact_head_filter_and_conservative_fallback(self):
+        workflow = (pathlib.Path(q.__file__).resolve().parents[1] /
+                    "workflows/merge-queue-wake.yml").read_text()
+        script = "\n".join(line[10:] for line in workflow.split("        run: |\n", 1)[1].splitlines())
+        stub = """
+gh() {
+  case "$*" in
+    *"pulls?state=open"*)
+      [[ "$TEST_FAIL_MEMBERS" != true ]] || return 1
+      printf '%s\\n' "$TEST_MEMBERS" ;;
+    *"/dispatches"*) echo TEST_DISPATCH ;;
+    *"runs?per_page=100"*) printf '%s\\n' "$TEST_RUNS" ;;
+    *) return 1 ;;
+  esac
+}
+"""
+        env = dict(os.environ, GITHUB_REPOSITORY="test/Flie", EVENT="workflow_run",
+                   CI_BRANCH="research/a", CI_HEAD="a" * 40,
+                   TEST_MEMBERS="research/a\t" + "a" * 40,
+                   TEST_RUNS='{"workflow_runs":[]}', TEST_FAIL_MEMBERS="false")
+        def dispatched(**changes):
+            result = subprocess.run(["bash", "-c", stub + script], env=dict(env, **changes),
+                                    capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return "TEST_DISPATCH" in result.stdout
+        self.assertTrue(dispatched())
+        self.assertFalse(dispatched(CI_HEAD="b" * 40))
+        self.assertFalse(dispatched(CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(TEST_MEMBERS=""))
+        self.assertTrue(dispatched(CI_BRANCH="main"))
+        self.assertTrue(dispatched(CI_HEAD=""))
+        self.assertTrue(dispatched(TEST_MEMBERS="malformed", CI_BRANCH="unrelated"))
+        self.assertTrue(dispatched(TEST_FAIL_MEMBERS="true", CI_BRANCH="unrelated"))
+        self.assertTrue(dispatched(EVENT="pull_request", CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
+        self.assertTrue(dispatched(CI_BRANCH="merge-queue/group/test",
+                                   TEST_MEMBERS="merge-queue/group/test\t" + "a" * 40))
 
 
 class PolicyReload(unittest.TestCase):

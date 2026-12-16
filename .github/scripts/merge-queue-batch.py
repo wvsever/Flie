@@ -107,7 +107,8 @@ def workload_profile(pr, changes, runs=()):
     mode = _scope.classify_ci(paths)
     # Oversized legal manifests require full formatting, not full application CI.
     propositions = sum(bool(_scope.PROPOSITION.fullmatch(path)) for path in paths)
-    records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path)) for path in paths)
+    records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path) or
+                       _scope.ACQUISITION_MANIFEST.fullmatch(path)) for path in paths)
     archive = sum(path.startswith(("docs/legal-sources/", "docs/legal-knowledge/sources/"))
                   for path in paths)
     code = sum(_scope.classify([path]) == "full" for path in paths)
@@ -1224,7 +1225,24 @@ def combined_validation(q, pr, needs_lr7):
     return state
 
 
-def reconcile_group(q, pr, owner, owner_token):
+def poll_member_current(q, number, head, owner, listed):
+    """The current paginated list can prove basic membership for a pending poll only.
+
+    Ambiguous or negative list snapshots are re-read; final admission always
+    re-reads the individual PR and enforces the full mergeability/review/CI gates.
+    """
+    matches = [p for p in (listed or ()) if p["number"] == number]
+    if len(matches) == 1:
+        item = matches[0]
+        if (q.candidates([item]) and q.same_repo(item) and q.owner_authored(item, owner)
+                and "queue:blocked" not in q.labels(item) and item["head"]["sha"] == head
+                and item.get("mergeable") is not False):
+            return True
+    source = q.api("GET", f"/pulls/{number}")
+    return eligible(q, source, owner) and source["head"]["sha"] == head
+
+
+def reconcile_group(q, pr, owner, owner_token, listed=None):
     try:
         data = parse(pr)
         require(pr["state"] == "open" and not pr["draft"] and pr["base"]["ref"] == "main",
@@ -1233,10 +1251,10 @@ def reconcile_group(q, pr, owner, owner_token):
         require(not q.unresolved_threads(pr["number"]), "group has unresolved conversations")
         require(q.owner_merge_allowed(pr, BOT, list(q.pages(f"/pulls/{pr['number']}/reviews"))),
                 "group has outstanding changes requested")
-        # Check membership/head on every poll; repeat the full tree and source validation before merging.
+        # Check membership/head on every poll without repeating N detail reads
+        # while both workflows are running. Full fresh validation below is unchanged.
         for number, head in data["members"]:
-            source = q.api("GET", f"/pulls/{number}")
-            require(eligible(q, source, owner) and source["head"]["sha"] == head,
+            require(poll_member_current(q, number, head, owner, listed),
                     "source membership or head changed")
         needs_lr7 = group_needs_lr7(q, pr)
         if combined_validation(q, pr, needs_lr7) == "busy":
@@ -1522,10 +1540,12 @@ def prepare_speculation(q, active, listed, owner, size):
         return  # never start more speculative CI on recovery
     predicted_root = tree_of(q, head, {})
     require(commit_matches(q, head, predecessor, predicted_root), "predecessor commit changed")
-    require(expected_tree(q, predecessor, owner) == predicted_root, "predecessor tree differs from plan")
     prepared = speculative_candidates(q, listed, owner, predecessor, head, size)
     if prepared is None:
         return
+    # Candidate discovery is read-only. Reconstruct the predecessor only
+    # for a viable successor, before any durable write or CI dispatch.
+    require(expected_tree(q, predecessor, owner) == predicted_root, "predecessor tree differs from plan")
     data, sources, changes = prepared
     rules = rules_digest(q)
     tree = verified_tree(q, predicted_root, changes)
@@ -1606,10 +1626,15 @@ def maybe_speculate(q, active, listed, owner, size):
     head = active["head"]["sha"]
     try:
         reserved = {number for number, _ in parse(active)["members"]}
-        arrivals = tuple((p["number"], p["head"]["sha"]) for p in q.candidates(
-            [p for p in listed if p["number"] not in reserved])[:LOOKAHEAD])
-        if len(arrivals) < 2:
-            return  # do not spend the attempt before a viable burst arrives
+        ordered = q.in_flight_first(q.candidates([p for p in listed if p["number"] not in reserved]))
+        prefix = []
+        for p in ordered[:LOOKAHEAD]:
+            if q.publication_id(p["head"]["ref"]) or "queue:blocked" in q.labels(p):
+                break  # never speculate beyond the first ineligible queue head
+            prefix.append(p)
+        if len(prefix) < 2:
+            return  # preserve the attempt budget until a viable ordered prefix arrives
+        arrivals = tuple((p["number"], p["head"]["sha"]) for p in prefix)
         previous = _speculation_attempt
         attempts = 0 if previous is None or previous[0] != head else previous[2]
         if attempts >= SPEC_ATTEMPTS or (attempts and previous[1] == arrivals):
@@ -1644,7 +1669,7 @@ def step(q, owner, owner_token, size, reserved=None):
     if active:
         pr = q.api("GET", f"/pulls/{active[0]['number']}")
         try:
-            outcome = reconcile_group(q, pr, owner, owner_token)
+            outcome = reconcile_group(q, pr, owner, owner_token, listed)
             if outcome == "busy":
                 maybe_speculate(q, pr, listed, owner, size)
             return outcome

@@ -518,6 +518,20 @@ class BatchTests(unittest.TestCase):
         ci.side_effect = ["success"]
         self.assertEqual(batch.combined_validation(q, pr, False), "success")
 
+    def test_pending_group_member_poll_uses_list_but_rechecks_ambiguity(self):
+        item = source()
+        q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
+                            owner_authored=lambda p, owner: True, labels=lambda p: set(),
+                            api=Mock(return_value=item))
+        self.assertTrue(batch.poll_member_current(q, 1, A, "owner", [item]))
+        q.api.assert_not_called()
+        with patch.object(batch, "eligible", return_value=True) as eligible:
+            self.assertTrue(batch.poll_member_current(q, 1, A, "owner", []))
+            self.assertFalse(batch.poll_member_current(q, 1, OLD, "owner", [item]))
+            self.assertTrue(batch.poll_member_current(q, 1, A, "owner", [dict(item, mergeable=False)]))
+            self.assertEqual(eligible.call_count, 3)
+        q.api.assert_called_with("GET", "/pulls/1")
+
     def test_lr7_routing_is_conservative_for_incomplete_or_legal_paths(self):
         pr = dict(source(), changed_files=1)
         q = SimpleNamespace(pages=Mock(return_value=[{"filename": "docs/readme.md"}]))
@@ -585,6 +599,21 @@ class BatchTests(unittest.TestCase):
         self.assertLessEqual(len(pack(code, 50)), len(pack(code)))
         self.assertFalse(batch.workload_admits(docs, docs[0], 100, 80))
         self.assertEqual(pack(docs), pack(docs))
+
+    def test_reviewed_acquisition_can_batch_with_legal_records_not_validator_code(self):
+        reviewed = "docs/legal-acquisition-reviewed-2026-12-16-child-labour.json"
+        record = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"
+        self.assertTrue(batch.supported_paths([reviewed, record]))
+        self.assertTrue(batch.lr7_paths([reviewed, record]))
+        self.assertFalse(batch.supported_paths([reviewed, "scripts/legalfactory/quality.py"]))
+        self.assertFalse(batch.supported_paths([reviewed, "backend/src/index.ts"]))
+        self.assertFalse(batch.supported_paths(["docs/legal-acquisition-reviewed-schema.json"]))
+        profiles = [batch.workload_profile(dict(source(i, format(i, "040x")), additions=60, deletions=0),
+                                           [{"path": path}])
+                    for i, path in enumerate((reviewed, record), 1)]
+        self.assertTrue(all(p["mode"] == "legal" for p in profiles))
+        self.assertEqual(batch.workload_estimate(profiles)[0], "legal")
+        self.assertTrue(batch.workload_admits(profiles[:1], profiles[1], 50, 100))
 
     def test_disjoint_legal_tooling_uses_reduced_workload_budget(self):
         def profile(number, paths):
@@ -1067,6 +1096,17 @@ class SpeculativeTrainTests(unittest.TestCase):
             self.assertEqual(prepare.call_count, 2)
             batch.maybe_speculate(self.q, self.active, changed + [source(6, BASE)], "owner", 4)
             self.assertEqual(prepare.call_count, 2)
+
+    @patch.object(batch, "prepare_speculation")
+    def test_factory_prefix_does_not_consume_speculative_attempt(self, prepare):
+        with patch.object(batch, "_speculation_attempt", None):
+            self.sources[0]["head"]["ref"] = "legal-factory/publish/fr-a"
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            self.assertIsNone(batch._speculation_attempt)
+            prepare.assert_not_called()
+            self.sources[0]["head"]["ref"] = "research/c"
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            prepare.assert_called_once()
 
     def test_bounded_pipeline_timing_model(self):
         # Measured 271 s source CI on PR 504/run 49720323849, reused as a

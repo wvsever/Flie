@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-67babae5559c7b8e22039ece",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-g6-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "19fd74475daea9d9bd218a6636209c087c67f0cc",
+  "startedAt": "2026-12-16T14:28:52Z",
+  "completedAt": "2026-12-16T14:31:42Z",
+  "assigned": [
+    "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+    "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+    "lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7",
+    "lk-d1de7dd0-70e4-484d-b139-2f293d301d85"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+      "inputSha256": "32d695d17632ab9fe968587dce4568d90f85338f9106c89a943dd050d6c13fbe",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Energiebesluit art. 9.3.7 (archived version 1546007, from 1 September 2026, inserted by the decree of 8 July 2022 and amended by art. 47 of the decree of 29 May 2026) provides that where a building or unit subject to the renovation obligation changes destination within six years after the authentic deed, 'in afwijking van artikel 9.3.1 en 9.3.4' other minimum levels apply: a non-residential building converted to a single-family house, collective dwelling or apartment gets the residential levels of arts. 9.3.4 and 9.3.5, and one converted to an industrial or non-residential agricultural building gets no minimum level (11°). The record lists only the art. 9.3.2 exemptions and the ministerial art. 93/1 exemption, so it would present the four measures as due for a building that is converted within the six years. No other proposition cites art. 9.3.7.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add an exception (or an EXCEPTION_TO record bound by digest) citing Energiebesluit art. 9.3.7, first subparagraph, 1°, 2° and 11° (passage p-a3e79ad7243c52a2bbc1ad26, version from 1 September 2026): on a change of destination within six years after the deed, the art. 9.3.1 measures are replaced by the levels for the new destination, or by none for an industrial or non-residential agricultural building; note the new-EPC duty of its second subparagraph and that 3° to 10° (changes into non-residential) are outside this record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The GWP redirection limitation correctly reads annexes I, II and IV of Regulation 517/2014 as annexes I, III and VI of Regulation 2024/573 (annex X correlation table, checked), but does not note that gases in the new annex II of 2024/573 have no counterpart in the old reference; worth one sentence so the GWP basis is not overstated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e25", "e26"],
+          "proposedCorrection": "Add to the quantities or limitations that substances listed only in annex II of Regulation 2024/573 are not covered by the redirected reference and their treatment is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed14a6eac1d42ff9215f7963",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd898b843bd279c5965ecddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae631de0c04b79e0bda4e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eefd681904ae816f391b5ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit Annex XII (minimum installation requirements for renovation), not archived",
+        "Government decree of 12 December 2025 and earlier versions of Energiebesluit art. 9.3.1 (only the version from 1 September 2026 is in the archived Codex copy)"
+      ],
+      "attestation": {
+        "propositionSha256": "32d695d17632ab9fe968587dce4568d90f85338f9106c89a943dd050d6c13fbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on owners, building leaseholders and long leaseholders of Flemish non-residential buildings after a qualifying transfer; a construction company is affected as such a holder or as the contractor carrying out the measures, without a duty of its own as contractor.",
+        "blind": true
+      },
+      "notes": "Verified art. 9.3.1 §1 (v1546003), 9.3.2 (v1546004), 9.3.3 (v1431031), ministerial art. 93/1, amending decree arts. 43-47 and 69 (no transitional rule for art. 43 in art. 68), no earlier or future 9.3.x versions in the Codex JSON, and the 2024/573 annex X correlation (I->I, II->III, IV->VI). Six-year term, actor, unit/whole-building scope, heritage exemption of §1 and §2, roof exemption and guidance treated as guidance are correct. Missing art. 9.3.7 derogation blocks."
+    },
+    {
+      "propositionId": "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+      "inputSha256": "e5da40eaa16a40d59372d68a007a703ce2b45d9143e601165177dcd95d6f5f77",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins three independently amendable rules of VLAREM II art. 6.8.1.2 with different triggers and consequences: (a) the prohibition on using or holding CFCs and halons for refrigeration installations and heat pumps (second subparagraph); (b) the obligation that operations before commissioning follow EN 378 or an equivalent code of good practice (third subparagraph), a pre-commissioning duty that falls in practice on the installer; and (c) the cross-application of art. 5.16.3.3, § 3, 1° to 3°, and §§ 4 to 8 (fourth subparagraph), itself a bundle of duties stated in four other records. The kind 'prohibition' does not describe (b) or (c), and the title lists all three. A change to any one (for example EN 378 replaced by another standard) would invalidate the whole record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Keep this record as the CFC/halon prohibition for non-classified stationary refrigeration installations and heat pumps (with the scope sentence and 500 W exclusion). Move the EN 378 pre-commissioning duty into its own obligation record with the same scope and exclusion. Express the cross-application of art. 5.16.3.3 as a relationship or limitation (or a separate record) that points to the four existing art. 5.16.3.3 records, adding SPLIT successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6.8.1.3 (from 5 September 2016) makes art. 5.16.3.3, § 3, 4°, apply as well to non-classified stationary refrigeration installations; the limitation lists only § 3, 1° to 3°, and §§ 4 to 8 from art. 6.8.1.2, which could suggest § 3, 4° does not apply.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation that art. 6.8.1.3 separately applies art. 5.16.3.3, § 3, 4°, to non-classified stationary refrigeration installations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e04f7371e59ac42b4124d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086da9c2894b8eb6b5934cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01afb5af31d38be8da93c559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59d3933244af80437ad06d9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25d840d888a8c364ddafb12a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-778907386ee56bb7f3ba5602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9fc0bd814ac47b5978dc66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EN 378 (standard, not archived)",
+        "VLAREM II art. 6.8.0 and 6.8.1 headings show no text in the Codex copy ('...')"
+      ],
+      "attestation": {
+        "propositionSha256": "e5da40eaa16a40d59372d68a007a703ce2b45d9143e601165177dcd95d6f5f77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC and building-services contractors install, commission and service non-classified stationary refrigeration installations and heat pumps in Flanders.",
+        "blind": true
+      },
+      "notes": "Wording of art. 6.8.1.2 (from 26 November 2022) checked identical in both archived VLAREM II copies; chapter 6.8 placement in Part 6 and the chapter-wide 500 W hermetic exclusion confirmed. Content correct; compound structure blocks."
+    },
+    {
+      "propositionId": "lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7",
+      "inputSha256": "2153a35ca886c2507c39791221466d39713765cf0215b3f6a132b217be699b3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06cb8a8db25aa51358e0f49c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44a5a9eaff3948a206206839",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43c656f01510132aba3e3a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a638b41063392e22465d023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8e0d81f68f9bcd790a21191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde56b28a1cff9f1f50d0f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4321230bb365cd07d0fc5d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2153a35ca886c2507c39791221466d39713765cf0215b3f6a132b217be699b3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish HVAC or building-services company that installs, maintains, repairs or decommissions stationary refrigeration installations or heat pumps with F-gases or ODS must be a recognised refrigeration company.",
+        "blind": true
+      },
+      "notes": "Checked VLAREL art. 6, 7°, b) (versions to 31 Dec 2026 and from 1 Jan 2027), art. 25/4 1° to 4°, art. 8, art. 32 §2 12° a) and b), the effective-date and translation subparagraphs and §3 in the versions from 2 March 2025 and 1 January 2027, and Implementing Regulation 2024/2215 arts. 6, 9 and 11 with the annex II table (art. 6 -> art. 6). All claims entailed; the translation requirement is consistent with art. 9(3) of 2024/2215."
+    },
+    {
+      "propositionId": "lk-d1de7dd0-70e4-484d-b139-2f293d301d85",
+      "inputSha256": "482e733fc72f95434a699d97c39cec9de094477fa20b82c24bd83d2f16c89d75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins two duties of the same actor with different triggers: issuing the certificate (and copy) within one month of each successful inspection (art. 53/9, 3°) and the monthly overview (art. 53/9, 4°). Same actor, same article and both administrative reporting duties, so not a material defect, but the record does not state why it is not split as the protocol's ATOMICITY probe asks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Add a sentence justifying the joint record (same actor, same inspection) or split 3° and 4° at the next revision.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8dd661c83759ed039a3bf548",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2159a9688e74fe7b131d156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06cb8a8db25aa51358e0f49c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44a5a9eaff3948a206206839",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a79116e49d42d1353fa1460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34f6a752ec9a67d05d67054f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbce84dc3d40635021318e01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "482e733fc72f95434a699d97c39cec9de094477fa20b82c24bd83d2f16c89d75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duties rest on a recognised inspection body, not on a construction company; the record is context for a refrigeration company's recognition.",
+        "blind": true
+      },
+      "notes": "Checked art. 53/9 (only version, from 1 January 2021), art. 25/4, 4°, and annex 22 (from 26 November 2022, 9 items incl. 8° technicians' names and certificate numbers). Claims correct and bounded."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.4,
+      "detail": "run once by the orchestrator at 19fd74475daea9d9bd218a6636209c087c67f0cc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at 19fd74475daea9d9bd218a6636209c087c67f0cc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
