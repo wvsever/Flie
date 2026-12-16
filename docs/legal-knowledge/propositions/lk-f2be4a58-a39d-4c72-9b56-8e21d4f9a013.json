@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
   "kind": "definition",
   "title": "GWP calculation of a gas mixture",
@@ -87,8 +87,14 @@
   "limitations": [
     "Check gas annex classification, equipment category, role, exemptions and implementing/national rules. https://eur-lex.europa.eu/eli/reg/2024/573/oj",
     "GWP values of fluorinated gases themselves come from Annexes I to III; this record states only the mixture method of Annex VI.",
-    "Overlaps with active record lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a (same Annex VI rule, without the tolerance and default-value elements); the two should be merged by a later step that may edit both.",
-    "LR5 improvement 2026-12-16: added the Annex VI weight tolerance (+/- 1 %), the use of the Annex VI table for listed non-fluorinated substances, the default value 0 for unlisted substances and the restriction to emissive components with broadly the same function; added Article 38 entry into force; previous review cleared because the digest changed."
+    "Full duplicate of lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a, which states the same Annex VI rule including the tolerance, default-value and emissive-component elements; merged into that record.",
+    "LR5 improvement 2026-12-16: added the Annex VI weight tolerance (+/- 1 %), the use of the Annex VI table for listed non-fluorinated substances, the default value 0 for unlisted substances and the restriction to emissive components with broadly the same function; added Article 38 entry into force; previous review cleared because the digest changed.",
+    "LR5 improvement 2026-12-16 (final-review fix): marked MERGED into lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a after both blind final reviews found the two records full duplicates; corrected the stale overlap note."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "MERGED",
+    "reason": "Verified full duplicate: lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a states the same Annex VI mixture-GWP rule of Regulation (EU) 2024/573 (weighted mass fractions including non-fluorinated substances, +/- 1 % weight tolerance, Annex VI table, default 0, only emissive components with broadly the same function) and also the worked example and the Article 3(1) link; this record's Article 38 timing and the note on repealed Regulation (EU) No 517/2014 were carried over to it. This record is kept as history.",
+    "successorIds": ["lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a"]
+  }
 }

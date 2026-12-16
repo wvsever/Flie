@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
   "kind": "definition",
   "title": "F-gas mixture GWP calculation",
@@ -85,10 +85,20 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "als opgenomen in de bijlagen I, II, III en VI of, voor mengsels, berekend overeenkomstig bijlage VI;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e618dbead0a7d42b62a6950f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening treedt in werking op de twintigste dag na die van de bekendmaking ervan in het Publicatieblad van de Europese Unie"
     }
   ],
   "actor": {
-    "text": "Person calculating refrigerant mixture GWP",
+    "text": "Anyone determining the GWP of a mixture for the purposes of Regulation (EU) 2024/573 (method of Annex VI), such as a person calculating a refrigerant mixture's GWP",
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
@@ -102,7 +112,12 @@
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Regulation (EU) 2024/573 enters into force on the twentieth day after its publication in the Official Journal (Article 38); Article 38 sets no separate application date for Annex VI. Calculations for facts governed by the repealed Regulation (EU) No 517/2014 are not covered by this record (that regulation's text is not archived here and stays unknown).",
+      "evidenceIds": ["e9"]
+    }
+  ],
   "quantities": [
     {
       "text": "Weight tolerance of +/- 1 % on each substance's weight contribution.",
@@ -119,7 +134,8 @@
   ],
   "limitations": [
     "LR5 improvement 2026-12-16: added the Annex VI +/- 1 % weight tolerance, the default value 0 for substances not included in Annex VI, the Annex VI worked example and the Article 3(1) source of component GWP values (findings of the GPT-6.2 near-ready and p1-005 readiness reviews and of both wave-16 reviews); replaced a limitation copied from equipment-restriction records (Annex IV category, Article 11, Article 13(19)), which does not concern this calculation.",
-    "The passage index labels this Annex VI passage \"Art. 20\"; that label is a mechanical artefact. Source: archived Dutch consolidated text of Regulation (EU) 2024/573 of 20 February 2024; later amendments are not archived and stay unknown. lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013 states the same Annex VI calculation in shorter form (possible duplicate, not edited here).",
+    "LR5 improvement 2026-12-16 (final-review fix): merged the full duplicate lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013 into this record (MERGED_FROM); carried over its Article 38 entry-into-force timing, its note that facts under repealed Regulation (EU) No 517/2014 are not covered and its broader actor wording; replaced the stale 'possible duplicate' note.",
+    "The passage index labels this Annex VI passage \"Art. 20\"; that label is a mechanical artefact. Source: archived Dutch consolidated text of Regulation (EU) 2024/573 of 20 February 2024; later amendments are not archived and stay unknown. This record states only the mixture method of Annex VI; the GWP values of fluorinated greenhouse gases themselves come from Annexes I to III.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
   "review": null,
@@ -129,6 +145,14 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "MERGED_FROM",
+      "target": "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e9"],
+      "note": "The merged record stated the same Annex VI mixture-GWP rule (weighted mass fractions including non-fluorinated substances, +/- 1 % weight tolerance, Annex VI table for listed non-fluorinated substances, default 0 for other substances, only emissive components with broadly the same function). It added only the Article 38 entry into force and the note that facts under repealed Regulation (EU) No 517/2014 are not covered, both carried over here."
     }
   ]
 }
