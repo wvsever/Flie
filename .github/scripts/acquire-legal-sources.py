@@ -11,6 +11,7 @@ import json
 import pathlib
 import re
 import sys
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -19,6 +20,27 @@ from datetime import datetime, timezone
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "docs/legal-acquisition-2026-12-07.json"
 LIMIT = 16 * 1024 * 1024
+BELGIAN_HOSTS = {'www.ejustice.just.fgov.be', 'ejustice.just.fgov.be'}
+BELGIAN_LOCK = threading.Lock()
+
+
+def publisher_url(url):
+    """Use Belgium's documented ELI original-text route, not a translated suffix."""
+    parsed = urllib.parse.urlsplit(url)
+    if (parsed.hostname in BELGIAN_HOSTS and re.fullmatch(
+            r'/eli/[^/]+/\d{4}/\d{2}/\d{2}/\d{10}/staatsblad/?', parsed.path)):
+        parsed = parsed._replace(path=parsed.path.rstrip('/').removesuffix('/staatsblad') + '/moniteur')
+    return urllib.parse.urlunsplit(parsed)
+
+
+def acquire(source, output, hosts):
+    original = urllib.parse.urlsplit(source['url'])
+    if original.hostname in BELGIAN_HOSTS:
+        # Avoid concurrent requests against the fragile federal publisher.
+        with BELGIAN_LOCK:
+            return acquire_manifestation(source, output, hosts)
+    return acquire_manifestation(source, output, hosts)
+
 # Conservative screening of HTML for common embedded credentials. Never print their values.
 SECRET = re.compile(
     rb"AIza[0-9A-Za-z_-]{35}|(?:AKIA|ASIA)[0-9A-Z]{16}|"
@@ -62,14 +84,16 @@ class Redirects(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def acquire(source, output, hosts):
+def acquire_manifestation(source, output, hosts, cellar_pdf=False):
     result = dict(source)
     result["retrievedAt"] = datetime.now(timezone.utc).isoformat()
     if source["mode"] != "fetch":
         return dict(result, outcome="MANUAL_REVIEW")
     try:
         headers = {"User-Agent": "Flie-legal-source-acquisition/1.0", "Accept": "text/html,application/pdf,application/xhtml+xml"}
-        publisher = urllib.parse.urlsplit(source["url"])
+        request_url = publisher_url(source["url"])
+        result["requestUrl"] = request_url
+        publisher = urllib.parse.urlsplit(request_url)
         if (publisher.scheme != "https" or publisher.hostname not in hosts or publisher.username is not None
                 or publisher.password is not None or publisher.port not in (None, 443)):
             raise ValueError("unapproved publisher URL")
@@ -79,11 +103,14 @@ def acquire(source, output, hosts):
             if len(languages) != 1 or languages[0] not in ("eng", "nld", "fra", "deu"):
                 raise ValueError("unsupported or ambiguous Cellar language")
             requested_language = languages[0]
-            headers.update({"Accept": "application/xhtml+xml", "Accept-Language": requested_language,
+            headers.update({"Accept": "application/pdf" if cellar_pdf else "application/xhtml+xml", "Accept-Language": requested_language,
                             "Accept-Max-Cs-Size": str(LIMIT)})
             result["requestedLanguage"] = requested_language
-        req = urllib.request.Request(source["url"], headers=headers)
-        with urllib.request.build_opener(Redirects(hosts)).open(req, timeout=25) as response:
+        # A request may only redirect within its own publisher, not other batch hosts.
+        host = publisher.hostname.removeprefix("www.")
+        publisher_hosts = {host, "www." + host} & hosts
+        req = urllib.request.Request(request_url, headers=headers)
+        with urllib.request.build_opener(Redirects(publisher_hosts)).open(req, timeout=25) as response:
             data = response.read(LIMIT + 1)
             declared = response.headers.get("Content-Length") if hasattr(response.headers, "get") else None
             if response.status != 200 or (declared is not None and (not declared.isdecimal() or int(declared) != len(data))):
@@ -91,6 +118,8 @@ def acquire(source, output, hosts):
             final_url = response.geturl()
             content_type = response.headers.get_content_type()
             result.update(finalUrl=final_url, contentType=content_type, httpStatus=response.status)
+        if cellar_pdf and not (data.startswith(b"%PDF-") and content_type in ("application/pdf", "application/octet-stream")):
+            return dict(result, outcome="REJECTED", reason="requested PDF manifestation not returned")
         if len(data) > LIMIT:
             return dict(result, outcome="MANUAL_REVIEW", reason="size limit")
         if len(data) < 400:
@@ -99,6 +128,9 @@ def acquire(source, output, hosts):
             if not data.rstrip().endswith(b"%%EOF"):
                 return dict(result, outcome="REJECTED", reason="PDF end marker missing")
             ext = "pdf"
+            if result.get("requestedLanguage"):
+                # Negotiation is not proof of PDF language; leave it explicit for review.
+                result["documentLanguage"] = "UNVERIFIED"
         elif content_type in ("text/html", "application/xhtml+xml"):
             ext = "html"
             if not re.search(rb"</html\s*>\s*$", data, re.I):
@@ -137,6 +169,14 @@ def acquire(source, output, hosts):
         return dict(result, outcome="DOWNLOADED_UNREVIEWED", file=path.name,
                     bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     except urllib.error.HTTPError as error:
+        # An absent/unsupported format is not an access denial. Never try another
+        # format after 401/403/429, challenge pages, or connection failures.
+        if (not cellar_pdf and result.get("requestedLanguage")
+                and error.code in (404, 406, 415)):
+            error.close()
+            fallback = acquire_manifestation(source, output, hosts, cellar_pdf=True)
+            fallback["formatFallback"] = {"from": "application/xhtml+xml", "httpStatus": error.code, "to": "application/pdf"}
+            return fallback
         return dict(result, outcome="NOT_DOWNLOADED", reason="HTTP error", httpStatus=error.code)
     except ValueError:
         return dict(result, outcome="NOT_DOWNLOADED", reason="invalid URL or publisher redirect rejected")
