@@ -187,6 +187,23 @@ class Fixture(unittest.TestCase):
 
 
 class RequestHealthTest(Fixture):
+    def test_adjacent_windows_and_latency_statistics(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        log = "\n".join(("7200\trespond new OK", "3601\trespond duplicate OK",
+                         "3600\trespond duplicate OK", "1\trespond old ERROR",
+                         "0\trespond excluded OK", "7201\trespond future OK",
+                         "7000\trespond absent OK"))
+        current, previous, duplicates = cli.response_windows(
+            log, {"new", "duplicate", "old", "excluded", "future"}, 7200, 1, {"OK", "ERROR"})
+        self.assertEqual(current, {"new": (7200, "OK")})
+        self.assertEqual(previous, {"duplicate": (3600, "OK"), "old": (1, "ERROR")})
+        self.assertEqual(duplicates, 1)
+        self.assertEqual(cli.percentiles([1, 2, 3, 10]),
+                         {"samples": 4, "min": 1, "mean": 4, "p50": 2, "p90": 10, "p95": 10, "max": 10})
+        self.assertIsNone(cli.percentiles([])["mean"])
+
     def test_batch_fetch_and_report_include_durable_backlog_and_response_status(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -223,6 +240,10 @@ class RequestHealthTest(Fixture):
             self.assertEqual(report["nonOkResponseRate"], 1)
             self.assertEqual(report["responseSeconds"]["samples"], 1)
             self.assertEqual(report["sampleBindingMismatches"], 0)
+            self.assertEqual(report["previousWindow"]["recentResponses"], 0)
+            self.assertEqual(report["responseCountDelta"], 1)
+            self.assertIsNone(report["verifiedMaterialFindingClosure"]["count"])
+            self.assertTrue(report["provenance"]["nonAtomicSnapshot"])
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
 
