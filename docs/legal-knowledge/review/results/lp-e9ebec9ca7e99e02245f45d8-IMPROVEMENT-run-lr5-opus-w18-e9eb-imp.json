@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e9ebec9ca7e99e02245f45d8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-e9eb-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6de84bffca7dbb1678315ec8dda0b5e0bdc98974",
+  "startedAt": "2026-12-16T16:34:40Z",
+  "completedAt": "2026-12-16T16:37:58Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000127",
+    "lk-7016b71a-2f4a-42a2-af92-000000000128",
+    "lk-7016b71a-2f4a-42a2-af92-000000000129"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w18/stage-imp/run-lr5-opus-w18-e9eb-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000127",
+      "inputSha256": "fc7be9bc27d3e5dee6754aa7b131aac0b14abda55f5aa01e892975dc0250ee9d",
+      "outputSha256": "5a22a13638a1f216a8d6ab811a012b9d20d07e760a1c3adc714b3882a89e34c1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The heading of rubric 17.3 in the archived Annex I (passage p-0d986d75fe995ccf0ddf52a2, same Codex version 1540307) limits every 17.3.x subrubric to installations 'niet onder 17.2 en 17.4 vallende' and defines 'gevaarlijke producten' as the substances of Annex 7 to VLAREM I. The record lists only the rubric 48 exclusion and has empty exceptions and conditions. A storage covered by rubric 17.2 (category B) or by historical rubric 17.4 (which has no row in Annex I, so is not a risk installation under this list) would be misclassified under rubric 17.3.4, which changes the investigation duty on transfer, closure and periodically.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from p-0d986d75fe995ccf0ddf52a2 quoting the 17.3 heading and add an exception: installations falling under rubric 17.2 or 17.4 (VLAREM I as at 31 May 2015) are not classified by this subrubric. Add a condition that the stored liquids must be 'gevaarlijke producten' within Annex 7 to Title I of VLAREM as at 31 May 2015, and state in limitations that that annex and the scope of historical rubric 17.4 are not archived and stay unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Annex I (version 1540307, from 2014-10-04, no end date): the rubric 17.3 heading reads 'Niet onder 17.2 en 17.4 vallende inrichtingen op opslagplaatsen voor gevaarlijke producten' and defines 'gevaarlijke producten' as the substances of Annex 7 to Title I of VLAREM. Added as e2/e3 with a condition (dangerous products only) and an exception (17.2 or 17.4 installations fall outside 17.3, so outside 17.3.4), with notes (2) and (3) (e4/e5) fixing the references at 31 May 2015; the rubric 48 exclusion is now an explicit exception. Annex 7 and historical rubric 17.4 stay unknown (not archived), stated in a dated limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-0d986d75fe995ccf0ddf52a2",
+            "p-bdab7fe1d0a8f2a5433d34c0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The binding rubric 17.3 chapeau limits all 17.3.x rows to installations not falling under 17.2 (major-accident/Seveso installations, category B) or 17.4, and defines 'gevaarlijke producten' by reference to VLAREM I annex 7 (as at 31 May 2015, not archived). The record captures only the rubric 48 exclusion; the generic limitation on table hierarchy and overlap mitigates this, so it is not blocking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: installations covered by rubric 17.2 or 17.4 are outside 17.3; and a limitation that the product classes follow VLAREM I annex 7 as at 31 May 2015, which is not archived and stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as Opus a f1; reviewers differed only in severity, and the archived heading shows the exclusion changes the classification, so it was fixed.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-0d986d75fe995ccf0ddf52a2",
+            "p-bdab7fe1d0a8f2a5433d34c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2075cef9c8355601bbc0150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I (Flemish government decree of 6 February 1991) annex 1 classification list (including historical rubrics 17.2 and 17.4), its notes and exceptions, and annex 7 (dangerous products), as in force on 31 May 2015: not archived; stay unknown"
+      ],
+      "notes": "Both blind reviews found the 17.3 heading missing (a: MAJOR, b: MINOR). Fixed from the binding Annex I text; bands and categories of 17.3.4 unchanged. Twin record lk-7016b71a-2f4a-42a2-af92-000000000130 (17.3.7, package 6779) has the same defect and should get the same fix. No split; review set to null."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000128",
+      "inputSha256": "846c74313347c3b5a8cb22c5bdd2503c54f0e846f23edcfbf7dafd0957b07dcc",
+      "outputSha256": "30615166cc074ed92b3c6c0ddef5af880703dff95b313c6fab825862041e5800",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The heading of rubric 17.3 in the archived Annex I (passage p-0d986d75fe995ccf0ddf52a2, same Codex version 1540307) limits every 17.3.x subrubric to installations 'niet onder 17.2 en 17.4 vallende' and defines 'gevaarlijke producten' as the substances of Annex 7 to VLAREM I. The record lists only the rubric 48 exclusion and has empty exceptions and conditions. A storage covered by rubric 17.2 (category B) or by historical rubric 17.4 (which has no row in Annex I, so is not a risk installation under this list) would be misclassified under rubric 17.3.5, which changes the investigation duty on transfer, closure and periodically.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from p-0d986d75fe995ccf0ddf52a2 quoting the 17.3 heading and add an exception: installations falling under rubric 17.2 or 17.4 (VLAREM I as at 31 May 2015) are not classified by this subrubric. Add a condition that the stored liquids must be 'gevaarlijke producten' within Annex 7 to Title I of VLAREM as at 31 May 2015, and state in limitations that that annex and the scope of historical rubric 17.4 are not archived and stay unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Annex I (version 1540307, from 2014-10-04, no end date): the rubric 17.3 heading reads 'Niet onder 17.2 en 17.4 vallende inrichtingen op opslagplaatsen voor gevaarlijke producten' and defines 'gevaarlijke producten' as the substances of Annex 7 to Title I of VLAREM. Added as e2/e3 with a condition (dangerous products only) and an exception (17.2 or 17.4 installations fall outside 17.3, so outside 17.3.5), with notes (2) and (3) (e4/e5) fixing the references at 31 May 2015; the rubric 48 exclusion is now an explicit exception. Annex 7 and historical rubric 17.4 stay unknown (not archived), stated in a dated limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-0d986d75fe995ccf0ddf52a2",
+            "p-bdab7fe1d0a8f2a5433d34c0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The binding rubric 17.3 chapeau limits all 17.3.x rows to installations not falling under 17.2 (major-accident/Seveso installations, category B) or 17.4, and defines 'gevaarlijke producten' by reference to VLAREM I annex 7 (as at 31 May 2015, not archived). The record captures only the rubric 48 exclusion; the generic limitation on table hierarchy and overlap mitigates this, so it is not blocking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: installations covered by rubric 17.2 or 17.4 are outside 17.3; and a limitation that the product classes follow VLAREM I annex 7 as at 31 May 2015, which is not archived and stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as Opus a f1; reviewers differed only in severity, and the archived heading shows the exclusion changes the classification, so it was fixed.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-0d986d75fe995ccf0ddf52a2",
+            "p-bdab7fe1d0a8f2a5433d34c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2075cef9c8355601bbc0150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I (Flemish government decree of 6 February 1991) annex 1 classification list (including historical rubrics 17.2 and 17.4), its notes and exceptions, and annex 7 (dangerous products), as in force on 31 May 2015: not archived; stay unknown"
+      ],
+      "notes": "Both blind reviews found the 17.3 heading missing (a: MAJOR, b: MINOR). Fixed from the binding Annex I text; bands and categories of 17.3.5 unchanged. Twin record lk-7016b71a-2f4a-42a2-af92-000000000130 (17.3.7, package 6779) has the same defect and should get the same fix. No split; review set to null."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000129",
+      "inputSha256": "b8afe4bbc99ac0c0be11eb74dbf4443c88c3890afd8eb0fcfded5a70cefa9ade",
+      "outputSha256": "42d77fe25aac08ee4927a472a62a75c6ea03c644cb68ce230da4522f20633086",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The heading of rubric 17.3 in the archived Annex I (passage p-0d986d75fe995ccf0ddf52a2, same Codex version 1540307) limits every 17.3.x subrubric to installations 'niet onder 17.2 en 17.4 vallende' and defines 'gevaarlijke producten' as the substances of Annex 7 to VLAREM I. The record lists only the rubric 48 exclusion and has empty exceptions and conditions. A storage covered by rubric 17.2 (category B) or by historical rubric 17.4 (which has no row in Annex I, so is not a risk installation under this list) would be misclassified under rubric 17.3.6, which changes the investigation duty on transfer, closure and periodically.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from p-0d986d75fe995ccf0ddf52a2 quoting the 17.3 heading and add an exception: installations falling under rubric 17.2 or 17.4 (VLAREM I as at 31 May 2015) are not classified by this subrubric. Add a condition that the stored liquids must be 'gevaarlijke producten' within Annex 7 to Title I of VLAREM as at 31 May 2015, and state in limitations that that annex and the scope of historical rubric 17.4 are not archived and stay unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Annex I (version 1540307, from 2014-10-04, no end date): the rubric 17.3 heading reads 'Niet onder 17.2 en 17.4 vallende inrichtingen op opslagplaatsen voor gevaarlijke producten' and defines 'gevaarlijke producten' as the substances of Annex 7 to Title I of VLAREM. Added as e2/e3 with a condition (dangerous products only) and an exception (17.2 or 17.4 installations fall outside 17.3, so outside 17.3.6), with notes (2) and (3) (e4/e5) fixing the references at 31 May 2015; the rubric 48 exclusion is now an explicit exception. Annex 7 and historical rubric 17.4 stay unknown (not archived), stated in a dated limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-0d986d75fe995ccf0ddf52a2",
+            "p-bdab7fe1d0a8f2a5433d34c0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The binding rubric 17.3 chapeau limits all 17.3.x rows to installations not falling under 17.2 (major-accident/Seveso installations, category B) or 17.4, and defines 'gevaarlijke producten' by reference to VLAREM I annex 7 (as at 31 May 2015, not archived). The record captures only the rubric 48 exclusion; the generic limitation on table hierarchy and overlap mitigates this, so it is not blocking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: installations covered by rubric 17.2 or 17.4 are outside 17.3; and a limitation that the product classes follow VLAREM I annex 7 as at 31 May 2015, which is not archived and stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as Opus a f1; reviewers differed only in severity, and the archived heading shows the exclusion changes the classification, so it was fixed.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-0d986d75fe995ccf0ddf52a2",
+            "p-bdab7fe1d0a8f2a5433d34c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2075cef9c8355601bbc0150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I (Flemish government decree of 6 February 1991) annex 1 classification list (including historical rubrics 17.2 and 17.4), its notes and exceptions, and annex 7 (dangerous products), as in force on 31 May 2015: not archived; stay unknown"
+      ],
+      "notes": "Both blind reviews found the 17.3 heading missing (a: MAJOR, b: MINOR). Fixed from the binding Annex I text; bands and categories of 17.3.6 unchanged. Twin record lk-7016b71a-2f4a-42a2-af92-000000000130 (17.3.7, package 6779) has the same defect and should get the same fix. No split; review set to null."
+    }
+  ]
+}
