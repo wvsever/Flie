@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import urllib.error
 import urllib.parse
+from types import SimpleNamespace
 
 PREFIX = "merge-queue/group/"
 BOT = "github-actions[bot]"
@@ -36,6 +37,10 @@ MARKER = "Flie merge group v1\n"
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_scope)
+_recovery_spec = importlib.util.spec_from_file_location(
+    "merge_queue_recovery", Path(__file__).with_name("merge-queue-recovery.py"))
+_recovery = importlib.util.module_from_spec(_recovery_spec)
+_recovery_spec.loader.exec_module(_recovery)
 
 
 class Ineligible(ValueError):
@@ -419,12 +424,20 @@ def group_ci(q, pr, workflow):
             if q.ci_state(observed, head, ref) != "missing":
                 return "busy"
             q.sleep(5)
-        return "failed"  # ordinary single-PR processing is the safe recovery
+        raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
     if state == "pending":
         run = q.latest_run(runs, head, ref)
         if q.now() - q.parse_time(run["created_at"]) > q.datetime.timedelta(minutes=q.CI_STUCK_MINUTES):
-            return "failed"
+            raise _recovery.InfrastructureFailure("COMBINED_CI", "CI_STUCK")
         return "busy"
+    if state == "failed":
+        run = q.latest_run(runs, head, ref)
+        kind, _ = q.run_failure(run)
+        if kind == "infrastructure" and (run.get("run_attempt") or 1) <= q.INFRA_RETRIES:
+            q.api("POST", f"/actions/runs/{run['id']}/rerun-failed-jobs")
+            return "busy"
+        if kind in ("infrastructure", "not-started"):
+            raise _recovery.InfrastructureFailure("COMBINED_CI", "CI_" + kind.upper().replace("-", "_"))
     return state
 
 
@@ -526,11 +539,16 @@ def reconcile_group(q, pr, owner, owner_token):
         require(result.get("merged") is True, "GitHub refused combined merge")
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
         return "merged"
+    except _recovery.InfrastructureFailure as error:
+        return close(q, pr, f"infrastructure: {error}")
     except Ineligible as error:
         return close(q, pr, str(error))
     except urllib.error.HTTPError as error:
         # Never loop forever on a refused approval or merge. Preserve every source PR.
-        if error.code in (403, 405, 409, 422):
+        reason = _recovery.diagnostic(q.notice, "RECONCILE_GROUP", error)
+        if reason in ("ACTIONS_PR_CREATION_DISABLED", "INTEGRATION_PERMISSION_DENIED", "API_PERMISSION_DENIED"):
+            return close(q, pr, f"infrastructure: {reason}")
+        if error.code in (405, 409, 422):
             return close(q, pr, f"GitHub rejected group operation ({error.code})")
         raise
 
@@ -629,7 +647,15 @@ def step(q, owner, owner_token, size):
     listed = list(q.pages("/pulls?state=open&base=main"))
     active = [p for p in listed if group_pr(p, q)]
     if len(active) > 1:
-        raise RuntimeError("Multiple active merge groups; refusing automatic group merges")
+        # No group merges until duplicates are resolved. Keep the oldest verified
+        # group; close only bot-owned integration PRs, never source PRs or refs.
+        verified = [q.api("GET", f"/pulls/{p['number']}") for p in active]
+        for pr in verified:
+            require(group_pr(pr, q) and pr["state"] == "open", "duplicate group identity changed")
+            parse(pr)
+        for pr in sorted(verified, key=lambda p: p["number"])[1:]:
+            close(q, pr, "infrastructure: duplicate active integration group")
+        return "busy"
     if active:
         return reconcile_group(q, q.api("GET", f"/pulls/{active[0]['number']}"), owner, owner_token)
     base = q.main_sha()
@@ -643,7 +669,24 @@ def step(q, owner, owner_token, size):
             return "fallback"
         if not record_deferrals(q, deferred):
             return "fallback"
-        return start(q, data, owner)
-    except (Ineligible, urllib.error.HTTPError) as error:
+        if _recovery.blocker(q, data["members"][0][0], branch(data)):
+            q.notice("Exact integration group is in infrastructure cooldown; ordinary queue continues")
+            return "fallback"
+        try:
+            return start(q, data, owner)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            reason = _recovery.diagnostic(q.notice, "START_GROUP", error)
+            # A POST may have committed even if the response was lost. Never
+            # continue to ordinary merging until GitHub confirms no active group.
+            result = _recovery.recover_creation(q, SimpleNamespace(branch=branch, prior_groups=prior_groups, group_pr=group_pr,
+                                parse=parse, expected_tree=expected_tree, commit_matches=commit_matches), data, owner)
+            if result == "busy":
+                return result
+            try:
+                _recovery.record_blocker(q, data["members"][0][0], branch(data), "START_GROUP", reason)
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                q.notice("Infrastructure blocker persistence failed; ordinary queue continues")
+            return "fallback"
+    except (_recovery.InfrastructureFailure, Ineligible) as error:
         q.notice(f"Merge group not started: {error}")
         return "fallback"

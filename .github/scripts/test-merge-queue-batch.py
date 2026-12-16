@@ -157,7 +157,8 @@ class BatchTests(unittest.TestCase):
     def test_missing_group_ci_dispatch_is_bounded(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
                             ci_state=Mock(return_value="missing"), sleep=Mock())
-        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "failed")
+        with self.assertRaises(batch._recovery.InfrastructureFailure):
+            batch.group_ci(q, source(), "ci.yml")
         writes = [call for call in q.api.call_args_list if call.args[0] == "POST"]
         self.assertEqual(len(writes), 1)
         self.assertEqual(q.sleep.call_count, 6)
