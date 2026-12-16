@@ -6,9 +6,11 @@ No branch is force-pushed, and no source PR is closed by this script.
 """
 import base64
 import difflib
+import datetime
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import urllib.error
@@ -43,6 +45,110 @@ _recovery_spec = importlib.util.spec_from_file_location(
     "merge_queue_recovery", Path(__file__).with_name("merge-queue-recovery.py"))
 _recovery = importlib.util.module_from_spec(_recovery_spec)
 _recovery_spec.loader.exec_module(_recovery)
+
+
+# Admission estimates are integer seconds, not CI results or semantic proofs.
+# The shared setup is charged once; marginal work and tree construction are
+# charged for every member, including repeated shared-path writes.
+WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "full": 600}
+WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "full": 2200}
+
+
+def nonnegative_int(value):
+    return value if type(value) is int and value >= 0 else None
+
+
+def observed_ci_seconds(runs, head):
+    durations = []
+    for run in runs:
+        if (run.get("head_sha") != head or run.get("status") != "completed"
+                or run.get("conclusion") != "success"):
+            continue
+        try:
+            start = datetime.datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))
+            end = datetime.datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00"))
+            seconds = int((end - start).total_seconds())
+        except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+            continue
+        if 0 < seconds <= 86400:
+            durations.append(seconds)
+    # Use the upper observation rather than assuming a fast run is representative.
+    return max(durations, default=0)
+
+
+def workload_profile(pr, changes, runs=()):
+    paths = [change["path"] for change in changes]
+    mode = _scope.classify(paths)
+    # Mirror the CI manifest's escalation; classification alone underestimates
+    # large legal publications whose changed-path output cannot fit.
+    mode, _ = _scope.format_manifest(mode, paths)
+    propositions = sum(bool(_scope.PROPOSITION.fullmatch(path)) for path in paths)
+    records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path)) for path in paths)
+    archive = sum(path.startswith(("docs/legal-sources/", "docs/legal-knowledge/sources/"))
+                  for path in paths)
+    code = sum(_scope.classify([path]) == "full" for path in paths)
+    added, deleted = nonnegative_int(pr.get("additions")), nonnegative_int(pr.get("deletions"))
+    # Missing metadata is never free. Changed lines are a conservative proxy
+    # for evidence references, archive volume and code complexity, not a count
+    # of verified legal dependencies or actual bytes.
+    lines = added + deleted if added is not None and deleted is not None else 80 * len(paths)
+    evidence_proxy = max(6 * (propositions + records), (lines + 19) // 20) if propositions or records else 0
+    tree = len(paths) + len({path.rpartition("/")[0] for path in paths})
+    marginal = (8 + tree + 2 * propositions + 2 * records + evidence_proxy
+                + archive * 12 + (lines + 49) // 50)
+    if mode == "full":
+        marginal += 90 + 12 * code + (lines + 9) // 10
+    return {"paths": paths, "mode": mode, "marginal": marginal,
+            "observed": observed_ci_seconds(runs, pr["head"]["sha"])}
+
+
+def workload_capacity(q):
+    """Bounded repository pressure signal, not an account-wide runner count."""
+    configured = os.environ.get("FLIE_QUEUE_RUNNER_CAPACITY")
+    try:
+        capacity = int(configured) if configured is not None else 4
+        if not 1 <= capacity <= 256:
+            raise ValueError("invalid capacity")
+        active = q.api("GET", "/actions/workflows/ci.yml/runs?status=in_progress&per_page=1")
+        waiting = q.api("GET", "/actions/workflows/ci.yml/runs?status=queued&per_page=1")
+        counts = [nonnegative_int(value.get("total_count")) for value in (active, waiting)]
+        if any(value is None for value in counts):
+            return 75
+        # At saturation retain progress, but shrink discretionary batch work.
+        return max(50, min(100, 100 - 50 * sum(counts) // capacity))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return 75
+
+
+def workload_estimate(profiles):
+    paths = [path for profile in profiles for path in profile["paths"]]
+    mode = _scope.classify(paths)
+    mode, _ = _scope.format_manifest(mode, paths)
+    # Same-directory writes and shared paths add a conflict/rework proxy.
+    # Exact overlap validation remains mandatory and independent of this estimate.
+    risk = 0
+    previous = set()
+    for profile in profiles:
+        directories = {path.rpartition("/")[0] for path in profile["paths"]}
+        risk += 3 * len(previous & directories)
+        previous.update(directories)
+    setup = max(WORKLOAD_SETUP[mode], *(profile["observed"] for profile in profiles))
+    return mode, setup + sum(profile["marginal"] for profile in profiles) + risk
+
+
+def workload_admits(profiles, candidate, pressure, hard_files):
+    combined = profiles + [candidate]
+    if sum(len(profile["paths"]) for profile in combined) > hard_files:
+        return False
+    if not profiles:
+        # Keep the queue head available for ordinary single-PR fallback.
+        return True
+    mode, cost = workload_estimate(combined)
+    if cost > WORKLOAD_LIMIT[mode] * pressure // 100:
+        return False
+    _, previous = workload_estimate(profiles)
+    # Do not increase predicted seconds per merged PR just to fill a batch.
+    return cost * len(profiles) <= previous * len(combined)
 
 
 class Ineligible(ValueError):
@@ -168,7 +274,9 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
     if not preparing:
-        require(q.ci_state(q.ci_runs(head), head, ref) == "success", "source CI is not green")
+        runs = q.ci_runs(head)
+        require(q.ci_state(runs, head, ref) == "success", "source CI is not green")
+        cache[("workload-ci", head)] = runs
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
@@ -344,12 +452,15 @@ def scan(q, listed, owner, base, size, preparing=False):
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
     cache, selected, changes, skipped = {}, [], [], []
     committed_skips = []
+    profiles = []
+    pressure = workload_capacity(q) if len(queued) >= 2 else 75
     for item in q.in_flight_first(queued)[:LOOKAHEAD]:
         pr = q.api("GET", f"/pulls/{item['number']}")
         try:
             additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
-            require(within_file_budget(len(selected), len(changes), len(additions)),
-                    "group exceeds adaptive file budget")
+            profile = workload_profile(pr, additions, cache.get(("workload-ci", pr["head"]["sha"]), ()))
+            require(workload_admits(profiles, profile, pressure, MAX_FILES),
+                    "group exceeds adaptive workload budget or reduces predicted throughput")
             require(supported_paths([c["path"] for c in changes + additions]),
                     "combined group mixes code with legal records or unsupported paths")
             coalesce_changes(q, base, changes + additions, cache)
@@ -361,11 +472,14 @@ def scan(q, listed, owner, base, size, preparing=False):
             skipped.append(pr)
             continue
         selected.append(pr)
+        profiles.append(profile)
         changes.extend(additions)
         committed_skips = list(skipped)
         if len(selected) == size:
             break
-    q.notice(f"Batch admission: candidates={len(queued)} selected={len(selected)} "
+    estimate = workload_estimate(profiles)[1] if profiles else 0
+    q.notice(f"Batch admission: predicted_seconds={estimate} capacity_percent={pressure} "
+             f"candidates={len(queued)} selected={len(selected)} "
              f"deferred={len(committed_skips)} files={len(changes)} preparing={preparing}")
     return selected, committed_skips
 
