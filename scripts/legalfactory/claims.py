@@ -251,6 +251,16 @@ class Ledger:
             live = [c for c in data["claims"] if c["state"] in ACTIVE]
             if any(c["packageId"] == package["packageId"] and c["session"] == session for c in live):
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
+            exclusive_recheck = package.get("scope", "").startswith("source-recheck:")
+            if any(c.get("exclusiveSourceRecheck") and ids & {m["id"] for m in c["members"]} for c in live):
+                raise ConflictError("overlapping source recheck claim is active")
+            if exclusive_recheck:
+                if role != "REVIEWER":
+                    raise ConflictError("source recheck requires REVIEWER")
+                if any(ids & {m["id"] for m in c["members"]} for c in live):
+                    raise ConflictError("source recheck overlaps an active claim")
+                if any(c["packageId"] == package["packageId"] and c["state"] == "COMPLETE" for c in data["claims"]):
+                    raise ConflictError("source recheck package already completed")
             if role == "IMPROVER":
                 for c in live:
                     if c["role"] == "IMPROVER" and ids & {m["id"] for m in c["members"]}:
@@ -267,6 +277,8 @@ class Ledger:
                      "claimedAt": _stamp(now), "heartbeatAt": _stamp(now),
                      "expiresAt": _stamp(now + datetime.timedelta(seconds=ttl)), "attempt": attempt,
                      "baseCommit": base_commit, "history": [], "completion": None, "fence": fence}
+            if exclusive_recheck:
+                claim["exclusiveSourceRecheck"] = True
             entry = {"at": _stamp(now), "actor": session, "from": "QUEUED", "to": "CLAIMED",
                      "reason": f"claimed as {role}", "baseCommit": base_commit}
             if self.request_id:
