@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-ab850c35-9fb4-424e-a4ef-39757e539fb0",
+  "kind": "reference",
+  "title": "Asbestos FAQ (guidance, not law), read with Codex art. VI.3-54: in the FPS's reading, unscrewing screwed bonded asbestos-cement sheets fits simple handling only for hard sheets whose screws can be undone easily without spreading fibres, never with rusted or blocked screws, and only where the risk analysis shows that the technique carries less risk for the workers; annex VI.3-2, A, which the Codex makes decisive, is not archived",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-775d59d5ebdc98a4f22612b5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De techniek van de eenvoudige handelingen zijn methodes van verwijdering van asbest of asbesthoudend materiaal die uitsluitend mogen worden toegepast voor de gevallen bedoeld in bijlage VI.3-2, A."
+    },
+    {
+      "id": "e2",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-b8eb4932f08e16edabcc571c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Specifiek voor schroeven kan dat enkel als het over harde platen gaat en de schroeven eenvoudig kunnen losgedraaid worden zonder vezels in de omgeving te verspreiden. Bij verroeste schroeven en schroeven die blokkeren kan dit zeker niet."
+    },
+    {
+      "id": "e3",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-b8eb4932f08e16edabcc571c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Enkel als men in de risicoanalyse kan aantonen dat deze techniek minder risico’s voor de werknemers meebrengt, kan dit toegepast worden."
+    }
+  ],
+  "actor": {
+    "text": "Undertaking that removes screwed bonded asbestos-cement sheets and considers the simple-handling technique.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "FAQ (guidance): uses simple handling for screwed sheets only where they are hard sheets and the screws can be undone easily without spreading fibres; not with rusted or blocked screws. Binding: simple handling may be used only for the cases of annex VI.3-2, A (art. VI.3-54).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "FAQ (guidance): only where the risk analysis can show that the technique carries less risk for the workers.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Split in LR5 from lk-ee8c998e-b53d-482a-b09a-e4e1713bdd9a; FAQ passage p-b8eb4932f08e16edabcc571c; Codex art. VI.3-54 (p-775d59d5ebdc98a4f22612b5).",
+    "Annex VI.3-2 of the Codex is not in the archived Justel consolidation, and the royal decree of 19 December 2025 (asbestos-codex-amendment-royal-decree-2025-12-19) amends only its point B (art. 35); the list of cases in point A is therefore unknown from binding text, and the FAQ's paraphrase of it cannot be verified. Whether point A itself addresses screwed sheets is unknown.",
+    "Codex text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose notes date the wording inserted or replaced by the royal decree of 19 December 2025 from 22 December 2025; force on 16 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so some quotes stop before those characters.",
+    "The FOD WASO web page 'Vragen en antwoorden over asbest' (fps-asbestos-faq, archived snapshot; the page says it was last updated on 30/06/2026) is guidance by the federal public service, not law. Where it goes beyond or differs from the Codex, the Codex leads; FAQ statements are labelled as guidance in this record.",
+    "LR5 improvement 2026-12-16: new record from the split of lk-ee8c998e-b53d-482a-b09a-e4e1713bdd9a (initial reviews run-lr5-opus-w15-9e77-a f2 and run-lr5-opus-w15-9e77-b f1): the FPS position on screwed sheets is a separate guidance record.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "MIXED",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-ee8c998e-b53d-482a-b09a-e4e1713bdd9a",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Atomic successor: the FAQ position on screwed asbestos-cement sheets (guidance)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f2229055-7513-4e82-b1b6-ce95891bd8fb",
+      "evidenceIds": ["e1"],
+      "note": "Applies the binding scope of simple handling in art. VI.3-54."
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b65afbb6e84e8557b483669c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-b65a-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d6664b6438934b362009fedb64820a128727c32",
+  "startedAt": "2026-12-16T12:51:14Z",
+  "completedAt": "2026-12-16T12:54:19Z",
+  "assigned": ["lk-82be730d-22cb-4c07-b5a9-6385be482921"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records, none for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-imp/run-lr5-opus-w15-b65a-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  },
+  "items": [
+    {
+      "propositionId": "lk-82be730d-22cb-4c07-b5a9-6385be482921",
+      "inputSha256": "14fbeb6e17566ec0263789dcebac4090faab5eb77907ffeeb6db5d767ab29545",
+      "outputSha256": "e3b62e6ced6aef0a38260c835bd55d2e3814a49e1a505c49f1910229d5538abd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Review run-lr5-opus-w15-b65a-a f1] Art. 46 § 2, second paragraph, in the same paragraph as the cited compensatory-rest rule, says that the mobility allowance of a manual worker under the Joint Committee for construction is not wage when it relates to a day on which the worker who cannot start work has no right to wage under the implementing decrees of art. 27, second paragraph, of the Employment Contracts Act (bad weather at the start of the day). This construction-specific exception is missing, while the record lists other exceptions and is meant for construction payroll.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add an exception citing p-754a243ed6ab447205274a03, art. 46 § 2, second paragraph: 'The mobility allowance of a PC 124 manual worker is not wage for a day on which he cannot start work and has no right to wage under the implementing decrees of art. 27, second paragraph, of the Act of 3 July 1978.' Optionally mention the § 3 income that is not wage (municipal mandates and the like) in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived text of art. 46 § 2, second paragraph (passage p-754a243ed6ab447205274a03): 'De mobiliteitsvergoeding die toegekend wordt aan de werkman die ressorteert onder het paritair comit[é] van het bouwbedrijf, wordt niet als loon beschouwd, indien zij betrekking heeft op een dag waarvoor de werkman die het werk niet kan aanvatten, krachtens de uitvoeringsbesluiten van artikel 27, tweede lid, ... geen recht heeft op loon.' Added as an exception with quotes e11-e13. The active record lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c already states this rule on its own, so the exception links to it instead of restating its detail.",
+          "resolutionEvidence": ["e11", "e12", "e13", "p-754a243ed6ab447205274a03"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Review run-lr5-opus-w15-b65a-a f2] Art. 46 defines wage for the unemployed worker's entitlement under art. 44; it places no duty on employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'An unemployed or temporarily unemployed worker claiming benefits (definition for art. 44).'",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor changed to the worker claiming benefits, whose art. 44 condition the RVA/ONEM assesses; art. 46 puts no duty on employers.",
+          "resolutionEvidence": ["e1", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Review run-lr5-opus-w15-b65a-b f1] The cited passage p-754a243ed6ab447205274a03 holds art. 46 § 2, second paragraph, right after the compensatory-rest rule the record quotes. Under it, the mobility allowance of a PC 124 construction worker is not wage for a day on which he cannot start work and has no right to wage under the implementing decrees of art. 27, second paragraph, of the Employment Contracts Act (bad weather). This is the only construction-specific rule in the article. Leaving it out of a construction-oriented wage definition may lead Flie to treat a mobility allowance paid on a bad-weather day as wage that bars benefits.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add an exception quoting art. 46 § 2, second paragraph: the PC 124 mobility allowance is not considered wage for a day on which the worker cannot start work and has no right to wage under the implementing decrees of art. 27, second paragraph, of the Act of 3 July 1978.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as the other review's MAJOR finding: the art. 46 § 2, second paragraph, PC 124 mobility-allowance exception was verified in the archived text and added (e11-e13), linked to lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c, which states it in full.",
+          "resolutionEvidence": ["e11", "e12", "e13", "p-754a243ed6ab447205274a03"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Review run-lr5-opus-w15-b65a-b f2] The § 4 conversion omits the proportioning for part-time or interrupted-career cases and the rounding up of the remaining calendar days. The § 1 items 4°, 6° and 7° and the § 3 exclusions (mandates and guardianship income) are also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add 'rounded up to the next unit' and a limitation naming the omitted items.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in § 4: added 'rounded up to the next unit' ('afgerond naar de hogere eenheid', e14) and the proportioning for the listed part-time, reduced-performance and half-time early-retirement cases (e15); added the § 3 non-wage income exception (e16, with § 3, 4° repealed by the Act of 18 July 2025 from 1 March 2026 per footnote 8); a limitation names the § 1, 4°, 6° and 7° items and the non-exhaustive 'inzonderheid' list.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "p-d7957e4052cbcde3a8e9c21c",
+            "p-754a243ed6ab447205274a03"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Review run-lr5-opus-w15-b65a-b f3] Art. 46 is a definition for art. 44 that the RVA applies to the unemployed worker; it imposes nothing on employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Make the actor the worker claiming unemployment benefits (and the RVA applying art. 44).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor changed to the worker claiming benefits (RVA/ONEM applies art. 44); no employer duty.",
+          "resolutionEvidence": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7957e4052cbcde3a8e9c21c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules under art. 46 § 1, second paragraph, of the royal decree of 25 November 1991 (not looked up; left unknown)"
+      ],
+      "notes": "Art. 46 read in full in the archived consolidated text (updated 14 October 2026, footnotes (1)-(8)). No split: one definition of wage for art. 44 with its exceptions. No other active record restates art. 46 as a whole; the § 2 mobility-allowance exception already stands alone in lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c (unassigned), which could carry an EXCEPTION_TO edge to this record in a later improvement. Review set to null."
+    }
+  ]
+}
