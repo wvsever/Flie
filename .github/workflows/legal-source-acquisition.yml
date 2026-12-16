@@ -57,6 +57,16 @@ jobs:
           if [[ "$previous" =~ ^[0-9]+$ ]]; then
             gh run download "$previous" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-previous" || echo "Previous metadata unavailable"
           fi
+      - name: Retrieve compact dependency hints
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/acquisition-dependencies"
+          previous=$(gh run list --workflow legal-source-dependencies.yml --branch main --status success --limit 5 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ "$previous" =~ ^[0-9]+$ ]]; then
+            gh run download "$previous" --name legal-acquisition-dependency-hints --dir "$RUNNER_TEMP/acquisition-dependencies" || echo "Dependency hints unavailable"
+          fi
       - name: Reconcile archive and plan
         env:
           DEPENDENCY_REPORT: ${{ inputs.dependency_report }}
@@ -66,6 +76,8 @@ jobs:
           if [[ -n "$DEPENDENCY_REPORT" ]]; then
             [[ "$DEPENDENCY_REPORT" =~ ^docs/legal-knowledge/[a-zA-Z0-9_./-]+\.json$ && "$DEPENDENCY_REPORT" != *..* && -f "$DEPENDENCY_REPORT" && ! -L "$DEPENDENCY_REPORT" ]]
             extra+=(--dependencies "$DEPENDENCY_REPORT")
+          elif [[ -f "$RUNNER_TEMP/acquisition-dependencies/dependency-hints.json" ]]; then
+            extra+=(--dependencies "$RUNNER_TEMP/acquisition-dependencies/dependency-hints.json")
           fi
           python3 .github/scripts/legal-acquisition-backlog.py --registry "$RUNNER_TEMP/registry.json" --output "$RUNNER_TEMP/acquisition-plan" --previous "$RUNNER_TEMP/acquisition-previous/attempts.json" --limit 20 "${extra[@]}"
       - name: Acquire candidate documents
