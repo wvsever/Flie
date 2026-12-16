@@ -252,6 +252,16 @@ class Ledger:
             if any(c["packageId"] == package["packageId"] and c["session"] == session for c in live):
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
             exclusive_recheck = package.get("scope", "").startswith("source-recheck:")
+            exclusive_temporal = package.get("scope", "").startswith("temporal:")
+            if any(c.get("exclusiveTemporal") and ids & {m["id"] for m in c["members"]} for c in live):
+                raise ConflictError("overlapping temporal verification claim is active")
+            if exclusive_temporal:
+                if role != "REVIEWER":
+                    raise ConflictError("temporal verification requires REVIEWER")
+                if any(ids & {m["id"] for m in c["members"]} for c in live):
+                    raise ConflictError("temporal verification overlaps an active claim")
+                if any(c["packageId"] == package["packageId"] and c["state"] == "COMPLETE" for c in data["claims"]):
+                    raise ConflictError("temporal verification package already completed")
             if any(c.get("exclusiveSourceRecheck") and ids & {m["id"] for m in c["members"]} for c in live):
                 raise ConflictError("overlapping source recheck claim is active")
             if exclusive_recheck:
@@ -279,6 +289,9 @@ class Ledger:
                      "baseCommit": base_commit, "history": [], "completion": None, "fence": fence}
             if exclusive_recheck:
                 claim["exclusiveSourceRecheck"] = True
+            if exclusive_temporal:
+                claim["exclusiveTemporal"] = True
+                claim["temporalAssessmentIds"] = package["assessmentIds"]
             entry = {"at": _stamp(now), "actor": session, "from": "QUEUED", "to": "CLAIMED",
                      "reason": f"claimed as {role}", "baseCommit": base_commit}
             if self.request_id:
