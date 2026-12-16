@@ -74,7 +74,14 @@ def ts_string(value):
 
 def main():
     folder = pathlib.Path(sys.argv[1])
-    manifest = json.loads(MANIFEST.read_text())
+    manifest_path = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else MANIFEST
+    manifest = json.loads(manifest_path.read_text())
+    day = manifest['retrievedOn']
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
+        raise ValueError('invalid review date')
+    review_doc = 'legal-acquisition-review-' + day + '.md'
+    if not (ROOT / 'docs' / review_doc).is_file():
+        raise ValueError('missing review decisions')
     report = json.loads((folder / "acquisition-report.json").read_text())
     records = {row["id"]: row for row in report["results"]}
     approved = manifest["sources"]
@@ -136,10 +143,10 @@ def main():
     marker = '  // Sources without a copy:'
     if registry_text.count(marker) != 1:
         raise ValueError("registry insertion point changed")
-    section = ("\n## Reviewed acquisition batch of 7 December 2026\n\n"
-               "See [review decisions](legal-acquisition-review-2026-12-07.md) and "
-               "[raw acquisition hashes](legal-acquisition-reviewed-2026-12-07.json). "
-               "The following copies were acquired from official publishers on 7 December 2026. "
+    section = (f"\n## Reviewed acquisition batch of {day}\n\n"
+               f"See [review decisions]({review_doc}) and "
+               f"[raw acquisition hashes]({manifest_path.name}). "
+               f"The following copies were acquired from official publishers on {day}. "
                "HTML copies retain the acquired bytes; text-only guidance retains main-content text "
                "without website scripts, graphics or linked files. Its hash is of the saved text, "
                "not the original HTML. These sources have been identified and screened, not fully "
