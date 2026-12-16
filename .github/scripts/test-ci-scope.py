@@ -142,6 +142,77 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(scope.diff_mode("base"), "legal-tooling")
         self.assertEqual(scope.routing_diagnostic("legal-tooling", "pull_request", "head", "[]")["browserShardsSelected"], 0)
 
+    def test_queue_tooling_exact_paths_and_mixed_scope_fail_closed(self):
+        for path in scope.QUEUE_TOOLING_EXACT:
+            self.assertEqual(scope.classify_ci([path]), "queue-tooling", path)
+            self.assertEqual(scope.classify_ci([path, "docs/example.md"]), "queue-tooling", path)
+            for other in ("backend/src/index.ts", "frontend/src/app/app.ts", "package-lock.json",
+                          ".github/workflows/ci.yml", ".github/workflows/merge-queue.yml",
+                          ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-unknown.py",
+                          "scripts/legalfactory/quality.py", "docs/demo-guide.md",
+                          "docs/legal-knowledge/review/runs/lr5.jsonl"):
+                self.assertEqual(scope.classify_ci([path, other]), "full", (path, other))
+        self.assertEqual(scope.classify_ci([".github/scripts/merge-queue-unknown.py"]), "full")
+        self.assertEqual(scope.classify_ci([".github/workflows/merge-queue-metrics.yml"]), "full")
+        self.assertEqual(scope.routing_diagnostic("queue-tooling", "push", "head", "[]")["browserShardsSelected"], 0)
+
+    def test_queue_tooling_routes_pr_push_dispatch_and_combined_tree(self):
+        base, head = "a" * 40, "b" * 40
+        raw = (b":100644 100644 abc def M\0.github/scripts/merge-queue.py\0"
+               b":100644 100644 abc def M\0.github/scripts/queue_performance.py\0"
+               b":000000 100644 000 def A\0docs/example.md\0")
+        event = {"pull_request": {"base": {"sha": base}, "head": {"sha": head}}}
+        changed = []
+        with patch.object(scope, "git", side_effect=[f"{base} {head}\n".encode(), raw]):
+            self.assertEqual(scope.pr_mode(event, changed), "queue-tooling")
+        self.assertEqual(changed, ["docs/example.md"])
+        self.assertEqual(scope.format_manifest("queue-tooling", changed),
+                         ("queue-tooling", '["docs/example.md"]'))
+        with patch.object(scope, "git", side_effect=[head.encode(), b"", raw]):
+            self.assertEqual(scope.push_mode({"before": base, "after": head}), "queue-tooling")
+        env = {"GITHUB_REF": "refs/heads/merge-queue/group/test", "GITHUB_SHA": head}
+        with patch.object(scope, "git", side_effect=[head.encode(), base.encode(), base.encode(), raw]):
+            self.assertEqual(scope.dispatch_mode(env), "queue-tooling")
+        self.assertEqual(scope.dispatch_mode(dict(env, CI_FULL="true")), "full")
+        for diff in (b":100644 100755 abc def M\0.github/scripts/merge-queue.py\0",
+                     b":000000 120000 000 def A\0.github/scripts/merge-queue.py\0"):
+            with patch.object(scope, "git", return_value=diff):
+                self.assertEqual(scope.diff_mode(base), "full")
+        with patch.object(scope, "git", return_value=raw + b":100644 100644 abc def M\0scripts/legalfactory/quality.py\0"):
+            self.assertEqual(scope.diff_mode(base), "full")
+            self.assertEqual(scope.ROUTING["reason"], "MIXED_VALIDATION_SCOPES")
+
+    def test_queue_tooling_aggregate_requires_reduced_job_and_rejects_missing_checks(self):
+        # Exercise the actual required-check shell, not a duplicated policy.
+        workflow = (Path(__file__).resolve().parents[1] / "workflows/ci.yml").read_text()
+        block = workflow.split("- name: Require every selected job to succeed", 1)[1]
+        script = "\n".join(line[10:] for line in block.split("        run: |\n", 1)[1].splitlines())
+        env = dict(os.environ, SCOPE_RESULT="success", MODE="queue-tooling",
+                   REDUCED_LEGAL_RESULT="success", **{k + "_RESULT": "skipped" for k in
+                       ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "BROWSER", "DEMO", "LEGAL_INDEX")})
+        def run(**changes):
+            return subprocess.run(["bash", "-c", script], env=dict(env, **changes),
+                                  capture_output=True).returncode
+        self.assertEqual(run(), 0)
+        self.assertNotEqual(run(REDUCED_LEGAL_RESULT="skipped"), 0)
+        self.assertNotEqual(run(SCOPE_RESULT="failure"), 0)
+        self.assertNotEqual(run(BROWSER_RESULT="failure"), 0)
+        self.assertNotEqual(run(MODE="unknown"), 0)
+
+    def test_lr7_contract_routing_is_not_application_or_content_only(self):
+        # Actual full-CI fallback on PR #536; #535 changed the temporal contract.
+        for name in ("quality-assessment", "temporal-attestation", "review-result"):
+            path = f"docs/legal-knowledge/review/{name}.schema.json"
+            self.assertEqual(scope.classify([path]), "full")
+            self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/quality.py",
+                                                "scripts/test-legal-lr7-d.py"]), "legal-tooling")
+            self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+            self.assertEqual(scope.classify_ci([path, ".github/workflows/ci.yml"]), "full")
+            raw = b":100644 100644 abc def M\0" + path.encode() + b"\0"
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "legal-tooling")
+        self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/unknown.schema.json"]), "full")
+
     def test_full_fallback(self):
         for path in (".github/workflows/ci.yml", "scripts/legal-review.py",
                      "frontend/src/app/app.ts", "frontend/README.md",
