@@ -1,0 +1,693 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ae41e0ca4d9bca07ea85c058",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-ae41-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "96255bc246421c99e810c6425fcb8932f67a227e",
+  "startedAt": "2026-12-16T23:22:07Z",
+  "completedAt": "2026-12-16T23:31:51Z",
+  "assigned": [
+    "lk-39c9e953-6784-4cda-82e2-6f2358b91764",
+    "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+    "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+    "lk-3d4a9b70-b5f7-4a82-9d10-ce6f183b52a7",
+    "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+    "lk-3fb0bfc9-f87b-47c5-8cb6-d59f6d923e83",
+    "lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-39c9e953-6784-4cda-82e2-6f2358b91764",
+      "inputSha256": "63c517f21ff56428ddfaa3b8c8ac38d4f52147b6ef9ec91ab65a28bc187976e1",
+      "outputSha256": "e94d14ea8aaa2a31435c4c923f885402dc1706dafc89a38ef954dca089824e43",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-a f1] 'Selected project' does not name the scheme: art. 7.11.3 § 4 (version 1526516, from 2025-05-20) applies to projects selected in a call under chapter 7.11 (new solar installations above 25 kW inverter AC power or onshore wind turbines above 10 kWe up to 300 kWe, art. 7.11.1 § 1). The 60-day filing deadline and one-year exclusion are in the sibling record lk-8ad10d4e; release and forfeiture of the security are in art. 7.11.4 § 5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the condition as 'project selected for support in a VEKA call under Energiebesluit chapter 7.11 (art. 7.11.1)' and mention that release/forfeiture follows art. 7.11.4 § 5.",
+          "resolutionNote": "Verified: art. 7.11.3, § 4 concerns projects selected in the chapter XI call, which the paragraph itself names (call for medium-sized solar installations and small and medium wind turbines), and art. 7.11.1, § 1 (version 1508327) limits support to new solar installations with inverter AC power above 25 kW and onshore wind turbines above 10 kWe up to 300 kWe. The condition, actor and title now name the call and that scope (new evidence e2 and e3) and say it does not apply to other schemes; the quantity names the § 3, tenth-paragraph decision as base.",
+          "resolutionEvidence": ["p-b719c1c8ac02a8a777a3f678", "p-d8abfdfbab31553d58e7326e"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f1] 'Selected project' does not say which scheme: art. 7.11.3 par. 4 concerns projects selected in a call under art. 7.11.1 (new solar installations with inverter AC power above 25 kW, or onshore wind turbines above 10 kWe up to 300 kWe). The title reads broader than that.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: 'Project selected in a call under art. 7.11.1 Energiebesluit (solar > 25 kW AC or wind turbine > 10 kWe to 300 kWe)'; add the call scheme to the title. Link the sibling record on the 60-day filing period (lk-8ad10d4e).",
+          "resolutionNote": "Verified: art. 7.11.3, § 4 concerns projects selected in the chapter XI call, which the paragraph itself names (call for medium-sized solar installations and small and medium wind turbines), and art. 7.11.1, § 1 (version 1508327) limits support to new solar installations with inverter AC power above 25 kW and onshore wind turbines above 10 kWe up to 300 kWe. The condition, actor and title now name the call and that scope (new evidence e2 and e3) and say it does not apply to other schemes; the quantity names the § 3, tenth-paragraph decision as base.",
+          "resolutionEvidence": ["p-b719c1c8ac02a8a777a3f678", "p-d8abfdfbab31553d58e7326e"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] Selected project is insufficient to identify the specific Chapter XI call for medium solar and small/medium wind projects; the security obligation must not be generalized to all renewable support schemes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Specify selected beneficiary under article 7.11.3 §§3–4 in the applicable Chapter XI call, with awarded amount in §3 decision as the calculation base. Keep existing correct 7.5% and EUR 2,000 minimum.",
+          "resolutionNote": "Verified: art. 7.11.3, § 4 concerns projects selected in the chapter XI call, which the paragraph itself names (call for medium-sized solar installations and small and medium wind turbines), and art. 7.11.1, § 1 (version 1508327) limits support to new solar installations with inverter AC power above 25 kW and onshore wind turbines above 10 kWe up to 300 kWe. The condition, actor and title now name the call and that scope (new evidence e2 and e3) and say it does not apply to other schemes; the quantity names the § 3, tenth-paragraph decision as base.",
+          "resolutionEvidence": ["p-b719c1c8ac02a8a777a3f678", "p-d8abfdfbab31553d58e7326e"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f2] Paragraph 4 requires security and digital submission to VEKA within 60 days of notification of the award decision, and non-provision in time excludes the applicant from the call for a year from notification. Both missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add deadline, recipient and submission method; record consequence as separate atomic claim or explicitly linked context. Do not confuse 60 days with the 90-day bank guarantee under other programmes.",
+          "resolutionNote": "Verified that § 4 sets the 60-day period after notification of the decision, digital submission to VEKA and the one-year exclusion from the call. These are already stated by the active sibling record lk-8ad10d4e-eb25-4348-9d18-4e581ba43f43 on the same passage; to keep the records atomic and avoid a duplicate, this record now refers to that sibling in a limitation instead of restating the period, and notes the release and forfeiture rules of art. 7.11.4, § 5.",
+          "resolutionEvidence": ["p-b719c1c8ac02a8a777a3f678", "p-a8eef307baf779ab13627129"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b719c1c8ac02a8a777a3f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8abfdfbab31553d58e7326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8eef307baf779ab13627129",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: Scope of the chapter XI call (art. 7.11.1, § 1) added as condition and title; 60-day period and exclusion left to sibling lk-8ad10d4e (no duplicate)."
+    },
+    {
+      "propositionId": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+      "inputSha256": "3025f5bd17aaf14e61cf6d9ce949b95b861f7f47026ad108f47481899b2c424f",
+      "outputSha256": "ae6ad11838d85a3732c24262bef2bd355709c8aef7196d6ca93ad821356f9d0d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-a f1] Conditions are empty. Art. 6.5.13 is in the section on the enterprise energy audit whose scope is art. 6.5.9 (establishments with final energy use between 0.05 and 0.1 PJ/year, or establishments of large enterprises below 0.1 PJ/year); art. 6.5.10 (version from 2026-01-08) sets the audit deadlines and lets building units with a valid non-residential EPC be left out. The 13% threshold is an internal rate of return after taxes (art. 6.5.13 § 2, 7°). Non-execution can lead to recovery under art. 6.6.5 for undertakings with a cost limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 6.5.9 scope condition, 'after taxes' to the quantity, and a note on the art. 6.6.5 consequence.",
+          "resolutionNote": "Verified: art. 6.5.9 (version 1482883, from 7 September 2023) sets the section scope (0.05 to 0.1 PJ per year, or establishments of a large enterprise below 0.1 PJ), and art. 6.5.10 (version 1536381, from 8 January 2026) sets the audit deadlines (1 April 2023; 1 January 2024; six months for later entrants) and the non-residential EPC exclusion and whole-establishment exemption subject to upload. Both are now conditions and an exception with quoted evidence; art. 6.6.5 recovery of the cost limitation is noted as a consequence in the limitations.",
+          "resolutionEvidence": [
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-6539b831d3af27f900976320"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f1] Conditions are empty. The obligation exists only for establishments within afdeling II (art. 6.5.9: 0.05-0.1 PJ/year, or a large enterprise below 0.1 PJ), which must hold the audit under art. 6.5.10 (building units with a valid non-residential EPC excluded).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition 'establishment within art. 6.5.9 that has submitted an enterprise energy audit under art. 6.5.10' and cite arts. 6.5.9 and 6.5.10.",
+          "resolutionNote": "Verified: art. 6.5.9 (version 1482883, from 7 September 2023) sets the section scope (0.05 to 0.1 PJ per year, or establishments of a large enterprise below 0.1 PJ), and art. 6.5.10 (version 1536381, from 8 January 2026) sets the audit deadlines (1 April 2023; 1 January 2024; six months for later entrants) and the non-residential EPC exclusion and whole-establishment exemption subject to upload. Both are now conditions and an exception with quoted evidence; art. 6.6.5 recovery of the cost limitation is noted as a consequence in the limitations.",
+          "resolutionEvidence": [
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-6539b831d3af27f900976320"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f2] The 13% internal rate of return is the after-tax rate used to list measures in the audit (art. 6.5.13 par. 2, 6 g and 7). The record does not state the basis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "'Internal rate of return of at least 13% after tax, as listed in the audit (par. 2, 7)'.",
+          "resolutionNote": "Same fix: the quantity now reads at least 13% after taxes, as calculated per measure in the audit (§ 2, 6°, g) and 7°).",
+          "resolutionEvidence": ["p-3d9c82d546a37dd893aeaccc", "p-670e3e732736b3fe627c7028"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f1] Art. 6.5.13 §2 6°g and 7° specify IRR after taxes; §4 implements that list. Unqualified 13% risks using a pre-tax return.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind after-tax IRR ≥13% to §2 and §4; keep exactly 13% included. Distinguish from energy-plan regime.",
+          "resolutionNote": "Verified: art. 6.5.13, § 2, 6°, g) and 7° calculate and list measures by the internal rate of return after taxes, and § 4 refers to those measures. The action and quantity now state the after-tax basis and that 13% itself is included (\"minstens 13%\").",
+          "resolutionEvidence": ["p-3d9c82d546a37dd893aeaccc", "p-670e3e732736b3fe627c7028"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f2] Art. 6.5.9 defines establishments within this audit regime; art. 6.5.10 version from 8 Jan 2026 excludes qualifying EPC-NR units and provides conditional whole-establishment exemption. Empty conditions overgeneralise the duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link dated scope and exemptions including applicable large-enterprise criteria and EPC upload conditions. Preserve uncertainty at boundaries and earlier cohorts; do not apply to all construction companies.",
+          "resolutionNote": "Verified: art. 6.5.9 (version 1482883, from 7 September 2023) sets the section scope (0.05 to 0.1 PJ per year, or establishments of a large enterprise below 0.1 PJ), and art. 6.5.10 (version 1536381, from 8 January 2026) sets the audit deadlines (1 April 2023; 1 January 2024; six months for later entrants) and the non-residential EPC exclusion and whole-establishment exemption subject to upload. Both are now conditions and an exception with quoted evidence; art. 6.6.5 recovery of the cost limitation is noted as a consequence in the limitations.",
+          "resolutionEvidence": [
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-6539b831d3af27f900976320"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f3] A lower return alone is imprecise: the motivated request must demonstrate the deadline cannot be met or IRR fell below the specified threshold on sound economic or financial grounds. VEKA may grant, not automatically.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Specify the statutory proof and discretionary grant; distinguish request from approved extension/exemption.",
+          "resolutionNote": "Verified in § 4, second paragraph: the request must show on sound economic or financial grounds that the period cannot be met or that the rate has fallen below 13%, and VEKA \"kan\" extend or exempt. The exception now states this proof and that the decision is discretionary.",
+          "resolutionEvidence": ["p-670e3e732736b3fe627c7028"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-670e3e732736b3fe627c7028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d9c82d546a37dd893aeaccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81ab097bf553d5be44f1bf44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6539b831d3af27f900976320",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: Art. 6.5.9 scope, art. 6.5.10 deadlines and EPC exclusion, after-tax 13% basis and discretionary VEKA extension added."
+    },
+    {
+      "propositionId": "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+      "inputSha256": "145f1aa17c3a4a24d2306b505d462a539d1bc575602470ebbbf9f5c72bd69379",
+      "outputSha256": "4d6d122eca55bf5683aab6158df21d34f6a521943071494532622c34ed3935b1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f1] The minister may further specify and add to the list of data (art. 10.1.1/1, second paragraph). The 1 July 2019 first deadline is historical.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to limitations: the minister may specify or add data items; the first deadline of 1 July 2019 has passed, the annual deadline before 31 March remains.",
+          "resolutionNote": "Verified in art. 10.1.1/1 (version 1414534): the article lists six data items with units (MW, TJ, km, customer numbers) including the efficient/non-efficient breakdown, and the minister may specify and add data (second paragraph). The action and quantities now state the six items and units with quoted evidence; timing marks the 1 July 2019 first report as historical and the annual deadline as before 31 March; the ministerial power is in the limitations.",
+          "resolutionEvidence": ["p-3c831183ca5d7ef40b54a881"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f1] Article 10.1.1/1 specifies six reporting categories and units (MW, TJ, km and customer counts) with breakdowns. It also permits ministerial supplementation. Record admits missing fields; deadline itself is correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep deadline atomic, link or separately represent the statutory reporting payload including efficient/non-efficient network breakdowns and ministerial supplementation. Distinguish initial 2019 trigger from recurring before 31 March.",
+          "resolutionNote": "Verified in art. 10.1.1/1 (version 1414534): the article lists six data items with units (MW, TJ, km, customer numbers) including the efficient/non-efficient breakdown, and the minister may specify and add data (second paragraph). The action and quantities now state the six items and units with quoted evidence; timing marks the 1 July 2019 first report as historical and the annual deadline as before 31 March; the ministerial power is in the limitations.",
+          "resolutionEvidence": ["p-3c831183ca5d7ef40b54a881"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: Six statutory data items and units added; first 2019 deadline marked historical; ministerial power to add data noted."
+    },
+    {
+      "propositionId": "lk-3d4a9b70-b5f7-4a82-9d10-ce6f183b52a7",
+      "inputSha256": "0ad6fd68b37f69df4497dc47b2805e9151b2aa8ce17a14e936ad654573210d72",
+      "outputSha256": "87ce3dd045fdbb6ffcaa8805a15c681977d1bd1a96744e6aa1698475f8560dfb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-a f1] The record combines two obligations with different actors: repayment of the premium by the person in § 1, second paragraph, 1° or 2° (first paragraph of § 5) and notification of VEKA by the owner, lessee and leasing company when ownership or the lease ends (second paragraph of § 5). The protocol requires a distinct actor to get its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) repayment by the premium recipient on disposal within ten years of registration (except transfer of the real property), on lease termination within ten years of the lease start, or on non-compliance with the § 3 first-paragraph technical conditions; and (b) notification of VEKA by the owner, lessee and leasing company on end of ownership or lease.",
+          "resolutionNote": "Verified in art. 7.14.1, § 5 (version 1465047): the first paragraph puts repayment on the person in § 1, second paragraph, 1° or 2°; the second paragraph puts notification of VEKA on the owner, lessee and leasing company. Split into lk-a0a594df-6652-4414-b536-60632d790f15 (repayment by the recipient) and lk-6a3d7de6-f644-4952-a6f4-b80029b43e8e (notification); no joint repayment liability is stated.",
+          "resolutionEvidence": ["p-c4b8ac99435bf3180f9c0d1a"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-a f2] The scheme closed: art. 7.14.1 § 1 grants the premium until 31 March 2023 to natural persons (including self-employed) and, under § 6, to investors in buildings on private distribution networks. The ten-year repayment period therefore runs until about 2033 for awarded premiums.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the award window (until 31 March 2023) and recipient categories in the conditions.",
+          "resolutionNote": "Both successors state that premiums were granted until and including 31 March 2023 (§ 1, third paragraph) and the recipient categories of § 1, second paragraph, 1° and 2°; the § 6 investors are noted with their status left unknown.",
+          "resolutionEvidence": ["p-c381791c9aef7f416c1ded18", "p-00c8c9861e5cd9fa2d488979"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f1] The record combines two rules with different actors and consequences. Under art. 7.14.1 par. 5, first paragraph, the premium recipient (par. 1, second paragraph, 1 or 2) must repay. Under the second paragraph, the owner, lessee and leasing company must notify VEKA when ownership or leasing ends. The actor 'recipient, owner, lessee and leasing company as applicable' merges them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) a repayment rule for the recipient and (b) a notification rule for the owner, lessee and leasing company, with no deadline stated in the text.",
+          "resolutionNote": "Verified in art. 7.14.1, § 5 (version 1465047): the first paragraph puts repayment on the person in § 1, second paragraph, 1° or 2°; the second paragraph puts notification of VEKA on the owner, lessee and leasing company. Split into lk-a0a594df-6652-4414-b536-60632d790f15 (repayment by the recipient) and lk-6a3d7de6-f644-4952-a6f4-b80029b43e8e (notification); no joint repayment liability is stated.",
+          "resolutionEvidence": ["p-c4b8ac99435bf3180f9c0d1a"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f2] Conditions are empty. The scheme covered natural persons (including self-employed) who own or lease a decentralised production installation, with a battery connected in Flanders; premiums were granted until 31 March 2023 (par. 1). Repayment for breach of the par. 3 first-paragraph technical conditions is not limited to ten years.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the beneficiary scope and the 31 March 2023 end date. Separate the ten-year disposal and lease triggers from the technical-conditions trigger, which has no stated period.",
+          "resolutionNote": "Same fix: beneficiary scope and 31 March 2023 end date stated; the technical-conditions trigger is separated from the ten-year triggers.",
+          "resolutionEvidence": ["p-c381791c9aef7f416c1ded18", "p-c4b8ac99435bf3180f9c0d1a"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261214-1952 f1] Art. 7.14.1 §5 assigns repayment to the person in §1 second subparagraph 1° or 2°, and separately assigns notification to owner, lessee and leasing company. The combined actor/action wording can suggest all are repayment debtors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split repayment and notification actor/trigger combinations or explicitly bind each clause to its own actor; do not assert joint repayment liability. Preserve disposal exception and separate start dates.",
+          "resolutionNote": "Resolved by the split: each successor names only its own actor (premium recipient for repayment; owner, lessee and leasing company for notification).",
+          "resolutionEvidence": ["p-c4b8ac99435bf3180f9c0d1a", "p-c381791c9aef7f416c1ded18"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261214-1952 f2] Repayment for noncompliance refers to §3 first subparagraph, not every technical/administrative condition in §3. Historical award duties may survive the 2023 cutoff.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Identify the three §3 first-subparagraph conditions precisely; distinguish registration and lease-start ten-year periods. Verify historical award cohort and any later recovery rules before applying today.",
+          "resolutionNote": "The repayment successor names the three technical conditions of § 3, first paragraph (separate measurement of offtake and injection; two-way communication interface with controllable charge and discharge; not a classic lead-acid battery with water refill), separates the ten-year periods from registration and from lease start, attaches the real-property exception to disposal only, and says no period applies to the technical-conditions trigger. The award window (until 31 March 2023) is stated; earlier versions of the article were not read and that limit is recorded.",
+          "resolutionEvidence": [
+            "p-c4b8ac99435bf3180f9c0d1a",
+            "p-cff158f23aea70e774ff564a",
+            "p-c381791c9aef7f416c1ded18"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4b8ac99435bf3180f9c0d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c381791c9aef7f416c1ded18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cff158f23aea70e774ff564a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00c8c9861e5cd9fa2d488979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier versions of Energiebesluit art. 7.14.1 (2021-2023; not in the archive)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: Split into repayment (recipient) and notification (owner, lessee, leasing company) successors with the 31 March 2023 award window.",
+      "successorIds": [
+        "lk-a0a594df-6652-4414-b536-60632d790f15",
+        "lk-6a3d7de6-f644-4952-a6f4-b80029b43e8e"
+      ]
+    },
+    {
+      "propositionId": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+      "inputSha256": "5aa5567939945d1dc3a02218d728a54db383b79a19b16212299a2e55983402dc",
+      "outputSha256": "550e97c1380ef43bce7c82c26a62a5f2700df2eb1ca116a9c069dcfd383f8a0f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-a f1] Art. 6.5.13 § 2 requires the audit to contain at least all eight listed elements; the record covers only 1° to 4° and omits 5° (list of measures), 6° (per-measure cost, savings, payback and after-tax IRR), 7° (list of measures with IRR of at least 13% after tax) and 8° (chronological implementation plan). No other record cites this passage, so the record misstates the minimum content.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Include elements 5° to 8° (or split them into linked sibling records) and drop the 'partial list' wording.",
+          "resolutionNote": "Verified: § 2 requires \"minstens al de volgende elementen\", items 1° to 8°. The action now states all eight items with quoted evidence (e6 to e9 added for 5° to 8°, including the seven per-measure elements and the after-tax 13% list), and the former \"partial list\" limitation is removed. The § 1 quality conditions and the § 3 template are noted in the limitations; the § 4 implementation duty is in lk-3c6d9e12.",
+          "resolutionEvidence": ["p-3d9c82d546a37dd893aeaccc"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-a f2] Under art. 6.5.11 the audit is carried out by accepted energy experts on the initiative and responsibility of the operator; the operator (exploitant) of an establishment within art. 6.5.9 scope is the responsible actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of an establishment within art. 6.5.9, with the audit prepared by accepted energy experts.",
+          "resolutionNote": "Verified in art. 6.5.11: accepted energy experts carry out the audit on the initiative and responsibility of the operator. The actor now says so.",
+          "resolutionEvidence": ["p-18701b17f127ce744777f638"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f1] Art. 6.5.13 par. 2 lists cumulative minimum elements ('minstens al de volgende elementen'), items 1 to 8. The record covers only items 1 to 4. It leaves out the list of measures (5), the per-measure data including the after-tax IRR (6), the list of measures with an IRR of at least 13% after tax (7) and the chronological implementation plan (8). No other record covers them, so an audit built from this record alone would not comply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add items 5 to 8 of par. 2 to the action and evidence, or create a sibling record and link it. Mention the par. 1 quality conditions as context.",
+          "resolutionNote": "Verified: § 2 requires \"minstens al de volgende elementen\", items 1° to 8°. The action now states all eight items with quoted evidence (e6 to e9 added for 5° to 8°, including the seven per-measure elements and the after-tax 13% list), and the former \"partial list\" limitation is removed. The § 1 quality conditions and the § 3 template are noted in the limitations; the § 4 implementation duty is in lk-3c6d9e12.",
+          "resolutionEvidence": ["p-3d9c82d546a37dd893aeaccc"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f2] 'Party preparing enterprise energy audit' is vague. Under art. 6.5.11, accepted energy experts carry out the audit on the initiative and under the responsibility of the operator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'establishment operator (responsible), audit carried out by accepted energy experts (art. 6.5.11)'.",
+          "resolutionNote": "Verified in art. 6.5.11: accepted energy experts carry out the audit on the initiative and responsibility of the operator. The actor now says so.",
+          "resolutionEvidence": ["p-18701b17f127ce744777f638"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f3] Scope (art. 6.5.9) and the art. 6.5.10 exclusion of building units with a valid non-residential EPC are not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 6.5.9 scope and the art. 6.5.10 EPC exclusion as conditions or exceptions.",
+          "resolutionNote": "Art. 6.5.9 scope added as a condition and the art. 6.5.10 non-residential EPC exclusion and exemption as an exception, with quoted evidence.",
+          "resolutionEvidence": ["p-81ab097bf553d5be44f1bf44", "p-420367dbc8bcbb7c3f64894a"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261214-1952 f1] Art. 6.5.13 §2 points 5°–8° also require a measures list, seven measure-specific elements, list of measures with after-tax IRR at least 13%, and chronological implementation plan. Current record states only points 1°–4°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep the basic-information proposition explicitly partial and link or represent remaining minimum elements; cite original passages. Exactly 13% after tax qualifies; link three-year implementation and discretionary extension/exemption separately.",
+          "resolutionNote": "Verified: § 2 requires \"minstens al de volgende elementen\", items 1° to 8°. The action now states all eight items with quoted evidence (e6 to e9 added for 5° to 8°, including the seven per-measure elements and the after-tax 13% list), and the former \"partial list\" limitation is removed. The § 1 quality conditions and the § 3 template are noted in the limitations; the § 4 implementation duty is in lk-3c6d9e12.",
+          "resolutionEvidence": ["p-3d9c82d546a37dd893aeaccc"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261214-1952 f2] The audit regime is establishment-specific and has scope and exclusions in arts. 6.5.9–10; no applicability conditions are encoded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Verify dated enterprise and energy-use thresholds, EPC-NR exemptions and actor; do not apply to all construction companies.",
+          "resolutionNote": "Art. 6.5.9 scope added as a condition and the art. 6.5.10 non-residential EPC exclusion and exemption as an exception, with quoted evidence.",
+          "resolutionEvidence": ["p-81ab097bf553d5be44f1bf44", "p-420367dbc8bcbb7c3f64894a"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d9c82d546a37dd893aeaccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18701b17f127ce744777f638",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81ab097bf553d5be44f1bf44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e038c3de83a30a046b07e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: All eight § 2 items stated; actor operator with accepted experts (art. 6.5.11); art. 6.5.9 scope and EPC exclusion added."
+    },
+    {
+      "propositionId": "lk-3fb0bfc9-f87b-47c5-8cb6-d59f6d923e83",
+      "inputSha256": "6abb6098832c27681f24716d199dfc9b9991caf54b5d64765b07636cc3b28ce6",
+      "outputSha256": "da4430eb737426e902534f67f9e75a76297d7c2c3e6eecdf5c2b7ef6fb0dec53",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-a f1] The deadline record has an empty timing array; the six-week period is only in the action. Under art. 6.2/1.1 the period in art. 6.2/1.7 § 1, fifth paragraph does not start until requested information is complete. Under the transitional note to version 1526507 (BVR of 2 May 2025, art. 16) the amended first paragraph applies only to projects without a banding factor request before that decree took effect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move 'within six weeks after receipt of the information' to timing and add the art. 6.2/1.1 suspension and the project-specific (art. 6.2/1.7 § 1 categories) scope.",
+          "resolutionNote": "Timing now states the six weeks after receipt of the requested information and, from art. 6.2/1.1 (version 1526505), that the period does not start until incomplete or late information is received.",
+          "resolutionEvidence": ["p-91c618555dacf9fc1322c65f", "p-93ba974136420328e8e43373"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f1] Conditions are empty. The procedure applies only to the project-specific categories of art. 6.2/1.7 par. 1 (new projects with a start date from 1 January 2013) after the owner or a designated person files a principle application and supplies the information VEKA requested.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition: 'principle application for a project-specific category of art. 6.2/1.7 par. 1, after the requested information is received'.",
+          "resolutionNote": "Same fix as the scope finding: project-specific category and principle application are now conditions.",
+          "resolutionEvidence": ["p-ad4bc4bb137cf2ddbb61f370", "p-91c618555dacf9fc1322c65f"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f2] The six-week period is only in the action text; the timing field is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Timing: 'within 6 weeks after receipt of the information requested under the previous paragraph'.",
+          "resolutionNote": "Timing now states the six weeks after receipt of the requested information and, from art. 6.2/1.1 (version 1526505), that the period does not start until incomplete or late information is received.",
+          "resolutionEvidence": ["p-91c618555dacf9fc1322c65f", "p-93ba974136420328e8e43373"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] The six-week clock follows receipt of the information requested from the production installation owner or designated person in the specific article 6.2/1.7 §1 procedure. The record's 'requested information' and title do not bind project-category eligibility or identify the information trigger. The preliminary decision is distinct from ministerial validation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind §1 category framework and receipt of the required information under preceding paragraph; distinguish six-week VEKA decision from minister's separate 30-day validation and direct definitive route. Preserve the transition affecting amended §1 categories, subject to authentic article 16 verification.",
+          "resolutionNote": "Verified in art. 6.2/1.7, § 1 (version 1526507): the procedure applies to new projects with a start date from 1 January 2013 in the listed project-specific categories, on a principle application by the owner or designated person, with the six-week clock running from receipt of the information requested under the fourth paragraph. These are now conditions with quoted evidence; the ministerial 30-day validation (sibling lk-899d0a76) and the direct definitive route of § 2 are distinguished in the limitations. The Codex transitional note (art. 16 of the decree of 2 May 2025) is recorded as unverified because that decree is not archived.",
+          "resolutionEvidence": ["p-ad4bc4bb137cf2ddbb61f370", "p-91c618555dacf9fc1322c65f"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c618555dacf9fc1322c65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4bc4bb137cf2ddbb61f370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba974136420328e8e43373",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish government decree of 2 May 2025 amending the Energiebesluit (art. 16 transitional rule; not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: Project-specific category and principle application as conditions; six weeks and art. 6.2/1.1 suspension in timing."
+    },
+    {
+      "propositionId": "lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6",
+      "inputSha256": "5fcf55f2e3710a9a2e19830cd1fc64a1dfd8a3b308cbcea56a3060d871ee1991",
+      "outputSha256": "6959625b1200304e50cf1e88febf17eb805a9c8360914272f73640f7e4a5501b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f1] Art. 6.4.15 par. 1, second paragraph is a separate duty, not a condition of the draft REG report. It applies only to the electricity distribution network operator, not to the local electricity transport network operator, and only to reporting on arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/5, 6.4.1/5/1 and the art. 5.191 Codex Wonen compensations. That reporting must go through the single-counter reporting module. As a 'condition' it misstates the Boolean logic and the actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Remove the module duty from conditions and e2. Make it a separate record with the distribution operator as actor, or a limitation. Keep the draft REG report record (both operator types, before 1 February, prior calendar year).",
+          "resolutionNote": "Verified in art. 6.4.15, § 1: the first paragraph binds both operator types to the draft REG report before 1 February; the second paragraph binds only the electricity distribution network operator to use the single-desk reporting module for part of the reporting. Split into lk-6736e5fa-1fde-43b7-a248-6739ef072f6c (draft REG report) and lk-14721de0-42f6-46df-8648-e89a8f7516fc (module duty, distribution operator only, DEPENDS_ON the report record).",
+          "resolutionEvidence": ["p-4137d31837857678c1c56bf4"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w22-ae41-b f2] The list of covered obligations includes arts. 6.4.1/5/2 and 6.4.1/6. The archive has future versions of these from 2027-01-01, amended by the decree of 29 May 2026 with a transitional rule for applications before 1 January 2027 (art. 66). The reporting scope may change from 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: the referenced premium articles change from 1 January 2027 (decree of 29 May 2026, art. 66 transitional rule). The report scope follows the version in force.",
+          "resolutionNote": "Verified: the archive holds future versions of arts. 6.4.1/5/2 and 6.4.1/6 from 1 January 2027, and art. 66 of the decree of 29 May 2026 keeps the 31 December 2026 versions for applications before 1 January 2027. Both successors now say this in a limitation; art. 6.4.15 itself has no future version.",
+          "resolutionEvidence": ["p-4137d31837857678c1c56bf4", "p-1ba85ef08a11d2f6708239f4"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261214-1952 f1] Art. 6.4.15 §1 sets a prior-calendar-year draft REG report before 1 February, but delegates data requirements and permits supplementary obligations and VEKA requests. Referenced energy and housing-code obligations are not resolved.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retain the atomic deadline; link applicable obligations and ministerial data specifications. Distinguish the distribution-operator-only portal requirement from both operators' report duty and monthly reporting.",
+          "resolutionNote": "The successors separate the distribution-operator-only module duty from the report duty of both operators, keep the ministerial data specification and additional duties, and list the VEKA requests, § 2 assessment and § 3 monthly reports as not stated.",
+          "resolutionEvidence": ["p-4137d31837857678c1c56bf4"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4137d31837857678c1c56bf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd4f28435de16d6758d8d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c43397b365091b2799eb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: Split into the draft REG report duty (both operators) and the reporting-module duty (distribution operator only).",
+      "successorIds": [
+        "lk-6736e5fa-1fde-43b7-a248-6739ef072f6c",
+        "lk-14721de0-42f6-46df-8648-e89a8f7516fc"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only, none for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8427 records, 0 errors, 0 cycles; no record points at the split originals"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w22/stage-imp/run-lr5-opus-w22-ae41-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

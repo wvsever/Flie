@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8efb29d3-b4d3-47b7-be05-0a364ab0b16e",
   "kind": "obligation",
   "title": "DABM arts. 15.2.1, 15.2.2 and 15.3.1 (from 30 April 2007): when there is an imminent threat of environmental damage the operator takes the necessary preventive measures without delay and informs the competent authority as soon as possible if the threat does not disappear; once environmental damage has occurred the operator notifies the competent authority without delay of all relevant aspects, takes every containment measure and takes the necessary remedial measures, proposing them to the authority for approval",
@@ -149,6 +149,7 @@
     "Remedying soil damage follows the Soil Decree (art. 15.3.11); the Soil Decree's own duties (for example for soil contamination found during works) were not researched here.",
     "This overlaps in practice with the incident duties in DABM art. 3.7.1 and VLAREM II art. 4.1.12; the three notification routes and their recipients differ and were not reconciled.",
     "Annex IV of the DABM (version from 29 January 2017, in the same copy) lists, among others, all waste management, water abstraction under rubric 53 of the classification list (which includes dewatering), and the use or storage of dangerous substances on the company's premises; whether a given site activity falls under an annex IV point was not settled here (added by Opus on 2026-12-10).",
+    "LR5 improvement 2026-12-16: split into lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7 (arts. 15.2.1-15.2.2, imminent threat) and lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9 (arts. 15.3.1 and 15.3.3, damage occurred), each with the art. 15.1.2 scope and the art. 15.1.6 exclusions (war and natural phenomena, defence, events before 30 April 2007 or more than thirty years old, nuclear and oil conventions, diffuse pollution), which this record omitted. The annex IV wording 'use or storage of dangerous substances on the company's premises' above is too narrow: in annex IV item 7 'op het terrein van de onderneming' qualifies the transport (see lk-f41505b0-5674-4956-babe-02597df3733a). This record is kept unchanged as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -165,14 +166,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b767c003a691f53c028591e2e18245c47d782486cdf4c71f898be5f3b8dd2611",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: DABM arts. 15.1.1, 20°, 15.1.2, 15.2.1, 15.2.2, 15.3.1, 15.3.3 and 15.8.1 were read in their listed versions; the preventive, notification and remedial duties and the scope condition are quoted exactly. It bears on a contractor whose site activity falls under annex IV or harms protected species or habitats through fault."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: two blind Opus initial reviews (run-lr5-opus-w22-044c-a and -b, 16 December 2026) found it joins the imminent-threat duties of chapter II (arts. 15.2.1-15.2.2) and the duties after damage of chapter III (arts. 15.3.1 and 15.3.3), and omits the title XV exclusions of art. 15.1.6. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7",
+      "lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9"
+    ]
   }
 }

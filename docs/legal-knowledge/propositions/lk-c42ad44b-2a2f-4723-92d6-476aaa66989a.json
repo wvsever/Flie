@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-c42ad44b-2a2f-4723-92d6-476aaa66989a",
+  "kind": "obligation",
+  "title": "DABM art. 16.6.4 (version from 1 June 2012): whoever abandons waste in breach of the Materials Decree of 23 December 2011 is ordered by the criminal court to collect, transport and treat it within a term the court sets, and may in addition be ordered to repay the costs of collection, transport and treatment incurred by the municipality, OVAM or the Flemish Region",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-cf803f33ae3eb3366939f265",
+      "versionId": "",
+      "versionStart": "2012-06-01",
+      "versionEnd": "",
+      "quote": "ART. 16.6.4. (vanaf 2012-06-01)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-cf803f33ae3eb3366939f265",
+      "versionId": "",
+      "versionStart": "2012-06-01",
+      "versionEnd": "",
+      "quote": "Wie afvalstoffen achterlaat in strijd met de bepalingen van het decreet van 23 december 2011 betreffende het duurzaam beheer van materiaalkringlopen en afvalstoffen, wordt door de strafrechter veroordeeld tot het inzamelen, vervoeren en verwerken ervan binnen een door hem vastgestelde termijn."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-cf803f33ae3eb3366939f265",
+      "versionId": "",
+      "versionStart": "2012-06-01",
+      "versionEnd": "",
+      "quote": "Met behoud van de toepassing van de bepalingen in het eerste lid kan de veroordeelde worden verplicht tot terugbetaling van de kosten voor het inzamelen, vervoeren en verwerken van de afvalstoffen door de gemeente, door de Openbare Afvalstoffenmaatschappij voor het Vlaamse Gewest of door het Vlaamse Gewest."
+    }
+  ],
+  "actor": {
+    "text": "The criminal court, with respect to a person convicted for abandoning waste in breach of the Materials Decree of 23 December 2011.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Orders the convicted person to collect, transport and treat the abandoned waste within a term the court sets; may also order repayment of the collection, transport and treatment costs borne by the municipality, the Public Waste Agency (OVAM) or the Flemish Region.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "A criminal conviction for abandoning waste in breach of the Materials Decree of 23 December 2011.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Art. 16.6.4 applies in its version from 1 June 2012 (no later version in the archived copy); the clean-up must be done within the term set by the court.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: decree of 5 April 1995 containing general provisions on environmental policy (DABM, Numac 1995035716, Belgian Official Gazette 3 June 1995), Codex Vlaanderen consolidated text as archived on 9 December 2026 (SHA-256 a2208b62…0428eb), plain text without version IDs; the article headings carry Codex validity dates ('vanaf …'), and later versions are listed under 'TOEKOMSTIGE ARTIKELVERSIES'. The authentic Gazette texts of the amending decrees were not checked.",
+    "The order to clean up is mandatory ('wordt ... veroordeeld'); the repayment of public clean-up costs is discretionary ('kan ... worden verplicht') and comes in addition to it. The Materials Decree provisions on abandoning waste were not read for this record.",
+    "The underlying waste offence and its penalties (art. 16.6.3) are recorded in lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f.",
+    "Construction-relevant examples (dust, noise and vibration from works, run-off or dewatering discharges, leaving or mixing construction waste, wrong transfer of excavated soil) are illustrations, not findings; whether a given act breaches a 'milieuvoorschrift' depends on the underlying rule.",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-16: split from the compound record lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db, which two blind LR5 reviews (run-lr5-opus-w22-ecb0-a and -b, ATOMICITY, MAJOR) found joined independently amendable rules with different triggers or consequences. This successor records the court-ordered clean-up and cost repayment of art. 16.6.4, a consequence imposed by the criminal court and distinct from the offences of arts. 16.6.2 and 16.6.3. Quotations come from the original or from the same archived article, re-read in the archived text; the original keeps its text, evidence and history."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Atomic successor: the court clean-up order of art. 16.6.4, which the original stated at the end of its title and action."
+    }
+  ]
+}
