@@ -40,15 +40,20 @@ describe('JointCommittees (BC29)', () => {
     root().querySelector(`[aria-label="In force today"] li[data-group="${group}"]`)?.textContent ??
     '';
 
-  it('shows each staff group today, and names no committee for other staff', async () => {
+  it('shows each staff group today, and names PC 200 as usual for other staff', async () => {
     await open([pc124]);
     expect(today('manual')).toContain('Manual workers: joint committee 124, since');
     expect(today('other')).toContain(
       'Other staff: not recorded. Your social secretariat knows the committee it uses.',
     );
-    // The helper quotes the scope articles and names no committee for office staff.
+    expect(today('other')).toContain(
+      'normally joint committee 200; your social secretariat confirms it.',
+    );
+    // The helper quotes the scope articles and names 200 as usual for office staff (15 December 2026).
     expect(root().textContent).toContain('royal decree of 13 March 1985');
-    expect(root().textContent).toContain('Flie names no committee for other staff.');
+    expect(root().textContent).toContain(
+      'For white-collar staff of a construction company this is normally joint committee 200',
+    );
   });
 
   it('warns that construction notes may not fit manual workers under another committee', async () => {

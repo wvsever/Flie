@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-878054c0f28060b079f7f836",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w13fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fdebb9d5696b191918edd76ce66ad16fd977a794",
+  "startedAt": "2026-12-15T21:58:15Z",
+  "completedAt": "2026-12-15T21:59:33Z",
+  "assigned": ["lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd"],
+  "items": [
+    {
+      "propositionId": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+      "inputSha256": "02b00e9a8df7990a9ae5825ca603733c3cc674767510f86ab467c4a1ac3aaa04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf05d542fc380a6c0278a3ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddac79f3e0d35030fcc88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd65c389457370263d6b869",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9373eed659b2de95b7ed0bdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree under art. 19, third paragraph, of the Act of 24 July 1987 dividing obligations between user and agency (not archived; the record states this limit)"
+      ],
+      "attestation": {
+        "propositionSha256": "02b00e9a8df7990a9ae5825ca603733c3cc674767510f86ab467c4a1ac3aaa04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that uses agency workers on a temporary or mobile site with works of EUR 500,000 or more excluding VAT bears the employer's presence-registration duties under Welfare Act art. 31octies and, as contractor or subcontractor, art. 31quinquies.",
+        "blind": true
+      },
+      "notes": "Third correction verified against archived text: art. 31sexies, § 2, last paragraph (Programme Act 30 May 2026, art. 127, 3°; in force 1 January 2027 by RD 16 September 2026, art. 8) derogates only from the delivery paragraphs of § 2; art. 31quinquies, third paragraph (2027 wording via art. 126, 2°; earlier wording Act of 8 December 2013, art. 10) still binds each contractor and subcontractor for persons entering on its order. Scope (art. 31bis, §§ 1-2, threshold inclusive), art. 31octies with art. 19 of the 1987 Act, the § 1 wording change, § 3 repeal and the Justel omission of the added words are correct. The erratum of 19 June 2026 concerns arts. 3-4 only. RD 11 February 2014 (arts. 9, 15, 16) and its 2026 amendment add no rule on agency workers that changes the record; RD art. 16 (contractual information on registration-means types) could be linked later but is not material. Guidance is labelled as guidance throughout; no new error found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 7.5,
+      "detail": "run once by the orchestrator at fdebb9d5696b191918edd76ce66ad16fd977a794 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run once by the orchestrator at fdebb9d5696b191918edd76ce66ad16fd977a794 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

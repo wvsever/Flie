@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d395f5320c777d94abe88f9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w10p104-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:18:05Z",
+  "completedAt": "2026-12-15T21:20:02Z",
+  "assigned": [
+    "lk-07faa13f-d975-4d69-8ddb-e170c6e878f4",
+    "lk-20b9db32-ba78-429b-8e2c-3d2daa9e7ab0",
+    "lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6",
+    "lk-7f5f1785-9353-429a-91e7-9a598bafd168"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07faa13f-d975-4d69-8ddb-e170c6e878f4",
+      "inputSha256": "04ae7c9d37191745874cc6fcf846a44d31ea024cb8592f1c7bbaf72979b4a59e",
+      "outputSha256": "cef7eaa687ba1738e96e7221e11211d8b91572c1a898dc8f98d34a4a635ad1f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-a f1] Binding force for 2009-2010 not qualified. The record calls the annexed text 'a sectoral collective agreement made generally binding' and says it 'applied from 1 January 2009 to 31 December 2010', but the binding royal decree of 20 September 2012 was published in the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc); under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it cannot take effect more than one year before publication, i.e. before 16 October 2011, and under art. 33 (p-6f9801d9ef90a1d85a94b6e4) it ceases with the fixed term (31 December 2010). The decree therefore gave no erga omnes effect for 2009-2010. The sibling record lk-f32cc4e9 (same source) already states this limit; this record does not. Historical record only, so not material for current obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 32/33 limitation as in lk-f32cc4e9: the 2012 decree could not give general binding force for 2009-2010; whether the agreement bound a given employer in that period (arts. 19 and 26 of the 1968 Act) is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an 'LR5 improvement 2026-12-15' limitation (as in lk-f32cc4e9): the decree published 16 October 2012 cannot reach back before 16 October 2011 (art. 32 of the Act of 5 December 1968) and the binding decree of this fixed-term agreement ceased with its term on 31 December 2010 (art. 33; art. 35 of the agreement), so general binding force for 2009-2010 is doubtful; the basis on which it bound employers then stays unknown. Art. 32 and 33 wording verified in the archived HTML of collective-agreements-act-1968.",
+          "resolutionEvidence": [
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-37b83310721b7986d222f4a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-b f1] Under arts. 32 and 33 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d, p-6f9801d9ef90a1d85a94b6e4) the royal decree of 20 September 2012, published in the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc), cannot take effect before 16 October 2011, and the binding decree of a fixed-term agreement ceases to have effect when its term expires; this agreement's term ended on 31 December 2010 (art. 35, p-37b83310721b7986d222f4a6). The record nevertheless describes the annexed text as 'a sectoral collective agreement made generally binding' and states without qualification that it applied from 1 January 2009 to 31 December 2010, so general binding force for 2009-2010 is overstated. The sibling record lk-f32cc4e9 already carries this caveat. Historical record only, so not material for a current obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Add the limitation used in lk-f32cc4e9: the decree published 16 October 2012 could not take effect before 16 October 2011, after the agreement's term had ended, so general binding force for 2009-2010 is doubtful; whether and on what basis the agreement bound employers in 2009-2010 (for example only signatory-organisation members as an ordinary agreement) is unknown; do not rely on the decree for employers not otherwise bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an 'LR5 improvement 2026-12-15' limitation (as in lk-f32cc4e9): the decree published 16 October 2012 cannot reach back before 16 October 2011 (art. 32 of the Act of 5 December 1968) and the binding decree of this fixed-term agreement ceased with its term on 31 December 2010 (art. 33; art. 35 of the agreement), so general binding force for 2009-2010 is doubtful; the basis on which it bound employers then stays unknown. Art. 32 and 33 wording verified in the archived HTML of collective-agreements-act-1968.",
+          "resolutionEvidence": [
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-37b83310721b7986d222f4a6"
+          ]
+        }
+      ],
+      "notes": "Historical 2009-2010 PC 124 record: added dated limitation(s); formal review set to null because the digest changed.",
+      "passages": [
+        {
+          "passageId": "p-09c54faa235e00f8704646bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d3cf778c90849a909b091c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e778c38b2a904a9897916ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2d08947078792eb5449932",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-20b9db32-ba78-429b-8e2c-3d2daa9e7ab0",
+      "inputSha256": "d013a527cd3bf5e265cc27b3dd35e5a51dc830b94266b68922f870012081918e",
+      "outputSha256": "6a47ad41ea90d05b6837407d84b3e247c7664de495a29b79fd6017fa6173bff2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-a f1] Binding force for 2009-2010 not qualified. The record calls the annexed text 'a sectoral collective agreement made generally binding' and says it 'applied from 1 January 2009 to 31 December 2010', but the binding royal decree of 20 September 2012 was published in the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc); under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it cannot take effect more than one year before publication, i.e. before 16 October 2011, and under art. 33 (p-6f9801d9ef90a1d85a94b6e4) it ceases with the fixed term (31 December 2010). The decree therefore gave no erga omnes effect for 2009-2010. The sibling record lk-f32cc4e9 (same source) already states this limit; this record does not. Historical record only, so not material for current obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 32/33 limitation as in lk-f32cc4e9: the 2012 decree could not give general binding force for 2009-2010; whether the agreement bound a given employer in that period (arts. 19 and 26 of the 1968 Act) is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an 'LR5 improvement 2026-12-15' limitation (as in lk-f32cc4e9): the decree published 16 October 2012 cannot reach back before 16 October 2011 (art. 32 of the Act of 5 December 1968) and the binding decree of this fixed-term agreement ceased with its term on 31 December 2010 (art. 33; art. 35 of the agreement), so general binding force for 2009-2010 is doubtful; the basis on which it bound employers then stays unknown. Art. 32 and 33 wording verified in the archived HTML of collective-agreements-act-1968.",
+          "resolutionEvidence": [
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-37b83310721b7986d222f4a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-a f2] The exception repeats the Dutch wording ('leaves the undertaking') without noting that the French text of the equivalent art. 34 of the open-ended 2011 agreement (pc124-cao-2011-10-13-conditions, deposited text) and of art. 7 of 123026/CO/124 says 'quitte volontairement' (leaves voluntarily); the sibling lk-45a78abf records this language difference. The French text of 106850/CO/124 itself is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that the authentic French wording of the equivalent provisions reads 'voluntarily' and that the French text of 106850 was not read; refer to row 66 of Q-e694eb3e.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a second 'LR5 improvement 2026-12-15' limitation: the French text of this agreement is not archived or read; in successor art. 7 of 123026/CO/124 the French reads 'quitte volontairement' against Dutch 'verlaat' (lk-45a78abf, Q-e694eb3e row 66); whether an ordinary dismissal triggered repayment stays unknown. The claim about the French of art. 34 of the 2011 deposited text was not verified and is not repeated.",
+          "resolutionEvidence": ["p-12ed61cf2ec46070a1b14e99", "p-3874b65e820b4486bed8247a"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-b f1] Under arts. 32 and 33 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d, p-6f9801d9ef90a1d85a94b6e4) the royal decree of 20 September 2012, published in the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc), cannot take effect before 16 October 2011, and the binding decree of a fixed-term agreement ceases to have effect when its term expires; this agreement's term ended on 31 December 2010 (art. 35, p-37b83310721b7986d222f4a6). The record nevertheless describes the annexed text as 'a sectoral collective agreement made generally binding' and states without qualification that it applied from 1 January 2009 to 31 December 2010, so general binding force for 2009-2010 is overstated. The sibling record lk-f32cc4e9 already carries this caveat. Historical record only, so not material for a current obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the limitation used in lk-f32cc4e9: the decree published 16 October 2012 could not take effect before 16 October 2011, after the agreement's term had ended, so general binding force for 2009-2010 is doubtful; whether and on what basis the agreement bound employers in 2009-2010 (for example only signatory-organisation members as an ordinary agreement) is unknown; do not rely on the decree for employers not otherwise bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an 'LR5 improvement 2026-12-15' limitation (as in lk-f32cc4e9): the decree published 16 October 2012 cannot reach back before 16 October 2011 (art. 32 of the Act of 5 December 1968) and the binding decree of this fixed-term agreement ceased with its term on 31 December 2010 (art. 33; art. 35 of the agreement), so general binding force for 2009-2010 is doubtful; the basis on which it bound employers then stays unknown. Art. 32 and 33 wording verified in the archived HTML of collective-agreements-act-1968.",
+          "resolutionEvidence": [
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-37b83310721b7986d222f4a6"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-b f2] Only the Dutch text of the 2009-2010 agreement is archived (pc124-conditions-cao-2011-binding-2012-09-20-b). For the successor rule (art. 7 of 123026/CO/124) the French text says 'quitte volontairement' while the Dutch says 'verlaat', and lk-45a78abf records that difference; this record states 'leaves the undertaking' without noting that the French text of this agreement was not read and may restrict repayment to voluntary departure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: the French text of art. 34 of the 2009-2010 agreement is not archived; in the successor art. 7 of 123026/CO/124 the French reads 'quitte volontairement', see lk-45a78abf and Q-e694eb3e row 66; whether an ordinary dismissal triggered repayment is not settled.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a second 'LR5 improvement 2026-12-15' limitation: the French text of this agreement is not archived or read; in successor art. 7 of 123026/CO/124 the French reads 'quitte volontairement' against Dutch 'verlaat' (lk-45a78abf, Q-e694eb3e row 66); whether an ordinary dismissal triggered repayment stays unknown. The claim about the French of art. 34 of the 2011 deposited text was not verified and is not repeated.",
+          "resolutionEvidence": ["p-12ed61cf2ec46070a1b14e99", "p-3874b65e820b4486bed8247a"]
+        }
+      ],
+      "notes": "Historical 2009-2010 PC 124 record: added dated limitation(s); formal review set to null because the digest changed.",
+      "passages": [
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6",
+      "inputSha256": "2ceb7ec9c79c7fc085499fdb32f646b6c0e2c5da8270260bae3a75c678468f7c",
+      "outputSha256": "65236310247ff9fb25b71a10ab398fcf865b4b2040841884e2d528124d2ccae8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-a f1] Binding force for 2009-2010 not qualified. The record calls the annexed text 'a sectoral collective agreement made generally binding' and says it 'applied from 1 January 2009 to 31 December 2010', but the binding royal decree of 20 September 2012 was published in the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc); under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it cannot take effect more than one year before publication, i.e. before 16 October 2011, and under art. 33 (p-6f9801d9ef90a1d85a94b6e4) it ceases with the fixed term (31 December 2010). The decree therefore gave no erga omnes effect for 2009-2010. The sibling record lk-f32cc4e9 (same source) already states this limit; this record does not. Historical record only, so not material for current obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 32/33 limitation as in lk-f32cc4e9: the 2012 decree could not give general binding force for 2009-2010; whether the agreement bound a given employer in that period (arts. 19 and 26 of the 1968 Act) is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an 'LR5 improvement 2026-12-15' limitation (as in lk-f32cc4e9): the decree published 16 October 2012 cannot reach back before 16 October 2011 (art. 32 of the Act of 5 December 1968) and the binding decree of this fixed-term agreement ceased with its term on 31 December 2010 (art. 33; art. 35 of the agreement), so general binding force for 2009-2010 is doubtful; the basis on which it bound employers then stays unknown. Art. 32 and 33 wording verified in the archived HTML of collective-agreements-act-1968.",
+          "resolutionEvidence": [
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-37b83310721b7986d222f4a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-b f1] Under arts. 32 and 33 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d, p-6f9801d9ef90a1d85a94b6e4) the royal decree of 20 September 2012, published in the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc), cannot take effect before 16 October 2011, and the binding decree of a fixed-term agreement ceases to have effect when its term expires; this agreement's term ended on 31 December 2010 (art. 35, p-37b83310721b7986d222f4a6). The record nevertheless describes the annexed text as 'a sectoral collective agreement made generally binding' and states without qualification that it applied from 1 January 2009 to 31 December 2010, so general binding force for 2009-2010 is overstated. The sibling record lk-f32cc4e9 already carries this caveat. Historical record only, so not material for a current obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Add the limitation used in lk-f32cc4e9: the decree published 16 October 2012 could not take effect before 16 October 2011, after the agreement's term had ended, so general binding force for 2009-2010 is doubtful; whether and on what basis the agreement bound employers in 2009-2010 (for example only signatory-organisation members as an ordinary agreement) is unknown; do not rely on the decree for employers not otherwise bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an 'LR5 improvement 2026-12-15' limitation (as in lk-f32cc4e9): the decree published 16 October 2012 cannot reach back before 16 October 2011 (art. 32 of the Act of 5 December 1968) and the binding decree of this fixed-term agreement ceased with its term on 31 December 2010 (art. 33; art. 35 of the agreement), so general binding force for 2009-2010 is doubtful; the basis on which it bound employers then stays unknown. Art. 32 and 33 wording verified in the archived HTML of collective-agreements-act-1968.",
+          "resolutionEvidence": [
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-37b83310721b7986d222f4a6"
+          ]
+        }
+      ],
+      "notes": "Historical 2009-2010 PC 124 record: added dated limitation(s); formal review set to null because the digest changed.",
+      "passages": [
+        {
+          "passageId": "p-ec7249aec97e19f7e38d8404",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8140ed3b1b7fad253d73b878",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7064d8d68c5cadf4162bd44f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7f5f1785-9353-429a-91e7-9a598bafd168",
+      "inputSha256": "6f23056065f65625854e3605ef3cc4c10f9dc93b8af7248f3d8b56fb88adb004",
+      "outputSha256": "d34dedd35406a212c41930b275729dde6a620ec6e1f5ed6e54518dda683fe38b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-a f1] Binding force for 2009-2010 not qualified. The record calls the annexed text 'a sectoral collective agreement made generally binding' and says it 'applied from 1 January 2009 to 31 December 2010', but the binding royal decree of 20 September 2012 was published in the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc); under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it cannot take effect more than one year before publication, i.e. before 16 October 2011, and under art. 33 (p-6f9801d9ef90a1d85a94b6e4) it ceases with the fixed term (31 December 2010). The decree therefore gave no erga omnes effect for 2009-2010. The sibling record lk-f32cc4e9 (same source) already states this limit; this record does not. Historical record only, so not material for current obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 32/33 limitation as in lk-f32cc4e9: the 2012 decree could not give general binding force for 2009-2010; whether the agreement bound a given employer in that period (arts. 19 and 26 of the 1968 Act) is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an 'LR5 improvement 2026-12-15' limitation (as in lk-f32cc4e9): the decree published 16 October 2012 cannot reach back before 16 October 2011 (art. 32 of the Act of 5 December 1968) and the binding decree of this fixed-term agreement ceased with its term on 31 December 2010 (art. 33; art. 35 of the agreement), so general binding force for 2009-2010 is doubtful; the basis on which it bound employers then stays unknown. Art. 32 and 33 wording verified in the archived HTML of collective-agreements-act-1968.",
+          "resolutionEvidence": [
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-37b83310721b7986d222f4a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-fullctx-w10p104-b f1] Under arts. 32 and 33 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d, p-6f9801d9ef90a1d85a94b6e4) the royal decree of 20 September 2012, published in the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc), cannot take effect before 16 October 2011, and the binding decree of a fixed-term agreement ceases to have effect when its term expires; this agreement's term ended on 31 December 2010 (art. 35, p-37b83310721b7986d222f4a6). The record nevertheless describes the annexed text as 'a sectoral collective agreement made generally binding' and states without qualification that it applied from 1 January 2009 to 31 December 2010, so general binding force for 2009-2010 is overstated. The sibling record lk-f32cc4e9 already carries this caveat. Historical record only, so not material for a current obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the limitation used in lk-f32cc4e9: the decree published 16 October 2012 could not take effect before 16 October 2011, after the agreement's term had ended, so general binding force for 2009-2010 is doubtful; whether and on what basis the agreement bound employers in 2009-2010 (for example only signatory-organisation members as an ordinary agreement) is unknown; do not rely on the decree for employers not otherwise bound.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an 'LR5 improvement 2026-12-15' limitation (as in lk-f32cc4e9): the decree published 16 October 2012 cannot reach back before 16 October 2011 (art. 32 of the Act of 5 December 1968) and the binding decree of this fixed-term agreement ceased with its term on 31 December 2010 (art. 33; art. 35 of the agreement), so general binding force for 2009-2010 is doubtful; the basis on which it bound employers then stays unknown. Art. 32 and 33 wording verified in the archived HTML of collective-agreements-act-1968.",
+          "resolutionEvidence": [
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-37b83310721b7986d222f4a6"
+          ]
+        }
+      ],
+      "notes": "Historical 2009-2010 PC 124 record: added dated limitation(s); formal review set to null because the digest changed.",
+      "passages": [
+        {
+          "passageId": "p-d35f2fce6f441104bb384bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}
