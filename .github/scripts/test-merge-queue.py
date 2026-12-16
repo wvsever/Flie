@@ -6,6 +6,8 @@ import io
 import json
 import os
 import pathlib
+import shutil
+import subprocess
 import tempfile
 from unittest.mock import patch, Mock
 import unittest
@@ -46,6 +48,47 @@ RUN_49164526632 = [
     job(6, q.CHECK, "failure", ["Require every selected job to succeed"]),
 ]
 EXIT_1 = [{"title": "", "message": "Process completed with exit code 1."}]
+
+
+class WakeRouting(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("jq") and shutil.which("bash"), "wake workflow tools unavailable")
+    def test_exact_head_filter_and_conservative_fallback(self):
+        workflow = (pathlib.Path(q.__file__).resolve().parents[1] /
+                    "workflows/merge-queue-wake.yml").read_text()
+        script = "\n".join(line[10:] for line in workflow.split("        run: |\n", 1)[1].splitlines())
+        stub = """
+gh() {
+  case "$*" in
+    *"pulls?state=open"*)
+      [[ "$TEST_FAIL_MEMBERS" != true ]] || return 1
+      printf '%s\\n' "$TEST_MEMBERS" ;;
+    *"/dispatches"*) echo TEST_DISPATCH ;;
+    *"runs?per_page=100"*) printf '%s\\n' "$TEST_RUNS" ;;
+    *) return 1 ;;
+  esac
+}
+"""
+        env = dict(os.environ, GITHUB_REPOSITORY="test/Flie", EVENT="workflow_run",
+                   CI_BRANCH="research/a", CI_HEAD="a" * 40,
+                   TEST_MEMBERS="research/a\t" + "a" * 40,
+                   TEST_RUNS='{"workflow_runs":[]}', TEST_FAIL_MEMBERS="false")
+        def dispatched(**changes):
+            result = subprocess.run(["bash", "-c", stub + script], env=dict(env, **changes),
+                                    capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return "TEST_DISPATCH" in result.stdout
+        self.assertTrue(dispatched())
+        self.assertFalse(dispatched(CI_HEAD="b" * 40))
+        self.assertFalse(dispatched(CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(TEST_MEMBERS=""))
+        self.assertTrue(dispatched(CI_BRANCH="main"))
+        self.assertTrue(dispatched(CI_HEAD=""))
+        self.assertTrue(dispatched(TEST_MEMBERS="malformed", CI_BRANCH="unrelated"))
+        self.assertTrue(dispatched(TEST_FAIL_MEMBERS="true", CI_BRANCH="unrelated"))
+        self.assertTrue(dispatched(EVENT="pull_request", CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
+        self.assertTrue(dispatched(CI_BRANCH="merge-queue/group/test",
+                                   TEST_MEMBERS="merge-queue/group/test\t" + "a" * 40))
 
 
 class PolicyReload(unittest.TestCase):
@@ -923,6 +966,42 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
         self.assertNotEqual(self.decisions(1)[0][0], "queue:blocked")
+
+    def test_known_red_blocked_pr_does_not_resync_on_main_advance(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"), ci="failure", behind=1)
+        self.fail_with(1, [job(7, "Legal knowledge index", "failure", ["Factory fixtures"])])
+        self.gh.add(2)
+        self.gh.main = "m1"
+        self.gh.up_to_date.add("h2")
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
+        self.assertEqual(self.gh.updates(), [])
+        # Main has advanced. The same known-red source must not start another CI cycle.
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "skip")
+        self.assertEqual(self.gh.updates(), [])
+        # A successful re-run on the same head is sufficient to retry normally.
+        self.gh.runs["h1"][-1].update(conclusion="success")
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=set()), "busy")
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+
+    def test_pending_batch_sync_does_not_reserve_or_duplicate_ordinary_sync(self):
+        pull, publication = self.publication(1)
+        self.gh.main = "m1"
+        rid = q.sync_request_id("batch:" + publication, "h1", "m1")
+        path = f"factory-requests/{rid}.json"
+        self.gh.contents[path] = q.base64.b64encode(json.dumps(
+            q.sync_request(publication, rid, "m1", "2026-12-14T12:00:00Z")).encode()).decode()
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "retry")
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), [])
+        self.gh.add(2)
+        self.gh.up_to_date.add("h2")
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
+
+    def test_reconciliation_phase_timing_includes_wait_separately(self):
+        with patch.object(q, "RECONCILE_PHASES", {}), patch.object(q, "monotonic", side_effect=[10, 13]):
+            self.assertEqual(q.phase_call("poll_wait", lambda: "done"), "done")
+            self.assertEqual(q.RECONCILE_PHASES["poll_wait"], {"calls": 1, "seconds": 3.0, "maxSeconds": 3.0})
 
     def test_conflicting_branch_is_blocked_and_does_not_hold_the_queue(self):
         self.gh.add(1, behind=1, mergeable=False, files=("docs/legal-knowledge/propositions/lk-x.json",))

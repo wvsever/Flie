@@ -61,6 +61,7 @@ class ReuseTests(unittest.TestCase):
         records = [
             "docs/legal-knowledge/propositions/lk-0002198c-1858-4b39-aae4-e1b225b203d6.json",
             "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json",
+            "docs/legal-knowledge/review/temporal-attestations/ta-" + "b" * 64 + ".json",
             "docs/legal-knowledge/review/results/lp-" + "a" * 24 + "-INITIAL_REVIEW-agent-20261216.json",
             "docs/legal-knowledge/review/runs/lr5-2026-12-16.jsonl",
         ]
@@ -91,6 +92,18 @@ class ReuseTests(unittest.TestCase):
                      "docs/legal-knowledge/generated/sources/a.md", "scripts/lib.ts",
                      "scripts/legal-sources.ts"):
             self.assertNotEqual(old, reuse.inventory(base + row(path, B), "archive"))
+
+    def test_temporal_attestation_reuse_preserves_contract_and_unknown_paths(self):
+        path = "docs/legal-knowledge/review/temporal-attestations/ta-" + "a" * 64 + ".json"
+        base = row("scripts/legal-index.py") + row("legal-sources/a.pdf")
+        for suite in ("archive", "legal-fixtures"):
+            original = reuse.inventory(base, suite)
+            self.assertEqual(original, reuse.inventory(base + row(path, B), suite))
+            for invalid in ("docs/legal-knowledge/review/temporal-attestation.schema.json",
+                            "docs/legal-knowledge/review/temporal-attestations/ta-invalid.json"):
+                self.assertNotEqual(original, reuse.inventory(base + row(invalid, B), suite))
+            with self.assertRaises(ValueError):
+                reuse.inventory(base + row(path, mode="120000"), suite)
 
     def test_frontend_sparse_closure_and_mode(self):
         base = row("frontend/src/a.ts") + row("package-lock.json")

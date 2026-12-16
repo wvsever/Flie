@@ -76,6 +76,42 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(scope.classify(paths), "legal")
         self.assertEqual(scope.format_manifest("legal", paths), ("legal", "ALL"))
 
+    def test_reviewed_acquisition_manifests_use_legal_ci_on_all_verified_events(self):
+        # PR #574 was a single reviewed acquisition manifest but ran all six browser shards.
+        path = "docs/legal-acquisition-reviewed-2026-12-16-child-labour.json"
+        existing = "docs/legal-acquisition-reviewed-2026-12-07.json"
+        self.assertEqual(scope.classify_ci([path, existing]), "legal")
+        self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify_ci([path, ".github/workflows/ci.yml"]), "full")
+        for invalid in ("docs/legal-acquisition-reviewed-schema.json",
+                        "docs/legal-acquisition-reviewed-2026-12-16.schema.json",
+                        "docs/legal-acquisition-reviewed-2026-12-16-.json",
+                        "docs/legal-acquisition-2026-12-16-config.json",
+                        "docs/legal-acquisition-retry-2026-12-16-config.json"):
+            self.assertEqual(scope.classify_ci([invalid]), "full")
+        base, head = "a" * 40, "b" * 40
+        raw = b":000000 100644 000 abc A\0" + path.encode() + b"\0"
+        event = {"pull_request": {"base": {"sha": base}, "head": {"sha": head}}}
+        changed = []
+        with patch.object(scope, "git", side_effect=[f"{base} {head}\n".encode(), raw]):
+            self.assertEqual(scope.pr_mode(event, changed), "legal")
+        self.assertEqual(scope.format_manifest("legal", changed), ("legal", json.dumps([path])))
+        with patch.object(scope, "git", side_effect=[head.encode(), b"", raw]):
+            self.assertEqual(scope.push_mode({"before": base, "after": head}), "legal")
+        env = {"GITHUB_REF": "refs/heads/merge-queue/group/test", "GITHUB_SHA": head}
+        with patch.object(scope, "git", side_effect=[head.encode(), base.encode(), base.encode(), raw]):
+            self.assertEqual(scope.dispatch_mode(env), "legal")
+        self.assertEqual(scope.routing_diagnostic("legal", "pull_request", head, "[]")["browserShardsSelected"], 0)
+
+    def test_remote_request_contract_uses_legal_tooling_not_browser_ci(self):
+        for name in ("request", "response"):
+            path = f"docs/legal-knowledge/review/remote/{name}.schema.json"
+            self.assertEqual(scope.classify([path]), "full")
+            self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/remote.py",
+                                               "scripts/test-legal-factory-remote.py"]), "legal-tooling")
+            self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/remote/unknown.schema.json"]), "full")
+
     def test_temporal_attestation_content_routes_legal_only(self):
         path = "docs/legal-knowledge/review/temporal-attestations/ta-" + "a" * 64 + ".json"
         self.assertEqual(scope.classify_ci([path]), "legal")

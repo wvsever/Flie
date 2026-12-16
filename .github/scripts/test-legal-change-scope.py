@@ -42,6 +42,17 @@ class RoutingTest(unittest.TestCase):
             self.assertEqual(r["kinds"], ["sources"], path)
             self.assertTrue(r["reconcile"])
 
+    def test_acquisition_data_reconciles_once_without_software_repeat(self):
+        for path in ("docs/legal-acquisition-2026-12-16.json",
+                     "docs/legal-acquisition-retry-2026-12-16.json",
+                     "docs/legal-acquisition-reviewed-2026-12-16-child-labour.json",
+                     "docs/texts-to-download.md"):
+            self.assertEqual(self.route(("A", path)),
+                             {"kinds": ["sources"], "tests": False, "repeat": False, "reconcile": True})
+        for path in ("docs/legal-acquisition-reviewed-2026-12-16.schema.json",
+                     "docs/legal-acquisition-config.json"):
+            self.assertTrue(self.route(("M", path))["repeat"])
+
     def test_factory_changes_run_everything(self):
         for path in ("scripts/legalfactory/quality.py", "scripts/legal-lr7-d.py", ".github/workflows/legal-quality.yml",
                      "docs/legal-knowledge/review/lr7-c-cohort.json", "docs/legal-knowledge/review/policy/p.json",
