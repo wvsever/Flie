@@ -5,6 +5,7 @@ exact-head CI; the integration tree gets fresh required CI against current main.
 No branch is force-pushed, and no source PR is closed by this script.
 """
 import base64
+from collections import OrderedDict
 import difflib
 import datetime
 import hashlib
@@ -51,7 +52,10 @@ SPEC_PREFIX = "merge-queue/speculation/"
 SPEC_MARKER = "Flie speculative batch v1\n"
 # One successor per active group, at most two additional source-CI starts.
 SPEC_CI_STARTS = 2
+SPEC_ATTEMPTS = 2
 _speculation_attempt = None
+STRUCTURAL_REJECTIONS = {"UNSUPPORTED_PATHS", "UNSUPPORTED_CHANGE", "BASE_PATH_CHANGED", "NAVIGATION_ONLY"}
+STRUCTURAL_CACHE_LIMIT = 256
 
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
@@ -821,6 +825,29 @@ def record_deferrals(q, skipped):
     return True
 
 
+def structural_rejections(q):
+    # Per-worker, negative-only cache. No mutable readiness, CI, review, label,
+    # permission or API failure is cached; final admission always revalidates.
+    if not hasattr(q, "_batch_structural_rejections"):
+        q._batch_structural_rejections = OrderedDict()
+    return q._batch_structural_rejections
+
+
+def structural_key(base, pr):
+    return base, pr["head"]["sha"]
+
+
+def remember_structural(q, base, pr, error):
+    reason = admission_reason(error)
+    if reason in STRUCTURAL_REJECTIONS:
+        cache = structural_rejections(q)
+        key = structural_key(base, pr)
+        cache[key] = reason
+        cache.move_to_end(key)
+        while len(cache) > STRUCTURAL_CACHE_LIMIT:
+            cache.popitem(last=False)
+
+
 def scan(q, listed, owner, base, size, preparing=False, required_first=None):
     """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
@@ -828,8 +855,14 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
     members = []
     committed_skips = []
     profiles = []
-    if len(queued) < 2:
-        return [], []  # no group is possible; avoid admission and CI/review queries
+    rejected = structural_rejections(q)
+    if sum(structural_key(base, p) not in rejected for p in queued) < 2:
+        # No possible group even if every remaining mutable gate turns green.
+        # Do not consume a fairness deferral or repeat prepare/CI API reads.
+        if len(queued) >= 2:
+            batch_diagnostic(q, "structural_shortfall", base=base, candidates=len(queued),
+                             cachedRejected=sum(structural_key(base, p) in rejected for p in queued))
+        return [], []
     ordered = q.in_flight_first(queued)
     if required_first is not None:
         number, head = required_first
@@ -839,11 +872,28 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
         ordered = reserved + [p for p in ordered if p["number"] != number]
     pressure = workload_capacity(q)
     for item in ordered[:LOOKAHEAD]:
-        pr = q.api("GET", f"/pulls/{item['number']}")
+        # Cached rejects can use the listed exact head only to decline batching.
+        # A changed head is re-evaluated, and positive admission always reads
+        # fresh metadata. Fairness still applies to every skipped candidate.
+        reason = rejected.get(structural_key(base, item))
+        pr = item if reason else q.api("GET", f"/pulls/{item['number']}")
         if required_first is not None and not selected and (pr["number"], pr["head"]["sha"]) != required_first:
             return [], []
         try:
-            additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
+            if reason:
+                batch_diagnostic(q, "cached_structural_rejection", pr=pr["number"],
+                                 head=pr["head"]["sha"], base=base, reason=reason)
+                if required_first is not None and not selected:
+                    break
+                if not may_defer(q, pr, skipped):
+                    break
+                skipped.append(pr)
+                continue
+            try:
+                additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
+            except Ineligible as error:
+                remember_structural(q, base, pr, error)
+                raise
             profile = workload_profile(pr, additions, cache.get(("workload-ci", pr["head"]["sha"]), ()))
             hard_limit = file_limit(q)
             if not workload_admits(profiles, profile, pressure, hard_limit):
@@ -1287,7 +1337,7 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
     """A conservative ordered prefix; no speculative deferrals or Factory writes."""
     reserved = {n for n, _ in predecessor["members"]}
     queued = q.in_flight_first(q.candidates([p for p in listed if p["number"] not in reserved]))
-    cache, selected, changes, members = {}, [], [], []
+    cache, selected, changes, members, profiles = {}, [], [], [], []
     for item in queued[:LOOKAHEAD]:
         pr = q.api("GET", f"/pulls/{item['number']}")
         # Factory sync depends on actual main. Do not prepare it on a predicted base,
@@ -1296,8 +1346,11 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
             break
         try:
             additions = member_changes(q, pr, owner, predecessor_head, cache, preparing=True)
-            require(within_file_budget(len(selected), len(changes), len(additions), file_limit(q)),
-                    "speculative group exceeds adaptive file budget")
+            profile = workload_profile(pr, additions)
+            # Same cost model and hard file bound as actual admission, using
+            # conservative pressure rather than spending extra polling calls.
+            require(workload_admits(profiles, profile, 75, file_limit(q)),
+                    "speculative group exceeds adaptive workload budget")
             require(supported_paths([c["path"] for c in changes + additions]),
                     "speculative group contains incompatible paths")
             member_dependency_check(q, members + [additions], cache)
@@ -1306,6 +1359,7 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
             break
         selected.append(pr)
         members.append(additions)
+        profiles.append(profile)
         changes.extend(additions)
         if len(selected) == size:
             break
@@ -1434,10 +1488,18 @@ def maybe_speculate(q, active, listed, owner, size):
     """Best-effort lookahead cannot hold, abandon or overtake the current group."""
     global _speculation_attempt
     head = active["head"]["sha"]
-    if _speculation_attempt == head:
-        return
-    _speculation_attempt = head  # even a transient error cannot create a hot retry loop
     try:
+        reserved = {number for number, _ in parse(active)["members"]}
+        arrivals = tuple((p["number"], p["head"]["sha"]) for p in q.candidates(
+            [p for p in listed if p["number"] not in reserved])[:LOOKAHEAD])
+        if len(arrivals) < 2:
+            return  # do not spend the attempt before a viable burst arrives
+        previous = _speculation_attempt
+        attempts = 0 if previous is None or previous[0] != head else previous[2]
+        if attempts >= SPEC_ATTEMPTS or (attempts and previous[1] == arrivals):
+            return
+        _speculation_attempt = (head, arrivals, attempts + 1)
+        # Durable speculative ref checks still prevent relaunching source CI.
         prepare_speculation(q, active, listed, owner, size)
     except Exception as error:  # noqa: BLE001 - optional work must not block protected merging
         q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
