@@ -1,0 +1,416 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6779160eade275d0f3601914",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-6779-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "703e10f3f813b95a923327e453b39ad9f1ab18c0",
+  "startedAt": "2026-12-16T16:27:22Z",
+  "completedAt": "2026-12-16T16:29:16Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000130",
+    "lk-7016b71a-2f4a-42a2-af92-000000000131",
+    "lk-7016b71a-2f4a-42a2-af92-000000000132",
+    "lk-7016b71a-2f4a-42a2-af92-000000000133",
+    "lk-7016b71a-2f4a-42a2-af92-000000000134",
+    "lk-7016b71a-2f4a-42a2-af92-000000000135",
+    "lk-7016b71a-2f4a-42a2-af92-000000000136",
+    "lk-7016b71a-2f4a-42a2-af92-000000000137",
+    "lk-7016b71a-2f4a-42a2-af92-000000000138",
+    "lk-7016b71a-2f4a-42a2-af92-000000000139"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000130",
+      "inputSha256": "9cb312b9d0e21aa234549a62a7493afea286bfdc480209df548219226ba85b72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Rubric 17.3.7 sits under parent 17.3 of the same Annex I table (version 1540307, passage p-0d986d75fe995ccf0ddf52a2): 'Niet onder 17.2 en 17.4 vallende inrichtingen op opslagplaatsen voor gevaarlijke producten', with 'gevaarlijke producten' being the substances in annex 7 to VLAREM I (as in force on 31 May 2015, note 2). The record states the scope as any storage of liquids with a flash point above 100 C, excluding only rubric 48, so it overstates the row: installations under 17.2 or 17.4 and liquids that are not dangerous products under VLAREM I annex 7 are not covered by 17.3.7.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from the 17.3 parent entry (p-0d986d75fe995ccf0ddf52a2) and state in actor/conditions: storage installations for dangerous products (substances of VLAREM I annex 7 as in force on 31 May 2015) not falling under rubrics 17.2 or 17.4, holding liquids with a flash point above 100 C, excluding rubric 48. Record that VLAREM I annex 7 (31 May 2015) is not archived and remains unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2075cef9c8355601bbc0150",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9cb312b9d0e21aa234549a62a7493afea286bfdc480209df548219226ba85b72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Quote and categories match current Annex I rubric 17 version 1540307 (2014-10-04, no end, no future version; 16 Oct 2026 decree amends art. 62 only). Art. 21 (version 2024-02-12) confirms Annex I covers risk-installations begun before 1 June 2015. Parent 17.3 scope omitted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000131",
+      "inputSha256": "a49611f4ebc23565058cf0d30f6d516f4c62e7564bf290cb3768a3ba88b77941",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a49611f4ebc23565058cf0d30f6d516f4c62e7564bf290cb3768a3ba88b77941",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Quote and O category match Annex I rubric 19 version 1540308 (current, no future version); 1 deg bands are not listed and are not risk-installations under Annex I. Art. 21 guard and exclusions correctly summarised."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000132",
+      "inputSha256": "49beed6e17405d2923865940d18f1d3d5636d6d062cec5cbb5a6a1fdd6406292",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "49beed6e17405d2923865940d18f1d3d5636d6d062cec5cbb5a6a1fdd6406292",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Quote and O category match Annex I rubric 19 version 1540308 (current). Art. 21 guard correct."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000133",
+      "inputSha256": "6579c05beda5a85386eb68196c646a9dfd25aaea6c00ee6847558fb7eb63da4e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6579c05beda5a85386eb68196c646a9dfd25aaea6c00ee6847558fb7eb63da4e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "19.4 1 deg (O) and 2 deg (A) and the 19.8 exclusion match version 1540308 (current). Art. 21 guard correct."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000134",
+      "inputSha256": "d64020966fd58c19e8da3d35c01c18d5d045fc06016a44ba286f1893d390241d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af332bf2c15d3a4bfe324ade",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d64020966fd58c19e8da3d35c01c18d5d045fc06016a44ba286f1893d390241d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "19.4 3 deg (>=50 m3/day, A) and 4 deg (>75 m3/day, B, sapstain-only treatment excluded) match version 1540308; overlap is correctly flagged rather than resolved."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000135",
+      "inputSha256": "1cd2857ada042286908ab52b0e3e4aafcb34633f666b7bb102c097014a58f65b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af332bf2c15d3a4bfe324ade",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-df6411187ab56f696a4bb066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222e74ba630a2f892c30e9cd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1cd2857ada042286908ab52b0e3e4aafcb34633f666b7bb102c097014a58f65b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "23.1 1 deg b)/c) and 2 deg match version 1540319 (current); there is no a) band in Annex I. Art. 21 guard correct."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000136",
+      "inputSha256": "2927863a516553aa89ff51c1de98886661eb519d6ea81f45c8641c2fd0d0cd2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af332bf2c15d3a4bfe324ade",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-df6411187ab56f696a4bb066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222e74ba630a2f892c30e9cd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2927863a516553aa89ff51c1de98886661eb519d6ea81f45c8641c2fd0d0cd2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "23.2 bands, O category and rubric 41 exclusion match version 1540319 (current)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000137",
+      "inputSha256": "8ef3464bad2462af54c1cf3e60a4e758d36329e5d774881f6b44c656e7c5fea9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f26d8c07550e504acd7167d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a3f66502d41785206c6716b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0861125f862c4beb31c8be33",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8ef3464bad2462af54c1cf3e60a4e758d36329e5d774881f6b44c656e7c5fea9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "43.1 3 deg (>5,000 kW, A, excl. stationary engines and gas turbines) matches version 1540335 (current). Possible overlap with 43.3/43.4 is left to the general limitation."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000138",
+      "inputSha256": "6c87f9195cfbcc5161e52fa6401c416a378d2215d39e5806232a176c3a9ccfc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f26d8c07550e504acd7167d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a3f66502d41785206c6716b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0861125f862c4beb31c8be33",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6c87f9195cfbcc5161e52fa6401c416a378d2215d39e5806232a176c3a9ccfc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "43.3 (>=50 MW, A, incl. stationary engines and gas turbines) matches version 1540335 (current)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000139",
+      "inputSha256": "a9154e3d46bf6846f4eddd34aefa7a212820a65d117163de293cf6c468e9e277",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f26d8c07550e504acd7167d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a3f66502d41785206c6716b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0861125f862c4beb31c8be33",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes 1-4; not archived)",
+        "VLAREM I annex 7 (dangerous products) as in force on 31 May 2015 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a9154e3d46bf6846f4eddd34aefa7a212820a65d117163de293cf6c468e9e277",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-law risk-installation classification that applies to any operator or transferor of land in Flanders, including a construction company, where the listed installation began operating before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "43.4 (>20 MW, A, excl. hazardous/household waste incineration) matches version 1540335 (current)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

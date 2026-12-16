@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-214263de770f08e73946883d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-2142-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "703e10f3f813b95a923327e453b39ad9f1ab18c0",
+  "startedAt": "2026-12-16T16:27:23Z",
+  "completedAt": "2026-12-16T16:29:26Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000150",
+    "lk-7016b71a-2f4a-42a2-af92-000000000151",
+    "lk-7016b71a-2f4a-42a2-af92-000000000152",
+    "lk-7016b71a-2f4a-42a2-af92-000000000153",
+    "lk-7016b71a-2f4a-42a2-af92-000000000154",
+    "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "lk-77186fca-910b-4494-8e0f-b7c5d4d79c4e",
+    "lk-7a945a4e-caac-492a-8705-bd404c149137",
+    "lk-7f187cb1-0c3c-45c1-84be-444ed249ec66",
+    "lk-7f3e39cc-e918-4491-a7e2-f38299378b16"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000150",
+      "inputSha256": "827f20ad19a2d0c7ec05a45f53a60e89246adf53da5926f4c855380bd255b839",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The applicability guard tells the user to consult the 'column 8' list for activities begun after 31 May 2015 (VLAREBO art. 21, first paragraph, 2°). Since 3 November 2026 the decree of 1 October 2026 on industrial emissions (art. 40, 6°) renames 'Kolom 8 VLAREBO' as 'Kolom 7 VLAREBO' in the classification list while art. 21 still refers to column 8; the guard should say 'the VLAREBO column (column 8 in art. 21, renumbered column 7 since 3 November 2026)' so a user is not sent to the wrong column.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the VLAREBO column of the classification list and note the column 8 / column 7 renumbering conflict as an open point.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c970f8239eebca5fe51c974",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (notes and exceptions incorporated by Annex I note (4)); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "827f20ad19a2d0c7ec05a45f53a60e89246adf53da5926f4c855380bd255b839",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 4.4 matches Annex I (Codex items 1540435 and consolidated 1356683, identical text): >=100 C and oven volume >0.25 m3, category A. Art. 21 (version 2024-02-12) confirms the pre-1 June 2015 scope and exclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000151",
+      "inputSha256": "daff885e3e2555815b4a7d26d3e1100758f651fb9c1c8101ee5a6a1b9f56533d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The applicability guard tells the user to consult the 'column 8' list for activities begun after 31 May 2015 (VLAREBO art. 21, first paragraph, 2°). Since 3 November 2026 the decree of 1 October 2026 on industrial emissions (art. 40, 6°) renames 'Kolom 8 VLAREBO' as 'Kolom 7 VLAREBO' in the classification list while art. 21 still refers to column 8; the guard should say 'the VLAREBO column (column 8 in art. 21, renumbered column 7 since 3 November 2026)' so a user is not sent to the wrong column.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the VLAREBO column of the classification list and note the column 8 / column 7 renumbering conflict as an open point.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c970f8239eebca5fe51c974",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (notes and exceptions incorporated by Annex I note (4)); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "daff885e3e2555815b4a7d26d3e1100758f651fb9c1c8101ee5a6a1b9f56533d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 4.5 matches: storage of more than 10 t coating products, excluding rubrics 17 and 48, category A."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000152",
+      "inputSha256": "1caf785eaaef2b4db48c5d6930aa433e1567249fc7f388fba65af161d94d05b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The applicability guard tells the user to consult the 'column 8' list for activities begun after 31 May 2015 (VLAREBO art. 21, first paragraph, 2°). Since 3 November 2026 the decree of 1 October 2026 on industrial emissions (art. 40, 6°) renames 'Kolom 8 VLAREBO' as 'Kolom 7 VLAREBO' in the classification list while art. 21 still refers to column 8; the guard should say 'the VLAREBO column (column 8 in art. 21, renumbered column 7 since 3 November 2026)' so a user is not sent to the wrong column.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the VLAREBO column of the classification list and note the column 8 / column 7 renumbering conflict as an open point.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c970f8239eebca5fe51c974",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (notes and exceptions incorporated by Annex I note (4)); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1caf785eaaef2b4db48c5d6930aa433e1567249fc7f388fba65af161d94d05b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 4.6 matches: >150 kg/h or >200 t/year organic solvent consumption, alternatives, category B."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000153",
+      "inputSha256": "f5f47eba10fa5344f841ed0216b3603d746d9b87304f49e2313ab400f40d35a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The applicability guard tells the user to consult the 'column 8' list for activities begun after 31 May 2015 (VLAREBO art. 21, first paragraph, 2°). Since 3 November 2026 the decree of 1 October 2026 on industrial emissions (art. 40, 6°) renames 'Kolom 8 VLAREBO' as 'Kolom 7 VLAREBO' in the classification list while art. 21 still refers to column 8; the guard should say 'the VLAREBO column (column 8 in art. 21, renumbered column 7 since 3 November 2026)' so a user is not sent to the wrong column.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the VLAREBO column of the classification list and note the column 8 / column 7 renumbering conflict as an open point.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (notes and exceptions incorporated by Annex I note (4)); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f5f47eba10fa5344f841ed0216b3603d746d9b87304f49e2313ab400f40d35a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 20.3.4 matches: 4-20 t/day O, >20 t/day A, production capacity >=30,000 t/year A."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000154",
+      "inputSha256": "fdf1a232f7a93e401ab9693a35985a7a449e0200fd60a9f93d1a277be6b5577b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The applicability guard tells the user to consult the 'column 8' list for activities begun after 31 May 2015 (VLAREBO art. 21, first paragraph, 2°). Since 3 November 2026 the decree of 1 October 2026 on industrial emissions (art. 40, 6°) renames 'Kolom 8 VLAREBO' as 'Kolom 7 VLAREBO' in the classification list while art. 21 still refers to column 8; the guard should say 'the VLAREBO column (column 8 in art. 21, renumbered column 7 since 3 November 2026)' so a user is not sent to the wrong column.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the VLAREBO column of the classification list and note the column 8 / column 7 renumbering conflict as an open point.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c879e7379c29d925ec6f5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (notes and exceptions incorporated by Annex I note (4)); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "fdf1a232f7a93e401ab9693a35985a7a449e0200fd60a9f93d1a277be6b5577b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 20.3.5 matches: power bands 2 and 3 (>200 kW industrial area, >100 kW otherwise), or >75 t/day, or kiln >4 m3 and density >300 kg/m3, category A."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "165eee0f5fd42c8c19425f54b4363ebfede5c203f1d4bc3b7356abba22fec085",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The applicability guard tells the user to consult the 'column 8' list for activities begun after 31 May 2015 (VLAREBO art. 21, first paragraph, 2°). Since 3 November 2026 the decree of 1 October 2026 on industrial emissions (art. 40, 6°) renames 'Kolom 8 VLAREBO' as 'Kolom 7 VLAREBO' in the classification list while art. 21 still refers to column 8; the guard should say 'the VLAREBO column (column 8 in art. 21, renumbered column 7 since 3 November 2026)' so a user is not sent to the wrong column.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the VLAREBO column of the classification list and note the column 8 / column 7 renumbering conflict as an open point.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c879e7379c29d925ec6f5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (notes and exceptions incorporated by Annex I note (4)); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "165eee0f5fd42c8c19425f54b4363ebfede5c203f1d4bc3b7356abba22fec085",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 20.3.8 matches: combustion units >20 MW, category A."
+    },
+    {
+      "propositionId": "lk-77186fca-910b-4494-8e0f-b7c5d4d79c4e",
+      "inputSha256": "711a8432b6d6afca280cc8d29aa18edbae5507a9b25b022d5a74466b77420ed0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-682a9e55e9049414fa092eea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c5868c4e981ff95882954dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4e08f15c54d44f912507579",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "711a8432b6d6afca280cc8d29aa18edbae5507a9b25b022d5a74466b77420ed0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Annex IV note (5) (version 1356702, only version, no end) says the standards for trichlorobenzene and tetrachlorobenzene apply to the sum of the isomers. Correct and atomic."
+    },
+    {
+      "propositionId": "lk-7a945a4e-caac-492a-8705-bd404c149137",
+      "inputSha256": "292bf3b8ecbbf84ae18546ab14e95e706fab0b68f39b751d34fd8d20231d5c0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-99bfa51589617adb04793bab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb92c516f96038dc542bba95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f35e07cd7ab84c0668ecf47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Materials decree of 23 December 2011 (Materialendecreet) provisions on removal of waste; not read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "292bf3b8ecbbf84ae18546ab14e95e706fab0b68f39b751d34fd8d20231d5c0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 168 para. 4 (version 1356539, only version) read with paras. 1-3: sediment that cannot be recovered for structural soil use or a shape-retaining product may be removed under the materials decree of 23 December 2011; recovery potential of suitable sediment is judged by BATNEEC. Correct."
+    },
+    {
+      "propositionId": "lk-7f187cb1-0c3c-45c1-84be-444ed249ec66",
+      "inputSha256": "a63ce6a5dcf48f3502b75578cf7eaf7d91428fee14e52baad48765fa9c4448e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record does not name the VLAREBO art. 21, second paragraph exclusions (closure before 11 February 1946, temporary installations, mobile installations, functional paving with waste, remediation installations) or Annex I note (4), which applies the VLAREM I notes and exceptions as in force on 31 May 2015; the sibling Annex I records name them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation naming the art. 21 second-paragraph exclusions and Annex I notes (1)-(4) (rubric reference to VLAREM I as in force on 31 May 2015).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bebb0078352e4f28b8f4d039",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee374e41aeb1d57d6b01e3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (notes and exceptions incorporated by Annex I note (4)); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a63ce6a5dcf48f3502b75578cf7eaf7d91428fee14e52baad48765fa9c4448e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 5.5 'Fabricage van pesticiden' B matches consolidated Annex I 1356683 and split item 1540295; the Annex I introduction and the legend for B match."
+    },
+    {
+      "propositionId": "lk-7f3e39cc-e918-4491-a7e2-f38299378b16",
+      "inputSha256": "e9a663f78e3730aded5e59402a00c5cd898fdad7c1b53e500c3aba17890f54db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3dd41999c4ea68c3bfe54d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1612002cee4a8046ecec32ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7256827d9c91e8361726c4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de8c3d018b2c75f37b60e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6ee01ba2629ecd67edd4db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f8bcc6679ec37218cf662c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e9a663f78e3730aded5e59402a00c5cd898fdad7c1b53e500c3aba17890f54db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil obligations (risk-land status, soil-quality standards, soil-material use, periodic investigations) bind a construction company that operates, acquires, transfers or works on such land or soil material in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 62 version 1553778 (from 2026-12-06) matches; the decree of 16 October 2026, art. 22, was published 26 November 2026 and has no own commencement (arts. 68-69 only), so special act art. 84, 2 gives 6 December 2026. Checked the column-renumbering conflict against the decree of 1 October 2026 (VLAREM amendment, art. 40, 6 replaces 'Kolom 8 VLAREBO' with 'Kolom 7 VLAREBO'): it is correctly recorded as unresolved."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}
