@@ -5,6 +5,7 @@ exact-head CI; the integration tree gets fresh required CI against current main.
 No branch is force-pushed, and no source PR is closed by this script.
 """
 import base64
+from collections import OrderedDict
 import difflib
 import datetime
 import hashlib
@@ -13,6 +14,8 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
+import tempfile
 import urllib.error
 import urllib.parse
 from types import SimpleNamespace
@@ -32,6 +35,15 @@ MAX_DEFERRED = 3
 DEFER_MARKER = "<!-- flie-merge-queue:batch-deferral:v1 -->"
 # Only this human-readable acquisition backlog has an explicitly supported line merge.
 SHARED_TEXT = {"docs/texts-to-download.md"}
+# Generated navigation is not human-authored legal evidence. Only these exact
+# files can be replaced by the trusted renderer, never arbitrary Markdown.
+NAV_PATHS = {"docs/legal-knowledge/propositions/README.md"} | {
+    f"docs/legal-knowledge/review/navigation/{level}.md"
+    for level in ("P0", "P1", "P2", "P3", "UNKNOWN")}
+NAV_CODE = ("scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
+            "scripts/legalfactory/priority.py")
+REGISTER = "docs/regulations.md"
+PROP_ID = re.compile(r"lk-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")
 TEXT_MAX_BYTES = 1024 * 1024
 TEXT_MAX_LINES = 4000
 SHA = re.compile(r"[0-9a-f]{40}\Z")
@@ -40,7 +52,10 @@ SPEC_PREFIX = "merge-queue/speculation/"
 SPEC_MARKER = "Flie speculative batch v1\n"
 # One successor per active group, at most two additional source-CI starts.
 SPEC_CI_STARTS = 2
+SPEC_ATTEMPTS = 2
 _speculation_attempt = None
+STRUCTURAL_REJECTIONS = {"UNSUPPORTED_PATHS", "UNSUPPORTED_CHANGE", "BASE_PATH_CHANGED", "NAVIGATION_ONLY"}
+STRUCTURAL_CACHE_LIMIT = 256
 
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
@@ -391,6 +406,9 @@ def admission_reason(error):
              "combined group mixes code with legal records or unsupported paths": "MIXED_GROUP",
              "source PR directory paths overlap": "DIRECTORY_OVERLAP",
              "source PR paths overlap": "PATH_OVERLAP",
+             "cross-member legal proposition dependency": "LEGAL_DEPENDENCY_OVERLAP",
+             "navigation without proposition changes": "NAVIGATION_ONLY",
+             "navigation register change requires ordinary merge": "NAVIGATION_REGISTER_CHANGE",
              "main advanced": "MAIN_ADVANCED",
              "combined CI failed": "COMBINED_CI_FAILED",
              "combined LR7 reconciliation failed": "COMBINED_LR7_FAILED",
@@ -422,6 +440,8 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
                          unsupportedCount=len(unsupported), unsupportedPaths=[p[:240] for p in unsupported[:20]],
                          duplicateCount=len(names) - len(set(names)), mixed=not unsupported and not supported_paths(names))
         raise Ineligible("source contains unsupported code, unknown paths or duplicate paths")
+    has_props = any(_scope.PROPOSITION.fullmatch(p) for p in names)
+    require(not (set(names) & NAV_PATHS) or has_props, "navigation without proposition changes")
     # Reject known-incompatible manifests before mutable CI/review queries.
     # A supported manifest still has to pass every existing gate and exact tree check.
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
@@ -445,7 +465,12 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         before, current, after = [entry(q, root, path, cache) for root in roots]
         if before != current:
             batch_diagnostic(q, "base_path_changed", pr=number, head=head, base=base, path=path[:240])
-        require(before == current, "main has independently changed this path")
+        # The trusted renderer re-derives navigation from the exact combined
+        # propositions; only this explicit derived-file exception may diverge.
+        require(before == current or (has_props and path in NAV_PATHS),
+                "main has independently changed this path")
+        if path in NAV_PATHS and current is not None:
+            require(current[:2] == ("100644", "blob"), "navigation is not a regular file")
         require(after is not None and after[:2] == ("100644", "blob") and after[2] == file["sha"],
                 "source is not the expected regular file")
         require((file["status"] == "added" and before is None)
@@ -512,8 +537,190 @@ def merge_text(base, versions):
     return result
 
 
-def coalesce_changes(q, base, changes, cache):
-    """Retain exact source blobs except for explicitly permitted deterministic shared-text edits."""
+def git_blob_id(raw):
+    return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+
+
+def exact_blobs(q, shas, cache):
+    missing = {sha for sha in shas if ("exact-blob", sha) not in cache}
+    if missing:
+        store = local_store(q)
+        if store is not None:
+            rows = git_call(store.read_blobs, missing)
+        else:
+            rows = {sha: blob_text(q, sha, cache).encode() for sha in missing}
+        require(set(rows) == missing, "incomplete exact blob read")
+        for sha, raw in rows.items():
+            require(git_blob_id(raw) == sha, "exact blob identity mismatch")
+            cache[("exact-blob", sha)] = raw
+    return {sha: cache[("exact-blob", sha)] for sha in shas}
+
+
+def record_refs(value):
+    """Conservatively find explicit proposition IDs, including digest-map keys."""
+    refs, todo = set(), [value]
+    while todo:
+        item = todo.pop()
+        if isinstance(item, dict):
+            todo.extend(item.keys())
+            todo.extend(item.values())
+        elif isinstance(item, list):
+            todo.extend(item)
+        elif isinstance(item, str) and PROP_ID.fullmatch(item):
+            refs.add(item)
+    return refs
+
+
+def decode_record(raw):
+    try:
+        value = json.loads(raw)
+        require(isinstance(value, dict), "legal record is not an object")
+        return value
+    except (ValueError, UnicodeError, RecursionError) as error:
+        raise Ineligible("invalid legal record in batch") from error
+
+
+def member_dependency_check(q, members, cache):
+    """Do not combine a proposition writer with another member that names it.
+
+    This is a conservative structural dependency fence, not a legal semantic
+    verdict. Independent assessments of unchanged records can still batch.
+    """
+    if len(members) < 2:
+        return
+    writes = [{Path(c["path"]).stem for c in member if _scope.PROPOSITION.fullmatch(c["path"])}
+              for member in members]
+    if not any(writes):
+        return
+    relevant = [[c for c in member if _scope.PROPOSITION.fullmatch(c["path"])
+                 or _scope.LEGAL_RECORD.fullmatch(c["path"])] for member in members]
+    blobs = exact_blobs(q, {c["sha"] for member in relevant for c in member}, cache)
+    for i, member in enumerate(relevant):
+        other = set().union(*(ids for j, ids in enumerate(writes) if j != i))
+        if not other:
+            continue
+        refs = set()
+        for change in member:
+            key = ("legal-refs", change["sha"])
+            if key not in cache:
+                raw = blobs[change["sha"]]
+                if change["path"].endswith(".jsonl"):
+                    cache[key] = set().union(*(record_refs(decode_record(line))
+                                               for line in raw.splitlines() if line.strip()))
+                else:
+                    cache[key] = record_refs(decode_record(raw))
+            refs.update(cache[key])
+        require(not refs & other, "cross-member legal proposition dependency")
+
+
+def trusted_navigation(q, root, cache):
+    """Verify the renderer and its only import against the exact base tree."""
+    checkout = Path(__file__).resolve().parents[2]
+    for path in NAV_CODE:
+        actual = (checkout / path).read_bytes()
+        require(entry(q, root, path, cache) == ("100644", "blob", git_blob_id(actual)),
+                "trusted navigation code differs from integration base")
+    scripts = checkout / "scripts"
+    sys.path.insert(0, str(scripts))
+    try:
+        from legalfactory import navindex, priority
+        require(Path(navindex.__file__).resolve() == scripts / "legalfactory/navindex.py"
+                and Path(priority.__file__).resolve() == scripts / "legalfactory/priority.py",
+                "unexpected navigation module origin")
+        return navindex
+    finally:
+        sys.path.pop(0)
+
+
+def base_navigation_inputs(q, base, cache):
+    key = ("navigation-base", base)
+    if key not in cache:
+        root = tree_of(q, base, cache)
+        renderer = trusted_navigation(q, root, cache)
+        directory = entry(q, root, "docs/legal-knowledge/propositions", cache)
+        require(directory is not None and directory[:2] == ("040000", "tree"),
+                "missing proposition directory")
+        store = local_store(q)
+        require(store is not None, "navigation requires exact local Git")
+        rows = git_call(store.entries, directory[2])
+        paths = {}
+        for name, row in rows.items():
+            if name.startswith("lk-") and name.endswith(".json"):
+                path = "docs/legal-knowledge/propositions/" + name
+                require(_scope.PROPOSITION.fullmatch(path) and row["mode"] == "100644"
+                        and row["type"] == "blob", "invalid proposition tree entry")
+                paths[path] = row["sha"]
+        require(0 < len(paths) <= 50000, "proposition inventory outside bound")
+        register = entry(q, root, REGISTER, cache)
+        require(register is not None and register[:2] == ("100644", "blob"), "missing register")
+        paths[REGISTER] = register[2]
+        # The trusted checkout already has almost all base blobs. Read bytes
+        # only if they match the exact object ID; fetch all missing blobs once.
+        checkout = Path(__file__).resolve().parents[2]
+        for path, sha in paths.items():
+            if ("exact-blob", sha) in cache:
+                continue
+            local = checkout / path
+            if local.is_file() and not local.is_symlink() and local.stat().st_size <= 4 * 1024 * 1024:
+                raw = local.read_bytes()
+                if git_blob_id(raw) == sha:
+                    cache[("exact-blob", sha)] = raw
+        blobs = exact_blobs(q, set(paths.values()), cache)
+        props = {}
+        for path, sha in paths.items():
+            if path == REGISTER:
+                continue
+            value = decode_record(blobs[sha])
+            pid = Path(path).stem
+            require(value.get("id") == pid, "proposition path/id mismatch")
+            props[pid] = value
+        cache[key] = renderer, props, blobs[register[2]]
+    return cache[key]
+
+
+def regenerate_navigation(q, base, changes, cache):
+    require(not any(c["path"] == REGISTER for c in changes),
+            "navigation register change requires ordinary merge")
+    renderer, original, register = base_navigation_inputs(q, base, cache)
+    props = dict(original)
+    edits = [c for c in changes if _scope.PROPOSITION.fullmatch(c["path"])]
+    blobs = exact_blobs(q, {c["sha"] for c in edits}, cache)
+    for change in edits:
+        value = decode_record(blobs[change["sha"]])
+        pid = Path(change["path"]).stem
+        require(value.get("id") == pid, "proposition path/id mismatch")
+        props[pid] = value
+    try:
+        with tempfile.TemporaryDirectory(prefix="flie-queue-nav-") as directory:
+            location = Path(directory) / REGISTER
+            location.parent.mkdir(parents=True)
+            location.write_bytes(register)
+            output = renderer.build(directory, props)
+    except (ValueError, TypeError, KeyError, OSError, AttributeError) as error:
+        raise Ineligible("navigation regeneration failed") from error
+    require(set(output) <= NAV_PATHS and "docs/legal-knowledge/propositions/README.md" in output,
+            "unexpected generated navigation paths")
+    root = tree_of(q, base, cache)
+    result = []
+    for path in sorted(NAV_PATHS):
+        before = entry(q, root, path, cache)
+        require(before is None or before[:2] == ("100644", "blob"), "navigation is not a regular file")
+        if path not in output:
+            require(before is None, "navigation layout transition requires ordinary merge")
+            continue
+        raw = output[path]
+        require(len(raw) <= 4 * 1024 * 1024, "generated navigation exceeds bound")
+        if before is None or git_blob_id(raw) != before[2]:
+            result.append({"path": path, "mode": "100644", "type": "blob", "content": raw.decode()})
+    return result
+
+
+def coalesce_changes(q, base, changes, cache, preview=False):
+    """Retain exact source blobs except explicitly derived navigation and shared text."""
+    regenerate = any(_scope.PROPOSITION.fullmatch(c["path"]) for c in changes)
+    if regenerate:
+        require(not any(c["path"] == REGISTER for c in changes),
+                "navigation register change requires ordinary merge")
     by_path = {}
     for change in changes:
         path = change["path"]
@@ -525,6 +732,8 @@ def coalesce_changes(q, base, changes, cache):
                 "source PR directory paths overlap")
     result = []
     for path, group in by_path.items():
+        if regenerate and path in NAV_PATHS:
+            continue  # never line-merge generated indexes
         if len(group) == 1:
             result.append(group[0])
             continue
@@ -537,19 +746,23 @@ def coalesce_changes(q, base, changes, cache):
         content = merge_text(blob_text(q, ancestor[2], cache),
                              [blob_text(q, change["sha"], cache) for change in group])
         result.append({"path": path, "mode": "100644", "type": "blob", "content": content})
+    if regenerate and not preview:
+        result.extend(regenerate_navigation(q, base, result, cache))
     return result
 
 
 def combined_changes(q, data, owner):
-    cache, changes = {}, []
+    cache, changes, members = {}, [], []
     for number, head in data["members"]:
         pr = q.api("GET", f"/pulls/{number}")
         require(pr["head"]["sha"] == head, "source head changed")
         additions = member_changes(q, pr, owner, data["base"], cache)
+        members.append(additions)
         changes.extend(additions)
         require(len(changes) <= file_limit(q), "group exceeds file bound")
     require(supported_paths([c["path"] for c in changes]),
             "combined group mixes code with legal records or unsupported paths")
+    member_dependency_check(q, members, cache)
     return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
 
@@ -612,17 +825,75 @@ def record_deferrals(q, skipped):
     return True
 
 
-def scan(q, listed, owner, base, size, preparing=False):
+def structural_rejections(q):
+    # Per-worker, negative-only cache. No mutable readiness, CI, review, label,
+    # permission or API failure is cached; final admission always revalidates.
+    if not hasattr(q, "_batch_structural_rejections"):
+        q._batch_structural_rejections = OrderedDict()
+    return q._batch_structural_rejections
+
+
+def structural_key(base, pr):
+    return base, pr["head"]["sha"]
+
+
+def remember_structural(q, base, pr, error):
+    reason = admission_reason(error)
+    if reason in STRUCTURAL_REJECTIONS:
+        cache = structural_rejections(q)
+        key = structural_key(base, pr)
+        cache[key] = reason
+        cache.move_to_end(key)
+        while len(cache) > STRUCTURAL_CACHE_LIMIT:
+            cache.popitem(last=False)
+
+
+def scan(q, listed, owner, base, size, preparing=False, required_first=None):
     """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
     cache, selected, changes, skipped = {}, [], [], []
+    members = []
     committed_skips = []
     profiles = []
-    pressure = workload_capacity(q) if len(queued) >= 2 else 75
-    for item in q.in_flight_first(queued)[:LOOKAHEAD]:
-        pr = q.api("GET", f"/pulls/{item['number']}")
+    rejected = structural_rejections(q)
+    if sum(structural_key(base, p) not in rejected for p in queued) < 2:
+        # No possible group even if every remaining mutable gate turns green.
+        # Do not consume a fairness deferral or repeat prepare/CI API reads.
+        if len(queued) >= 2:
+            batch_diagnostic(q, "structural_shortfall", base=base, candidates=len(queued),
+                             cachedRejected=sum(structural_key(base, p) in rejected for p in queued))
+        return [], []
+    ordered = q.in_flight_first(queued)
+    if required_first is not None:
+        number, head = required_first
+        reserved = [p for p in ordered if p["number"] == number and p["head"]["sha"] == head]
+        if len(reserved) != 1:
+            return [], []
+        ordered = reserved + [p for p in ordered if p["number"] != number]
+    pressure = workload_capacity(q)
+    for item in ordered[:LOOKAHEAD]:
+        # Cached rejects can use the listed exact head only to decline batching.
+        # A changed head is re-evaluated, and positive admission always reads
+        # fresh metadata. Fairness still applies to every skipped candidate.
+        reason = rejected.get(structural_key(base, item))
+        pr = item if reason else q.api("GET", f"/pulls/{item['number']}")
+        if required_first is not None and not selected and (pr["number"], pr["head"]["sha"]) != required_first:
+            return [], []
         try:
-            additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
+            if reason:
+                batch_diagnostic(q, "cached_structural_rejection", pr=pr["number"],
+                                 head=pr["head"]["sha"], base=base, reason=reason)
+                if required_first is not None and not selected:
+                    break
+                if not may_defer(q, pr, skipped):
+                    break
+                skipped.append(pr)
+                continue
+            try:
+                additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
+            except Ineligible as error:
+                remember_structural(q, base, pr, error)
+                raise
             profile = workload_profile(pr, additions, cache.get(("workload-ci", pr["head"]["sha"]), ()))
             hard_limit = file_limit(q)
             if not workload_admits(profiles, profile, pressure, hard_limit):
@@ -637,12 +908,15 @@ def scan(q, listed, owner, base, size, preparing=False):
                 raise Ineligible("group exceeds adaptive workload budget or reduces predicted throughput")
             require(supported_paths([c["path"] for c in changes + additions]),
                     "combined group mixes code with legal records or unsupported paths")
-            coalesce_changes(q, base, changes + additions, cache)
+            member_dependency_check(q, members + [additions], cache)
+            coalesce_changes(q, base, changes + additions, cache, preview=True)
         except (Ineligible, urllib.error.HTTPError) as error:
             q.notice(f"#{pr['number']}: not batching ({error})")
             batch_diagnostic(q, "rejected", pr=pr["number"], head=pr["head"]["sha"], base=base,
                              preparing=preparing, reason=admission_reason(error),
                              selected=[p["number"] for p in selected])
+            if required_first is not None and not selected:
+                break  # never overtake the reserved exact head
             if not may_defer(q, pr, skipped):
                 q.notice(f"#{pr['number']}: batch fairness fence; ordinary queue gets its turn")
                 break
@@ -650,6 +924,7 @@ def scan(q, listed, owner, base, size, preparing=False):
             continue
         selected.append(pr)
         profiles.append(profile)
+        members.append(additions)
         changes.extend(additions)
         committed_skips = list(skipped)
         if len(selected) == size:
@@ -665,8 +940,8 @@ def scan(q, listed, owner, base, size, preparing=False):
     return selected, committed_skips
 
 
-def choose(q, listed, owner, base, size, deferred=None):
-    selected, skipped = scan(q, listed, owner, base, size)
+def choose(q, listed, owner, base, size, deferred=None, required_first=None):
+    selected, skipped = scan(q, listed, owner, base, size, required_first=required_first)
     if len(selected) < 2:
         return None
     if deferred is not None:
@@ -1062,7 +1337,7 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
     """A conservative ordered prefix; no speculative deferrals or Factory writes."""
     reserved = {n for n, _ in predecessor["members"]}
     queued = q.in_flight_first(q.candidates([p for p in listed if p["number"] not in reserved]))
-    cache, selected, changes = {}, [], []
+    cache, selected, changes, members, profiles = {}, [], [], [], []
     for item in queued[:LOOKAHEAD]:
         pr = q.api("GET", f"/pulls/{item['number']}")
         # Factory sync depends on actual main. Do not prepare it on a predicted base,
@@ -1071,14 +1346,20 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
             break
         try:
             additions = member_changes(q, pr, owner, predecessor_head, cache, preparing=True)
-            require(within_file_budget(len(selected), len(changes), len(additions), file_limit(q)),
-                    "speculative group exceeds adaptive file budget")
+            profile = workload_profile(pr, additions)
+            # Same cost model and hard file bound as actual admission, using
+            # conservative pressure rather than spending extra polling calls.
+            require(workload_admits(profiles, profile, 75, file_limit(q)),
+                    "speculative group exceeds adaptive workload budget")
             require(supported_paths([c["path"] for c in changes + additions]),
                     "speculative group contains incompatible paths")
-            coalesce_changes(q, predecessor_head, changes + additions, cache)
+            member_dependency_check(q, members + [additions], cache)
+            coalesce_changes(q, predecessor_head, changes + additions, cache, preview=True)
         except (Ineligible, urllib.error.HTTPError):
             break
         selected.append(pr)
+        members.append(additions)
+        profiles.append(profile)
         changes.extend(additions)
         if len(selected) == size:
             break
@@ -1207,16 +1488,29 @@ def maybe_speculate(q, active, listed, owner, size):
     """Best-effort lookahead cannot hold, abandon or overtake the current group."""
     global _speculation_attempt
     head = active["head"]["sha"]
-    if _speculation_attempt == head:
-        return
-    _speculation_attempt = head  # even a transient error cannot create a hot retry loop
     try:
+        reserved = {number for number, _ in parse(active)["members"]}
+        arrivals = tuple((p["number"], p["head"]["sha"]) for p in q.candidates(
+            [p for p in listed if p["number"] not in reserved])[:LOOKAHEAD])
+        if len(arrivals) < 2:
+            return  # do not spend the attempt before a viable burst arrives
+        previous = _speculation_attempt
+        attempts = 0 if previous is None or previous[0] != head else previous[2]
+        if attempts >= SPEC_ATTEMPTS or (attempts and previous[1] == arrivals):
+            return
+        _speculation_attempt = (head, arrivals, attempts + 1)
+        # Durable speculative ref checks still prevent relaunching source CI.
         prepare_speculation(q, active, listed, owner, size)
     except Exception as error:  # noqa: BLE001 - optional work must not block protected merging
         q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
 
 
-def step(q, owner, owner_token, size):
+def step(q, owner, owner_token, size, reserved=None):
+    """Reconcile normally, or admit a green group led by a reserved single-PR head.
+
+    A reserved attempt is opportunistic: no preparation, source CI dispatch or
+    Factory sync, and no group that can overtake the reserved head.
+    """
     if size < 2 or not owner_token:
         return "fallback"
     listed = list(q.pages("/pulls?state=open&base=main"))
@@ -1253,11 +1547,19 @@ def step(q, owner, owner_token, size):
                         and fresh["head"]["sha"] == pr["head"]["sha"], "group changed during recovery")
                 return close(q, fresh, f"infrastructure: bounded recovery exhausted ({reason})")
             raise
+    # Still reconcile active groups above, even with no source candidates.
+    if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
+        return "fallback"
     base = q.main_sha()
+    if reserved is not None and reserved[2] != base:
+        return "fallback"
     deferred = []
-    data = choose(q, listed, owner, base, size, deferred)
+    data = choose(q, listed, owner, base, size, deferred,
+                  required_first=reserved[:2] if reserved is not None else None)
     try:
         if data is None:
+            if reserved is not None:
+                return "fallback"  # do not delay the ready reserved PR for other CI
             try:
                 preparation = prepare(q, listed, owner, base, size)
             except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):

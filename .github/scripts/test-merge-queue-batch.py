@@ -63,6 +63,48 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.record_deferrals(q, deferred))
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
 
+    @patch.object(batch, "member_changes")
+    def test_reserved_head_is_first_and_cannot_be_overtaken(self, changes):
+        prs = [source(2, B), source(1, A)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock())
+        q.api = lambda method, path: next(p for p in prs if p["number"] == int(path.split("/")[-1]))
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": f"docs/{pr['number']}.md"}]
+        data = batch.choose(q, prs, "owner", BASE, 4, required_first=(1, A))
+        self.assertEqual(data["members"], [[1, A], [2, B]])
+        changes.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4, required_first=(1, OLD)))
+        changes.assert_not_called()
+        changes.side_effect = batch.Ineligible("source CI is not green")
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4, required_first=(1, A)))
+        self.assertEqual(changes.call_count, 1)
+        self.assertEqual(changes.call_args.args[1]["number"], 1)
+
+    def test_single_candidate_does_not_run_batch_admission_or_preparation(self):
+        for prs in ([], [source()]):
+            q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                                labels=lambda p: set(), api=Mock(), main_sha=Mock())
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "choose") as choose, patch.object(batch, "prepare") as prepare:
+                self.assertEqual(batch.step(q, "owner", "token", 4), "fallback")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            q.main_sha.assert_not_called()
+            q.api.assert_not_called()
+
+    def test_reserved_attempt_never_prepares_or_uses_a_different_base(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=lambda: BASE, notice=Mock())
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare") as prepare:
+            self.assertEqual(batch.step(q, "owner", "token", 4, reserved=(1, A, OLD)), "fallback")
+            choose.assert_not_called()
+            self.assertEqual(batch.step(q, "owner", "token", 4, reserved=(1, A, BASE)), "fallback")
+            self.assertEqual(choose.call_args.kwargs["required_first"], (1, A))
+            prepare.assert_not_called()
+
     def test_code_admission_is_narrow_and_cannot_change_ci_policy(self):
         self.assertTrue(batch.supported_paths(["frontend/src/app/a.ts", "docs/a.md"]))
         self.assertTrue(batch.supported_paths(["backend/src/a.ts"]))
@@ -129,6 +171,76 @@ class BatchTests(unittest.TestCase):
                 {"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "content": "A\nb\nC\n"}])
         with self.assertRaises(batch.Ineligible):
             batch.coalesce_changes(q, BASE, [dict(c, path="docs/legal-sources.md") for c in changes], {})
+
+    @patch.object(batch, "member_changes")
+    def test_structural_rejections_are_cached_only_for_exact_head_and_base(self, changes):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = Mock(side_effect=lambda method, path: next(p for p in prs
+                     if p["number"] == int(path.split("/")[-1])))
+        def member(q, pr, owner, base, cache, **kw):
+            if pr["number"] == 1:
+                raise batch.Ineligible("source contains unsupported code, unknown paths or duplicate paths")
+            return [{"path": "docs/ok.md"}]
+        changes.side_effect = member
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.reset_mock()
+        q.api.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.assert_not_called()
+        q.api.assert_not_called()
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
+        self.assertGreater(changes.call_count, 0)
+        prs[0]["head"]["sha"] = "e" * 40
+        changes.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        self.assertGreater(changes.call_count, 0)
+        batch.remember_structural(q, BASE, prs[1], batch.Ineligible("source CI is not green"))
+        self.assertNotIn((BASE, B), batch.structural_rejections(q))
+
+    def test_cross_member_proposition_references_fail_closed(self):
+        first = "lk-11111111-1111-4111-8111-111111111111"
+        second = "lk-22222222-2222-4222-8222-222222222222"
+        a = {"path": "docs/legal-knowledge/propositions/" + first + ".json", "sha": A}
+        b = {"path": "docs/legal-knowledge/review/results/second.json", "sha": B}
+        with patch.object(batch, "exact_blobs", return_value={
+                A: json.dumps({"id": first}).encode(),
+                B: json.dumps({"propositionId": second, "dependencyDigests": {first: "digest"}}).encode()}):
+            with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                batch.member_dependency_check(SimpleNamespace(), [[a], [b]], {})
+            # A correction and its own review stay in the same source member.
+            batch.member_dependency_check(SimpleNamespace(), [[a, b], [{"path": "docs/notes.md"}]], {})
+        with patch.object(batch, "exact_blobs", return_value={
+                A: json.dumps({"id": first}).encode(),
+                B: json.dumps({"propositionId": second}).encode()}):
+            batch.member_dependency_check(SimpleNamespace(), [[a], [b]], {})
+
+    def test_navigation_regenerated_from_exact_combined_propositions(self):
+        first = "lk-11111111-1111-4111-8111-111111111111"
+        second = "lk-22222222-2222-4222-8222-222222222222"
+        paths = ["docs/legal-knowledge/propositions/" + pid + ".json" for pid in (first, second)]
+        nav = "docs/legal-knowledge/propositions/README.md"
+        changes = [{"path": path, "mode": "100644", "type": "blob", "sha": sha}
+                   for path, sha in zip(paths + [nav, nav], (A, B, A, B))]
+        renderer = SimpleNamespace(build=Mock(return_value={nav: b"combined navigation\n"}))
+        original = {"lk-33333333-3333-4333-8333-333333333333": {"title": "Original"}}
+        with patch.object(batch, "base_navigation_inputs", return_value=(renderer, original, b"register")), \
+                patch.object(batch, "exact_blobs", return_value={
+                    A: json.dumps({"id": first, "title": "First"}).encode(),
+                    B: json.dumps({"id": second, "title": "Second"}).encode()}), \
+                patch.object(batch, "tree_of", return_value=BASE), \
+                patch.object(batch, "entry", return_value=None):
+            preview = batch.coalesce_changes(SimpleNamespace(), BASE, changes, {}, preview=True)
+            self.assertEqual(preview, changes[:2])
+            renderer.build.assert_not_called()
+            combined = batch.coalesce_changes(SimpleNamespace(), BASE, changes, {})
+            self.assertEqual(combined[:2], changes[:2])
+            self.assertEqual(combined[2]["content"], "combined navigation\n")
+            self.assertEqual(set(renderer.build.call_args.args[1]), set(original) | {first, second})
+            self.assertEqual(len(original), 1)
+        with self.assertRaisesRegex(batch.Ineligible, "navigation register change"):
+            batch.coalesce_changes(SimpleNamespace(), BASE, changes + [{"path": batch.REGISTER}], {})
 
     def test_diagnostics_distinguish_admission_reasons(self):
         self.assertEqual(batch.admission_reason(batch.Ineligible("source CI is not green")), "SOURCE_CI_NOT_GREEN")
@@ -493,7 +605,8 @@ class BatchTests(unittest.TestCase):
 
     def test_green_preparation_reenters_exact_final_admission(self):
         prs = [source(1, A), source(2, B)]
-        q = SimpleNamespace(pages=Mock(return_value=prs), main_sha=lambda: BASE, notice=Mock())
+        q = SimpleNamespace(pages=Mock(return_value=prs), main_sha=lambda: BASE, notice=Mock(),
+                            candidates=lambda p: p, labels=lambda p: set())
         data = batch.manifest(BASE, [[1, A], [2, B]])
         with patch.object(batch, "group_pr", return_value=False), \
                 patch.object(batch, "choose", side_effect=[None, data]) as choose, \
@@ -576,6 +689,56 @@ class LocalGitTests(unittest.TestCase):
             self.store.diff(self.base, head)
         # Compare cold and warm local latency; the real API benchmark is separate.
         print(f"Git fixture benchmark files=1200 cold_ms={cold_ms:.2f} warm_ms={warm_ms:.2f}")
+
+    def test_navigation_real_git_tree_and_trusted_renderer(self):
+        for path in batch.NAV_CODE:
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((Path(batch.__file__).resolve().parents[2] / path).read_bytes())
+        register = self.repo / batch.REGISTER
+        register.parent.mkdir(parents=True, exist_ok=True)
+        register.write_text("")
+        ids = ["lk-11111111-1111-4111-8111-111111111111",
+               "lk-22222222-2222-4222-8222-222222222222"]
+        props = {pid: {"id": pid, "title": f"Original {i}"} for i, pid in enumerate(ids)}
+        paths = {pid: self.repo / f"docs/legal-knowledge/propositions/{pid}.json" for pid in ids}
+        for pid, path in paths.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(props[pid]))
+        inputs = self.commit("trusted renderer and corpus")
+        q = SimpleNamespace(notice=Mock())
+        with patch.object(batch, "local_store", return_value=self.store):
+            renderer = batch.trusted_navigation(q, self.store.tree(inputs), {})
+            renderer.write(self.repo, renderer.build(self.repo, props))
+            base = self.commit("base navigation")
+            members = []
+            for i, pid in enumerate(ids):
+                self.git("checkout", "--detach", base)
+                modified = dict(props, **{pid: dict(props[pid], title=f"Updated {i}")})
+                paths[pid].write_text(json.dumps(modified[pid]))
+                renderer.write(self.repo, renderer.build(self.repo, modified))
+                head = self.commit(f"member {i}")
+                members.append([{"path": f["filename"], "sha": f["sha"], "mode": "100644", "type": "blob"}
+                                for f in self.store.compare(base, head)["files"]])
+            cache = {}
+            batch.member_dependency_check(q, members, cache)
+            combined = batch.coalesce_changes(q, base, members[0] + members[1], cache)
+            expected = renderer.build(self.repo, {pid: dict(props[pid], title=f"Updated {i}")
+                                                  for i, pid in enumerate(ids)})
+            generated = {c["path"]: c["content"].encode() for c in combined if "content" in c}
+            self.assertEqual(generated, expected)
+            tree = self.store.combined_tree(self.store.tree(base), combined)
+            self.assertEqual(len(self.store.diff(self.store.tree(base), tree)), 3)
+
+    def test_exact_blob_read_from_filtered_store(self):
+        (self.repo / "original.md").write_text("changed\n")
+        head = self.commit("changed")
+        comparison = self.store.compare(self.base, head)
+        sha = comparison["files"][0]["sha"]
+        self.assertEqual(self.store.read_blobs([sha]), {sha: b"changed\n"})
+        self.assertEqual(self.store.read_blobs([sha, sha]), {sha: b"changed\n"})
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.read_blobs([head])  # a commit is never a blob
 
     def test_rename_delete_mode_and_symlink_inventory(self):
         self.git("mv", "original.md", "renamed.md")
@@ -783,6 +946,20 @@ class SpeculativeTrainTests(unittest.TestCase):
             batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
             batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
         self.assertEqual(prepare.call_count, 1)
+
+    @patch.object(batch, "prepare_speculation")
+    def test_speculation_reconsiders_new_arrivals_but_is_bounded(self, prepare):
+        with patch.object(batch, "_speculation_attempt", None):
+            batch.maybe_speculate(self.q, self.active, self.sources[:1], "owner", 4)
+            prepare.assert_not_called()
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            self.assertEqual(prepare.call_count, 1)
+            changed = self.sources + [source(5, OLD)]
+            batch.maybe_speculate(self.q, self.active, changed, "owner", 4)
+            self.assertEqual(prepare.call_count, 2)
+            batch.maybe_speculate(self.q, self.active, changed + [source(6, BASE)], "owner", 4)
+            self.assertEqual(prepare.call_count, 2)
 
     def test_bounded_pipeline_timing_model(self):
         # Measured 271 s source CI on PR 504/run 49720323849, reused as a
