@@ -24,6 +24,7 @@ CHECK_PROPAGATION_SECONDS = 300
 MERGE_REFUSAL_LIMIT = 3
 # In-memory bound per worker, exact head/base and CI run. A new run or base gets its own budget.
 MERGE_REFUSALS = {}
+MERGE_REFUSAL_MARKER = "<!-- flie-merge-queue:required-check-refusal:v1 -->"
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
 # Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
 # state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
@@ -48,12 +49,42 @@ IMMUTABLE_CACHE_HITS = 0
 IMMUTABLE_CACHE_MISSES = 0
 TELEMETRY_API_CALLS = 0
 TELEMETRY_RATE_LIMIT_FAILURES = 0
+TELEMETRY_API_FAMILIES = {}
+
+
+def api_family(request):
+    """Fixed endpoint families; never record repository paths, query values or credentials."""
+    path = urllib.parse.urlsplit(request.full_url).path
+    path = re.sub(r"^/repos/[^/]+/[^/]+", "", path)
+    method = request.get_method()
+    patterns = (
+        (r"^/pulls/\d+/merge$", "merge"),
+        (r"^/pulls/\d+/update-branch$", "update_branch"),
+        (r"^/pulls/\d+/reviews", "reviews"),
+        (r"^/pulls/\d+/files", "pr_files"),
+        (r"^/pulls/\d+$", "pr_detail"),
+        (r"^/pulls", "pr_listing"),
+        (r"^/actions/workflows/[^/]+/runs", "workflow_runs"),
+        (r"^/actions/", "actions_other"),
+        (r"^/compare/", "comparison"),
+        (r"^/git/ref", "refs"),
+        (r"^/git/", "git_objects"),
+        (r"^/contents/", "contents"),
+        (r"^/commits/[^/]+/check-runs", "required_checks"),
+        (r"^/issues/\d+/labels", "label_writes"),
+        (r"^/issues", "issues"),
+        (r"^/graphql$", "graphql"),
+    )
+    family = next((name for pattern, name in patterns if re.search(pattern, path)), "other")
+    return method + ":" + family
 
 
 def telemetry_urlopen(request, timeout):
     """Count physical queue API requests without changing their outcome."""
     global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
     TELEMETRY_API_CALLS += 1
+    family = api_family(request)
+    TELEMETRY_API_FAMILIES[family] = TELEMETRY_API_FAMILIES.get(family, 0) + 1
     try:
         return urllib.request.urlopen(request, timeout=timeout)
     except urllib.error.HTTPError as error:
@@ -100,6 +131,7 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+CLOSED_LABEL_SCAN_SECONDS = 120
 # Never repeatedly invalidate a recent CI run merely to update its base.
 # Bound the grace so stale work cannot starve the queue.
 SYNC_CI_GRACE_SECONDS = 180
@@ -613,6 +645,99 @@ def required_check_on(sha):
     return latest.get("status") == "completed" and latest.get("conclusion") == "success"
 
 
+def hidden_approval_suites(pr, base, runs):
+    """GitHub can omit held PR runs from both workflow-run listings (PR #558).
+
+    Check the independent Actions check-suite inventory before accepting a
+    dispatch-only result. A suite is evidence of an unresolved approval, not
+    authorization to run an unknown workflow or to override branch protection.
+    """
+    head, branch = pr["head"]["sha"], pr["head"]["ref"]
+    relevant = relevant_runs(runs, head, branch)
+    # A genuine successful PR run on this head takes precedence over old held
+    # suites. The synthetic and exact-head aggregate gates still apply.
+    if any(r["event"] == "pull_request" and r["status"] == "completed"
+           and r["conclusion"] == "success" for r in relevant):
+        return []
+    response = api("GET", f"/commits/{head}/check-suites?per_page=100")
+    suites = response["check_suites"]
+    if response["total_count"] > len(suites):
+        raise RuntimeError("Incomplete check-suite listing")
+    known = {r.get("check_suite_id") for r in relevant}
+    return sorted(s["id"] for s in suites if (s.get("app") or {}).get("id") == CHECK_APP
+                  and s.get("head_sha") == head and s.get("head_branch") == branch
+                  and s.get("conclusion") == "action_required" and s["id"] not in known
+                  and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                          and (p.get("base") or {}).get("sha") == base
+                          for p in s.get("pull_requests") or []))
+
+
+def ci_approval_state(pr, base, runs, workflow="ci.yml"):
+    """Shared single/group admission: no dispatch-only green over a hidden held PR run.
+
+    Resolve a hidden suite through the workflow-specific suite filter first.
+    A returned run must bind the exact suite, PR, branch, head and base.
+    An unresolved suite is a negative blocker, never a successful check.
+    """
+    head, branch = pr["head"]["sha"], pr["head"]["ref"]
+    state = ci_state(runs, head, branch)
+    if state not in ("missing", "success"):
+        return state, runs, []
+    hidden = hidden_approval_suites(pr, base, runs)
+    if not hidden:
+        return state, runs, []
+    recovered, unresolved = [], []
+    for suite in hidden:
+        response = api("GET", f"/actions/workflows/{workflow}/runs?check_suite_id={suite}&per_page=100")
+        rows = response["workflow_runs"]
+        if response.get("total_count", len(rows)) > len(rows):
+            raise RuntimeError("Incomplete suite-specific workflow listing")
+        matches = [r for r in rows if r.get("check_suite_id") == suite and r.get("head_sha") == head
+                   and r.get("head_branch") == branch and r.get("event") == "pull_request"
+                   and isinstance(r.get("id"), int)
+                   and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                           and (p.get("base") or {}).get("sha") == base
+                           for p in r.get("pull_requests") or [])]
+        if len(matches) == 1:
+            recovered.extend(matches)
+            continue
+        # Actions uses the same App for CI, LR7, and other workflows. A suite
+        # with no target match is not automatically unrelated: verify a
+        # unique exact PR binding in the other known validation workflow.
+        other_workflow = {"ci.yml": "legal-quality.yml", "legal-quality.yml": "ci.yml"}.get(workflow)
+        if not matches and not rows and other_workflow:
+            other = api("GET", f"/actions/workflows/{other_workflow}/runs?check_suite_id={suite}&per_page=100")
+            other_rows = other["workflow_runs"]
+            if other.get("total_count", len(other_rows)) > len(other_rows):
+                raise RuntimeError("Incomplete other-workflow suite listing")
+            unrelated = [r for r in other_rows if r.get("check_suite_id") == suite
+                         and r.get("head_sha") == head and r.get("head_branch") == branch
+                         and r.get("event") == "pull_request" and isinstance(r.get("id"), int)
+                         and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                                 and (p.get("base") or {}).get("sha") == base
+                                 for p in r.get("pull_requests") or [])]
+            if len(unrelated) == 1 and len(other_rows) == 1:
+                notice(f"#{pr['number']}: suite {suite} belongs to {other_workflow}, not {workflow}")
+                continue
+        unresolved.append(suite)
+    merged = list({r["id"]: r for r in runs + recovered}.values())
+    if unresolved:
+        return "hidden", merged, unresolved
+    return ci_state(merged, head, branch), merged, []
+
+
+def approve_held_ci(pr, runs):
+    """Approve only the latest held PR run from the exact workflow's verified listing."""
+    head, branch = pr["head"]["sha"], pr["head"]["ref"]
+    held = [r for r in relevant_runs(runs, head, branch)
+            if r["event"] == "pull_request" and r.get("conclusion") == "action_required"]
+    if not held:
+        return False
+    run = max(held, key=lambda r: (r["created_at"], r["id"]))
+    api("POST", f"/actions/runs/{run['id']}/approve")
+    return True
+
+
 def required_check_ready(pr, base):
     """If GitHub has a check on the current synthetic merge, it must also be green.
 
@@ -664,6 +789,35 @@ def merge_refusal_retry(pr, base, run, code, detail):
     return MERGE_REFUSALS[key] < MERGE_REFUSAL_LIMIT
 
 
+def durable_refusal_snapshot(pr, base, run):
+    return {"head": pr["head"]["sha"], "base": base,
+            "synthetic": pr.get("merge_commit_sha"), "run": run["id"],
+            "attempt": run.get("run_attempt", 1), "updated": run.get("updated_at")}
+
+
+def durable_refusal_exists(pr, base, run):
+    snapshot = durable_refusal_snapshot(pr, base, run)
+    prefix = MERGE_REFUSAL_MARKER + "\n"
+    for comment in pages(f"/issues/{pr['number']}/comments"):
+        if (comment.get("user") or {}).get("login") != "github-actions[bot]":
+            continue
+        raw = comment.get("body") or ""
+        if raw.startswith(prefix):
+            try:
+                if json.loads(raw[len(prefix):]) == snapshot:
+                    return True
+            except (ValueError, TypeError):
+                continue
+    return False
+
+
+def record_durable_refusal(pr, base, run):
+    if not durable_refusal_exists(pr, base, run):
+        api("POST", f"/issues/{pr['number']}/comments", {
+            "body": MERGE_REFUSAL_MARKER + "\n" + json.dumps(
+                durable_refusal_snapshot(pr, base, run), sort_keys=True)})
+
+
 def dispatch_branch_ci(branch, head):
     """Dispatch ci.yml on a branch and wait briefly until GitHub lists the new run, so that a sweep starting right
     after this one sees it and does not dispatch a duplicate. Returns True when the run is visible."""
@@ -708,15 +862,17 @@ def clear_state(pr, enabled, names=STATES):
             api("DELETE", f"/issues/{pr['number']}/labels/{urllib.parse.quote(old, safe='')}")
 
 
-def clear_obsolete(pulls, enabled):
+def clear_obsolete(pulls, enabled, scan_closed=True):
     """Remove queue labels that no longer describe a pull request: state labels on an open PR that left the queue
     (queue:ready removed, converted to draft, retargeted) and every queue label on a closed or merged PR."""
     members = {p["number"] for p in candidates(pulls)}
     stale = [(p, labels(p) & STATES) for p in pulls if p["number"] not in members and labels(p) & STATES]
-    for name in sorted(QUEUE_LABELS):
-        # The newest closed PRs first; one page per label and sweep converges on any backlog.
-        stale += [(p, labels(p) & QUEUE_LABELS) for p in api(
-            "GET", f"/issues?state=closed&labels={urllib.parse.quote(name, safe='')}&sort=updated&per_page=100") or []]
+    if scan_closed:
+        for name in sorted(QUEUE_LABELS):
+            # One page per label converges on any backlog. Closed-label cleanup
+            # is cosmetic, never a queue eligibility or merge decision.
+            stale += [(p, labels(p) & QUEUE_LABELS) for p in api(
+                "GET", f"/issues?state=closed&labels={urllib.parse.quote(name, safe='')}&sort=updated&per_page=100") or []]
     done = set()
     for pr, names in stale:
         if pr["number"] in done:
@@ -836,7 +992,29 @@ def factory_sync(pr, publication, base, enabled):
     return True
 
 
-def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
+def navigation_repair(pr, owner, base):
+    # Load only the same trusted implementation as the batch executor. No PR
+    # code is imported or checked out. A narrow repair may also run with size=1.
+    if not all(re.fullmatch(r"[0-9a-f]{40}", x) for x in (base, pr["head"]["sha"])):
+        return None
+    if not owner_authored(pr, owner) or publication_id(pr["head"]["ref"]):
+        return None
+    spec = importlib.util.spec_from_file_location(
+        "merge_queue_navigation_repair", Path(__file__).with_name("merge-queue-batch.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    try:
+        return module.repair_navigation_conflict(sys.modules[__name__], pr, owner, base)
+    except (module.Ineligible, urllib.error.HTTPError, KeyError) as error:
+        notice(f"#{pr['number']}: generated-navigation recovery refused: {type(error).__name__}")
+        return None
+    finally:
+        if module._store is not None:
+            module._store.close()
+
+
+def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=None, try_batch=None,
+             observed_base=None):
     """Decide one candidate. Returns 'merged', 'busy' (in flight; holds later syncs and merges), 'retry' (re-check
     soon without holding the queue) or 'skip'. busy is the number of the PR in flight at the head, or None."""
     number = pr["number"]
@@ -844,14 +1022,23 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         mark(pr, "queue:blocked", "Fork PR requires manual maintainer handling", enabled)
         return "skip"
     head, branch = pr["head"]["sha"], pr["head"]["ref"]
-    base = main_sha()
+    # A reserved poll may supply the main SHA it just read for policy reload.
+    # The fresh pre-write and pre-merge head/base checks below are unchanged.
+    base = main_sha() if observed_base is None else observed_base
     comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
     if comparison["behind_by"] != 0:
-        files = list(pages(f"/pulls/{number}/files"))
         publication = publication_id(branch)
         if busy:
             mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
             return "skip"
+        # A deterministic refusal on this exact source and base does not become
+        # retryable merely because another candidate triggered a sweep. A new
+        # head/base, removed blocker label or fresh executor permits retry.
+        blocked_key = (number, head, base)
+        if sync_blocked is not None and blocked_key in sync_blocked:
+            if "queue:blocked" in labels(pr):
+                return "skip"
+            sync_blocked.discard(blocked_key)
         # Let recent exact-head CI finish before a queue-driven branch update. Held
         # runs have not started and must not delay synchronization. A bounded grace
         # allows progress even if the previous validation is stuck.
@@ -861,7 +1048,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             if (now() - parse_time(active["created_at"])).total_seconds() < SYNC_CI_GRACE_SECONDS:
                 mark(pr, "queue:waiting", "Recent exact-head CI running; defer synchronization", enabled)
                 return "retry"
-        if publication and len(files) == pr["changed_files"]:
+        if publication:
+            # Only Factory publications need the changed-file manifest here.
+            # An incomplete listing must never fall back to a generic update.
+            files = list(pages(f"/pulls/{number}/files"))
+            if len(files) != pr["changed_files"]:
+                mark(pr, "queue:waiting", "Incomplete Factory publication manifest; retry fenced synchronization", enabled)
+                return "retry"
             # An earlier speculative request fetches main when it executes. If main moved
             # while that request is pending, let it finish before filing a replacement.
             # Its response never substitutes for the ancestry check above.
@@ -884,6 +1077,12 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         # evidence and the other required checks) judges the result. An agent is needed only for a
         # real conflict, a refused update or a failing check.
         if pr["mergeable"] is False:
+            repaired = navigation_repair(pr, owner, base) if enabled else None
+            if repaired:
+                mark(pr, "queue:waiting", f"Generated navigation regenerated on {repaired[:12]}; fresh CI required", enabled)
+                # The next sweep checks for a genuine PR run or a hidden held
+                # check before dispatching. Do not mask an approval here.
+                return "busy"
             mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it "
                  "(for a conflict only in the generated navigation index, take main's and regenerate it)", enabled)
             return "skip"
@@ -891,7 +1090,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             try:
                 api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
             except urllib.error.HTTPError as error:
-                return update_refused(pr, error, enabled)
+                outcome = update_refused(pr, error, enabled)
+                if outcome == "skip" and sync_blocked is not None:
+                    sync_blocked.add(blocked_key)
+                return outcome
         mark(pr, "queue:stale", "Synchronizing with main; fresh CI (and approval for other authors) required", enabled)
         return "busy"
     if pr["mergeable"] is not True:
@@ -899,12 +1101,18 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         mark(pr, "queue:waiting", "Mergeability not confirmed yet; re-checked on the next sweep", enabled)
         return "retry"
     runs = ci_runs(head)
-    state, run = ci_state(runs, head, branch), latest_run(runs, head, branch)
+    state, runs, hidden = ci_approval_state(pr, base, runs)
+    run = latest_run(runs, head, branch)
     kind, why = None, ""
     if state == "failed":
         kind, why = run_failure(run)
         if kind == "not-started":
             state = "missing"
+    if state == "hidden":
+        mark(pr, "queue:blocked", "Actions approval required but original PR run is absent from workflow listings; "
+             f"check suite(s) {', '.join(map(str, hidden))}. Recover original PR CI or push a fresh reviewed head; "
+             "branch-only dispatch cannot satisfy this check", enabled)
+        return "skip"
     if state == "held":
         # Runs GitHub holds because a bot (the Factory or the queue) pushed the head. Same-
         # repository branches only (forks were refused above); approving grants nothing the
@@ -913,10 +1121,9 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             mark(pr, "queue:waiting", "CI held for approval; would approve the held runs", enabled)
             return "busy"
         try:
-            for run in api("GET", f"/actions/runs?head_sha={head}&status=action_required&per_page=100")[
-                    "workflow_runs"]:
-                if run["head_sha"] == head and run["head_branch"] == branch and run["event"] == "pull_request":
-                    api("POST", f"/actions/runs/{run['id']}/approve")
+            if not approve_held_ci(pr, runs):
+                mark(pr, "queue:blocked", "CI approval required but original run is not listed", enabled)
+                return "skip"
         except urllib.error.HTTPError as error:
             mark(pr, "queue:waiting", f"CI held for approval and the queue may not approve it ({error.code}); "
                                       "approve the workflow runs on the PR", enabled)
@@ -977,6 +1184,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         else:
             mark(pr, "queue:blocked", f"CI failed in {run['html_url']}: {why}; push a fix", enabled)
         return "skip"
+    # Once the reserved head has green CI, give newly arrived compatible PRs
+    # one chance to join it. Batch admission rechecks source gates and exact
+    # trees; if it declines, ordinary admission continues with fresh checks.
+    if (try_batch is not None and enabled and not busy and owner_token
+            and state == "success" and owner_authored(pr, owner)):
+        if try_batch(number, head, base) != "fallback":
+            return "batch"  # outer loop reconciles the active integration, not this PR
     threads = unresolved_threads(number)
     if threads:
         mark(pr, "queue:blocked", f"{threads} unresolved review conversation(s)", enabled)
@@ -1016,8 +1230,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
     if not required_check_ready(fresh, base):
         mark(pr, "queue:waiting", "GitHub required aggregate check is not yet green on the tested commit", enabled)
         return "busy" if check_propagating(run) else "skip"
-    if MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT:
-        mark(pr, "queue:waiting", "Required-check merge refusal retry budget exhausted; new CI or base required", enabled)
+    if (MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT
+            or ("queue:blocked" in labels(fresh) and durable_refusal_exists(fresh, base, run))):
+        mark(pr, "queue:blocked", "Required-check refusal budget exhausted; recover PR CI or change head/base/check attempt",
+             enabled)
         return "skip"
     DECISIONS.append((number, "merge" if enabled else "would merge", f"{head[:12]} on {base[:12]}"))
     notice(f"#{number}: {'merging' if enabled else 'would merge'} {head[:12]} on {base[:12]}")
@@ -1033,6 +1249,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         if merge_refusal_retry(fresh, base, run, error.code, detail):
             mark(pr, "queue:waiting", "GitHub is still propagating the required check; bounded merge retry", enabled)
             return "busy"
+        if required_check_refusal(error.code, detail):
+            # Persist the exhausted exact check identity before yielding so
+            # successor workers do not blindly repeat the same refused merge.
+            record_durable_refusal(fresh, base, run)
         mark(pr, "queue:blocked", f"GitHub refused the merge ({error.code}): {detail[:300]}", enabled)
         return "skip"
     if not result.get("merged"):
@@ -1082,6 +1302,7 @@ def summary(enabled):
     """Write every decision of this sweep to the job summary, so a waiting or blocked PR is explained in one place."""
     notice("Queue telemetry v1: " + json.dumps({"apiCalls": TELEMETRY_API_CALLS,
         "rateLimitFailures": TELEMETRY_RATE_LIMIT_FAILURES, "batchSize": BATCH_SIZE,
+        "apiFamilies": dict(sorted(TELEMETRY_API_FAMILIES.items())),
         "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES}, sort_keys=True))
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
@@ -1128,11 +1349,17 @@ def in_flight_first(pulls):
     return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
 
 
-def sweep(owner, owner_token, enabled, progress=None, prefiles=None):
+def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None, cleanup_state=None):
     busy, failures, retry = None, 0, False
     listed = list(pages("/pulls?state=open&base=main"))
     try:
-        clear_obsolete(listed, enabled)
+        # Keep open-label cleanup immediate. Closed labels are scanned at
+        # worker start, on a bounded cadence, after a group merge, and at drain.
+        scan_closed = (cleanup_state is None or not candidates(listed)
+                       or monotonic() >= cleanup_state.get("next_closed", float("-inf")))
+        clear_obsolete(listed, enabled, scan_closed=scan_closed)
+        if scan_closed and cleanup_state is not None:
+            cleanup_state["next_closed"] = monotonic() + CLOSED_LABEL_SCAN_SECONDS
     except Exception as error:  # noqa: BLE001 - label hygiene never stops the queue
         notice(f"label clean-up failed: {type(error).__name__}: {error}")
     fresh = []
@@ -1151,7 +1378,7 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None):
     for pr in ordered:
         number = pr["number"]
         try:
-            outcome = consider(pr, owner, owner_token, enabled, busy, prefiles)
+            outcome = consider(pr, owner, owner_token, enabled, busy, prefiles, sync_blocked)
         except Exception as error:  # noqa: BLE001
             # Isolate one PR's failure; it never merges and the rest of the queue proceeds. It does not hold later
             # PRs either: a PR that fails every sweep must not stop the queue.
@@ -1217,18 +1444,20 @@ def prefile_next(head, ordered, prefiles):
         return
 
 
-def policy_changed(verified):
+def policy_changed(verified, observed_base=None):
     """Yield to a fresh checkout after trusted queue implementation changes."""
     if os.environ.get("QUEUE_RELOAD") != "true":
         return False
-    base = main_sha()
+    base = main_sha() if observed_base is None else observed_base
     if base == verified.get("base"):
         return False
     root = Path(__file__).resolve().parents[2]
     for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
                  ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
                  ".github/scripts/merge-queue-git.py",
-                 ".github/workflows/merge-queue.yml"):
+                 ".github/workflows/merge-queue.yml",
+                 "scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
+                 "scripts/legalfactory/priority.py"):
         content = (root / name).read_bytes()
         local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
         if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
@@ -1247,6 +1476,8 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     """
     deadline = monotonic() + budget_seconds
     prefiles = {}
+    sync_blocked = set()
+    cleanup_state = {}
     failures = 0
     verified_policy = {}
     batch = None
@@ -1271,12 +1502,13 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 request_followup(True)
                 return 1
             if result == "merged":
+                cleanup_state.clear()  # integration members may have closed with labels
                 continue
             if result == "busy":
                 sleep(min(POLL_SECONDS, max(0, deadline - monotonic())))
                 continue
         progress = {}
-        failures |= sweep(owner, owner_token, True, progress, prefiles)
+        failures |= sweep(owner, owner_token, True, progress, prefiles, sync_blocked, cleanup_state)
         if progress.get("merged"):
             if batch is not None and result == "fallback" and progress.get("mergedNumber"):
                 notice(f"Batch fallback merged #{progress['mergedNumber']}")
@@ -1292,22 +1524,26 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         attempted = set()
         while monotonic() < deadline:
             try:
-                if policy_changed(verified_policy):
+                if SPECULATIVE_SYNC and policy_changed(verified_policy):
                     request_followup(True)
                     return failures
-                pr = api("GET", f"/pulls/{number}")
-                if not candidates([pr]):
-                    break
-                key = (pr["head"]["sha"], main_sha()) if SPECULATIVE_SYNC else None
-                if SPECULATIVE_SYNC and key not in attempted:
-                    try:
-                        prefile_next(pr, progress["ordered"], prefiles)
-                    except Exception as error:  # noqa: BLE001 - speculation cannot block the head
-                        notice(f"#{number}: speculative Factory sync deferred: {type(error).__name__}: {error}")
-                    # The head may still be updating or dispatching CI; try once CI is pending.
-                    sha, branch = pr["head"]["sha"], pr["head"]["ref"]
-                    if ci_state(ci_runs(sha), sha, branch) == "pending":
-                        attempted.add(key)
+                # Without speculation, the only authoritative PR read needed
+                # is the fresh one after sleeping. Do not fetch a snapshot
+                # that will be discarded before any decision is made.
+                if SPECULATIVE_SYNC:
+                    pr = api("GET", f"/pulls/{number}")
+                    if not candidates([pr]):
+                        break
+                    key = (pr["head"]["sha"], main_sha())
+                    if key not in attempted:
+                        try:
+                            prefile_next(pr, progress["ordered"], prefiles)
+                        except Exception as error:  # noqa: BLE001 - speculation cannot block the head
+                            notice(f"#{number}: speculative Factory sync deferred: {type(error).__name__}: {error}")
+                        # The head may still be updating or dispatching CI; try once CI is pending.
+                        sha, branch = pr["head"]["sha"], pr["head"]["ref"]
+                        if ci_state(ci_runs(sha), sha, branch) == "pending":
+                            attempted.add(key)
                 remaining = deadline - monotonic()
                 if remaining <= 0:
                     break
@@ -1317,7 +1553,16 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 fresh = api("GET", f"/pulls/{number}")
                 if not candidates([fresh]):
                     break
-                outcome = consider(fresh, owner, owner_token, True, None, prefiles)
+                # Reload after waiting, against the same freshly observed
+                # main used for ancestry. Never reuse a pre-sleep ref snapshot.
+                observed_base = main_sha()
+                if policy_changed(verified_policy, observed_base=observed_base):
+                    request_followup(True)
+                    return failures
+                try_batch = (lambda n, h, b: batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE,
+                                                        reserved=(n, h, b))) if batch is not None else None
+                outcome = consider(fresh, owner, owner_token, True, None, prefiles, sync_blocked,
+                                   try_batch=try_batch, observed_base=observed_base)
                 if outcome == "merged" and batch is not None and result == "fallback":
                     notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":

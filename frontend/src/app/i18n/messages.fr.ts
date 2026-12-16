@@ -124,4 +124,5 @@ export const fr: CoreMessages = {
   'error.invalid': 'Veuillez vérifier la valeur indiquée.',
   'nav.plan': 'Planning',
   'nav.customers': 'Clients',
+  'nav.invoices': 'Factures',
 };

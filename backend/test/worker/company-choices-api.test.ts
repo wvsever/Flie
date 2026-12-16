@@ -21,6 +21,8 @@ const DEFAULTS = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  economicNoticeCount: null,
+  economicNoticeAdvice: null,
 };
 
 let admin = '';
@@ -50,6 +52,7 @@ describe('company choices (ADR 0045)', () => {
         invoiceArchive: null,
         workerInvoiceFields: null,
         workerScreens: null,
+        economicNotice: null,
       },
       version: 0,
     });
@@ -156,6 +159,8 @@ describe('company choices (ADR 0045)', () => {
         workerTrips: 0,
         workerMaterials: 0,
         workerSignature: 0,
+        economicNoticeCount: null,
+        economicNoticeAdvice: null,
       },
       {
         changed: ['agencyAttendance'],
@@ -171,6 +176,8 @@ describe('company choices (ADR 0045)', () => {
         workerTrips: 0,
         workerMaterials: 0,
         workerSignature: 0,
+        economicNoticeCount: null,
+        economicNoticeAdvice: null,
       },
     ]);
   });
@@ -198,6 +205,112 @@ describe('company choices (ADR 0045)', () => {
     const saved = await choices(admin, { ...older, withholdingYears: 9, version: 1 });
     expect(await json(saved)).toMatchObject({ workerInvoiceFields: true, version: 2 });
     expect(await sites()).toBe(true);
+  });
+});
+
+// ADR 0064 amendment of 16 December 2026: the count the company applies to the notice of a full
+// economic-unemployment suspension. No legal instrument gives one, so it starts unknown; it is the
+// company's own value, audited, with the kind of adviser where given (D-047877e9).
+describe('the economic-unemployment notice count (ADR 0064)', () => {
+  it('starts unknown, lets only an administrator set it, stamps and audits it', async () => {
+    const supervisor = await signIn(DEMO.supervisor);
+    const employee = await signIn(DEMO.employee);
+    const chosen = {
+      ...DEFAULTS,
+      economicNoticeCount: 'weekdays',
+      economicNoticeAdvice: 'social-secretariat',
+    };
+    expect(await json(await choices(admin))).toMatchObject({
+      economicNoticeCount: null,
+      economicNoticeAdvice: null,
+      changes: { economicNotice: null },
+    });
+    for (const cookie of [supervisor, employee])
+      expect((await choices(cookie, { ...chosen, version: 0 })).status).toBe(403);
+    expect((await choices(null, { ...chosen, version: 0 })).status).toBe(401);
+    expect(
+      await problem(
+        await choices(admin, { ...chosen, economicNoticeCount: 'saturdays', version: 0 }),
+      ),
+    ).toMatchObject({ status: 422, field: 'economicNoticeCount' });
+    expect(
+      await problem(
+        await choices(admin, { ...chosen, economicNoticeAdvice: 'Jan Peeters', version: 0 }),
+      ),
+    ).toMatchObject({ status: 422, field: 'economicNoticeAdvice' });
+
+    const saved = await choices(admin, { ...chosen, version: 0 });
+    expect(saved.status).toBe(200);
+    expect(await json(saved)).toMatchObject({
+      economicNoticeCount: 'weekdays',
+      economicNoticeAdvice: 'social-secretariat',
+      changes: { economicNotice: { byName: expect.any(String) as unknown }, withholding: null },
+      version: 1,
+    });
+    // A supervisor reads the value without who chose it.
+    expect(await json(await choices(supervisor))).toMatchObject({
+      economicNoticeCount: 'weekdays',
+      changes: { economicNotice: { byName: null } },
+    });
+    // A retried save changes nothing; a stale version is refused and the value stays.
+    expect(await json(await choices(admin, { ...chosen, version: 0 }))).toMatchObject({
+      version: 1,
+    });
+    expect(
+      await problem(
+        await choices(admin, { ...chosen, economicNoticeCount: 'rva-e21', version: 0 }),
+      ),
+    ).toMatchObject({ status: 409, reason: 'stale-version' });
+    // A page saved before the choice existed keeps it.
+    const older: Record<string, unknown> = { ...DEFAULTS };
+    delete older['economicNoticeCount'];
+    delete older['economicNoticeAdvice'];
+    expect(
+      await json(await choices(admin, { ...older, withholdingYears: 8, version: 1 })),
+    ).toMatchObject({ economicNoticeCount: 'weekdays', version: 2 });
+    // Back to unknown: the adviser goes with the count.
+    expect(
+      await json(
+        await choices(admin, {
+          ...DEFAULTS,
+          withholdingYears: 8,
+          economicNoticeAdvice: 'lawyer',
+          version: 2,
+        }),
+      ),
+    ).toMatchObject({ economicNoticeCount: null, economicNoticeAdvice: null, version: 3 });
+
+    const audits = await env.DB.prepare(
+      "SELECT actor_user_id, metadata FROM audit_events WHERE action = 'company-choices.update' ORDER BY occurred_at, metadata",
+    ).all<{ actor_user_id: string; metadata: string }>();
+    const metadata = audits.results.map(
+      (row) =>
+        JSON.parse(row.metadata) as {
+          changed: string[];
+          economicNoticeCount: string | null;
+          economicNoticeAdvice: string | null;
+        },
+    );
+    expect(audits.results.every((row) => row.actor_user_id === DEMO.admin)).toBe(true);
+    expect(
+      metadata.map(({ changed, economicNoticeCount, economicNoticeAdvice }) => ({
+        changed,
+        economicNoticeCount,
+        economicNoticeAdvice,
+      })),
+    ).toEqual([
+      {
+        changed: ['economicNotice'],
+        economicNoticeCount: 'weekdays',
+        economicNoticeAdvice: 'social-secretariat',
+      },
+      {
+        changed: ['withholding'],
+        economicNoticeCount: 'weekdays',
+        economicNoticeAdvice: 'social-secretariat',
+      },
+      { changed: ['economicNotice'], economicNoticeCount: null, economicNoticeAdvice: null },
+    ]);
   });
 });
 

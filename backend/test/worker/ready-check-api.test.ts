@@ -296,3 +296,102 @@ describe('the ready-to-start check reads', () => {
     expect((await json<Answer>(response)).shifts).toEqual([]);
   });
 });
+
+// BC27, ADR 0069: the day's work orders marked as mechanical ground works, in the caller's
+// scope, with the site's region and whether a plans-received day is recorded; never the day,
+// the KLIP reference or a finding.
+describe('the ready-to-start check reads the ground works planned that day', () => {
+  interface Ground {
+    workOrderId: string;
+    title: string;
+    worksiteId: string;
+    worksiteLabel: string;
+    region: string | null;
+    country: string;
+    plansReceived: boolean;
+  }
+
+  async function order(worksiteId: string, title: string, plannedOn = tomorrow()): Promise<string> {
+    const id = crypto.randomUUID();
+    const response = await call(`/api/v1/worksites/${worksiteId}/work-orders`, {
+      method: 'POST',
+      cookie: admin,
+      body: { id, title, plannedOn },
+    });
+    expect(response.status, await response.clone().text()).toBe(201);
+    return id;
+  }
+
+  async function mark(id: string, fields: Record<string, unknown>, version = 0): Promise<void> {
+    const response = await call(`/api/v1/work-orders/${id}/ground-works`, {
+      method: 'PUT',
+      cookie: admin,
+      body: { version, flagged: true, klipReference: 'SYNTH-KLIP-0001', ...fields },
+    });
+    expect(response.status, await response.clone().text()).toBe(200);
+  }
+
+  const region = (site: string, value: string | null) =>
+    env.DB.prepare('UPDATE worksites SET region = ? WHERE id = ?').bind(value, site).run();
+
+  it('gives an administrator every site, with the region and whether the plans arrived', async () => {
+    await region(SITE.harbour, 'flanders');
+    await region(SITE.yard, null);
+    const trench = await order(SITE.harbour, 'Trench (synthetic)');
+    const cable = await order(SITE.yard, 'Cable route (synthetic)');
+    await order(SITE.harbour, 'Painting (synthetic)');
+    const later = await order(SITE.harbour, 'Next week (synthetic)', addDays(today(), 7));
+    await mark(trench, { requestedOn: today(), plansReceivedOn: null });
+    await mark(cable, {});
+    await mark(later, {});
+    const answer = await json<{ groundWorks: Ground[] }>(await read(admin));
+    expect(answer.groundWorks.sort((a, b) => a.title.localeCompare(b.title))).toEqual([
+      {
+        workOrderId: cable,
+        title: 'Cable route (synthetic)',
+        worksiteId: SITE.yard,
+        worksiteLabel: expect.any(String) as string,
+        region: null,
+        country: 'BE',
+        plansReceived: false,
+      },
+      {
+        workOrderId: trench,
+        title: 'Trench (synthetic)',
+        worksiteId: SITE.harbour,
+        worksiteLabel: expect.any(String) as string,
+        region: 'flanders',
+        country: 'BE',
+        plansReceived: false,
+      },
+    ]);
+    expect(JSON.stringify(answer)).not.toContain('SYNTH-KLIP-0001');
+    // Recording the day the plans arrived is read as true, never as the day.
+    await mark(trench, { requestedOn: today(), plansReceivedOn: today() }, 1);
+    const after = await json<{ groundWorks: Ground[] }>(await read(admin));
+    expect(after.groundWorks.find((entry) => entry.workOrderId === trench)?.plansReceived).toBe(
+      true,
+    );
+    // The work order itself carries the same flag.
+    const listed = await json<{ workOrders: { id: string; groundPlansReceived: boolean }[] }>(
+      await call(`/api/v1/worksites/${SITE.harbour}/work-orders`, { cookie: admin }),
+    );
+    expect(listed.workOrders.find((each) => each.id === trench)?.groundPlansReceived).toBe(true);
+  });
+
+  it("gives a supervisor their own sites only, never another supervisor's, and workers nothing", async () => {
+    await region(SITE.harbour, 'flanders');
+    await region(SITE.yard, 'flanders');
+    const trench = await order(SITE.harbour, 'Trench (synthetic)');
+    const cable = await order(SITE.yard, 'Cable route (synthetic)');
+    await mark(trench, {});
+    await mark(cable, {});
+    // No shift is planned: the order's own day is what counts.
+    const answer = await json<{ groundWorks: Ground[] }>(await read(supervisor));
+    expect(answer.groundWorks.map((entry) => entry.workOrderId)).toEqual([trench]);
+    const text = JSON.stringify(answer);
+    expect(text).not.toContain(cable);
+    expect(text).not.toContain(SITE.yard);
+    expect((await read(employee)).status).toBe(403);
+  });
+});

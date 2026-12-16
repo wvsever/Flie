@@ -1,0 +1,556 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-722d9c328411494ae8c6c6e7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-722d-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c9d6ecd569395b2ac4697ad9a3f857b67d3e5915",
+  "startedAt": "2026-12-16T07:10:24Z",
+  "completedAt": "2026-12-16T07:18:22Z",
+  "assigned": [
+    "lk-1ba03ece-a18f-4b53-ba04-6ee971a44f32",
+    "lk-88bfb069-9fc6-4654-89cf-681963ecfae8",
+    "lk-99b7f10a-841d-49bc-8c25-5127eca62621",
+    "lk-b5fd6e9b-9860-4351-823a-9b48f0683885",
+    "lk-d2e06824-c770-4fa7-b0c5-45f93ca6e68b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ba03ece-a18f-4b53-ba04-6ee971a44f32",
+      "inputSha256": "4447d5a325dd60494551e805d6ed311fda1d00a8cbfa747131a031a196327497",
+      "outputSha256": "6bf309e4c4585f110618535dee5ad416d88d0bfa264f81ddc40955ab42f8f5b4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The exceptions field holds a consequence (liability release) and the sanction statement, not an exception. The real exemptions of the binding text are the natural person for strictly private purposes (royal decree 20 March 2007 art. 8) and the categories excluded from the chapter (art. 1-2), which are only cross-referenced in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the liability release and sanctions to limitations as page statements (no binding source read for the release); add as exceptions, by reference, RD 20 March 2007 art. 8 and art. 1-2 exclusions (installation exclusion not for construction).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Liability release and sanctions removed from exceptions (now an unresolved reference to the unread Social Penal Code provisions, legal effect unknown); exceptions now state RD 20 March 2007 art. 8 (natural person, strictly private purposes) and the art. 1 excluded categories.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e6",
+            "p-13461db86d1b0f1c0c8a5cf2",
+            "p-d4495f87122afadeb081cf88"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Programme Act art. 141 (archived) states the binding duty: report electronically, before the start, the identity of persons who cannot present the art. 139 receipt; the 'check' step is the page's paraphrase. The record correctly labels itself not law but could cite art. 141 as the lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the binding duty is Programme Act art. 141 (and art. 155 for posted self-employed in risk sectors) and that the check is the instruction's practical description.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Record now leads with Programme Act art. 141 (consolidated, from 1 July 2013); the check of the L-1 is described as the RSZ page's practical step; art. 155 for posted self-employed named in a limitation.",
+          "resolutionEvidence": ["e7", "e8", "e11", "p-53f4d577d01610752fb647a8"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record is an obligation built only on the RSZ instructions page although the binding text is archived: Programme Act 2006 art. 141 (as amended by the Act of 11 November 2013, in force 1 July 2013) obliges every person at whose place or for whom posted employees work, directly or through subcontracting, to report electronically to RSZ, before the employment starts, the identity data of those who cannot present the art. 139 receipt; the King may exempt persons (royal decree of 20 March 2007 art. 8: natural persons for strictly private purposes; data per art. 7). The binding text leads nowhere in the evidence, and the page's statement that making the report 'releases the Belgian client from its liability' is presented as an exception although no binding text read says so. Per the protocol an obligation is not inferred from guidance alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Rebase the duty on Programme Act art. 141 (and RD 20 March 2007 arts. 7-8) as leading evidence, or merge into the existing art. 141 record lk-3c848726-9eb3-4028-9c32-4d22393f8743; keep the RSZ page only as INSTRUCTION context, move the liability-release and portal wording into limitations as the administration's reading, and add the art. 8 private-purposes exemption and the art. 1 exclusions of categories of posted workers as exceptions.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified art. 141: 'Iedere persoon bij wie of voor wie ... rechtstreeks of via onderaanneming ... moet via elektronische weg, voorafgaand aan het begin van de tewerkstelling ... melden'. Actor, action, conditions and timing now rest on art. 141 with the page as explanation; RD art. 8 and art. 1 added as exceptions; liability release moved out of exceptions to an unresolved reference and a dated limitation. Kept as a separate record (not merged) because lk-3c848726 quotes the original 2006 wording with art. 137, 5° trainees; overlap noted in limitations.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e10",
+            "e12",
+            "e13",
+            "p-53f4d577d01610752fb647a8",
+            "p-13461db86d1b0f1c0c8a5cf2",
+            "p-d4495f87122afadeb081cf88"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The client duty for posted self-employed persons is a separate binding duty to RSVZ (art. 155), not covered by this RSZ page; the record should say it concerns posted employees only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the record concerns posted employees (art. 137, 2°) and point to the art. 155 record for self-employed.",
+          "resolutionNote": "Conditions now state the record concerns posted employees of art. 137, 2°; a limitation points to art. 155 (RSVZ) for posted self-employed in risk sectors.",
+          "resolutionEvidence": ["e14", "p-32fb0c4d6e5f9900838228e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c902560a335b7780f859e945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53f4d577d01610752fb647a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13461db86d1b0f1c0c8a5cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33a20ccffeca2ab946a4ff73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Social Penal Code provisions on Limosa sanctions (not read for this record)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: rebased on Programme Act art. 141 with RD art. 8 and art. 1 exceptions; RSZ page kept as explanation; liability release no longer an exception."
+    },
+    {
+      "propositionId": "lk-88bfb069-9fc6-4654-89cf-681963ecfae8",
+      "inputSha256": "3821305a61add8260a96b9b8ad72429c227c204372c4fdac3d853bb937081e78",
+      "outputSha256": "08a9c73f17e5bd850b73b5b2fbb3b4349a03822582bfb019c8f16dc7d6246e42",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Binding RD 20 March 2007 art. 3, 1° (in force 1 January 2019) defines construction activities cumulatively: works of VAT RD no. 1 art. 20 § 2 'voor zover deze activiteit ook' within the scope of one of four joint-committee decrees. The record presents the VAT works as sufficient for the declaration duty and the last limitation calls the page consistent with the law, which it is not on this AND condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6"],
+          "proposedCorrection": "State that under RD art. 3, 1° a listed work counts only if it also falls within the scope of the joint-committee decrees of 18 May 1973, 4 March 1975, 5 July 1978 art. 1 § 1, 1) or 13 March 1985 art. 1, 1); keep the page list as guidance and remove the statement that the page is consistent with the definition.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified RD art. 3, 1° ('voor zover deze activiteit ook binnen het toepassingsgebied van ... valt'), replaced by RD 21 December 2018 in force 1 January 2019. Action and conditions now state the cumulative condition; the second-reader note calling the page consistent was removed and a limitation says the page is broader than the decree.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-92e2747bcaa214842902fd28",
+            "p-b0ee9b76d7ce79af5da1b7fa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The record says the exempt categories are not in the archive, but RD 20 March 2007 art. 2 (archived, amended 1 January 2019) lists them; for construction, art. 2, 1° expressly does not apply to construction activities and art. 2, 2° (urgent repair of supplied machines, max 5 days per calendar month) can apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Cite RD art. 2 (1°-4°, 8°, 9°) as the exemptions, noting that the eight-day installation exemption does not apply to construction activities.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now state RD art. 2 (1° eight-day assembly not for construction; 2° urgent repairs 5 days/month; 3° conferences; 4° meetings 60 days/year, 20 consecutive; 8° business people and 9° directors 5 days/month; 5°-7° repealed from 1 January 2019).",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "p-023be845464bc5a72615278a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] The first limitation (Programme Act and RD not read in this archive) is stale and contradicts the second-reader limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Delete the stale limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Stale limitation replaced by one naming the binding texts read.",
+          "resolutionEvidence": ["e8", "e16"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The binding definition (RD 20 March 2007 art. 3, 1°, replaced by RD 21 December 2018, in force 1 January 2019, read with Programme Act art. 137, 6° and 8°) limits construction to works of art. 20 § 2 of VAT royal decree no. 1 'voor zover' they also fall within one of four joint-committee competence provisions (cumulative). The record, following the RSVZ page, lists the VAT-type works as sufficient on their own, so it overstates the scope of the self-employed declaration duty. The second-reader limitation calling the page 'consistent' with the royal decree is not accurate: the page presents the joint-committee activities as additional, alternative categories.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Lead with RD art. 3, 1° (or depend on lk-f77164ce-01a4-4c8a-b8c7-1229f386296f) and state the cumulative condition; keep the RSVZ list as guidance in limitations; remove the outdated limitation that the Act and decree were not read.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same correction as a/f1: record leads with RD art. 3, 1° read with Programme Act art. 137, 8° (from 1 January 2019); RSVZ list kept as guidance; outdated limitation removed.",
+          "resolutionEvidence": [
+            "e8",
+            "e10",
+            "e15",
+            "e16",
+            "e17",
+            "p-92e2747bcaa214842902fd28",
+            "p-32fb0c4d6e5f9900838228e4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The exempt categories of posted self-employed are in RD 20 March 2007 art. 2 (archived), including 1° assembly/installation up to eight days which does not apply to construction, 2° urgent repair or maintenance of own-supplied machines up to 5 days per calendar month, 8° business people and 9° company directors up to 5 days per calendar month. The record says they are not listed and leaves them unknown although the binding text is available.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Cite RD art. 2 for the exempt categories (or link the record covering it) and note that the eight-day assembly exemption does not apply to construction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as a/f2: RD art. 2 exclusions stated with their limits and the construction carve-out of 1°; lk-293d35e4 linked.",
+          "resolutionEvidence": ["e19", "e20", "e21", "e25", "p-023be845464bc5a72615278a"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] A 'definition' record whose action states a declaration duty mixes definition and obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the record a definition of construction activities and leave the declaration duty to the art. 153 record.",
+          "resolutionNote": "Action is now only the definition; the declaration duty is left to the Programme Act art. 153 record.",
+          "resolutionEvidence": ["e8", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53842c8bcdb0f7bdad3c42a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd6b4a2a1c64ba2b4b311d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a84955b8042414a50b59d682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b1565de284a285ec7c2821",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 (joint-committee competence; not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: leads with RD art. 3, 1° cumulative definition; RD art. 2 exclusions stated; stale and inaccurate limitations removed."
+    },
+    {
+      "propositionId": "lk-99b7f10a-841d-49bc-8c25-5127eca62621",
+      "inputSha256": "2167e656a7bcb368b91aa97718e1617e3ec44f2733b452bbaca5ee574243c557",
+      "outputSha256": "f54c659de74f21f124f3238bab40b08af792f13a62aff73cb5774bb773eb3566",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Programme Act art. 139 requires an electronic declaration by the employer, an appointee or a mandatary; fax or letter only when electronic filing is impossible. The page's 'bij voorkeur on-line' and the employer-only actor understate the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: binding art. 139 makes electronic filing the rule (paper or fax only if impossible) and allows an appointee or mandatary to declare; art. 139 last paragraph requires a new declaration before the declared period ends if the posting is extended.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Actor is now employer, appointee or agent; electronic filing is the rule with fax or letter only if impossible; new declaration before the end of the declared period if the posting is extended (all from art. 139).",
+          "resolutionEvidence": ["e4", "e5", "e7", "p-aeeef0ced697c0a0d1007aa8"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record is an obligation resting only on the RSZ instructions page although Programme Act 2006 art. 139 is archived: before employment the employer 'or an appointee or agent' must make an electronic declaration to RSZ (fax or letter if electronic filing is impossible), receives a receipt, and must make a new declaration before the end of the declared period if the posting is extended; the categories in RD 20 March 2007 art. 1 are excluded. The stated duty to present the L-1 to the Belgian user 'before every employment' has no basis in the binding texts read (art. 141 only obliges the client to report persons who cannot present the receipt), so a guidance statement is recorded as a duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Lead with Programme Act art. 139 (or merge into lk-13331255-48a8-434a-a8c1-879138db2b42), name the declarant as employer, appointee or agent, add the RD art. 1 exclusions as exceptions, and keep the presentation-before-every-employment and inspection wording as the administration's reading in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified art. 139 ('moet zijn werkgever of een aangestelde of zijn lasthebber ... een elektronische melding doen'). Record now leads with art. 139; RD art. 1 excluded categories added as exception; the page's presentation-before-every-employment and inspection statements moved to an unresolved reference and a dated limitation (no binding basis read). Kept separate from lk-13331255 (2006 wording) with overlap noted.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-aeeef0ced697c0a0d1007aa8",
+            "p-d4495f87122afadeb081cf88"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Declaration duty, receipt, presentation to the user and inspectors' right to ask are four claims in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep only the declaration duty here; the receipt and client check are covered by other records.",
+          "resolutionNote": "Action now holds only the declaration duty; receipt and extension are timing; presentation to the user and inspection are out of the claim (unresolved reference).",
+          "resolutionEvidence": ["e4", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c07c3d1593030d3d80ca59ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53f4d577d01610752fb647a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: rebased on Programme Act art. 139 (employer, appointee or agent; electronic; extension); presentation-to-user statement moved out of the claim."
+    },
+    {
+      "propositionId": "lk-b5fd6e9b-9860-4351-823a-9b48f0683885",
+      "inputSha256": "718b6a9d636061630bbaa4d5cf99dd5a7d81cacb6199eb395ee2f40997bb0f80",
+      "outputSha256": "dbcd9ec3baaa5836403c294efcc8739f5c4b1fc65624a2b4280e5b0c8a9f7ed2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] RD 20 March 2007 art. 3, 1° counts joint-committee activities only where they are also works of VAT RD no. 1 art. 20 § 2. The page and record treat activities within PC 125/126, 111 and 149.01 as construction activities on their own (e.g. manufacturing wooden objects or panels, trade in electrical appliances, radio distribution), which are not works on immovable property; the last limitation wrongly calls the page consistent with the law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "State that the joint-committee scope is a second cumulative condition, not an alternative list: an activity counts only if it is also a work of VAT RD no. 1 art. 20 § 2; mark the page's manufacturing/trade items as guidance broader than the decree, and remove the consistency statement.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified RD art. 3, 1°: VAT RD no. 1 art. 20 § 2 works 'voor zover deze activiteit ook' within one of four joint-committee scopes. Title, action and conditions now present the page's joint-committee items as guidance that counts only to the extent the activity is also an art. 20 § 2 work; manufacturing and trade items marked as broader than the decree; consistency statement removed.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e18",
+            "p-92e2747bcaa214842902fd28",
+            "p-f8b1565de284a285ec7c2821"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The first limitation (Programme Act and RD not read in this archive) is stale and contradicts the second-reader limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Delete the stale limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Stale 'not read in this archive' limitation replaced.",
+          "resolutionEvidence": ["e8", "e16"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record presents activities of the joint committees for woodworking, metal and electricians as additional construction-sector activities (e.g. manufacturing wooden objects, metal processing, wholesale of electrical appliances). Under the binding RD 20 March 2007 art. 3, 1° (in force 1 January 2019) joint-committee competence is a cumulative limit on works of art. 20 § 2 of VAT royal decree no. 1, not an independent category: activities that are not such works (manufacturing, trade) are not construction risk-sector activities. The record thus overstates the scope, and its second-reader limitation wrongly calls the page consistent with the decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Restate as guidance that conflicts with or over-reads RD art. 3, 1°, lead with the decree (lk-f77164ce-01a4-4c8a-b8c7-1229f386296f), state that a joint-committee activity counts only if it is also a VAT art. 20 § 2 work, or merge into lk-88bfb069-9fc6-4654-89cf-681963ecfae8 after correction; remove the outdated 'not read' limitation.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same correction as a/f1; not merged into lk-88bfb069 because the two records cover different page passages (VAT-type works versus joint-committee items) and both now state the cumulative rule; lk-f77164ce linked.",
+          "resolutionEvidence": [
+            "e8",
+            "e10",
+            "e15",
+            "p-92e2747bcaa214842902fd28",
+            "p-b0ee9b76d7ce79af5da1b7fa"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cd6b4a2a1c64ba2b4b311d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a84955b8042414a50b59d682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b1565de284a285ec7c2821",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 (joint-committee competence; not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: joint-committee items restated as page guidance limited by the RD art. 3, 1° cumulative condition; stale and inaccurate limitations removed."
+    },
+    {
+      "propositionId": "lk-d2e06824-c770-4fa7-b0c5-45f93ca6e68b",
+      "inputSha256": "47009f556af5c58e501661d9e3ea730adfd9339110c69e4fa453dd649b364b46",
+      "outputSha256": "9bf052ff670ad060fb53017dde2d3ead64a658f54bf33e69f165585c38c10fd4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Six exclusions with distinct conditions are bundled; acceptable as one scope-exclusion list of RD art. 1 but the quantities differ per category.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e6"],
+          "proposedCorrection": "Optionally note that each category is independent; no split needed given low construction relevance.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per item as proposed by b/f1; each successor states its own conditions and limits.",
+          "resolutionEvidence": ["p-d4495f87122afadeb081cf88"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Six independently amendable exclusions of RD 20 March 2007 art. 1 (6° public-service employees, 7° international public-law institutions, 8° diplomatic and consular missions, 9° sports, 10° artists, 11° researchers) with different actors and different duration limits are combined in one record. Each item also has its own conditions that the compressed action drops (9° and 11°: residing abroad and employed by an employer or institution established abroad; 10° stay needed for the activities).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into one exception record per item of art. 1, 6° to 11°, each with its full conditions and quantity, keeping the report-to-the-King explanations as limitations; retain this record with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified RD art. 1, 6°-11° in the consolidated text (no amendment markers on these items). Split into six successors, one per item, each stating the chapter-scope chapeau, the entry into force of 1 April 2007 (art. 12), its full conditions (9° and 11°: residing abroad and employed by an employer or institution established abroad; 10°: stay needed for the activities at most 21 days per quarter) and the report-to-the-King explanations as explanatory only. Original kept with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-d4495f87122afadeb081cf88", "p-f17a6adfa887a3bc73625a64"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17a6adfa887a3bc73625a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa5b45c810cb34419c25e370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f03460ee95b20ffd096c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b95e96d8f0993975ce40994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71f79254c3060f412fc1f81b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-db4954ee-adcb-4656-8f32-ac88461f90aa, lk-786ab072-8171-4272-bf4e-8106442c01e2, lk-bd7305a1-96c5-4380-895b-321d7df9fb50, lk-764a947b-a2d4-448a-a4e0-ca8996395773, lk-f897c7b0-ec38-459a-af7c-00d106f98f0e, lk-012e47c6-9be7-45fc-bcbc-938479d488f8.",
+      "successorIds": [
+        "lk-db4954ee-adcb-4656-8f32-ac88461f90aa",
+        "lk-786ab072-8171-4272-bf4e-8106442c01e2",
+        "lk-bd7305a1-96c5-4380-895b-321d7df9fb50",
+        "lk-764a947b-a2d4-448a-a4e0-ca8996395773",
+        "lk-f897c7b0-ec38-459a-af7c-00d106f98f0e",
+        "lk-012e47c6-9be7-45fc-bcbc-938479d488f8"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7951 propositions valid; only pre-existing date warnings, none for the assigned or successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 7951 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w12/stage-imp/run-lr5-opus-w12-722d-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

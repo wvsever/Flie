@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eb08758ca357f1ab28965e23",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-fix3-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1e57a1facd03a3b0c49998e20609dedf2271bb48",
+  "startedAt": "2026-12-16T13:45:22Z",
+  "completedAt": "2026-12-16T13:50:07Z",
+  "assigned": [
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "lk-c099f570-7b7a-4458-909f-cc1fa10df07f"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "3422e5f42e5d889eb2285cd25ddd90d3db57de7b16c3507c5ef63f7ac817394f",
+      "outputSha256": "1494fbdcacd1b273d23006c3f71d54e25cbadca3cea5b6667d27f0f60c4ac40a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[Review run-lr5-opus-w15-fin3-fa f1] The record says only the royal decree of 25 November 1991 was checked and that whether any other instrument requires an employer declaration in a d)-only case 'is not established by an archived text', and the title and conditions conclude that E21's after-30/09 instruction is 'RVA practice only'. But the implementing ministerial decree of 26 November 1991 is archived (unemployment-ministerial-decree-1991, Justel update to 23-10-2026) and its art. 87, first paragraph, 3° (passage p-deff2d08edc2fe25eacb98e1), adopted under RD art. 138, provides that the temporary-unemployment benefit application is form C3.2-Werknemer 'vervolledigd met het tweede exemplaar van het \"bewijs van tijdelijke werkloosheid\" C 3.2-Werkgever, in de hypotheses vermeld in artikel 133, § 1, 4°' of the royal decree; since the ministerial decree of 14 June 2017 (from 1 January 2018) that reference lists no letters, so on its wording it covers d) too, and art. 87, second paragraph, lets the electronic transmission under art. 138bis replace the forms. That binding text bears directly on whether the employer's ASR scenario 2 in the after-30/09 case is mere practice. Art. 137, § 1, 2°, c), still lists only a) to c), so the own-initiative duty is not extended, but the unqualified 'RVA practice only' conclusion and the 'not established by an archived text' limitation are not supported once the archived ministerial decree is read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e18", "e22", "e23"],
+          "proposedCorrection": "Read ministerial decree of 26 November 1991, art. 87 (and its footnote 5, MB 2017-06-14/12 from 1 January 2018), add it as evidence, and restate: RD art. 137, § 1, 2°, c), imposes the own-initiative duty only in cases a) to c); MD art. 87, 3°, makes the employer's second copy (C3.2-Werkgever, electronically the ASR scenario 2 under art. 138bis) part of the benefit application in all art. 133, § 1, 4°, hypotheses, including d); whether the employer must therefore provide it in a d)-only case filed ex officio, and on whose initiative, is a reading to record as an open question, not 'RVA practice only'. Replace the 'not established by an archived text' limitation and align the title; check the same point in lk-c099f570-7b7a-4458-909f-cc1fa10df07f.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: RD art. 137, § 1, 2°, c) (p-03f9c371ff57b0670446cdde) lists only a) to c); RD art. 133, § 1, 4°, d) (p-4119770423d9dea987d8737e) has a d)-only application filed ex officio; RD art. 138, first paragraph, 1° (p-6cd4076fd47c97fcff5be809) lets the Minister determine the documents that count as the application; MD 26 November 1991 art. 87, first paragraph, 3° (p-deff2d08edc2fe25eacb98e1; letters after '4°' deleted by MD 14 June 2017 from 1 January 2018) makes the C 3.2-Werknemer form completed with the employer's second copy C 3.2-Werkgever the application in all art. 133, § 1, 4°, hypotheses, and its second paragraph accepts art. 138bis electronic transmission instead. Art. 87 states what the application consists of; it does not address the employer, set a trigger or deadline, or say how it applies to an ex officio filing, so no archived binding text establishes an own-initiative employer duty in a d)-only case. That point is already the open question Q-7813be60-b184-4102-a7b6-1ee366c79831 (documentation only; default: express a) to c) duty, wider duty unknown), which already cites MD art. 87; no new register entry. The record now adds MD art. 87 and RD art. 138 as evidence, states what each text requires, drops 'RVA practice only', keeps the leaflet labelled as guidance, links Q-7813be60 and tells Flie to show the case neither as a confirmed statutory duty nor as optional.",
+          "resolutionEvidence": [
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "e18",
+            "e22",
+            "e23",
+            "p-deff2d08edc2fe25eacb98e1",
+            "p-6cd4076fd47c97fcff5be809"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Review run-lr5-opus-w15-fin3-fa f2] The limitation gives the wording of art. 137, § 1, 2°, c), as that of the royal decree of 24 September 2006 from 1 October 2006; the consolidated text also shows a deletion '[8 ...]8' after 'a), b) en c)' by the royal decree of 14 June 2017 (in force 1 January 2018). The operative list a) to c) is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Mention that the current wording of art. 137, § 1, 2°, c), results from the royal decrees of 24 September 2006 (from 1 October 2006) and 14 June 2017 (deletion, from 1 January 2018).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived art. 137 footnotes: '[8 ...]8' after 'a), b) en c)' is KB 2017-06-14/11, art. 3, in force 1 January 2018. The limitation now names the royal decrees of 24 September 2006 (from 1 October 2006) and 14 June 2017 (from 1 January 2018) and says the deletion leaves the list a) to c) unchanged.",
+          "resolutionEvidence": ["e18", "p-03f9c371ff57b0670446cdde"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Review run-lr5-opus-w15-fin3-fb f1] The record concludes that E21's after-30/09 ASR instruction is 'RVA practice only' and says in its limitations that only the royal decree was checked and that no archived text establishes an employer declaration in a d)-only case. The archived binding implementing ministerial decree of 26 November 1991 (unemployment-ministerial-decree-1991, art. 87, first paragraph, 3°, in force since 1 January 2004, as amended from 1 January 2018) defines the benefit application of a temporarily unemployed worker 'in de hypotheses vermeld in artikel 133, § 1, 4°' of the royal decree, i.e. including d), as form C3.2-Werknemer 'vervolledigd met het tweede exemplaar van het bewijs van tijdelijke werkloosheid C 3.2-Werkgever', and its second paragraph dispenses with the forms where the data are transmitted electronically under art. 138bis (the ASR). So binding text does treat the employer's second copy (ASR scenario 2) as part of the d) application, even though art. 137, § 1, 2°, c), of the royal decree lists an own-initiative employer duty only for a) to c). Labelling the E21 instruction as mere RVA practice and telling Flie not to present it as a legal requirement rests on an incomplete reading of archived binding texts that the brief names.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e22", "e23"],
+          "proposedCorrection": "Read and cite art. 87, first paragraph, 3°, and second paragraph, of the ministerial decree of 26 November 1991 (passage p-deff2d08edc2fe25eacb98e1). Restate the divergence: the royal decree (art. 137, § 1, 2°, c)) imposes the own-initiative employer duty only in cases a) to c); the ministerial decree makes the employer's second copy (or its electronic transmission) part of the benefit application in every art. 133, § 1, 4°, hypothesis including d), where the payment institution files ex officio. Whether that creates an employer obligation in a d)-only case is therefore unresolved between the two binding texts, not 'RVA practice only'; record it as an open question (or link the existing one) and reword the title, condition 2, limitation 2 and the Flie limitation accordingly (e.g. 'Flie must not present it as a confirmed statutory employer duty, nor as optional'). Apply the same correction to the E29/T79 counterpart lk-c099f570.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: RD art. 137, § 1, 2°, c) (p-03f9c371ff57b0670446cdde) lists only a) to c); RD art. 133, § 1, 4°, d) (p-4119770423d9dea987d8737e) has a d)-only application filed ex officio; RD art. 138, first paragraph, 1° (p-6cd4076fd47c97fcff5be809) lets the Minister determine the documents that count as the application; MD 26 November 1991 art. 87, first paragraph, 3° (p-deff2d08edc2fe25eacb98e1; letters after '4°' deleted by MD 14 June 2017 from 1 January 2018) makes the C 3.2-Werknemer form completed with the employer's second copy C 3.2-Werkgever the application in all art. 133, § 1, 4°, hypotheses, and its second paragraph accepts art. 138bis electronic transmission instead. Art. 87 states what the application consists of; it does not address the employer, set a trigger or deadline, or say how it applies to an ex officio filing, so no archived binding text establishes an own-initiative employer duty in a d)-only case. That point is already the open question Q-7813be60-b184-4102-a7b6-1ee366c79831 (documentation only; default: express a) to c) duty, wider duty unknown), which already cites MD art. 87; no new register entry. The record now adds MD art. 87 and RD art. 138 as evidence, states what each text requires, drops 'RVA practice only', keeps the leaflet labelled as guidance, links Q-7813be60 and tells Flie to show the case neither as a confirmed statutory duty nor as optional.",
+          "resolutionEvidence": [
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "e18",
+            "e22",
+            "e23",
+            "p-deff2d08edc2fe25eacb98e1",
+            "p-6cd4076fd47c97fcff5be809"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Review run-lr5-opus-w15-fin3-fb f2] The art. 137, § 1, 2°, c), wording is attributed to the royal decree of 24 September 2006 from 1 October 2006, but the archived text also carries a later deletion [8] after 'a), b) en c)' (royal decree of 14 June 2017, from 1 January 2018), and 2°, a), was repealed by the royal decree of 9 July 2024 from 1 January 2025.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Say 'wording as amended by the royal decrees of 24 September 2006 (from 1 October 2006) and 14 June 2017 (from 1 January 2018)'.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived art. 137 footnotes: '[8 ...]8' after 'a), b) en c)' is KB 2017-06-14/11, art. 3, in force 1 January 2018. The limitation now names the royal decrees of 24 September 2006 (from 1 October 2006) and 14 June 2017 (from 1 January 2018) and says the deletion leaves the list a) to c) unchanged.",
+          "resolutionEvidence": ["e18", "p-03f9c371ff57b0670446cdde"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d35ac24e49240a85eda1f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c719cdb0e952b9cd0d51e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab": "6336c0804c6eac98fe25756ef06a2f27e2c8c7e5e2941f254b5446277f47fead",
+        "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66",
+        "lk-59d3fab5-c421-4b53-918b-526ed345cbde": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
+        "lk-c099f570-7b7a-4458-909f-cc1fa10df07f": "4d3913c3c88f4f0c16730468382763e2361db532b4df45d975466930afe7bbb3"
+      },
+      "notes": "MD 26 November 1991 art. 87 (e39-e41) and RD art. 138 (e42) added; 'RVA practice only' replaced by what each binding text requires in a d)-only case with a link to the existing Q-7813be60; art. 137 wording dates completed. No register change."
+    },
+    {
+      "propositionId": "lk-c099f570-7b7a-4458-909f-cc1fa10df07f",
+      "inputSha256": "0f3ab26a059a641dfab1c6ff72437487032bf4de7903410c197083bbda88f9bc",
+      "outputSha256": "4d3913c3c88f4f0c16730468382763e2361db532b4df45d975466930afe7bbb3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Orchestrator finding, from final reviews run-lr5-opus-w15-fin3-fa f1 and -fb f1 on the E21 counterpart lk-0039a617-357b-4042-8062-0cc9b51403fe] The record concludes that the leaflets' after-30-September instruction is 'RVA practice only' and 'no statutory employer duty' on the royal decree alone, without reading art. 87, first paragraph, 3°, and second paragraph, of the archived ministerial decree of 26 November 1991, which makes the employer's second copy C 3.2-Werkgever (or its art. 138bis electronic transmission) part of the benefit application in all art. 133, § 1, 4°, hypotheses, d) included on its current wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e20", "e24", "e25"],
+          "proposedCorrection": "Add MD art. 87 as evidence, state what each binding text requires of the employer in a d)-only case, keep the leaflets labelled as guidance and link the open question instead of concluding.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: RD art. 137, § 1, 2°, c) (p-03f9c371ff57b0670446cdde) lists only a) to c); RD art. 133, § 1, 4°, d) (p-4119770423d9dea987d8737e) has a d)-only application filed ex officio; RD art. 138, first paragraph, 1° (p-6cd4076fd47c97fcff5be809) lets the Minister determine the documents that count as the application; MD 26 November 1991 art. 87, first paragraph, 3° (p-deff2d08edc2fe25eacb98e1; letters after '4°' deleted by MD 14 June 2017 from 1 January 2018) makes the C 3.2-Werknemer form completed with the employer's second copy C 3.2-Werkgever the application in all art. 133, § 1, 4°, hypotheses, and its second paragraph accepts art. 138bis electronic transmission instead. Art. 87 states what the application consists of; it does not address the employer, set a trigger or deadline, or say how it applies to an ex officio filing, so no archived binding text establishes an own-initiative employer duty in a d)-only case. That point is already the open question Q-7813be60-b184-4102-a7b6-1ee366c79831 (documentation only; default: express a) to c) duty, wider duty unknown), which already cites MD art. 87; no new register entry. The record now adds MD art. 87 and RD art. 138 as evidence, states what each text requires, drops 'RVA practice only', keeps the leaflet labelled as guidance, links Q-7813be60 and tells Flie to show the case neither as a confirmed statutory duty nor as optional.",
+          "resolutionEvidence": [
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e24",
+            "e25",
+            "p-deff2d08edc2fe25eacb98e1",
+            "p-6cd4076fd47c97fcff5be809"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Orchestrator finding, from final reviews run-lr5-opus-w15-fin3-fa f2 and -fb f2 on lk-0039a617] The record relies on the art. 137, § 1, 2°, c), list a) to c) without giving its wording dates, including the royal decree of 14 June 2017 deletion (from 1 January 2018).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e20"],
+          "proposedCorrection": "Name the royal decrees of 24 September 2006 and 14 June 2017 as the source of the current wording.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived art. 137 footnotes: '[8 ...]8' after 'a), b) en c)' is KB 2017-06-14/11, art. 3, in force 1 January 2018. The limitation now names the royal decrees of 24 September 2006 (from 1 October 2006) and 14 June 2017 (from 1 January 2018) and says the deletion leaves the list a) to c) unchanged.",
+          "resolutionEvidence": ["e33", "p-03f9c371ff57b0670446cdde"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-686cc12352552097fbeaa788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909749bd9f46a0653b92d858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab5e847249b6339b1561214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab": "6336c0804c6eac98fe25756ef06a2f27e2c8c7e5e2941f254b5446277f47fead",
+        "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66"
+      },
+      "notes": "Same correction as lk-0039a617 (orchestrator finding): MD art. 87 (e29-e31), RD art. 138 (e32) and the art. 137 list (e33) added; Q-7813be60 linked; art. 137 wording dates given."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 after the edits; warnings only for unrelated records; all quotes re-found in the archived passages"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8177 records, 1929 edges: 0 errors, 19 warnings (unrelated), 0 dependency cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-fix/run-lr5-opus-w15-fix3-fix",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file, 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}

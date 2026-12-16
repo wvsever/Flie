@@ -1,0 +1,602 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-945795c96d78721ace2441ac",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-9457-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:54Z",
+  "completedAt": "2026-12-16T07:05:07Z",
+  "assigned": [
+    "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+    "lk-2542192b-616d-48ce-aa0a-c893107bb971",
+    "lk-6eb2b105-6b63-4789-91b1-6568a98c72a6",
+    "lk-7549aa6e-797a-4b00-8a50-637f785a7e1e",
+    "lk-81af1b60-17ac-432a-8eee-9c835fbd3900",
+    "lk-ab43e406-813f-435f-b551-730099501a93",
+    "lk-b3b8422c-4edf-4698-9e51-db878f51130a",
+    "lk-e2e91c92-d952-4ca1-a236-00b305854907",
+    "lk-f7e4af62-1b3d-4171-9607-d319da58ddbb",
+    "lk-f8963d75-a18c-48ba-ac62-115169a0138b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+      "inputSha256": "0b31eeac106308debbfdf01f7e15833e3e28fc2754278da1e5e09940e3ebeb34",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record states the penalty as 6 months to 3 years and/or EUR 600-6,000 without any effective period. Flemish art. 16 applies Book 1 of the Criminal Code to these offences, and from 1 September 2026 (Act of 29 February 2024, art. 38) the new Criminal Code art. 78 reads a special-law penalty with a maximum of one to three years' imprisonment as a level-2 penalty, multiplies the special-law fine amounts by 8 (with surcharges applying only to facts before entry into force) and changes attempt and mitigating-circumstance rules. The quantity therefore reflects only the pre-1 September 2026 reading and is stale for current facts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep the Flemish nominal amounts as the text of art. 12/1, but add a timing entry and limitation: for facts from 1 September 2026 the penalty is read under Criminal Code Book I art. 78 (criminal-code-book-1-introduction-act-2024-02-29, art. 78 §1 7° and second paragraph): level-2 penalty, fine range = nominal amount x 8; for earlier facts the nominal amounts are increased by the surcharges in force at the time. Cite art. 16_VLAAMS_GEWEST as the link applying Book 1.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Flemish art. 14 (doubling of the maximum on recidivism within five years) and art. 12/1, §2 (special confiscation) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention art. 14_VLAAMS_GEWEST recidivism doubling and the confiscation of art. 12/1, §2 in limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e275a8584fc15f557e39f99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "0b31eeac106308debbfdf01f7e15833e3e28fc2754278da1e5e09940e3ebeb34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders employing third-country nationals is an employer within Flemish art. 12/1 and the offence also triggers chain liability under art. 12/4.",
+        "blind": true
+      },
+      "notes": "Text of Flemish art. 12/1 quoted correctly (version from 1 January 2017, wording changed 1 January 2024); no later Flemish amendment found up to the decree of 19 June 2026. Penalty reading after 1 September 2026 is missing."
+    },
+    {
+      "propositionId": "lk-2542192b-616d-48ce-aa0a-c893107bb971",
+      "inputSha256": "c66e62d12ac31e81a527f414b12256b25fb10f27df7a046bb4cbc2b9092e08ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "The record presents the art. 6 wording as taking effect on 1 January 2026, but the archived consolidated Act (foreign-workers-act-1999, art. 12/4_VLAAMS_GEWEST footnote 4 and the 'toekomstig recht' version) shows that art. 12/4, §1, second paragraph, 2° was replaced by the Flemish decree of 27 June 2025 (DVR 2025-06-27/09, art. 3) with effect from the same date, 1 January 2026, and amended again by the decree of 19 June 2026 (art. 2, from 19 July 2026). Under that wording the due-diligence condition applies only when the direct contractor or subcontractor belongs to the risk sectors or activities, the principal is added and a natural-person principal acting for private purposes is excluded. The 2023 wording of 2° (due diligence regardless of sector) therefore never applied as such; only the reason for the principal's addition is noted in the actor text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e12", "e13"],
+          "proposedCorrection": "Add a timing entry and limitation: the 2023 wording of art. 12/4, §1, second paragraph, 2° was replaced with effect from 1 January 2026 by the decree of 27 June 2025 (not archived; known from the Justel consolidated Act), which limits due diligence to risk-sector direct (sub)contractors, adds the principal and excludes private natural-person principals; the decree of 19 June 2026 added 'or activities' and the power to set extra conditions (from 19 July 2026). Point to the consolidated art. 12/4 record for the rule in force.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 6 also extends the predicate offences to art. 12/1, §1 and to self-employed foreign nationals (art. 22, 1° of the decree of 15 October 2021), keeps liability where the party knew in advance, allows proof of knowledge by any means and multiplies the fine; the action omits these.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List these changes briefly in the action or limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac207e467a7acdb71edbf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0724e43c5aaba6361f3440eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8095ef04504b79054e1ff000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-386eb0535ffd1a70e846ea91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa1d542ac38580a180ce8b8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c607e6fe65e626959511db39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4c27cd412b82bfefc07df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd93c4d1190dfdc98c4752b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)",
+        "Flemish decree of 27 June 2025 (DVR 2025-06-27/09) amending art. 12/4 - not archived; read only via the Justel consolidated Act"
+      ],
+      "attestation": {
+        "propositionSha256": "c66e62d12ac31e81a527f414b12256b25fb10f27df7a046bb4cbc2b9092e08ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chain liability for illegal employment by a direct subcontractor applies to Flemish construction contractors appointing subcontractors.",
+        "blind": true
+      },
+      "notes": "Quotes and dates verified (art. 15; government decree 26 April 2024 art. 2; decree of 20 December 2024 moving the date to 1 January 2026)."
+    },
+    {
+      "propositionId": "lk-6eb2b105-6b63-4789-91b1-6568a98c72a6",
+      "inputSha256": "0fd0f30d7da4513ad1fd432c2747e3001a6875b8d8f0818a1e4097a4c89ca34f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-203c8bd2208d55c4e00a2641",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-137c4f67df64ff1ee7ea98da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3c4496ec3b91ffe39abfd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "0fd0f30d7da4513ad1fd432c2747e3001a6875b8d8f0818a1e4097a4c89ca34f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction employer holding work authorisations for third-country workers is exposed to withdrawal after a chain-liability sanction.",
+        "blind": true
+      },
+      "notes": "Art. 13, §2 (version 1535531 from 1 January 2026, as amended by the decree of 28 November 2025, art. 3) matches; exceptions for art. 17, 3° (Blue Card) and the 3°, 6°, 7°, 8°, 18° categories and seasonal workers are correct."
+    },
+    {
+      "propositionId": "lk-7549aa6e-797a-4b00-8a50-637f785a7e1e",
+      "inputSha256": "84f75fc05c29244fd22d1d92d59fbc49ca3421d85272d3a2e5f233ca581dc10e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b73071527318f5e476287704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ebd6ae9f0cab141cfb0f6ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cede6f62eac9388bf56ddfdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66ac7d49da23267eabb7c862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)",
+        "Brussels ordinance of 1 February 2024 replacing the Act for the Brussels-Capital Region"
+      ],
+      "attestation": {
+        "propositionSha256": "84f75fc05c29244fd22d1d92d59fbc49ca3421d85272d3a2e5f233ca581dc10e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any construction company employing foreign workers must identify which regional version of the Act applies.",
+        "blind": true
+      },
+      "notes": "Title block verified: Brussels repeal by ORD 2024-02-01/18 from 1 October 2024, update to 9 July 2026, entry into force 1 July 1999; the copy already shows later Flemish changes (19 July 2026) as future law."
+    },
+    {
+      "propositionId": "lk-81af1b60-17ac-432a-8eee-9c835fbd3900",
+      "inputSha256": "c7ddf3a847603f9220abecdf35968df574e0d741537a5bc268b28f8d829704ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "c7ddf3a847603f9220abecdf35968df574e0d741537a5bc268b28f8d829704ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works of art. 30bis subject to the declaration of works are a listed risk sector, directly relevant to construction subcontracting in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 79/3 version from 16 October 2026 (decree of 4 September 2026, art. 2) matches the quotes; legal basis art. 12/4, §1, second paragraph, 2° as amended by the decrees of 27 June 2025 and 19 June 2026."
+    },
+    {
+      "propositionId": "lk-ab43e406-813f-435f-b551-730099501a93",
+      "inputSha256": "b2bb8ed583e54b2755cd52b5ebea2cca34a1aacf507b444e47cc7232e7091e4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Since 1 September 2026 Book I of the Criminal Code is the new Book I (Act of 29 February 2024, art. 38); art. 78, §§4-5 makes the inclusion of chapter VII and art. 85 of the 1867 code by a special law decisive for participation and mitigating circumstances, which gives art. 16_VLAAMS_GEWEST continued weight. The limitation flags the cross-reference issue but could name the new Code's entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that the new Book I entered into force on 1 September 2026 and that art. 78 governs how the Act's penalties are read from then on."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "b2bb8ed583e54b2755cd52b5ebea2cca34a1aacf507b444e47cc7232e7091e4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Governs how penalties for foreign-worker offences in Flanders, including those committed by construction employers, are applied.",
+        "blind": true
+      },
+      "notes": "Text and footnote verified."
+    },
+    {
+      "propositionId": "lk-b3b8422c-4edf-4698-9e51-db878f51130a",
+      "inputSha256": "402e7de4d757ff8b8ac8c6181f75275c8833d733c0a1492560705b0a06473628",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The reason for dropping the passport comes from the preamble (motivering) of the decree of 4 September 2026, not its operative text; the removal itself is operative (art. 1). It is not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Move the passport removal to timing and mark the reason as the decree's stated motive."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f882754dde995e535a26d74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c799f37a2e86833777f1ccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9947f33c55b16efd6543dbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bf9b0d4b847b8a67d89ca2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "402e7de4d757ff8b8ac8c6181f75275c8833d733c0a1492560705b0a06473628",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors in Flanders appointing risk-sector subcontractors must collect this evidence to keep the exemption from chain liability.",
+        "blind": true
+      },
+      "notes": "Art. 79/1 version from 16 October 2026 and the earlier version from 1 January 2026 (decree of 24 October 2025, art. 3) checked."
+    },
+    {
+      "propositionId": "lk-e2e91c92-d952-4ca1-a236-00b305854907",
+      "inputSha256": "5055ae82a21677a19b3201f2ded70e22ae66e7603597e063e028ea2c9c492812",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e58c01e2e1c031e2bb117e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd8a2366ca09cea18fa150a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-203c8bd2208d55c4e00a2641",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a330f3ce496a8f0b1f1cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3bd110eb5969adf722977c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-019cd8e06bc0c52c2d6def8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "5055ae82a21677a19b3201f2ded70e22ae66e7603597e063e028ea2c9c492812",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Shows that a chain-liability sanction can block future work authorisations for a Flemish construction employer.",
+        "blind": true
+      },
+      "notes": "Art. 12, §2 version from 1 January 2026 and the decree of 28 November 2025, art. 2, verified; the action uses 'including' so omitted grounds (4°, 5°, 6°, 8°) are acceptable."
+    },
+    {
+      "propositionId": "lk-f7e4af62-1b3d-4171-9607-d319da58ddbb",
+      "inputSha256": "117aacfbd81cef261763623cbb7bf4d75b911889760bddb33cfc280248320dc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a3c4496ec3b91ffe39abfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-636753e6f7ee1dd094241618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d060d4bc5f0d0773a849e7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e6aad92c96d0198f0095d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737c3dedc4ea309cab12ea52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-019cd8e06bc0c52c2d6def8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d9b17eab3295adc1b1eaa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c43df715a0a672bab72ea35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88847a971819fdff33d935a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616c26cb9ca9badcb08aaee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb06ef3ec676e4edf2e9a00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "117aacfbd81cef261763623cbb7bf4d75b911889760bddb33cfc280248320dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction subcontractors established in the EEA or Switzerland often post third-country workers to Flemish sites.",
+        "blind": true
+      },
+      "notes": "Art. 16, §2, 2° (version from 1 January 2026), art. 6 and the decree of 28 November 2025 arts. 4 and 17 verified; cumulative 'al' conditions correct."
+    },
+    {
+      "propositionId": "lk-f8963d75-a18c-48ba-ac62-115169a0138b",
+      "inputSha256": "96d6bd66185c0b2b7a4578c41cb188520eaaae1566f8f2e68f8e2c58416b389e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 8, 1°, a) also replaces 'geeist' by 'gevraagd' in §4, 3°; the action omits it, and the title's 'extended to misleading intermediaries' overstates a rewording of an existing ground.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention the §4, 3° wording change and describe §4, 4° as replaced rather than extended."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34b79d2606ed83d6a7980276",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89e1152178f729ecb31a4f58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8095ef04504b79054e1ff000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-386eb0535ffd1a70e846ea91",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)",
+        "Flemish decree of 30 April 2004 on social supervision (art. 13/6 consolidated text) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "96d6bd66185c0b2b7a4578c41cb188520eaaae1566f8f2e68f8e2c58416b389e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Administrative fines under art. 13/6 can reach chain parties in Flemish construction.",
+        "blind": true
+      },
+      "notes": "Art. 8 and art. 15 verified; art. 8, 2° took effect 1 January 2026 under the government decrees of 26 April 2024 and 20 December 2024."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

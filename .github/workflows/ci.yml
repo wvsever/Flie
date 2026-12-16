@@ -40,6 +40,7 @@ jobs:
       mode: ${{ steps.scope.outputs.mode }}
       format_paths: ${{ steps.scope.outputs.format_paths }}
       format_head: ${{ steps.scope.outputs.format_head }}
+      tested_head: ${{ steps.scope.outputs.tested_head }}
     steps:
       # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
       # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
@@ -68,6 +69,7 @@ jobs:
         run: |
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
+          python3 .github/scripts/test-merge-queue-recovery.py
           python3 .github/scripts/test-queue-cancellation-report.py
       - name: Classify changes
         id: scope
@@ -104,9 +106,10 @@ jobs:
         run: npm run check:repo
 
   format:
-    # Formatting and repository checks are independent of legal_index once the scope and history guard pass.
+    # Legal records and standalone queue tooling share repository/format checks.
+    # Queue regression tests already run in scope against the same tested tree.
     needs: scope
-    if: needs.scope.outputs.mode == 'legal'
+    if: needs.scope.outputs.mode == 'legal' || needs.scope.outputs.mode == 'queue-tooling'
     name: Legal formatting and repository checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -123,7 +126,7 @@ jobs:
           cache: npm
       - name: Documentation, secret, licence and release-note checks
         run: npm run check:repo
-      - name: Check changed legal files with locked Prettier
+      - name: Check changed reduced-scope files with locked Prettier
         env:
           FORMAT_PATHS: ${{ needs.scope.outputs.format_paths }}
           FORMAT_HEAD: ${{ needs.scope.outputs.format_head }}
@@ -131,7 +134,7 @@ jobs:
 
   static:
     needs: scope
-    if: needs.scope.outputs.mode == 'full'
+    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal-tooling'
     name: Static and repository checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -142,6 +145,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ needs.scope.outputs.tested_head }}
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -202,6 +206,19 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -243,6 +260,19 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -302,6 +332,19 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -368,6 +411,14 @@ jobs:
             !/scripts/legalfactory/
             !/scripts/legal-*.py
             !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -400,6 +451,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/ci-validation-reuse.py prepare "$BROWSER_SUITE"
+
+      - name: Publish browser runtime inventory for diagnostics
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.browser_reuse.outputs.runtime_inventory != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-runtime-${{ matrix.project }}-shard-${{ matrix.shard }}
+          path: ${{ steps.browser_reuse.outputs.runtime_inventory }}
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
 
       - name: Build frontend for local Worker
         if: steps.browser_reuse.outputs.hit != 'true'
@@ -452,6 +514,19 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
+            !/.github/scripts/acquire-legal-sources.py
+            !/.github/scripts/import-reviewed-legal-sources.py
+            !/.github/scripts/legal-acquisition-attempts.py
+            !/.github/scripts/legal-acquisition-backlog.py
+            !/.github/scripts/legal-acquisition-review-queue.py
+            !/.github/scripts/test-acquire-legal-sources-language.py
+            !/.github/scripts/test-legal-acquisition-backlog.py
+            !/.github/scripts/test-import-reviewed-legal-sources.py
           sparse-checkout-cone-mode: false
           filter: blob:none
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -482,7 +557,7 @@ jobs:
 
   legal_index:
     needs: scope
-    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal'
+    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal' || needs.scope.outputs.mode == 'legal-tooling'
     name: Legal knowledge index
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -495,6 +570,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1 # the history guard runs in scope
+          ref: ${{ needs.scope.outputs.tested_head }}
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -599,6 +675,17 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
+      - name: Legal tooling and acquisition regressions
+        if: needs.scope.outputs.mode == 'legal-tooling'
+        run: |
+          set -euo pipefail
+          for script in scripts/test-legal-factory-policy.py scripts/test-legal-lr7-c.py scripts/test-legal-lr7-d.py scripts/test-legal-lr7-source-blockers.py scripts/test-legal-quality.py scripts/test-legal-rejection-inventory.py scripts/test-legal-source-coverage.py .github/scripts/test-acquire-legal-sources-language.py .github/scripts/test-legal-acquisition-backlog.py; do
+            python3 "$script"
+          done
+          if [[ -f .github/scripts/test-import-reviewed-legal-sources.py ]]; then
+            python3 .github/scripts/test-import-reviewed-legal-sources.py
+          fi
+
       - name: Look up trusted archive validation receipt
         id: archive_reuse
         env:
@@ -606,19 +693,32 @@ jobs:
           CI_REUSE_DISABLED: ${{ inputs.full }}
         run: python3 .github/scripts/ci-validation-reuse.py prepare archive
 
+      - name: Look up trusted isolated Factory fixture receipt
+        id: fixture_reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_REUSE_DISABLED: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-validation-reuse.py prepare legal-fixtures
+
       - name: Validate archive and isolated Factory fixtures in parallel
         id: archive_record
-        # Only the deterministic archive scans may be reused. Evidence,
-        # temporal predicates, history and Factory fixtures always run.
+        # Evidence, temporal predicates and history always run. Only the
+        # deterministic archive scans and four isolated synthetic fixture
+        # suites can reuse a successful trusted-main receipt.
         env:
           ARCHIVE_REUSE: ${{ steps.archive_reuse.outputs.hit }}
+          FIXTURE_REUSE: ${{ steps.fixture_reuse.outputs.hit }}
           CI_REUSE_DISABLED: ${{ inputs.full }}
         run: |
           set -euo pipefail
           checks=(
             'Evidence::python3 scripts/legal-review.py check --validation-cache .cache/legal-review/passes.json'
-            'Factory fixtures::failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed"'
           )
+          if [[ "$FIXTURE_REUSE" != true ]]; then
+            checks+=(
+              'Factory fixtures::python3 .github/scripts/ci-validation-reuse.py begin legal-fixtures && (failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed") && python3 .github/scripts/ci-validation-reuse.py record legal-fixtures'
+            )
+          fi
           if [[ "$ARCHIVE_REUSE" != true ]]; then
             checks+=(
               'Archive scans::python3 .github/scripts/ci-validation-reuse.py begin archive && bash .github/scripts/run-parallel.sh "Navigation index::python3 scripts/legal-index.py --check" "Archived-source personal data::python3 scripts/legal-personal-data.py --check" && python3 .github/scripts/ci-validation-reuse.py record archive'
@@ -633,6 +733,17 @@ jobs:
         with:
           name: ${{ steps.archive_record.outputs.key }}
           path: ${{ runner.temp }}/ci-verdict-archive/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+      - name: Publish trusted isolated Factory fixture receipt on main
+        if: success() && steps.archive_record.outputs.fixtures_publish == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.archive_record.outputs.fixtures_key }}
+          path: ${{ runner.temp }}/ci-verdict-legal-fixtures/receipt.json
           if-no-files-found: error
           retention-days: 7
           overwrite: true
@@ -682,19 +793,19 @@ jobs:
           set -euo pipefail
           [[ "$SCOPE_RESULT" == success ]] || exit 1
           case "$MODE" in
-            full|legal|markdown) ;;
+            full|legal|legal-tooling|queue-tooling|markdown) ;;
             *) echo "Invalid CI scope: $MODE"; exit 1 ;;
           esac
           failed=0
           expected_reduced=skipped
-          if [[ "$MODE" == legal ]]; then expected_reduced=success; fi
+          if [[ "$MODE" == legal || "$MODE" == queue-tooling ]]; then expected_reduced=success; fi
           printf 'REDUCED_LEGAL: %s (expected %s)\n' "$REDUCED_LEGAL_RESULT" "$expected_reduced"
           if [[ "$REDUCED_LEGAL_RESULT" != "$expected_reduced" ]]; then failed=1; fi
           for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO LEGAL_INDEX; do
             result_var="${job}_RESULT"
             result="${!result_var}"
             expected=skipped
-            if [[ "$MODE" == full || ( "$MODE" == legal && "$job" == LEGAL_INDEX ) ]]; then
+            if [[ "$MODE" == full || ( "$MODE" == legal && "$job" == LEGAL_INDEX ) || ( "$MODE" == legal-tooling && ( "$job" == STATIC || "$job" == LEGAL_INDEX ) ) ]]; then
               expected=success
             fi
             printf '%s: %s (expected %s)\n' "$job" "$result" "$expected"

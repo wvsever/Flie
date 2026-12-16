@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck
+from . import claims, finding_ledger, graph, policy, protocol, queue, rejection_inventory, results, source_blockers, source_recheck, temporal_attestation
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -384,7 +384,7 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
                   f["resolution"] in ("OPEN", "BOUNDED")}
     evidence_ids = {e["id"] for e in raw[pid].get("evidence", [])}
     passage_ids = {p["passageId"] for p in item["passages"] if p["outcome"] != "BLOCKED"}
-    referenced_passages = set()
+    referenced_passages = finding_ledger.validate_resolution_links(a, result, item, indexed_results)
     fresh_prop = digests[pid] == digest
     for name, d in list(a["dimensions"].items()) + list(a["productRelevance"].items()):
         v, refs, missing = d["value"], set(d["evidenceRefs"]), d["missingSources"]
@@ -572,6 +572,77 @@ def ledger_observations(data, digests, instant):
     return live, blocked
 
 
+def adversarial_candidates(rows, raw, live=(), blocked=(), ledger_provided=False):
+    """Read-only targeted discovery. Signals are observations, never a legal risk verdict or assignment.
+
+    This report may consume prior assessments; it is NOT a blind reviewer bundle.
+    Unknown scope, readiness and missing ledger data stay explicit.
+    """
+    live, blocked = set(live), set(blocked)
+    candidates = []
+    for row in rows:
+        if row["priority"] not in ("P0", "P1") or row["lifecycle"] != "ACTIVE":
+            continue
+        if row["formalStatus"] == "REJECTED":
+            continue
+        ready = row["existingFactoryReady"]
+        if ready is not True and row["formalStatus"] != "RESEARCH_REVIEWED":
+            continue
+        pid = row["propositionId"]
+        prop = raw[pid]
+        relevance = row["productRelevance"].get("construction", "UNKNOWN")
+        scope = prop.get("applicability") or {}
+        sectors = {v.strip().casefold() for v in scope.get("sectors", [])}
+        recorded_construction = (scope.get("status") == "VERIFIED" and
+                                 bool(sectors & {"construction", "bouw", "construction sector", "bouwsector"}))
+        current = [a for a in row["assessments"] if a.get("adversarialReview") and
+                   not a["staleReasons"] and a["temporalValidity"]["status"] == "VALID"]
+        historical = sum(bool(a.get("adversarialReview")) for a in row["assessments"])
+        signals = []
+        if prop.get("kind") in ("financial", "deadline", "threshold", "prohibition", "obligation"):
+            signals.append("REGULATORY_CONSEQUENCE_KIND")
+        if prop.get("conditions"):
+            signals.append("EXPLICIT_CONDITIONS")
+        if prop.get("exceptions"):
+            signals.append("EXPLICIT_EXCEPTIONS")
+        if prop.get("quantities") or prop.get("timing"):
+            signals.append("NUMERICAL_OR_TEMPORAL_BOUNDARY")
+        if prop.get("relationships") or prop.get("unresolvedReferences"):
+            signals.append("RECORDED_DEPENDENCY")
+        if (prop.get("legalValidity") or {}).get("transitional"):
+            signals.append("RECORDED_TRANSITION")
+        if row.get("conflicts"):
+            signals.append("PROJECTED_ASSESSMENT_DISAGREEMENT")
+        if row.get("sourceBlockerDiagnostics"):
+            signals.append("CURRENT_SOURCE_BLOCKER_OBSERVATION")
+        if historical and not current:
+            signals.append("HISTORICAL_ONLY_ADVERSARIAL_COVERAGE")
+        # Score measures the number of observable challenge patterns, not severity or legal risk.
+        scope_basis = ("INDEPENDENT_DIRECT" if relevance == "DIRECT" else
+                       "RECORDED_VERIFIED_SECTOR" if relevance == "UNKNOWN" and recorded_construction else
+                       "UNKNOWN" if relevance == "UNKNOWN" else "OTHER_RELEVANCE")
+        reasons = []
+        if ready is not True:
+            reasons.append("READINESS_NOT_VERIFIED")
+        if scope_basis not in ("INDEPENDENT_DIRECT", "RECORDED_VERIFIED_SECTOR"):
+            reasons.append("CONSTRUCTION_SCOPE_UNKNOWN" if scope_basis == "UNKNOWN" else "NOT_DIRECT_CONSTRUCTION")
+        if current:
+            reasons.append("CURRENT_ADVERSARIAL_COVERAGE")
+        if not ledger_provided:
+            reasons.append("LIVE_CLAIMS_NOT_CHECKED")
+        elif pid in live or pid in blocked:
+            reasons.append("LIVE_OR_BLOCKED_CLAIM")
+        candidates.append({"propositionId": pid, "propositionDigest": row["propositionDigest"],
+                           "priority": row["priority"], "factoryReady": ready,
+                           "constructionRelevance": relevance, "constructionScopeBasis": scope_basis,
+                           "riskSignals": sorted(signals), "signalCount": len(signals), "legalRisk": "UNKNOWN",
+                           "historicalAdversarialAssessments": historical,
+                           "currentAdversarialAssessments": len(current),
+                           "eligibleForTargetedDiscovery": not reasons, "reasons": reasons})
+    return sorted(candidates, key=lambda x: (not x["eligibleForTargetedDiscovery"],
+                                              x["priority"], -x["signalCount"], x["propositionId"]))
+
+
 def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     root = pathlib.Path(root)
     day(as_of)
@@ -599,6 +670,18 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     # Retain exact indexed rows only for unversioned evidence explicitly cited
     # by an epoch; legacy records without epochs remain conservative.
     snapshot_passages = {}
+    attestation_rows, invalid_attestations = temporal_attestation.read_sidecars(root)
+    for _, att in attestation_rows:
+        # Untrusted shape: collect candidate IDs without accepting the record.
+        epochs = att.get("epochs")
+        if isinstance(epochs, dict):
+            for group in epochs.values():
+                if isinstance(group, list):
+                    for epoch in group:
+                        if isinstance(epoch, dict) and isinstance(epoch.get("evidence"), list):
+                            for binding in epoch["evidence"]:
+                                if isinstance(binding, dict) and isinstance(binding.get("passageId"), str):
+                                    snapshot_passages[binding["passageId"]] = None
     if paths:
         for p in raw.values():
             refs = {ref for epoch in (p.get("legalValidity") or {}).get("intervals", [])
@@ -606,7 +689,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
             for e in p.get("evidence", []):
                 if e["id"] in refs and e.get("versionId") == "" and e.get("passageId"):
                     snapshot_passages[e["passageId"]] = None
-    passages = index_passages(root, snapshot_passages) if paths else {}
+    passages = index_passages(root, snapshot_passages) if paths or attestation_rows else {}
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     for path in paths:
         try:
@@ -620,6 +703,11 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                               "temporalValidity":temporal})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
             invalid.append({"file":path.name, "error":str(e)})
+    temporal_report = temporal_attestation.report(
+        attestation_rows, invalid_attestations,
+        json.loads((root / REVIEW / "temporal-attestation.schema.json").read_bytes()) if attestation_rows else {},
+        {e["id"]: e["assessment"] for entries in by_pid.values() for e in entries}, indexed,
+        source_registry, snapshot_passages, policies, digests, as_of)
     history = rejection_inventory._index_results(results_entries)
     source_catalog = source_blockers.Catalog(root)
     rows = []
@@ -636,6 +724,11 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                     "assessments":[{"id":e["id"], "asOf":e["assessment"]["asOf"], "staleReasons":e["staleReasons"],
                                     "temporalValidity":e["temporalValidity"],
                                     "resultReference":e["assessment"]["resultReference"],
+                                    "resultSha256":e["assessment"]["resultSha256"],
+                                    "sourceDigests":e["assessment"]["sourceDigests"],
+                                    "dependencyDigests":e["assessment"]["dependencyDigests"],
+                                    "policyVersion":e["assessment"]["policyVersion"],
+                                    "findingResolutions":e["assessment"].get("findingResolutions", []),
                                     "adversarialReview":{k:v["outcome"] for k,v in
                                                          e["assessment"].get("adversarialReview", {}).items()},
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
@@ -679,6 +772,24 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
+    summary["publishedTemporalAttestations"] = len(temporal_report["entries"]) + len(temporal_report["invalid"])
+    summary["structurallyValidTemporalAttestations"] = len(temporal_report["entries"])
+    summary["invalidTemporalAttestations"] = len(temporal_report["invalid"])
+    summary["currentlyUsableTemporalAttestations"] = 0  # Fenced publication is not implemented yet.
+    summary["temporalAttestationBlockerCounts"] = dict(collections.Counter(
+        reason for entry in temporal_report["entries"] for reason in entry["reasons"]))
+    # Live overlap is by proposition identity, even when a lease refers to an earlier digest.
+    active_ids = {m["id"] for c in (ledger or {}).get("claims", []) for m in c["members"]
+                  if c["state"] in claims.ACTIVE and protocol._instant(c["expiresAt"]) > protocol._instant(ledger_at)}
+    targeted = adversarial_candidates(rows, raw, active_ids, blocked, ledger is not None)
+    summary["adversarialDiscoveryPopulation"] = len(targeted)
+    summary["adversarialDiscoveryEligible"] = sum(x["eligibleForTargetedDiscovery"] for x in targeted)
+    summary["adversarialDiscoveryClaimConflicts"] = sum("LIVE_OR_BLOCKED_CLAIM" in x["reasons"] for x in targeted)
+    summary["adversarialDiscoveryScopeUnknown"] = sum("CONSTRUCTION_SCOPE_UNKNOWN" in x["reasons"] for x in targeted)
+    summary["adversarialDiscoveryReadinessUnverified"] = sum("READINESS_NOT_VERIFIED" in x["reasons"] for x in targeted)
+    summary["crossDateValidAdversarialAssessments"] = sum(
+        "adversarialReview" in e["assessment"] and assessment_current(e, as_of) and e["assessment"]["asOf"] != as_of
+        for v in by_pid.values() for e in v)
     summary["sourceBlockerCounts"] = source_blockers.counts(rows)
     summary["propositionsWithSourceBlockers"] = sum(bool(r["sourceBlockerDiagnostics"]) for r in rows)
     summary["historicalSourceBlockerObservationCounts"] = source_blockers.counts(rows, "historicalSourceBlockerObservations")
@@ -690,7 +801,9 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
             "sourceRegistryDigest":queue.sha(sorted([k,v["sha256"]] for k,v in source_registry.items())),
             "corpusDigest":queue.sha(sorted(digests.items())),
             "evidenceValidationPerformed":evidence_cache is not None,
-            "summary":summary, "invalidAssessments":invalid, "invalidResults":errors, "records":rows}
+            "summary":summary, "invalidAssessments":invalid, "invalidResults":errors, "records":rows,
+            "temporalAttestations":temporal_report,
+            "adversarialDiscovery":targeted}
 
 
 def markdown(report):
@@ -700,6 +813,10 @@ def markdown(report):
     for k,v in s.items():
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")
+    lines += ["", "Temporal attestations are diagnostic until fenced publication is implemented.",
+              "", "| Temporal attestation blocker | Count |", "|---|---:|"]
+    for reason, count in sorted(s.get("temporalAttestationBlockerCounts", {}).items()):
+        lines.append(f"| {reason} | {count} |")
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")
@@ -710,6 +827,11 @@ def markdown(report):
     lines += ["", "| Current adversarial challenge outcome | Count |", "|---|---:|"]
     for outcome, count in sorted(s.get("currentAdversarialChallengeOutcomes", {}).items()):
         lines.append(f"| {outcome} | {count} |")
+    lines += ["", "Adversarial discovery is a diagnostic triage list, not a blind challenge package or legal risk verdict.",
+              "", "| Priority | Proposition | Signals | Discovery blockers |", "|---|---|---:|---|"]
+    for row in report.get("adversarialDiscovery", [])[:10]:
+        lines.append(f"| {row['priority']} | {row['propositionId']} | {row['signalCount']} | "
+                     f"{', '.join(row['reasons']) or 'none'} |")
     if not report["evidenceValidationPerformed"]:
         lines += ["", "Full quotation/evidence validation was not run; readiness without that check is not a measured corpus readiness rate."]
     if not report["ledgerProvided"]:
@@ -731,4 +853,4 @@ def run(root, output, as_of, ledger=None, ledger_at=None, validate_evidence=Fals
     (output / "quality-projection.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
     (output / "quality-baseline.md").write_text(markdown(report), encoding="utf-8")
     print(markdown(report))
-    return 1 if report["invalidAssessments"] or report["invalidResults"] else 0
+    return 1 if report["invalidAssessments"] or report["invalidResults"] or report["temporalAttestations"]["invalid"] else 0

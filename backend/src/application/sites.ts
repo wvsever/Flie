@@ -25,6 +25,7 @@ import {
   type RecordState,
   type SiteRegion,
   type SiteRole,
+  isWorkerCategory,
   type Worker,
   type Worksite,
 } from '../domain/sites';
@@ -40,6 +41,7 @@ export interface SiteDeps {
   readonly companyTimeZone: () => Promise<string>;
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type Body = Readonly<Record<string, unknown>>;
 
 function asBody(body: unknown): Body {
@@ -227,6 +229,7 @@ export async function createWorker(
     endsOn: null,
     postingStatus: initialPosting(employer),
     postingNote: null,
+    workerCategory: 'unknown',
     version: 1,
   };
   try {
@@ -310,6 +313,7 @@ export async function addEngagement(
     ...range,
     postingStatus: initialPosting(employer),
     postingNote: null,
+    workerCategory: 'unknown',
     version: 1,
   };
   await deps.store.createEngagement(allowed.value.userId, engagement, deps.clock.now());
@@ -349,6 +353,42 @@ export async function endEngagement(
     (endsOn, version) =>
       deps.store.endEngagement(allowed.value.userId, id, endsOn, version, deps.clock.now()),
   );
+}
+
+/**
+ * Records whether the worker of an engagement is a manual worker (BC29, ADR 0050 amendment
+ * accepted by the owner on 16 December 2026): 'manual', 'other' or 'unknown'. Administrators only,
+ * against the version read; the audit event names the change, not the value. A repeated request
+ * with the version it was sent with answers the stored engagement when the value is already the
+ * one asked for, so a retried save is safe. Advice only: nothing reads it to refuse anything.
+ */
+export async function setWorkerCategory(
+  deps: SiteDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<Engagement>> {
+  const allowed = authorize(actor, 'workers:manage');
+  if (!allowed.ok) return allowed;
+  const current = UUID.test(id) ? await deps.store.getEngagement(id) : null;
+  if (current === null) return fail({ kind: 'not-found' });
+  const body = asBody(raw);
+  const version = versionOf(body);
+  if (version === null) return invalid('version', 'required');
+  const category = body['workerCategory'];
+  if (!isWorkerCategory(category)) return invalid('workerCategory', 'unknown-category');
+  if (current.version === version + 1 && current.workerCategory === category) return ok(current);
+  if (
+    !(await deps.store.setEngagementCategory(
+      allowed.value.userId,
+      id,
+      category,
+      version,
+      deps.clock.now(),
+    ))
+  )
+    return fail({ kind: 'conflict', reason: 'stale-version' });
+  return ok({ ...current, workerCategory: category, version: current.version + 1 });
 }
 
 // ---- Projects -----------------------------------------------------------

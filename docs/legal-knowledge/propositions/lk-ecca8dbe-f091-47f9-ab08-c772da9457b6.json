@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-ecca8dbe-f091-47f9-ab08-c772da9457b6",
   "kind": "financial",
-  "title": "RVA E21 guidance: wage sanction for a late prior communication and its regularisation",
+  "title": "Employment Contracts Act art. 51, § 7, first paragraph: a PC 124 employer that does not comply with the notice formalities for economic unemployment of manual workers, including the same-day electronic communication of the notice to the RVA (art. 51, § 1, third paragraph), pays the normal wage for seven days from the first day of actual suspension; RVA E21 regularisation practice",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
@@ -65,45 +65,89 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Mededeling van de aanplakking of van de individuele kennisgeving wordt de dag zelf van de aanplakking of van de individuele kennisgeving door de werkgever op elektronische wijze overgemaakt aan de Rijksdienst voor Arbeidsvoorziening."
+    },
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-00f7f97073566f20f03da580",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mededeling van de aanplakking of van de individuele kennisgeving moet de dag zelf van de aanplakking of van de individuele kennisgeving door de werkgever op elektronische wijze worden meegedeeld aan de Rijksdienst voor Arbeidsvoorziening."
+    },
+    {
+      "id": "e8",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8",
+      "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit is van toepassing op de werkgevers en op de werklieden van de ondernemingen die onder het Paritair Comit"
+    },
+    {
+      "id": "e9",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8",
+      "passageId": "p-5f875f1ea355f55e1ae571d2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van volledige schorsing van de uitvoering van de arbeidsovereenkomst, moet de kennisgeving ten laatste vier werkdagen op voorhand gebeuren, opdat de schorsing de vijfde dag kan beginnen lopen."
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8",
+      "passageId": "p-5f875f1ea355f55e1ae571d2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van invoering van een regeling van gedeeltelijke arbeid moet de kennisgeving ten minste zeven dagen vooraf gebeuren, de dag van de aanplakking niet inbegrepen."
     }
   ],
   "actor": {
-    "text": "Construction employer that sent the prior communication of planned unemployment late (RVA guidance).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Employer of manual workers in a PC 124 construction undertaking that suspends contracts, or introduces partial work, for lack of work for economic reasons under the regime set under art. 51, § 1, by the royal decree of 30 July 2010, and that does not comply with the notice formalities, for example by communicating the notice to the RVA late.",
+    "evidenceIds": ["e8", "e7", "e5"]
   },
   "action": {
-    "text": "According to the RVA guidance (INSTRUCTION), must pay the normal wage for 7 days from the first day of actual suspension, unless the communication is regularised.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Pays the worker his normal wage for a period of seven days from the first day of actual suspension of the performance of the contract.",
+    "evidenceIds": ["e5"]
   },
   "conditions": [
     {
-      "text": "Legal basis (law): art. 51, § 7, first paragraph, of the Act of 3 July 1978 obliges an employer that does not comply with the notification formalities of §§ 1, 2 and 5 to pay the worker the normal wage for seven days from the first day of actual suspension; § 2 requires the posting or individual notice to be communicated electronically to the RVA on the same day.",
-      "evidenceIds": ["e5", "e6"]
-    }
-  ],
-  "exceptions": [
+      "text": "Legal basis: art. 51, § 7, first paragraph, applies to an employer that does not comply with the notice formalities of §§ 1, 2 and 5. For PC 124 the regime is the one set under § 1 by the royal decree of 30 July 2010 (posting or individual written notice at least four working days ahead for a full suspension, seven days ahead for partial work), and § 1, third paragraph, requires the employer to communicate the posting or individual notice electronically to the RVA on the same day; § 2, fifth paragraph, has the same wording for the default regime that applies where no § 1 regime exists. That a late same-day communication is a failure to comply with the § 7 'formaliteiten van kennisgeving' is a reading.",
+      "evidenceIds": ["e5", "e7", "e8", "e9", "e10", "e6"]
+    },
     {
-      "text": "Regularisation by postponing the effective start so that the notice period is respected (the RVA adjusts the start date and informs the employer in writing; the original end date is kept).",
+      "text": "RVA guidance E21 (not law) states the same sanction for a late prior communication: the normal wage for seven days from the first day of actual suspension, unless the communication is regularised.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "RVA practice (E21, not law): the RVA may postpone the effective start of the suspension so that the notice period is respected, adjusting the start date itself, informing the employer in writing and keeping the original end date. The Act contains no regularisation exception; the practice's effect is that the formalities are met for the postponed start date.",
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Regularisation by cancelling the late communication electronically and immediately sending a new timely one (benefits from the new start; the end date may also move).",
+      "text": "RVA practice (E21, not law): the employer may cancel the late communication electronically and immediately send a new timely one; benefits may then be granted from the start of the new communication and the original end date may also move. The Act contains no regularisation exception.",
       "evidenceIds": ["e4"]
     }
   ],
+  "exceptions": [],
   "timing": [],
   "quantities": [
     {
-      "text": "7 days of normal wage.",
-      "evidenceIds": ["e2"]
+      "text": "Seven days of normal wage from the first day of actual suspension.",
+      "evidenceIds": ["e5"]
     }
   ],
   "limitations": [
-    "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law (Art. 51 of the Employment Contracts Act of 3 July 1978, the royal decree of 25 November 1991 and the PC 124 royal decree of 30 July 2010), which was not re-read for this proposition.",
-    "The leaflet attributes the wage sanctions to 'de wet'; the legal provision was not identified or verified.",
-    "The current version of the leaflet, later RVA updates, effective dates and the current consolidated legal provisions were not verified.",
+    "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law, which leads this record: art. 51 of the Employment Contracts Act of 3 July 1978 (employment-contracts-act-1978, archived Justel consolidated text, updated to 15 June 2026) and the PC 124 royal decree of 30 July 2010 (pc124-economic-unemployment-royal-decree-2010, consolidated, in force 3 September 2010).",
+    "The current version of the leaflet, later RVA updates and amendments after the archived copies were not verified. The extraction renders the section sign as U+FFFD, so quotes start or stop next to it.",
     "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule.",
-    "Follow-up 2026-12-09: the legal basis of the 7-day wage sanction, reported as not identified, is art. 51, § 7, first paragraph, of the Act of 3 July 1978 (employment-contracts-act-1978, archived); added as evidence and a condition. The Act is read in the archived Justel consolidated text (employment-contracts-act-1978, updated to 15 June 2026); section signs are damaged in the extraction, so quotes start after them. That the same-day electronic communication to the RVA counts among the 'formaliteiten van kennisgeving' of § 7 is the agent's reading. The regularisation routes (postponed start, cancellation and new communication) are not in the Act; they remain RVA practice (the 2011 decree's art. 1ter gives the cancellation window, see lk-94307ac6). The earlier limitation saying the provision was not identified is superseded."
+    "Follow-up 2026-12-09: the legal basis of the 7-day wage sanction, reported as not identified, is art. 51, § 7, first paragraph, of the Act of 3 July 1978 (employment-contracts-act-1978, archived); added as evidence and a condition. The Act is read in the archived Justel consolidated text (employment-contracts-act-1978, updated to 15 June 2026); section signs are damaged in the extraction, so quotes start after them. That the same-day electronic communication to the RVA counts among the 'formaliteiten van kennisgeving' of § 7 is the agent's reading. The regularisation routes (postponed start, cancellation and new communication) are not in the Act; they remain RVA practice (the 2011 decree's art. 1ter gives the cancellation window, see lk-94307ac6). The earlier limitation saying the provision was not identified is superseded.",
+    "Normal wage: the royal decree of 3 May 1999 (normal-wage-economic-unemployment-royal-decree-1999-05-03) defines the normal wage only for art. 51, § 7, third and fourth paragraphs (the monthly first-day communication of § 3quater, lk-a01e8745-ac82-4101-b703-db2c69ea38d9 and lk-9e084cd6-adbe-47bd-971f-faa71e0311ae); no definition for the first paragraph was found, so its amount is unknown beyond 'normaal loon'. The cancellation window of the royal decree of 14 November 2011, art. 1ter, third paragraph, concerns the monthly first-day communication, not the prior communication of the notice; the cancel-and-resend route for a late prior communication is RVA practice.",
+    "LR5 improvement 2026-12-16: after two blind Opus initial reviews (run-lr5-opus-w14-db35-a and -b, package lp-db35dd2f880d411c849b77b4) the record is rebuilt on the binding text: art. 51, § 7, first paragraph, leads the action, the PC 124 prior communication is cited from § 1, third paragraph (not § 2, which applies only where no § 1 regime exists), the PC 124 notice periods of the royal decree of 30 July 2010 are added, and the regularisation routes are recast from exceptions to the statute into RVA practice conditions. The former limitations saying the provision was not identified and the law not re-read are removed as stale; the 2026-12-09 follow-up is kept as history, but its pointer to the art. 1ter cancellation window is corrected in the limitation above."
   ],
   "secondOpinions": [
     {
@@ -113,14 +157,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-economic-temporary-unemployment-rva-e21-2010-and-2011-decrees"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "ca693a77af1c3f664c336c6dd8d06eb840dfd047e77c80297fb9d68f297a7885",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the seven days of normal wage match art. 51, § 7, first paragraph, of the Act of 3 July 1978, and the regularisation routes are marked as leaflet E21 practice. It concerns a construction employer whose prior notice is late."
-  }
+  "review": null
 }

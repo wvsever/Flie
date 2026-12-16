@@ -10,7 +10,15 @@ import {
 import { hasPermission } from '../domain/roles';
 import { addDays } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
-import type { Absence, PlanningStore } from './planning-ports';
+import {
+  ABSENCE_KINDS,
+  type Absence,
+  type AbsenceKind,
+  type PlanningStore,
+} from './planning-ports';
+
+const isAbsenceKind = (value: unknown): value is AbsenceKind =>
+  typeof value === 'string' && (ABSENCE_KINDS as readonly string[]).includes(value);
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
@@ -237,12 +245,18 @@ export async function addAbsence(
   const mark = body['catchUpRest'];
   if (mark !== undefined && typeof mark !== 'boolean')
     return fail({ kind: 'invalid', field: 'catchUpRest', reason: 'format' });
+  // Optional: a day of "no work, economic reasons" (BC42 Part B, ADR 0064).
+  const kind = body['kind'] ?? 'other';
+  if (!isAbsenceKind(kind)) return fail({ kind: 'invalid', field: 'kind', reason: 'unknown-kind' });
+  if (kind === 'economic-unemployment' && mark === true)
+    return fail({ kind: 'invalid', field: 'catchUpRest', reason: 'economic-unemployment' });
   const absence: Absence = {
     ...slot.value,
     reason: reason.value,
     requestId: null,
     category: null,
     catchUpRest: mark === true,
+    kind,
   };
   const existing = await deps.planning.getAbsence(absence.id);
   if (existing !== null) {
@@ -251,7 +265,8 @@ export async function addAbsence(
       existing.date === absence.date &&
       existing.startsAt === absence.startsAt &&
       existing.endsAt === absence.endsAt &&
-      existing.catchUpRest === absence.catchUpRest;
+      existing.catchUpRest === absence.catchUpRest &&
+      existing.kind === absence.kind;
     return same
       ? ok({ absence: existing, replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });

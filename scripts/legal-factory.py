@@ -427,6 +427,48 @@ def main(argv=None):
     s.add_argument("--projection", required=True, help="LR7 quality-projection.json from current checkout")
     s.add_argument("--output", required=True, help="directory outside repository")
 
+    def cmd_source_rechecks(args):
+        import datetime
+        from legalfactory import improvement, quality, source_recheck
+        output = pathlib.Path(args.output).resolve()
+        quality.require(not output.is_relative_to(ROOT), "output must be outside repository")
+        projection = json.loads(pathlib.Path(args.projection).read_bytes())
+        inventory = json.loads(pathlib.Path(args.inventory).read_bytes())
+        quality.require(projection["evidenceValidationPerformed"], "use evidence-validated LR7 projection")
+        rows = {r["propositionId"]: r for r in projection["records"]}
+        verdict = {"PASS": True, "FAIL": False, "NOT_VALIDATED": None}
+        snap = queue.snapshot(ROOT, with_commit=True,
+                              graph_ok={i: verdict[r["graphValidation"]] for i, r in rows.items()},
+                              evidence_ok={i: verdict[r["evidenceValidation"]] for i, r in rows.items()})
+        quality.require(projection["baseCommit"] == snap["baseCommit"] == inventory["baseCommit"],
+                        "reports must bind to current checkout")
+        quality.require(projection["sourceRegistryDigest"] == snap["sourcesDigest"]
+                        and projection["corpusDigest"] == queue.sha(sorted(
+                            (i, r["digest"]) for i, r in snap["records"].items()))
+                        and {i: r["propositionDigest"] for i, r in rows.items()} ==
+                        {i: r["digest"] for i, r in snap["records"].items()},
+                        "report digests must match current corpus and registry")
+        now = datetime.datetime.fromisoformat(projection["asOf"]).replace(tzinfo=datetime.timezone.utc)
+        plan = improvement.plan_from_reports(ROOT, snap, None, None, projection, inventory,
+                                             {"claims": []}, now)
+        data = source_recheck.discovery(plan)
+        # CI is a reproducible snapshot, not the live claim authority. Never emit
+        # a claimable response or hide this distinction.
+        data["advisoryOnly"] = True
+        data["claimLedgerProvided"] = False
+        data["candidatePackages"] = data.pop("recheckPackages")
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "source-rechecks.json").write_bytes(queue.dump(data))
+        print(f"Source rechecks (advisory): {len(data['items'])} affected records, "
+              f"{len(data['candidatePackages'])} candidate packages; "
+              "refresh remediation.discover against the live ledger before claiming.")
+        return 0
+
+    s = add("source-rechecks", cmd_source_rechecks, help="Advisory LR7 source-triggered reassessment discovery")
+    s.add_argument("--projection", required=True, help="evidence-validated LR7 quality projection")
+    s.add_argument("--inventory", required=True, help="LR7 rejection inventory from the same checkout")
+    s.add_argument("--output", required=True, help="directory outside repository")
+
     def cmd_retrieve(args):
         from legalfactory import retrieval
         meta, rows = retrieval.build(ROOT, args.as_of, not args.skip_evidence_validation)

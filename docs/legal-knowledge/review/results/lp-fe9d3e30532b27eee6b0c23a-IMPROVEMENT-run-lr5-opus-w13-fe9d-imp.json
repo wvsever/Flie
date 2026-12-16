@@ -1,0 +1,683 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fe9d3e30532b27eee6b0c23a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-fe9d-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6b963f0648b0bee510f7d5fe94d3ba97b39fbf66",
+  "startedAt": "2026-12-16T08:23:08Z",
+  "completedAt": "2026-12-16T08:36:31Z",
+  "assigned": [
+    "lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d",
+    "lk-45ef0346-b226-421a-89c4-8ce468b4e970",
+    "lk-4c2cd3bf-aef0-4848-892e-e2e00d2443e4",
+    "lk-6890bb75-0889-4020-958f-b45d3035f6e9",
+    "lk-92d528b7-9e95-4a11-836b-95be4c6942df",
+    "lk-b0e2051f-15bd-4db2-b6f0-27bf867cafb2",
+    "lk-ec13aac1-3100-4b87-9f74-b159bee0cd16"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d",
+      "inputSha256": "3a01ffb819647670795ee1e496e3fe0dc0e37709af1580a511c260654b64b37d",
+      "outputSha256": "fda776caefb67af2fdb2bdc6dc7be1c825644cc74772679057e1443719fc12ff",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 32 § 1, fourth paragraph, waives the limited-duration requirement for disabled workers employed by a recognised sheltered workshop, and § 4, fourth paragraph, lets the designated official set their pay; § 3 also lets the joint committee give the agreement when the union delegation disagrees. Neither is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add the sheltered-workshop derogation (no limited duration; pay set by the designated official) and the joint-committee fallback in case of disagreement within the union delegation.",
+          "resolutionNote": "Sheltered-workshop derogation (no limited duration) is an exception in lk-5976040d with the joint-committee fallback as a condition; the official's pay setting for those workers is an exception in lk-07e9b1a5.",
+          "resolutionEvidence": ["p-598b965f8dfca25343727884"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The record joins the authorisation regime, the two notice-based exemptions, the tripartite writing and the user's joint liability; they share one article and actor pair, so a split is not required, but the art. 32 § 5 EEA notice is left to another record and should be cross-referenced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Note in limitations that the § 5 notice to the employer before work in another EEA state or Switzerland is covered by lk-92d528b7.",
+          "resolutionNote": "The § 5 notice to the employer is now its own record lk-056d274b, cross-referenced from lk-5976040d.",
+          "resolutionEvidence": ["p-598b965f8dfca25343727884"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus b f1] The record joins several independently amendable rules of art. 32 with different actors and triggers: the employer's permission to make permanent workers available with prior authorisation (§ 1, first paragraph, § 3), the user's 24-hour notice in the exempted group and specialised-task cases (§ 1, second and third paragraphs), the tripartite writing before the start (§ 2), and the user's joint liability and equal-pay floor (§ 4). Under the LR5 atomicity probe each distinct actor, trigger or consequence needs its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e9", "e10"],
+          "proposedCorrection": "Keep this record for the derogation from art. 31 with prior authorisation (employer actor, § 1 first paragraph and § 3). Create successors for (a) the exemption from authorisation with the user's 24-hour notice, (b) the signed tripartite writing before the start, with the tacit-consent exception, and (c) the user's joint liability, the equal-pay floor and the art. 19 duties during the making-available. Link them with EXCEPTION_TO/DEPENDS_ON edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: lk-5976040d (authorisation, § 1 first paragraph and § 3; EXCEPTION_TO the art. 31 prohibition lk-1d21b017), lk-2b364c61 (exemption with the user's 24-hour notice; EXCEPTION_TO lk-5976040d), lk-306decd4 (tripartite writing with the tacit-consent exception; DEPENDS_ON lk-5976040d) and lk-07e9b1a5 (joint liability, pay floor, art. 19 duties; DEPENDS_ON lk-5976040d). Original marked SPLIT.",
+          "resolutionEvidence": ["p-598b965f8dfca25343727884", "p-fc06f506f0299ed63b7d6473"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Not recorded: the limited duration is not required for disabled workers of a recognised sheltered workshop, whose wages are then set by the official (§ 1, fourth paragraph, and § 4, last paragraph); where the union delegation disagrees, the competent joint committee may give the agreement (§ 3); and § 5 requires a Belgian user to tell the employer before work in Switzerland or another EEA state.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the sheltered-workshop exception and the joint-committee fallback, and record § 5 in its own successor or link it to the art. 20quater record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Sheltered-workshop exception and joint-committee fallback added (lk-5976040d, lk-07e9b1a5); § 5 recorded in its own successor lk-056d274b.",
+          "resolutionEvidence": ["p-598b965f8dfca25343727884"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree designating the official and the authorisation and notice procedure under art. 32 (not archived)"
+      ],
+      "notes": "Art. 32 re-read in the archived consolidated Act; split into four atomic successors; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba",
+        "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+        "lk-306decd4-8f1a-4c7a-ab60-de96a42862e9",
+        "lk-07e9b1a5-0dfa-4e3f-81df-40d8fb63cd20"
+      ]
+    },
+    {
+      "propositionId": "lk-45ef0346-b226-421a-89c4-8ce468b4e970",
+      "inputSha256": "2b6aba5617ee3cf6dc907eda2ae837607ecd51ce2856d62fd77de11171f946fc",
+      "outputSha256": "847a3812860dd860b101d938ea2db0eaa564aa3bcb09f5c3874d13bf74d986f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The action states the prohibition as applying to everything outside chapters I and II, but art. 32 ('In afwijking van artikel 31') and art. 32bis of the same chapter III expressly allow an employer to make workers available to a user (prior authorisation, or a 24-hour notice within an economic and financial entity or for short specialised tasks; recognised employment pathways). The exceptions array lists only the two carve-outs from the notion of employer authority, so a reader would treat lawful group or specialist lending under art. 32 as prohibited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: the prohibition does not apply to making workers available under the conditions of art. 32 (prior authorisation, or within one economic and financial entity or for short specialised tasks after 24 hours' notice by the user, with the tripartite writing) or art. 32bis (recognised employment pathway), with a GRAPH link to lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d; and note in limitations that other statutes (not read) may provide further derogations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successor lk-1d21b017 adds the art. 32 and art. 32bis derogations ('In afwijking van artikel 31') as exceptions, quoting both articles; lk-5976040d carries an EXCEPTION_TO edge to it. The limitation notes that derogations in other statutes were not researched.",
+          "resolutionEvidence": [
+            "p-8f81190847ad6cfd750ffd4d",
+            "p-598b965f8dfca25343727884",
+            "p-85756fcbde62f72ba8d52384"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The civil consequences of a breach in §§ 2-4 (nullity of the contract, deemed open-ended contract with the user, joint liability) and the level 3 sanction of Social Penal Code art. 177 § 1 are not recorded or pointed to.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention in limitations that §§ 2-4 and Social Penal Code art. 177 § 1 carry the consequences, in separate records.",
+          "resolutionNote": "Limitation in lk-1d21b017 points to lk-0d20bd67 for §§ 2-4 and states the Social Penal Code art. 177 § 1 sanction (level 3, level 4 on concurrence, fine per worker) as read in the archive.",
+          "resolutionEvidence": ["p-8f81190847ad6cfd750ffd4d", "p-40c68aff2b8d81cb2c1407ab"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The timing claim includes a separate obligation with its own actor and trigger: the third party must inform its works council (or else the prevention committee, or else the union delegation) without delay of the instruction agreement, and give a copy of the instructions part on request (art. 31, § 1, fourth paragraph). This is not timing of the prohibition. It is an independently amendable duty of the user and belongs in its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Remove the information duty from this record and create a successor obligation (actor: the third party/user; action: inform the works council, prevention committee or union delegation without delay and supply the copy on request; King sets the procedure). Keep only the 10 January 2013 date for the exceptions here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The works-council information duty is now successor lk-a32a8fda (actor: the third party; fallback to prevention committee and union delegation; copy on request; King's procedure unknown); the prohibition successor keeps only the 10 January 2013 date.",
+          "resolutionEvidence": ["p-8f81190847ad6cfd750ffd4d"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] The written-instructions exception has a further condition in the same paragraph: if the third party refuses to give the requested copy to works council members, the written agreement is deemed not to exist for art. 31. The exception lists only the detailed-agreement, no-hollowing-out and matching-practice conditions. A main contractor that refuses the copy loses the exception, so the omission changes the outcome.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add to the exception: 'the written agreement is deemed not to exist when the third party, after a request, refuses to give the works council members a copy of the part setting out the instructions'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Refusal-of-copy rule ('wordt een geschreven overeenkomst voor de toepassing van dit artikel geacht niet te bestaan') added as a condition in lk-1d21b017 and as a consequence in lk-a32a8fda.",
+          "resolutionEvidence": ["p-8f81190847ad6cfd750ffd4d"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f3] The derogations 'in afwijking van artikel 31' of art. 32 (authorised making-available) and art. 32bis (employment pathway) are not named or linked, although the title says 'outside the permitted regimes'. The civil consequences of § 2 to § 4 (nullity, deemed open-ended contract with the user, joint liability) are not recorded either.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name arts. 32 and 32bis as derogations and add EXCEPTION_TO edges from lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d. Mention in a limitation that the consequences of § 2 to § 4 are separate records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Arts. 32 and 32bis named as exceptions in lk-1d21b017 with an EXCEPTION_TO edge from lk-5976040d; the edge from the art. 32bis record lk-a1937daa is not added because that record is not assigned; §§ 2-4 consequences referred to lk-0d20bd67.",
+          "resolutionEvidence": ["p-598b965f8dfca25343727884", "p-85756fcbde62f72ba8d52384"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40c68aff2b8d81cb2c1407ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree on the procedure for the art. 31 § 1 information duties (not archived)"
+      ],
+      "notes": "Arts. 31, 32 and 32bis re-read; split into the prohibition (with the refusal rule and the derogations) and the third party's works-council duty; review set to null.",
+      "successorIds": [
+        "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0",
+        "lk-a32a8fda-4974-4bc0-a3c7-c1f4ef01d91d"
+      ]
+    },
+    {
+      "propositionId": "lk-4c2cd3bf-aef0-4848-892e-e2e00d2443e4",
+      "inputSha256": "214d7432b1f846b55260ba43f0c99dc421e1152b1ea41af4d1554e0333c9968c",
+      "outputSha256": "778ba251643db813e25bf1a95fa7ddd88faf18e4ed7aa76317b6bf49341f3682",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 148, last paragraph, states that for this article parties in a combination without legal personality (including a temporary partnership), control or certification bodies and temporary-work agencies are not subcontractors. These exclusions change how the three levels are counted, but the record omits them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing the last paragraph of art. 148: parties in a combination without legal personality (including a temporary partnership), control or certification bodies, and temporary-work agencies within the Act of 24 July 1987 do not count as subcontractors for the level limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added quoting the last paragraph of art. 148: parties in a combination without legal personality (incl. temporary partnership), control or certification bodies and temporary-work agencies are not subcontractors for the level count.",
+          "resolutionEvidence": ["p-8b51738e74d33f34f98df983"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] Timing is empty and the limitation says the entry-into-force date was not verified, although the archive holds art. 179 third paragraph and the royal decree of 7 January 2025 (royal-decree-2025-01-07, art. 1) bringing section 4 into force on 1 January 2025; the sanction is art. 184/1/5 § 2 of the Social Penal Code (Act art. 178, level 4).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a timing claim citing art. 179, third paragraph, and art. 1 of the royal decree of 7 January 2025 (1 January 2025) and update the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Timing claim added (1 January 2025, art. 179 third paragraph and RD 7 January 2025 art. 1); stale limitation replaced; sanction of Social Penal Code art. 184/1/5 § 2 (level 4) stated in limitations.",
+          "resolutionEvidence": [
+            "p-1915bca820ae2350d3c96c62",
+            "p-c20d14a74ea2b2e79072aef6",
+            "p-3a52cfdce160b41a64ac5616"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 148, last paragraph, says who does not count as a subcontractor 'for the application of this article': parties in a combination without legal personality (including a temporary partnership), control or certification bodies, and temporary work agencies. These exclusions decide how the levels are counted and whether a chain exceeds three levels. The record leaves them out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception, citing the last paragraph of art. 148, that these three categories are not counted as subcontractors for the three-level limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1: level-counting exclusions of the last paragraph of art. 148 added as an exception.",
+          "resolutionEvidence": ["p-8b51738e74d33f34f98df983"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The limitation says the entry-into-force date was not verified. Art. 179, third paragraph, and art. 1 of the archived royal decree of 7 January 2025 put section 4 of chapter 11 (art. 148) into force on 1 January 2025.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing claim citing art. 179, third paragraph (p-1915bca820ae2350d3c96c62) and royal decree of 7 January 2025, art. 1 (p-c20d14a74ea2b2e79072aef6): in force 1 January 2025. Update the stale limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Timing claim with art. 179 and the royal decree of 7 January 2025 added; stale limitation updated.",
+          "resolutionEvidence": ["p-1915bca820ae2350d3c96c62", "p-c20d14a74ea2b2e79072aef6"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f3] The power of the King to limit the number of levels further (fourth paragraph) is a separate power, not an exception. The royal decrees allowing an extra level or limiting levels were not found in the archive and should be shown as unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move 'may further limit' to a limitation and state that no implementing royal decree was read.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The power to limit levels further moved to limitations; the exception now states only the extra-level power and that no implementing decree was found in the archive (unknown).",
+          "resolutionEvidence": ["p-8b51738e74d33f34f98df983"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b51738e74d33f34f98df983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f234a328878d70ad2fee58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c20d14a74ea2b2e79072aef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a52cfdce160b41a64ac5616",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees under art. 148 allowing an extra level or limiting levels (not found in the archive)"
+      ],
+      "notes": "Art. 148, art. 146, art. 179 and the royal decree of 7 January 2025 re-read; Social Penal Code art. 184/1/5 § 2 checked; review set to null."
+    },
+    {
+      "propositionId": "lk-6890bb75-0889-4020-958f-b45d3035f6e9",
+      "inputSha256": "a88821564ed64ae24db45f51ab3483800fe301eed0dcc3aa1deefddbadf8c3d7",
+      "outputSha256": "b99449b22b3a727f8132ef385d47efa7b2407b1e0c1fcfc0effe85bd1fc6f5e4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins two parallel articles (judge, art. 110/1; administration, art. 115/1), the 2026 fine floors and the surcharge decimes; it also overlaps lk-9635572e-12a1-4bf8-bc25-4dc94c96966e, as its own limitation says. Not wrong, but a merge or split would reduce drift between the two records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6", "e15"],
+          "proposedCorrection": "Consider merging with lk-9635572e or splitting the surcharge-decime quantity into a reference to lk-1adcd478 only.",
+          "resolutionNote": "Split into lk-3e76496f (aggravating factor) and lk-b34a8f94 (floors with art. 101 reference amounts); the decimes quantity is referred to lk-1adcd478 in limitations. A merge with lk-9635572e was not made because it is not assigned; the overlap is noted.",
+          "resolutionEvidence": ["p-e883483edb6eb643587bd161", "p-90ffbba0fe38bf8907e94c54"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus b f1] The record bundles several independently amendable rules with different actors and origins: (a) the judge's duty (art. 110/1) and the administration's duty (art. 115/1) to treat intent as an aggravating factor for level-4 infringements (Act of 15 May 2024); (b) the mandatory fine floors of half the level-4 maximum and their exception (Act of 19 December 2025); (c) the art. 101 level-4 ranges (Act of 16 March 2026); (d) the surcharge decimes (Act of 5 March 1952 and art. 102). By its own notes, (c) and (d) overlap lk-1adcd478-c1e0-42ac-9565-71dbe735dbca and the whole overlaps lk-9635572e-12a1-4bf8-bc25-4dc94c96966e. A floor that binds the judge or administration is a different consequence from a factor to be weighed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6", "e15", "e21", "e42"],
+          "proposedCorrection": "Keep this record for the aggravating-factor duty (arts. 110/1 and 115/1, first paragraph, with the 'opzettelijk' wording from 1 September 2026). Move the fine floors and their exception to a successor (or merge with lk-9635572e if it already holds them). Replace the art. 101 and decimes quantities with DEPENDS_ON links to the records that own them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: lk-3e76496f keeps the aggravating-factor duty of arts. 110/1 and 115/1, first paragraph, with the 2025 exception and the 'opzettelijk' wording from 1 September 2026; lk-b34a8f94 holds the floors and their exception (Act of 19 December 2025) with the art. 101 ranges they refer to; the decimes are replaced by a reference to lk-1adcd478 (no DEPENDS_ON edge, since that record is about art. 209 and not the owner of art. 101 or the decimes). Original SPLIT.",
+          "resolutionEvidence": [
+            "p-e883483edb6eb643587bd161",
+            "p-90ffbba0fe38bf8907e94c54",
+            "p-a82d57cfa4ba78d7371d4f6a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] A condition claim is built on the explanatory memorandum of Chamber document 56K1094/001, which is a parliamentary document. It is labelled as not law, but an interpretive aid should not appear as a condition of the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e35", "e36", "e37"],
+          "proposedCorrection": "Move the memorandum reading to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The Chamber document 56K1094/001 reading is no longer a condition: it is a limitation in lk-b34a8f94, labelled as not law.",
+          "resolutionEvidence": ["p-90ffbba0fe38bf8907e94c54"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e883483edb6eb643587bd161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90ffbba0fe38bf8907e94c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-562978da69287bab36293829",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Arts. 110/1, 115/1 and 101 and the amending Acts re-read as quoted in the record; split into aggravating factor and floors; decimes referred to lk-1adcd478; review set to null.",
+      "successorIds": [
+        "lk-3e76496f-de19-4f4b-acdc-c935174bee28",
+        "lk-b34a8f94-b021-48b9-94d3-96c0f2f93230"
+      ]
+    },
+    {
+      "propositionId": "lk-92d528b7-9e95-4a11-836b-95be4c6942df",
+      "inputSha256": "cff93daa3ead6c7f706b71d5d4d49978212651817e856c423567eaec9a8216bf",
+      "outputSha256": "0bceb206c7515dfc5858fec54800ccec45cd5d74d493546383ebfc06040a56a2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Condition 0 states a separate obligation (art. 32 § 5 and art. 32bis § 8: notice to the employer, not to the agency) and condition 1 is a sanction rather than a condition; both are correct but sit in the wrong slots.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e7", "e9"],
+          "proposedCorrection": "Move the art. 32 § 5 / 32bis § 8 duty to its own record or a GRAPH reference, and keep sanctions in limitations or a linked sanction record.",
+          "resolutionNote": "The art. 32 § 5 / 32bis § 8 duty is its own successor lk-056d274b; sanctions are in limitations of both successors, not in conditions.",
+          "resolutionEvidence": [
+            "p-598b965f8dfca25343727884",
+            "p-85756fcbde62f72ba8d52384",
+            "p-ad47de17d0ff53445db92f54"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The first condition is not a condition of art. 20quater. It states separate obligations from arts. 32, § 5 and 32bis, § 8, with a different recipient (the employer, not the agency), a different trigger (workers made available, not agency workers) and their own sanction (art. 177, § 2, Social Penal Code). Stated as a condition, it lets a reader treat the agency notice as covering the other regimes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e10"],
+          "proposedCorrection": "Remove the first condition. Create a successor obligation for arts. 32, § 5 and 32bis, § 8 (user tells the employer in writing or electronically, before the work, in which EEA state or Switzerland the made-available worker will work), with its own art. 177, § 2 sanction. Link it to this record and to the art. 32 record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Condition removed: lk-4cbce620 holds the art. 20quater notice to the agency only; lk-056d274b is the separate obligation of arts. 32 § 5 and 32bis § 8 (notice to the employer, dated 30 July 2020), linked by DEPENDS_ON to the art. 32 authorisation successor lk-5976040d. Original SPLIT.",
+          "resolutionEvidence": [
+            "p-598b965f8dfca25343727884",
+            "p-85756fcbde62f72ba8d52384",
+            "p-c5322080fa5d3738ea359a1d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] The sanction (art. 176, § 3, 5°, level 2, fine multiplied by workers) is a consequence in another instrument and is not a condition of the duty. It also does not give the level-2 amounts in force from 1 September 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Move the sanction to a limitation or a linked sanction record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Sanctions (art. 176 § 3, 5° and art. 177 § 2, fine per worker) moved to limitations; level 2 amounts referred to the art. 101 records.",
+          "resolutionEvidence": ["p-f83570e48e24519b97fc0c0e", "p-a45f30e899b7009a64b5439f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad47de17d0ff53445db92f54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5322080fa5d3738ea359a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83570e48e24519b97fc0c0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45f30e899b7009a64b5439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier Justel version showing the paragraphs removed by the Act of 19 June 2022"
+      ],
+      "notes": "Arts. 20quater, 32 § 5, 32bis § 8 and Social Penal Code arts. 176 § 3 and 177 § 2 re-read; split into the agency notice and the employer notice; review set to null.",
+      "successorIds": [
+        "lk-4cbce620-2401-429b-bed2-391cb486e2ab",
+        "lk-056d274b-1a5e-4257-adbc-6fc410962734"
+      ]
+    },
+    {
+      "propositionId": "lk-b0e2051f-15bd-4db2-b6f0-27bf867cafb2",
+      "inputSha256": "96bdcefda45f7419c4ef159f7dc81bd36404b44808310d28c283f88d14a74bf4",
+      "outputSha256": "d362f4edf3390b8b6177ee61a3bb554c832fb29e32ec4bc082735b6a3faa0f6a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The provisions address the competent Belgian administration (and the FPS Finance recovery service); the provider is the addressee of the notified decision. Art. 91/3 § 3 also gives the notified decision enforceable force and sets a one-month notification term, which the record omits.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "State that the competent administration acts on IMI requests, notifies within one month by registered mail and that the notified decision has enforceable force (art. 91/3 § 3); recovery goes through the FPS Finance service (art. 91/4 § 3).",
+          "resolutionNote": "Successors name the competent administration and FPS Finance as actors; lk-8260259a records registered mail, the one-month term and the enforceable force (art. 91/3 § 3); lk-0b1d0f9a records referral to FPS Finance (art. 91/4 § 3).",
+          "resolutionEvidence": ["p-b20fb83470030238ecbe0e58", "p-f6b10499e59adf77fc21eb16"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus b f1] Three procedures with different authorities, triggers and consequences are joined: cross-border notification of a foreign posting fine (art. 91/3, the competent administration notifies within a month; the notified decision becomes enforceable), recovery (art. 91/4, final decision, 350 euro check, referral to FPS Finance, refusal grounds in § 5) and suspension when contested (art. 91/5). The actor is the Belgian provider, but the duties are on the Belgian administrations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e9"],
+          "proposedCorrection": "Split into (a) notification under art. 91/3 (actor: competent administration; conditions § 1, 1-2 and § 2; effect § 3: enforceable force, notification within one month) and (b) recovery under art. 91/4 (actor: competent administration and FPS Finance; final decision; requesting state cannot recover itself; 350 euro; refusal grounds § 5). Attach the suspension of art. 91/5 as an exception to both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-8260259a (notification, art. 91/3) and lk-0b1d0f9a (recovery, art. 91/4), each with the art. 91/5 suspension as an exception. Original SPLIT.",
+          "resolutionEvidence": [
+            "p-17f35938ecebe107843c15ef",
+            "p-878427c0cb3e0c5b7ddd817a",
+            "p-894d6619d09c2ad4c2e06227"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Not recorded: notification and recovery are available only where the requesting state cannot itself notify or recover under its own law (art. 91/3, § 1, 2; art. 91/4, § 1, 3). Below 350 euro, FPS Finance 'may refuse' (art. 91/4, § 5, 4), so the threshold is a discretionary refusal ground and not an absolute bar. The enforceable force of a notified decision (art. 91/3, § 3) is the consequence that matters most to the provider.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Add these points in the successor records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "'Cannot notify/recover itself' conditions added to both successors; the 350 euro rule is recorded as a check (§ 2, 4) and a discretionary refusal ground ('kan weigeren', § 5, 4) with the other grounds; enforceable force recorded in lk-8260259a.",
+          "resolutionEvidence": [
+            "p-17f35938ecebe107843c15ef",
+            "p-878427c0cb3e0c5b7ddd817a",
+            "p-3c52dd8a0faa9b9666002781",
+            "p-b20fb83470030238ecbe0e58"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17f35938ecebe107843c15ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b20fb83470030238ecbe0e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878427c0cb3e0c5b7ddd817a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c52dd8a0faa9b9666002781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-894d6619d09c2ad4c2e06227",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Domanial Act of 22 December 1949 (recovery procedure)"],
+      "notes": "Social Penal Code arts. 91/3 to 91/6 re-read in the archived consolidated PDF; split into notification and recovery; review was already null.",
+      "successorIds": [
+        "lk-8260259a-c3b2-4ada-8bc1-ead3f4fe43ca",
+        "lk-0b1d0f9a-f31e-4ba4-8e15-2295d7cc4a3e"
+      ]
+    },
+    {
+      "propositionId": "lk-ec13aac1-3100-4b87-9f74-b159bee0cd16",
+      "inputSha256": "f019c7642ce5b59b3dbbb599865e29d751a355f97c23d850bb5d95a63bbf9573",
+      "outputSha256": "3d4895c109de19beb645f77abce84c9a55eeece859f037c5e8268ebd6379fa18",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The actor is 'any subcontractor' with no condition, which reads as a duty in every sector. Art. 146 limits sections 1 to 4 of chapter 11 (art. 148 is in section 4) to construction, meat-industry and removals work save express derogation; the record neither states that scope nor uses it to address its own open question, whereas the second paragraph of art. 148, unlike the first, is not expressly limited to removals.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 146 (p-38f234a328878d70ad2fee58): applies to subcontracting chains for construction works (art. 30bis works), meat-industry work and removals; rewrite the limitation to say that the second paragraph is not textually limited to removals, so within art. 146 it also reaches construction chains, while noting that no sanction for this notice was found in art. 184/1/5 of the Social Penal Code.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Condition citing art. 146 added and the actor narrowed to the art. 146 sectors; the limitation now states that the notice paragraph is not textually limited to removals while its reach beyond removals remains unknown, and that art. 184/1/5 has no sanction for it.",
+          "resolutionEvidence": ["p-38f234a328878d70ad2fee58", "p-8b51738e74d33f34f98df983"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] Timing is empty and the limitation says the entry-into-force date was not verified, though art. 179, third paragraph, and art. 1 of the royal decree of 7 January 2025 (archived) set 1 January 2025 for section 4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the 1 January 2025 timing claim with those citations.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Timing claim (1 January 2025) added with art. 179 third paragraph and RD 7 January 2025 art. 1.",
+          "resolutionEvidence": ["p-1915bca820ae2350d3c96c62", "p-c20d14a74ea2b2e79072aef6"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f1] The actor ('Any subcontractor that subcontracts part of its contract') and the title carry no sector limit. Under art. 146, section 4 (which includes art. 148) applies only, save express derogation, to construction, meat-industry and removals work, and art. 145 defines 'subcontractor' for these sections. Read alone, the record suggests a duty in every sector, which fails the self-contained scope probe. It also does not settle whether the second paragraph is limited to removals; the limitation flags that only vaguely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 146 (p-38f234a328878d70ad2fee58): applies to construction, meat-industry and removals work, save express derogation. Narrow the actor to that. State as unknown in a condition or limitation whether the second paragraph of art. 148 is limited to removals by the first paragraph's opening words. The paragraph is textually unrestricted, and art. 146 points to construction too.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same fix as Opus a f1: art. 146 scope condition, narrowed actor and title, and the removals-only question stated as unknown in a condition and a limitation.",
+          "resolutionEvidence": ["p-38f234a328878d70ad2fee58", "p-8b51738e74d33f34f98df983"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The timing is empty and the limitation says the entry-into-force date was not verified. Art. 179, third paragraph, and the archived royal decree of 7 January 2025 put section 4 into force on 1 January 2025.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing claim citing p-1915bca820ae2350d3c96c62 and p-c20d14a74ea2b2e79072aef6: in force 1 January 2025.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Timing claim added; stale limitation updated.",
+          "resolutionEvidence": ["p-1915bca820ae2350d3c96c62", "p-c20d14a74ea2b2e79072aef6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b51738e74d33f34f98df983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f234a328878d70ad2fee58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c20d14a74ea2b2e79072aef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a52cfdce160b41a64ac5616",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Arts. 146, 148 and 179 and the royal decree of 7 January 2025 re-read; scope and timing added; sector reach of the notice kept unknown; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-imp/run-lr5-opus-w13-fe9d-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  }
+}

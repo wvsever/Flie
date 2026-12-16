@@ -1,0 +1,394 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-27245d59837b47991a69698e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-fin2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0cfc45784e376d3b0eec376f89f85053c209dbc2",
+  "startedAt": "2026-12-16T13:35:23Z",
+  "completedAt": "2026-12-16T13:39:40Z",
+  "assigned": [
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 after the edits; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8177 records, 1929 edges: 0 errors, 19 warnings (unrelated), 0 dependency cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-fix/run-lr5-opus-w15-fin2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file, 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "00d65441107b03b0ec92b2cd9692876cb16ab84ba57a1fa43b2376ae0010db21",
+      "outputSha256": "3422e5f42e5d889eb2285cd25ddd90d3db57de7b16c3507c5ef63f7ac817394f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fa f1] The action and conditions restate binding rules held by other active records without any typed edge: the own-initiative second-copy duty of RD 25 November 1991 art. 137, § 1, 2°, c), with its art. 138bis transmission (held in lk-7185aca2-ee13-4646-99b3-a0a22dd653ab, which also equates it with ASR scenario 2), the art. 133, § 1, 4°, a) to d) application cases with ex officio filing (lk-6bc0cfd3-b35e-4f77-9326-6882973de31a) and the art. 99 Q/S definitions (lk-59d3fab5-c421-4b53-918b-526ed345cbde). The record has no relationships at all, and its limitations still point to lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c, which is now SPLIT. The parallel E29/T79 record lk-c099f570-7b7a-4458-909f-cc1fa10df07f was already narrowed to a guidance comparison with DEPENDS_ON edges; this E21 record was not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e19", "e20", "e22", "e23", "e29", "e30", "e35", "e36", "e37"],
+          "proposedCorrection": "Narrow the record to its unique content (E21 practice for economic temporary unemployment in construction: the four leaflet cases, ASR at the start on the employer's own initiative with a print to the worker, the agency doing the ASR for agency workers, the eligible categories, and the divergence of the after-30/09 case from art. 137, § 1, 2°, c)); replace the restated decree rules by pointers and add DEPENDS_ON edges to lk-7185aca2 and lk-6bc0cfd3 (and lk-59d3fab5 if Q/S stays), binding their digests; update the stale lk-a23edc8c reference to its successors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against arts. 133, § 1, 4°, 137, § 1, 2°, c), and 138bis, § 1 (p-4119770423d9dea987d8737e, p-03f9c371ff57b0670446cdde, p-b5bba7cf68e41e6eaae4606b) and art. 99 (p-09073563713e41f1113ce950): the readings were correct but restated rules held by lk-7185aca2, lk-6bc0cfd3 and lk-59d3fab5. The record is narrowed to the E21 practice (p-e1d35ac24e49240a85eda1f7, p-879fd3386b558db11de6aacb, p-64c719cdb0e952b9cd0d51e9, p-cbed162168a88bd458e9c8fd) and its divergence in the after-30/09 case; the restated duty, cases and Q/S definitions are now pointers with DEPENDS_ON edges to lk-7185aca2, lk-6bc0cfd3 and lk-59d3fab5, plus a DEPENDS_ON edge to the E29/T79 counterpart lk-c099f570 (kept separate, not merged, since E21 covers economic unemployment). The stale lk-a23edc8c reference is replaced (the second copy now sits in lk-7185aca2). Worker-side quotes e8, e9, e13, e25, the art. 138bis language quote e30, e31 and e37 removed; e38 added.",
+          "resolutionEvidence": [
+            "e18",
+            "e22",
+            "e23",
+            "e24",
+            "e38",
+            "e5",
+            "p-03f9c371ff57b0670446cdde",
+            "p-4119770423d9dea987d8737e",
+            "p-e1d35ac24e49240a85eda1f7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fa f2] The title says the after-30/09 case is 'no statutory employer duty', while the last limitation says only that the archived decree imposes none and that other instruments or the ASR instructions were not established. The title is wider than what was read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e23"],
+          "proposedCorrection": "Say 'the royal decree of 25 November 1991 imposes no own-initiative employer duty in the d)-only case' instead of 'no statutory employer duty'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title, action and condition now say that the royal decree of 25 November 1991 imposes no own-initiative employer duty in a d)-only case; a limitation says only that decree was checked and that other instruments or the ASR instructions are not established by an archived text.",
+          "resolutionEvidence": ["e18", "e23", "p-03f9c371ff57b0670446cdde"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fb f1] The action restates the binding employer duty of RD 25 November 1991 art. 137, § 1, 2°, c) (cases of art. 133, § 1, 4°, a) to c)) and its art. 138bis, § 1, electronic transmission and immediate copy, and the first condition restates the art. 133, § 1, 4°, a) to d) cases and the art. 99 Q/S definitions. Those binding rules are held in active records lk-7185aca2-ee13-4646-99b3-a0a22dd653ab (art. 137, § 1, 2°, c) with art. 138bis), lk-6bc0cfd3-b35e-4f77-9326-6882973de31a (art. 133, § 1, 4° cases with ex officio filing) and lk-59d3fab5-c421-4b53-918b-526ed345cbde (art. 99), and the same guidance-versus-decree divergence on the after-30-September case is held for E29/T79 in lk-c099f570-7b7a-4458-909f-cc1fa10df07f, which was narrowed to pointers for exactly this reason. This record has no relationships at all, so it is an untyped duplicate of the shared binding rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e18",
+            "e19",
+            "e20",
+            "e22",
+            "e23",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e35",
+            "e36",
+            "e37"
+          ],
+          "proposedCorrection": "Narrow the record to its unique content, the E21 (economic unemployment, construction) guidance on ASR scenario 2 occasions, the agency-worker ASR by the temporary-work agency and the E21 copy-to-worker practice, with the after-30/09 divergence stated briefly; replace the restated art. 137/138bis duty, the art. 133 cases and the Q/S definitions by pointers, and add DEPENDS_ON edges to lk-7185aca2-ee13-4646-99b3-a0a22dd653ab and lk-6bc0cfd3-b35e-4f77-9326-6882973de31a (or merge the E21 wording into lk-c099f570-7b7a-4458-909f-cc1fa10df07f, citing E21 next to E29/T79).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 133, § 1, 4°, 137, § 1, 2°, c), and 138bis, § 1 (p-4119770423d9dea987d8737e, p-03f9c371ff57b0670446cdde, p-b5bba7cf68e41e6eaae4606b) and art. 99 (p-09073563713e41f1113ce950): the readings were correct but restated rules held by lk-7185aca2, lk-6bc0cfd3 and lk-59d3fab5. The record is narrowed to the E21 practice (p-e1d35ac24e49240a85eda1f7, p-879fd3386b558db11de6aacb, p-64c719cdb0e952b9cd0d51e9, p-cbed162168a88bd458e9c8fd) and its divergence in the after-30/09 case; the restated duty, cases and Q/S definitions are now pointers with DEPENDS_ON edges to lk-7185aca2, lk-6bc0cfd3 and lk-59d3fab5, plus a DEPENDS_ON edge to the E29/T79 counterpart lk-c099f570 (kept separate, not merged, since E21 covers economic unemployment). The stale lk-a23edc8c reference is replaced (the second copy now sits in lk-7185aca2). Worker-side quotes e8, e9, e13, e25, the art. 138bis language quote e30, e31 and e37 removed; e38 added.",
+          "resolutionEvidence": [
+            "e18",
+            "e22",
+            "e23",
+            "e24",
+            "e38",
+            "e5",
+            "p-03f9c371ff57b0670446cdde",
+            "p-4119770423d9dea987d8737e",
+            "p-e1d35ac24e49240a85eda1f7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fb f2] The title and action say the after-30/09 case is 'no statutory employer duty'. The archived text supports only that RD 25 November 1991 (art. 137, § 1, 2°, c), with art. 138bis) imposes none; the last limitation itself says other instruments and the ASR instructions were not established. The wording should match that scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e23"],
+          "proposedCorrection": "Say 'no employer duty under the royal decree of 25 November 1991' instead of 'no statutory employer duty'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title, action and condition now say that the royal decree of 25 November 1991 imposes no own-initiative employer duty in a d)-only case; a limitation says only that decree was checked and that other instruments or the ASR instructions are not established by an archived text.",
+          "resolutionEvidence": ["e18", "e23", "p-03f9c371ff57b0670446cdde"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fb f3] Earlier limitations are stale and contradict the current record: the first limitation says the underlying law 'was not re-read for this proposition', and several later ones call the d)-only employer trigger open or UNKNOWN, while the last limitation states the decree was re-read and no employer duty exists. Retained history without a clear marker can mislead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mark the superseded limitations as history or remove them, keeping one current statement of what was read.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Stale limitations ('not re-read', d)-only trigger 'UNKNOWN' or open, the 2026-12-11 to 2026-12-15 reconciliation and follow-up notes, the lk-a23edc8c lookup) replaced by current statements of what was read; the open-question IDs and the source descriptions are kept; the change is recorded in a dated LR5 improvement line.",
+          "resolutionEvidence": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b94043747b83f4b4627daf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417f2830108e58b66c641b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1d35ac24e49240a85eda1f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c719cdb0e952b9cd0d51e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-109c529bb8b4abe95b4dc4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52a91765ccd37ac7ec2641ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ab57ebb49a58375857ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a184e0c63e53578afa298e08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2cc518a98e6765f13913147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a2f32fae52d9407e3dc0b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1227ba34fd1e606b27a14da0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44faf1e9410006f5b021f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99cb6f76546bb550f447f382",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab": "6336c0804c6eac98fe25756ef06a2f27e2c8c7e5e2941f254b5446277f47fead",
+        "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66",
+        "lk-59d3fab5-c421-4b53-918b-526ed345cbde": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
+        "lk-c099f570-7b7a-4458-909f-cc1fa10df07f": "0f3ab26a059a641dfab1c6ff72437487032bf4de7903410c197083bbda88f9bc"
+      },
+      "notes": "Narrowed to the E21 guidance and its comparison with the royal decree of 25 November 1991; DEPENDS_ON edges to lk-7185aca2, lk-6bc0cfd3, lk-59d3fab5 and the E29/T79 counterpart lk-c099f570; stale limitations replaced."
+    },
+    {
+      "propositionId": "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+      "inputSha256": "1244e2e8151c15a044c707926b215ec51882341d67b8301b8f3e732228c4a774",
+      "outputSha256": "99c2050dd8ad22266b066b7036737c73cec74cc1a99068e5198ec117e943d8a3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fa f1] The operative claim (the bad-weather communication is made by completing an electronic form, RD 14 November 2011 art. 2) is already held, for the same bad-weather communication, by lk-2cfff338-7a51-4521-bad5-fc154b2d8825 (art. 50, third paragraph, with RD arts. 2 and 3: electronic address, form, acknowledgement and registered-letter cases) and, for all temporary-unemployment communications, by lk-7693e9ee-82a9-4eac-8e5c-39d82c203ee9 (art. 2, first and second paragraphs). The record has no edge to either, so the form rule is a duplicate; only the not-in-force training-plan sentence of art. 50 and the two E29 practices are unique.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e23", "e21", "e22"],
+          "proposedCorrection": "Replace the restated art. 2 form rule by a pointer and add a DEPENDS_ON edge to lk-2cfff338-7a51-4521-bad5-fc154b2d8825 (binding its digest); keep only the training-plan sentence (not in force) and the E29 guidance on describing a site without an address and on grouping workers, with the existing edge to lk-56619d5f.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 2 of the royal decree of 14 November 2011 (p-3f6f20f1d4d1cabc6038cdb5) is held for the bad-weather communication by lk-2cfff338 (arts. 2 and 3) and for all communications by lk-7693e9ee. The restated form rule is removed from title and action; a DEPENDS_ON edge to lk-2cfff338 (evidence e23, e21) now carries it, and lk-7693e9ee and lk-c7485b53 are named in the related-records limitation. The record keeps only the not-in-force training-plan sentence of art. 50 (p-14098c14dd502a9c0e98ccc2) and the two E29 practices (p-cbfe27826863c9761db862fc), with the existing edge to lk-56619d5f.",
+          "resolutionEvidence": [
+            "e23",
+            "e21",
+            "e24",
+            "e25",
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-14098c14dd502a9c0e98ccc2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fa f2] The action states that the communication 'is made by completing an electronic form' without exception, but art. 3, § 1, of the same royal decree (p-4898a6b9595ce88a1bdb7642, read as context) lets the employer replace the electronic communications of art. 2, first paragraph, by a registered letter (a fax counts as one, § 2) in three cases: first communication within 24 months, an exemption granted by the office director, and proved technical problems. Exceptions are empty and no edge points to a record that holds them (lk-2cfff338 or lk-c7485b53-e114-4f85-a32a-6d1af727f898).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "If the form rule is kept, add the art. 3 registered-letter/fax alternative as an exception or point to lk-2cfff338 / lk-c7485b53; resolving f1 by pointing to lk-2cfff338 also resolves this.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 3, §§ 1 and 2 (p-4898a6b9595ce88a1bdb7642): a registered letter replaces the electronic communication of art. 2, first paragraph, for a first communication within 24 months, during an exemption granted by the office director, or for proved technical problems; a fax counts as a registered letter. The record no longer states the channel rule; the action points to lk-2cfff338, which holds art. 2 with these art. 3 cases, through the new DEPENDS_ON edge.",
+          "resolutionEvidence": ["e23", "p-4898a6b9595ce88a1bdb7642", "p-3f6f20f1d4d1cabc6038cdb5"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fb f1] The record's claimed unique operative content, the art. 2 form rule of the royal decree of 14 November 2011 (communication made by completing an electronic form whose content the RVA management committee sets), is already held for the bad-weather communication by active record lk-2cfff338-7a51-4521-bad5-fc154b2d8825 (art. 50, third paragraph, and RD arts. 2 and 3) and for all temporary-unemployment communications by lk-7693e9ee-82a9-4eac-8e5c-39d82c203ee9 (art. 2, first and second paragraphs). No typed edge links this record to either, so the form rule is an untyped duplicate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "Replace the art. 2 form rule with a pointer and add a DEPENDS_ON edge to lk-2cfff338-7a51-4521-bad5-fc154b2d8825 (bind its digest); keep as unique content only the not-in-force training-plan sentence of art. 50 and the two E29 practices (site description without street address, grouping workers in one communication).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 2 of the royal decree of 14 November 2011 (p-3f6f20f1d4d1cabc6038cdb5) is held for the bad-weather communication by lk-2cfff338 (arts. 2 and 3) and for all communications by lk-7693e9ee. The restated form rule is removed from title and action; a DEPENDS_ON edge to lk-2cfff338 (evidence e23, e21) now carries it, and lk-7693e9ee and lk-c7485b53 are named in the related-records limitation. The record keeps only the not-in-force training-plan sentence of art. 50 (p-14098c14dd502a9c0e98ccc2) and the two E29 practices (p-cbfe27826863c9761db862fc), with the existing edge to lk-56619d5f.",
+          "resolutionEvidence": [
+            "e23",
+            "e21",
+            "e24",
+            "e25",
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-14098c14dd502a9c0e98ccc2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-fin2-fb f2] The action states that the bad-weather communication 'is made by completing an electronic form' without the art. 3 exception of the same royal decree of 14 November 2011: a registered letter (or fax) to the unemployment office may replace the electronic communication for the first communication following a suspension (24-month look-back), during an exemption granted by the director, or in case of proven technical problems. As written the record states an unconditional channel rule that the decree itself derogates from; for a construction employer whose first bad-weather communication in 24 months is concerned this is material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "Either point to lk-2cfff338-7a51-4521-bad5-fc154b2d8825 / lk-c7485b53-e114-4f85-a32a-6d1af727f898 for the channel and its art. 3 registered-letter cases (preferred, see f1), or add the art. 3 exception with evidence from rva-communications-royal-decree-2011 art. 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 3, §§ 1 and 2 (p-4898a6b9595ce88a1bdb7642): a registered letter replaces the electronic communication of art. 2, first paragraph, for a first communication within 24 months, during an exemption granted by the office director, or for proved technical problems; a fax counts as a registered letter. The record no longer states the channel rule; the action points to lk-2cfff338, which holds art. 2 with these art. 3 cases, through the new DEPENDS_ON edge.",
+          "resolutionEvidence": ["e23", "p-4898a6b9595ce88a1bdb7642", "p-3f6f20f1d4d1cabc6038cdb5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-497d9c520481d2ddae055b14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-56619d5f-c887-43d4-827d-4817ea504a58": "616f9d7215e0eeadc9c02a0a6308c093c7263079c17be373cec6beb1e1db710d",
+        "lk-2cfff338-7a51-4521-bad5-fc154b2d8825": "fddf6a81da3c915e7e8f7df24408e0e6e5e40193db61b8ac8863cc23a6035e38"
+      },
+      "notes": "Art. 2 form rule removed in favour of a DEPENDS_ON edge to lk-2cfff338 (arts. 2 and 3, with the registered-letter or fax cases); keeps the not-in-force training-plan sentence and the two E29 practices."
+    }
+  ]
+}

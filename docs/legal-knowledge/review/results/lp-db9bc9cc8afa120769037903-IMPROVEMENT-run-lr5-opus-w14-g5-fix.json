@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db9bc9cc8afa120769037903",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g5-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "70b2c4cd17fee14582c9c2adb0199ff1388d555a",
+  "startedAt": "2026-12-16T11:44:01Z",
+  "completedAt": "2026-12-16T11:50:37Z",
+  "assigned": ["lk-a01e8745-ac82-4101-b703-db2c69ea38d9"],
+  "items": [
+    {
+      "propositionId": "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+      "inputSha256": "009ea5dc1278050a7c327c92bb5668360c75cca734798fb806b4d9372a53fdc1",
+      "outputSha256": "6e480fc2f848adeb3723d56b5c42dac6b2a3d88e3387994ce8089519952a23cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus fa f1] The record defines the duty only as 'immediately' (art. 51, para. 3quater) and never cites the binding implementing rule the Act delegates to the King: royal decree of 14 November 2011 (rva-communications-royal-decree-2011, archived), art. 1ter, as amended by the royal decree of 3 February 2014 (in force 23 March 2014): the monthly communication must be made on the first day of actual suspension or the working day after it, or at the earliest on the fifth working day before it. This decides when a communication is late and so when the para. 7, third-paragraph wage sanction applies; a communication on the following working day is timely. It also explains part of the gap the record attributes to E21 practice (open-question row 37), which is stated without this binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e14", "e1"],
+          "proposedCorrection": "Add art. 1ter, first paragraph, of the royal decree of 14 November 2011 as evidence and a timing condition (first day of actual suspension or the following working day; earliest the fifth working day before), state that only a communication after that window is late, and re-examine the row-37 framing against it.",
+          "resolutionNote": "Verified in rva-communications-royal-decree-2011, art. 1ter, first paragraph (wording of the royal decree of 3 February 2014, in force 23 March 2014): the art. 51, para. 3quater communication is made on the first day of actual economic suspension in each month or the following working day, or at the earliest on the fifth working day before. Added as a condition (e22, e23) stating that a communication within this window is in time and one after it is, on this reading, the late communication of para. 7, third paragraph; insertion (1 October 2012) and replacement dates added (e24, e25). The E21 timing note now relates the leaflet's one-working-day allowance to this window, keeps the Act's 'period before the communication' as default and states that conflict 37 is documentation only.",
+          "resolutionEvidence": [
+            "p-8b3d3ff67afd7f8765687dd0",
+            "p-d3080e58279770367262458f",
+            "p-1b253d1764db47c90e70bbce"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus fb f1] The current wording of para. 3quater, first paragraph (immediate electronic communication) results from the Act of 22 June 2012 (footnote 3, in force 1 October 2012), not from the Act of 26 March 1999 alone; when a communication is 'late' is fixed by art. 1ter of the royal decree of 14 November 2011, which the record does not cite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e20"],
+          "proposedCorrection": "Add that para. 3quater, first paragraph, was replaced by the Act of 22 June 2012 (in force 1 October 2012) and cross-reference the art. 1ter deadline record for when the communication is late.",
+          "resolutionNote": "Verified in the archived annotation of art. 51 (W 2012-06-22/02, art. 12, in force 1 October 2012 per KB 2012-09-20/23, art. 7, 1°); timing/0 now states it (e26), art. 1ter is cited directly and the limitation cross-references lk-49f9aa4e-775d-43c0-9f1d-1e344fc80f90 and lk-b87ee22f-7f5d-447c-acac-074a01f82725.",
+          "resolutionEvidence": ["p-1b253d1764db47c90e70bbce", "p-8b3d3ff67afd7f8765687dd0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c36f097ca6fb5f13213b3db0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff689884090c6293b2da58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3624729bfc897cf1b9fdc2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae2e016edb0232bc65faaac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6b76ed41ce718d7db95f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad04da36f1ab1ed76026bcbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the binding art. 1ter time limit of the royal decree of 14 November 2011 as a condition with its dates, the Act of 22 June 2012 wording date, and reframed the E21/row-37 note; Act and 1999 decree still lead; euro ceiling remains guidance-only and unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-g5-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

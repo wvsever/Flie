@@ -1,38 +1,73 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
   "kind": "definition",
-  "title": "RVA guidance (E29): what counts as bad weather for temporary unemployment in construction",
+  "title": "Bad weather suspends a manual worker's contract insofar as the work becomes impossible and the worker was told not to report (Employment Contracts Act art. 50, first and second paragraphs); RVA guidance (E29) on a direct causal link",
   "actor": {
-    "text": "Employer whose manual workers can no longer work because of bad weather (RVA guidance E29).",
-    "evidenceIds": ["e1"]
+    "text": "Employer of manual workers whose work is affected by bad weather (Employment Contracts Act of 3 July 1978, art. 50).",
+    "evidenceIds": ["e7"]
   },
   "action": {
-    "text": "May put the workers on temporary unemployment for bad weather if it complies with the formalities; per the RVA, bad weather means weather conditions that, given the nature of the work, make performance impossible, as shown by the employer in its communication to the RVA.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Bad weather suspends the performance of the contract insofar as the work becomes impossible and on condition that the worker was told not to report for work (art. 50, first paragraph). RVA guidance (E29, not law) phrases this as: bad weather means weather conditions that, given the nature of the work, make performance impossible, as shown in the employer's communication to the RVA.",
+    "evidenceIds": ["e7", "e1", "e2"]
   },
   "conditions": [
     {
-      "text": "A direct causal link must exist between the bad weather and the work being performed (example given: frost or heavy rain making masonry or shell construction impossible).",
+      "text": "The work becomes impossible because of the bad weather (art. 50, first paragraph); the King may define the bad weather that makes work impossible (art. 50, second paragraph), and whether he has done so is unknown.",
+      "evidenceIds": ["e7", "e8"]
+    },
+    {
+      "text": "The worker was told that he should not report for work (art. 50, first paragraph).",
+      "evidenceIds": ["e7"]
+    },
+    {
+      "text": "RVA guidance (E29, not law): a direct causal link must exist between the bad weather and the work being performed (example given: frost or heavy rain making masonry or shell construction impossible).",
       "evidenceIds": ["e3", "e4"]
     }
   ],
   "exceptions": [
     {
-      "text": "Where bad weather is only an indirect cause (example: raw materials not delivered in time because of the weather), the RVA points to another form of temporary unemployment, such as force majeure, instead of bad weather.",
+      "text": "RVA guidance (E29, not law): where bad weather is only an indirect cause (example: raw materials not delivered in time because of the weather), the RVA points to another form of temporary unemployment, such as force majeure, instead of bad weather.",
       "evidenceIds": ["e5", "e6"]
     }
   ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Source is RVA information sheet E29 (archive title: update of 16 June 2026): administrative guidance (INSTRUCTION) stating the RVA's practice, not legislation. The underlying statutory rules (art. 50 of the Employment Contracts Act of 3 July 1978, the unemployment royal decree of 25 November 1991 and its ministerial decree) were not read for this proposition and prevail over the leaflet.",
+    "Text read in the archived Justel consolidation of the Employment Contracts Act of 3 July 1978 (employment-contracts-act-1978, Dutch; text updates to 15 June 2026); force on 16 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section and degree signs and some accented letters with U+FFFD, so quotes stop before them.",
+    "Royal decree of 16 December 1981 on the wage of construction workers for hours lost through bad weather (bad-weather-wages-royal-decree-1981) read in the archived Justel consolidation with text updates to 23 June 1999; its list of amending acts names only the royal decree of 3 May 1999 (arts. 1bis and 2, from 1 October 1999); amendments after the archive capture were not verified. It applies to employers and workers of undertakings under joint committee 124 with the normal activities listed in its art. 1. Its art. 3 lets the employer or its delegate decide whether bad weather stops the work ('de schorsing van de arbeid medebrengt', passage p-90bc8687ca550c35b7a6d66a), which gives rise to the payment of art. 1 of that decree (wage for hours lost); it is not a condition of the art. 50 suspension of the contract and is context only here.",
+    "Art. 50, second paragraph, lets the King define the bad weather that makes work impossible; no royal decree making that definition was found in legal-sources/, so whether one exists is unknown.",
     "The leaflet's examples are illustrations, not an exhaustive test. Flie must not infer bad weather or a suspension from weather data; the employer decides and justifies it in the official communication.",
-    "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist."
+    "RVA information sheet E29 (rva-infoblad-e29-construction-bad-weather, update of 16 June 2026) is administrative guidance (INSTRUCTION): it is cited only for the RVA's practice and examples, never as law; the binding texts cited lead and prevail.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w14-883a-a and -b, package lp-883a22178c7de68e96c5cc05) found the record rested on leaflet E29 although art. 50 of the Act is archived, and omitted the statutory condition that the worker was told not to report. Rebuilt on art. 50, first and second paragraphs, art. 1bis, 5° to 7°, of the royal decree of 14 November 2011 and art. 3 of the royal decree of 16 December 1981; the direct-causal-link test and the force-majeure example stay labelled as guidance; the stale note that the statute was not read is removed.",
+    "Out of scope here: the content of the employer's RVA communication of the first day of suspension (kind of bad weather, work in progress and why it is impossible; royal decree of 14 November 2011, art. 1bis, 5° to 7°) is recorded in lk-56619d5f-c887-43d4-827d-4817ea504a58; the art. 51bis prerequisite (all full compensatory rest days granted; postponement while the art. 20bis Labour Act average is exceeded) in lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1 and lk-f7cb768c-bbd0-4c04-a624-bc6afec56219; the monthly communication in lk-f17070ca-a6af-4c75-80d4-8355a94c6d34; the normal wage due on a missing or late communication in lk-676e6a33-8214-49d1-9862-c32ffbc7903c; the duty to warn the worker of resumption in lk-52e54d13-5186-4829-b12f-bd72434efa10. The compound record lk-c158fddb-cc9f-4ff8-8615-b082d706c479 is retired (SPLIT).",
+    "LR5 improvement 2026-12-16: two blind Opus final reviews (run-lr5-opus-w14-g7-fa and -fb, package lp-4ae360c59e5c008969263f12) found the record combined the art. 50 definition with the communication content of art. 1bis, 5° to 7°, of the royal decree of 14 November 2011, and listed art. 3 of the royal decree of 16 December 1981 (employer's decision on stopping work for the interrupted-day payment) as a condition of the art. 50 suspension. Narrowed to art. 50, first and second paragraphs: the communication content and their evidence (former e9 to e11, and e12 for art. 3) are left to lk-56619d5f, art. 3 moved to a limitation, a DEFINES link to lk-c158fddb added, and the 1981 consolidation note now states the amending acts Justel lists.",
+    "LR5 improvement 2026-12-16: two blind Opus final reviews (run-lr5-opus-w14-fin2-fa and -fb, package lp-279d5a49dd053c8e2c4d3930) found that this record states the same binding rule (art. 50, first and second paragraphs, same quotation) as the active record lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1, which also carries the art. 51bis prerequisite, and that its only relationship was a DEFINES edge to the retired SPLIT record lk-c158fddb-cc9f-4ff8-8615-b082d706c479. Merged into lk-c864a32d, which now carries this record's E29 guidance (definition of bad weather in the communication, direct causal link, indirect cause and force majeure) as labelled guidance; the stale DEFINES edge is removed, 'only' is dropped from the title and action because art. 51bis adds a further prerequisite, and the out-of-scope note now names the current successor records. This record is kept as history.",
+    "Research proposition, not validated; not legal advice and not an executable rule; empty collections mean not recorded, not that none exist."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-14098c14dd502a9c0e98ccc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het slechte weder schorst de uitvoering van de overeenkomst, voor zover het werk onmogelijk wordt en op voorwaarde dat de werkman werd verwittigd dat hij zich niet moet aanbieden."
+    },
+    {
+      "id": "e8",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-14098c14dd502a9c0e98ccc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bepalen wat moet worden verstaan onder het slechte weer dat het werk onmogelijk maakt."
+    },
     {
       "id": "e1",
       "sourceId": "rva-infoblad-e29-construction-bad-weather",
@@ -94,6 +129,7 @@
       "quote": "Als door het slechte weer bepaalde grondstoffen niet tijdig kunnen worden geleverd, kunnen de arbeiders die daardoor zonder werk vallen, tijdelijk werkloos gesteld worden wegens overmacht."
     }
   ],
+  "relationships": [],
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -102,14 +138,10 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "87cec10c140ea9145cd19c5ba9c0f2a7faa090a5f8f3b18444b499a156140f31",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: leaflet E29 (guidance, not law) is quoted exactly, and its test matches art. 50 of the Act of 3 July 1978 (weather making work impossible) and items 5 to 7 of art. 1bis of the royal decree of 14 November 2011. It concerns a construction employer deciding a bad-weather stop."
+  "review": null,
+  "lifecycle": {
+    "state": "MERGED",
+    "reason": "Verified duplicate (final reviews run-lr5-opus-w14-fin2-fa and -fb): lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1 states the same rule of art. 50, first and second paragraphs, of the Act of 3 July 1978 with the same quotation, and also the art. 51bis prerequisite; this record's E29 guidance was carried over there as labelled guidance. The note on art. 3 of the royal decree of 16 December 1981 was context only and stays here as history.",
+    "successorIds": ["lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1"]
   }
 }

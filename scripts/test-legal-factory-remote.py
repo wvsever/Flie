@@ -187,6 +187,23 @@ class Fixture(unittest.TestCase):
 
 
 class RequestHealthTest(Fixture):
+    def test_adjacent_windows_and_latency_statistics(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        log = "\n".join(("7200\trespond new OK", "3601\trespond duplicate OK",
+                         "3600\trespond duplicate OK", "1\trespond old ERROR",
+                         "0\trespond excluded OK", "7201\trespond future OK",
+                         "7000\trespond absent OK"))
+        current, previous, duplicates = cli.response_windows(
+            log, {"new", "duplicate", "old", "excluded", "future"}, 7200, 1, {"OK", "ERROR"})
+        self.assertEqual(current, {"new": (7200, "OK")})
+        self.assertEqual(previous, {"duplicate": (3600, "OK"), "old": (1, "ERROR")})
+        self.assertEqual(duplicates, 1)
+        self.assertEqual(cli.percentiles([1, 2, 3, 10]),
+                         {"samples": 4, "min": 1, "mean": 4, "p50": 2, "p90": 10, "p95": 10, "max": 10})
+        self.assertIsNone(cli.percentiles([])["mean"])
+
     def test_batch_fetch_and_report_include_durable_backlog_and_response_status(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -223,6 +240,10 @@ class RequestHealthTest(Fixture):
             self.assertEqual(report["nonOkResponseRate"], 1)
             self.assertEqual(report["responseSeconds"]["samples"], 1)
             self.assertEqual(report["sampleBindingMismatches"], 0)
+            self.assertEqual(report["previousWindow"]["recentResponses"], 0)
+            self.assertEqual(report["responseCountDelta"], 1)
+            self.assertIsNone(report["verifiedMaterialFindingClosure"]["count"])
+            self.assertTrue(report["provenance"]["nonAtomicSnapshot"])
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
 
@@ -792,6 +813,42 @@ class SubmissionTest(Fixture):
             package_b["packageId"], "FINAL_REVIEW", SESSION_B, [item(1, DIGEST(corrected))])}, SESSION_B))
         self.assertEqual(independent["status"], "OK", independent["errors"])
 
+    def test_final_review_discovery_and_claim_revalidation(self):
+        ex = self.runner()
+        package, fence, corrected, submitted = self.improve(ex, 1, "corrected claim")
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+        self.assertEqual(self.ok(ex, "packages.find", {"pendingFinalReview": True},
+                                 SESSION_B)["result"]["packages"], [])
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]})["result"]
+        git(self.seed, "fetch", "--quiet", "origin", published["branch"])
+        git(self.seed, "merge", "--quiet", "--ff-only", "FETCH_HEAD")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        later = self.runner()
+        busy = self.ok(later, "packages.find", {"pendingFinalReview": True}, SESSION_B)
+        self.assertEqual(busy["result"]["packages"], [])
+        self.assertIn("LIVE_OR_BLOCKED_CLAIM", busy["result"]["items"][0]["reasons"])
+        self.ok(later, "claims.complete", {"packageId": package["packageId"], "fence": fence})
+        found = self.ok(later, "packages.find", {"pendingFinalReview": True}, SESSION_B)
+        pack = found["result"]["packages"][0]
+        self.assertEqual(pack["members"], [{"id": pid(1), "digest": DIGEST(corrected)}])
+        args = {"packageId": pack["packageId"], "queueRequestId": found["requestId"], "role": "REVIEWER"}
+        own = self.send(later, self.request("claims.claim", args))
+        self.assertEqual(own["errors"][0]["code"], "FINAL_REVIEW_CHANGED")
+        wrong = self.send(later, self.request("claims.claim", dict(args, role="IMPROVER"), SESSION_B))
+        self.assertEqual(wrong["status"], "INVALID")
+        claimed = self.ok(later, "claims.claim", args, SESSION_B)
+        review = self.ok(later, "submit.result", {"fence": claimed["result"]["fence"], "result": result(
+            pack["packageId"], "FINAL_REVIEW", SESSION_B, [item(1, DIGEST(corrected))])}, SESSION_B)
+        published_review = self.ok(later, "publish.prepare", {"submissionRequestIds": [review["requestId"]]},
+                                   SESSION_B)["result"]
+        git(self.seed, "fetch", "--quiet", "origin", published_review["branch"])
+        git(self.seed, "merge", "--quiet", "--ff-only", "FETCH_HEAD")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        final = self.runner()
+        observed = self.ok(final, "packages.find", {"pendingFinalReview": True}, SESSION_B)["result"]
+        self.assertEqual(observed["packages"], [])
+        self.assertIn("FINAL_REVIEW_OBSERVED", observed["items"][0]["reasons"])
+
     def test_publication_refuses_a_stale_session_and_failed_checks(self):
         ex = self.runner()
         _, _, _, submitted = self.improve(ex, 1, "corrected claim")
@@ -954,6 +1011,82 @@ class SubmissionTest(Fixture):
         self.assertTrue(synced["result"]["merged"])
         self.assertEqual(git(self.origin, "rev-parse", published["branch"]), synced["result"]["after"])
 
+    def test_bound_sync_interruption_retries_original_request(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "new main")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        base = git(self.origin, "rev-parse", "main")
+        body = self.request("publish.sync", {"publicationRequestId": published["requestId"],
+                                             "expectedBase": base, "expectedHead": head}, baseCommit=base)
+        interrupted = self.runner()
+        raw = json.dumps(body).encode()
+        planned, _ = interrupted.process(raw, body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(planned["status"], "OK", planned["errors"])
+        self.assertTrue(planned["result"]["merged"])
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        self.assertFalse(interrupted.store.exists(remote.response_path(body["requestId"])))
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+        self.assertEqual(git(self.origin, "rev-parse", branch), recovered["result"]["after"])
+        replay = self.runner()
+        self.assertIsNone(replay.answer(raw, body["requestId"] + ".json", SESSION_A))
+        self.assertEqual(git(self.origin, "rev-parse", branch), recovered["result"]["after"])
+
+    def test_sync_head_race_does_not_store_success_or_overwrite(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "new main")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        base = git(self.origin, "rev-parse", "main")
+        body = self.request("publish.sync", {"publicationRequestId": published["requestId"],
+                                             "expectedBase": base, "expectedHead": head}, baseCommit=base)
+        runner = self.runner()
+        raw = json.dumps(body).encode()
+        planned, _ = runner.process(raw, body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(planned["status"], "OK", planned["errors"])
+        competing = git(self.origin, "commit-tree", git(self.origin, "rev-parse", head + "^{tree}"),
+                        "-p", head, "-m", "concurrent publication update")
+        git(self.origin, "update-ref", "refs/heads/" + branch, competing, head)
+        with self.assertRaises(claims.LedgerError):
+            runner.store.write({remote.response_path(body["requestId"]): remote.dumps(planned)},
+                               "sync", publication=(branch, planned["result"]["after"]),
+                               publication_expected_head=head)
+        runner.store.refresh()
+        self.assertFalse(runner.store.exists(remote.response_path(body["requestId"])))
+        self.assertEqual(git(self.origin, "rev-parse", branch), competing)
+        refused = self.send(self.runner(), body)
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "SYNC_HEAD_CHANGED"))
+
+    def test_sync_failed_checks_leave_head_unchanged(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "new main")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        self.check_exit = 1
+        failed = self.send(self.runner(), self.request("publish.sync", {
+            "publicationRequestId": published["requestId"]}))
+        self.assertEqual(failed["errors"][0]["code"], "PUBLICATION_CHECKS_FAILED")
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+
     def test_sync_refuses_a_publication_branch_that_brings_code(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
@@ -1038,6 +1171,23 @@ class ReadOperationsTest(Fixture):
         self.assertEqual(found["result"]["passages"], ["passages/p-" + "1" * 24 + ".txt"])
         for call in self.tools.calls:
             self.assertTrue(all(isinstance(a, str) for a in call))
+
+    def test_remediation_discover_recovers_without_source_ids(self):
+        ex = self.runner()
+        item = {"id": pid(1), "recheckTargets": [{"sources": [{"sourceId": "src-a"}]}]}
+        plan = {"baseCommit": ex.snapshot(False)["baseCommit"], "asOf": "2026-12-12",
+                "items": [item], "recheckPackages": [{"packageId": "stable", "members": [{"id": pid(1)}]}]}
+        with mock.patch.object(remote.improvement, "plan_rejected", return_value=plan):
+            discovered = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12"})
+            explicit = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12", "sourceIds": ["src-a"]})
+            missing = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12", "sourceIds": ["not-indexed"]})
+        self.assertTrue(discovered["result"]["allIndexedSources"])
+        self.assertEqual(discovered["result"]["recheckPackages"], explicit["result"]["recheckPackages"])
+        self.assertEqual(missing["result"]["affectedPropositions"], 0)
+        data = ex.stored_json(discovered["requestId"], "plan.json")
+        self.assertEqual(data["matchedSourceIds"], ["src-a"])
+        self.assertEqual(data["packages"], [])
+        self.assertEqual(ex.ledger_factory().load()["claims"], [])
 
     def test_validation_operations(self):
         ex = self.runner()
