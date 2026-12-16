@@ -94,6 +94,60 @@ class RoutingTests(unittest.TestCase):
         r["currentDigestFinalReviewResults"] = []
         self.assertEqual(mod.audit_metrics([r])["total"]["improvedWithoutCurrentDigestFinalReview"], 1)
 
+    def test_acceptance_checklist_separates_review_observation_and_verified_closure(self):
+        # Actual published #311 correction identifiers/timestamp; the review
+        # and finding observations below are synthetic negative/positive cases.
+        pid = "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c"
+        old = "661440f209b053cc2d50956ea0b96f7acb0e1a6931417de4d63ba6601d7db7af"
+        digest = "dd1d2dffb0d366cab579c416b2ed5c0d9843e96ce05b11280c32c0c85aa6fe09"
+        writer = "chatgpt-p1-008-20261212-b"
+        improvement = {"phase":"IMPROVEMENT", "reference":"published-311",
+                       "actor":{"role":"IMPROVER","sessionId":writer},
+                       "completedAt":"2026-12-13T18:28:46Z",
+                       "item":{"inputSha256":old,"outputSha256":digest}}
+        review = {"phase":"FINAL_REVIEW","reference":"synthetic-final",
+                  "actor":{"role":"REVIEWER","sessionId":writer},
+                  "completedAt":"2026-12-14T10:00:00Z",
+                  "item":{"inputSha256":digest,"disposition":"PASS","findings":[]}}
+        row = {"propositionId":pid,"propositionDigest":digest,"priority":"P1",
+               "publishedHistory":[improvement, review],"currentAssessments":[{"resultReference":"synthetic-final"}],
+               "evidenceValidation":"PASS","graphValidation":"PASS","readinessVerifiedByExistingGate":True,
+               "conflicts":[],"missingDimensions":[],"unknownDimensions":["productRelevance/logistics"],
+               "unreadOrMissingSources":[],"sourceRegistryIssues":[],"unresolvedDependencies":[],
+               "currentlyRejected":True,"lifecycle":"ACTIVE"}
+        report = {"baseCommit":"commit","asOf":"2026-12-16","records":[row]}
+        observation = {"propositionId":pid,"observationId":"finding-original","closureVerified":False}
+        ledger = {"baseCommit":"commit","asOf":"2026-12-16","observations":[observation]}
+
+        def result():
+            return mod.acceptance_diagnostics(report, ledger)["records"][0]
+
+        self.assertIn("NO_SUBSEQUENT_INDEPENDENT_FINAL_REVIEW", result()["blockers"])
+        review["actor"]["sessionId"] = "independent-reviewer"
+        review["item"]["disposition"] = "CORRECT"
+        self.assertIn("NO_CLEAN_INDEPENDENT_FINAL_PASS", result()["blockers"])
+        review["item"]["disposition"] = "PASS"
+        review["completedAt"] = "2026-12-17T10:00:00Z"
+        self.assertIn("NO_SUBSEQUENT_INDEPENDENT_FINAL_REVIEW", result()["blockers"])
+        review["completedAt"] = "2026-12-14T10:00:00Z"
+        row["currentAssessments"] = []
+        self.assertIn("NO_CURRENT_ASSESSMENT_LINKED_TO_FINAL_PASS", result()["blockers"])
+        row["currentAssessments"] = [{"resultReference":"synthetic-final"}]
+        self.assertEqual(result()["unverifiedMaterialObservationIds"], ["finding-original"])
+        self.assertIn("MATERIAL_FINDING_CLOSURE_NOT_VERIFIED", result()["blockers"])
+        observation["closureVerified"] = True
+        self.assertEqual(result()["blockers"], ["FORMAL_REJECTION_RETAINED"])
+        row["currentlyRejected"] = False
+        row["readinessVerifiedByExistingGate"] = False
+        self.assertIn("EXISTING_REVIEW_GATE_NOT_MET", result()["blockers"])
+        row["readinessVerifiedByExistingGate"] = True
+        self.assertEqual(result()["status"], "NO_RECORDED_CHECKLIST_BLOCKERS")
+        self.assertEqual(result()["formalAcceptance"], "NOT_ATTESTED")
+        self.assertFalse(result()["retrievalPromotionAuthorized"])
+        ledger["asOf"] = "2026-12-15"
+        with self.assertRaises(ValueError):
+            mod.acceptance_diagnostics(report, ledger)
+
     def test_all_priorities_and_retained_baseline(self):
         i = {"propositionId":"lk-test","currentDigest":"x","priority":"P3","candidateReasons":[],
              "sourceRegistryIssues":[],"unresolvedDependencies":[]}

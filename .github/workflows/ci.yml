@@ -724,7 +724,7 @@ jobs:
         run: |
           set -euo pipefail
           checks=(
-            'Evidence::python3 scripts/legal-review.py check --validation-cache .cache/legal-review/passes.json'
+            'Evidence::python3 scripts/legal-review.py check --blind --validation-cache .cache/legal-review/passes.json'
           )
           if [[ "$FIXTURE_REUSE" != true ]]; then
             checks+=(
