@@ -5,12 +5,20 @@
 #
 # Every output is computed once and handed to the steps that use it. Change-aware routing
 # (.github/scripts/legal-change-scope.py) skips only work whose inputs did not change: compatibility tests and
-# determinism repeats run when the factory's code or contracts change, on main and on manual runs; a proposition
-# correction, new research or review results run the full-corpus pipeline once; Markdown-only changes run nothing.
+# determinism repeats run when the factory's code or contracts change, on manual and nightly runs, or when
+# the comparison cannot be verified. Data-only PRs, verified main pushes and exact integration-group dispatches
+# run the full-corpus pipeline once; Markdown-only PRs run nothing.
 # The protocol, guard and factory tests are not repeated here: required CI (ci.yml, legal_index) runs them.
 name: LR7 legal quality pipeline
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run comprehensive LR7 checks and determinism repeats
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 3 * * *'
   pull_request:
     paths:
       - 'scripts/legalfactory/**'
@@ -77,6 +85,8 @@ jobs:
 
       - name: Classify changes
         id: scope
+        env:
+          LR7_FULL: ${{ inputs.full }}
         run: |
           python3 .github/scripts/test-legal-change-scope.py
           python3 .github/scripts/legal-change-scope.py
