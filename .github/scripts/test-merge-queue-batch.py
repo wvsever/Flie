@@ -294,5 +294,144 @@ class BatchTests(unittest.TestCase):
         q.pages.assert_not_called()
 
 
+class SpeculativeTrainTests(unittest.TestCase):
+    def setUp(self):
+        self.predecessor = batch.manifest(BASE, [[1, A], [2, B]])
+        self.predicted = "e" * 40
+        self.actual = "f" * 40
+        self.root, self.tree, self.spec_commit = "1" * 40, "2" * 40, "3" * 40
+        self.sources = [source(3, "4" * 40, "research/c"), source(4, "5" * 40, "research/d")]
+        self.data = batch.manifest(self.predicted, [[p["number"], p["head"]["sha"]] for p in self.sources])
+        self.rules = [{"type": "required_status_checks", "parameters": {"strict_required_status_checks_policy": True}}]
+        self.active = {"number": 100, "state": "open", "draft": False, "base": {"ref": "main"},
+                       "head": {"ref": batch.branch(self.predecessor), "sha": self.predicted},
+                       "user": {"login": batch.BOT}, "body": batch.body(self.predecessor)}
+        self.record = {"predecessor": 100, "predecessorBase": BASE, "baseTree": self.root,
+                       "rules": "", "batch": self.data}
+        self.refs = {}
+        self.commits = {
+            self.predicted: {"parents": [{"sha": s} for s in (BASE, A, B)], "tree": {"sha": self.root}},
+            self.actual: {"parents": [{"sha": s} for s in (BASE, self.predicted)], "tree": {"sha": self.root}},
+        }
+        self.q = SimpleNamespace(api=Mock(side_effect=self.api), notice=Mock(), main_sha=Mock(return_value=BASE),
+                                 protection_ok=lambda rules: True, separate_review_rule=lambda rules: True,
+                                 publication_id=lambda ref: ref.startswith("legal-factory/publish/"),
+                                 same_repo=lambda pr: True, unresolved_threads=lambda n: False,
+                                 owner_merge_allowed=lambda pr, owner, reviews: True, pages=lambda path: [],
+                                 candidates=lambda prs: prs, in_flight_first=lambda prs: prs, labels=lambda pr: set(),
+                                 ci_runs=Mock(return_value=[]), ci_state=Mock(return_value="missing"))
+        self.record["rules"] = batch.rules_digest(self.q)
+
+    def api(self, method, path, body=None):
+        if method == "GET" and path == "/rules/branches/main":
+            return self.rules
+        if method == "GET" and path.startswith("/git/ref/heads/"):
+            ref = path.removeprefix("/git/ref/heads/")
+            if ref not in self.refs:
+                raise batch.urllib.error.HTTPError(path, 404, "missing", None, None)
+            return {"object": {"sha": self.refs[ref]}}
+        if method == "GET" and path.startswith("/git/commits/"):
+            return self.commits[path.rsplit("/", 1)[-1]]
+        if method == "GET" and path == "/pulls/100":
+            return self.active
+        if method == "GET" and path.startswith("/pulls/"):
+            return next(p for p in self.sources if p["number"] == int(path.rsplit("/", 1)[-1]))
+        if method == "POST" and path == "/git/trees":
+            return {"sha": self.tree}
+        if method == "POST" and path == "/git/commits":
+            self.commits[self.spec_commit] = {"message": body["message"], "tree": {"sha": body["tree"]},
+                                              "parents": [{"sha": s} for s in body["parents"]]}
+            return {"sha": self.spec_commit}
+        if method == "POST" and path == "/git/refs":
+            name = body["ref"].removeprefix("refs/heads/")
+            if name in self.refs:
+                raise AssertionError("speculative ref overwritten")
+            self.refs[name] = body["sha"]
+            return {}
+        raise AssertionError((method, path))
+
+    def store(self):
+        self.refs[batch.speculation_ref(self.predicted)] = self.spec_commit
+        self.commits[self.spec_commit] = {"message": batch.speculation_message(self.record),
+                                           "tree": {"sha": self.tree},
+                                           "parents": [{"sha": s} for s in [self.predicted] + [m[1] for m in self.data["members"]]]}
+
+    def merged(self):
+        self.store()
+        self.active.update(state="closed", merged=True, merge_commit_sha=self.actual)
+        self.q.main_sha.return_value = self.actual
+        return batch.manifest(self.actual, self.data["members"])
+
+    @patch.object(batch, "group_ci", return_value="busy")
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "expected_tree")
+    @patch.object(batch, "speculative_candidates")
+    def test_prepare_and_restart_never_relaunch_speculative_ci(self, candidates, expected, eligible, ci):
+        expected.return_value = self.root
+        candidates.return_value = (self.data, self.sources, [{"path": "docs/x.md"}])
+        batch.prepare_speculation(self.q, self.active, self.sources, "owner", 4)
+        self.assertEqual(self.refs, {batch.speculation_ref(self.predicted): self.spec_commit})
+        self.assertEqual(ci.call_count, 2)
+        self.assertTrue(all(c.args[2] == "ci.yml" for c in ci.call_args_list))
+        self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [3, 4])
+        batch.prepare_speculation(self.q, self.active, self.sources, "owner", 4)
+        self.assertEqual(ci.call_count, 2)
+        self.assertEqual(candidates.call_count, 1)
+        self.assertFalse(any(c.args[:2] == ("POST", "/pulls") for c in self.q.api.call_args_list))
+
+    def test_successful_prediction_requires_exact_predecessor_and_tree(self):
+        data = self.merged()
+        self.assertTrue(batch.equivalent_speculation(self.q, data, self.tree))
+        self.assertFalse(batch.equivalent_speculation(self.q, data, OLD))
+
+    def test_predecessor_failure_never_promotes(self):
+        data = self.merged()
+        self.active["merged"] = False
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+        self.active["merged"] = True
+        self.active["merge_commit_sha"] = OLD
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+
+    def test_changed_heads_order_main_and_policy_invalidate(self):
+        data = self.merged()
+        self.assertFalse(batch.equivalent_speculation(self.q, batch.manifest(self.actual, [[3, OLD], self.data["members"][1]]), self.tree))
+        self.assertFalse(batch.equivalent_speculation(self.q, batch.manifest(self.actual, list(reversed(self.data["members"]))), self.tree))
+        self.commits[self.actual]["tree"]["sha"] = OLD
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+        self.commits[self.actual]["tree"]["sha"] = self.root
+        self.commits[self.actual]["parents"][0]["sha"] = OLD
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+        self.commits[self.actual]["parents"][0]["sha"] = BASE
+        self.rules.append({"type": "required_linear_history"})
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+
+    @patch.object(batch, "member_changes")
+    def test_speculation_does_not_skip_factory_or_incompatible_prefix(self, changes):
+        self.sources[0]["head"]["ref"] = "legal-factory/publish/fr-a"
+        self.assertIsNone(batch.speculative_candidates(self.q, self.sources, "owner", self.predecessor, self.predicted, 4))
+        changes.assert_not_called()
+        self.sources[0]["head"]["ref"] = "research/c"
+        changes.side_effect = batch.Ineligible("conflict")
+        self.assertIsNone(batch.speculative_candidates(self.q, self.sources, "owner", self.predecessor, self.predicted, 4))
+        self.assertEqual(changes.call_count, 1)
+
+    @patch.object(batch, "prepare_speculation", side_effect=RuntimeError("transient"))
+    def test_optional_failure_does_not_repeat_or_stop_worker(self, prepare):
+        with patch.object(batch, "_speculation_attempt", None):
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+        self.assertEqual(prepare.call_count, 1)
+
+    def test_bounded_pipeline_timing_model(self):
+        # Measured 271 s source CI on PR 504/run 49720323849, reused as a
+        # representative duration for both stages (not a measured group run).
+        source_wait, combined_wait, batches = 271, 271, 4
+        sequential = batches * (source_wait + combined_wait)
+        pipelined = source_wait + combined_wait + (batches - 1) * (max(source_wait, combined_wait))
+        self.assertEqual((sequential, pipelined), (2168, 1355))
+        # Already-green sources: no speculative CI speedup is claimed.
+        self.assertEqual(batches * combined_wait, combined_wait + (batches - 1) * max(0, combined_wait))
+
+
 if __name__ == "__main__":
     unittest.main()
