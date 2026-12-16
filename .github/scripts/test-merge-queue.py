@@ -783,6 +783,7 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
         self.assertEqual(self.decisions(1)[0][0], "queue:stale")
         self.assertIn("Synchronizing with main", self.decisions(1)[0][1])
+        self.assertFalse(any("/pulls/1/files" in call[1] for call in self.gh.calls))
         self.assertEqual(self.gh.merges(), [])
 
     def test_recent_stale_head_ci_is_not_cancelled_by_update(self):
@@ -826,6 +827,36 @@ class QueueSimulation(unittest.TestCase):
         self.gh.refuse_update = (422, b'{"message":"merge conflict between base and head"}')
         self.sweep()
         self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+
+    def test_incomplete_factory_manifest_cannot_use_generic_branch_update(self):
+        pull, _ = self.publication(1)
+        self.gh.main = "m1"
+        pull["changed_files"] += 1
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "retry")
+        self.assertEqual(self.gh.updates(), [])
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), [])
+        self.assertIn("Incomplete Factory publication manifest", self.decisions(1)[-1][1])
+
+    def test_deterministic_sync_refusal_is_retried_only_on_changed_snapshot_or_label(self):
+        pull = self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        self.gh.refuse_update = (403, b'{"message":"refusing to update workflow"}')
+        blocked = set()
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(blocked, {(1, "h1", "m1")})
+        pull["labels"].append({"name": "queue:blocked"})
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(len(self.gh.updates()), 1)
+        self.gh.main = "m2"
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(len(self.gh.updates()), 2)
+        pull["labels"] = [{"name": q.READY}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(len(self.gh.updates()), 3)
+        pull["head"]["sha"] = "new-head"
+        pull["labels"].append({"name": "queue:blocked"})
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None, sync_blocked=blocked), "skip")
+        self.assertEqual(len(self.gh.updates()), 4)
 
     def test_erroring_pr_does_not_hold_the_queue(self):
         self.gh.add(1)

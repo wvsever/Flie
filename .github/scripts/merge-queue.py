@@ -866,7 +866,7 @@ def factory_sync(pr, publication, base, enabled):
     return True
 
 
-def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
+def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=None):
     """Decide one candidate. Returns 'merged', 'busy' (in flight; holds later syncs and merges), 'retry' (re-check
     soon without holding the queue) or 'skip'. busy is the number of the PR in flight at the head, or None."""
     number = pr["number"]
@@ -877,11 +877,18 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
     base = main_sha()
     comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
     if comparison["behind_by"] != 0:
-        files = list(pages(f"/pulls/{number}/files"))
         publication = publication_id(branch)
         if busy:
             mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
             return "skip"
+        # A deterministic refusal on this exact source and base does not become
+        # retryable merely because another candidate triggered a sweep. A new
+        # head/base, removed blocker label or fresh executor permits retry.
+        blocked_key = (number, head, base)
+        if sync_blocked is not None and blocked_key in sync_blocked:
+            if "queue:blocked" in labels(pr):
+                return "skip"
+            sync_blocked.discard(blocked_key)
         # Let recent exact-head CI finish before a queue-driven branch update. Held
         # runs have not started and must not delay synchronization. A bounded grace
         # allows progress even if the previous validation is stuck.
@@ -891,7 +898,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             if (now() - parse_time(active["created_at"])).total_seconds() < SYNC_CI_GRACE_SECONDS:
                 mark(pr, "queue:waiting", "Recent exact-head CI running; defer synchronization", enabled)
                 return "retry"
-        if publication and len(files) == pr["changed_files"]:
+        if publication:
+            # Only Factory publications need the changed-file manifest here.
+            # An incomplete listing must never fall back to a generic update.
+            files = list(pages(f"/pulls/{number}/files"))
+            if len(files) != pr["changed_files"]:
+                mark(pr, "queue:waiting", "Incomplete Factory publication manifest; retry fenced synchronization", enabled)
+                return "retry"
             # An earlier speculative request fetches main when it executes. If main moved
             # while that request is pending, let it finish before filing a replacement.
             # Its response never substitutes for the ancestry check above.
@@ -921,7 +934,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             try:
                 api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
             except urllib.error.HTTPError as error:
-                return update_refused(pr, error, enabled)
+                outcome = update_refused(pr, error, enabled)
+                if outcome == "skip" and sync_blocked is not None:
+                    sync_blocked.add(blocked_key)
+                return outcome
         mark(pr, "queue:stale", "Synchronizing with main; fresh CI (and approval for other authors) required", enabled)
         return "busy"
     if pr["mergeable"] is not True:
@@ -1159,7 +1175,7 @@ def in_flight_first(pulls):
     return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
 
 
-def sweep(owner, owner_token, enabled, progress=None, prefiles=None):
+def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None):
     busy, failures, retry = None, 0, False
     listed = list(pages("/pulls?state=open&base=main"))
     try:
@@ -1182,7 +1198,7 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None):
     for pr in ordered:
         number = pr["number"]
         try:
-            outcome = consider(pr, owner, owner_token, enabled, busy, prefiles)
+            outcome = consider(pr, owner, owner_token, enabled, busy, prefiles, sync_blocked)
         except Exception as error:  # noqa: BLE001
             # Isolate one PR's failure; it never merges and the rest of the queue proceeds. It does not hold later
             # PRs either: a PR that fails every sweep must not stop the queue.
@@ -1278,6 +1294,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     """
     deadline = monotonic() + budget_seconds
     prefiles = {}
+    sync_blocked = set()
     failures = 0
     verified_policy = {}
     batch = None
@@ -1307,7 +1324,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 sleep(min(POLL_SECONDS, max(0, deadline - monotonic())))
                 continue
         progress = {}
-        failures |= sweep(owner, owner_token, True, progress, prefiles)
+        failures |= sweep(owner, owner_token, True, progress, prefiles, sync_blocked)
         if progress.get("merged"):
             if batch is not None and result == "fallback" and progress.get("mergedNumber"):
                 notice(f"Batch fallback merged #{progress['mergedNumber']}")
@@ -1352,7 +1369,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 fresh = api("GET", f"/pulls/{number}")
                 if not candidates([fresh]):
                     break
-                outcome = consider(fresh, owner, owner_token, True, None, prefiles)
+                outcome = consider(fresh, owner, owner_token, True, None, prefiles, sync_blocked)
                 if outcome == "merged" and batch is not None and result == "fallback":
                     notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":
