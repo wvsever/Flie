@@ -35,3 +35,7 @@ Customers (BC18) are not people in this sense: they are erased separately, once 
 ## Rule check, 6 December 2026
 
 An AI reading of the saved texts; it changes no decision. `erasureBlockers` decides from the records' state, not from the law, so it is a product rule. Keeping an approved receipt's file that the invoice archive still holds follows GDPR art. 17(3)(b) (a legal duty to keep) and VAT Code art. 60 § 3; the comparison now allows one day so the local last day is kept in any time zone. Erasing deletes no record the saved texts require Flie itself to keep: social documents (royal decree of 8 August 1980, art. 25, five years) are the employer's or its social secretariat's, not Flie's time records, which stay under the label. Whether a company must keep a former worker's dossier, safety or working-time entries is not settled by the saved texts; the company decides before it erases.
+
+## Note: a new worker's welcome and the workstation sheet (7 December 2026)
+
+With [ADR 0065](0065-welcome-record.md) (BC44): erasing a worker deletes the welcome records and workstation sheets of their engagements. A welcome where they were the accompanying colleague or the organiser stays and names them by the neutral label. All four are in the person's data export.
