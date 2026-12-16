@@ -146,7 +146,7 @@ def validate_item(item, phase, where, ctx=None):
     new = ctx["version"] != "1.0.0"
     _keys(item, ["propositionId", "inputSha256", "digestVersion", "disposition", "findings", "passages"],
           ["outputSha256", "successorIds", "unreadSources", "registerLinks", "notes"]
-          + (["attestation", "dependencyDigests", "changeKind"] if new else []), where)
+          + (["attestation", "dependencyDigests", "changeKind", "findingMappings"] if new else []), where)
     if not PROP_ID.fullmatch(str(item["propositionId"])) or not SHA.fullmatch(str(item["inputSha256"])):
         raise ProtocolError(f"{where}: bad proposition ID or input digest")
     if item["digestVersion"] != DIGEST_VERSION:
@@ -166,6 +166,25 @@ def validate_item(item, phase, where, ctx=None):
         if f["id"] in seen:
             raise ProtocolError(f"{where}: duplicate finding id")
         seen.add(f["id"])
+    if "findingMappings" in item:
+        mappings = item["findingMappings"]
+        if phase != "IMPROVEMENT" or not new or not isinstance(mappings, list) or not mappings:
+            raise ProtocolError(f"{where}: findingMappings requires a 1.1.0 improvement")
+        observations = set()
+        for n, m in enumerate(mappings):
+            loc = f"{where}.findingMappings[{n}]"
+            _keys(m, ["observationId", "originResultReference", "originResultSha256",
+                      "originFindingId", "originFindingSha256", "improvementFindingId"], (), loc)
+            _text(m["originResultReference"], loc + ".originResultReference")
+            if (not re.fullmatch(r"lf-[a-f0-9]{64}", str(m["observationId"])) or
+                    not SHA.fullmatch(str(m["originResultSha256"])) or
+                    not SHA.fullmatch(str(m["originFindingSha256"])) or
+                    not re.fullmatch(r"f[1-9]\\d*", str(m["originFindingId"])) or
+                    m["improvementFindingId"] not in seen):
+                raise ProtocolError(f"{loc}: invalid finding mapping")
+            if m["observationId"] in observations:
+                raise ProtocolError(f"{loc}: duplicate observation mapping")
+            observations.add(m["observationId"])
     open_blocking = [f for f in item["findings"] if f["severity"] in BLOCKING and f["resolution"] == "OPEN"]
     if item["disposition"] == "PASS" and open_blocking and phase != "IMPROVEMENT":
         raise ProtocolError(f"{where}: PASS with an open CRITICAL or MAJOR finding")
@@ -234,7 +253,7 @@ def _validate_result(result):
     _keys(result, ["schemaVersion", "protocolVersion", "packageId", "phase", "actor", "baseCommit", "startedAt",
                    "completedAt", "assigned", "items", "blocked", "checks"]
           + (["policyVersion"] if version == "1.1.0" else []),
-          ["finalCommit", "sourceSnapshot", "effort", "notes"], "result")
+          ["finalCommit", "sourceSnapshot", "effort", "notes", "remediationClaim"], "result")
     if version not in SUPPORTED_VERSIONS or result["schemaVersion"] != version:
         raise ProtocolError("unsupported result or protocol version")
     qualifying = REVIEWER_FAMILIES
@@ -276,6 +295,14 @@ def _validate_result(result):
         for key in ("tokens", "toolCalls"):
             if key in effort:
                 _number(effort[key], f"effort.{key}", integer=True)
+    if "remediationClaim" in result:
+        binding = result["remediationClaim"]
+        if version != "1.1.0" or result["phase"] != "IMPROVEMENT":
+            raise ProtocolError("remediationClaim requires a 1.1.0 improvement")
+        _keys(binding, ["fence", "findingTargetsSha256"], (), "remediationClaim")
+        _number(binding["fence"], "remediationClaim.fence", integer=True)
+        if binding["fence"] < 1 or not SHA.fullmatch(str(binding["findingTargetsSha256"])):
+            raise ProtocolError("invalid remediation claim binding")
     assigned = result["assigned"]
     if (not isinstance(assigned, list) or not assigned or len(set(map(str, assigned))) != len(assigned)
             or not all(PROP_ID.fullmatch(str(a)) and isinstance(a, str) for a in assigned)):
@@ -289,6 +316,8 @@ def _validate_result(result):
                       {"version": version, "phase": result["phase"], "role": actor["role"],
                        "policyVersion": result.get("policyVersion")})
         accounted.append(item["propositionId"])
+    if any("findingMappings" in i for i in result["items"]) and "remediationClaim" not in result:
+        raise ProtocolError("findingMappings requires remediationClaim binding")
     for n, b in enumerate(result["blocked"]):
         _keys(b, ["propositionId", "reason"], ["inputSha256"], f"blocked[{n}]")
         _text(b["reason"], f"blocked[{n}].reason")
