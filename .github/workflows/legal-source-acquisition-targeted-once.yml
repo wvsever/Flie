@@ -1,0 +1,29 @@
+name: Targeted LR7 source acquisition 2026-12-16
+on:
+  push:
+    branches:
+      - acquisition/run-lr7-targeted-20261216
+    paths:
+      - .github/workflows/legal-source-acquisition-targeted-once.yml
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test existing acquisition checks
+        run: python3 .github/scripts/test-acquire-legal-sources-language.py
+      - name: Download individual source candidates
+        run: python3 .github/scripts/acquire-legal-sources.py "$RUNNER_TEMP/targeted-candidates" docs/legal-acquisition-2026-12-16.json
+      - name: Retain review-only candidates
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lr7-targeted-candidates
+          path: ${{ runner.temp }}/targeted-candidates/
+          retention-days: 7
+          if-no-files-found: error
