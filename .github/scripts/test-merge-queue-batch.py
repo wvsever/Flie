@@ -294,5 +294,51 @@ class BatchTests(unittest.TestCase):
         q.pages.assert_not_called()
 
 
+
+    def test_workload_simulation_prefers_cheap_compatible_publications(self):
+        def profile(number, paths, lines):
+            pr = dict(source(number, format(number, "040x")), additions=lines, deletions=0)
+            return batch.workload_profile(pr, [{"path": p} for p in paths])
+        def pack(candidates, pressure=100):
+            selected = []
+            for candidate in candidates:
+                if batch.workload_admits(selected, candidate, pressure, batch.MAX_FILES):
+                    selected.append(candidate)
+            return selected
+        docs = [profile(i, [f"docs/batch-{i}-{j}.md" for j in range(10)], 100)
+                for i in range(1, 9)]
+        self.assertEqual(len(pack(docs)), 8)
+        legal = [profile(i, [f"docs/legal-knowledge/propositions/lk-{i:08x}-0000-4000-8000-{j:012x}.json"
+                             for j in range(5)], 300) for i in range(1, 9)]
+        self.assertGreaterEqual(len(pack(legal)), 4)
+        code = [profile(i, [f"frontend/src/module-{i}.ts"], 1500) for i in range(1, 9)]
+        self.assertLess(len(pack(code)), len(pack(docs)))
+        self.assertLessEqual(len(pack(code, 50)), len(pack(code)))
+        self.assertFalse(batch.workload_admits(docs, docs[0], 100, 80))
+        self.assertEqual(pack(docs), pack(docs))
+
+    def test_workload_uses_exact_head_successful_timing_and_conservative_defaults(self):
+        pr = dict(source(), additions=100, deletions=10)
+        changes = [{"path": "docs/a.md"}]
+        run = {"head_sha": A, "status": "completed", "conclusion": "success",
+               "run_started_at": "2026-12-16T04:00:00Z", "updated_at": "2026-12-16T04:06:00Z"}
+        self.assertEqual(batch.workload_profile(pr, changes, [run])["observed"], 360)
+        self.assertEqual(batch.workload_profile(pr, changes, [dict(run, head_sha=B)])["observed"], 0)
+        self.assertEqual(batch.workload_profile(pr, changes, [dict(run, conclusion="failure")])["observed"], 0)
+        unknown = batch.workload_profile(source(), changes)
+        zero = batch.workload_profile(dict(source(), additions=0, deletions=0), changes)
+        self.assertGreater(unknown["marginal"], zero["marginal"])
+        self.assertFalse(batch.workload_admits([zero], batch.workload_profile(pr, changes, [run]), 100, 100))
+
+    def test_workload_capacity_is_bounded_and_missing_is_conservative(self):
+        q = SimpleNamespace(api=Mock(side_effect=[{"total_count": 2}, {"total_count": 2}]))
+        with patch.dict(batch.os.environ, {"FLIE_QUEUE_RUNNER_CAPACITY": "4"}):
+            self.assertEqual(batch.workload_capacity(q), 50)
+            q.api = Mock(return_value={})
+            self.assertEqual(batch.workload_capacity(q), 75)
+        with patch.dict(batch.os.environ, {"FLIE_QUEUE_RUNNER_CAPACITY": "invalid"}):
+            self.assertEqual(batch.workload_capacity(q), 75)
+
+
 if __name__ == "__main__":
     unittest.main()
