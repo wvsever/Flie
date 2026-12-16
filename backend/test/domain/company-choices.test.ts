@@ -27,6 +27,9 @@ describe('company choices', () => {
       workerTrips: false,
       workerMaterials: false,
       workerSignature: false,
+      // No legal instrument defines the notice's working days: unknown until the company chooses.
+      economicNoticeCount: null,
+      economicNoticeAdvice: null,
     });
   });
 
@@ -98,6 +101,51 @@ describe('company choices', () => {
     ).toEqual(['subcontractorCounting', 'withholding', 'invoiceArchive']);
     expect(changedCards(DEFAULT_CHOICES, { ...DEFAULT_CHOICES, withholdingYears: 10 })).toEqual([
       'withholding',
+    ]);
+  });
+
+  // ADR 0064 amendment, Q-815241d0-7ca9-43fa-af7e-952bc450058d: the company's own count of the
+  // economic-unemployment notice days, unknown by default, with the kind of adviser where given.
+  it('reads the economic-unemployment notice count, unknown by default, as one card', () => {
+    expect(
+      readChoiceValues({
+        ...body,
+        economicNoticeCount: 'rva-e21',
+        economicNoticeAdvice: 'social-secretariat',
+      }),
+    ).toEqual({
+      ok: true,
+      values: {
+        ...DEFAULT_CHOICES,
+        economicNoticeCount: 'rva-e21',
+        economicNoticeAdvice: 'social-secretariat',
+      },
+    });
+    for (const [field, value] of [
+      ['economicNoticeCount', 'saturdays'],
+      ['economicNoticeCount', 1],
+      ['economicNoticeAdvice', 'Jan Peeters'],
+    ] as const)
+      expect(
+        readChoiceValues({ ...body, economicNoticeCount: 'weekdays', [field]: value }),
+      ).toEqual({ ok: false, field });
+    // An adviser without a count says nothing: unknown stays without one.
+    expect(
+      readChoiceValues({ ...body, economicNoticeCount: null, economicNoticeAdvice: 'lawyer' }),
+    ).toEqual({ ok: true, values: DEFAULT_CHOICES });
+    // A page saved before the choice existed keeps the stored count and adviser.
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['economicNoticeCount'];
+    delete older['economicNoticeAdvice'];
+    const current = {
+      ...DEFAULT_CHOICES,
+      economicNoticeCount: 'weekdays' as const,
+      economicNoticeAdvice: 'accountant' as const,
+    };
+    expect(readChoiceValues(older, current)).toEqual({ ok: true, values: current });
+    expect(changedCards(DEFAULT_CHOICES, current)).toEqual(['economicNotice']);
+    expect(changedCards(current, { ...current, economicNoticeAdvice: 'lawyer' })).toEqual([
+      'economicNotice',
     ]);
   });
 

@@ -2231,36 +2231,41 @@ async function lendingNote(): Promise<number> {
  * check and keeps checks ten years, two answers that differ from the defaults, so the choices
  * page shows who changed them and the withholding form shows its reminder. Every other choice
  * of the law keeps the careful reading. Every extra card on a worker's phone is switched on, so
- * the public demo shows them in use.
+ * the public demo shows them in use. The office also recorded, on its social secretariat's advice,
+ * that it counts the notice days of economic unemployment from Monday to Friday (ADR 0064
+ * amendment), so the economic-unemployment page shows that count as the company's own value next
+ * to the RVA's; a new installation has no count recorded and shows both as unknown.
  */
 async function companyChoices(): Promise<{
   withholdingEvidence: string;
   withholdingYears: number;
+  economicNoticeCount: string | null;
 }> {
-  return await api<{ withholdingEvidence: string; withholdingYears: number }>(
-    'admin',
-    'PUT',
-    '/company-choices',
-    {
-      subcontractorCounting: 'every-level',
-      agencyAttendance: 'rsz-service',
-      withholdingYears: 10,
-      withholdingEvidence: 'every-check',
-      invoiceArchive: false,
-      // A worker's receipt form stays short: the office fills in supplier and invoice number.
-      workerInvoiceFields: false,
-      // The demo company lets its workers do everything the demo guide walks through on the
-      // phone: receipts, time off, snags, trips, material and the customer's signature. A new
-      // installation has all six off (decision of 6 December 2026).
-      workerExpenseReceipts: true,
-      workerTimeOff: true,
-      workerSnags: true,
-      workerTrips: true,
-      workerMaterials: true,
-      workerSignature: true,
-      version: 0,
-    },
-  );
+  return await api<{
+    withholdingEvidence: string;
+    withholdingYears: number;
+    economicNoticeCount: string | null;
+  }>('admin', 'PUT', '/company-choices', {
+    subcontractorCounting: 'every-level',
+    agencyAttendance: 'rsz-service',
+    withholdingYears: 10,
+    withholdingEvidence: 'every-check',
+    invoiceArchive: false,
+    // A worker's receipt form stays short: the office fills in supplier and invoice number.
+    workerInvoiceFields: false,
+    // The demo company lets its workers do everything the demo guide walks through on the
+    // phone: receipts, time off, snags, trips, material and the customer's signature. A new
+    // installation has all six off (decision of 6 December 2026).
+    workerExpenseReceipts: true,
+    workerTimeOff: true,
+    workerSnags: true,
+    workerTrips: true,
+    workerMaterials: true,
+    workerSignature: true,
+    economicNoticeCount: 'weekdays',
+    economicNoticeAdvice: 'social-secretariat',
+    version: 0,
+  });
 }
 
 /**
@@ -4024,6 +4029,10 @@ async function main(): Promise<void> {
       [
         'a company choice away from its default: evidence asked on every withholding check',
         choices.withholdingEvidence === 'every-check' && choices.withholdingYears === 10,
+      ],
+      [
+        'the company’s own count of the economic-unemployment notice days (ADR 0064)',
+        choices.economicNoticeCount === 'weekdays',
       ],
       [
         'a withholding check of nine years ago, kept under ten years and deleted under eight',
