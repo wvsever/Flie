@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-757884a02769a48fa416323d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-a6721-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bf3be3d1c8d703a8e4f0375e709e8cac8a090d7c",
+  "startedAt": "2026-12-16T06:35:48Z",
+  "completedAt": "2026-12-16T06:38:03Z",
+  "assigned": ["lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only, none for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w11/stage-fix/run-lr5-opus-w11-a6721-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  },
+  "items": [
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e",
+      "inputSha256": "45c591144efdb3e6724f24b7955a2afbbbd2c73623b07dc507eee85abf88172b",
+      "outputSha256": "3a14f6334f1d8a68dae1da1466d919b7176d9b67cd6334242e47cc37936b8633",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] Annex 7 point 3.3.1 identifies five protection types: 'RWA & Sprinkler', 'RWA', 'Sprinkler', 'Ventilatieopening' and 'Open'. The action lists only four, omitting the combined 'RWA & Sprinkler' type; the first list item sits in p-0d598006d532b120476fadf5, so quote e9 reproduces a truncated list.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e7", "e9"],
+          "proposedCorrection": "List all five protection types of point 3.3.1 in the action and extend quote e9 or add a quote from p-0d598006d532b120476fadf5 that includes '- RWA & Sprinkler'.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in the re-extracted archive: p-0d598006d532b120476fadf5 ends with '3.3.1 Beveiligingstype ... op basis van het toegepaste brandbeveiligingsconcept:\\n- RWA & Sprinkler' and p-5058ee12799d18401111187b continues with '- RWA\\n- Sprinkler\\n- Ventilatieopening\\n- Open'. Added quote e10 from the first passage and the action now names all five types, citing e10 and e9.",
+          "resolutionEvidence": ["e10", "e9", "p-0d598006d532b120476fadf5"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] Point 3.3.1 lists five protection types; the action and quote e9 omit 'RWA & Sprinkler'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "List the five types including 'RWA & Sprinkler' and extend quote e9 to start at '- RWA & Sprinkler'.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Resolved together with f1 by the new quote e10 (passage boundary prevents extending e9 across passages).",
+          "resolutionEvidence": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994: annex 1 (terminology), annexes 2/1, 3/1 and 4/1 and the point 3.3.1 table are images not reproduced in the archived consolidation (B.St. 26-04-1995 and 23-06-2022)"
+      ],
+      "notes": "Edited in place (review already null). Added quote e10 and the fifth protection type 'RWA & Sprinkler' to the action; one dated limitation line added. No split; no relationships changed."
+    }
+  ]
+}

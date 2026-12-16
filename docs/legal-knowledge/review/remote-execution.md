@@ -173,3 +173,10 @@ Claims, submissions and publication have not yet been run on GitHub itself.
 ### Isolated publication writer (15 December 2026)
 
 The global claim/submission group is unchanged; publication work uses a separate writer group. Publication-only pushes do not wait for claim workers. Explicit pending request dependencies across request branches are checked against the durable response store; only read prerequisites on the same branch can be pulled into the claim writer. Independent reads stay in branch-local workers. Both writer groups sweep current request branches, and scheduled recovery every 15 minutes covers interrupted runs and older request-branch workflow definitions. Sync request branches with main before relying on immediate publication routing. See [measured baseline](executor-performance-2026-12-15.md) for limitations and benchmark status. Publication validation remains serialized within its own lane, and required CI and merge queue safeguards remain unchanged.
+
+
+### Claim-attempt reporting (independent LR7 audit, 16 December 2026)
+
+`claims.status` and `metrics.report` retain the legacy raw attempt counters. Their claim summaries additionally expose `attemptProjection`: latest and earlier fenced attempts grouped by identical package, role, session and member ID/digest bindings. Different reviewer sessions and changed digests remain distinct. Earlier attempts are retained unchanged; latest states are not a dispatch queue, evidence of live leases or proof of acceptance. In particular QUEUED means a released or expired attempt, not a currently eligible task. Use live claim status and current-digest planning for operational decisions.
+
+Read-only audit of ledger revision 398: 304 attempts, 215 distinct bindings, 89 earlier attempts (89 QUEUED). Latest states: BLOCKED=1, CLAIMED=5, COMPLETE=52, QUEUED=157. This is a snapshot observation, not permission to reclaim or discard any entry. No claim writes or review policy changes are involved.
