@@ -1,0 +1,484 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-51f56700dad27fb6d14ed164",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-51f5-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fee5d97308737e71dee2b73f94e46ba6c7f8a801",
+  "startedAt": "2026-12-16T14:13:12Z",
+  "completedAt": "2026-12-16T14:22:25Z",
+  "assigned": [
+    "lk-0235126e-035f-4369-bd17-710737d820c2",
+    "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+    "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0235126e-035f-4369-bd17-710737d820c2",
+      "inputSha256": "ea198d720230c934ba2a095a071b5c7f13dad3e2af454b75ea6a46954ea670e9",
+      "outputSha256": "cbb998aac10817b7ce2a7e027c71744ac246dab293dbb325b76c743db7c7966f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] VLAREL art. 32, § 3 (same article version 2 March 2025 to 31 December 2026, and unchanged in the version from 1 January 2027) provides that recognition by right under § 2 does not apply to persons who do not meet the general recognition conditions of art. 8, which apply to all recognitions of art. 6 (no criminal conviction for environmental offences linked to use of the recognition in the EEA in the three preceding years; no recognition with the same object revoked under art. 54, § 1, 2°, in the two preceding years). The title and action state that a company meeting art. 25/4 'is recognised by right' without this exclusion, so a company excluded by art. 8 would wrongly appear recognised.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Add an exception citing art. 32, § 3 (passage p-3055dffbba9b9d5451d8814c) and art. 8 (VLAREL text line 1201): recognition by right does not apply where the company or the natural persons to be identified do not meet the art. 8 general conditions; qualify the title accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: VLAREL art. 32, § 3 (version 2 March 2025 to 31 December 2026, p-3055dffbba9b9d5451d8814c; same wording from 1 January 2027, p-f3fa961199e40ec881d162ff) excludes recognition by right where the art. 8 general conditions (p-396accb1a31fa2a2c575874f, 1° and 2°) are not met. Successor lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 states the exclusion as an exception and qualifies the title.",
+          "resolutionEvidence": [
+            "p-3055dffbba9b9d5451d8814c",
+            "p-396accb1a31fa2a2c575874f",
+            "p-f3fa961199e40ec881d162ff"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] VLAREL art. 32, § 3 (same article as e6/e10) excludes recognition by right for anyone who does not meet the general recognition conditions of art. 8 (no criminal conviction for environmental offences linked to the recognition in the 3 years before, no revocation of a recognition with the same object under art. 54, § 1, 2°, in the 2 years before). The record states the company is 'recognised by right' once the art. 25/4 conditions are met and leaves exceptions empty, so the eligibility rule is incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Add an exception: recognition by right under art. 32, § 2, 12°, does not apply where the art. 8 general conditions are not met (art. 32, § 3, with art. 8, 1° and 2°), citing the archived art. 32, § 3, and art. 8 text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: VLAREL art. 32, § 3 (version 2 March 2025 to 31 December 2026, p-3055dffbba9b9d5451d8814c; same wording from 1 January 2027, p-f3fa961199e40ec881d162ff) excludes recognition by right where the art. 8 general conditions (p-396accb1a31fa2a2c575874f, 1° and 2°) are not met. Successor lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 states the exclusion as an exception and qualifies the title.",
+          "resolutionEvidence": ["p-3055dffbba9b9d5451d8814c", "p-396accb1a31fa2a2c575874f"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The alternative route relies on 'art. 6 of Regulation (EU) 2015/2067'. That implementing regulation was repealed by Commission Implementing Regulation (EU) 2024/2215 (archived, art. 11), whose art. 11 reads references to 2015/2067 as references to 2024/2215 per its annex II correlation table (art. 6 -> art. 6). The record presents the repealed act as the current basis without noting the repeal, so certificates issued under 2024/2215 art. 6 could wrongly be read as outside the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State that VLAREL still names 2015/2067, that 2024/2215 repealed it and art. 11 of 2024/2215 redirects references (art. 6 -> art. 6), and cite eu-fgas-certification-implementing-regulation-2024-2215; keep the VLAREL quote.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: Implementing Regulation 2024/2215, art. 11 (p-5d04eb0b383c6b31cff47666) repeals 2015/2067 and reads references to it through annex II, where art. 6 corresponds to art. 6 (p-d4321230bb365cd07d0fc5d8). Successor lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 keeps the VLAREL quote naming 2015/2067 and adds the repeal and the art. 11 reference rule as a condition.",
+          "resolutionEvidence": ["p-5d04eb0b383c6b31cff47666", "p-d4321230bb365cd07d0fc5d8"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f3] The record mixes the company's eligibility conditions with duties of a different actor (the recognised inspection body: certificate within one month, monthly overview under art. 53/9, 3° and 4°) and the authority's control power (art. 58/1, § 4). These are distinct actors and independently amendable consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9", "e11"],
+          "proposedCorrection": "Split: keep the company's recognition-by-right conditions (art. 25/4 with art. 32, § 2, 12°, § 3) here; move inspection-body duties (art. 53/9) and the control power (art. 58/1, § 4) to separate records or link existing ones.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 carries only the company's recognition by right (arts. 25/4, 32, §§ 2 and 3, 8); lk-d1de7dd0-70e4-484d-b139-2f293d301d85 carries the inspection body's art. 53/9, 3° and 4°, duties with annex 22; the art. 58/1, § 4 control power is kept as context in a limitation of lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 (no claim). Original marked SPLIT with its text kept.",
+          "resolutionEvidence": [
+            "p-f92605f6a45319d2a2a29260",
+            "p-51b97d46d0a78c39a0e3e32e",
+            "p-97f81b3139c4262e6cef0788"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] The record mixes the company's recognition conditions with duties of a different actor (the inspection body's one-month certificate and monthly overview under art. 53/9) and the authority's control power under art. 58/1, § 4. These are independently amendable; better as context or separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9", "e11"],
+          "proposedCorrection": "Move the inspection-body duties and the control power to limitations/context or separate records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 carries only the company's recognition by right (arts. 25/4, 32, §§ 2 and 3, 8); lk-d1de7dd0-70e4-484d-b139-2f293d301d85 carries the inspection body's art. 53/9, 3° and 4°, duties with annex 22; the art. 58/1, § 4 control power is kept as context in a limitation of lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 (no claim). Original marked SPLIT with its text kept.",
+          "resolutionEvidence": ["p-f92605f6a45319d2a2a29260", "p-51b97d46d0a78c39a0e3e32e"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] For the EEA/other-region route (art. 32, § 2, 12°, b)), art. 32, § 2, second subparagraph also requires a translation of a certificate not issued in Dutch, French, German or English and presenting the certificate when notifying use of the recognition; not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the translation/presentation requirement to the alternative-route condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 32, § 2, second subparagraph (p-526068b0af03f07f67f4407e): translation into Dutch, French, German or English where needed and presentation of the certificate on notification; added to the alternative-route condition of lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7.",
+          "resolutionEvidence": ["p-526068b0af03f07f67f4407e"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f4] For the other-region/EEA route, art. 32, § 2, second subparagraph, also requires a translation of the certificate into Dutch, French, German or English where needed and submission of the certificate with the notification; not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the translation and submission condition for the 12°, b) route.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 32, § 2, second subparagraph (p-526068b0af03f07f67f4407e): translation into Dutch, French, German or English where needed and presentation of the certificate on notification; added to the alternative-route condition of lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7.",
+          "resolutionEvidence": ["p-526068b0af03f07f67f4407e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34f6a752ec9a67d05d67054f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3fa961199e40ec881d162ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4bd613e027208511758215f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e9e00198ad5a2a7f8c7170b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae87c213ab2f86a7df251f40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4321230bb365cd07d0fc5d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREL annex 24 (certificate contents of the inspection body) not quoted"],
+      "notes": "LR5 improvement 2026-12-16: split into lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 (company recognition by right, new digest 2153a35ca886c2507c39791221466d39713765cf0215b3f6a132b217be699b3d) and lk-d1de7dd0-70e4-484d-b139-2f293d301d85 (inspection body art. 53/9, 3° and 4°, new digest 482e733fc72f95434a699d97c39cec9de094477fa20b82c24bd83d2f16c89d75). No other record holds a DEPENDS_ON/EXCEPTION_TO relationship to the original; lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69 names it only in a limitation (unassigned, not edited).",
+      "successorIds": [
+        "lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7",
+        "lk-d1de7dd0-70e4-484d-b139-2f293d301d85"
+      ]
+    },
+    {
+      "propositionId": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+      "inputSha256": "4762b2d2b082db431ad9e25621def7ce715b8a3af662d9d3f1a3b11f772b1fc5",
+      "outputSha256": "32d695d17632ab9fe968587dce4568d90f85338f9106c89a943dd050d6c13fbe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The timing claim that the six-year term also applies to transfers since 1 January 2022 that are still running rests only on the Vlaanderen.be guidance (e1). The archived Energiebesluit holds only the art. 9.3.1 version from 1 September 2026 and no transitional provision of the amending decree; whether deeds executed before that date (under an earlier term) get six years is not established by binding text. Guidance stated as a deadline rule for past deed cohorts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "State the six-year term for deeds under the version in force from 1 September 2026 from e9; mark the application to earlier deed cohorts as guidance-only and unknown until the amending decree's transitional rule is archived; add the amending act to unreadSources.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: the archived Energiebesluit holds only the art. 9.3.1 version from 1 September 2026 (p-5eb3bef47bdb76d4e93dd815); the archived government decree of 29 May 2026 (art. 43, p-ef67659c7afa999ab347cb8f; art. 69, p-af3bdf0dcf39ffa497ece9d5) rewords art. 9.3.1 from 1 September 2026 without changing the term, and its transitional art. 68 (p-219aadcb147b3ad7a79603f3) does not cover art. 43. Timing now states the six-year term for deeds under the 1 September 2026 version; earlier deed cohorts are unknown and the Vlaanderen.be sentence is labelled guidance only.",
+          "resolutionEvidence": [
+            "p-5eb3bef47bdb76d4e93dd815",
+            "p-ef67659c7afa999ab347cb8f",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-219aadcb147b3ad7a79603f3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] 'The six-year term also applies to transfers since 1 January 2022 that are still running' rests only on e1, a Vlaanderen.be guidance page. The archived Energiebesluit holds only the art. 9.3.1 version from 1 September 2026 and no transitional provision for deeds executed before that date; the amending decree is not archived. A transitional deadline is stated as law from guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Limit the timing claim to deeds covered by the 1 September 2026 version; record the earlier-deed period as unknown (amending act and its transitional rules not archived) and present the guidance statement only as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: the archived Energiebesluit holds only the art. 9.3.1 version from 1 September 2026 (p-5eb3bef47bdb76d4e93dd815); the archived government decree of 29 May 2026 (art. 43, p-ef67659c7afa999ab347cb8f; art. 69, p-af3bdf0dcf39ffa497ece9d5) rewords art. 9.3.1 from 1 September 2026 without changing the term, and its transitional art. 68 (p-219aadcb147b3ad7a79603f3) does not cover art. 43. Timing now states the six-year term for deeds under the 1 September 2026 version; earlier deed cohorts are unknown and the Vlaanderen.be sentence is labelled guidance only.",
+          "resolutionEvidence": [
+            "p-5eb3bef47bdb76d4e93dd815",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-219aadcb147b3ad7a79603f3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Actor evidence includes guidance e1; art. 9.3.3 (e11) suffices and also says the duty rests on each of several owners/leaseholders.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e11"],
+          "proposedCorrection": "Drop e1 from actor evidence; add 'each of them where there are several'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now cites art. 9.3.3 (e11, e24: 'rust deze verplichting op elk van hen') and e9, without guidance e1.",
+          "resolutionEvidence": ["p-d16733db86b5d91cd6bb3562"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] Art. 9.3.3 exempts heritage buildings from all obligations of art. 9.3.1, §§ 1 and 2 (including the new EPC duty in § 1 and the label of § 2); the record narrows it to the four measures following guidance e7.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Lead with e13 and state the exemption as covering § 1 and § 2.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: the heritage exemption is in art. 9.3.2 (p-bdb3ba48f2d6c801703815bc, version from 1 September 2026), not 9.3.3 as the finding says, and covers art. 9.3.1, § 1 and § 2; the exception now leads with e13 and states that scope.",
+          "resolutionEvidence": ["p-bdb3ba48f2d6c801703815bc"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus b f3] Art. 9.3.1, § 1, 4°, computes GWP per annexes I, II and IV of Regulation 517/2014, repealed by Regulation 2024/573 (art. 37(5) redirects references per annex X). The record states 'GWP at least 2500' without the method or this redirection.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Add the calculation reference and the repeal/redirect note.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Added the GWP method of art. 9.3.1, § 1, 4° (annexes I, II and IV of 517/2014, e25) and Regulation 2024/573 art. 37(5) (e26, p-16d9ceef39b619d073b25fd1) with the annex X correspondence (annexes I, III and VI; p-ce5093eb65d53d99af67a5de).",
+          "resolutionEvidence": [
+            "p-5eb3bef47bdb76d4e93dd815",
+            "p-16d9ceef39b619d073b25fd1",
+            "p-ce5093eb65d53d99af67a5de"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f4] Guidance quotes (e1-e8, e10) are listed and cited ahead of the binding text in actor, action and exceptions; binding Energiebesluit evidence should lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9", "e11"],
+          "proposedCorrection": "Cite e9/e11/e12-e23 first; keep guidance as secondary.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Binding Energiebesluit evidence is now cited first in actor, action, conditions, exceptions, timing and quantities; guidance evidence follows.",
+          "resolutionEvidence": ["p-5eb3bef47bdb76d4e93dd815", "p-bdb3ba48f2d6c801703815bc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef67659c7afa999ab347cb8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce5093eb65d53d99af67a5de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit annex XII",
+        "Flemish act that introduced the six-year term in art. 9.3.1 (amendment of 12 December 2025 or earlier) and any transitional rule for earlier deeds - not archived"
+      ],
+      "notes": "Reviewer b's f2 cites art. 9.3.3 for the heritage exemption; the archived text puts it in art. 9.3.2, which is what the record cites. The art. 9.3.1, § 1, third subparagraph (new EPC within six years) is not added as a claim here."
+    },
+    {
+      "propositionId": "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+      "inputSha256": "0789bd73d7965ac0967bfb5b4fd42b5d063c194296ec86c261d93c64a0d0440a",
+      "outputSha256": "e5da40eaa16a40d59372d68a007a703ce2b45d9143e601165177dcd95d6f5f77",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 6.8.1.2 sits in VLAREM II chapter 6.8 'Niet ingedeelde installaties ...' and section 6.8.1 'Niet-ingedeelde stationaire koelinstallaties en warmtepompen' (heading in flemish-vlarem-ii-1995-codex-2026-12-13, line 5170 ff.). Title, actor and condition present it as applying to all fixed refrigeration installations and heat pumps, whereas classified installations are governed by art. 5.16.3.3. The self-contained scope is broader than the operative text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify title, actor and condition: applies to non-classified (niet-ingedeelde) stationary refrigeration installations and heat pumps with F-gases or ODS; refer classified installations to art. 5.16.3.3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 6.8.1.2 sits in Part 6 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen' (p-086da9c2894b8eb6b5934cb3), chapter 6.8 and section 6.8.1 'Niet-ingedeelde stationaire koelinstallaties' (p-51bbddf11ef40c0360f1cb2d) of the 13 December 2026 Codex copy; title, actor and condition now limited to non-classified installations, and classified installations pointed to art. 5.16.3.3 (lk-afa05220).",
+          "resolutionEvidence": [
+            "p-086da9c2894b8eb6b5934cb3",
+            "p-51bbddf11ef40c0360f1cb2d",
+            "p-9d383e2397d2f6602ebad21a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 6.8.1.2 sits in VLAREM II Part 6 (environmental conditions for non-classified establishments), chapter 6.8, section 6.8.1 'Niet-ingedeelde stationaire koelinstallaties en warmtepompen'. The title, actor and condition say 'fixed refrigeration installations and heat pumps' without the non-classified limit; classified installations fall under art. 5.16.3.3 and other Part 4/5 rules. Title and actor suggest broader scope than the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit title, actor and conditions to non-classified stationary refrigeration installations and heat pumps (VLAREM II Part 6, section 6.8.1) and point to art. 5.16.3.3 for classified installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 6.8.1.2 sits in Part 6 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen' (p-086da9c2894b8eb6b5934cb3), chapter 6.8 and section 6.8.1 'Niet-ingedeelde stationaire koelinstallaties' (p-51bbddf11ef40c0360f1cb2d) of the 13 December 2026 Codex copy; title, actor and condition now limited to non-classified installations, and classified installations pointed to art. 5.16.3.3 (lk-afa05220).",
+          "resolutionEvidence": ["p-086da9c2894b8eb6b5934cb3", "p-51bbddf11ef40c0360f1cb2d"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Combines a CFC/halon prohibition, an EN 378 pre-commissioning rule and a cross-reference to art. 5.16.3.3 §§ 3-8; independently amendable consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Consider splitting the prohibition from the EN 378 and cross-reference rules.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] A prohibition (CFCs/halons), an EN 378 pre-commissioning rule and an incorporation of art. 5.16.3.3 conditions are combined under kind 'prohibition'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Consider splitting the EN 378 rule and the cross-referenced conditions into their own records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f3] Art. 5.16.3.3 §§ 3-8 is in the archived VLAREM II copies (version from 1 January 2026) and could be summarised or linked rather than left unread.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "resolutionNote": "Linked the existing records for art. 5.16.3.3, § 3, 1° to 3° (lk-321b50e7), § 4 (lk-3cafab6c), §§ 5-6 (lk-68f85964) and §§ 7-8 (lk-d3995bd6) in a limitation, replacing 'not read'.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f3] Art. 5.16.3.3 §§ 3-8 is in the same archived VLAREM II source but was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Read and summarise or link records for art. 5.16.3.3 §§ 3-8.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same as f5.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-778907386ee56bb7f3ba5602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-086da9c2894b8eb6b5934cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II annex 1 subrubric 16.3 thresholds (classification) not read for this record"
+      ],
+      "notes": "MINOR ATOMICITY (f3, f4) left OPEN: the prohibition, the EN 378 rule and the art. 5.16.3.3 cross-reference share the one scope sentence of art. 6.8.1.2; a split was not made in this round."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8179 propositions; no error; successor lk-6a8be29b ENDS_SOON (art. 6 and 32 versions end 31 December 2026, wording unchanged from 1 January 2027 as stated)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w16/stage-imp/run-lr5-opus-w16-51f5-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

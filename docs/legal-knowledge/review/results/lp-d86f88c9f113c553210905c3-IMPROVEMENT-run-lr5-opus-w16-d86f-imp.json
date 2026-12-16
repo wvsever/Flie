@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d86f88c9f113c553210905c3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-d86f-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fee5d97308737e71dee2b73f94e46ba6c7f8a801",
+  "startedAt": "2026-12-16T14:13:15Z",
+  "completedAt": "2026-12-16T14:17:55Z",
+  "assigned": [
+    "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
+    "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009",
+    "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
+      "inputSha256": "4420c030092a7197dd38cb943a79d1a5dedc3e24fb400dbd66e9b81056aa6e4b",
+      "outputSha256": "8da50c645fe85ff7b4ed5c70afcc72cac32013d1b01ed43186953e91150dcd8e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Article 12(5) second sentence ('Op het etiket is duidelijk aangegeven dat het schuim of vooraf gemengde polyol gefluoreerde broeikasgassen bevat') is a mandatory label element and is present verbatim in the archived HTML and in cited passage p-c435cb474bc7423307c85687; the action omits it, so the label content stated is incomplete, and e2's 'die informatie' covers that statement too.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote the second sentence of Article 12(5) as new evidence and add to the action that the label must clearly state that the foam or pre-blended polyol contains fluorinated greenhouse gases; for foam panels and laminated boards all of this information must appear clearly and indelibly on the panels or boards.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in archived passage p-c435cb474bc7423307c85687: the Article 12(5) second sentence is present verbatim. Quoted as e4 and added to the action; panel/board marking (e2) now follows it.",
+          "resolutionEvidence": ["e4", "p-c435cb474bc7423307c85687"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] The limitation saying the sentence could not be quoted from the extracted passage is wrong: it is in passage p-c435cb474bc7423307c85687.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Remove the limitation once the sentence is quoted.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Stale limitation removed; the sentence is quoted as e4.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Article 12(16) also requires the Article 12(5) information in product manuals (and in advertising for GWP 150 or more); a separate record or limitation note would help.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention Article 12(16) as a related separate obligation.",
+          "resolutionNote": "Limitation now points to the existing active record lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009 (Article 12(16), manuals and advertising) instead of restating it.",
+          "resolutionEvidence": ["p-c435cb474bc7423307c85687"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 12(5) second sentence also requires the label to state clearly that the foam or pre-blended polyol contains F-gases; the archived passage p-c435cb474bc7423307c85687 contains that sentence, so the third limitation (extraction rejected it) is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote 'Op het etiket is duidelijk aangegeven dat het schuim of vooraf gemengde polyol gefluoreerde broeikasgassen bevat.' and add that label element to the action; drop the stale extraction limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same as Opus a f1/f2: sentence quoted (e4), action amended, stale limitation removed.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "path": "/action",
+          "explanation": "[GPT-6.2 chatgpt-near-ready-20261214-1746 f1] Blind bundle actually displays the Article 12(5) sentence requiring explicit indication that foam/pre-blended polyol contains F-gases. Existing limitations acknowledge missing content and prior quotation rejection. Cannot mark complete merely because narrower quote passes.",
+          "proposedCorrection": "Reconcile archived extraction/quotation matching against displayed p-c435cb474bc7423307c85687. Add verified exact sentence and amend action; label naming alone is not complete compliance. Verify implementing act 2024/2174 as amended.",
+          "evidenceIds": ["e1", "e2"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The quotation is accepted by the archive check in p-c435cb474bc7423307c85687 (no archive change); action amended. Implementing Regulation (EU) 2024/2174 (label form) is archived and named in a limitation as not assessed; no record states it yet.",
+          "resolutionEvidence": ["e4", "p-c435cb474bc7423307c85687"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 chatgpt-near-ready-20261214-1746 f2] Article 38 application date 1 January 2025 absent.",
+          "proposedCorrection": "Add exact Article 38 evidence and commencement; distinguish earlier 517/2014 rules.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing added: Article 12 applies from 1 January 2025 (Article 38, e5) and Article 37(2) keeps Article 12 of Regulation (EU) No 517/2014 as applicable on 10 March 2024 until 31 December 2024 (e6); 517/2014 content stays unknown (not archived).",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-a4b0924c5eed93d4a4666145",
+            "p-aede859d3e3f2c056252a737"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b0924c5eed93d4a4666145",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 517/2014 (repealed; Article 12 applied to facts until 31 December 2024)",
+        "Amending, delegated or implementing acts to Regulation (EU) 2024/573 after the archived consolidation, other than 2024/2174 and 2025/1870"
+      ],
+      "notes": "Findings verified against the archived Regulation (EU) 2024/573 text and resolved."
+    },
+    {
+      "propositionId": "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009",
+      "inputSha256": "8e945603edb764bd3149751bdc70352d13546ebdbcce60d34a0e4c6353c49fcf",
+      "outputSha256": "2539881a980c32d6c81884cbb30916fa3b1d4a8726e1cefffa67b808532db529",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The actor is a product, not a person; Article 12(3) last subparagraph is passive and names no responsible party.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the provision does not name the responsible party (in practice the person who retrofits and changes the gas) and that the products concerned are those listed in Article 12(1).",
+          "resolutionNote": "Actor restated as not named by the passive text; scope condition limited to Article 12(1) categories (e2).",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Actor names a thing (product or equipment), not a person; the sentence is passive. The duty in practice lies with whoever retrofits/changes the gas of labelled Art. 12(1) products or equipment, which the text does not name.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the actor as unspecified in the text (passive), e.g. 'Not named; the person retrofitting labelled Art. 12(1) products or equipment', and say the updated information is that of the first subparagraph of Art. 12(3).",
+          "resolutionNote": "Same as Opus a f1; action now lists the Article 12(3) content of the updated information (e3-e5).",
+          "resolutionEvidence": ["e1", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-near-ready-20261214-1746 f1] Product/equipment is object of passive relabelling requirement, not duty-bearing actor. Paragraph 3 is linked to Article 12(1) categories; no universal allocation to any installer can be inferred.",
+          "proposedCorrection": "State product requirement and actual actor responsible for retrofit/updated label according to transaction and applicable law; do not invent general installer duty. Add precise trigger and paragraph 3 updated contents with evidence.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor no longer the product; no general installer duty is stated, responsibility left to the transaction. Both triggers (retrofit and changed gas) and the Article 12(3) updated content added with evidence.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 chatgpt-near-ready-20261214-1746 f2] Article 38 application date missing; distinguish historical label-content date 1 January 2017 from Article 12 application.",
+          "proposedCorrection": "Add 1 January 2025 commencement, cite Article 38; verify relevant implementing labelling format.",
+          "evidenceIds": ["e1"],
+          "severity": "MAJOR",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing: Article 12 applies from 1 January 2025 (Article 38, e6); Article 37(2) transitional rule for 517/2014 Article 12 until 31 December 2024 (e7); the 1 January 2017 date of Article 12(3)(c) is noted as part of the text. Label form act 2024/2174 named in a limitation as not assessed.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-a4b0924c5eed93d4a4666145",
+            "p-aede859d3e3f2c056252a737"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b0924c5eed93d4a4666145",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aede859d3e3f2c056252a737",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 517/2014 (repealed; Article 12 applied to facts until 31 December 2024)",
+        "Amending, delegated or implementing acts to Regulation (EU) 2024/573 after the archived consolidation, other than 2024/2174 and 2025/1870"
+      ],
+      "notes": "Findings verified against the archived Regulation (EU) 2024/573 text and resolved; previous review cleared."
+    },
+    {
+      "propositionId": "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+      "inputSha256": "3a166c379312865ecb70ec8ce7e67bf0e68f2118fd70a2ca3f3a2f2137816293",
+      "outputSha256": "b5b9d9f60c0d1907303b608842d46c4daed149727a2138633e68c73fe617bcee",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Annex VI qualifies the weighted-average formula: mass contribution with a tolerance of +/- 1 %, a default GWP of 0 for substances not listed in the annex, and only emissive components performing broadly the same function are relevant to the calculation. Without these, a calculation following the record can include non-emissive or unlisted components with invented GWP values and give a wrong result.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add, quoting p-e518f234a01eae22fa00e0f9, that % is the weight contribution with a +/- 1 % tolerance, that the Annex VI table gives GWP values of listed non-fluorinated substances and the default value 0 applies to other substances not in the annex, and that only emissive components that broadly perform the same function are relevant.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in p-e518f234a01eae22fa00e0f9: tolerance +/- 1 % (e2), table values for listed non-fluorinated substances (e3), default 0 for unlisted substances (e4) and only emissive components with broadly the same function (e5) quoted and added to the action. Article 38 entry into force added (e6). Overlap with active record lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a recorded; merge needs both records editable.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-e518f234a01eae22fa00e0f9"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Annex VI also sets a +/-1 % weight tolerance, a default GWP of 0 for substances not listed in the annex, and that only emissive components with broadly the same function count; a calculator built from the record alone could include non-emissive components.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these three Annex VI rules as conditions or limitations (or link separate records).",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending or delegated acts to Regulation (EU) 2024/573 after the archived consolidation (none archived)"
+      ],
+      "notes": "Findings verified against the archived Regulation (EU) 2024/573 text and resolved; previous review cleared."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w16/stage-imp/run-lr5-opus-w16-d86f-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
