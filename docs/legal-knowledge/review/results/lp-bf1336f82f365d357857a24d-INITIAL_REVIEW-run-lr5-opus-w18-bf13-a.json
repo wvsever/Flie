@@ -1,0 +1,598 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bf1336f82f365d357857a24d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-bf13-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "703e10f3f813b95a923327e453b39ad9f1ab18c0",
+  "startedAt": "2026-12-16T16:27:21Z",
+  "completedAt": "2026-12-16T16:29:02Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000106",
+    "lk-7016b71a-2f4a-42a2-af92-000000000107",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lk-7016b71a-2f4a-42a2-af92-000000000116",
+    "lk-7016b71a-2f4a-42a2-af92-000000000117",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000119"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000106",
+      "inputSha256": "b1c1c5d317401aebff60ee6ce33362419fd497896784a1939ce3779d0474aba6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for the rubric with empty conditions and exceptions and only a generic 'verify applicable classification list' limitation. Under art. 21 VLAREBO (version from 12 February 2024) annex I is the risk-establishment list only for establishments whose exploitation began before 1 June 2015; later establishments are classified via column 8 of the DABM classification list, and temporary and mobile establishments or activities (highly relevant to construction sites and yards) are not risk establishments at all. Without this, title and action read as a current classification of any such installation. On-site storage of asbestos waste during demolition will often be a temporary activity excluded by art. 21, second paragraph, 2°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 21 VLAREBO scope (version 1494946, from 12 February 2024) as conditions and exceptions, as sibling records 108 and 117-119 do: annex I applies only to risk establishments whose exploitation began before 1 June 2015 (art. 21, first paragraph, 1°); for exploitation begun after 31 May 2015 the list is column 8 of the DABM art. 5.2.1 § 1 classification list (not read); establishments closed before 11 February 1946, temporary establishments/activities (DABM art. 5.1.1, 11°), mobile or transportable establishments/activities (art. 5.1.1, 10°), functional paving with waste and soil-remediation establishments covered by a conformity certificate are not risk establishments (art. 21, second paragraph). Cite p-b564b7b32e629bfb1133cd69.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action gives only the category letter. The annex I legend (same passage) defines it: O = orienting soil investigation at transfer, closure and bankruptcy; A = the same and every twenty years; B = the same and every ten years, with the operative schedule in arts. 61 (B) and 62 (A; new version in force from 6 December 2026, only the column-8 reference changed). Footnote (4) makes the VLAREM I (31 May 2015) rubric notes and exceptions apply; they are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the legend meaning of each category from the cited passage, and add a limitation that VLAREM I annex 1 as in force on 31 May 2015 (footnote 4 notes and exceptions) was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "b1c1c5d317401aebff60ee6ce33362419fd497896784a1939ce3779d0474aba6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Annex I row text, categories and thresholds match the archived version in force; the art. 21 scope (pre-1 June 2015 exploitation, temporary/mobile exclusions) is missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+      "inputSha256": "01148bac2083ab1ede0a030275034551a1fc2794945e96c2d91fe2d192367440",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for the rubric with empty conditions and exceptions and only a generic 'verify applicable classification list' limitation. Under art. 21 VLAREBO (version from 12 February 2024) annex I is the risk-establishment list only for establishments whose exploitation began before 1 June 2015; later establishments are classified via column 8 of the DABM classification list, and temporary and mobile establishments or activities (highly relevant to construction sites and yards) are not risk establishments at all. Without this, title and action read as a current classification of any such installation. The record also does not note that a temporary storage site for excavated soil is separately regulated in the VLAREBO earth-moving chapter (e.g. arts. 174/1, 175, 183); the category alone does not establish when such a site is itself a risk establishment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 21 VLAREBO scope (version 1494946, from 12 February 2024) as conditions and exceptions, as sibling records 108 and 117-119 do: annex I applies only to risk establishments whose exploitation began before 1 June 2015 (art. 21, first paragraph, 1°); for exploitation begun after 31 May 2015 the list is column 8 of the DABM art. 5.2.1 § 1 classification list (not read); establishments closed before 11 February 1946, temporary establishments/activities (DABM art. 5.1.1, 11°), mobile or transportable establishments/activities (art. 5.1.1, 10°), functional paving with waste and soil-remediation establishments covered by a conformity certificate are not risk establishments (art. 21, second paragraph). Cite p-b564b7b32e629bfb1133cd69.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action gives only the category letter. The annex I legend (same passage) defines it: O = orienting soil investigation at transfer, closure and bankruptcy; A = the same and every twenty years; B = the same and every ten years, with the operative schedule in arts. 61 (B) and 62 (A; new version in force from 6 December 2026, only the column-8 reference changed). Footnote (4) makes the VLAREM I (31 May 2015) rubric notes and exceptions apply; they are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the legend meaning of each category from the cited passage, and add a limitation that VLAREM I annex 1 as in force on 31 May 2015 (footnote 4 notes and exceptions) was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "01148bac2083ab1ede0a030275034551a1fc2794945e96c2d91fe2d192367440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Annex I row text, categories and thresholds match the archived version in force; the art. 21 scope (pre-1 June 2015 exploitation, temporary/mobile exclusions) is missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "862eee66bc5799b46ee3b778a47c71deb7ff0f6500d5b81b5d00676c34f5853c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cade6f85b76336e5eb0d9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f2d99b657b6a45f74ca1c09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "862eee66bc5799b46ee3b778a47c71deb7ff0f6500d5b81b5d00676c34f5853c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Row 2.4.4, legend, footnotes, art. 21 (v1494946), art. 61 (v1310285) and art. 64 § 1 (v1520649) verified against the archived versions in force; no future version of these articles in the archive."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+      "inputSha256": "a2b3ec18375c389dad35c6d45f78fc16f2f195d65f9f6f3c86a5927a0f97055b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for the rubric with empty conditions and exceptions and only a generic 'verify applicable classification list' limitation. Under art. 21 VLAREBO (version from 12 February 2024) annex I is the risk-establishment list only for establishments whose exploitation began before 1 June 2015; later establishments are classified via column 8 of the DABM classification list, and temporary and mobile establishments or activities (highly relevant to construction sites and yards) are not risk establishments at all. Without this, title and action read as a current classification of any such installation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 21 VLAREBO scope (version 1494946, from 12 February 2024) as conditions and exceptions, as sibling records 108 and 117-119 do: annex I applies only to risk establishments whose exploitation began before 1 June 2015 (art. 21, first paragraph, 1°); for exploitation begun after 31 May 2015 the list is column 8 of the DABM art. 5.2.1 § 1 classification list (not read); establishments closed before 11 February 1946, temporary establishments/activities (DABM art. 5.1.1, 11°), mobile or transportable establishments/activities (art. 5.1.1, 10°), functional paving with waste and soil-remediation establishments covered by a conformity certificate are not risk establishments (art. 21, second paragraph). Cite p-b564b7b32e629bfb1133cd69.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action gives only the category letter. The annex I legend (same passage) defines it: O = orienting soil investigation at transfer, closure and bankruptcy; A = the same and every twenty years; B = the same and every ten years, with the operative schedule in arts. 61 (B) and 62 (A; new version in force from 6 December 2026, only the column-8 reference changed). Footnote (4) makes the VLAREM I (31 May 2015) rubric notes and exceptions apply; they are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the legend meaning of each category from the cited passage, and add a limitation that VLAREM I annex 1 as in force on 31 May 2015 (footnote 4 notes and exceptions) was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "a2b3ec18375c389dad35c6d45f78fc16f2f195d65f9f6f3c86a5927a0f97055b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Annex I row text, categories and thresholds match the archived version in force; the art. 21 scope (pre-1 June 2015 exploitation, temporary/mobile exclusions) is missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+      "inputSha256": "d36c497180a5c2b0899979d3b214966ba6012c50efab96a2ea95d2cb03e6f2c5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for the rubric with empty conditions and exceptions and only a generic 'verify applicable classification list' limitation. Under art. 21 VLAREBO (version from 12 February 2024) annex I is the risk-establishment list only for establishments whose exploitation began before 1 June 2015; later establishments are classified via column 8 of the DABM classification list, and temporary and mobile establishments or activities (highly relevant to construction sites and yards) are not risk establishments at all. Without this, title and action read as a current classification of any such installation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 21 VLAREBO scope (version 1494946, from 12 February 2024) as conditions and exceptions, as sibling records 108 and 117-119 do: annex I applies only to risk establishments whose exploitation began before 1 June 2015 (art. 21, first paragraph, 1°); for exploitation begun after 31 May 2015 the list is column 8 of the DABM art. 5.2.1 § 1 classification list (not read); establishments closed before 11 February 1946, temporary establishments/activities (DABM art. 5.1.1, 11°), mobile or transportable establishments/activities (art. 5.1.1, 10°), functional paving with waste and soil-remediation establishments covered by a conformity certificate are not risk establishments (art. 21, second paragraph). Cite p-b564b7b32e629bfb1133cd69.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action gives only the category letter. The annex I legend (same passage) defines it: O = orienting soil investigation at transfer, closure and bankruptcy; A = the same and every twenty years; B = the same and every ten years, with the operative schedule in arts. 61 (B) and 62 (A; new version in force from 6 December 2026, only the column-8 reference changed). Footnote (4) makes the VLAREM I (31 May 2015) rubric notes and exceptions apply; they are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the legend meaning of each category from the cited passage, and add a limitation that VLAREM I annex 1 as in force on 31 May 2015 (footnote 4 notes and exceptions) was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "d36c497180a5c2b0899979d3b214966ba6012c50efab96a2ea95d2cb03e6f2c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Annex I row text, categories and thresholds match the archived version in force; the art. 21 scope (pre-1 June 2015 exploitation, temporary/mobile exclusions) is missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+      "inputSha256": "ed2c6dda86e8aaea8cc96a3ecd519e40f5c7d50bed2c4d6e6ac78dad1e1c6e28",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for the rubric with empty conditions and exceptions and only a generic 'verify applicable classification list' limitation. Under art. 21 VLAREBO (version from 12 February 2024) annex I is the risk-establishment list only for establishments whose exploitation began before 1 June 2015; later establishments are classified via column 8 of the DABM classification list, and temporary and mobile establishments or activities (highly relevant to construction sites and yards) are not risk establishments at all. Without this, title and action read as a current classification of any such installation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 21 VLAREBO scope (version 1494946, from 12 February 2024) as conditions and exceptions, as sibling records 108 and 117-119 do: annex I applies only to risk establishments whose exploitation began before 1 June 2015 (art. 21, first paragraph, 1°); for exploitation begun after 31 May 2015 the list is column 8 of the DABM art. 5.2.1 § 1 classification list (not read); establishments closed before 11 February 1946, temporary establishments/activities (DABM art. 5.1.1, 11°), mobile or transportable establishments/activities (art. 5.1.1, 10°), functional paving with waste and soil-remediation establishments covered by a conformity certificate are not risk establishments (art. 21, second paragraph). Cite p-b564b7b32e629bfb1133cd69.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action gives only the category letter. The annex I legend (same passage) defines it: O = orienting soil investigation at transfer, closure and bankruptcy; A = the same and every twenty years; B = the same and every ten years, with the operative schedule in arts. 61 (B) and 62 (A; new version in force from 6 December 2026, only the column-8 reference changed). Footnote (4) makes the VLAREM I (31 May 2015) rubric notes and exceptions apply; they are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the legend meaning of each category from the cited passage, and add a limitation that VLAREM I annex 1 as in force on 31 May 2015 (footnote 4 notes and exceptions) was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "ed2c6dda86e8aaea8cc96a3ecd519e40f5c7d50bed2c4d6e6ac78dad1e1c6e28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Annex I row text, categories and thresholds match the archived version in force; the art. 21 scope (pre-1 June 2015 exploitation, temporary/mobile exclusions) is missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000116",
+      "inputSha256": "373b6e0fe5fde104a076089d2360416ff575fa9725a0ba2cfa4f8d3f2c5adeeb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for the rubric with empty conditions and exceptions and only a generic 'verify applicable classification list' limitation. Under art. 21 VLAREBO (version from 12 February 2024) annex I is the risk-establishment list only for establishments whose exploitation began before 1 June 2015; later establishments are classified via column 8 of the DABM classification list, and temporary and mobile establishments or activities (highly relevant to construction sites and yards) are not risk establishments at all. Without this, title and action read as a current classification of any such installation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 21 VLAREBO scope (version 1494946, from 12 February 2024) as conditions and exceptions, as sibling records 108 and 117-119 do: annex I applies only to risk establishments whose exploitation began before 1 June 2015 (art. 21, first paragraph, 1°); for exploitation begun after 31 May 2015 the list is column 8 of the DABM art. 5.2.1 § 1 classification list (not read); establishments closed before 11 February 1946, temporary establishments/activities (DABM art. 5.1.1, 11°), mobile or transportable establishments/activities (art. 5.1.1, 10°), functional paving with waste and soil-remediation establishments covered by a conformity certificate are not risk establishments (art. 21, second paragraph). Cite p-b564b7b32e629bfb1133cd69.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action gives only the category letter. The annex I legend (same passage) defines it: O = orienting soil investigation at transfer, closure and bankruptcy; A = the same and every twenty years; B = the same and every ten years, with the operative schedule in arts. 61 (B) and 62 (A; new version in force from 6 December 2026, only the column-8 reference changed). Footnote (4) makes the VLAREM I (31 May 2015) rubric notes and exceptions apply; they are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the legend meaning of each category from the cited passage, and add a limitation that VLAREM I annex 1 as in force on 31 May 2015 (footnote 4 notes and exceptions) was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "373b6e0fe5fde104a076089d2360416ff575fa9725a0ba2cfa4f8d3f2c5adeeb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Annex I row text, categories and thresholds match the archived version in force; the art. 21 scope (pre-1 June 2015 exploitation, temporary/mobile exclusions) is missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000117",
+      "inputSha256": "34ff238fe2e7793ec2462c604990fde30772210b785d05411e1daa56dfd44d3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "34ff238fe2e7793ec2462c604990fde30772210b785d05411e1daa56dfd44d3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Rubric 3.6.3 (2° A, 3° B, excl. 3.6.5) and art. 21 guard verified; 1° is not listed in annex I. OVAM mention sits in limitations only and does not lead the record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "d2faa1e87e3a654e30643578efb82512d1c8b3b049a45505124029f74a0ceff8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "d2faa1e87e3a654e30643578efb82512d1c8b3b049a45505124029f74a0ceff8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Rubric 3.6.4 3°/4° verified; overlap at exactly 100,000 PE is in the source and correctly left unresolved. OVAM mention sits in limitations only and does not lead the record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000119",
+      "inputSha256": "11d3e2d54880d23a5bd51440439fdc80b92b024905d76541eb7da0f21ec7acad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnote 4 notes and exceptions)",
+        "DABM art. 5.2.1 § 1 classification list column 8 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "11d3e2d54880d23a5bd51440439fdc80b92b024905d76541eb7da0f21ec7acad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-investigation duties attach to operators and transferors of risk land, which includes construction companies operating yards, storage or workshops in Flanders, subject to the art. 21 VLAREBO scope.",
+        "blind": true
+      },
+      "notes": "Rubric 3.6.6 verified; R-column reference correctly left unresolved. OVAM mention sits in limitations only and does not lead the record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fcbd2e1a28e9323329978e65",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-fcbd-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "703e10f3f813b95a923327e453b39ad9f1ab18c0",
+  "startedAt": "2026-12-16T16:27:20Z",
+  "completedAt": "2026-12-16T16:30:03Z",
+  "assigned": [
+    "lk-55a0d7f3-109f-4cfe-9a49-d17a5fd6b53b",
+    "lk-5793109a-b0c7-41a3-9193-12d5e1d32e71",
+    "lk-5a8da869-cb48-4f10-9a08-0f951241bb4b",
+    "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+    "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+    "lk-617f13db-769e-4eae-bae7-f9e5df1ca510",
+    "lk-65b5430b-4e89-4e46-8d54-4f5f31c3b21e",
+    "lk-6636e60a-bca3-4f81-85aa-b3cb84769c65",
+    "lk-66b58ede-028d-4f73-80d3-f6ea49670b96",
+    "lk-678e7b46-9efc-469b-b386-46c0a45e02f1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-55a0d7f3-109f-4cfe-9a49-d17a5fd6b53b",
+      "inputSha256": "10a170e86c6bd38738f5e1bcb9861a2412c492b91b5936efbd928dfed70c3c12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-367e5b093e4fd471f6feb8d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3363fcbdc7befe524c99e751",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "10a170e86c6bd38738f5e1bcb9861a2412c492b91b5936efbd928dfed70c3c12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 221 applies to any defaulting obligated or liable person in Flanders, including a construction company that is the obligated party for soil investigation or remediation.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 221 (version 1356679, from 2019-04-01, no later or future version) verified verbatim. Fee basis is Soil Decree art. 162 §8 (current version 2026-04-01; a placeholder future version with start 3000-01-01 only changes the enforcement cross-reference and is not in force) and amount is VLAREBO art. 220 (10%); both outside this atomic payment-modality record."
+    },
+    {
+      "propositionId": "lk-5793109a-b0c7-41a3-9193-12d5e1d32e71",
+      "inputSha256": "d41848fd186452f4d47ccdc549c297c4bf534e971c20cc17c67c5da48cc101c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Annex I footnote (2) provides that legislation referred to in a rubric description (here the Flemish Government decree of 27 March 1985 on water-catchment and protection zones) is read as in force on 31 May 2015, and footnote (4) imports the notes and exceptions of the VLAREM I list as in force on that date. The condition only says 'historical definitions'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "State in the condition that the 27 March 1985 decree and VLAREM I rubric notes and exceptions are read as in force on 31 May 2015 (Annex I footnotes (2) and (4)), and that rubric 52.1.2 sits under 52.1 'Binnen de waterwingebieden en beschermingszones'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfdf4b4ceb02273c4f8ed5d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22816d4edede6200c82a2a4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81a2455c3fa037b4d5e4138",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4) incorporate its rubric notes and exceptions; only available via OVAM website, not archived)",
+        "Flemish Government decree of 27 March 1985 on acts in water-catchment areas and protection zones (version as in force on 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "d41848fd186452f4d47ccdc549c297c4bf534e971c20cc17c67c5da48cc101c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regulation (VLAREBO Annex I via art. 21, 1°) determining risk-land status of land in Flanders; relevant to a construction company only indirectly, as acquirer, transferor or works contractor on such land.",
+        "blind": true
+      },
+      "notes": "Annex I (version 1356683, 2019-04-01, current) HTML row 827: three cells 52.1.2. / description / A, nested under 52.1. Art. 21, 1° (2024-02-12 version) still assigns Annex I to installations begun before 1 June 2015. Art. 62 periodic investigation for category A (current from 2026-12-06) unchanged in substance."
+    },
+    {
+      "propositionId": "lk-5a8da869-cb48-4f10-9a08-0f951241bb4b",
+      "inputSha256": "a094b01f2f50acf7b723629f9e44a37c07f24ed1923d8947e78b9c073914f83a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19ec668b8dd7e3f32ed9153f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930b5bb9a65680fa9807228a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4) incorporate its rubric notes and exceptions; only available via OVAM website, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a094b01f2f50acf7b723629f9e44a37c07f24ed1923d8947e78b9c073914f83a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regulation (VLAREBO Annex I via art. 21, 1°) determining risk-land status of land in Flanders; relevant to a construction company only indirectly, as acquirer, transferor or works contractor on such land.",
+        "blind": true
+      },
+      "notes": "Annex I HTML row 762: 42.5. / Spoorwegmaterieelfabrieken / A, three-cell row aligned. Art. 21, 1° current; footnote (1) indicative numbering acknowledged in limitations."
+    },
+    {
+      "propositionId": "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+      "inputSha256": "15c3de28e0bffd5d7b439cbb59092ec4687362d9b06a4ccb221bc3d93a2c3c83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The third paragraph of art. 21 (evidence e11: column 8 of the DABM classification list indicates which risk installations are subject to the Soil Decree art. 33bis investigation duty and the one-off deadlines of 7 January 2014 and 7 July 2015) is cited but not stated in any claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Either drop e11 from the evidence or add a short limitation noting that column 8 also designates the art. 33bis investigation duty and its one-off deadlines, to be covered by a separate record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "DABM classification list column 8 (art. 5.2.1 §1 DABM / VLAREM I annex) not read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "15c3de28e0bffd5d7b439cbb59092ec4687362d9b06a4ccb221bc3d93a2c3c83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 21 defines which installations are risk installations for the Soil Decree in Flanders, including exclusions for temporary and mobile installations relevant to construction sites.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 21 version 1494946 (from 2024-02-12, no end, no future version) verified verbatim, including the PFAS firefighting-exercise item and the five exclusions. Soil Decree art. 2, 14° defers the list to the Flemish Government. Definition with its exclusions is one atomic list rule."
+    },
+    {
+      "propositionId": "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+      "inputSha256": "8556b250500550977920787b03c9f957adcffbc86b14b2fa3bc1fc1d0b7cbc3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Soil Decree art. 162 §9, 3° (current version from 2026-04-01) requires proof of payment of a fee set under §6 (art. 164/165 applications) to be attached to the application on pain of inadmissibility; art. 222 also applies art. 218 §2 (fee computed from estimated work hours times OVAM hourly rates per staff level). Neither is reflected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a condition: proof of payment must accompany the application, otherwise it is inadmissible (Soil Decree art. 162 §9, 3°, with §6); add to the quantity that costs are computed as under VLAREBO art. 218 §2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f56504f89fa4a7c0178a75ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e366d033f4e95ed8afe9695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398fdce5bacd1ea7fa1c0560",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8556b250500550977920787b03c9f957adcffbc86b14b2fa3bc1fc1d0b7cbc3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any person, including a construction company, seeking a Flemish Government deviation under Soil Decree art. 164 or 165 must pay this fee.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 222 (version 1106279, from 2008-06-01, unamended) verified verbatim. Soil Decree arts. 164 (2019-06-29) and 165 (2008-06-01) still confer the Government's deviation power; art. 162 §6 authorises the fee. Art. 223 (letter to the Government via OVAM) is a separate procedural rule."
+    },
+    {
+      "propositionId": "lk-617f13db-769e-4eae-bae7-f9e5df1ca510",
+      "inputSha256": "b1ee647b23cd6795f07e1b97921c00ea7d928bd95b15cce55ba8ad27596c7c1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "An installation formulating pharmaceutical substances may also fall under Annex I rubric 59.17 (manufacture of medicines with annual solvent use above 50 tonnes), which is category B (ten-year periodic investigation). The record's category A for rubric 13.1 is correct for that row but does not warn of the overlapping, stricter rubric.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add to the condition that the same installation may also match rubric 59.17 (category B) and that each matching rubric must be checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f9c2cdf3289d3e0ff3cb0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0d81a38f446dbdf23d2c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4) incorporate its rubric notes and exceptions; only available via OVAM website, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b1ee647b23cd6795f07e1b97921c00ea7d928bd95b15cce55ba8ad27596c7c1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regulation (VLAREBO Annex I via art. 21, 1°) determining risk-land status of land in Flanders; relevant to a construction company only indirectly, as acquirer, transferor or works contractor on such land.",
+        "blind": true
+      },
+      "notes": "Annex I HTML row 320: 13.1. / pharmaceutical description / A, aligned. Art. 21, 1° current."
+    },
+    {
+      "propositionId": "lk-65b5430b-4e89-4e46-8d54-4f5f31c3b21e",
+      "inputSha256": "f9ad1e0ab65e6cddbce90b5e028820c00192c7aab530e3d44d0f90da2033363a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'articles 164 and 165' and 'article 168' are VLAREBO articles (use as soil within a cadastral work zone: 80% of remediation standards / code of good practice; stone and foreign-material limits; Annex V-VII values for construction use), not the Soil Decree arts. 164-165 cited by other records in this package. The action does not say which instrument.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write 'VLAREBO articles 164 and 165' and 'VLAREBO article 168' in the action.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a276ead2114cd59b656df1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial code of good practice on use of soil materials within a cadastral work zone (made binding by VLAREBO art. 164, 2°, c); not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f9ad1e0ab65e6cddbce90b5e028820c00192c7aab530e3d44d0f90da2033363a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earth-moving rule in Flanders that a construction company applies when reusing excavated soil within a cadastral work zone.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 172 (version 1356543, from 2019-04-01, no later version) verified verbatim; arts. 164, 165, 168 current (2019-04-01). Permissive derogation correctly framed as 'may'."
+    },
+    {
+      "propositionId": "lk-6636e60a-bca3-4f81-85aa-b3cb84769c65",
+      "inputSha256": "2fc248257602496c57ce571890c6e2c8e8348fc461cfae4f618a85e9a2fbcbb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e114546b40af6dafc01fc0d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb9f624e3c974ca2b55b4a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19ec668b8dd7e3f32ed9153f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4) incorporate its rubric notes and exceptions; only available via OVAM website, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2fc248257602496c57ce571890c6e2c8e8348fc461cfae4f618a85e9a2fbcbb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regulation (VLAREBO Annex I via art. 21, 1°) determining risk-land status of land in Flanders; relevant to a construction company only indirectly, as acquirer, transferor or works contractor on such land.",
+        "blind": true
+      },
+      "notes": "Annex I HTML row 750: 41.11. / cellulose installations >= 100 t/day / B, aligned; legend B = ten-yearly correctly stated. Art. 21, 1° current."
+    },
+    {
+      "propositionId": "lk-66b58ede-028d-4f73-80d3-f6ea49670b96",
+      "inputSha256": "e1c33e385d9e55d2fa3943672ae90a2a535096b34d569e99c4f7a8e526c12058",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32ba42aa64b608b83f034967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3124f1879c60ae1267fec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-618023694cc81bc9241cc283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4) incorporate its rubric notes and exceptions; only available via OVAM website, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e1c33e385d9e55d2fa3943672ae90a2a535096b34d569e99c4f7a8e526c12058",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regulation (VLAREBO Annex I via art. 21, 1°) determining risk-land status of land in Flanders; relevant to a construction company only indirectly, as acquirer, transferor or works contractor on such land.",
+        "blind": true
+      },
+      "notes": "Annex I HTML row 708: 36.2. / Bandenfabrieken / A, aligned (36.1 is B,I; not confused). Art. 21, 1° current."
+    },
+    {
+      "propositionId": "lk-678e7b46-9efc-469b-b386-46c0a45e02f1",
+      "inputSha256": "46a3a1e78339111db56e76a0db6d44dbd4139cfcdd45dc22933b482d7e804d1e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record cites art. 78, 5° h) and i), 6° a)-d) and 7° (evidence e6-e13) as support for its action, but the action states only 5° c)-g). Mandatory minimum contents (activities on neighbouring land affecting remediation, aftercare and its duration, data on notifiable or permit-requiring installations, project-m.e.r. screening note or project-MER data, safety-report data, and the motivated request under Soil Decree art. 52) are therefore omitted, and no other proposition cites this passage. Under VLAREBO art. 79 a remediation project lacking any art. 78 item is incomplete, so the omission is material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Either (a) extend the action to all items quoted (5° c)-i), 6° a)-d) as conditional items, 7° 'where applicable') and add the art. 79 consequence, or (b) narrow evidence to e1-e5, keep the title, and create a separate record for 5° h)-i), 6° and 7° so the passage is fully covered.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0dc5d2da1117dc2417ab58b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e729a6f21542d3d075ada050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3a727b860c52aa3e5e2868",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "DABM art. 4.4.5 and art. 4.3.3 (project-MER content and screening) not read in full for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "46a3a1e78339111db56e76a0db6d44dbd4139cfcdd45dc22933b482d7e804d1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as remediation contractor or as the party carrying out soil remediation in Flanders is affected by the required project contents, including occupational-safety measures.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 78 version 1533808 (from 2025-12-01, no later or future version) verified verbatim; the stated items c)-g) are correct. Art. 79 makes a project lacking art. 78 data incomplete."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
