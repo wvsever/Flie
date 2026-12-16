@@ -1,0 +1,484 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-08d016e1fc694b072332c5e8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-08d0-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:48Z",
+  "completedAt": "2026-12-16T02:16:23Z",
+  "assigned": [
+    "lk-285fa024-8cda-420a-af41-42a764199370",
+    "lk-2bd51a70-5039-4be9-8c11-bcb8be5f963d",
+    "lk-2ce15afc-2a7f-4d82-b6e8-fefc5424848b",
+    "lk-31700e89-e85b-416e-9f8d-566d7e10f03a",
+    "lk-3d215e39-0f10-40df-af6a-9c13d01216db",
+    "lk-3ef73eaf-5cc4-45f1-b5ec-2e5e8e41d568",
+    "lk-466e3159-65c2-42ba-98e3-7bfc553d166a",
+    "lk-4d8c8dac-f9e2-40c8-8b44-8e02f53f4b65",
+    "lk-529cfda0-645e-49af-a70d-5da9a3301793",
+    "lk-54e6b07f-541e-4e42-9d65-1570c6c32d70"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-285fa024-8cda-420a-af41-42a764199370",
+      "inputSha256": "0e11933072caa925fb6f4ddb1caf934a0a02f01d3ca3dae03dadbc02e96a34f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.2.51 sits in Book 7 title 2 section 4, which applies only to sales by an undertaking to a consumer (art. 7.2.39) and during the warranty periods of art. 7.2.50; the record leaves this to the actor text. The mutatis mutandis forfeiture and seller-knowledge exception of art. 7.2.33 para 1 are only mentioned in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: B2C sale of a consumer good within art. 7.2.39, defect appearing within the art. 7.2.50 period; note the forfeiture consequence via art. 7.2.33 para 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b0d5fd79f5cf80f1d7f60d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d007007a379f99b36dc1eac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19362ad67a902b1805972439",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0e11933072caa925fb6f4ddb1caf934a0a02f01d3ca3dae03dadbc02e96a34f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Quotes match the Act and consolidated Book 7 art. 7.2.51 verbatim; two months runs from actual establishment ('vastgesteld'), correctly not constructive discovery."
+    },
+    {
+      "propositionId": "lk-2bd51a70-5039-4be9-8c11-bcb8be5f963d",
+      "inputSha256": "b058e8f0c10a339bb24e4757a757a7e6dd8a05ab5b0d6bbe1d15dbcd4a02106b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope article 7.4.55 (contracts for construction, transformation or demolition of an immovable work or important part, and related intellectual services) is not stated as a condition. For Breyne Act housing contracts, archived Breyne Act art. 9 additionally requires at least one year between provisional and final handover.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7.4.55 scope condition and a context note on Breyne Act art. 9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-665d269422dd94f5d25862ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-445062ffc3c241e10f29c820",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc726d5a521de62433b65c05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b058e8f0c10a339bb24e4757a757a7e6dd8a05ab5b0d6bbe1d15dbcd4a02106b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Art. 7.4.56 para 1 is correctly stated; the architect presumption in para 2 is a separate rule and rightly omitted. Kind 'deadline' is loose but harmless."
+    },
+    {
+      "propositionId": "lk-2ce15afc-2a7f-4d82-b6e8-fefc5424848b",
+      "inputSha256": "0e4ebf34cc4fb9e6208270d3e1d1f0ec6e1c3f634e56afafcf04166804a5026d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines art. 7.2.28 para 2 (delivery without delay; 30-day maximum for B2C consumer-good or pet sales absent another agreed term) with art. 7.2.28 para 3 (seller bears delivery costs; listed legally required costs of selling immovable property). These have different triggers and actors' scope and are independently amendable consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) delivery timing: seller delivers without delay, with the 30-day maximum from contract formation only for sales by an undertaking to a consumer of a consumer good or pet (art. 7.2.38) where no other term was agreed; and (b) delivery costs: seller bears delivery costs, for immovable sales including the costs legally required for putting the property on sale, title searches, proof of capacity and statutory certificates.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Until 1 September 2027 the B2C delivery period is governed by Code of Economic Law arts. VI.43-VI.44, which Act art. 48 repeals; the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Note that Act art. 48 repeals WER arts. VI.43 and VI.44 when Book 7 commences.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d913d77029c518e891b6aa19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f06b08d1226cf2c35125dd70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce364107886117c3ee7122ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0e4ebf34cc4fb9e6208270d3e1d1f0ec6e1c3f634e56afafcf04166804a5026d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Wording is accurate against the Act and consolidated Book 7; only granularity blocks."
+    },
+    {
+      "propositionId": "lk-31700e89-e85b-416e-9f8d-566d7e10f03a",
+      "inputSha256": "a9bba79862441a418a283c107c475edd69112ebe257d1dc44b2a2a4bc4132128",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record merges definitions from art. 7.2.38 (3 and 7) with the scope of section 4 from art. 7.2.39 paras 1 and 4; the scope article is an independently amendable rule with its own limbs (consumer goods, pets, digital-product contracts, para 2 extensions to goods to be manufactured and goods with digital elements, para 3 data carriers, para 5 warranty periods). The actor (undertaking supplying a digital product) and title do not match the consumer-goods scope limb, and 'in its stated scope' is not a statement of the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep this record to the art. 7.2.38 definitions of digital product and contract for the supply of a digital product (money or personal data, except data processed exclusively for supply or legal compliance). Create a separate scope record for art. 7.2.39 covering all limbs of paras 1-5, with the art. 7.2.40 exclusions as exceptions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7.2.40 excludes from the digital-product rules, among others, non-digital services delivered with digital means (1) and free software under a free and open licence where personal data are processed only for security, compatibility or interoperability (6); these are relevant to Flie and should be exceptions, not just a limitation note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "List the art. 7.2.40 exclusions as exceptions on the scope record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec46c4ae949e511c298c3bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8d3302465ad0bd53eeb65d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5640cb7f37f664b9a0f6970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91183db713c34dbf3392c9a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a9bba79862441a418a283c107c475edd69112ebe257d1dc44b2a2a4bc4132128",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies selling or supplying consumer goods to consumers fall in the section 4 scope from 1 September 2027; the digital-product limb is rarely relevant to them.",
+        "blind": true
+      },
+      "notes": "Definition quotes are verbatim; the defect is compounding definition and scope."
+    },
+    {
+      "propositionId": "lk-3d215e39-0f10-40df-af6a-9c13d01216db",
+      "inputSha256": "9ff2880ac38ad1cc7228ef333eaef72bc22b5fb353e0391b69a443bd832171d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08a4d86b6805754460f6547b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae28f09f9c092764f4d99208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7076d4597fb8851795b161f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ff2880ac38ad1cc7228ef333eaef72bc22b5fb353e0391b69a443bd832171d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Art. 7.7.10 para 2 stated accurately; the lawful object and cause requirement of para 3 (arts. 5.51, 5.56) and the definition in art. 7.7.9 are context. Relevance to construction is general dispute settlement."
+    },
+    {
+      "propositionId": "lk-3ef73eaf-5cc4-45f1-b5ec-2e5e8e41d568",
+      "inputSha256": "e94994ae820bd2e3f6ed473b1b05cb78b4269c7a48da76c5af34a60fee33b799",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines three independently amendable rules with different triggers: Act art. 50 para 1 (general commencement on the first day of the twelfth month after publication, i.e. 1 September 2027 from publication on 23 September 2026), art. 50 para 2 (Act arts. 6, 8, 11, 14 and 15, which amend Book 5, Book 8 and old Civil Code arts. 1649quater and 1649quinquies, commence on the tenth day after publication, i.e. 3 October 2026), and art. 49 (temporal application: Book 7 for acts and facts after commencement; prior rules continue, unless the parties agree otherwise, for future effects of earlier acts/facts and for later acts/facts concerning obligations arising from earlier ones). Art. 50 para 2 is not an exception to Book 7 commencement at all. The action text states none of the rules precisely.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) Book 7 commencement: 1 September 2027 (Act art. 50 para 1, publication 23 September 2026); (b) transitional rule of Act art. 49 with its two limbs and the party opt-out; (c) if needed, early commencement on 3 October 2026 of Act arts. 6, 8, 11, 14 and 15, described as amendments to other Civil Code books rather than as a Book 7 exception.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e94994ae820bd2e3f6ed473b1b05cb78b4269c7a48da76c5af34a60fee33b799",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Date arithmetic verified: September 2026 publication gives 1 September 2027; quotes of arts. 49-50 are verbatim. Consolidated Book 7 (2026A05775) shows the same commencement and no later amendments."
+    },
+    {
+      "propositionId": "lk-466e3159-65c2-42ba-98e3-7bfc553d166a",
+      "inputSha256": "7d2225d5d832e8244a8204c9208d3c35ca06e77ebe6d299a7b93098541752415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The B2C scope of section 4 (art. 7.2.39, including goods to be manufactured under para 2) and the art. 7.2.50 warranty period are not stated as conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: sale of a consumer good by an undertaking to a consumer within art. 7.2.39; defect within the art. 7.2.50 period.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2adfa98631eea0f9c49a610b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-471ef16c342d590e9bf8c2af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83c490f687b0bcb32f8ecca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7d2225d5d832e8244a8204c9208d3c35ca06e77ebe6d299a7b93098541752415",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.55 para 2 stated accurately, including the alternative of paying removal and installation costs; relevant to installers of consumer goods."
+    },
+    {
+      "propositionId": "lk-4d8c8dac-f9e2-40c8-8b44-8e02f53f4b65",
+      "inputSha256": "0ebd69e52e8326794b1efcfef24a991c6c06c37e3ae5bb5f14d4088636193efa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20767fd98e73c6b76580f2d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc669173cb4d19d8281f0036",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d57cb1c216d421d06028d03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ebd69e52e8326794b1efcfef24a991c6c06c37e3ae5bb5f14d4088636193efa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Art. 7.3.7 stated accurately: reasonable time from actual or constructive discovery; late notice keeps future conformity rights but loses remedies for past loss of use and enjoyment and requires compensation; lessor who knew and did not disclose cannot invoke forfeiture. Notification duty and its sanction are one rule chain, so no split."
+    },
+    {
+      "propositionId": "lk-529cfda0-645e-49af-a70d-5da9a3301793",
+      "inputSha256": "353518b54698ae8e3b80b8c66327c0adf4801f4c3cd33cb4e06d882fdb8a6b35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ce364107886117c3ee7122ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca00c2ed5de294e9aa927de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3faa97d46fe19eb6e45d1b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "353518b54698ae8e3b80b8c66327c0adf4801f4c3cd33cb4e06d882fdb8a6b35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.30 paras 1 and 3 verbatim; burden of proof (7.2.31), ten-year period (7.2.32), notification (7.2.33) and the judicial-sale exclusion (7.2.36) are correctly flagged as linked context."
+    },
+    {
+      "propositionId": "lk-54e6b07f-541e-4e42-9d65-1570c6c32d70",
+      "inputSha256": "7ad4194aeef0f8633faa7fb5b6da789a90ee7303a1dc0801a290ba1c36f3ec5c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4bd5544126964801d5f883f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70414726f4a206692e8b0835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5f6d388fc964aef626430d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7ad4194aeef0f8633faa7fb5b6da789a90ee7303a1dc0801a290ba1c36f3ec5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 (in force 1 September 2027 under Act art. 50, subject to art. 49) governs contracts concluded by Belgian construction companies; checked against the archived Act and consolidated Book 7 text.",
+        "blind": true
+      },
+      "notes": "Art. 7.1.1 verbatim and correctly limited; specific mandatory provisions (e.g. arts. 7.2.37, 7.2.41, 7.2.12) confirm the reservation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

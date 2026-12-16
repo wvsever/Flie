@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1c7ae15d-e5a6-4496-aa20-e9f6078ea29a",
   "kind": "definition",
   "title": "Act of 11 July 2018 on the Deposit and Consignment Office, arts. 2-4, 6, 11-12, 26, 30-31: consigning means handing movable goods to the Deposit and Consignment Office under a law, decree, ordinance, order, judicial or administrative decision, or voluntarily, so that it keeps them available for whoever proves entitlement; the Office is a separate service within the Treasury administration of FPS Finance and, save other provisions, alone receives, keeps and returns consigned goods for the State; legal persons and professionals must use its electronic application; the depositor gives the data the Office asks for and receives a receipt that is the title against the Office; the Act applies from 1 September 2018 and repeals royal decree no. 150 of 1935 from 1 January 2019",
@@ -187,6 +187,7 @@
     "Source: Justel consolidated Dutch text of the Act of 11 July 2018 on the Deposit and Consignment Office (text updated to 1 June 2026; amended by Acts of 2 May 2019, 27 June 2021, 5 July 2022, 20 December 2023 and 30 May 2026). The Justel header notes that arts. 6-9 are amended in the future by the Act of 5 July 2022 (arts. 47-49, in force 1 January 2025), but the consolidated text shows no amendment marks in arts. 6-9; their current wording was not verified. The extractor renders some accented characters and the degree sign as U+FFFD, so some quotes stop before such a character.",
     "Art. 7 (all exchanges with legal effect go by electronic means, with exemptions for natural persons without the needed computer means and, on authorisation, for persons established abroad) and art. 10 (identification by enterprise or national register number) are not stated in the claims. The contractor in the actor claim is an example of this research; the Act names no contractor. The implementing royal decrees (data per type of consignment, costs, interest rate, access to the electronic application) and orders kept by art. 30 were not read; which forms a security may take (cash, public funds, surety) is set by the instrument that requires the security, not by this Act, and was not verified here.",
     "For Flie: an office checklist could record that a security was lodged with the Office and keep the receipt date and reference as office data; Flie does not consign goods, connect to the Office's application or verify deposits.",
+    "LR5 improvement 2026-12-16: split into lk-1bb46595-425b-44cd-83ff-8733b86602a5, lk-49709833-f809-44e9-a109-44755655e473, lk-b320c07b-4674-4d3d-b469-9753a509f8ca, lk-cc61c20d-697e-48ac-805d-3ee646eaa737 after two blind Opus initial reviews (run-lr5-opus-w9-d69a-a and -b, package lp-d69a70e48d7c0e5971ebb463). This record keeps its text, evidence and history; read the successors for the current statement of each rule.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -197,14 +198,15 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "67d4245c58ea1276750c0fc4439f6a3bc567fd3e997cddc9b2505cf42b93851d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 1 to 13/1, 26, 30 and 31 of the Act of 11 July 2018 were read in the consolidation to 1 June 2026 and every claim has a quote that says it; a limitation on arts. 7 and 10 and on the contractor example was added. It applies to a construction company that lodges a security with the Office, for example under the Breyne rules."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the definition of consigning and the Office's role (arts. 2 to 4) with the compulsory electronic application (art. 6), the depositor's data duty and refusal grounds (art. 11) and the receipt as title (art. 12), and omitting the art. 7 § 1 exemptions. Two blind Opus initial reviews (run-lr5-opus-w9-d69a-a and -b, package lp-d69a70e48d7c0e5971ebb463) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-1bb46595-425b-44cd-83ff-8733b86602a5",
+      "lk-49709833-f809-44e9-a109-44755655e473",
+      "lk-b320c07b-4674-4d3d-b469-9753a509f8ca",
+      "lk-cc61c20d-697e-48ac-805d-3ee646eaa737"
+    ]
   }
 }

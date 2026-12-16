@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-56ea8a0e-9c28-4456-9e0b-bbd03b207404",
   "kind": "obligation",
   "title": "Contractor recognition procedure (Act of 20 March 1991, arts. 6 and 8): recognition is granted by the Regional Government at the contractor's request after the Commission's advice; the lowest class is granted on proof of art. 4 § 1, 1°-4° and 7°; recognition is proved by a certificate naming the register number, the class in a category or subcategory and the date obtained; a contract with a non-recognised contractor relying on proof of the conditions or a foreign official list may only be concluded after the Regional Government, at the client's request, has decided the conditions or equivalence are met; a negative Commission advice is notified by registered letter with a right to be heard",
@@ -122,6 +122,7 @@
     "Source: Act of 20 March 1991 on the recognition of contractors of works, archived Justel consolidated Dutch text (text updated to 6 October 2017; 'Inwerkingtreding : 1 november 1991'). The archived HTML renders legacy-encoded characters (§, °, é) as U+FFFD; quotes avoid them. Amendments after 6 October 2017, regional implementation and current force on 9 December 2026 were not verified.",
     "Evidence item from the royal decree: archived SHA-256 65b34f43…350b1, text updated to 26 April 2024. The royal decree still names 'the Minister', the Act 'the Regional Government' after the 1994 amendment; which regional authority handles requests today was not verified.",
     "For Flie: recognition (erkenning) is a status of the company, not of a worker. At most Flie could store the company's recognition certificate (number, categories, classes, dates) as the administrator's own record and remind the office before a revision; Flie never decides whether a contract needs recognition.",
+    "LR5 improvement 2026-12-16: split into lk-18ec199d-3035-43fc-953f-5f0ac69c7b6e, lk-e6b18162-d21b-457c-bafa-e803e5eadae7 after two blind Opus initial reviews (run-lr5-opus-w9-d69a-a and -b, package lp-d69a70e48d7c0e5971ebb463). This record keeps its text, evidence and history; read the successors for the current statement of each rule.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -132,14 +133,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "d4b9722b56d33db389ee2c7d2fb242674ce697069425f44bac02f46f298c5f85",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 6 and 8 of the Act of 20 March 1991 and art. 6 of the royal decree of 26 September 1991 were read in full, and each claim has a quote that says it. It applies to a construction company that seeks recognition for public works; the limitations say that the Act's text ends at 6 October 2017 and that the regional authority handling requests today was not checked."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the contractor's recognition application and certificate (Act art. 8; royal decree art. 6) with the client's prior request for a decision on a non-recognised contractor (Act art. 6). Two blind Opus initial reviews (run-lr5-opus-w9-d69a-a and -b, package lp-d69a70e48d7c0e5971ebb463) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-18ec199d-3035-43fc-953f-5f0ac69c7b6e",
+      "lk-e6b18162-d21b-457c-bafa-e803e5eadae7"
+    ]
   }
 }

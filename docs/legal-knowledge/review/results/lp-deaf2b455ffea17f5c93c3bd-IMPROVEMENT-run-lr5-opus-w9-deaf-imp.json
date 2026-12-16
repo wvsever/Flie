@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-deaf2b455ffea17f5c93c3bd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-deaf-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ed52c778b3dbefb0e7494ea506d618673c7c270",
+  "startedAt": "2026-12-16T02:21:22Z",
+  "completedAt": "2026-12-16T02:29:51Z",
+  "assigned": [
+    "lk-e5d650be-9a9f-45b7-9e90-d5fd922fe508",
+    "lk-f4092829-3cf6-408b-adc7-21b44f5d01ef",
+    "lk-f41eb78a-5ec3-4f2c-aae6-a713d7959f04"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e5d650be-9a9f-45b7-9e90-d5fd922fe508",
+      "inputSha256": "eb37f553ae67b7aa5a2df9033133ab78b47acae1fcb48ba3247a9da34d48ba54",
+      "outputSha256": "42ab89169a99aad84a4cf879cef92b62dd5138b6dc9c3ce3e6f21e0257f02171",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-f36c79e3-3ede-4112-9d51-32073e00f301",
+        "lk-e37e4eb1-a406-44e2-a6cf-ff54a1afb172"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The action says the lessor bears maintenance and repair costs to keep the property conforming, with an empty exceptions array. In the same chapter, art. 7.3.22 places cleaning and minor maintenance on the tenant and art. 7.3.23 places minor repairs and repairs caused by the tenant's misuse or lack of maintenance on the tenant (only wear, age and force majeure repairs stay with the lessor). Without these, the record overstates the lessor's cost burden, and the reimbursement duty applies only to expenditure that is the lessor's under those rules. Book 7 Title 3 is also suppletive (art. 7.1.1) and art. 7.3.9 is not stated to be mandatory.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add exceptions: tenant bears minor maintenance (art. 7.3.22) and minor repairs and repairs from misuse or lack of maintenance (art. 7.3.23); note art. 7.3.9 is default law that the contract may vary. Cite arts. 7.3.22 and 7.3.23 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 7.3.6, § 2, second paragraph, leaves the obligations of arts. 7.3.22 (cleaning, minor maintenance) and 7.3.23 (minor repairs, misuse and lack-of-maintenance repairs; wear, age and force majeure stay with the lessor) with the tenant; art. 7.3.9 states no mandatory character, so art. 7.1.1 makes it default law. Both successors carry these as exceptions with quoted evidence.",
+          "resolutionEvidence": [
+            "p-20767fd98e73c6b76580f2d0",
+            "p-f61b321a3611268274d15da7",
+            "p-73b75e4e8a1c5f1fd2350da2",
+            "p-70414726f4a206692e8b0835"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The title is the tenant's reimbursement right for urgent expenditure (art. 7.3.9 second subparagraph), but the action also states the separate general cost allocation (first subparagraph: lessor bears delivery, maintenance and repair costs to keep the property conform). These have different triggers and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) lessor bears delivery/maintenance/repair costs to keep conformity and (b) lessor reimburses urgent conformity expenditure the tenant had to make when the lessor's intervention could not be awaited.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-f36c79e3 (cost allocation, first sentence) and lk-e37e4eb1 (reimbursement of urgent expenditure, second sentence, with its two conditions).",
+          "resolutionEvidence": ["p-75f6ff7c5791c4a92ebbd83f"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The exceptions array is empty, yet art. 7.3.6 §2 (same subsection) keeps the obligations of arts. 7.3.22 (cleaning and small maintenance) and 7.3.23 (small repairs and repairs due to misuse or lack of maintenance) with the tenant; the cost allocation stated as unconditional is therefore overbroad. Reimbursement is also limited to expenditure that is 'ten laste van de verhuurder'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7.3.6 §2 / 7.3.22 / 7.3.23 tenant obligations as exceptions (with evidence from those passages) and the condition that the expense is the lessor's charge and so urgent the lessor could not be awaited; note Book 7 is suppletive (art. 7.1.1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successors add the art. 7.3.6, § 2 / 7.3.22 / 7.3.23 tenant obligations as exceptions, the 'ten laste van de verhuurder' and urgency conditions in lk-e37e4eb1, and the suppletive character (art. 7.1.1).",
+          "resolutionEvidence": [
+            "p-20767fd98e73c6b76580f2d0",
+            "p-f61b321a3611268274d15da7",
+            "p-73b75e4e8a1c5f1fd2350da2",
+            "p-75f6ff7c5791c4a92ebbd83f",
+            "p-70414726f4a206692e8b0835"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75f6ff7c5791c4a92ebbd83f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32ec6e4ad637a672de36c53d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20767fd98e73c6b76580f2d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f61b321a3611268274d15da7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73b75e4e8a1c5f1fd2350da2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70414726f4a206692e8b0835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0aa97535dcff3ab9446455a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d57cb1c216d421d06028d03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ca536d761931cb9c9577cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regional residential lease decrees, commercial and farm lease rules: not archived",
+        "Royal decrees listing minor maintenance and minor repairs (arts. 7.3.22-7.3.23): not searched"
+      ],
+      "notes": "Findings verified against art. 7.3.9 and arts. 7.3.1, 7.3.6, 7.3.22, 7.3.23 and 7.1.1 of the archived Act; split into two atomic successors with lease scope, exceptions, 1 September 2027 commencement and art. 49 transition. Original marked SPLIT, review cleared."
+    },
+    {
+      "propositionId": "lk-f4092829-3cf6-408b-adc7-21b44f5d01ef",
+      "inputSha256": "812909902d11aeef1b1ea1a6f64a5f6e4242776f942a6ba2739e53a697a42ed6",
+      "outputSha256": "76ed27f18a0c48104c329d1061f6c5dbb9d4b9a01ac3a9930de246416aaafbe9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-51ac65c9-c408-4cc8-83dd-2f58fdba5997",
+        "lk-a02e2207-1705-405a-aa7a-e4a945a2771d",
+        "lk-d6a247dd-8bfe-483d-825c-86e203fa9596",
+        "lk-8f5d6710-aaa9-4fcd-8edd-9e9318d6b80a"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record combines independently amendable rules with different actors: the mandator's termination right (art. 7.4.39 para. 1 first subpara.), termination of representation authority in a mixed contract (para. 1 second subpara.), the lost-profit derogation (para. 2), and the mandatary's termination right (art. 7.4.40). Kind 'exception' also fits only para. 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into: (a) mandator may terminate at any time unless common-interest mandate, including the representation power in a mixed contract; (b) art. 7.4.39 para. 2 lost-profit derogation from art. 7.4.32 second subpara. for remunerated mandates, subject to contrary usages; (c) mandatary's termination under art. 7.4.40 with its indemnity rule.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors, one rule each: art. 7.4.39, § 1, first paragraph (lk-51ac65c9), § 1, second paragraph (lk-a02e2207), § 2 (lk-d6a247dd, kind exception, EXCEPTION_TO the art. 7.4.32 record lk-8fd76d2a) and art. 7.4.40 (lk-8f5d6710). The mixed-contract rule is kept separate as reviewer b proposed.",
+          "resolutionEvidence": ["p-839b7366dd48da7deb5cfdf4", "p-f5ecdc5b68a414fef17878d4"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 7.4.40 second subparagraph (passage p-5f51761d66138ac6b899f33d) applies art. 7.4.33 para. 2 second subparagraph mutatis mutandis: a mandatary who terminates must compensate the mandator's resulting damage unless the mandatary cannot continue without considerable harm to itself. The record presents the mandatary's right as unqualified apart from common interest. Art. 7.4.41 further requires the mandatary to continue where the matter cannot be postponed after termination under arts. 7.4.39 and 7.4.40.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the mandatary-termination record: duty to compensate the mandator's damage (art. 7.4.40 second subpara. with art. 7.4.33 para. 2 second subpara.), unless continuation would cause the mandatary considerable harm; and the art. 7.4.41 duty to continue urgent matters.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 7.4.40, second sentence (passage p-5f51761d66138ac6b899f33d), applies art. 7.4.33, § 2, second paragraph, mutatis mutandis (compensation unless the mandatary cannot continue without considerable harm), and art. 7.4.41 requires the mandatary to continue matters that cannot be postponed after termination under arts. 7.4.39 and 7.4.40. Both are in lk-8f5d6710; art. 7.4.41 is also in lk-51ac65c9 and lk-a02e2207.",
+          "resolutionEvidence": [
+            "p-5f51761d66138ac6b899f33d",
+            "p-526e8b0da7f02542b5d84c64",
+            "p-acddc37473d64840bb1dd084"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] Art. 7.4.39 para. 2 derogates only from the lost-profit head of art. 7.4.32 second subpara.; the other heads (expenses, losses, services already performed) are not displaced, which 'generally need not reimburse lost profit' does not make clear.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that only lost-profit compensation is excluded; compensation for expenses, losses and services performed under art. 7.4.32 is unaffected where that article applies.",
+          "resolutionNote": "lk-d6a247dd states that only the lost-profit head of art. 7.4.32, second paragraph, is displaced; expenses, losses and services performed are not excluded by § 2 where art. 7.4.32 applies.",
+          "resolutionEvidence": ["p-839b7366dd48da7deb5cfdf4", "p-7f6dd7219c06e0dea0aed233"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] One record bundles four independently amendable rules with different actors: mandator's termination at will (7.4.39 §1 first subparagraph), mandator's revocation of representation authority in a mixed contract (§1 second subparagraph), no lost-profit compensation in a remunerated mandate by derogation from art. 7.4.32 (§2), and mandatary's termination at will (art. 7.4.40). The kind 'exception' fits only §2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into separate records for 7.4.39 §1 first subparagraph, §1 second subparagraph, §2 (as exception to art. 7.4.32 second subparagraph, with EXCEPTION_TO edge) and 7.4.40; mention art. 7.4.41 (mandatary continues matters that cannot be postponed) as linked context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into four successors with an EXCEPTION_TO edge from the § 2 record to lk-8fd76d2a (art. 7.4.32) and art. 7.4.41 as linked context.",
+          "resolutionEvidence": [
+            "p-839b7366dd48da7deb5cfdf4",
+            "p-f5ecdc5b68a414fef17878d4",
+            "p-acddc37473d64840bb1dd084"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-839b7366dd48da7deb5cfdf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ecdc5b68a414fef17878d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f51761d66138ac6b899f33d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526e8b0da7f02542b5d84c64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acddc37473d64840bb1dd084",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f6dd7219c06e0dea0aed233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a4fd07ad5bb25f733d1a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70414726f4a206692e8b0835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c26db7cc75caf9bf69ed9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-302388bdbb80e6ebdec1771e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Findings verified against arts. 7.4.2, 7.4.32, 7.4.33, 7.4.39-7.4.41 and 7.1.1; split into four atomic successors. Note: art. 7.4.32 and 7.4.33 are worded for fixed-term service contracts; their reach for mandates is left unknown in the successors. Original marked SPLIT, review cleared."
+    },
+    {
+      "propositionId": "lk-f41eb78a-5ec3-4f2c-aae6-a713d7959f04",
+      "inputSha256": "8a461a5d1bade7a7304421594888b25f2f525227b6204f555fecefb0011ff88c",
+      "outputSha256": "00b75eb1f8188b7fc235194294b1982943b50bdd97778a610df92669cb736655",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-6e8fc9ae-33a7-4bdb-b164-5db997642744",
+        "lk-8841f4f3-6f9d-4a7f-b74a-5a0efb13513b"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] 'Wordt geregistreerd' is passive; the article does not itself say which party registers or the deadline, which follow from registration law not archived here. The record should not imply that the lease article assigns the registration duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a limitation: the registering party and deadline come from registration legislation that is not archived.",
+          "resolutionNote": "Both successors state that the article names neither the registering party nor the deadline, which follow from registration legislation that is not archived; no electronic filing assumed.",
+          "resolutionEvidence": ["p-2428c937f3174accab52c117"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Combines two obligations with different triggers: the mandatory joint entry report within one month of delivery, attached and registered (art. 7.3.27 §1), and the addendum after significant changes that is owed only if a party requests it (§2). The §2 request condition sits in the action while conditions is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split §1 and §2 into separate records; put 'significant changes made after the entry report' and 'a party requests it' in conditions of the §2 record; keep §4 (justice of the peace, 15-day petition) and §5 mandatory nature as linked context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-6e8fc9ae (§ 1 entry report, one month) and lk-8841f4f3 (§ 2 addendum, with 'significant changes' and 'a party requests' as conditions). § 4 court procedure and § 5 mandatory character are in both; the 15-day petition deadline is tied to §§ 1 and 3 only, as the text says.",
+          "resolutionEvidence": ["p-2428c937f3174accab52c117"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2428c937f3174accab52c117",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32ec6e4ad637a672de36c53d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0aa97535dcff3ab9446455a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-884f2560176e243203f16322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3ffba8af63fa28942e4842a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Registration Code (Wetboek der registratie-, hypotheek- en griffierechten) and regional registration rules: not archived",
+        "Regional residential lease decrees, commercial and farm lease rules: not archived"
+      ],
+      "notes": "Findings verified against art. 7.3.27 (with 7.3.1 and 7.3.26); split into two atomic successors. Original marked SPLIT, review cleared."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error for the assigned or new records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

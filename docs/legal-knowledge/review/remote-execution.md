@@ -40,6 +40,7 @@ Use `currentUnansweredIds`, `unansweredByLane`, `unansweredOver15Minutes` and `o
 | `bundle.review` | `propositionIds` or `packageId`, `lean`, `withFindingsFrom`, `includeChecks` | `review-bundle.md` from `legal-review-package.py` (blind unless `withFindingsFrom`) |
 | `source.passages` | **`passageIds`** (up to 50) | `passages/<id>.txt` from `legal-index.py --passage --source` |
 | `source.context` | **`sourceId`**, **`passageIds`**, `budget` | `source-context.md`: surrounding provisions, definitions, amendments, cross-references |
+| `source.dependencies` | **`sourceIds`** (1–10), `propositionIds` (1–25) | `dependencies.json`: scoped mechanical source dependencies and proposition candidates; see [discovery contract](source-dependencies.md) |
 | `source.search` | **`query`**, `sourceId`, `limit` | `search.txt` |
 | `remediation.plan` | **`packageId`, `selectedIds`, `asOf`**, `queueRequestId` | Explicit LR7-D rejected-record routing; `plan.json` with eligible IMPROVER packages or per-ID blockers |
 | `improvement.plan` | **`packageId`**, `queueRequestId`, `followUp` | IMPROVE, NO_EDIT, RECHECK, EXCLUDED per member; `plan.json` with the improvement package |
