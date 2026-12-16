@@ -500,7 +500,13 @@ jobs:
   demo-guide:
     needs: scope
     if: needs.scope.outputs.mode == 'full'
-    name: Demo guide and export rehearsal
+    # Separate runners isolate the browser servers from the export's default D1/R2 state.
+    # Both matrix children must succeed; the existing aggregate still requires demo-guide.
+    name: Demo rehearsal (${{ matrix.suite }})
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [guide, export]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -537,19 +543,25 @@ jobs:
         run: python3 .github/scripts/ci-retry.py -- npm ci
       - run: npm run build -w frontend
       - name: Find the Playwright version
+        if: matrix.suite == 'guide'
         id: playwright
         run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Restore the Playwright browsers
+        if: matrix.suite == 'guide'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
       - name: Install Chromium for browser tests
+        if: matrix.suite == 'guide'
         run: bash .github/scripts/install-chromium.sh
-      - run: npm run e2e:demo
+      - name: Walk the demo guide
+        if: matrix.suite == 'guide'
+        run: npm run e2e:demo
       - name: Generate and rehearse the hosted demo export
+        if: matrix.suite == 'export'
         run: |
           node scripts/demo-data.ts --reset
           node scripts/demo-export.ts --output demo-company.sql --photos demo-photos.json
