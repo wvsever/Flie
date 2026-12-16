@@ -64,3 +64,50 @@ the CI age bound prevents indefinite immediate retries across restarts.
 
 The worker logs batch candidate, selected, deferred and file counts with rejection reasons. After trusted queue
 policy files change on main, a running worker yields at the next safe polling boundary and requests a fresh checkout.
+
+## Bounded speculative merge train
+
+While an active integration PR waits for validation, the worker can prepare **one**
+successor batch on its predicted integration tree. It uses the existing file and
+member limits, requires a compatible ordered prefix, and never records speculative
+fairness deferrals. Factory publications are excluded from speculation because
+their exact-head/base synchronization must run on actual main.
+
+The immutable `merge-queue/speculation/<predecessor-head>` ref pins the predicted
+tree, ordered source heads, predecessor PR/base, and current protection-rule
+fingerprint. A restarted worker recognizes the ref and does not launch more
+speculative checks. At most two missing or held source CI runs are started or
+approved per predecessor; already running or green checks are left alone. No
+speculative PR, force push, CI cancellation, Factory request or protected merge
+is performed. Failed, changed or abandoned predictions have no effect on the
+ordinary queue. A crash before optional source CI starts simply leaves that work
+to the existing preparation path.
+
+When the predecessor merges, the ordinary queue selects the next batch from
+fresh state. It independently reconstructs the exact tree and checks every
+source head, review and CI. A predicted tree is equivalent only if the
+predecessor really merged into the observed main commit, its actual tree and
+ordered source heads match, the reconstructed tree matches, and the protection
+fingerprint is unchanged. Any discrepancy discards the prediction. Speculative
+refs never authorize a merge. The normal integration PR still requires fresh
+combined-head CI and applicable LR7 checks, exact parent/tree verification,
+live required-check verification and the protected merge endpoint.
+
+### Throughput and validation boundary
+
+PR #504's CI run [49720323849](https://github.com/wvsever/Flie/actions/runs/49720323849)
+took 271 seconds (04:41:59–04:46:30 UTC). This is an observed source CI duration,
+not an observed integration-group duration. A deterministic four-batch comparison
+using 271 seconds for each source and combined validation phase gives 2,168
+seconds sequentially and 1,355 seconds with one-batch overlap (37.5% shorter
+makespan; 1.60x throughput), assuming compatible next batches with two source
+heads needing CI, available runners, and no invalidation or other overhead.
+Already-green sources have no CI-wait improvement. Live throughput is not yet
+measured.
+
+Combined-tree CI on a speculative ref was deliberately not enabled: the
+protected GitHub merge creates a new main SHA, and the subsequent integration
+commit must bind that exact actual parent. A check on a predicted head is not
+a check on the new integration SHA; duplicate full CI would consume runners
+without satisfying strict required checks. Independent source validation is
+overlapped instead. Current combined CI/LR7 parallelism is unchanged.
