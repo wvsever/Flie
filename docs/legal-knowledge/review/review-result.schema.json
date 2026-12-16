@@ -356,7 +356,14 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["observationId", "originResultReference", "originResultSha256", "originFindingId", "originFindingSha256", "improvementFindingId"],
+            "required": [
+              "observationId",
+              "originResultReference",
+              "originResultSha256",
+              "originFindingId",
+              "originFindingSha256",
+              "improvementFindingId"
+            ],
             "properties": {
               "observationId": {
                 "type": "string",
@@ -482,6 +489,25 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": { "const": "IMPROVEMENT" },
+          "protocolVersion": { "const": "1.1.0" }
+        },
+        "required": ["phase", "protocolVersion"]
+      },
+      "else": {
+        "not": { "required": ["remediationClaim"] },
+        "properties": {
+          "items": {
+            "items": {
+              "not": { "required": ["findingMappings"] }
+            }
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {
