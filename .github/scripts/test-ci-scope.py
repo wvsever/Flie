@@ -103,6 +103,15 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(scope.dispatch_mode(env), "legal")
         self.assertEqual(scope.routing_diagnostic("legal", "pull_request", head, "[]")["browserShardsSelected"], 0)
 
+    def test_remote_request_contract_uses_legal_tooling_not_browser_ci(self):
+        for name in ("request", "response"):
+            path = f"docs/legal-knowledge/review/remote/{name}.schema.json"
+            self.assertEqual(scope.classify([path]), "full")
+            self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/remote.py",
+                                               "scripts/test-legal-factory-remote.py"]), "legal-tooling")
+            self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/remote/unknown.schema.json"]), "full")
+
     def test_temporal_attestation_content_routes_legal_only(self):
         path = "docs/legal-knowledge/review/temporal-attestations/ta-" + "a" * 64 + ".json"
         self.assertEqual(scope.classify_ci([path]), "legal")

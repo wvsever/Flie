@@ -68,6 +68,8 @@ LEGAL_TOOLING_EXACT = {
     "docs/legal-knowledge/review/quality-assessment.schema.json",
     "docs/legal-knowledge/review/temporal-attestation.schema.json",
     "docs/legal-knowledge/review/review-result.schema.json",
+    "docs/legal-knowledge/review/remote/request.schema.json",
+    "docs/legal-knowledge/review/remote/response.schema.json",
     "scripts/legal-sources.ts", "scripts/download-vlarem-original.py",
     ".github/scripts/acquire-legal-sources.py",
     ".github/scripts/import-reviewed-legal-sources.py",
