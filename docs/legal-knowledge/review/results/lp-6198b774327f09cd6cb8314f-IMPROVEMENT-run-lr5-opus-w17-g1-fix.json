@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6198b774327f09cd6cb8314f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-g1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "dd1fb3184cfad71a11cf60131290ffbd10bbce9a",
+  "startedAt": "2026-12-16T15:53:45Z",
+  "completedAt": "2026-12-16T15:56:07Z",
+  "assigned": ["lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+      "inputSha256": "66dc01e7532726e6e291b400206a6a38b0698b582440c9f8e33a9964b370eaf6",
+      "outputSha256": "51322e9f0455c17b5e363ec7193ea805b28d00125a19f1977f47921af94c13ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0",
+          "explanation": "[Opus run-lr5-opus-w17-g1-fa] The DEPENDS_ON edge (and the cross-reference in limitations[2]) targets lk-2343e65a, which now has lifecycle SPLIT with successors lk-3822e406 (expert's split and OVAM's decision, art. 27, § 1, first and second sentences) and lk-71fc7c4a (appeal under arts. 153 to 155). The prerequisite of art. 27, § 2 is OVAM's decision on the split, which is lk-3822e406; the appeal is not a prerequisite. A dependency on a retired compound record, whose digest would be bound by a PASS, does not link the actual current prerequisite (DEPENDENCY_COMPLETENESS) and points users to a record that also carries the appeal rule that the archived future version of art. 27 removes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Retarget the DEPENDS_ON relationship from lk-2343e65a-b31d-4681-ba68-d53355eeef30 to lk-3822e406-7c93-48de-b95e-4255060ffcd3 (current digest 05608340bbaba492fa511fe6031dd99479a9907d7cb52e0f481bd99c79e7258a), keep evidence e3, and change limitations[2] to name lk-3822e406 for the split and OVAM's decision and lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06 for the appeal; no DEPENDS_ON to lk-71fc7c4a is needed.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in Soil Decree art. 27, version 1248593: § 1 second sentence 'Op basis van het gemotiveerd voorstel ... doet de OVAM uitspraak over de verdeling.' is the prerequisite of § 2; lk-2343e65a is SPLIT and its successor lk-3822e406 states exactly that sentence (e3 passage p-9d20fa8782c8bd5c6a173584), while lk-71fc7c4a states the appeal (last sentence of § 1), not a prerequisite. DEPENDS_ON retargeted to lk-3822e406 with evidence e3; limitation names lk-3822e406 and, for reference, lk-71fc7c4a.",
+          "resolutionEvidence": ["p-9d20fa8782c8bd5c6a173584", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0/target",
+          "explanation": "[Opus run-lr5-opus-w17-g1-fb] The DEPENDS_ON edge targets lk-2343e65a-b31d-4681-ba68-d53355eeef30, which now has lifecycle SPLIT with successors lk-3822e406-7c93-48de-b95e-4255060ffcd3 (art. 27, § 1, first and second sentences: the expert's split and OVAM's decision on it) and lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06 (the appeal against that decision). The prerequisite this record actually relies on (e3, the split OVAM decides) is the live successor lk-3822e406; binding the digest of the retired composite means a later change to the live prerequisite would not invalidate this record, so the dependency is not bound to the actual prerequisite (DEPENDENCY_COMPLETENESS). The appeal successor lk-71fc7c4a is not a prerequisite of the § 2 regime rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Retarget the DEPENDS_ON relationship from lk-2343e65a-b31d-4681-ba68-d53355eeef30 to lk-3822e406-7c93-48de-b95e-4255060ffcd3 (keep evidence e3 and the note), and change the limitation 'The expert's split and OVAM's decision on it are stated in lk-2343e65a-...' to name lk-3822e406-7c93-48de-b95e-4255060ffcd3 (optionally adding that the appeal against OVAM's split decision is stated in lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06). No change to the legal content is needed.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in Soil Decree art. 27, version 1248593: § 1 second sentence 'Op basis van het gemotiveerd voorstel ... doet de OVAM uitspraak over de verdeling.' is the prerequisite of § 2; lk-2343e65a is SPLIT and its successor lk-3822e406 states exactly that sentence (e3 passage p-9d20fa8782c8bd5c6a173584), while lk-71fc7c4a states the appeal (last sentence of § 1), not a prerequisite. DEPENDS_ON retargeted to lk-3822e406 with evidence e3; limitation names lk-3822e406 and, for reference, lk-71fc7c4a.",
+          "resolutionEvidence": ["p-9d20fa8782c8bd5c6a173584", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bacf8683910d5749eca62bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d39862839ecea9f602fc9987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3822e406-7c93-48de-b95e-4255060ffcd3": "05608340bbaba492fa511fe6031dd99479a9907d7cb52e0f481bd99c79e7258a"
+      },
+      "unreadSources": [
+        "Amending decree behind the archived future version 1429113 of art. 27 (not archived)"
+      ],
+      "notes": "Both final reviewers found only the stale DEPENDS_ON edge to the SPLIT record lk-2343e65a; retargeted to its live successor lk-3822e406. Legal content unchanged. No split.",
+      "changeKind": "NON_MATERIAL"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w17/stage-fix/run-lr5-opus-w17-g1-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 9
+  }
+}
