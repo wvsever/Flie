@@ -1178,5 +1178,14 @@ class FormattingRepair(unittest.TestCase):
         self.assertEqual(writes[0][2]["tree"][0]["path"], path)
 
 
+# The existing required CI explicitly invokes this file. Include the recovery
+# tests here so they run before merge, not only in the trusted queue worker.
+_recovery_test_spec = importlib.util.spec_from_file_location(
+    "queue_recovery_tests", pathlib.Path(__file__).with_name("test-merge-queue-recovery.py"))
+_recovery_tests = importlib.util.module_from_spec(_recovery_test_spec)
+_recovery_test_spec.loader.exec_module(_recovery_tests)
+RecoveryTests = _recovery_tests.RecoveryTests
+
+
 if __name__ == "__main__":
     unittest.main()
