@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-01ed28393ed2074e575c474c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-01ed-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:05Z",
+  "completedAt": "2026-12-16T00:18:22Z",
+  "assigned": [
+    "lk-2ca8c131-3ff0-4e49-a2a0-ffcbd489e3fa",
+    "lk-34ddb63c-4703-4e0b-983a-14a533d74292",
+    "lk-8247b33f-3c3e-4661-b495-cd5a0385b81f",
+    "lk-c1f62b96-9e66-4f21-a493-e8c95417569e",
+    "lk-d89e89c3-6805-4aed-9243-c8c5e8f2d7d3",
+    "lk-e21cfd72-188c-456c-ab96-95b1081397e3",
+    "lk-e6a09da7-a76e-4528-8dad-bca538588773",
+    "lk-ee2fdccf-2707-4742-9e85-d90d6bc56818",
+    "lk-f3627c82-e3b5-4131-a008-7463bb6a3346",
+    "lk-fb432fc6-c99b-4f85-aaeb-7d0461593354"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2ca8c131-3ff0-4e49-a2a0-ffcbd489e3fa",
+      "inputSha256": "4c93591d7ee6c71d0329266148f091af39dd23ed997b2f3664a719bb986ded4a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles several independently amendable rules of art. XII.13 and of the royal decree: the prior-consent prohibition (§1, first para.), the per-message information and electronic opt-out duty (§2), the three sending prohibitions of §3 (stored as a 'condition' although they are separate prohibitions that apply also to consented or exempt mail), the burden of proof (§4) and the royal decree art. 1 exemptions, which are already a separate proposition (lk-f3627c82). The opt-out duty of §2 applies even where consent is not needed, so mixing it with the consent prohibition obscures scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e7", "e9"],
+          "proposedCorrection": "Keep this record for the §1 consent prohibition with the King's power to make exceptions and a GRAPH link to lk-f3627c82 for the exemptions; split §2 (information and electronic opt-out with every advertising e-mail), §3 (sending prohibitions) and §4 (burden of proof that advertising was requested) into their own records, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The definitions in art. I.18 (2° 'elektronische post', 3° 'dienstverlener', 6° 'reclame' and its listed non-advertising communications) and the scope exclusions in art. XII.1 §2 govern what XII.13 covers; the limitation says the advertising boundary is unsettled without pointing to I.18, 6°, second paragraph. Breach is a level 3 sanction under art. XV.120 (seen in the archive), which the limitation says was not researched.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. I.18, 2°, 3° and 6° (including the communications that are not advertising) and art. XV.120 in limitations or as graph links.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0328e412d586d75d3085e1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de8b9c97e706f460659482d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad31b9a2d3d16c2d9c6bc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6a8293c03a3e6aae6091354",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 15 December 2013 inserting Book XII (W 2013-12-15/51): transitional provisions on the continued effect of decrees made under the Act of 11 March 2003, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4c93591d7ee6c71d0329266148f091af39dd23ed997b2f3664a719bb986ded4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company e-mailing advertising to customers or prospects is a service provider sending advertising by electronic mail under art. XII.13 read with art. I.18.",
+        "blind": true
+      },
+      "notes": "Quotes and summary match art. XII.13 and RD art. 1 as archived; the defect is granularity."
+    },
+    {
+      "propositionId": "lk-34ddb63c-4703-4e0b-983a-14a533d74292",
+      "inputSha256": "ef611d78b65f5fd07612269c783ccc17f6c3ae0daea18a94edf3de3124c611c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Regulation 2024/1183 added an EU regime for qualified electronic archiving services (eIDAS consolidated 2024-05-20, arts. 3(48)-(49), 45 decies and 45 undecies, archived), while art. XII.38 relies on the Belgian definition in art. I.18 referring to Book XII title 2 and annex I. How the national provision now applies to EU-qualified archiving providers is not addressed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the interaction between art. XII.38 / art. I.18 and eIDAS arts. 45 decies-undecies as amended by Regulation 2024/1183 was not analysed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "On return or transfer the provider must also hand over, where applicable, the information referred to in eIDAS art. 24(2)(h); the action omits it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add 'together with, where applicable, the information referred to in Regulation 910/2014 art. 24(2)(h)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-056ba9c16d13df368665ca9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b43f218d3d168cc49142f7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd63fd415bee3db57bd56079",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef611d78b65f5fd07612269c783ccc17f6c3ae0daea18a94edf3de3124c611c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty binds the archive provider; a construction company is affected as user of a qualified archiving service whose contract ends.",
+        "blind": true
+      },
+      "notes": "One actor and one trigger (end of contract); the four consequences of §§1-2 are a justified non-split. Three-month window and exceptions match the text."
+    },
+    {
+      "propositionId": "lk-8247b33f-3c3e-4661-b495-cd5a0385b81f",
+      "inputSha256": "46a4f1dd802411f2afee40f553bccdceee387799ccb6cb6eb22edf596129cecc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe7094e9cea2b38e9d4ca1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46a4f1dd802411f2afee40f553bccdceee387799ccb6cb6eb22edf596129cecc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definition applies wherever any Belgian law or regulation uses 'duurzame gegevensdrager', including duties a construction company owes workers or customers.",
+        "blind": true
+      },
+      "notes": "Definition, examples, cross-statute extension and 20 October 2018 insertion verified; the Book XI carve-out does not touch 15°."
+    },
+    {
+      "propositionId": "lk-c1f62b96-9e66-4f21-a493-e8c95417569e",
+      "inputSha256": "0f8f225d77c8fbad9e897fcb2d2c0efd003689de6c031ce268747900f29b8fa3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The listed DPIA duty derives from GDPR art. 35(1) and (4) (archived gdpr-2016-679). Art. 35(10) disapplies paras 1-7 where processing under art. 6(1)(c) or (e) is regulated by Union or Member State law and a general DPIA was already carried out when that legal basis was adopted, and art. 35(1) lets one assessment cover a set of similar high-risk operations. Neither is mentioned, and the binding basis (GDPR art. 35(4)) is not cited as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add GDPR art. 35(1) and (4) as the binding basis and record art. 35(10) as an exception and the single-assessment rule of art. 35(1) as a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bbc310631ed9488a643713d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89fd233f131afe18971aa5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "GDPR (gdpr-2016-679) art. 35 read in the archive; whether the Data Protection Authority replaced or updated the 2019 list after 1 April 2019 is not archived and remains unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "0f8f225d77c8fbad9e897fcb2d2c0efd003689de6c031ce268747900f29b8fa3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any controller, including a construction company, that would collect third-party data to refuse or end a service contract with a natural person.",
+        "blind": true
+      },
+      "notes": "List item 2 and point 8 of Decision AS 01/2019 (in force 1 April 2019) match; the list implements GDPR art. 35(4)."
+    },
+    {
+      "propositionId": "lk-d89e89c3-6805-4aed-9243-c8c5e8f2d7d3",
+      "inputSha256": "d36fe195724a427d284cd34a8326ffa5fccaaa98421f5044c8733ce8c918c30a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The listed DPIA duty derives from GDPR art. 35(1) and (4) (archived gdpr-2016-679). Art. 35(10) disapplies paras 1-7 where processing under art. 6(1)(c) or (e) is regulated by Union or Member State law and a general DPIA was already carried out when that legal basis was adopted, and art. 35(1) lets one assessment cover a set of similar high-risk operations. Neither is mentioned, and the binding basis (GDPR art. 35(4)) is not cited as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add GDPR art. 35(1) and (4) as the binding basis and record art. 35(10) as an exception and the single-assessment rule of art. 35(1) as a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bbc310631ed9488a643713d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "GDPR (gdpr-2016-679) art. 35 read in the archive; whether the Data Protection Authority replaced or updated the 2019 list after 1 April 2019 is not archived and remains unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "d36fe195724a427d284cd34a8326ffa5fccaaa98421f5044c8733ce8c918c30a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company as controller if it systematically exchanges special-category or highly personal data, such as location data, with other controllers.",
+        "blind": true
+      },
+      "notes": "List item 5 and point 8 match; the systematic exchange between several controllers is correctly kept as the condition."
+    },
+    {
+      "propositionId": "lk-e21cfd72-188c-456c-ab96-95b1081397e3",
+      "inputSha256": "f56ee10f069570bad396ca3bfadf6b140de8712d82dd1d44f87dc579d11b44d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The listed DPIA duty derives from GDPR art. 35(1) and (4) (archived gdpr-2016-679). Art. 35(10) disapplies paras 1-7 where processing under art. 6(1)(c) or (e) is regulated by Union or Member State law and a general DPIA was already carried out when that legal basis was adopted, and art. 35(1) lets one assessment cover a set of similar high-risk operations. Neither is mentioned, and the binding basis (GDPR art. 35(4)) is not cited as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add GDPR art. 35(1) and (4) as the binding basis and record art. 35(10) as an exception and the single-assessment rule of art. 35(1) as a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "GDPR (gdpr-2016-679) art. 35 read in the archive; whether the Data Protection Authority replaced or updated the 2019 list after 1 April 2019 is not archived and remains unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "f56ee10f069570bad396ca3bfadf6b140de8712d82dd1d44f87dc579d11b44d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company as controller only if it monitors behaviour on a large scale by systematic automated processing.",
+        "blind": true
+      },
+      "notes": "List item 8 (with footnote 4 on behaviour) and point 8 match; 'large-scale' and 'systematic' are cumulative and kept."
+    },
+    {
+      "propositionId": "lk-e6a09da7-a76e-4528-8dad-bca538588773",
+      "inputSha256": "6feb46e4a8a7a1932a5ba3cde6ce8f9de1fa5d83b15f86d2ca9a47a6db44b53d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7d9d5b98ed5854b2e0029a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c90abde9bdb105c5479d843",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59e1e5186b8a744d314ae16d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6feb46e4a8a7a1932a5ba3cde6ce8f9de1fa5d83b15f86d2ca9a47a6db44b53d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A bankrupt construction company's directors or managers fall under art. XX.138, second paragraph.",
+        "blind": true
+      },
+      "notes": "Actor, curator-request trigger, 7- and 3-year periods from the opening and the 2023 amendment (only the word 'Oud') verified; curators' own retention correctly left out."
+    },
+    {
+      "propositionId": "lk-ee2fdccf-2707-4742-9e85-d90d6bc56818",
+      "inputSha256": "de505507be21385159ad9303120687716cd5ac8c0948c365f569ac802afb87d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The listed DPIA duty derives from GDPR art. 35(1) and (4) (archived gdpr-2016-679). Art. 35(10) disapplies paras 1-7 where processing under art. 6(1)(c) or (e) is regulated by Union or Member State law and a general DPIA was already carried out when that legal basis was adopted, and art. 35(1) lets one assessment cover a set of similar high-risk operations. Neither is mentioned, and the binding basis (GDPR art. 35(4)) is not cited as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add GDPR art. 35(1) and (4) as the binding basis and record art. 35(10) as an exception and the single-assessment rule of art. 35(1) as a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bbc310631ed9488a643713d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89fd233f131afe18971aa5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "GDPR (gdpr-2016-679) art. 35 read in the archive; whether the Data Protection Authority replaced or updated the 2019 list after 1 April 2019 is not archived and remains unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "de505507be21385159ad9303120687716cd5ac8c0948c365f569ac802afb87d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company as controller only if it uses biometrics to identify people in public or publicly accessible spaces; a closed site restricted to workers is a different case under GDPR art. 35(1) and (3).",
+        "blind": true
+      },
+      "notes": "List item 1 with footnote 1 (GDPR art. 4(14)) and point 8 match."
+    },
+    {
+      "propositionId": "lk-f3627c82-e3b5-4131-a008-7463bb6a3346",
+      "inputSha256": "d6fa34c7af9fa7bf3e6ac293ac00f25ff15bbcc76b6cd9404da12326f7b5a7be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Conditions 2 and 3 come from the report to the King, not the operative decree. They are attributed and a limitation says they are explanatory, but holding them in /conditions presents an extra requirement (advertised products must be meant for legal persons) and a scope reading (SMS) as rule conditions. The burden of proof also has a binding basis in art. XII.13 §4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Move the report-to-the-King readings from /conditions to /limitations as explanatory readings, and cite art. XII.13 §4 for the burden of proof.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2838eedf27730e3cd0555d29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b152d3bf230e14506917cb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6575720004f968e71ded33ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f22688c3f959cf6210d9d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6a8293c03a3e6aae6091354",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9f15dadf9f549047380c467b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0332489df9b9a94ba03a563a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Act of 15 December 2013 inserting Book XII (W 2013-12-15/51): transitional provisions on the continued effect of the decree, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d6fa34c7af9fa7bf3e6ac293ac00f25ff15bbcc76b6cd9404da12326f7b5a7be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company e-mailing its own customers or legal persons' generic addresses can rely on art. 1 if its conditions are met.",
+        "blind": true
+      },
+      "notes": "Art. 1, 1° (cumulative a-c) and 2° read correctly as alternative branches of one exemption with one consequence; justified non-split. Continued effect under XII.13 remains unknown, as stated."
+    },
+    {
+      "propositionId": "lk-fb432fc6-c99b-4f85-aaeb-7d0461593354",
+      "inputSha256": "8ed2c6a3303ed4d57e1d2f537fb1b1d3d3838d74d7279ffadc1e50078aff5344",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The non-promotional acknowledgement and the ban on passing details to third parties come only from the report to the King; they are attributed but held in /conditions. Condition 1 also cites the report (e7) where the operative 'zonder kosten en zonder een reden op te geven' (e1) suffices.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Move the report readings to /limitations and cite only e1 for condition 1.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22688c3f959cf6210d9d170",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b152d3bf230e14506917cb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2838eedf27730e3cd0555d29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159c1be156b3b7551430bdcf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9e6aa6f375ec6e2e0401accf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9f15dadf9f549047380c467b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0332489df9b9a94ba03a563a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Act of 15 December 2013 inserting Book XII (W 2013-12-15/51): transitional provisions on the continued effect of the decree, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8ed2c6a3303ed4d57e1d2f537fb1b1d3d3838d74d7279ffadc1e50078aff5344",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that sends advertising e-mail and receives an objection must handle it under art. 2.",
+        "blind": true
+      },
+      "notes": "One actor, one trigger (objection received), three duties of art. 2 with 'reasonable time'; matches the text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}

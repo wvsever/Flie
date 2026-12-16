@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c961c5990e047907d6c0160a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-c961-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "151239dbde0407530c2dabef522cfae1e62b193b",
+  "startedAt": "2026-12-16T00:22:35Z",
+  "completedAt": "2026-12-16T00:31:58Z",
+  "assigned": [
+    "lk-0b282307-282f-4da5-b428-b11ae03f133b",
+    "lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4",
+    "lk-b8c59b20-7de7-41e8-b508-db17001361f0"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-0b282307-282f-4da5-b428-b11ae03f133b",
+      "inputSha256": "1301aa671fc12230fb9dba5dac1fb21e5b277c2c54af3e0008140ebc538e966f",
+      "outputSha256": "ec0a85846df9fd9846a517e200bfc5bc808798d4599fc3c434213dd4933dbf72",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record bundles all six art. 5(1) principles (lawfulness/fairness/transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality) and the art. 5(2) accountability duty. Each is a separately enforceable requirement with its own exceptions (the art. 89(1) carve-outs attach only to (b) and (e)) and no justification for a non-split is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e11", "e12"],
+          "proposedCorrection": "Split into one record per principle (at least purpose limitation with its art. 89(1) carve-out, storage limitation with its carve-out, minimisation, accuracy, integrity/confidentiality, lawfulness/fairness/transparency) plus accountability (art. 5(2)), or keep this record as an explicitly labelled overview that links them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 5 (p-228b43cb954c8193860f462e): six principles in art. 5(1)(a)-(f) and the accountability duty in art. 5(2), with art. 89(1) derogations only in (b) and (e). Split into seven successors: lk-c6d4630d-a066-4a3b-885a-4788c7a16f6a, lk-4eadd8e8-687a-44ec-9eea-b972cf108736, lk-3310b06b-7109-4b03-925e-7d3e5a7a20df, lk-8bae30ba-b60b-4f3e-b2a9-303e080e4e52, lk-77007c8a-a447-4f7b-ad95-add64891b38d, lk-55311b3e-1843-4601-8e50-ead647ff2537, lk-873d5a12-1e3d-4425-ac3e-c8887366f817.",
+          "resolutionEvidence": ["p-228b43cb954c8193860f462e"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The accuracy principle omits the second limb of art. 5(1)(d): every reasonable step must be taken to erase or rectify inaccurate data without delay.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the erase-or-rectify-without-delay limb with a quote from art. 5(1)(d).",
+          "resolutionNote": "Second limb of art. 5(1)(d) quoted and stated in accuracy successor lk-8bae30ba-b60b-4f3e-b2a9-303e080e4e52.",
+          "resolutionEvidence": ["p-228b43cb954c8193860f462e"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] Recital 39 statements are placed in conditions; recitals are interpretive aids and not prerequisites of the art. 5 duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Move the recital 39 text to limitations as interpretive context.",
+          "resolutionNote": "Recital 39 statements moved to limitations (interpretive aid) in the minimisation and storage-limitation successors; no successor uses a recital as a condition.",
+          "resolutionEvidence": ["p-feaed264473c5c6439e71334"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record bundles six independently amendable principles of art. 5(1) (lawfulness/fairness/transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality) and the separate accountability duty of art. 5(2) into one obligation. Each principle has its own content and its own exceptions (the archiving/research derogation applies only to (b) and (e)), so a retrieval or rule built on this record cannot address one principle without the others.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e11", "e12"],
+          "proposedCorrection": "Retain this record as SPLIT and create successor records per principle (at least: purpose limitation with the art. 89(1) compatibility presumption; data minimisation; accuracy incl. the duty to erase or rectify inaccurate data without delay; storage limitation with the art. 89(1) derogation; integrity and confidentiality; accountability under art. 5(2)), each citing its own clause of p-228b43cb954c8193860f462e.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same defect as review a f1; original marked SPLIT with seven successors (one per principle, accountability separate), each citing its own clause of p-228b43cb954c8193860f462e, with the art. 89(1) carve-outs only on purpose limitation and storage limitation.",
+          "resolutionEvidence": ["p-228b43cb954c8193860f462e"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The accuracy limb omits the second half of art. 5(1)(d): every reasonable step must be taken to erase or rectify inaccurate data without delay. Restrictions under art. 23 (Union or member-state law) are not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the erase-or-rectify duty to the accuracy successor and a limitation that art. 23 restrictions were not examined.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Erase-or-rectify limb added in lk-8bae30ba-b60b-4f3e-b2a9-303e080e4e52; every successor now states the art. 23(1) restriction option (p-05894f4deb48ebdeb046a87b) and that no Belgian restriction was verified; the transparency successor cites privacy-act-2018 art. 11 § 1, which restricts the art. 5 transparency principle for data from Title 3 authorities.",
+          "resolutionEvidence": ["p-05894f4deb48ebdeb046a87b", "p-c77561df9e8dbb9df174fc9b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13511f16c1a960ef7b5fef77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-228b43cb954c8193860f462e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7cda433e75185e5ca8c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0b074f7a3a3e81739f7cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feaed264473c5c6439e71334",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b5d18ab59c4fdd4354edd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into seven successors (art. 5(1)(a)-(f) and art. 5(2)), each with art. 2 scope and exclusions, art. 23 restriction option, art. 99(2) application and recital 171; accuracy adds the erase-or-rectify limb; recital 39 moved to limitations; original keeps text, review set to null.",
+      "successorIds": [
+        "lk-c6d4630d-a066-4a3b-885a-4788c7a16f6a",
+        "lk-4eadd8e8-687a-44ec-9eea-b972cf108736",
+        "lk-3310b06b-7109-4b03-925e-7d3e5a7a20df",
+        "lk-8bae30ba-b60b-4f3e-b2a9-303e080e4e52",
+        "lk-77007c8a-a447-4f7b-ad95-add64891b38d",
+        "lk-55311b3e-1843-4601-8e50-ead647ff2537",
+        "lk-873d5a12-1e3d-4425-ac3e-c8887366f817"
+      ]
+    },
+    {
+      "propositionId": "lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4",
+      "inputSha256": "98b0b619b668a542c7495e9b5e506d45ee4095c0c4a69ae89ba9b16aef051f05",
+      "outputSha256": "f561d81c1dfb3372906babd1edadd2ae07bf9e851b2a5aad9fcdc525d7ec3e06",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The art. 35(10) exception is stated with the open caveat \"unless member states decide otherwise\", but Belgium has so decided: art. 23 of the archived Act of 30 July 2018 (privacy-act-2018, Title 1, Chapter IV, Section 1, general provision) provides that, in execution of art. 35.10 GDPR, a specific DPIA is carried out before the processing activity even if a general DPIA was already done when the legal basis was adopted. The limitation says that act was not read, although it is archived. For a Belgian controller the exception as written is misleading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Cite privacy-act-2018 art. 23 and state that for controllers subject to Belgian law a specific DPIA is still required before processing based on art. 6(1)(c) or (e), so the art. 35(10) exemption does not relieve them; remove or correct the limitation that the Belgian act was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: privacy-act-2018 art. 23 (p-1f50bbe367431b63d431b4c4) requires, in execution of art. 35.10, a specific DPIA before the processing even after a general one. The review's location is wrong: art. 23 sits in Title 1, Chapter IV, Section 2 'Publieke sector' (arts. 19-23; heading in p-39306ae0ba3ea3be3017ab07, art. 19 in p-63d30d204adad61af351dabe), not Section 1. A second exception now states the Belgian choice, its section and that its reach to private controllers is unverified, so the art. 35(10) exemption should not be relied on without checking art. 23; the 'not read' limitation is corrected.",
+          "resolutionEvidence": [
+            "p-1f50bbe367431b63d431b4c4",
+            "p-39306ae0ba3ea3be3017ab07",
+            "p-63d30d204adad61af351dabe",
+            "p-4e36b8bc3e1c39037e415844"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Art. 35(5) (authority list of processing for which no DPIA is required) and art. 35(8) (approved codes of conduct taken into account) are not mentioned; art. 35(11) review is conditional (\"indien nodig\"), while the action states it unconditionally.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Mention art. 35(5) and (8) and phrase the review as \"where necessary, at least when the risk changes\".",
+          "resolutionNote": "Art. 35(5) and (8) added as a condition with quotes; the art. 35(11) review is now 'where necessary, at least when the risk changes'.",
+          "resolutionEvidence": ["p-b152b696e2d6fae2ea671dd5", "p-4e36b8bc3e1c39037e415844"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The record states the art. 35(10) exception 'unless member states decide otherwise'. Belgium made that choice: art. 23 of the archived Act of 30 July 2018 (privacy-act-2018) requires a specific DPIA before the processing even where a general DPIA was carried out when the legal basis was adopted. Art. 23 sits in Title 1, chapter IV, section 2 'Publieke sector', so its reach to a private construction company is not verified; the record says the Belgian act was not read although it is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add to the exception: 'Belgium used the art. 35(10) option in art. 23 of the Act of 30 July 2018 (section on the public sector); whether it applies to a private controller was not verified, so do not rely on the art. 35(10) exception without checking it.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Adopted as proposed: exception added citing art. 23 in Section 2 'Publieke sector'; applicability to private controllers left unverified.",
+          "resolutionEvidence": ["p-1f50bbe367431b63d431b4c4", "p-39306ae0ba3ea3be3017ab07"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b152b696e2d6fae2ea671dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e36b8bc3e1c39037e415844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a714daf242e10b5f34ad99a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or corrigenda of Regulation (EU) 2016/679 after the OJ L 119 text (no consolidated version archived)",
+        "privacy-act-2018 beyond art. 23 and the Title 1, Chapter IV structure"
+      ],
+      "notes": "LR5 improvement 2026-12-16: Belgian art. 23 privacy-act-2018 choice under art. 35(10) added as exception (Section 2 'Publieke sector'; reach to private controllers unverified); art. 35(5) and (8) added; art. 35(11) review made conditional; stale formal review set to null."
+    },
+    {
+      "propositionId": "lk-b8c59b20-7de7-41e8-b508-db17001361f0",
+      "inputSha256": "b0fb80924a0ee45c90375a646601b9524d407ee4f838cc2236eac4ec9d2cf9bf",
+      "outputSha256": "d0491fe0a77e6427891c3f3f394baef8f6690c7e3a64ebb80102d538ab3ee2e3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title, action and timing state the Flemish government web page (INSTRUCTION, guidance) as the rule: \"retained up to five years after the project\", \"only the listed documents may be requested\". The binding text, foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST, par. 1 (as inserted by the decree of 27 October 2023, art. 6), provides that the personal data are kept for the necessary period with a maximum of ten years after the end of the subcontractor's engagement and makes the contractor, intermediate contractor and direct subcontractor controllers. The five-year figure is found in no archived binding text, and the limitation itself says so, yet the title asserts it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Restate the record from the binding art. 12/4, par. 1 text (retention for the necessary period, at most ten years after the end of the subcontractor's engagement; each party a controller), and present the page's five years after the project / after the cooperation only as government guidance in limitations, not in the title or timing.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: the binding text keeps the data for the necessary period with a maximum of ten years after the end of the subcontractor's engagement and makes each party a controller; the five-year figure appears only on the guidance page. Successors lk-b5622c8e-a76e-43c7-a665-a626beaa206e (data supply as element of the due-diligence exemption, kind exception), lk-afc59f47-baa9-414d-83c0-57a42fb7d3ed (retention, necessary period, max ten years after end of engagement) and lk-26eaf349-5ed5-4df7-9913-a49021a30ab2 (controller designation) rest on art. 12/4_VLAAMS_GEWEST, par. 1 (p-ac4635f9c9cf11d58d29efa7; later version p-8c702c801b37e52b62548619 and p-17de30dafa592b7fe1c5fd10). The five-year statements are guidance-only limitations.",
+          "resolutionEvidence": [
+            "p-ac4635f9c9cf11d58d29efa7",
+            "p-8c702c801b37e52b62548619",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The limitation says passing documents one level up the chain is not addressed in the archived texts read. Art. 12/4_VLAAMS_GEWEST, par. 1, third paragraph (in force version, DVR 2023-10-27/17 art. 6) does address it: to meet the due-diligence condition the contractor and intermediate contractor have their direct subcontractor bring (aanbrengen) identification and contact data and the personal, residence and employment data of its foreign workers and foreign self-employed persons; the Flemish Government sets the concrete data. The record should rest on this provision rather than on the page alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST, par. 1, third and fourth paragraphs as the legal basis for the direct subcontractor supplying data to the next level, and correct the limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 12/4, par. 1, third paragraph has the contractor and intermediate contractor 'laten ... aanbrengen' the listed data by the direct subcontractor; the Flemish Government sets the concrete data (art. 79/1 of the 2018 decree, p-77d8f49baec78312743d6538). Stated in successor lk-b5622c8e-a76e-43c7-a665-a626beaa206e; the original's limitation is corrected by its LR5 line.",
+          "resolutionEvidence": ["p-ac4635f9c9cf11d58d29efa7", "p-77d8f49baec78312743d6538"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus a f3] The record is typed as an obligation, but the core statement is a permission (\"may pass copies\") and the due-diligence data collection is a condition for escaping chain liability, not a free-standing duty: the same page says complying with the duty of care is not mandatory but strongly recommended (p-8048b88b1fe9b1be568ec636). The informing-the-data-subject element is a recommendation. Mixing permission, recommendation and duty in one obligation misstates modality.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Type the transfer as a permission/condition of the art. 12/4 defence; keep purpose limitation and security as obligations only to the extent a binding text (GDPR art. 5, art. 12/4) states them; mark the contractual-information advice as guidance.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Successor lk-b5622c8e-a76e-43c7-a665-a626beaa206e is typed as an exception (element of the exemption from the penalty of par. 1, first paragraph), states that it is not a free-standing duty, and keeps the page's 'may pass copies' and 'niet verplicht, maar sterk aangeraden' statements as guidance; retention stays an obligation and the controller rule a definition, each from the binding text.",
+          "resolutionEvidence": ["p-ac4635f9c9cf11d58d29efa7", "p-8048b88b1fe9b1be568ec636"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f4] One record combines a transfer permission, a purpose-limitation rule, a data-minimisation rule, a security rule, a recommendation and a retention period, with different sources and legal force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) supply of due-diligence data up one level (art. 12/4, par. 1) and (b) retention (art. 12/4, par. 1, last paragraph, maximum ten years), with the page's purpose, security and five-year statements as guidance limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors, one rule each. Successors lk-b5622c8e-a76e-43c7-a665-a626beaa206e (data supply as element of the due-diligence exemption, kind exception), lk-afc59f47-baa9-414d-83c0-57a42fb7d3ed (retention, necessary period, max ten years after end of engagement) and lk-26eaf349-5ed5-4df7-9913-a49021a30ab2 (controller designation) rest on art. 12/4_VLAAMS_GEWEST, par. 1 (p-ac4635f9c9cf11d58d29efa7; later version p-8c702c801b37e52b62548619 and p-17de30dafa592b7fe1c5fd10).",
+          "resolutionEvidence": [
+            "p-ac4635f9c9cf11d58d29efa7",
+            "p-8c702c801b37e52b62548619",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f5] The page and art. 12/4 concern data of foreign workers and foreign self-employed persons of the direct subcontractor, for activities in the Flemish Region; the actor and action omit the foreign-worker limit. The principal (opdrachtgever) appears in the page, but in the archived law only in the future-law version of art. 12/4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor/action to data of foreign workers and foreign self-employed persons, and mark the principal as covered only from the commencement of the future version.",
+          "resolutionNote": "Successors limit the data to the direct (sub)contractor's identification and contact data and its foreign workers' and foreign self-employed persons' data, state the Flemish Region scope, and mark the principal as covered only in the version Justel marks as future law (decree of 27 June 2025, not archived).",
+          "resolutionEvidence": [
+            "p-ac4635f9c9cf11d58d29efa7",
+            "p-8c702c801b37e52b62548619",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title, kind 'obligation', action and timing state as rules the content of a Flemish government web page (authority INSTRUCTION, guidance, not law): 'retained up to five years after the project', 'used only for this purpose', 'kept securely'. The binding text that governs is art. 12/4_VLAAMS_GEWEST, par. 1 of the Act of 30 April 1999 (foreign-workers-act-1999, inserted by the Flemish decree of 27 October 2023, art. 6, in force 1 January 2025 per Justel, amended by the decree of 27 June 2025 from 1 January 2026): the personal data are kept for the period necessary for the due-diligence purposes with a maximum of ten years after the end of the (sub)contractor's engagement, and each party acts as a controller. The limitations acknowledge the difference but call it 'unsettled', whereas under D-047877e9 the instrument in force sets the default and guidance cannot.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Rebase the record on art. 12/4_VLAAMS_GEWEST, par. 1 (foreign-workers-act-1999): kind obligation; actor the principal, contractor, intermediate contractor and direct (sub)contractor as controllers; retention for the necessary period, at most ten years after the end of the engagement of the (sub)contractor. Keep the page's five-year figure only as guidance in limitations, explicitly not law. Move the 'recommended' contractual arrangements and the security reminders to guidance-only context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as review a f1; under the conflict rule the instrument sets the default and the page is guidance only. Successors lk-b5622c8e-a76e-43c7-a665-a626beaa206e (data supply as element of the due-diligence exemption, kind exception), lk-afc59f47-baa9-414d-83c0-57a42fb7d3ed (retention, necessary period, max ten years after end of engagement) and lk-26eaf349-5ed5-4df7-9913-a49021a30ab2 (controller designation) rest on art. 12/4_VLAAMS_GEWEST, par. 1 (p-ac4635f9c9cf11d58d29efa7; later version p-8c702c801b37e52b62548619 and p-17de30dafa592b7fe1c5fd10).",
+          "resolutionEvidence": [
+            "p-ac4635f9c9cf11d58d29efa7",
+            "p-8c702c801b37e52b62548619",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The record combines a permission to pass documents up one level, purpose limitation, data minimisation, secure storage, a retention period and a non-binding recommendation, with different authority levels and modalities (may / must / recommended).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split: (1) binding retention and controller rule from art. 12/4, par. 1; (2) the statutory basis for the direct (sub)contractor to provide the listed data on request ('laten ... aanbrengen door de rechtstreekse onderaannemer', art. 12/4, par. 1, third paragraph), which also answers the limitation that passing data up the chain is not addressed in the archived texts; (3) guidance-only notes.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: retention, controller designation and data supply each in its own successor; guidance notes kept as limitations. Successors lk-b5622c8e-a76e-43c7-a665-a626beaa206e (data supply as element of the due-diligence exemption, kind exception), lk-afc59f47-baa9-414d-83c0-57a42fb7d3ed (retention, necessary period, max ten years after end of engagement) and lk-26eaf349-5ed5-4df7-9913-a49021a30ab2 (controller designation) rest on art. 12/4_VLAAMS_GEWEST, par. 1 (p-ac4635f9c9cf11d58d29efa7; later version p-8c702c801b37e52b62548619 and p-17de30dafa592b7fe1c5fd10).",
+          "resolutionEvidence": [
+            "p-ac4635f9c9cf11d58d29efa7",
+            "p-8c702c801b37e52b62548619",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f3] Conditions are empty. In the version in force from 1 January 2026 (and amended from 19 July 2026), the due-diligence regime applies only where the direct (sub)contractor belongs to the risk sectors or activities set by the Flemish Government, and par. 1 does not apply to a natural-person principal acting for exclusively private purposes. The page itself says due diligence is not mandatory but recommended (p-8048b88b1fe9b1be568ec636).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the risk-sector condition, the private-client exclusion and that due diligence is a defence rather than a stand-alone duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Supply successor adds the risk-sector or risk-activity condition of the later version (p-8c702c801b37e52b62548619) with art. 79/3 of the 2018 decree (p-d2d85550f04da41c7c3c66ad), the private-client exclusion (p-17de30dafa592b7fe1c5fd10) and that due diligence is a defence, not a stand-alone duty.",
+          "resolutionEvidence": [
+            "p-8c702c801b37e52b62548619",
+            "p-d2d85550f04da41c7c3c66ad",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4b7b768a69b020611a49cec",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-603b19c18196140366423fde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cc85a142dc2cda742bf772e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78fbcd76e7e7ca52d4a9e20e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 replacing art. 12/4, par. 1, second paragraph, 2° (not archived; Justel consolidation read)",
+        "Act of 27 June 1969 art. 30bis (scope of the works named as risk sector)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into data-supply (exception), retention (obligation) and controller (definition) successors rebased on art. 12/4_VLAAMS_GEWEST, par. 1; page statements kept as guidance; commencement 1 January 2026 per the archived 2024 decrees; original keeps text, review set to null.",
+      "successorIds": [
+        "lk-b5622c8e-a76e-43c7-a665-a626beaa206e",
+        "lk-afc59f47-baa9-414d-83c0-57a42fb7d3ed",
+        "lk-26eaf349-5ed5-4df7-9913-a49021a30ab2"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-imp/run-lr5-opus-w7-c961-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}
