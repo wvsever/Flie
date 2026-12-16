@@ -2,6 +2,7 @@
 """Synthetic regression fixtures; no network or archive required."""
 import unittest
 import pathlib
+import json
 import tempfile
 from legalfactory import source_dependencies as d
 
@@ -80,6 +81,51 @@ class Discovery(unittest.TestCase):
                         lambda sid: {("article", "4"): ["p-example"]})
         self.assertEqual(out["target"]["candidatePassageIds"], ["p-example"])
         self.assertEqual(out["jurisdictionInteraction"]["type"], "REGIONAL_FEDERAL")
+
+    def test_exact_paragraph_candidate(self):
+        edge = d.scan_passage(ROW, "Overeenkomstig artikel 4 § 2 van de wet van 5 december 1968.")[0]
+        self.assertEqual(edge["targetProvision"], "artikel 4 § 2")
+        sources = {"a": {"file": "a"}, "b": {"file": "b"}}
+        aliases = {"act:1968-12-05": {"b"}}
+        catalog = {("article", "4"): ["p1", "p2"], ("article", "4", "§2"): ["p2"]}
+        target = d.resolve(edge, aliases, sources, lambda sid: catalog)["target"]
+        self.assertEqual(target["candidatePassageIds"], ["p2"])
+        del catalog[("article", "4", "§2")]
+        target = d.resolve(edge, aliases, sources, lambda sid: catalog)["target"]
+        self.assertEqual(target["provisionResolution"], "TARGET_PROVISION_NOT_INDEXED")
+        self.assertEqual(target["candidatePassageIds"], [])
+        target = d.resolve(edge, aliases, sources, lambda sid: None)["target"]
+        self.assertEqual(target["provisionResolution"], "TARGET_PROVISION_INDEX_UNVERIFIED")
+
+    def test_compact_index_snapshot_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            archive = root / "legal-sources"
+            archive.mkdir()
+            path = archive / "a.txt"
+            path.write_text("Art. 4.\n§ 2. Example.\n", encoding="utf-8")
+            source = {"id": "a", "file": "a.txt", "authority": "LEGISLATION",
+                      "status": "VERIFIED", "extraction": "EXTRACTED",
+                      "sha256": d.digest(path.read_bytes())}
+            blocks, _, _ = d.idx.load_source(root, source)
+            rows = d.idx.passages(source, blocks)
+            self.assertTrue(rows)
+            source["passages"] = len(rows)
+            index = root / "docs/legal-knowledge/generated/passages/a.jsonl"
+            index.parent.mkdir(parents=True)
+            index.write_text("\n".join(json.dumps({k: v for k, v in row.items()
+                                                  if k not in d.idx.PASSAGE_DROPPED})
+                                       for row in rows) + "\n", encoding="utf-8")
+            self.assertIsNotNone(d.provision_catalog(root, source))
+            source["passages"] += 1
+            self.assertIsNone(d.provision_catalog(root, source))
+            source["passages"] -= 1
+            path.write_text("Art. 4.\n§ 2. Changed.\n", encoding="utf-8")
+            self.assertIsNone(d.provision_catalog(root, source))
+            source["sha256"] = d.digest(path.read_bytes())
+            self.assertIsNone(d.provision_catalog(root, source))
+            source["extraction"] = "EXTRACTED_WITH_GAPS"
+            self.assertIsNone(d.provision_catalog(root, source))
 
 if __name__ == "__main__":
     unittest.main()
