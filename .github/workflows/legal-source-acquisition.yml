@@ -8,6 +8,12 @@ on:
       - docs/texts-to-download.md
       - .github/scripts/*acqui*.py
       - .github/workflows/legal-source-acquisition.yml
+  push:
+    branches: [main]
+    paths:
+      - docs/legal-acquisition-*.json
+      - .github/scripts/*acqui*.py
+      - .github/workflows/legal-source-acquisition.yml
   workflow_dispatch:
     inputs:
       dependency_report:
@@ -15,7 +21,7 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '17 6 * * 2'
+    - cron: '17 6 * * *'
 
 permissions:
   contents: read
@@ -47,7 +53,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/acquisition-previous"
-          previous=$(gh run list --workflow legal-source-acquisition.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event == "schedule" or .event == "workflow_dispatch")][0].databaseId // empty')
+          previous=$(gh run list --workflow legal-source-acquisition.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event == "schedule" or .event == "workflow_dispatch" or .event == "push")][0].databaseId // empty')
           if [[ "$previous" =~ ^[0-9]+$ ]]; then
             gh run download "$previous" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-previous" || echo "Previous metadata unavailable"
           fi
