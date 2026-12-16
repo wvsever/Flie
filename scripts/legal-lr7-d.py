@@ -8,7 +8,7 @@ import importlib.util
 import json
 import pathlib
 
-from legalfactory import protocol, quality, queue, rejection_inventory
+from legalfactory import finding_ledger, protocol, quality, queue, rejection_inventory
 
 spec = importlib.util.spec_from_file_location("lr7c", pathlib.Path(__file__).with_name("legal-lr7-c.py"))
 lr7c = importlib.util.module_from_spec(spec)
@@ -178,6 +178,12 @@ def markdown(report):
              f"- Stale assessments: {s['staleAssessments']}", "", "## Routing (not claims)", "",
              "| Route | Count |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in s["routes"].items()]
+    if "sameSnapshotDateFilterComparison" in s:
+        lines += ["", "## Same-snapshot temporal selection comparison (diagnostic only)", "",
+                  "| Cohort | Population | Legacy exact-date coverage | Current coverage | Existing gate ready |",
+                  "|---|---:|---:|---:|---:|"]
+        for k, v in sorted(s["sameSnapshotDateFilterComparison"].items()):
+            lines.append(f"| {k} | {v['population']} | {v['legacyExactDateCoverage']} | {v['currentProjectionCoverage']} | {v['existingGateReady']} |")
     lines += ["", "See reconciliation.json for every ID, original review, linked findings, restrictions, missing sources and published result history.",
               "No route authorizes editing before live claim/fence validation and full source verification. No completion attested.", ""]
     return "\n".join(lines)
@@ -201,12 +207,37 @@ def main():
     entries, errors = rejection_inventory._load_results(root)
     if errors:
         raise ValueError("invalid review results")
-    report = reconcile(json.loads(args.inventory.read_bytes()), json.loads(args.projection.read_bytes()),
-                       baseline(args.baseline_dir, args.baseline_commit),
-                       rejection_inventory._index_results(entries), read_record)
+    projection = json.loads(args.projection.read_bytes())
+    history = rejection_inventory._index_results(entries)
+    report = reconcile(json.loads(args.inventory.read_bytes()), projection,
+                       baseline(args.baseline_dir, args.baseline_commit), history, read_record)
+    ledger = finding_ledger.build(projection, report["records"], history, queue.read_sources(root),
+                                  (root / "docs/texts-to-download.md").read_text(encoding="utf-8"))
+    report["summary"]["materialFindingLedger"] = ledger["summary"]
+    report["materialFindingLedgerFile"] = "finding-ledger.json"
+    pinned = json.loads((root / "docs/legal-knowledge/review/lr7-c-cohort.json").read_bytes())
+    pinned_ids = {r["propositionId"] for r in pinned["records"]}
+    if len(pinned_ids) != 96:
+        raise ValueError("mandatory LR7-C cohort must contain 96 distinct IDs")
+    by_id = {r["propositionId"]:r for r in report["records"]}
+    if not pinned_ids <= by_id.keys():
+        raise ValueError("mandatory cohort not fully reconciled")
+    comparison = {}
+    for label, ids in [("P0_P1_PINNED", pinned_ids)] + [(p, {r["propositionId"] for r in report["records"]
+                                                if r["priority"] == p}) for p in ("P2","P3","UNKNOWN")]:
+        rr = [by_id[pid] for pid in sorted(ids)]
+        comparison[label] = {"population":len(rr),
+            "legacyExactDateCoverage":sum(any(a["asOf"] == projection["asOf"] and not
+                (set(a["staleReasons"]) - set(a.get("temporalValidity", {}).get("reasons", [])))
+                for a in r["assessmentHistory"]) for r in rr),
+            "currentProjectionCoverage":sum(bool(r["currentAssessments"]) for r in rr),
+            "existingGateReady":sum(r["readinessVerifiedByExistingGate"] for r in rr)}
+    report["summary"]["sameSnapshotDateFilterComparison"] = comparison
     output.mkdir(parents=True, exist_ok=True)
     (output / "reconciliation.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
-    (output / "reconciliation.md").write_text(markdown(report), encoding="utf-8")
+    (output / "reconciliation.md").write_text(markdown(report) + "\n" + finding_ledger.markdown(ledger), encoding="utf-8")
+    (output / "finding-ledger.json").write_text(rejection_inventory.stable(ledger), encoding="utf-8")
+    (output / "finding-ledger.md").write_text(finding_ledger.markdown(ledger), encoding="utf-8")
 
 
 if __name__ == "__main__":

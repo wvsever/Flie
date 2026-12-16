@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8117b3de895a84d476cf2c69",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-cab81-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:27Z",
+  "completedAt": "2026-12-15T23:29:00Z",
+  "assigned": ["lk-248e436c-62af-413f-951b-9d93ac05ef40"],
+  "items": [
+    {
+      "propositionId": "lk-248e436c-62af-413f-951b-9d93ac05ef40",
+      "inputSha256": "44d66fee887dda88fa4eb77180266bc2eec405c90eb2ea296f21e5e03770621a",
+      "outputSha256": "c193f0a876c64b6e6bc3cdacf11e84c516827344ea02e1d09f41d76a6bc46a0e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 4.5.1.1 § 2 (version from 26 November 2022, archived in flemish-vlarem-ii-1995) provides that, unless other provisions are made for certain categories of installations, sections 4.5.2 to 4.5.5 apply 'uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken'. The record says art. 4.5.1.1 (including any rule for construction works) was not read and leaves it unknown, although it is archived and goes to the core of the rule for the installation most relevant to construction companies (art. 6.13.1.1, 1°: mobile transformers set up on a building site for actual construction, demolition or road works). Whether art. 6.13.1.4 is an 'other provision' overriding the construction-works carve-out, or whether the section 4.5.5 limits do not apply during the works themselves, is a genuine interpretive conflict that the record must state.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote art. 4.5.1.1 § 2 and add it as an exception or open conflict: section 4.5.5 does not apply during actual construction, demolition or road works unless art. 6.13.1.4 counts as an 'other provision' for this category; state both readings and leave the company to decide (D-047877e9). Remove the statement that art. 4.5.1.1 was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4.5.1.1 § 2 (version from 26 November 2022, p-6d9444f521eefa692a5278f7): quoted as e9 and added as an exception stating both readings for the art. 6.13.1.1 installations (A: art. 6.13.1.4 is an 'other provision' and section 4.5.5 applies during the works; B: the exclusion carries over and section 4.5.5 does not apply during the actual works), left to the company's administrator under D-047877e9; cross-referenced lk-fae62dbf. The statement that art. 4.5.1.1 was not read was removed; annex 4.5.4 is noted as archived (lk-30dbf77f).",
+          "resolutionEvidence": ["e9", "e1", "e2", "p-6d9444f521eefa692a5278f7"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Art. 4.5.5.1 § 6 (incidental, fluctuating, intermittent or impulsive noise is assessed against annex 4.5.5 guide values applied to the annex 4.5.4 value, minus 5 dB(A) for new installations) and § 7 (decision schemes) are not mentioned, although the record summarises §§ 1 to 4 as the section's content; emergency-generator engines run intermittently. Annex 4.5.4 is archived (flemish-vlarem-ii-annex-4-5-4-2014-10-04) though the record calls the guide values unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Mention art. 4.5.5.1 § 6 and note that annex 4.5.4 is archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 4.5.5.1 § 6 (p-fbcb8e61ce7c94326655e4fd) quoted as e10 and added as a condition with the § 7 reference to decision schemes 4.5.6.4 and 4.5.6.5; the limitation now says annex 4.5.4 is archived (flemish-vlarem-ii-annex-4-5-4-2014-10-04, summarised in lk-30dbf77f) and not restated.",
+          "resolutionEvidence": ["e10", "p-fbcb8e61ce7c94326655e4fd"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 4.5.1.1 § 2 (version from 26 November 2022, archived in flemish-vlarem-ii-1995, passage p-6d9444f521eefa692a5278f7, same wording in the 13 December 2026 Codex copy) provides that, unless other provisions exist for certain categories, sections 4.5.2 to 4.5.5 apply 'uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken'. Art. 4.5.5.1 §§ 3 and 4 themselves refer to art. 4.5.1.1. The record lists art. 4.5.1.1 'including any rule for construction works' as unread although it is archived, and so omits a possible exclusion that decides the main construction case: art. 6.13.1.1, 1° covers mobile transformers of 100 kVA or more set up on a building site for actual construction, demolition or road works. Whether the exclusion carries over through the Part 6 cross-reference (6.13.1.4 imports 'de bepalingen van afdeling 4.5.5') or is displaced by the specific listing of site transformers is not settled by the text; both readings must be shown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Cite art. 4.5.1.1 § 2 and add it as a possible exclusion: the section 4.5.5 noise conditions do not apply during actual construction, demolition or road works, unless other provisions apply; state that whether this exclusion covers site transformers listed in art. 6.13.1.1, 1° is unresolved (open question with both readings) and remove art. 4.5.1.1 from the unread list. Annex 4.5.4 (guide values) is also archived (flemish-vlarem-ii-annex-4-5-4-2014-10-04) and could be read rather than left unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4.5.1.1 § 2 (version from 26 November 2022, p-6d9444f521eefa692a5278f7): quoted as e9 and added as an exception stating both readings for the art. 6.13.1.1 installations (A: art. 6.13.1.4 is an 'other provision' and section 4.5.5 applies during the works; B: the exclusion carries over and section 4.5.5 does not apply during the actual works), left to the company's administrator under D-047877e9; cross-referenced lk-fae62dbf. The statement that art. 4.5.1.1 was not read was removed; annex 4.5.4 is noted as archived (lk-30dbf77f).",
+          "resolutionEvidence": ["e9", "e1", "e2", "p-6d9444f521eefa692a5278f7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fbe9584ff3924bf4dd5e585c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a152f70eb71fc613b22634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dbeac4de19d4fc5100f938e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61267683ac68e45bf6c59b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d3751ae1c4e7764225ac315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbcb8e61ce7c94326655e4fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-541a8de9aa48dc2363a2edc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07565033fc984c268c7f7072",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3528d15b-a00e-4345-9908-3b3cf410626b": "d3df0f8f8c71a7218765e2d589d6a57c87e7594a92576e382bcd034376591498"
+      },
+      "unreadSources": [
+        "VLAREM II annexes 4.5.1, 4.5.5, 4.5.6 and 2.2.2 (not read for this record)",
+        "Belgian Official Gazette texts of the VLAREM II amending decrees"
+      ],
+      "notes": "LR5 improvement 2026-12-15: added art. 4.5.1.1 § 2 construction-works exclusion as an open exception with both readings, and art. 4.5.5.1 §§ 6 and 7; annex 4.5.4 noted as archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w6/stage-fix/run-lr5-opus-w6-cab81-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

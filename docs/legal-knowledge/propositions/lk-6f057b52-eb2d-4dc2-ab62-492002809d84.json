@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6f057b52-eb2d-4dc2-ab62-492002809d84",
   "kind": "obligation",
   "title": "Fixed-term contracts and renewal (Civil Code arts. 5.75, 5.76 and 5.78): a contract with an extinctive term is for a fixed duration of at most the legal maximum or 99 years and cannot be terminated early except where law, contract or usage allow (irregular or abusive termination has no effect); it is renewed tacitly if a party keeps performing without objection when the term expires, creating an identical new contract that, unless law or the parties provide otherwise, is of indefinite duration and can then be terminated at any time with reasonable notice",
@@ -124,6 +124,7 @@
     "9 December 2026 follow-up: under art. 64 of the Act of 28 April 2022 (in force 1 January 2023), Book 5 governs legal acts and facts after that date, but unless the parties agreed otherwise the old Civil Code still governs the future effects of earlier acts and facts, and later acts and facts concerning an obligation that arose from them (lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d). Book 5 is supplementary law unless its text or scope shows a mandatory or public-order character (art. 5.3, p-865b9439c1c2416206e9c3d6), so contract terms may displace many of these rules.",
     "Art. 5.75 (p-ae55e817f5d4c23bdffa92e6, indefinite-term contracts) is outside this batch and cited only for the termination rule. Consumer and other specific rules on tacit renewal (for example in the Code of Economic Law, see lk-a9ce7f43) were not re-read.",
     "For Flie: a recurring maintenance contract could show its end date and warn the office before expiry that continued visits may renew it for an indefinite term; Flie must not decide whether a renewal or termination is valid.",
+    "LR5 improvement 2026-12-16: split into lk-a9bb2629-b819-4119-ae56-b4910fdd757f (art. 5.76, with art. 5.70 and examples of exceptions imposed by law: old Civil Code art. 1794 and, from 1 September 2027, Civil Code art. 7.4.32) and lk-5d5b3dfa-532d-462c-91ab-faebc3727a41 (art. 5.78 renewal, art. 5.75 consequence, art. 5.77 extension distinguished). The tacit renewal filed here under 'exceptions' is not an exception to the ban on early termination. The cited Book 5 articles are not amended by the archived Act of 22 July 2026 (it amends only arts. 5.11, 5.74, 5.80, 5.89 and 5.160). Use the successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -134,14 +135,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "348cdb948c84b4e624c286db9d56c6343946b5da6c6acb48eaa692104537f56a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.75, 5.76 and 5.78 were read in full with art. 5.3 and art. 64 of the Act of 28 April 2022; every claim has a quote that says it. The change list of the archived Book 5 page and arts. 5 to 9 and 50 of the Act of 22 July 2026 were read: these articles are not amended. It applies to a company with fixed-term maintenance or service contracts."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 5.76 (fixed-term contract and ban on early termination) with art. 5.78 (renewal and tacit renewal into an indefinite contract, with the art. 5.75 consequence); two blind Opus initial reviews (run-lr5-opus-w8-8490-a and -b, 16 December 2026) found separate rules with different triggers and consequences. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-a9bb2629-b819-4119-ae56-b4910fdd757f",
+      "lk-5d5b3dfa-532d-462c-91ab-faebc3727a41"
+    ]
   }
 }

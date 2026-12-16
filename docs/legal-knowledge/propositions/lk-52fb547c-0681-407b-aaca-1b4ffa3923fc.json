@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-52fb547c-0681-407b-aaca-1b4ffa3923fc",
   "kind": "exception",
   "title": "No authorisation needed to read the National Register number from an eID or certificate, or to use it solely to identify and authenticate a person in an IT application of a Belgian-law institution, but no other use and only via an encrypted conversion file to the provider's own identifier (National Register Act art. 8, §§ 2, 3 and 5)",
@@ -127,6 +127,7 @@
     "Archived Justel consolidated text of the Act of 8 August 1983 organising a National Register of natural persons (national-register-act-1983, LEGISLATION, registry VERIFIED; Justel header: published 21 April 1984, in force 1 May 1984, text updated to 3 April 2026). Later amendments and implementing royal decrees (321 listed) were not checked. The extraction replaces some characters with placeholders.",
     "9 December 2026 follow-up: art. 8, § 3, second paragraph was added to the claims: an application offered by a foreign undertaking needs its own authorisation. 'Private or public institution under Belgian law' is not defined in the Act as archived (arts. 2 to 8 were searched). A Belgian construction company running Flie for itself is a private institution under Belgian law on the ordinary meaning of the words, but no saved text confirms that reading, and it is not established whether sign-in through a third-party identity provider established abroad (OIDC) is an application 'offered by' the company or by a foreign undertaking. The quote 'crypteerd conversiebestand' is cut after a placeholder character in the extraction (the word for 'encrypted').",
     "For Flie: sign-in is provider-neutral OIDC and Flie does not implement authentication cryptography; if an identity provider returned the number, Flie should not store or reuse it beyond what this exception allows. Flie's design keeps official identifiers restricted; this proposition does not establish whether a construction company may hold or use a worker's National Register number in Flie, for example for Checkinatwork or Dimona, where another law may provide for that use.",
+    "LR5 improvement 2026-12-16: split. A blind Opus initial review (run-lr5-opus-w8-dc41-a, package lp-dc417d32e8ba20dda8fbe83b) found this record joined three exemptions of art. 8 with different actors and attributed § 2, which names no addressee, to a Belgian-law institution offering an IT application only; the second review (run-lr5-opus-w8-dc41-b) asked for § 5 to be separated, and both noted that § 1, third paragraph and § 8 frame these exemptions. Successors: lk-1060b859-e128-446f-9526-3a085a2f2cc3, lk-1bf39e4b-f1c7-4670-93cc-821011185316, lk-e523f5ba-d876-4a45-8664-0a33e3c20bae. This record keeps its text and history and is no longer the current statement.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -149,14 +150,14 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "a8101b583f1829964954caf17e182f8fcf6db3723da26505acaa497f08aa5fdf",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 8 of the National Register Act allows the number for identification and authentication in an application without prior authorisation and forbids other uses unless authorised; the quote now includes that exception. Use by a foreign sign-in provider stays open as noted."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 8, § 2 (taking note of the number, any reader), § 3 (identification and authentication in an IT application) and § 5 (recognised eID services); a blind Opus initial review (run-lr5-opus-w8-dc41-a, 16 December 2026) found separate exemptions with different actors and a narrowed § 2 actor. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-1060b859-e128-446f-9526-3a085a2f2cc3",
+      "lk-1bf39e4b-f1c7-4670-93cc-821011185316",
+      "lk-e523f5ba-d876-4a45-8664-0a33e3c20bae"
+    ]
   }
 }

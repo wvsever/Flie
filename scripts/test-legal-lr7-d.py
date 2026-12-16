@@ -97,5 +97,74 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(mod.reconcile(inv,proj,cohort,{},lambda ref:None)["summary"]["accountedFor"],1)
 
 
+class FindingLedgerTests(unittest.TestCase):
+    def make(self):
+        pid = "lk-test"
+        ref = "review/result.json"
+        finding = {"id":"f1","code":"MODALITY","path":"/action","explanation":"Synthetic incorrect duty",
+                   "severity":"MAJOR","resolution":"OPEN","missingSource":"source-a"}
+        h = {"reference":ref,"actor":{"role":"REVIEWER","sessionId":"reviewer-a"},
+             "phase":"INITIAL_REVIEW","completedAt":"2026-12-13T10:00:00Z",
+             "item":{"inputSha256":"a","disposition":"CORRECT","findings":[finding]}}
+        q = {"propositionId":pid,"propositionDigest":"a","priority":"P1","conflicts":[],
+             "assessments":[{"id":"qa1","asOf":"2026-12-13","resultReference":ref,"staleReasons":[]}]}
+        p = {"baseCommit":"commit","asOf":"2026-12-13","records":[q]}
+        r = {"propositionId":pid,"propositionDigest":"a","route":"ACQUIRE_OR_VERIFY_SOURCE"}
+        return p, [r], {pid:[h]}
+
+    def test_findings_preserved_across_date_and_digest_change(self):
+        p, rows, history = self.make()
+        first = mod.finding_ledger.build(p, rows, history)
+        p["asOf"] = "2026-12-15"
+        q = p["records"][0]
+        q["propositionDigest"] = "b"
+        q["assessments"][0]["staleReasons"] = ["PROPOSITION_DIGEST_CHANGED"]
+        after = mod.finding_ledger.build(p, rows, history)
+        self.assertEqual(first["observations"][0]["observationId"],after["observations"][0]["observationId"])
+        self.assertEqual(after["observations"][0]["state"],"REASSESS_REQUIRED")
+        self.assertFalse(after["observations"][0]["closureVerified"])
+        self.assertEqual(after["summary"]["validatedOpenObservationsBySeverity"],{"MAJOR":1})
+
+    def test_duplicate_reviewer_finding_remains_separate_observation(self):
+        import copy
+        p, rows, history = self.make()
+        second = copy.deepcopy(history["lk-test"][0])
+        second["reference"] = "review/second.json"
+        second["actor"]["sessionId"] = "reviewer-b"
+        history["lk-test"].append(second)
+        report = mod.finding_ledger.build(p, rows, history)
+        self.assertEqual(len(report["observations"]),2)
+        self.assertEqual(len(report["exactMatchCandidates"]),1)
+        self.assertEqual(len(report["exactMatchCandidates"][0]["observationIds"]),2)
+
+    def test_source_index_does_not_close_finding(self):
+        p, rows, history = self.make()
+        ledger = mod.finding_ledger.build(p, rows, history, {"source-a":{"sha256":"a"*64}}, "- [ ] Save \x60source-a\x60")
+        self.assertEqual(ledger["sourceCandidates"][0]["acquisitionState"],"INDEXED_NEEDS_INDEPENDENT_REVIEW")
+        self.assertEqual(ledger["sourceCandidates"][0]["materialFindingImpact"],1)
+        self.assertFalse(ledger["observations"][0]["closureVerified"])
+
+    def test_correction_candidate_requires_evidence_and_never_closes(self):
+        import copy
+        p, rows, history = self.make()
+        h = copy.deepcopy(history["lk-test"][0])
+        h.update(reference="review/improvement.json",phase="IMPROVEMENT",completedAt="2026-12-13T11:00:00Z",
+                 actor={"role":"IMPROVER","sessionId":"writer"})
+        h["item"]["outputSha256"] = "b"
+        h["item"]["findings"][0].update(resolution="RESOLVED",resolutionNote="Synthetic note",resolutionEvidence=["e1"])
+        history["lk-test"].append(h)
+        p["records"][0]["propositionDigest"] = "b"
+        result = mod.finding_ledger.build(p, rows, history)["observations"][0]
+        self.assertEqual(result["state"],"CORRECTED_UNVERIFIED_CANDIDATE")
+        self.assertFalse(result["closureVerified"])
+        del h["item"]["findings"][0]["resolutionEvidence"]
+        self.assertEqual(mod.finding_ledger.build(p, rows, history)["observations"][0]["correctionCandidates"],[])
+
+    def test_projection_excludes_future_observations(self):
+        p, rows, history = self.make()
+        p["asOf"] = "2026-12-12"
+        self.assertEqual(mod.finding_ledger.build(p, rows, history)["observations"],[])
+
+
 if __name__ == "__main__":
     unittest.main()

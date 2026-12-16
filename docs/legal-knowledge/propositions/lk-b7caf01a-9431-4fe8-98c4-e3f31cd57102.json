@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102",
   "kind": "obligation",
   "title": "Product liability, who is producer and when a product is defective (Civil Code arts. 6.44, 6.45, 6.47 and 6.48): an importer into the EU in the course of business is treated as producer; a supplier is treated as producer when the producer (or, for imported products, the importer) cannot be identified, unless it tells the injured party within a reasonable time who the producer or its own supplier is; a product is defective when it does not offer the safety one is entitled to expect; the injured party proves damage, defect and causation; the producer escapes liability only by proving a listed defence, for example compliance with mandatory public rules or, for a component producer, a defect due to the design of the final product or its producer's instructions",
@@ -137,7 +137,8 @@
     "Source: Act of 7 February 2024 inserting Book 6 into the Civil Code (Justel Dutch text; Gazette 1 July 2024, in force 1 January 2025 per the source register). Later amendments and force on 9 December 2026 were not verified.",
     "These articles transpose Directive 85/374/EEC. 9 December 2026 follow-up: Directive (EU) 2024/2853 was read. For products placed on the market or put into service after 9 December 2026 it adds the authorised representative, the fulfilment service provider and anyone who substantially modifies a product to those liable, gives a distributor one month instead of a reasonable time to identify its supplier, treats software as a product and adds presumptions of defect and causation; it binds the member states, and no Belgian transposition amending these articles was found as of 9 December 2026 (see lk-7a38237a-2898-4f42-a740-cb3138384436, lk-49c923a4-71cd-4d98-8e07-1b9cc926f59e, lk-86989a7f-7a73-4aee-8919-cb3384c07b4a and lk-a9bd6b8b-4852-44ac-89a9-b67f2a4fc373). Whether an installed building product remains a 'product' or becomes part of an immovable is not answered here.",
     "For Flie: if Flie records materials installed per work order, keeping the supplier and producer of each item lets the office answer such a request in time; Flie must not judge whether a product is defective.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus): Compound record joining the importer and supplier treated as producer (art. 6.44), the defect standard (art. 6.45), the burden of proof (art. 6.47) and the producer's defences (art. 6.48), and overstating the defences as the only way out; two blind Opus initial reviews (run-lr5-opus-w8-dd99-a and -b, package lp-dd99fb59434685f02b2b3c8b) found it compound. Split into lk-825ccc13-e4cc-4213-b8b3-0bef6dd20c2d, lk-88b6f381-cda3-4040-a58f-939095958a96, lk-d3f03e96-a855-41ec-8b3f-7e61fd6aca7f, lk-4cbc2de3-e97d-4f68-950b-00469e26e052, lk-6e893595-5fd0-4449-8d1d-e6bf716db696, one rule each. This record is kept unchanged as history and should no longer be relied on."
   ],
   "secondOpinions": [
     {
@@ -147,14 +148,16 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "317cea3bad1abea32dbf98184a95de75fed5696554b6e1f1f386015a2f3e2e7e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 6.44, 6.45, 6.47 and 6.48 of Civil Code Book 6 were read in full and every claim has a quote that says it. It applies to a construction company that supplies or imports products it installs; these articles stay the Belgian text while Directive (EU) 2024/2853 has no Belgian transposition in the saved texts, as the limitation says."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the importer and supplier treated as producer (art. 6.44), the defect standard (art. 6.45), the burden of proof (art. 6.47) and the producer's defences (art. 6.48), and overstating the defences as the only way out; two blind Opus initial reviews (run-lr5-opus-w8-dd99-a and -b, package lp-dd99fb59434685f02b2b3c8b) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-825ccc13-e4cc-4213-b8b3-0bef6dd20c2d",
+      "lk-88b6f381-cda3-4040-a58f-939095958a96",
+      "lk-d3f03e96-a855-41ec-8b3f-7e61fd6aca7f",
+      "lk-4cbc2de3-e97d-4f68-950b-00469e26e052",
+      "lk-6e893595-5fd0-4449-8d1d-e6bf716db696"
+    ]
   }
 }

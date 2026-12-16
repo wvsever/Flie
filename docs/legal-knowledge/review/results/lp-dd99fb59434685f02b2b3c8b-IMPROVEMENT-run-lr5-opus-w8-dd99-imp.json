@@ -1,0 +1,473 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dd99fb59434685f02b2b3c8b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-dd99-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e863dc9c8d5178523f311258f510af4785346ba",
+  "startedAt": "2026-12-16T01:18:33Z",
+  "completedAt": "2026-12-16T01:27:11Z",
+  "assigned": [
+    "lk-1034cfc3-efc6-4378-b8fb-66d242f7b641",
+    "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+    "lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102",
+    "lk-bf11d1e8-488c-4681-af12-16e987d768f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1034cfc3-efc6-4378-b8fb-66d242f7b641",
+      "inputSha256": "d8c54a1648f98bd848a733c526acbf824f6550ce3cef06df0ef6a7492d72b5cd",
+      "outputSha256": "11826c931776d1e4f14952151d4ee7a104798c112d3778aa54cc9c786b00b07a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-a f1] The record joins four independently amendable rules with different triggers: the supplementary character of Book 6 (art. 6.1), non-exclusive operation (art. 6.2), equal treatment of legal and natural persons (art. 6.4) and the temporal transition rule of art. 44 of the Act of 7 February 2024 with its entry into force (art. 45), which sits in the inserting Act, not in Book 6. The 'action' states only the transition rule while conditions and actor carry the other articles, so no single actor, trigger and consequence remains.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the temporal scope of Book 6: applies to facts giving rise to liability occurring after entry into force on 1 January 2025 (art. 44 first para., art. 45), not to future consequences of earlier facts (art. 44 second para.); (b) the general character of Book 6: supplementary unless mandatory or public order (art. 6.1), non-exclusive unless law or contract provides otherwise (art. 6.2), applicable to private and public legal persons and natural persons unless the law provides otherwise (art. 6.4). Keep the composite with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against archived arts. 6.1, 6.2, 6.4 and arts. 44-45 of the Act of 7 February 2024: separate rules. Split into lk-52cf6067-c3a7-4d1a-a839-714cd82ead08, lk-543cd91d-0d63-40b7-8ad2-b9b9dafc7ec5, lk-7d2f52b5-dedf-4ec1-b096-ef7106c690ec, lk-ef98a924-763f-4f46-8f82-de59745d893d (temporal scope arts. 44-45; art. 6.1; art. 6.2; art. 6.4), one rule each; each states the temporal scope with a DEPENDS_ON edge to the temporal successor.",
+          "resolutionEvidence": [
+            "p-c12be7c6df30225ad66203a0",
+            "p-85177db561baa04e1858b5e6",
+            "p-14b82c705a9619f2b4d14511",
+            "p-5c1b86978080b012ff456302",
+            "p-b2596cb3964db4383b81eb82"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-a f2] The publication date (1 July 2024) and in-force date (1 January 2025) are shown on the archived Justel page itself ('Publicatie: 1 juli 2024', 'Inwerkingtreding : 1 januari 2025'), not only in the source register; they can be cited from the archive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Cite the archived Justel header for the publication and in-force dates.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The archived Justel header (p-6b3cd3df0a6fc1feb985525f) reads 'Publicatie: 1 juli 2024' and 'Inwerkingtreding : 1 januari 2025'; the temporal successor lk-52cf6067-c3a7-4d1a-a839-714cd82ead08 and the other successors now quote it.",
+          "resolutionEvidence": ["p-6b3cd3df0a6fc1feb985525f"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-a f3] Kind 'definition' does not fit a temporal-scope and character rule; the successor records should use a fitting kind.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Use a scope/applicability kind for the split records.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Successors use kind 'reference' (scope/applicability) instead of 'definition'.",
+          "resolutionEvidence": ["p-5c1b86978080b012ff456302"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-b f1] The record bundles five independently amendable rules with different subjects: the supplementary character of Book 6 (art. 6.1), its non-exclusive operation (art. 6.2), its equal application to natural and legal persons (art. 6.4), the transitional rule (art. 44 of the Act of 7 February 2024) and the entry-into-force rule (art. 45). Each has its own trigger and consequence; the 'action' field states only the transitional rule while the title states all five.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 6.1 supplementary/mandatory character, (b) art. 6.2 non-exclusive operation, (c) art. 6.4 personal scope incl. 'unless the law provides otherwise', and (d) arts. 44-45 temporal application (facts after entry into force on 1 January 2025, not future consequences of earlier facts); retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into four successors along reviewer b's proposal (arts. 6.1, 6.2, 6.4, 44-45).",
+          "resolutionEvidence": [
+            "p-c12be7c6df30225ad66203a0",
+            "p-85177db561baa04e1858b5e6",
+            "p-14b82c705a9619f2b4d14511",
+            "p-5c1b86978080b012ff456302"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-b f2] Art. 6.4 applies 'Tenzij de wet anders bepaalt'; the actor text drops that qualifier.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 'unless the law provides otherwise' to the actor/scope statement.",
+          "resolutionNote": "Art. 6.4 successor lk-ef98a924-763f-4f46-8f82-de59745d893d states 'unless the law provides otherwise' as its exception.",
+          "resolutionEvidence": ["p-14b82c705a9619f2b4d14511"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c12be7c6df30225ad66203a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85177db561baa04e1858b5e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14b82c705a9619f2b4d14511",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2596cb3964db4383b81eb82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b41ef1d9c9dbb31a1cc4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4105e4a0af053bb7afbc4126",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-52cf6067-c3a7-4d1a-a839-714cd82ead08",
+        "lk-543cd91d-0d63-40b7-8ad2-b9b9dafc7ec5",
+        "lk-7d2f52b5-dedf-4ec1-b096-ef7106c690ec",
+        "lk-ef98a924-763f-4f46-8f82-de59745d893d"
+      ],
+      "unreadSources": [
+        "civil-code-book-6-extracontractual-liability-2024: later amendments to Book 6 after the archived Act text (Gazette 1 July 2024) not available in the archive"
+      ],
+      "notes": "Split into four atomic successors; original kept as history (lifecycle SPLIT, review set to null)."
+    },
+    {
+      "propositionId": "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+      "inputSha256": "9e2ce9e12fe1c8309b28ebd4eee7cd45d256e25baf34453147776f1bb28cacc4",
+      "outputSha256": "40af933090d3c5b5cfb18bcf3f4ad1d52e92f8e53129ac13996187ca83e9f47b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-a f1] The actor names 'companies and their workers' as liable for any fault, but for a worker causing damage to the employer or third parties in performing the employment contract art. 18 of the Employment Contracts Act 1978 (archived, employment-contracts-act-1978) limits liability to fraud, gross fault and habitually rather than accidentally occurring light fault, and is mandatory; art. 6.2 keeps other laws applicable. For a construction company the record therefore overstates workers' personal liability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change the actor to 'Everyone, including natural persons and companies' and add a limitation or exception: workers' liability for damage caused in performing their employment contract is limited by art. 18 of the Employment Contracts Act 1978 (fraud, gross fault, habitual light fault); link the existing proposition on art. 18 (e.g. lk-bd45fcae-a818-4a8a-9c71-895ba921368c) if it states that rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Archived art. 18 of the Employment Contracts Act 1978 (p-eb7fcbc704b29d2f528c793a) limits an employee's liability for damage caused in performing the contract to fraud, gross fault and habitual light fault, mandatorily; art. 6.2 keeps other laws applicable. Actor no longer names workers; art. 18 added as an exception with quotes (e11-e13) and the art. 6.2 quote; lk-bd45fcae-a818-4a8a-9c71-895ba921368c named in a limitation.",
+          "resolutionEvidence": ["p-eb7fcbc704b29d2f528c793a", "p-85177db561baa04e1858b5e6"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-a f2] Timing is empty; art. 44 of the Act limits these rules to facts after 1 January 2025, earlier facts staying under old arts. 1382 ff.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the temporal scope (facts after 1 January 2025) with a reference to the transition record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now states the Book 6 temporal scope (art. 44, in force 1 January 2025 per the Justel header) with a DEPENDS_ON edge to lk-52cf6067-c3a7-4d1a-a839-714cd82ead08.",
+          "resolutionEvidence": ["p-5c1b86978080b012ff456302", "p-6b3cd3df0a6fc1feb985525f"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-b f1] The actor is stated as 'Everyone, including companies and their workers' with the consequence that they are liable for damage caused by their fault. Art. 6.2 preserves other laws, and art. 18 of the Employment Contracts Act of 3 July 1978 (archived, employment-contracts-act-1978) limits an employee's liability for damage caused to the employer or third parties in performing the contract to fraud, gross fault and habitually (not accidentally) occurring light fault, mandatorily. Naming workers as subject to the plain fault rule overstates their liability in exactly the workforce context Flie serves.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'and their workers' from the actor, or add a limitation/exception: employees causing damage while performing their employment contract are liable only for fraud, gross fault and habitual light fault (Employment Contracts Act art. 18), and the employer's liability for employees is governed by art. 6.14 (not part of this record).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["p-eb7fcbc704b29d2f528c793a"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-b f2] Arts. 6.9-6.11 (minors under twelve, persons with a mental disorder) are further limits on fault liability in the same sub-section; not relevant to company operations but not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention in limitations that arts. 6.9-6.11 limit liability of minors and persons with a mental disorder and are not stated here.",
+          "resolutionNote": "Limitation added: arts. 6.9-6.11 limit the liability of minors and persons with a mental disorder and are not stated here.",
+          "resolutionEvidence": [
+            "p-d8905a30fe264c5530272ffc",
+            "p-cda709ae0b15660fd7cef1e0",
+            "p-443a13a2abde081c94aebeba"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b69d524c23a6890f49b0a568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80d4a0404880fcc02827137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e83ade47b98628b706335a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a11c78fba16677e765ec1000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14b82c705a9619f2b4d14511",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8905a30fe264c5530272ffc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "civil-code-book-6-extracontractual-liability-2024: later amendments to Book 6 after the archived Act text not available in the archive"
+      ],
+      "notes": "Actor corrected, art. 18 Employment Contracts Act exception and temporal scope added; review set to null."
+    },
+    {
+      "propositionId": "lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102",
+      "inputSha256": "317cea3bad1abea32dbf98184a95de75fed5696554b6e1f1f386015a2f3e2e7e",
+      "outputSha256": "bde6fbfdb0fde186c321100d4b1df9282082f8f0a10c04221cdeaf8a2722c6e1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-a f1] Four articles with different actors and triggers are combined: who is treated as producer and the supplier's identification duty (art. 6.44), the defect standard (art. 6.45), the injured party's burden of proof (art. 6.47) and the producer's defences (art. 6.48). The action (supplier identification) does not match most conditions and exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) importer and supplier treated as producer, with the supplier's identification within a reasonable time (art. 6.44); (b) defect, burden of proof and producer defences (arts. 6.45, 6.47, 6.48), or separate records for each; keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against archived arts. 6.44, 6.45, 6.47 and 6.48: different actors and triggers. Split into lk-825ccc13-e4cc-4213-b8b3-0bef6dd20c2d, lk-88b6f381-cda3-4040-a58f-939095958a96, lk-d3f03e96-a855-41ec-8b3f-7e61fd6aca7f, lk-4cbc2de3-e97d-4f68-950b-00469e26e052, lk-6e893595-5fd0-4449-8d1d-e6bf716db696 (importer art. 6.44 first para.; supplier art. 6.44 second para.; defect art. 6.45 incl. last para.; burden of proof art. 6.47; defences art. 6.48 listed in full). Each states the section scope (arts. 6.41, 6.42, 6.55), the temporal scope (Act art. 44) and the Directive 2024/2853 position as unknown.",
+          "resolutionEvidence": [
+            "p-4661684563d35abc0df9dfb4",
+            "p-00a77503e2ddd0399cc0eaf7",
+            "p-d39cc9d5e81be601ff9c9f6f",
+            "p-0228f5998925ef0cbc3c5197"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-a f2] The title says the producer escapes liability 'only' by proving an art. 6.48 defence. The same section also excludes or limits recovery: liability may be reduced or excluded where the injured party's own fault contributed (art. 6.50 § 2); damage to goods is recoverable only for goods ordinarily intended for and mainly used in private use, never for the defective product itself, and subject to a EUR 500 deductible (art. 6.51 § 2); and rights lapse after ten years from putting into circulation and claims are time-barred after three years (art. 6.52). For a construction company art. 6.51 § 2 means damage to its business property is not recoverable under this section. In addition art. 6.42 defines a product as any movable 'ook indien het een bestanddeel vormt van een ander roerend of onroerend goed', which answers the limitation's statement that the status of installed building products is not answered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Remove 'only'; add exceptions/limitations for arts. 6.50 § 2, 6.51 § 2 and 6.52 (citing the archived passages) and state from art. 6.42 that a movable incorporated into an immovable remains a product.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 6.50 § 2 (reduction for the injured party's fault), art. 6.51 § 2 (only private-use goods, not the defective product, EUR 500 deductible) and art. 6.52 (ten-year expiry, three-year limitation) are in the archived section; art. 6.42 covers movables forming part of an immovable. 'Only' removed; these limits are quoted as exceptions/timing in the importer, supplier and defences successors, and art. 6.42 is a quoted condition in every successor.",
+          "resolutionEvidence": [
+            "p-bf37b46b3bc6f262ce0cfb77",
+            "p-081a4372b3bb2dd5305f326c",
+            "p-5ed3ac0901401908de8200c2",
+            "p-8fe27332304e4529be7f7d94"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-b f1] The record combines four articles with different actors and triggers: who is treated as producer (importer; supplier unless it identifies producer/importer or its own supplier within a reasonable time, art. 6.44), the definition of a defective product (art. 6.45), the injured party's burden of proof (art. 6.47) and the producer's exoneration grounds (art. 6.48). The 'action' states only the supplier's identification route, while conditions and exceptions carry rules for other actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) art. 6.44 importer and supplier treated as producer, with the supplier's identification within a reasonable time; (b) arts. 6.45/6.47 defect and burden of proof (including 6.45 last paragraph: not defective solely because a better product was later put into circulation); (c) art. 6.48 exoneration grounds listed in full. Keep the 2024/2853 transposition note on each successor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1; the defect successor includes art. 6.45 last paragraph and the defences successor lists art. 6.48 (a)-(f) in full; the Directive 2024/2853 note is kept on each successor.",
+          "resolutionEvidence": ["p-00a77503e2ddd0399cc0eaf7", "p-0228f5998925ef0cbc3c5197"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4661684563d35abc0df9dfb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00a77503e2ddd0399cc0eaf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39cc9d5e81be601ff9c9f6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0228f5998925ef0cbc3c5197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a973f6abcbe609f9885a72ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ef38ee7b5d23f007d509644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-612b4d53b1c96413dfcbc23c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-825ccc13-e4cc-4213-b8b3-0bef6dd20c2d",
+        "lk-88b6f381-cda3-4040-a58f-939095958a96",
+        "lk-d3f03e96-a855-41ec-8b3f-7e61fd6aca7f",
+        "lk-4cbc2de3-e97d-4f68-950b-00469e26e052",
+        "lk-6e893595-5fd0-4449-8d1d-e6bf716db696"
+      ],
+      "unreadSources": [
+        "civil-code-book-6-extracontractual-liability-2024: later amendments not available in the archive",
+        "Belgian transposition of Directive (EU) 2024/2853: none archived",
+        "Act of 25 February 1991 on defective products for facts before 1 January 2025: not restated"
+      ],
+      "notes": "Split into five atomic successors; 'only' removed and the section limits of arts. 6.50 § 2, 6.51 § 2 and 6.52 added with quotes; original kept as history."
+    },
+    {
+      "propositionId": "lk-bf11d1e8-488c-4681-af12-16e987d768f6",
+      "inputSha256": "0126ed0fff5b9b5769053a34c575e4b9d3178578f4645c25173e9b8857b31ef0",
+      "outputSha256": "7cc88a84293967a8da3c1f51e07a1658ec659a062bb850526587b0d82dda42e0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-a f1] The record combines two rules with different actors and triggers: the creditor's right to claim the whole from any joint and several debtor and the discharge by payment (art. 5.161, creditor vs debtors) and the contribution and recourse between co-debtors (art. 5.164, debtors among themselves). The action states both actors' consequences, and the discharge effect is placed under timing and the § 4 internal rule under exceptions, which misrepresents their roles.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. 5.161: creditor may claim the whole from any joint and several debtor, including damages for attributable non-performance, proceedings against one do not bar others, payment by one discharges all to that extent; (b) art. 5.164: equal split unless law, contract or circumstances justify otherwise, the debt concerning only one co-debtor (§ 1 third para.), pro rata recourse with no recourse against a co-debtor with a personal defence (§ 2), insolvency sharing (§ 3) and § 4 on damages for attributable non-performance.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. 5.161 (creditor-debtors) and art. 5.164 (co-debtors among themselves) are separate rules. Split into lk-d51f45ca-7710-4697-b5ee-d30ccab86bf8 (art. 5.161 incl. proceedings against one not barring others and the effect of payment as part of the action, with the art. 5.162 defences as exception) and lk-f49f8dcf-54de-43c3-b437-0e9128b8b2b0 (art. 5.164 with § 1 third para., § 2 second para., § 3 and § 4). Both state art. 5.160 scope and the art. 64 transition with DEPENDS_ON edges to lk-a70d4b5b-9600-430f-92c3-7b480d7461e6 and lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d.",
+          "resolutionEvidence": [
+            "p-e637cccb427771925ddb9e5e",
+            "p-3da88ce7f74d7cb21154e196",
+            "p-779b93a962820fcc0c038f08",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-b f1] Art. 5.161 (creditor's right against each joint and several debtor, effect of payment) and art. 5.164 (contribution and recourse between co-debtors) have different actors, triggers and consequences and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into an art. 5.161 record (creditor-debtors) and an art. 5.164 record (co-debtors among themselves).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["p-e637cccb427771925ddb9e5e", "p-3da88ce7f74d7cb21154e196"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-b f2] The title and conditions state the equal split and pro-rata recourse without the qualifications in the same cited passage: a debt concerning only one co-debtor is borne wholly by it, the others being its sureties (§ 1 third paragraph); no recourse against a co-debtor with a personal defence against the creditor (§ 2 second paragraph); insolvency loss is spread over solvent co-debtors (§ 3). The limitations mention them but say they are not part of the claims, so the stated recourse rule is overbroad.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "In the art. 5.164 successor, add § 1 third paragraph and § 2 second paragraph as exceptions and § 3 as a condition, with quotes from p-3da88ce7f74d7cb21154e196.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "In lk-f49f8dcf-54de-43c3-b437-0e9128b8b2b0 § 1 third paragraph and § 2 second paragraph are quoted exceptions, § 3 a quoted condition and § 4 a quoted exception (p-3da88ce7f74d7cb21154e196).",
+          "resolutionEvidence": ["p-3da88ce7f74d7cb21154e196"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w8-dd99-b f3] The effect of payment (art. 5.161 § 2) is not a timing rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move it to the action or conditions of the art. 5.161 successor.",
+          "resolutionNote": "The effect of payment (art. 5.161 § 2) is now part of the action of lk-d51f45ca-7710-4697-b5ee-d30ccab86bf8; timing holds only the Book 5 temporal scope.",
+          "resolutionEvidence": ["p-e637cccb427771925ddb9e5e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e637cccb427771925ddb9e5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3da88ce7f74d7cb21154e196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b93a962820fcc0c038f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-315b4ff866332a36f5ca2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2746620fc6a20cdc147cf59d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90631656b5bec5475720ae09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-d51f45ca-7710-4697-b5ee-d30ccab86bf8",
+        "lk-f49f8dcf-54de-43c3-b437-0e9128b8b2b0"
+      ],
+      "unreadSources": [
+        "civil-code-book-5-obligations-2022: amendments after the archived Justel consolidation other than the archived Act of 22 July 2026"
+      ],
+      "notes": "Split into two atomic successors with the art. 5.164 qualifications; original kept as history."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7583 propositions; no warning for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-imp/run-lr5-opus-w8-dd99-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

@@ -75,6 +75,39 @@ def plan(snap, package, follow_up=()):
                        for route in ("IMPROVE", "NO_EDIT", "RECHECK", "EXCLUDED")}}
 
 
+def source_blockers(sidecar, item):
+    """Classify explicit source gaps by their attested scope, never by guessed intent.
+
+    Only gaps exclusively attributed to a future product domain are nonblocking
+    for an otherwise independently authorized construction correction. A core,
+    construction, unread or open-finding reference to the same source overrides
+    that exception. Free-text gaps have no finer safe classification.
+    """
+    refs = {}
+    def add(source, category, scope, blocks):
+        key = (source, category, scope)
+        refs[key] = {"source": source, "category": category, "scope": scope,
+                     "blocksConstructionCorrection": blocks,
+                     "requiresIndependentReview": True}
+    for scope, dimension in sidecar["dimensions"].items():
+        for source in dimension["missingSources"]:
+            add(source, "UNCLASSIFIED_CORE_SOURCE_GAP", scope, True)
+    for scope, dimension in sidecar["productRelevance"].items():
+        for source in dimension["missingSources"]:
+            add(source, "MISSING_CONSTRUCTION_APPLICABILITY_EVIDENCE" if scope == "construction"
+                else "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE", scope, scope == "construction")
+    for source in item.get("unreadSources", []):
+        add(source, "UNREAD_SOURCE", "review", True)
+    for finding in item["findings"]:
+        if finding["resolution"] == "OPEN" and finding.get("missingSource"):
+            add(finding["missingSource"], "OPEN_FINDING_SOURCE_GAP", finding["id"], True)
+    blocking_sources = {v["source"] for v in refs.values() if v["blocksConstructionCorrection"]}
+    for v in refs.values():
+        if v["source"] in blocking_sources:
+            v["blocksConstructionCorrection"] = True
+    return [refs[k] for k in sorted(refs)]
+
+
 def remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now, indexed_sources=None):
     """Explicit LR7-D handoff; read-only, never changes a rejection or grants a lease.
 
@@ -102,7 +135,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
     for pid in sorted(selected):
         rec, q, inv = snap["records"].get(pid), projected.get(pid), rejected.get(pid)
         digest = rec["digest"] if rec else None
-        reasons, findings, targets = [], [], []
+        reasons, findings, blockers, targets = [], [], [], []
         if not rec or not q or digest != pins[pid] or q["propositionDigest"] != digest:
             reasons.append("STALE_OR_MISSING_REVISION")
         elif rec["lifecycle"] != "ACTIVE" or rec["status"] != "REJECTED" or not inv:
@@ -143,9 +176,9 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                 item = next(i for i in result["items"] if i["propositionId"] == pid and i["inputSha256"] == digest)
                 if a["resultReference"] in rechecked:
                     continue  # explicit independent recheck accounts for all old material findings
-                if (item.get("unreadSources") or any(d["missingSources"] for d in
-                        list(sidecar["dimensions"].values()) + list(sidecar["productRelevance"].values()))
-                        or any(f.get("missingSource") for f in item["findings"] if f["resolution"] == "OPEN")):
+                gaps = source_blockers(sidecar, item)
+                blockers.extend(dict(g, assessmentId=a["id"]) for g in gaps)
+                if any(g["blocksConstructionCorrection"] for g in gaps):
                     reasons.append("MISSING_OR_UNREAD_SOURCE")
                 if item["disposition"] in ("CONFLICT", "INCOMPLETE", "NEEDS_HUMAN", "REJECT"):
                     reasons.append("UNRESOLVED_REVIEW_DISPOSITION")
@@ -191,13 +224,23 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                                     "missingSourceLabels": sorted(labels), "sources": candidates})
         if pid in active or pid in blocked_claims:
             reasons.append("LIVE_OR_BLOCKED_CLAIM")
+        for finding in findings:
+            finding["remediationEligible"] = not reasons
+            finding["blockingReasons"] = sorted(set(reasons))
         items.append({"id": pid, "pinnedDigest": pins[pid], "currentDigest": digest,
                       "route": "RECHECK" if reasons else "IMPROVE",
                       "reasons": sorted(set(reasons)), "findings": findings,
                       "constructionRelevance": q["productRelevance"]["construction"] if q else "UNKNOWN",
                       "retrievalPromotionAuthorized": False,
-                      "recheckTargets": sorted(targets, key=lambda x: x["assessmentId"])})
+                      "recheckTargets": sorted(targets, key=lambda x: x["assessmentId"]),
+                      "sourceBlockers": sorted(blockers, key=lambda b: (b["assessmentId"], b["source"],
+                                                                        b["category"], b["scope"]))})
     edits = [{"id": i["id"], "digest": i["currentDigest"]} for i in items if i["route"] == "IMPROVE"]
+    for i in items:
+        q = projected.get(i["id"], {})
+        # Do not publish diagnostics for a different revision than the pinned item.
+        i["sourceBlockerDiagnostics"] = (q.get("sourceBlockerDiagnostics", [])
+                                         if i["currentDigest"] == i["pinnedDigest"] == q.get("propositionDigest") else [])
     scope = "remediation:" + package["packageId"] + ":" + projection["asOf"]
     version = protocol.CURRENT_PROTOCOL_VERSION
     packages = [{"packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in batch], version),
@@ -222,16 +265,6 @@ def plan_rejected(root, snap, package, selected, as_of, ledger, now):
     """Build authoritative, fresh inputs; do not accept caller-supplied assessments."""
     projection = quality.build(root, as_of)
     inventory = rejection_inventory.build(root, snap["baseCommit"])
-    if package is None:
-        selected = sorted(r["propositionId"] for r in inventory["records"]
-                          if snap["records"][r["propositionId"]]["lifecycle"] == "ACTIVE")
-        if not selected:
-            return {"items": [], "packages": [], "recheckPackages": [], "counts": {"IMPROVE": 0, "RECHECK": 0}}
-        members = [{"id": pid, "digest": snap["records"][pid]["digest"]} for pid in selected]
-        version = protocol.CURRENT_PROTOCOL_VERSION
-        scope = "source-recheck-discovery"
-        package = {"packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
-                   "members": members, "scope": scope, "protocolVersion": version}
 
     def read_record(ref):
         import json

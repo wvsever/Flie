@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d54cb8a10aef3990a8b28f34",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-84901-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6e8f8012d237eed27dd6f0238c4099937a9f1e4d",
+  "startedAt": "2026-12-16T01:41:43Z",
+  "completedAt": "2026-12-16T01:43:38Z",
+  "assigned": [
+    "lk-5d5b3dfa-532d-462c-91ab-faebc3727a41",
+    "lk-a9bb2629-b819-4119-ae56-b4910fdd757f",
+    "lk-11e0af14-8f50-4016-be8b-98123681ab62",
+    "lk-847b9415-1c13-4b45-98b0-597e01e9b50e",
+    "lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f",
+    "lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb",
+    "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5d5b3dfa-532d-462c-91ab-faebc3727a41",
+      "inputSha256": "247fc1f25b823a9b4572042795f94adc832cbca1483c66e0376d9fb7bff29118",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation states that no rule on renewal was found in Book 7 of the archived Act of 22 July 2026. That is wrong: Book 7 art. 7.3.34 'Stilzwijgende huurhernieuwing' (archived civil-code-book-7-act-2026, Title 3 Lease) provides that where the lessee keeps using the good after the agreed term without the lessor's objection, a new contract arises on the same terms and for the same duration as the original, and third-party securities lapse with the original contract. This is a statutory derogation ('tenzij anders bepaald door de wet') from the art. 5.78 default of an indefinite duration, relevant to equipment, scaffolding and premises hire by construction companies from 1 September 2027 (art. 49 transitional rule). The archived old Civil Code art. 1738 likewise provides tacit reconduction of a written fixed-term lease on the same terms including duration. The record also states the art. 5.75 'terminate at any time' consequence without naming these derogations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the sentence on Book 7 with: 'The law provides otherwise for leases: old Civil Code art. 1738 (written fixed-term lease, tacit reconduction on the same terms including duration) and, for acts and facts from 1 September 2027 subject to the transitional art. 49, Civil Code art. 7.3.34 (tacit lease renewal for the same duration; securities given by third parties lapse); other special rules were not searched.' Optionally add these as examples under exceptions with evidence from the archived texts.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-612771a4301d11141fe906fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eeee1c325ba931d533b0d5cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eea96d45fd3849fc3e201f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-053c2d5997cd6ed8be36b88f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae55e817f5d4c23bdffa92e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6af1ca987dca0b4b04bc465",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to Civil Code Book 5 after the archived Justel update of 1 July 2024, other than those in the archived Act of 22 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "247fc1f25b823a9b4572042795f94adc832cbca1483c66e0376d9fb7bff29118",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 general contract law applies to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 5.78 rule and quotes are correct; one MAJOR on the false statement that Book 7 holds no renewal rule (art. 7.3.34 and old art. 1738 derogate from the indefinite-duration default)."
+    },
+    {
+      "propositionId": "lk-a9bb2629-b819-4119-ae56-b4910fdd757f",
+      "inputSha256": "638fc152f8e8a660fc68ec1f9bdb2787d8d29cf8cb9537ef9ac7f4db71955141",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Art. 7.4.32, fourth paragraph, excludes the client's termination right where the price of the service contract consists of a service; art. 7.4.39 limits it for a mandate in the common interest. Neither is mentioned; both are marginal for construction works contracts. Old art. 1794 concerns a works contract at a fixed price, which is not necessarily a contract with an extinctive term; it is correctly framed as an example only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add to the art. 7.4.32 example: 'except where the price consists of a service (art. 7.4.32, fourth paragraph)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae55e817f5d4c23bdffa92e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6af1ca987dca0b4b04bc465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-612771a4301d11141fe906fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0e3916446f501a142fd628",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10f694edbdcfb790e8cf375b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72728d0e8223896f87a22158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eeee1c325ba931d533b0d5cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c281267752e968cc9014c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ab9af1fdce6c2362742aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2454b79ab50d3faf8bc2fdfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aa97535dcff3ab9446455a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d281bc665e87b0d940f4d2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c26db7cc75caf9bf69ed9e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad6b47254772facee67ce58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6dd7219c06e0dea0aed233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526e8b0da7f02542b5d84c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7185c63506fb839b07bfd8b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e66f5496677ba47b0644b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-599d43db67c71399d9987159",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa4313109113cc6b4c0dfc01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to Civil Code Book 5 after the archived Justel update of 1 July 2024, other than those in the archived Act of 22 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "638fc152f8e8a660fc68ec1f9bdb2787d8d29cf8cb9537ef9ac7f4db71955141",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 general contract law applies to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 5.76 stated correctly; art. 5.70 exceptions, old art. 1794, art. 7.4.32, arts. 45, 49 and 50 of the Act of 22 July 2026 checked against the archived texts (publication 23 September 2026, in force 1 September 2027)."
+    },
+    {
+      "propositionId": "lk-11e0af14-8f50-4016-be8b-98123681ab62",
+      "inputSha256": "098e0d81ad4c85cf256f83b518c6552925fb0916c6ee7b40260b2b5d686326f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record covers the whole of Chapter 2 (arts. 5.187 to 5.192). Imperfect transfer and internal takeover are alternative qualifications of the same transaction depending on consent and intention rather than exceptions, and the art. 5.189 defences are a consequence rather than a condition; acceptable as one rule set on debt transfer, but the field placement is loose.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6", "e9"],
+          "proposedCorrection": "Optionally move the art. 5.189 defences to the action or timing, and describe arts. 5.191 and 5.192 as the qualifications that apply where the creditor has not consented.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3fee4bed63ec0124e5265a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb7b040f1267f86c597b917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a60dbc1e6b9a3404a84ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1a3a39f5adcbe6a94aefa47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2248f63f6d9ad64c457bc0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0b7f0819e99f6cbf650b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aac7f837d5991b4d5e154ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1f7bd300ed39ecf1b8d1a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to Civil Code Book 5 after the archived Justel update of 1 July 2024, other than those in the archived Act of 22 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "098e0d81ad4c85cf256f83b518c6552925fb0916c6ee7b40260b2b5d686326f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 general contract law applies to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "All quotes match arts. 5.187 to 5.192; content correct."
+    },
+    {
+      "propositionId": "lk-847b9415-1c13-4b45-98b0-597e01e9b50e",
+      "inputSha256": "fd42fb601d60e10c3d645b43346b2c09b7074be5283707349a174d54440e89ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aac7f837d5991b4d5e154ee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed1f7bd300ed39ecf1b8d1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21a593de78538d2df742a6af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to Civil Code Book 5 after the archived Justel update of 1 July 2024, other than those in the archived Act of 22 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fd42fb601d60e10c3d645b43346b2c09b7074be5283707349a174d54440e89ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 general contract law applies to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 5.193 paragraphs 1 and 2 stated correctly, including advance consent, analogy to Chapters 1 and 2 and to art. 5.191, and later acceptance."
+    },
+    {
+      "propositionId": "lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f",
+      "inputSha256": "796ff6818c6cd0b821063b8634b9f9944faa39e04ff0064c258385a1ac3292d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 5.226 paragraph 1 (definition and effects of force majeure) and paragraph 2 (duty to inform on knowledge of any cause of impossibility, with liability for damage) have different triggers; the record keeps both in one article-level record with the duty to inform as the action. Acceptable, but paragraph 2 is triggered by a cause of impossibility, not only by established force majeure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State in the action that the duty to inform applies to any cause of impossibility the debtor knows or should know of, whether or not it is later found to be force majeure.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e5420f14b3f69486f5b5f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-442cb7c36cafb6ff66893cd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c0017866e3a265c7b087a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to Civil Code Book 5 after the archived Justel update of 1 July 2024, other than those in the archived Act of 22 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "796ff6818c6cd0b821063b8634b9f9944faa39e04ff0064c258385a1ac3292d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 general contract law applies to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Quotes and art. 5.227 exception correct."
+    },
+    {
+      "propositionId": "lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb",
+      "inputSha256": "e308647eea136fbfc9318e60e488bb84958698cc40b34da2fb11864fc92397da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9e5420f14b3f69486f5b5f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-442cb7c36cafb6ff66893cd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35c0017866e3a265c7b087a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce68644e14f9aac4e22e9016",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3c04253112ae880bdf2f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b9273eae2b5b17ce72119a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9358eb2ed9fafe4a2f45a3a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402b986f8f146875e5221b3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42311350b51cfa532c8aa924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b48fde1659ebd30c5479dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c53dc2ac535adfc4a2b4a5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f": "796ff6818c6cd0b821063b8634b9f9944faa39e04ff0064c258385a1ac3292d8"
+      },
+      "unreadSources": [
+        "Amendments to Civil Code Book 5 after the archived Justel update of 1 July 2024, other than those in the archived Act of 22 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e308647eea136fbfc9318e60e488bb84958698cc40b34da2fb11864fc92397da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 general contract law applies to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 5.227 and the art. 5.267 exception stated correctly, including the debtor not having assumed force majeure, analogy to obligations to do or not to do and the intentional-fault proviso; dependency digest computed with the review module."
+    },
+    {
+      "propositionId": "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+      "inputSha256": "fd4ea5ede118eb66dacc0802c4ce0f46897cc423ba5d1ced60b965784317506c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4f5893c83a4c27c294817f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70f891a83b44955bf235944d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-937075ea541c976929ab841d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6201eacb2b16d6ec7715a24d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd549d26cbb47506caeef00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2bb1cceb32b81ea2e0e5da1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c584d975b91a895c423d64aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e5420f14b3f69486f5b5f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42311350b51cfa532c8aa924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0c6e33f5ef86d2fde1602a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b48fde1659ebd30c5479dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to Civil Code Book 5 after the archived Justel update of 1 July 2024, other than those in the archived Act of 22 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fd4ea5ede118eb66dacc0802c4ce0f46897cc423ba5d1ced60b965784317506c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 general contract law applies to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 5.97 and 5.83 stated correctly; Book 7 derogations (art. 7.2.57 para. 2, art. 7.7.16) verified in the archived Act of 22 July 2026; no price-reduction derogation found in the service-contract title."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.8,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 6e8f8012d237eed27dd6f0238c4099937a9f1e4d for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -283,6 +283,7 @@ class Executor:
         self.ledger_factory, self.store = ledger_factory, store
         self._snapshot_fn = snapshot
         self._snapshots = {}
+        self._staged_cache = {}
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -333,6 +334,7 @@ class Executor:
     # -- entry point --------------------------------------------------------------------------------------------
     def process(self, raw, file_name, branch_session, request_commit=None, branch_problem=None):
         """Answer one request. Returns (response, files {store path: bytes}). Never raises for a bad request."""
+        self.pending_publication = None
         started = self.now()
         request_id = file_name[:-5] if file_name.endswith(".json") else file_name
         response = {"schemaVersion": SCHEMA_VERSION, "requestId": request_id, "sessionId": branch_session,
@@ -384,7 +386,17 @@ class Executor:
         response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
         files[response_path(request_id)] = dumps(response)
         try:
-            self.store.write(files, f"respond {request_id} {response['status']}")
+            if self.pending_publication and response["status"] == "OK":
+                branch, commit, base = self.pending_publication
+
+                def recheck_main():
+                    if remote_branch_tip(self, self.main_ref) != base:
+                        raise claims.LedgerError("main advanced before atomic publication; retry original request")
+
+                self.store.write(files, f"respond {request_id} OK", publication=(branch, commit),
+                                 before_push=recheck_main)
+            else:
+                self.store.write(files, f"respond {request_id} {response['status']}")
         except AlreadyExists as clash:
             self.store.refresh()
             if self.store.exists(response_path(request_id)):
@@ -395,7 +407,13 @@ class Executor:
             response["errors"] = [{"code": "ALREADY_STORED", "message": f"{clash}: another request stored this first; "
                                                                         "nothing was stored for this request"}]
             response["files"] = []
-            self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+            try:
+                self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+            except AlreadyExists:
+                self.store.refresh()
+                if self.store.exists(response_path(request_id)):
+                    return None
+                raise
         return response
 
     # -- helpers ------------------------------------------------------------------------------------------------
@@ -464,16 +482,20 @@ class Executor:
 
     def staged_results(self):
         """Result files staged by earlier submissions and not yet in main: [(file name, result)]."""
+        # Reuse parsed results only for the exact blob identities in the current response snapshot.
+        # The store is append-only, but keying by blob rather than name also handles a pruned/rebuilt tree.
         out = []
-        for path in self.store.list("submissions"):
-            if path.endswith("/result.json"):
-                raw = self.store.read(path)
-                try:
-                    result = json.loads(raw)
-                    out.append((results_mod.RESULT_NAME.format(package=result["packageId"], phase=result["phase"],
-                                                               session=result["actor"]["sessionId"]), result))
-                except (ValueError, KeyError, TypeError):
-                    continue
+        current = {}
+        for path, sha in sorted(self.store.blobs("submissions").items()):
+            if not path.endswith("/result.json"):
+                continue
+            if sha not in self._staged_cache:
+                result = json.loads(self.store.read_blob(sha))
+                self._staged_cache[sha] = (results_mod.RESULT_NAME.format(
+                    package=result["packageId"], phase=result["phase"], session=result["actor"]["sessionId"]), result)
+            current[sha] = self._staged_cache[sha]
+            out.append(current[sha])
+        self._staged_cache = current
         return out
 
 
@@ -621,9 +643,10 @@ def op_claim(ex, request, given):
             raise invalid("LR7-D remediation packages require an IMPROVER claim")
         # Re-evaluate the authoritative assessment and claims at acquisition time.
         try:
+            claim_now = ex.now()
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
-                                                package["assessmentAsOf"], led.load(), ex.now())
+                                                claim_now.date().isoformat(), led.load(), claim_now)
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if recheck["counts"]["RECHECK"]:
@@ -1335,7 +1358,8 @@ def op_submit_result(ex, request, given):
         raise Refusal("INVALID", "ASSIGNMENT_MISMATCH", "assigned must list exactly the claimed package's members")
     name = results_mod.RESULT_NAME.format(package=result["packageId"], phase=phase, session=request["sessionId"])
     data = pretty(result)
-    for staged_name, staged in ex.staged_results():
+    staged_results = ex.staged_results()
+    for staged_name, staged in staged_results:
         if staged_name == name:
             if pretty(staged) == data:
                 raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{name} is already staged with the same content",
@@ -1355,7 +1379,7 @@ def op_submit_result(ex, request, given):
         raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
                       {"stale": stale})
     files = {}
-    known = results_mod.plain(snap["results"]) + [r for _, r in ex.staged_results()]
+    known = results_mod.plain(snap["results"]) + [r for _, r in staged_results]
     if phase in REVIEW_PHASES:
         if p.get("propositions"):
             raise invalid("a review submits findings only; corrections are an IMPROVEMENT under an IMPROVER claim")
@@ -1385,6 +1409,8 @@ def op_submit_result(ex, request, given):
                 raise Refusal("FAILED", "PROPOSITION_INVALID", f"{pid}: " + "; ".join(problems)[:1500],
                               {"id": pid, "problems": problems})
             files[f"/submissions/{request['requestId']}/propositions/{pid}.json"] = pretty(prop)
+    # Long evidence validation must not turn a once-live fence into a valid late submission.
+    ex.require_live_claim(request, result["packageId"], p["fence"], role)
     files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
     files[f"/staged-names/{name}"] = request["requestId"].encode()  # a concurrent duplicate collides here
     return {"resultFile": name, "phase": phase, "packageId": result["packageId"],
@@ -1528,18 +1554,11 @@ def format_files(ex, cwd, paths):
         ex.formatter(paths, cwd)
 
 
-def commit_and_push(ex, cwd, branch, message, paths, new_branch=True):
+def commit_publication(ex, cwd, message, paths):
+    """Prepare a local commit only. Executor.answer publishes it atomically with the response."""
     ex.git("add", "--", *paths, cwd=cwd)
     ex.git("commit", "--quiet", "--no-verify", "-m", message, cwd=cwd)
-    commit = ex.git("rev-parse", "HEAD", cwd=cwd)
-    done = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=cwd,
-                          capture_output=True, env=git_env())
-    if done.returncode:
-        err = done.stderr.decode(errors="replace")
-        if any(t in err for t in ("rejected", "non-fast-forward", "fetch first", "already exists")):
-            raise Refusal("CONFLICT", "BRANCH_CHANGED", f"{branch} changed or already exists; fetch its response")
-        raise claims.LedgerError(f"git push failed: {err.strip()[:300]}")
-    return commit
+    return ex.git("rev-parse", "HEAD", cwd=cwd)
 
 
 def remote_branch_tip(ex, branch):
@@ -1560,8 +1579,8 @@ def op_publish_prepare(ex, request, given):
     branch = PUBLISH_PREFIX + request["requestId"]
     tip = remote_branch_tip(ex, branch)
     if tip:  # an interrupted run pushed the branch but stored no response: answer from the branch
-        ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"refs/heads/{branch}")
-        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..FETCH_HEAD"):
+        ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, tip)
+        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..{tip}"):
             return {"branch": branch, "commit": tip, "replayed": True, "compareUrl": compare_url(ex, branch)}, \
                 {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
         raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} already exists")
@@ -1583,9 +1602,12 @@ def op_publish_prepare(ex, request, given):
             assessments.append(("docs/legal-knowledge/review/assessments/" + pathlib.PurePosixPath(path).name,
                                 ex.store.read(path)))
         staged.append((rid, response["result"]["resultFile"], result_raw, props))
-    ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"+refs/heads/{ex.main_ref}:refs/remotes/{ex.remote}/"
-                                                       f"{ex.main_ref}")
-    base_ref = f"{ex.remote}/{ex.main_ref}"
+    # Pin the exact base object, not a shared remote-tracking ref that another
+    # publication worker can move while this worker validates.
+    base_ref = remote_branch_tip(ex, ex.main_ref)
+    if base_ref is None:
+        raise claims.LedgerError("main not available for publication")
+    ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, base_ref)
     with Worktree(ex, base_ref) as wt:
         main_commit = ex.git("rev-parse", "HEAD", cwd=wt)
         digest = ex.digest_fn
@@ -1637,7 +1659,12 @@ def op_publish_prepare(ex, request, given):
         title = p.get("title") or f"Legal factory: publish {len(staged)} remote result(s)"
         message = (f"{title}\n\nPublished by the remote factory executor for request {request['requestId']}.\n"
                    f"Submissions: {', '.join(p['submissionRequestIds'])}\nSessions: {', '.join(sessions)}\n")
-        commit = commit_and_push(ex, wt, branch, message, changed)
+        # Validation is bound to the exact main tree. Retry the original request rather than
+        # publishing a branch validated against a superseded tree.
+        if remote_branch_tip(ex, ex.main_ref) != main_commit:
+            raise claims.LedgerError("main advanced during publication checks; retry the same request")
+        commit = commit_publication(ex, wt, message, changed)
+        ex.pending_publication = (branch, commit, main_commit)
     body = (f"Remote factory publication {request['requestId']} on main {main_commit[:12]}.\n\n"
             + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
             + "\n\nDeterministic checks run by the executor: "
@@ -1666,7 +1693,13 @@ def publishable(path):
 def op_publish_sync(ex, request, given):
     """Merge the latest main into a publication branch (never a force push), regenerate the navigation index if
     both sides changed it, and re-run the checks."""
-    p = params(given, required={"publicationRequestId": REQUEST_REF})
+    commit_id = pattern(protocol.COMMIT, "a full 40-character commit ID")
+    p = params(given, required={"publicationRequestId": REQUEST_REF},
+               optional={"expectedHead": commit_id, "expectedBase": commit_id})
+    bound = "expectedHead" in p or "expectedBase" in p
+    if bound and ("expectedHead" not in p or "expectedBase" not in p
+                  or request["baseCommit"] != p["expectedBase"]):
+        raise invalid("expectedHead and expectedBase must be supplied together and match the request base")
     branch = PUBLISH_PREFIX + p["publicationRequestId"]
     if not remote_branch_tip(ex, branch):
         raise Refusal("NOT_FOUND", "BRANCH_NOT_FOUND", f"{branch} does not exist")
@@ -1674,8 +1707,14 @@ def op_publish_sync(ex, request, given):
                                                        f"{ex.main_ref}", f"+refs/heads/{branch}:refs/remotes/{ex.remote}/"
                                                                          f"{branch}")
     base_ref = f"{ex.remote}/{ex.main_ref}"
+    actual_base = ex.git("rev-parse", base_ref)
+    base_ref = actual_base
+    if bound and actual_base != p["expectedBase"]:
+        raise Refusal("STALE", "SYNC_BASE_CHANGED", "main no longer matches the batch base; nothing was pushed")
     with Worktree(ex, f"{ex.remote}/{branch}") as wt:
         before = ex.git("rev-parse", "HEAD", cwd=wt)
+        if bound and before != p["expectedHead"]:
+            raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication head no longer matches; nothing was pushed")
         done = subprocess.run(["git", "merge", "--no-edit", "-m", f"Merge {ex.main_ref} into {branch}", base_ref],
                               cwd=wt, capture_output=True, env=git_env())
         if done.returncode:
@@ -1706,11 +1745,18 @@ def op_publish_sync(ex, request, given):
             ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)
         after = ex.git("rev-parse", "HEAD", cwd=wt)
         if after != before:
+            if bound and remote_branch_tip(ex, ex.main_ref) != p["expectedBase"]:
+                raise Refusal("STALE", "SYNC_BASE_CHANGED", "main advanced during batch sync; nothing was pushed")
+            if bound and remote_branch_tip(ex, branch) != p["expectedHead"]:
+                raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication advanced during batch sync; nothing was pushed")
+            if not bound and remote_branch_tip(ex, ex.main_ref) != actual_base:
+                raise claims.LedgerError("main advanced during publication sync; retry the same request")
             pushed = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=wt,
                                     capture_output=True, env=git_env())
             if pushed.returncode:
                 raise Refusal("CONFLICT", "BRANCH_CHANGED", f"{branch} changed during the sync; request it again")
-    return {"branch": branch, "before": before, "after": after, "merged": after != before, "checks": checks}, {}
+    return {"branch": branch, "before": before, "after": after, "baseCommit": actual_base,
+            "merged": after != before, "checks": checks}, {}
 
 
 # ---- operations: metrics ------------------------------------------------------------------------------------------
@@ -1775,6 +1821,16 @@ def op_quality_report(ex, request, given):
             "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
 
 
+def op_source_coverage(ex, request, given):
+    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
+    from . import quality, sourcecoverage
+    cache = _quality_cache(ex)
+    projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None)
+    report = sourcecoverage.build(ex.root, projection, cache_dir=cache.parent / "source-coverage")
+    return {"baseCommit": report["baseCommit"], "metrics": report["metrics"],
+            "confirmedCompleteness": report["confirmedCompleteness"]}, sourcecoverage.files(report)
+
+
 def op_retrieval_query(ex, request, given):
     p = params(given, required={"asOf": date},
                optional={"domain": DOMAIN, "modes": MODE_LIST, "text": text(200), "actor": text(120),
@@ -1808,6 +1864,14 @@ def op_retrieval_query(ex, request, given):
 
 # ---- allowlist ----------------------------------------------------------------------------------------------------
 
+def op_executor_report(ex, request, given):
+    p = params(given, optional={"hours": integer(1, 168), "sampleLimit": integer(1, 200)})
+    run = ex.tools.run("legal-factory-remote.py", "--remote", ex.remote, "--main", ex.main_ref, "report",
+                       "--hours", str(p.get("hours", 6)), "--sample-limit", str(p.get("sampleLimit", 100)))
+    report = json.loads(tool_output(run, "executor report"))
+    return report, {"executor-report.json": pretty(report)}
+
+
 OPERATIONS = {
     "queue.build": (op_queue_build, "build the deterministic review queue"),
     "packages.find": (op_packages_find, "find packages by proposition, register, priority, batch or open finding"),
@@ -1838,21 +1902,25 @@ OPERATIONS = {
     "publish.prepare": (op_publish_prepare, "build, check and push a pull-request branch from staged submissions"),
     "publish.sync": (op_publish_sync, "merge the latest main into a publication branch and re-run the checks"),
     "metrics.report": (op_metrics, "readiness, coverage, findings and progress metrics"),
+    "executor.report": (op_executor_report, "durable executor backlog, latency and operation throughput"),
     "validate.schema": (op_validate_schema, "proposition contract check with structured diagnostics"),
     "validate.evidence": (op_validate_evidence, "per-evidence source, passage, quotation and date diagnostics"),
     "validate.proposition": (op_validate_proposition, "schema, evidence and graph diagnostics for 1 to 200 records"),
     "validate.branch": (op_validate_branch, "validate a branch or pull request's legal changes with main's code"),
     "validate.history": (op_validate_history, "review-history guard on a branch, or for inline corrections"),
+    "source.coverage": (op_source_coverage, "Known legal source coverage and dependency blockers"),
     "quality.report": (op_quality_report, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
     "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
 
-# Operations that change shared state run one at a time in the serialized lane; every other operation only reads
-# main, the ledger snapshot or stored responses, and may run concurrently in the read-only lane.
+# Claim/submission transitions share a single writer. Publications read immutable accepted submissions and
+# write distinct publication branches; a separate single-writer group protects publication markers/replay.
+# Never run an all-lane worker concurrently with these two writer groups.
+PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
 SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claims.complete", "claims.expire",
-                        "submit.result", "publish.prepare", "publish.sync"})
-READ_ONLY = frozenset(OPERATIONS) - SERIALIZED
-LANES = ("all", "read-only", "serialized")
+                        "submit.result"})
+READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
+LANES = ("all", "read-only", "serialized", "publication", "core")
 
 
 def lane_of(raw):
@@ -1862,4 +1930,9 @@ def lane_of(raw):
         operation = json.loads(raw).get("operation") if len(raw) <= MAX_REQUEST_BYTES else None
     except (ValueError, AttributeError, UnicodeDecodeError):
         operation = None
-    return "serialized" if isinstance(operation, str) and operation in SERIALIZED else "read-only"
+    if isinstance(operation, str):
+        if operation in PUBLICATION:
+            return "publication"
+        if operation in SERIALIZED:
+            return "serialized"
+    return "read-only"

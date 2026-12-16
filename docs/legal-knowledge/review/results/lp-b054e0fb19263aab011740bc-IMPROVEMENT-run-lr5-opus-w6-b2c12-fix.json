@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b054e0fb19263aab011740bc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-b2c12-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:27Z",
+  "completedAt": "2026-12-15T23:31:24Z",
+  "assigned": ["lk-6ff7b6b8-2504-448e-ace4-a48263d69851"],
+  "items": [
+    {
+      "propositionId": "lk-6ff7b6b8-2504-448e-ace4-a48263d69851",
+      "inputSha256": "d2af71e01b259ff2c8ba6f0b442ef45d85473631f8ed401c335d31aa235135e6",
+      "outputSha256": "a8286680de9bc3bcf1f3174d7cb319f2f7ba5f8a3d94f6e26b4a1ad68db929f8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The record joins independently amendable rules with different triggers: the independence prohibition (art. 5.4.10, first paragraph, 4°, a certification condition for persons; art. 5.4.12, first paragraph, 2°, for companies), the separate rule that a personally certified expert may practise only when employed by or director-manager of a process-certified company (art. 5.4.10, third paragraph), and OVAM's registers. The employment rule is placed as a 'condition' of the prohibition, although the prohibition does not depend on it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Split into (a) the independence/impartiality prohibition for personally and process-certified asbestos inventory experts, and (b) the employment requirement for personally certified experts with its art. 5.4.11 exception; keep the OVAM registers as context only.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5.4.10, first paragraph, 4° (honour declaration, a condition for the personal certificate) and art. 5.4.12, first paragraph, 2° ('Procesgecertificeerde asbestdeskundigen inventarisatie mogen geen gebruik maken van hun certificaat als ...') state the independence prohibition; art. 5.4.10, third paragraph ('kunnen het beroep ... alleen actief uitoefenen als ze in dienst zijn bij of bestuurder-zaakvoerder zijn van een procesgecertificeerde asbestdeskundige inventarisatie') is a separate rule that the prohibition does not depend on. Split into lk-5922e3ca-ad90-4aac-85d6-ea461c85e977 (independence prohibition, arts. 5.4.10, 4°, and 5.4.12, 2°) and lk-cbc28159-8717-4265-b489-8955ec17220d (employment requirement with the art. 5.4.11 route); OVAM registers kept as context in limitations only.",
+          "resolutionEvidence": ["p-a1b6f514bf2fce0615750911", "p-ab23f3720ed7fbccbb7b3ed6"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] Art. 5.4.11 (p-b6afa4bd3bca577e25da6973) lets an internal prevention adviser or internal environmental coordinator with a personal certificate inventory the employer's own construction; it is an exception to the employment requirement only. Listed as the sole exception of a record whose action is the independence prohibition, it reads as exempting such advisers from the prohibition, which the text does not do: the honour declaration of art. 5.4.10, 4° is a condition of every personal certificate the adviser must hold (art. 5.4.11, 1°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e8"],
+          "proposedCorrection": "Attach the art. 5.4.11 route to the employment-requirement successor and state that the independence prohibition applies to every personal certificate holder, including the internal adviser.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5.4.11 lets an internal prevention adviser or environmental coordinator inventory the employer's construction if '1° ze bezitten een persoonscertificaat asbestdeskundige inventarisatie', so the adviser holds a personal certificate whose art. 5.4.10, 4° honour declaration includes the independence undertaking; art. 5.4.11 lifts nothing of it. The art. 5.4.11 route is now the exception of the employment-requirement successor lk-cbc28159-8717-4265-b489-8955ec17220d (noting that art. 5.4.11 does not say in terms that it derogates from art. 5.4.10, third paragraph), and successor lk-5922e3ca-ad90-4aac-85d6-ea461c85e977 states that the prohibition binds every personal certificate holder including the internal adviser.",
+          "resolutionEvidence": ["p-b6afa4bd3bca577e25da6973", "p-a1b6f514bf2fce0615750911"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The record joins the independence prohibition (art. 5.4.10, first paragraph, 4°, and art. 5.4.12, first paragraph, 2°) with the separate rule that a personally certified expert practises only when employed by or managing a process-certified company (art. 5.4.10, third paragraph) and with OVAM register duties. The only exception, the art. 5.4.11 route for internal prevention advisers and environmental coordinators, lifts the employment rule, not the independence prohibition, yet it is attached to the prohibition stated in the action; a reader can take it as exempting internal advisers from the independence duty, which they still owe as holders of a personal certificate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e7", "e8"],
+          "proposedCorrection": "Split: (a) the independence prohibition for personally and process-certified asbestos inventory experts (arts. 5.4.10, first paragraph, 4°, and 5.4.12, first paragraph, 2°, with the presumed incompatibilities of the certification regulation as unread); (b) the rule that a personally certified expert practises only within a process-certified company (art. 5.4.10, third paragraph) with the art. 5.4.11 internal-adviser exception and its three conditions. Drop the OVAM registers from the title or keep them as context only.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5.4.10, first paragraph, 4° (honour declaration, a condition for the personal certificate) and art. 5.4.12, first paragraph, 2° ('Procesgecertificeerde asbestdeskundigen inventarisatie mogen geen gebruik maken van hun certificaat als ...') state the independence prohibition; art. 5.4.10, third paragraph ('kunnen het beroep ... alleen actief uitoefenen als ze in dienst zijn bij of bestuurder-zaakvoerder zijn van een procesgecertificeerde asbestdeskundige inventarisatie') is a separate rule that the prohibition does not depend on. Split into lk-5922e3ca-ad90-4aac-85d6-ea461c85e977 (independence prohibition, arts. 5.4.10, 4°, and 5.4.12, 2°) and lk-cbc28159-8717-4265-b489-8955ec17220d (employment requirement with the art. 5.4.11 route); OVAM registers kept as context in limitations only.",
+          "resolutionEvidence": ["p-a1b6f514bf2fce0615750911", "p-ab23f3720ed7fbccbb7b3ed6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef92222e81c66dde8a3cb40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbce54e3799565cab9483f55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial certification regulation (certificatiereglement) for asbestos inventory experts (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-15: split into lk-5922e3ca-ad90-4aac-85d6-ea461c85e977 (independence and impartiality prohibition for personally and process-certified asbestos inventory experts, arts. 5.4.10, first paragraph, 4°, and 5.4.12, first paragraph, 2°, binding every personal certificate holder including the art. 5.4.11 internal adviser; digest 1e89fa5104627d3796efb43bddc9369c881dacef6d391b5cc315e85adda10f37) and lk-cbc28159-8717-4265-b489-8955ec17220d (employment requirement of art. 5.4.10, third paragraph, with the art. 5.4.11 internal-adviser route as exception; digest 0f103c47a238e6311bcded6a5550beea502d9cf751a87173043a9afa68fa8170); original marked SPLIT with a dated limitation, schemaVersion 1.2.0, review null. No other record has a typed relationship to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-5922e3ca-ad90-4aac-85d6-ea461c85e977",
+        "lk-cbc28159-8717-4265-b489-8955ec17220d"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7474 propositions valid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7474 records, 1008 edges: 0 errors, 14 warnings, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

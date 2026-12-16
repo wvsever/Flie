@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-166351eac81652b37d8a49f7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-92482-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:26Z",
+  "completedAt": "2026-12-15T23:30:18Z",
+  "assigned": ["lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b"],
+  "items": [
+    {
+      "propositionId": "lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b",
+      "inputSha256": "b73becc381597768255df249661115873d441724132c191bb7daf1fa41e693cb",
+      "outputSha256": "9a73d26dd430407f1cd2db3940bb6f115d6f551e1fc4cd39de7d4ac87ac9665e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-92482-fin-a f1] The record, of kind obligation, bundles the PCB/PCT transformer prohibition of art. 5.12.0.2 § 1, 1° (a prohibition with its own exception regime in § 2 tied to VLAREMA art. 5.2.8.5 § 2 and five further conditions, plus the royal decree of 9 July 1986) with three unrelated construction obligations (2° water protection, 3° room fire resistance with its open-air/metal-cabinet exception, 4° bund with its existing-transformer transition). The rules have different kinds, exceptions and transitional rules; the § 2 conditions are only summarised ('among others'). Each is separately amendable and would map to different advice in Flie.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) a prohibition record for § 1, 1° with the § 2 exception and its conditions 1° to 5° stated in full and the link to VLAREMA art. 5.2.8.5 § 2 and the 1986 royal decree, and (b) an obligation record for § 1, 2° to 4° (or one record per point) with the room exception and the bund transition; keep the article version 12 December 2022 and the rubric 12 scope in each.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 5.12.0.2 (version 12 December 2022): § 1, 1° is a prohibition with its own § 2 regime, while § 1, 2° to 4° are separate construction obligations with their own exception and transition. Split into one rule per successor: lk-2c7c762d-bb23-4f66-bad4-284f64ad022f (prohibition, § 1, 1° with § 2, 1° to 5° stated in full and VLAREMA art. 5.2.8.5 § 2 quoted from the archived VLAREMA, DEPENDS_ON lk-a12c5c98-b242-47b9-a639-ba164c465ab6), lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce (§ 1, 2° water protection), lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9 (§ 1, 3° room with the open-air/metal-cabinet exception), lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e (§ 1, 4° bund with the existing-transformer transition). Each successor states the chapter scope art. 5.12.0.1, the rubric 12.2 exclusion of mobile building-site transformers (archived classification list), the article version and the absence of a chapter-specific transitional article found in the archive; the royal decree of 9 July 1986 stays unread.",
+          "resolutionEvidence": [
+            "p-9736552cc34ff0af1e12946b",
+            "p-3321800c21df08a9860a0152",
+            "p-45df23815e2ad8b4fc5a0050",
+            "p-dc719c6bfb40c75903eb283e",
+            "p-3ceb006e840b8c29a7e7fe96",
+            "p-329b06dbff83aec5966ce0bf"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-92482-fin-b f1] The record joins the PCB/PCT transformer prohibition of art. 5.12.0.2 § 1, 1° with its own derogation regime in § 2 (transformers VLAREMA art. 5.2.8.5 § 2 still allows, plus five additional conditions incl. a notification of leaks to the supervising authority) and the separate installation obligations of § 1, 2° to 4° (water protection, EI 60/EI1 30 room, liquid-tight bund with its own existing-transformer trigger). The PCB ban has a different trigger (PCB content), a different consequence (prohibition, while the record kind is obligation) and an independently amendable exception tied to another instrument, so it needs its own record under the protocol.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e7", "e8", "e9"],
+          "proposedCorrection": "Split: a prohibition record for § 1, 1° with § 2 (remaining PCB transformers and their conditions 1° to 5°, VLAREMA art. 5.2.8.5 § 2 unread or linked), and keep this obligation record for § 1, 2° to 4° with the open-air/metal-cabinet exception and the existing-transformer bund trigger; add SPLIT_FROM/related edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 5.12.0.2 (version 12 December 2022): § 1, 1° is a prohibition with its own § 2 regime, while § 1, 2° to 4° are separate construction obligations with their own exception and transition. Split into one rule per successor: lk-2c7c762d-bb23-4f66-bad4-284f64ad022f (prohibition, § 1, 1° with § 2, 1° to 5° stated in full and VLAREMA art. 5.2.8.5 § 2 quoted from the archived VLAREMA, DEPENDS_ON lk-a12c5c98-b242-47b9-a639-ba164c465ab6), lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce (§ 1, 2° water protection), lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9 (§ 1, 3° room with the open-air/metal-cabinet exception), lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e (§ 1, 4° bund with the existing-transformer transition). Each successor states the chapter scope art. 5.12.0.1, the rubric 12.2 exclusion of mobile building-site transformers (archived classification list), the article version and the absence of a chapter-specific transitional article found in the archive; the royal decree of 9 July 1986 stays unread.",
+          "resolutionEvidence": [
+            "p-9736552cc34ff0af1e12946b",
+            "p-3321800c21df08a9860a0152",
+            "p-45df23815e2ad8b4fc5a0050",
+            "p-dc719c6bfb40c75903eb283e",
+            "p-3ceb006e840b8c29a7e7fe96",
+            "p-329b06dbff83aec5966ce0bf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-2c7c762d-bb23-4f66-bad4-284f64ad022f",
+        "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce",
+        "lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9",
+        "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e"
+      ],
+      "unreadSources": [
+        "Royal decree of 9 July 1986 on PCBs and PCTs",
+        "VLAREMA art. 5.2.8.7 § 2 (cleaning)",
+        "VLAREM I rubric 12 thresholds beyond the archived rubric 12.2 text",
+        "Belgian Official Gazette amending decrees"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w6/stage-fix/run-lr5-opus-w6-92482-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Successor digests: lk-2c7c762d-bb23-4f66-bad4-284f64ad022f 7cc880ad3ca9919b75a1fcacc5fd6e33a6fc10ce138ac7d4b1dc72c81b8f9363; lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce 793aa49749721a142663b59533dddee682b4231f6b49d15cc2a3c1079dcabb22; lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9 2c24b430847a8a02e7b3ae0424a0758689e373288d2966f3714aa552c0a6dae8; lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e c684734cf2f9b8b001aaa7ade68bf17387917ad9d6fbd4a0f0fdee3a6078ef80. No typed relationship in any unassigned record targets the split original; lk-222bbab8-d91c-4b3c-afc5-14136ee818d9 mentions it in a limitation only, and lk-5bc32aa7-4b80-402f-94c5-670d521c196d lists it as a successor."
+}

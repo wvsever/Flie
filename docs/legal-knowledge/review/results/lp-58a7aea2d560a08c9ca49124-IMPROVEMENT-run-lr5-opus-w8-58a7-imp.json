@@ -1,0 +1,753 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-58a7aea2d560a08c9ca49124",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-58a7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e863dc9c8d5178523f311258f510af4785346ba",
+  "startedAt": "2026-12-16T01:18:34Z",
+  "completedAt": "2026-12-16T01:32:15Z",
+  "assigned": [
+    "lk-1df9fe0e-fbe2-4ac6-a187-d0961180ffb0",
+    "lk-64dceb38-dd6c-4a42-8b50-61b78a2ce557",
+    "lk-a4f22ad5-c7f6-420f-8b39-d91a5b6e0297",
+    "lk-a7163e7d-c744-4b58-a599-e08dcae2f116",
+    "lk-c82961ca-ba58-4409-bff8-a6cc7439d1ed",
+    "lk-d381f601-52f4-4f51-a519-d5ce1a64a1a3",
+    "lk-fe57db13-9747-4483-a23e-db2dc311976f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1df9fe0e-fbe2-4ac6-a187-d0961180ffb0",
+      "inputSha256": "57225df3cbeae4b1772bd183cee665b75c45bbb2792fe3476c4eec27262720a1",
+      "outputSha256": "0bcfce771a39846357c564350b71013b2babcbdd0ce3dffb1e3979aec85d1348",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f1] Art. 13 holds three independently amendable rules with different consequences and actors: (1) clauses contrary to arts. 3-6 and 8-11 and the price-revision decrees are deemed unwritten, with no time limit and invocable by anyone; (2) breach of art. 7 or 12 gives relative nullity of the contract or clause, invocable only by the buyer/principal before the authentic deed or provisional acceptance; (3) the authentic deed (drawn up by the notary) must state that arts. 7 and 12 were complied with (paragraph added in 1993).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Split into: deemed-unwritten sanction (para 1); relative nullity for arts. 7/12 with its time limit and exclusive invoker (paras 2-3); deed mention obligation (para 4, notary/deed).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against archived art. 13: paragraph 1 (deemed unwritten, no reserved invoker or time limit), paragraphs 2-3 (relative nullity for arts. 7 and 12, buyer or principal only, before the deed or provisional acceptance) and paragraph 4 (deed statement, added 1993) are distinct rules. Split into lk-0849470c-b918-47ea-82a9-8141eb50ff51 (para 1, with the 2027 amendment of arts. 5-6 it refers to), lk-c2d0623d-324b-4e89-b914-788f84f0a6ae (paras 2-3) and lk-cbaf99ef-6573-4aa0-9bcd-06022abf0ebd (para 4).",
+          "resolutionEvidence": ["p-73e1f26d0f74ff0a6fa278f1", "p-fd94fc2e8c3b7464c42aacc3"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f2] The deed statement that arts. 7 and 12 were complied with is recorded as a condition of the rule. In the text it is a separate formal requirement for the authentic deed, not a prerequisite for the deemed-unwritten sanction or for invoking nullity; read as a condition it suggests nullity depends on the deed's statement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the deed mention out of conditions into its own obligation (separate record), and state that the timing limit applies only to the nullity of para 2, not to clauses deemed unwritten.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The deed statement is no longer a condition: it is its own obligation in lk-cbaf99ef-6573-4aa0-9bcd-06022abf0ebd, and lk-c2d0623d-324b-4e89-b914-788f84f0a6ae states that the nullity does not depend on it; the time limit is stated only on the nullity successor lk-c2d0623d-324b-4e89-b914-788f84f0a6ae, not on the deemed-unwritten rule lk-0849470c-b918-47ea-82a9-8141eb50ff51.",
+          "resolutionEvidence": ["p-73e1f26d0f74ff0a6fa278f1"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f1] Art. 13, fourth paragraph (deed must state that arts. 7 and 12 were complied with) is a separate formal requirement for the authentic deed, not a precondition of the sanctions. Listed under 'conditions', it reads as if nullity or the 'deemed unwritten' rule applied only when the deed contains that statement, which the text does not say.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the deed-statement requirement out of conditions: state it as a separate obligation (actor: the notary/parties drawing up the authentic deed), or split it into its own record; leave conditions for the nullity claim empty or limited to 'breach of art. 7, art. 12 or their implementing royal decrees'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as a/f2: deed statement moved out of conditions into lk-cbaf99ef-6573-4aa0-9bcd-06022abf0ebd; nullity successor lk-c2d0623d-324b-4e89-b914-788f84f0a6ae conditions limited to breach of arts. 7, 12 or their decrees and the Act's scope.",
+          "resolutionEvidence": ["p-73e1f26d0f74ff0a6fa278f1"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f2] Three distinct consequences (clauses deemed unwritten; relative nullity for arts. 7/12 with time limit; deed statement) with different actors are combined.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Consider splitting the 'deemed unwritten' rule and the deed statement from the nullity rule.",
+          "resolutionNote": "Split as proposed: lk-0849470c-b918-47ea-82a9-8141eb50ff51, lk-c2d0623d-324b-4e89-b914-788f84f0a6ae, lk-cbaf99ef-6573-4aa0-9bcd-06022abf0ebd.",
+          "resolutionEvidence": ["p-73e1f26d0f74ff0a6fa278f1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e1f26d0f74ff0a6fa278f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a66654b2fb17346c311c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-913582ad73edc7068a58df87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-0849470c-b918-47ea-82a9-8141eb50ff51",
+        "lk-c2d0623d-324b-4e89-b914-788f84f0a6ae",
+        "lk-cbaf99ef-6573-4aa0-9bcd-06022abf0ebd"
+      ],
+      "unreadSources": [],
+      "notes": "Split into atomic successors; successors carry SPLIT_FROM edges, the Act's or Code's scope and exclusions, entry-into-force and amendment dates, and unknowns. Original kept as history with lifecycle SPLIT and review cleared. Successor digests: lk-0849470c-b918-47ea-82a9-8141eb50ff51 37058f162b3406e0d208471ba77000412e1ab8d296d9b17fc7cdbaf15a0eb4ed, lk-c2d0623d-324b-4e89-b914-788f84f0a6ae bb1d8c05923db4563d39f7b20ad53a8ddffceb4ead2b86594af06696017c974f, lk-cbaf99ef-6573-4aa0-9bcd-06022abf0ebd a922049d3a7057a1e401d370d3a377081698c075dc5dc032d08245cb966e1737"
+    },
+    {
+      "propositionId": "lk-64dceb38-dd6c-4a42-8b50-61b78a2ce557",
+      "inputSha256": "e74ae2de27a98cdb88e647796e980d543e75db2cc3ad7ff1e37f54c52e4794b0",
+      "outputSha256": "c66f755e5ecb1f43a05a7d54dcc8ba524657769b0c6a12218e9c6445a89714b3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f1] The record combines three articles with different actors and consequences: art. 14/2 (settlement proposed by FPS Economy officials, capped at the maximum criminal fine plus surcharges), art. 14/4 (public prosecutor's notification and the three-month default allowing the administrative fine procedure) and art. 14/6 (fine ranges for breaches of arts. 7, 8, 9, 11 and of arts. 10, 12). The fine amounts are independently amendable from the procedure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) settlement power and cap (art. 14/2), (b) prosecutor notification and three-month default (art. 14/4, with 14/5 as context), (c) the two fine bands (art. 14/6, possibly one record per band), each linked as sanction to the relevant substantive Breyne records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against archived arts. 14/2, 14/4 and 14/6 (inserted by the Act of 9 February 2024, in force 31 March 2024). Split into lk-261f3106-945d-454d-8adb-1a3f1a192f37 (art. 14/2 settlement and cap), lk-4fa61c41-6082-4d56-a83c-1cca22ee6b4a (art. 14/4 notification and three-month period, art. 14/5 as context), lk-26820271-4502-4236-bba8-22858809ce8a (art. 14/6 first sentence, arts. 7, 8, 9, 11) and lk-5b401d4e-7773-4eb0-a17c-d801b5ee9bd6 (art. 14/6 second sentence, arts. 10, 12). Each states the Act's scope (arts. 1-2), art. 14/3 routes and the unarchived Book XV procedure as unknown.",
+          "resolutionEvidence": [
+            "p-4e7d7f6e4f4468ef82965368",
+            "p-7b68b5de0818e36f1bec9e0c",
+            "p-a55c4862af794d7cd3465a5f",
+            "p-3b5a87f081a3252851605ba5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f1] The record combines three independently amendable rules with different actors and triggers: the settlement power and its cap (art. 14/2, FPS Economy officials), the prosecutor-notification and three-month procedure for the administrative fine (art. 14/4, public prosecutor and officials), and the criminal/administrative fine ranges for offenders (art. 14/6). The 'financial' kind fits only art. 14/6.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 14/6 fine ranges (actor: seller/contractor in breach of arts. 7-12), (b) art. 14/2 settlement cap, (c) art. 14/4 procedure; keep successor edges. Texts and amounts themselves are correctly quoted.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1; kind now fits each successor (financial for lk-261f3106-945d-454d-8adb-1a3f1a192f37, lk-26820271-4502-4236-bba8-22858809ce8a, lk-5b401d4e-7773-4eb0-a17c-d801b5ee9bd6; deadline for lk-4fa61c41-6082-4d56-a83c-1cca22ee6b4a).",
+          "resolutionEvidence": [
+            "p-4e7d7f6e4f4468ef82965368",
+            "p-7b68b5de0818e36f1bec9e0c",
+            "p-a55c4862af794d7cd3465a5f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f2] Art. 14/7 makes the opdeciemen applicable to the administrative fines as well; the fine ranges are shown without that note (it is only in limitations).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the fine-range quantity that surcharges (opdeciemen) apply to criminal and administrative fines (art. 14/7).",
+          "resolutionNote": "Fine-range quantities in lk-26820271-4502-4236-bba8-22858809ce8a and lk-5b401d4e-7773-4eb0-a17c-d801b5ee9bd6 now state that art. 14/7 applies the surcharges to the administrative fines; the archived 1952 Act (2,5 opdecimes from 1 September 2026) is noted, without computing amounts.",
+          "resolutionEvidence": ["p-213c0f4ea796eb2858055ada", "p-ffcd467d4bd7204ab2e43494"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e7d7f6e4f4468ef82965368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b68b5de0818e36f1bec9e0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a55c4862af794d7cd3465a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8636f099dc19300a627cf30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b5a87f081a3252851605ba5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98ea541b78c87535fe7feb41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-213c0f4ea796eb2858055ada",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-261f3106-945d-454d-8adb-1a3f1a192f37",
+        "lk-4fa61c41-6082-4d56-a83c-1cca22ee6b4a",
+        "lk-26820271-4502-4236-bba8-22858809ce8a",
+        "lk-5b401d4e-7773-4eb0-a17c-d801b5ee9bd6"
+      ],
+      "unreadSources": [
+        "economic-law-code-2013 Book XV (arts. XV.31, XV.60/4, XV.61; not read)",
+        "Act of 5 March 1952 on surcharges (current multiplier not verified)",
+        "economic-law-code-2013 Book XV procedure (arts. XV.31, XV.60/4, XV.61) not read"
+      ],
+      "notes": "Split into atomic successors; successors carry SPLIT_FROM edges, the Act's or Code's scope and exclusions, entry-into-force and amendment dates, and unknowns. Original kept as history with lifecycle SPLIT and review cleared. Successor digests: lk-261f3106-945d-454d-8adb-1a3f1a192f37 90ba17bc7358da908a3eed29c24a0e554242579807aa0782e753217c5f35b60f, lk-4fa61c41-6082-4d56-a83c-1cca22ee6b4a eec6499f0699a320bd5e1dde910a8255a5d3239238b7327b96c37a92f042f306, lk-26820271-4502-4236-bba8-22858809ce8a 6343009bf0f5489d937361211931a4eac7d345d78d8dbef2692f922d757105b5, lk-5b401d4e-7773-4eb0-a17c-d801b5ee9bd6 a8c2b936954e8d962111483d8277c445473208e3ab71f8c410b16084be3c9d53"
+    },
+    {
+      "propositionId": "lk-a4f22ad5-c7f6-420f-8b39-d91a5b6e0297",
+      "inputSha256": "bed31e8f86c43c4ad3e6f819c6e08fba1e12748fea05cd20dfc2e30288a269a3",
+      "outputSha256": "42bc19da1b18e87f899a4a9af9accf31c64dd7df23f9925e845efdbaa09e5930",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f1] The worker's right to see all medical and exposure data in his health file (art. I.4-95 § 2, by reference to art. 9 of the Patient Rights Act) is an entitlement of a different actor (the worker) and an independently amendable rule; it is placed as a 'condition' of the physician's custody duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Split the worker's access right into its own entitlement record; keep custody/exclusive access (arts. I.4-84, I.4-88) and the general confidentiality measure (art. I.4-95 § 3) in this one.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The worker's right of art. I.4-95, § 2 is its own record lk-0cd0dd9f-4e7b-4f70-ac41-90e65c950bfd; art. 9 of the Patient Rights Act is not archived and stays unknown there.",
+          "resolutionEvidence": ["p-9de742ca248825904ee16771"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f2] Art. I.4-88, third paragraph, is an express derogation ('In afwijking van het eerste lid'): for group A and B employers with a permanently present occupational physician the file may be kept in the company. The record lists it as a condition while exceptions is empty, and the title states without qualification that the file is kept in the medical surveillance department or external service. The confidentiality of art. I.4-95 § 3 is also expressly subject to § 1 (transfer to the treating physician with the worker's consent), § 2 and arts. I.4-88 and I.4-92 (transfer), which are not shown as exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Move the group A/B in-company derogation to exceptions and reflect it in the title; add the reservations of art. I.4-95 § 3 (§ 1 transmission to the worker's physician on request or with consent, art. I.4-92 transfer) as exceptions.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: art. I.4-88, third paragraph is an express derogation and art. I.4-95, § 3 is subject to §§ 1-2 and arts. I.4-88 and I.4-92. Custody successor lk-073e3662-5a0c-4a3f-bedb-9573e382c1ed carries the groups A/B derogation as an exception and its title says so; confidentiality successor lk-d7bcb18c-7a7c-4340-85c3-3d3c8d2b4584 lists § 1, § 2, I.4-88 and I.4-92 as exceptions and no longer states an unqualified rule.",
+          "resolutionEvidence": [
+            "p-bb617b144e325f8bd9b87a46",
+            "p-9de742ca248825904ee16771",
+            "p-aa5b2c7742de9646d1d53509"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f1] Exceptions are empty although the cited texts contain explicit derogations and reservations: art. I.4-88, third paragraph (groups A and B employers with a permanently present occupational physician may keep the file in the company) is presented as a 'condition', and art. I.4-95 § 3 makes the confidentiality duty subject to § 1 (transmission to the treating physician at the worker's request or with consent), § 2, art. I.4-88 and art. I.4-92 (transfer of parts a), b), d) to another medical-surveillance department when the worker changes employer, with consent). The title's 'all measures are taken so no one else can see it' therefore overstates the confidentiality rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Move the groups A/B derogation into exceptions and add the I.4-95 § 1 and I.4-92 reservations as exceptions to the confidentiality claim; qualify the title accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f2.",
+          "resolutionEvidence": [
+            "p-bb617b144e325f8bd9b87a46",
+            "p-9de742ca248825904ee16771",
+            "p-aa5b2c7742de9646d1d53509"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f2] The worker's access right (art. I.4-95 § 2, via art. 9 Patient Rights Act) is a separate right with a different actor, placed as a 'condition' of the custody obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Split the worker's access right into its own record or at least state it as a separate claim, not a condition.",
+          "resolutionNote": "Same as a/f1: access right split into lk-0cd0dd9f-4e7b-4f70-ac41-90e65c950bfd.",
+          "resolutionEvidence": ["p-9de742ca248825904ee16771"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32b2a5beb7699e1c909c1d7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb617b144e325f8bd9b87a46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319475e52cbc181e01660161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de742ca248825904ee16771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c47cdfbd38b2c1a0bb5060c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c4bfce2f9579065216590d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35550366a06e290a841c1d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7653e162771f7c3918b41c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec3f1f065a71d084ae93eb45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-162db0d63eb4508e9b4bb1e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-073e3662-5a0c-4a3f-bedb-9573e382c1ed",
+        "lk-d7bcb18c-7a7c-4340-85c3-3d3c8d2b4584",
+        "lk-0cd0dd9f-4e7b-4f70-ac41-90e65c950bfd"
+      ],
+      "unreadSources": [
+        "Patient Rights Act of 22 August 2002, art. 9 (referenced; not read)",
+        "Act of 22 August 2002 on patient rights, art. 9 (not checked)"
+      ],
+      "notes": "Split into atomic successors; successors carry SPLIT_FROM edges, the Act's or Code's scope and exclusions, entry-into-force and amendment dates, and unknowns. Original kept as history with lifecycle SPLIT and review cleared. Successor digests: lk-073e3662-5a0c-4a3f-bedb-9573e382c1ed f134339509ace6a7305bcbb42267a2fcc61c0be4535d04d6da89d2cde1a568e1, lk-d7bcb18c-7a7c-4340-85c3-3d3c8d2b4584 cb5d3ff4562b5b1b6fb4bc7414e98ad9808f080b1d63295245c7ecdda89568fc, lk-0cd0dd9f-4e7b-4f70-ac41-90e65c950bfd 747e7f0aa4e261cf0b186f4a6bb9694cd12c7dcfcb84ef567b1638dbd7926784"
+    },
+    {
+      "propositionId": "lk-a7163e7d-c744-4b58-a599-e08dcae2f116",
+      "inputSha256": "af69e8edde5b89f555e778d3fc521d07097f607bb91ac4c412120f5821aeecac",
+      "outputSha256": "fae1f3369e9fdb1df6fdf7142ac0ea24bda7fe501d9224b36a8f95c9bc1328d2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f1] Art. 6 (incompatibility of practising as an architect with being a contractor; applies to the person practising) and art. 2 § 2, 1° and 3° (conditions for a legal person to practise: no contractor or architect-official on its management body; contractors and architect-officials excluded from shareholding) are different provisions with different actors and independently amendable (art. 2 § 2 was replaced in 2024). The record also mixes in the unrelated majority and registration conditions of art. 2 § 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 6 incompatibility; (b) art. 2 § 2 conditions for an architect legal person (all five conditions, including the six-month regularisation period after death of a qualifying person and withdrawal by the Order), or limit (b) to the contractor exclusions with an explicit pointer to the remaining conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. 6 (unchanged since 1939) and art. 2, § 2 (replaced by the Act of 3 May 2024, in force 22 June 2024) are separate rules with different actors. Split into lk-5fe552ea-b232-4b39-9d89-19cff799effc (art. 6) and lk-157f0adf-9c09-4fd3-a2fd-f4b4415ebf81 (all five conditions of art. 2, § 2, the six-month regularisation after death and withdrawal by the Order council; transitional rules of the 2024 Act not archived, stated as unknown).",
+          "resolutionEvidence": [
+            "p-654988714ded6618ceecc162",
+            "p-7778f8fe16f386697a37e368",
+            "p-ab9dc17ed161902501003b33"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f2] Art. 2 § 2 1° and 3° exclude both contractors and architect-officials; the title mentions only contractors, and the shareholding exclusion refers to persons 'die gemeld zijn bij de raad van de Orde', which is not rendered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Mention the architect-official exclusion and the notification of shareholders to the Order's council.",
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-157f0adf-9c09-4fd3-a2fd-f4b4415ebf81 names the architect-official exclusion for the management body and shareholding and quotes the 'die gemeld zijn bij de raad van de Orde' wording, noting that its reach is unclear from the text.",
+          "resolutionEvidence": ["p-7778f8fe16f386697a37e368"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f1] Art. 2 § 2, 4° (the architect legal person may hold no participations in companies whose object or activities are incompatible with the architect profession) is directly relevant to contractor-architect structures but not mentioned; the 'conditions' entry lists other legal-person requirements that are not conditions of the art. 6 prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 2 § 2, 4° to the legal-person claim and relabel the other registration requirements as context.",
+          "resolutionNote": "lk-157f0adf-9c09-4fd3-a2fd-f4b4415ebf81 states art. 2, § 2, 4° (no participations in companies with incompatible object or activities); the other conditions are now the record's own conditions, not conditions of art. 6.",
+          "resolutionEvidence": ["p-7778f8fe16f386697a37e368"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-654988714ded6618ceecc162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7778f8fe16f386697a37e368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87223fdbb060612463d5769a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e28ad0b963933d984e016e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b40e1967740c43e7ac9787f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab9dc17ed161902501003b33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-5fe552ea-b232-4b39-9d89-19cff799effc",
+        "lk-157f0adf-9c09-4fd3-a2fd-f4b4415ebf81"
+      ],
+      "unreadSources": [],
+      "notes": "Split into atomic successors; successors carry SPLIT_FROM edges, the Act's or Code's scope and exclusions, entry-into-force and amendment dates, and unknowns. Original kept as history with lifecycle SPLIT and review cleared. Successor digests: lk-5fe552ea-b232-4b39-9d89-19cff799effc dc5a08292a881132bae3dbe1584e46c5261c8aad664e7c919953925ee425de72, lk-157f0adf-9c09-4fd3-a2fd-f4b4415ebf81 3d6c3d7e89f692b64ddc5fa06b76e33ba9646f06dbc18a0632ed1cc2a21c6ec0"
+    },
+    {
+      "propositionId": "lk-c82961ca-ba58-4409-bff8-a6cc7439d1ed",
+      "inputSha256": "717638010368ec2e929560cf3f9911547e28387e6bf9758263d5c8b06257f2b0",
+      "outputSha256": "5b791a92d8c9d7b0517cd70c3224f2317a14cf069c4c3155018285f9d306f8ce",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f1] The record joins the employer's prohibition to employ workers subject to compulsory vaccination without a valid card (art. VII.1-55), the temporary contra-indication rule and the vaccinating physician's duty to recall the worker (art. VII.1-61), the occupational physician's duty to give a signed card on the FPS model (art. VII.1-63, paras 1-2) and the employer's duties to keep the last three cards with the health-assessment forms, keep them available to the TWW medical inspector and hand them to the leaving worker (art. VII.1-63, paras 3-6). These have different actors (employer, arts-inenter, occupational physician) and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e9", "e10"],
+          "proposedCorrection": "Split into: employer prohibition with the temporary contra-indication as its exception (VII.1-55, VII.1-61 first para); physician recall duty; occupational physician card duty; employer card-keeping and hand-over duty.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against arts. VII.1-55, VII.1-61 and VII.1-63 (version of the royal decree of 12 May 2024, in force 20 June 2024). Split into lk-53e67891-38d6-4052-b27f-dd69fdcbb7c4 (employer prohibition with the temporary contra-indication as exception), lk-e46a0d7a-5f8b-44e6-bffc-92415257a0a9 (vaccinating physician's recall), lk-862b28b7-5d9c-46ce-9675-3dc39e02c21b (occupational physician's card on the FPS model) and lk-b6993379-cb7b-4eeb-90ee-746859da6e0d (employer keeps three cards, keeps them available, hands them over). Each states the title VII.1 scope (art. VII.1-1) and the unextracted annex VII.1-6 as unknown.",
+          "resolutionEvidence": [
+            "p-6f8433e7545c1b70020c1128",
+            "p-078125df03800fbb177ac49e",
+            "p-aea4887fe9eb822efa3d7e31",
+            "p-5a8148887b3828d1b19372f6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f2] 'Cards available at all times to the TWW medical inspector' and 'card drawn up and signed by the occupational physician on the FPS model' are obligations, not conditions of the prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e9", "e10"],
+          "proposedCorrection": "Record them as obligations in the split records.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Inspector availability is now part of the employer's action in lk-b6993379-cb7b-4eeb-90ee-746859da6e0d; the signed card on the FPS model is the occupational physician's action in lk-862b28b7-5d9c-46ce-9675-3dc39e02c21b, with the model stated as a form the binding text refers to.",
+          "resolutionEvidence": ["p-aea4887fe9eb822efa3d7e31"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f1] Availability to the TWW medical inspector and the physician's signed card on the FPS model are obligations (of the employer and the occupational physician respectively), not conditions of the prohibition; the FPS model is a form, correctly not stated as law but only referenced by the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e9", "e10"],
+          "proposedCorrection": "Restate these as part of the action (or as separate obligations) rather than conditions.",
+          "resolutionNote": "Same as a/f2.",
+          "resolutionEvidence": ["p-aea4887fe9eb822efa3d7e31"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f8433e7545c1b70020c1128",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-078125df03800fbb177ac49e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ecad8b5e5cfac59d2ac88e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcee25a180b50f854934d73e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf5ef35f1200c6b1839999de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-53e67891-38d6-4052-b27f-dd69fdcbb7c4",
+        "lk-e46a0d7a-5f8b-44e6-bffc-92415257a0a9",
+        "lk-862b28b7-5d9c-46ce-9675-3dc39e02c21b",
+        "lk-b6993379-cb7b-4eeb-90ee-746859da6e0d"
+      ],
+      "unreadSources": ["wellbeing-at-work-code-2017 annex VII.1-6 (not extracted)"],
+      "notes": "Split into atomic successors; successors carry SPLIT_FROM edges, the Act's or Code's scope and exclusions, entry-into-force and amendment dates, and unknowns. Original kept as history with lifecycle SPLIT and review cleared. Successor digests: lk-53e67891-38d6-4052-b27f-dd69fdcbb7c4 67e77c47da74591a561a6988b8d2a08fddcb5c918d3d22a9fa0cde8f68a2391c, lk-e46a0d7a-5f8b-44e6-bffc-92415257a0a9 7fe9fe8d56f659df86a12ec0fad1412d31501420dc14a07e04c5dc291b618bb1, lk-862b28b7-5d9c-46ce-9675-3dc39e02c21b 53bfed21c1c26309f238f3f20e2e2bcf0ff9232ac89ffcc3bcc0476023044e81, lk-b6993379-cb7b-4eeb-90ee-746859da6e0d 4e929e4054b456fea56dffd8c2109d10ea0f1bcaa6edf4ca8676573d0d7c298c"
+    },
+    {
+      "propositionId": "lk-d381f601-52f4-4f51-a519-d5ce1a64a1a3",
+      "inputSha256": "4fff06a79c3cde29263dd46dfe275d80449d4910011b29bbc84d80e8b1e85a7c",
+      "outputSha256": "e780c1ae3becfc34e3f2357f18a4bdb96029b54bca54d6a9d5f2f8e49afe0ba9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f1] The record bundles at least five distinct rules from three provisions and two Acts: the reservation of the title to diploma holders (art. 1 § 1), the fines for unlawful use and for altering the title (art. 10 paras 1-2), the fine for breaching art. 4 (art. 10 para 3, a different offender, already in lk-6d292207), the civil liability of architect legal persons for fines of their organs and appointees (art. 12) and the Order's duty to report infringements (Act of 26 June 1963, art. 2). Actors and triggers differ.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: title reservation with its fines (art. 1 § 1 and art. 10 paras 1-2); civil liability of legal persons (art. 12); Order's reporting duty (1963 Act art. 2). Drop the art. 4 fine here and link to lk-6d292207.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed. Split into lk-6cd2a290-5da2-4450-bd34-a2c904979403 (art. 1, § 1 with art. 10, first and second paragraphs), lk-45c3ac62-eb85-43e3-8b74-14affb4cf45a (art. 12 civil liability of legal persons) and lk-80371164-5b0f-4e8e-91a3-55fcd80abd89 (Act of 26 June 1963, art. 2, Order's reporting duty). The art. 4 fine (art. 10, third paragraph) is not carried over; it stays with the art. 4 duty in lk-6d292207-ef99-486d-8fdc-0b5d02c312dc.",
+          "resolutionEvidence": [
+            "p-7bd549fb4afb15abe674fff2",
+            "p-703159d59cb01216ba73bebc",
+            "p-9a8bdce85da30b120ad360ea",
+            "p-dd872e07c798716436ee401d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f2] The Order's reporting duty and the legal persons' civil liability are recorded as 'conditions' of the title prohibition. They are not prerequisites of the offence; read as conditions they would wrongly make the prohibition depend on a report by the Order or on the offender being a legal person.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Record them as separate obligations/consequences (see f1).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The reporting duty and the civil liability are no longer conditions: they are the obligations of lk-80371164-5b0f-4e8e-91a3-55fcd80abd89 and lk-45c3ac62-eb85-43e3-8b74-14affb4cf45a.",
+          "resolutionEvidence": ["p-9a8bdce85da30b120ad360ea", "p-dd872e07c798716436ee401d"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f1] The record bundles at least five independently amendable rules with different actors: title reservation (art. 1 § 1), fines for unlawful use/alteration of the title (art. 10 §§ 1-2), the fine for breach of the art. 4 duty (art. 10 § 3, a different offender: the building owner), civil liability of architect legal persons (art. 12) and the Order's duty to report (1963 Act art. 2). The actor field mixes the title usurper with the art. 4 offender, and the latter two rules are placed under 'conditions' although they are not prerequisites of the prohibition. The art. 4 fine duplicates lk-6d292207.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Keep this record to art. 1 § 1 and art. 10, first and second paragraphs (title usurpation/alteration and their fines); move art. 10 third paragraph to lk-6d292207 (already present), and art. 12 and the 1963 Act art. 2 reporting duty to separate records or limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1 and a/f2; the actor of the title successor is the person who assumes or alters the title only.",
+          "resolutionEvidence": [
+            "p-703159d59cb01216ba73bebc",
+            "p-9a8bdce85da30b120ad360ea",
+            "p-dd872e07c798716436ee401d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f2] The euro fines of art. 10 are subject to criminal surcharges (opdeciemen) under the general law; only the art. 4 fine carries this caveat.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Note that the stated amounts are before criminal surcharges.",
+          "resolutionNote": "lk-6cd2a290-5da2-4450-bd34-a2c904979403 states the fines as amounts before the criminal surcharges of the Act of 5 March 1952, art. 1 (archived: 2,5 opdecimes from 1 September 2026), without computing the increased amount.",
+          "resolutionEvidence": ["p-ffcd467d4bd7204ab2e43494"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-703159d59cb01216ba73bebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a8bdce85da30b120ad360ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd549fb4afb15abe674fff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd872e07c798716436ee401d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-452a4db420631fbcd121b8ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c72a398812f5c41c2c8d4889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9746ca84c388f345cf91d4f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd7bad8285a725caf2c541d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b40e1967740c43e7ac9787f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54b2cfe404c28d8510163ee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a0e262b41672c13b6e87c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-6cd2a290-5da2-4450-bd34-a2c904979403",
+        "lk-45c3ac62-eb85-43e3-8b74-14affb4cf45a",
+        "lk-80371164-5b0f-4e8e-91a3-55fcd80abd89"
+      ],
+      "unreadSources": [],
+      "notes": "Split into atomic successors; successors carry SPLIT_FROM edges, the Act's or Code's scope and exclusions, entry-into-force and amendment dates, and unknowns. Original kept as history with lifecycle SPLIT and review cleared. Successor digests: lk-6cd2a290-5da2-4450-bd34-a2c904979403 3169455a23d456f7b18ecb39c209cb81c3f15dd23a617166dab7af2ac41dbe9f, lk-45c3ac62-eb85-43e3-8b74-14affb4cf45a ee5aa5c8db8d7efeb908a5d23382dbfea55180e340f2b840c8a807ccf18fb93a, lk-80371164-5b0f-4e8e-91a3-55fcd80abd89 57216cdcef7735a13502e498b6c5c68beb780b0757bfdb7a3d9465f66629bd10"
+    },
+    {
+      "propositionId": "lk-fe57db13-9747-4483-a23e-db2dc311976f",
+      "inputSha256": "707d3b04d8f0657fb4e0780200ab78ebc2346874bbb66c9a6c4c09731442686c",
+      "outputSha256": "e0df3b8eaeb83b36ef0a25623ed600ded0fa88943091605e7c6df7fce57c7954",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f1] The record joins two mutually exclusive regimes with different actors and implementing articles: the 5% security of recognised sellers/contractors (Act art. 12 para 1, RD art. 3: lodging with the Deposit and Consignment Office, 30-day proof, drawing by the buyer, release in halves, 15-day release duty and interest) and the completion-or-refund guarantee of non-recognised sellers/contractors (Act art. 12 para 2, RD art. 4: joint surety by a credit institution, mortgage company or insurer, notary mention in the sale deed, 30-day certificate, end at provisional acceptance). Each is independently amendable and sanctioned separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e11", "e14"],
+          "proposedCorrection": "Split into (a) security of recognised sellers/contractors (Act art. 12 para 1 + RD art. 3), with the buyer's release duty possibly separate, and (b) completion/refund guarantee of non-recognised sellers/contractors (Act art. 12 paras 2-3 + RD art. 4); keep the Deposit Office currency notes on (a).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. 12, first and second paragraphs are mutually exclusive regimes implemented by RD arts. 3 and 4. Split into lk-a6a6457c-9d42-4db6-93fb-677fd75d7e15 (security lodging and proof, with the Deposit Office notes), lk-7ea0b22b-e165-4e49-b683-93da168d55f4 (buyer's drawing right and release in halves, 15-day release duty and interest) and lk-81e2256c-e3d4-46c8-bd54-78a356ee8667 (completion or refund guarantee of non-recognised sellers or contractors, with the privilege and the 2012 insurer option).",
+          "resolutionEvidence": [
+            "p-2a6a66654b2fb17346c311c4",
+            "p-78828b49887d5a6ae1fe3779",
+            "p-89b0b75e0ddd2891abf04dc4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-a f2] The buyer's right to draw on the security for losses from delay or non-performance is an entitlement, not an exception to the security obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Record it as an entitlement of the buyer/principal in the split record (a).",
+          "rootCause": "OTHER",
+          "resolutionNote": "The drawing right is now an entitlement in the action of lk-7ea0b22b-e165-4e49-b683-93da168d55f4, not an exception; lk-7ea0b22b-e165-4e49-b683-93da168d55f4 also notes that the release paragraph's reference to the 'fourth paragraph' is ambiguous after the 1993 insertion.",
+          "resolutionEvidence": ["p-78828b49887d5a6ae1fe3779"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f1] The buyer's right to draw on the security for losses from delay or non-performance is a right of the buyer, not an exception to the security obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Restate it as a separate claim (buyer's right) instead of an exception.",
+          "resolutionNote": "Same as a/f2.",
+          "resolutionEvidence": ["p-78828b49887d5a6ae1fe3779"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w8-58a7-b f2] The lodging forms of RD art. 3 second paragraph rest on repealed or uncertain instruments (1926 RD repealed, 1937 MD uncertain, 2020 RD on accepted deposits); the limitation says so correctly, but the action does not caution that the method of lodging is not established.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the action or timing that the accepted lodging forms today are unknown (see limitations).",
+          "resolutionNote": "lk-a6a6457c-9d42-4db6-93fb-677fd75d7e15 states in a limitation that the accepted lodging forms today are not established and that the record does not say how a security can be lodged in practice.",
+          "resolutionEvidence": ["p-78828b49887d5a6ae1fe3779"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a6a66654b2fb17346c311c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89b0b75e0ddd2891abf04dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa24d4c06202abc861badcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73e1f26d0f74ff0a6fa278f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-a6a6457c-9d42-4db6-93fb-677fd75d7e15",
+        "lk-7ea0b22b-e165-4e49-b683-93da168d55f4",
+        "lk-81e2256c-e3d4-46c8-bd54-78a356ee8667"
+      ],
+      "unreadSources": [
+        "deposit-consignment-office-act-2018-07-11 (not re-read by this reviewer)",
+        "contractor-recognition-act-1991 (not read)",
+        "ministerial decree of 23 January 1937 on global security (not archived)"
+      ],
+      "notes": "Split into atomic successors; successors carry SPLIT_FROM edges, the Act's or Code's scope and exclusions, entry-into-force and amendment dates, and unknowns. Original kept as history with lifecycle SPLIT and review cleared. Successor digests: lk-a6a6457c-9d42-4db6-93fb-677fd75d7e15 4c54b0a72ca0d2ffeacf79bb2700c46ec0c36508ed482bccdd6b0a2962569f07, lk-7ea0b22b-e165-4e49-b683-93da168d55f4 ab33d7eee85e5be7550b3959b90572abeffe646e8d1497ed866b10291f2036dc, lk-81e2256c-e3d4-46c8-bd54-78a356ee8667 d90ba91f3cce7b36d2aabc20290bb6d0c1fa3961b9a236c3e3452bf0d9b6484b"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-imp/run-lr5-opus-w8-58a7-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
