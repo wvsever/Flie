@@ -12,7 +12,7 @@ name: Flie merge queue wake-up
 # Labels written by the queue (workflow token) start no workflow.
 on:
   pull_request:
-    types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened]
+    types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened, synchronize]
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -26,10 +26,12 @@ jobs:
       (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' &&
       github.event.pull_request.head.repo.full_name == github.repository && (
         ((github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
-          (github.event.label.name == 'queue:ready' || (github.event.label.name == 'queue:priority' &&
+          (github.event.label.name == 'queue:ready' || ((github.event.label.name == 'queue:priority' ||
+            (github.event.action == 'unlabeled' && github.event.label.name == 'queue:blocked')) &&
             contains(github.event.pull_request.labels.*.name, 'queue:ready')))) ||
         ((github.event.action == 'ready_for_review' || github.event.action == 'converted_to_draft' ||
-          github.event.action == 'reopened') && contains(github.event.pull_request.labels.*.name, 'queue:ready'))))
+          github.event.action == 'reopened' || github.event.action == 'synchronize') &&
+          contains(github.event.pull_request.labels.*.name, 'queue:ready'))))
     # Only relevant jobs enter this group; keep the active router running. A
     # replacement pending router re-reads the whole durable queue.
     concurrency:
