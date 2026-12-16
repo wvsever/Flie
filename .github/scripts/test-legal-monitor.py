@@ -1,5 +1,6 @@
 """Synthetic tests for the monitoring report; no network or credentials."""
 import json
+import importlib.util
 import pathlib
 import subprocess
 import sys
@@ -7,6 +8,9 @@ import tempfile
 import unittest
 
 SCRIPT = pathlib.Path(__file__).with_name("legal-monitor-report.py")
+spec = importlib.util.spec_from_file_location("reuse", SCRIPT.with_name("legal-monitor-acquisition.py"))
+reuse = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(reuse)
 
 
 def write(path, data):
@@ -94,6 +98,34 @@ class MonitorReportTests(unittest.TestCase):
         registered["checkedAt"] = "2026-12-14T12:00:00Z"
         write(p, registered)
         self.assertEqual(first["fingerprint"], self.run_report()["fingerprint"])
+
+    def test_primary_candidates_owned_by_acquisition(self):
+        manifest = {"sources": [{"id":"act","authority":"LEGISLATION"},
+                                {"id":"guide","authority":"INSTRUCTION"}]}
+        self.assertEqual([r["id"] for r in reuse.monitor_manifest(manifest)["sources"]], ["guide"])
+
+    def test_reuse_metadata_without_raw_copy(self):
+        folder = self.root / "reuse"
+        folder.mkdir()
+        (folder / "run-id").write_text("123")
+        write(folder / "123/acquisition-report.json", {
+            "status":"UNREVIEWED_CANDIDATES_ONLY",
+            "results":[{"id":"act","authority":"LEGISLATION","outcome":"DOWNLOADED_UNREVIEWED",
+                        "sha256":"e"*64,"file":"act.html","url":"https://example.invalid/"}]})
+        report = reuse.combine({"results":[]}, folder)
+        self.assertEqual(report["counts"], {"DOWNLOADED_UNREVIEWED":1})
+        self.assertEqual(report["results"][0]["acquisitionRunId"], "123")
+        self.assertNotIn("file", report["results"][0])
+        self.assertNotIn("url", report["results"][0])
+        write(self.root / "candidates/acquisition-report.json", report)
+        monitored = self.run_report()
+        self.assertEqual(monitored["dedicatedAcquisition"]["runId"], "123")
+        self.assertEqual(next(r for r in monitored["review"] if r["id"] == "act")["acquisitionRunId"], "123")
+
+    def test_missing_artifact_does_not_trigger_redownload(self):
+        report = reuse.combine({"results":[]}, self.root / "absent")
+        self.assertEqual(report["dedicatedAcquisition"]["status"], "UNAVAILABLE")
+        self.assertEqual(report["results"], [])
 
 
 if __name__ == "__main__":
