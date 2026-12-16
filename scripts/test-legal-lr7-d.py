@@ -1,4 +1,5 @@
 """LR7-D routing safety fixtures."""
+import datetime
 import importlib.util
 import pathlib
 import unittest
@@ -12,6 +13,59 @@ def row():
     return {"state":"ASSESSED", "conflicts":[], "productRelevance":{"construction":"DIRECT","logistics":"UNKNOWN"},
             "unreadOrMissingSources":[], "sourceRegistryIssues":[], "unresolvedDependencies":[],
             "structuredFindingLinks":[], "unknownDimensions":[]}
+
+
+class OperationalThroughputTests(unittest.TestCase):
+    def fixture(self):
+        bindings = {"baseCommit": "commit", "asOf": "2026-12-16"}
+        projection = {**bindings, "policyVersion": "p", "corpusDigest": "c", "sourceRegistryDigest": "s",
+                      "evidenceValidationPerformed": True, "summary": {}}
+        totals = dict.fromkeys(("population", "currentlyRejected", "currentRevisionImproved",
+                               "improvedWithoutCurrentDigestFinalReview", "improvedWithCurrentDigestFinalReview",
+                               "improvedWithExistingGateReady"), 0)
+        report = {**bindings, "summary": {"auditMetrics": {"total": totals, "formalLR7Acceptance": "NOT_ATTESTED"}}}
+        ledger = {**bindings, "observations": [], "summary": {"verifiedClosures": 0, "states": {},
+                  "closureVerificationStatus": "EXPLICIT_SAME_PROPOSITION_ATTESTATIONS_ONLY"}}
+        return projection, ledger, report
+
+    def observation(self, name, dates, closed=True):
+        return {"observationId": name, "closureVerified": closed, "resolutionHistory": [
+            {"completedAt": d, "currentEvidenceValid": True, "outcome": "RESOLVED", "disputed": False}
+            for d in dates]}
+
+    def test_windows_count_current_observations_not_attestations_or_distinct_defects(self):
+        p, l, r = self.fixture()
+        l["observations"] = [self.observation("a", ["2026-12-16T11:30:00Z", "2026-12-16T11:45:00Z"]),
+                             self.observation("b", ["2026-12-16T11:00:00Z"]),
+                             self.observation("stale", ["2026-12-16T11:55:00Z"], False),
+                             self.observation("missing", [None]),
+                             self.observation("future", ["2026-12-16T12:01:00Z"])]
+        l["summary"]["verifiedClosures"] = 4
+        end = datetime.datetime(2026, 12, 16, 12, tzinfo=datetime.timezone.utc)
+        result = mod.operational_throughput(p, l, r, end, hours=(1,))
+        w = result["windowsHours"]["1"]
+        self.assertEqual(w["current"]["currentVerifiedObservationClosuresByReviewCompletion"], 1)
+        self.assertEqual(w["preceding"]["currentVerifiedObservationClosuresByReviewCompletion"], 1)
+        self.assertIsNone(w["current"]["distinctVerifiedLegalDefectsResolvedPerHour"])
+        self.assertEqual(result["verifiedClosureObservationTimestampCoverage"],
+                         {"dated": 2, "missingOrInvalid": 1, "afterSnapshot": 1})
+        self.assertEqual(result["currentlyVerifiedClosureObservations"], 4)
+        p["evidenceValidationPerformed"] = False
+        unvalidated = mod.operational_throughput(p, l, r, end, hours=(1,))
+        self.assertIsNone(unvalidated["windowsHours"]["1"]["current"]["observedPerHour"])
+        self.assertIsNone(unvalidated["currentlyVerifiedClosureObservations"])
+
+    def test_mismatched_snapshot_and_duplicate_observation_fail_closed(self):
+        p, l, r = self.fixture()
+        end = datetime.datetime(2026, 12, 16, 12, tzinfo=datetime.timezone.utc)
+        l["baseCommit"] = "different"
+        with self.assertRaisesRegex(ValueError, "snapshot mismatch"):
+            mod.operational_throughput(p, l, r, end)
+        l["baseCommit"] = p["baseCommit"]
+        o = self.observation("a", ["2026-12-16T11:30:00Z"])
+        l["observations"] = [o, o]
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            mod.operational_throughput(p, l, r, end)
 
 
 class RoutingTests(unittest.TestCase):

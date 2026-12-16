@@ -134,3 +134,9 @@ withdrawal of an incorrect finding; those remain unresolved until explicitly
 supported. Historical attestations are not proof that their temporal scope
 was valid at publication. No existing correction or bare final PASS is
 retroactively treated as closure.
+
+## Operational throughput projection
+
+The existing LR7-D reconciliation artifact includes `operational-throughput.json`, with the same commit, corpus, source registry, policy and legal applicability date as the evidence-validated projection. It also exposes a compact summary in the existing reconciliation JSON and Markdown. No new workflow or legal approval mechanism is introduced.
+
+The 1-, 6-, 24-, 168- and 720-hour windows and their preceding equivalents count currently independently verified finding observations by earliest currently valid final-review completion time. These are current-snapshot cohorts, not historical closure events or publication throughput. The checkout committer timestamp anchors deterministic windows. Missing, invalid and after-snapshot review timestamps are counted separately. Multiple attestations of one observation cannot inflate closure counts; multiple observations of one underlying defect are not assumed equivalent. Distinct verified legal defect throughput and gross/net historical closure throughput remain UNKNOWN until semantic reconciliation and publication/validity history are available. An unvalidated projection reports unavailable closure metrics, not zero.

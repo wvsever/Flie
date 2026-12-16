@@ -4,9 +4,11 @@ No routing decision is a claim, legal correction, formal review or release.
 """
 import argparse
 import collections
+import datetime
 import importlib.util
 import json
 import pathlib
+import subprocess
 
 from legalfactory import finding_ledger, protocol, quality, queue, rejection_inventory
 
@@ -237,6 +239,125 @@ def markdown(report):
     return "\n".join(lines)
 
 
+def operational_timestamp(value):
+    """Only offset-aware timestamps are eligible for reporting windows."""
+    if not isinstance(value, str):
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return dt.astimezone(datetime.timezone.utc) if dt.tzinfo is not None else None
+    except (ValueError, OverflowError):
+        return None
+
+
+def operational_throughput(projection, ledger, report, end, hours=(1, 6, 24, 168, 720)):
+    """Current-snapshot cohorts by review completion time, not historical closure events.
+
+    The ledger attests to current observation closure, not semantic equivalence between
+    observations or the instant closure was first published. Do not invent either.
+    """
+    if any(x["baseCommit"] != projection["baseCommit"] or x["asOf"] != projection["asOf"]
+           for x in (ledger, report)):
+        raise ValueError("operational report snapshot mismatch")
+    if end.tzinfo is None or any(h <= 0 for h in hours):
+        raise ValueError("invalid operational window")
+    end = end.astimezone(datetime.timezone.utc)
+    observations = ledger["observations"]
+    if len({o["observationId"] for o in observations}) != len(observations):
+        raise ValueError("duplicate material finding observation")
+    evidence_validated = projection.get("evidenceValidationPerformed") is True
+    closed = [o for o in observations if o["closureVerified"]]
+    if len(closed) != ledger["summary"]["verifiedClosures"]:
+        raise ValueError("material finding closure count mismatch")
+    dated = []
+    missing = 0
+    future = 0
+    # One unit per explicitly closed origin observation; multiple attestations never
+    # create extra closed units. Any missing candidate time makes the earliest unknown.
+    for o in closed:
+        valid = [r for r in o["resolutionHistory"] if r["currentEvidenceValid"]
+                 and r["outcome"] == "RESOLVED" and not r["disputed"]]
+        times = [operational_timestamp(r.get("completedAt")) for r in valid]
+        if not times or any(t is None for t in times):
+            missing += 1
+        elif any(t > end for t in times):
+            future += 1
+        else:
+            dated.append(min(times))
+
+    def window(start, stop):
+        count = sum(start < t <= stop for t in dated) if evidence_validated else None
+        return {"startExclusive": start.isoformat(), "endInclusive": stop.isoformat(),
+                "currentVerifiedObservationClosuresByReviewCompletion": count,
+                "observedPerHour": round(count / ((stop - start).total_seconds() / 3600), 6)
+                if count is not None else None,
+                "distinctVerifiedLegalDefectsResolved": None,
+                "distinctVerifiedLegalDefectsResolvedPerHour": None}
+
+    windows = {}
+    for h in hours:
+        boundary = end - datetime.timedelta(hours=h)
+        current = window(boundary, end)
+        previous = window(boundary - datetime.timedelta(hours=h), boundary)
+        windows[str(h)] = {"current": current, "preceding": previous}
+    totals = report["summary"]["auditMetrics"]["total"]
+    return {
+        "schemaVersion": "1.0.0", "baseCommit": projection["baseCommit"],
+        "asOf": projection["asOf"], "policyVersion": projection["policyVersion"],
+        "corpusDigest": projection["corpusDigest"],
+        "sourceRegistryDigest": projection["sourceRegistryDigest"],
+        "ledgerDigest": projection.get("ledgerDigest"),
+        "windowEnd": end.isoformat(), "windowEndSource": "CHECKOUT_GIT_COMMITTER_TIMESTAMP",
+        "eventTimestampSource": "REVIEW_RESULT_COMPLETED_AT_AGENT_REPORTED",
+        "evidenceValidationPerformed": evidence_validated,
+        "closureVerificationStatus": ledger["summary"]["closureVerificationStatus"],
+        "materialFindingObservations": len(observations),
+        "currentlyVerifiedClosureObservations": len(closed) if evidence_validated else None,
+        "verifiedClosureObservationTimestampCoverage": {
+            "dated": len(dated) if evidence_validated else None,
+            "missingOrInvalid": missing if evidence_validated else None,
+            "afterSnapshot": future if evidence_validated else None},
+        "distinctUnderlyingDefectCount": None,
+        "distinctLegalClosureThroughputStatus": "UNKNOWN_SEMANTIC_DEDUPLICATION_AND_PUBLICATION_HISTORY",
+        "historicalGrossAndNetClosureThroughputStatus": "UNKNOWN_NO_HISTORICAL_VALIDITY_SNAPSHOTS",
+        "currentQualityPopulation": {k: projection["summary"].get(k) for k in (
+            "propositions", "validAssessments", "currentlyValidAssessments", "staleAssessments",
+            "crossDateValidAssessments", "publishedTemporalAttestations", "currentlyUsableTemporalAttestations",
+            "publishedAdversarialAssessments", "currentAdversarialAssessments", "currentOpenMaterialFindings")},
+        "currentRemediationCohort": {k: totals[k] for k in (
+            "population", "currentlyRejected", "currentRevisionImproved",
+            "improvedWithoutCurrentDigestFinalReview", "improvedWithCurrentDigestFinalReview",
+            "improvedWithExistingGateReady")},
+        "formalLR7Acceptance": report["summary"]["auditMetrics"]["formalLR7Acceptance"],
+        "findingObservationStates": ledger["summary"]["states"],
+        "windowsHours": windows,
+        "limitations": [
+            "All windows retrospectively filter one current evidence-validated snapshot, not historical snapshots.",
+            "Completion timestamps are reviewer-reported, not first publication or first closure timestamps.",
+            "Multiple origin observations can concern one legal defect; semantic match candidates are not equivalence.",
+            "No inference of restored validity, reopened events, review quorum or legal acceptance from current counts.",
+            "No live claim or executor history is included in this projection."
+        ]}
+
+
+def operational_markdown(report):
+    count = report["currentlyVerifiedClosureObservations"]
+    lines = ["## Operational throughput: current-snapshot closure observations", "",
+             "Distinct independently verified legal defects resolved per hour: **UNKNOWN**.", "",
+             "Current verified finding observation closures: " + ("UNKNOWN" if count is None else str(count)),
+             "", "Window end (UTC): " + report["windowEnd"], "",
+             "| Hours | Current window | Preceding window |", "| ---: | ---: | ---: |"]
+    for hours, comparison in report["windowsHours"].items():
+        def display(w):
+            n = w["currentVerifiedObservationClosuresByReviewCompletion"]
+            return "UNKNOWN" if n is None else str(n)
+        lines.append(f"| {hours} | {display(comparison['current'])} | {display(comparison['preceding'])} |")
+    lines += ["", "Counts use currently verified observations and review completion timestamps, not publication events.",
+              "The preceding window is not a historical snapshot; no distinct-defect throughput or net closure is inferred.",
+              ""]
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("inventory", "projection", "baseline-dir", "output"):
@@ -281,9 +402,19 @@ def main():
             "currentProjectionCoverage":sum(bool(r["currentAssessments"]) for r in rr),
             "existingGateReady":sum(r["readinessVerifiedByExistingGate"] for r in rr)}
     report["summary"]["sameSnapshotDateFilterComparison"] = comparison
+    # Anchor to the checkout, not wall-clock time, preserving deterministic LR7 reruns.
+    end = operational_timestamp(subprocess.check_output(
+        ["git", "show", "-s", "--format=%cI", projection["baseCommit"]], cwd=root, text=True).strip())
+    if end is None:
+        raise ValueError("missing checkout committer timestamp")
+    operational = operational_throughput(projection, ledger, report, end)
+    report["summary"]["operationalThroughput"] = operational
     output.mkdir(parents=True, exist_ok=True)
     (output / "reconciliation.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
-    (output / "reconciliation.md").write_text(markdown(report) + "\n" + finding_ledger.markdown(ledger), encoding="utf-8")
+    (output / "reconciliation.md").write_text(
+        markdown(report) + "\n" + finding_ledger.markdown(ledger) + "\n" + operational_markdown(operational),
+        encoding="utf-8")
+    (output / "operational-throughput.json").write_text(rejection_inventory.stable(operational), encoding="utf-8")
     (output / "finding-ledger.json").write_text(rejection_inventory.stable(ledger), encoding="utf-8")
     (output / "finding-ledger.md").write_text(finding_ledger.markdown(ledger), encoding="utf-8")
 
