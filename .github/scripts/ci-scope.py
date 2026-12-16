@@ -24,6 +24,7 @@ PROPOSITION = re.compile(
 # evidence validation still run in legal mode.
 LEGAL_RECORD = re.compile(
     r"docs/legal-knowledge/review/(?:"
+    r"lr7-c-acceptance-[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|"
     r"results/[A-Za-z0-9_.-]+\.json|"
     r"assessments/qa-[0-9a-f]{64}\.json|"
     r"runs/[A-Za-z0-9_.-]+\.jsonl|"
@@ -54,7 +55,7 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 
-def pr_mode(event):
+def pr_mode(event, changed=None):
     pr = event["pull_request"]
     base, head = pr["base"]["sha"], pr["head"]["sha"]
     # Checkout uses the synthetic PR merge commit. Verify both parents before
@@ -81,10 +82,10 @@ def pr_mode(event):
             return "full"
         print(f"PR merge base advanced from {base[:12]} to {actual_base[:12]}; classifying tested tree",
               file=sys.stderr)
-    return diff_mode(actual_base)
+    return diff_mode(actual_base, changed)
 
 
-def push_mode(event):
+def push_mode(event, changed=None):
     base, head = event["before"], event["after"]
     # New branches, forced updates and unverifiable commit ranges fail closed.
     if event.get("forced") or not re.fullmatch(r"[0-9a-f]{40}", base):
@@ -92,10 +93,10 @@ def push_mode(event):
     if base == "0" * 40 or git("rev-parse", "HEAD").decode().strip() != head:
         return "full"
     git("merge-base", "--is-ancestor", base, head)
-    return diff_mode(base)
+    return diff_mode(base, changed)
 
 
-def dispatch_mode(env):
+def dispatch_mode(env, changed=None):
     ref, sha = env.get("GITHUB_REF", ""), env.get("GITHUB_SHA", "")
     if env.get("CI_FULL", "").lower() == "true" or not ref.startswith("refs/heads/") or ref == "refs/heads/main":
         return "full"
@@ -107,15 +108,16 @@ def dispatch_mode(env):
         return "full"
     if base != main:
         print(f"Branch is behind main; classifying its own changes since merge base {base[:12]}", file=sys.stderr)
-    return diff_mode(base)
+    return diff_mode(base, changed)
 
 
-def diff_mode(base):
+def diff_mode(base, changed=None):
     raw = git("diff", "--raw", "-z", "--no-renames", base, "HEAD")
     records = raw.split(b"\0")
     if records[-1] != b"" or (len(records) - 1) % 2:
         return "full"
     paths = []
+    existing = []
     for i in range(0, len(records) - 1, 2):
         fields = records[i].split()
         # Symlinks, submodules, executable or other unusual modes require full CI.
@@ -125,26 +127,45 @@ def diff_mode(base):
             return "full"
         if fields[4] not in (b"A", b"D", b"M"):
             return "full"
-        paths.append(records[i + 1].decode("utf-8"))
-    return classify(paths)
+        path = records[i + 1].decode("utf-8")
+        paths.append(path)
+        if fields[4] != b"D":
+            existing.append(path)
+    mode = classify(paths)
+    if changed is not None and mode == "legal":
+        changed.extend(existing)
+    return mode
+
+
+def format_manifest(mode, changed):
+    # Bound job output and environment size; unusually large batches run full CI.
+    manifest = json.dumps(changed, ensure_ascii=True, separators=(",", ":"))
+    if mode == "legal" and len(manifest) <= 24000:
+        return mode, manifest
+    return ("full" if mode == "legal" else mode), "[]"
 
 
 def main():
     mode = "full"
+    changed = []
     event_name = os.environ.get("GITHUB_EVENT_NAME")
     if event_name in ("pull_request", "push", "workflow_dispatch"):
         try:
             if event_name == "workflow_dispatch":
-                mode = dispatch_mode(os.environ)
+                mode = dispatch_mode(os.environ, changed)
             else:
                 with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
                     event = json.load(file)
-                mode = pr_mode(event) if event_name == "pull_request" else push_mode(event)
+                mode = pr_mode(event, changed) if event_name == "pull_request" else push_mode(event, changed)
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
             print(f"Change detection unavailable; full CI required: {exc}", file=sys.stderr)
+    mode, manifest = format_manifest(mode, changed)
+    head = git("rev-parse", "HEAD").decode().strip() if mode == "legal" else ""
+    if mode == "legal" and not re.fullmatch(r"[0-9a-f]{40}", head):
+        mode, manifest, head = "full", "[]", ""
     print(f"CI mode: {mode}")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-        output.write(f"mode={mode}\n")
+        output.write(f"mode={mode}\nformat_paths={manifest}\nformat_head={head}\n")
 
 
 if __name__ == "__main__":
