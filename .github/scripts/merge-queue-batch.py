@@ -698,9 +698,16 @@ def step(q, owner, owner_token, size):
             q.notice("Exact integration group is in infrastructure cooldown; ordinary queue continues")
             return "fallback"
         try:
-            return start(q, data, owner)
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
-            reason = _recovery.diagnostic(q.notice, "START_GROUP", error)
+            outcome = start(q, data, owner)
+            if outcome != "fallback":
+                return outcome
+            # A matching group may have appeared since the initial listing.
+            if any(p.get("state") == "open" for p in prior_groups(q, branch(data))):
+                return "busy"
+            return "fallback"
+        except (Ineligible, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            reason = ("GROUP_IDENTITY_UNCERTAIN" if isinstance(error, Ineligible) else
+                      _recovery.diagnostic(q.notice, "START_GROUP", error))
             # A POST may have committed even if the response was lost. Never
             # continue to ordinary merging until GitHub confirms no active group.
             try:
