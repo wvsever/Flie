@@ -69,6 +69,8 @@ jobs:
     timeout-minutes: 25
     env:
       BASELINE: 1010f6d86f5121ce6b42cfc43b64b69c545d7df8 # LR7-D baseline cohort commit
+      # Emit LR7-E counts from the freshly computed LR7-D projection, not an external report.
+      LR7_CI_RETRIEVAL_COUNTS: 'true'
     steps:
       # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
       # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
@@ -227,12 +229,13 @@ jobs:
         env:
           REPEAT: ${{ steps.scope.outputs.repeat }}
         run: |
-          # Reuses the evidence cache LR7-D just filled; nothing is written to the repository.
-          mkdir -p .cache/legal-quality
-          cp "$RUNNER_TEMP/lr7-evidence-cache/evidence-cache.json" .cache/legal-quality/evidence-cache.json
-          asof=$(git log -1 --format=%cs)
-          python3 scripts/legal-factory.py retrieve --as-of "$asof" --counts > "$RUNNER_TEMP/lr7-e-counts.json"
+          # The validated projection generated these counts in the same process, using the same as-of date.
+          cp "$RUNNER_TEMP/lr7-d-quality/retrieval-counts.json" "$RUNNER_TEMP/lr7-e-counts.json"
           if [ "$REPEAT" = true ]; then
+            # On comprehensive runs independently rebuild and compare with the normal retrieval command.
+            mkdir -p .cache/legal-quality
+            cp "$RUNNER_TEMP/lr7-evidence-cache/evidence-cache.json" .cache/legal-quality/evidence-cache.json
+            asof=$(git log -1 --format=%cs)
             python3 scripts/legal-factory.py retrieve --as-of "$asof" --counts | diff "$RUNNER_TEMP/lr7-e-counts.json" -
           fi
           git diff --exit-code

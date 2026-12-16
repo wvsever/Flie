@@ -844,13 +844,21 @@ def markdown(report):
     return "\n".join(lines)+"\n"
 
 
-def run(root, output, as_of, ledger=None, ledger_at=None, validate_evidence=False):
+def run(root, output, as_of, ledger=None, ledger_at=None, validate_evidence=False, retrieval_counts=False):
     root, output = pathlib.Path(root).resolve(), pathlib.Path(output).resolve()
     require(not output.is_relative_to(root), "output must be outside repository")
     output.mkdir(parents=True, exist_ok=True)
+    require(not retrieval_counts or (validate_evidence and not ledger and not ledger_at),
+            "combined retrieval counts require evidence validation without a claims ledger")
     data = json.loads(pathlib.Path(ledger).read_bytes()) if ledger else None
     report = build(root, as_of, data, ledger_at, output / "evidence-cache.json" if validate_evidence else None)
     (output / "quality-projection.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
     (output / "quality-baseline.md").write_text(markdown(report), encoding="utf-8")
     print(markdown(report))
-    return 1 if report["invalidAssessments"] or report["invalidResults"] or report["temporalAttestations"]["invalid"] else 0
+    invalid = report["invalidAssessments"] or report["invalidResults"] or report["temporalAttestations"]["invalid"]
+    if invalid:
+        return 1
+    if retrieval_counts:
+        from . import retrieval
+        (output / "retrieval-counts.json").write_bytes(retrieval.counts_from_fresh_report(root, report))
+    return 0
