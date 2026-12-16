@@ -51,13 +51,33 @@ class BacklogTests(unittest.TestCase):
         c = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=nld", "clp")
         self.assertEqual(b.match_labels(["NUMAC 2026003125", "Regulation (EU) 2024/2865"], [a,c]), {"heritage","clp"})
         self.assertFalse(b.match_labels(["NUMAC 20260031250", "unidentified act"], [a,c]))
-        impact = {"heritage":{"p1":{"priority":"P1","historicalConstructionLead":True}},
+        consolidated = self.row("https://publications.europa.eu/resource/celex/02024R2865-20261201?language=nld")
+        self.assertEqual(b.instrument_keys(consolidated), {("CELEX","32024R2865")})
+        impact = {"heritage":{"p1":{"priority":"P1","activeRejected":True,"historicalConstructionLead":True}},
                   "clp":{"p2":{"priority":"P2","historicalConstructionLead":True},
                          "p3":{"priority":"P2","historicalConstructionLead":True}}}
         rows, _ = b.build(pathlib.Path("."), [], [a,c], {}, set(), {"heritage":{"p1"},"clp":{"p2","p3"}},
                           set(), {}, "2026-12-16", 10, impact)
         self.assertEqual(rows[0]["sourceIds"], ["heritage"])
         self.assertEqual(rows[0]["historicalP0P1ConstructionLeadCount"], 1)
+
+    def test_coverage_leads_deduplicate_and_preserve_unknown_relevance(self):
+        a = self.row("https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel", "heritage")
+        pid = "lk-11111111-1111-4111-8111-111111111111"
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            props = root / "docs/legal-knowledge/propositions"
+            props.mkdir(parents=True)
+            (props / (pid+".json")).write_text(json.dumps({"priority":{"level":"P0"},"review":{"decision":"REJECTED"}}))
+            path = root / "coverage.json"
+            row = {"source":"NUMAC 2026003125","materialFindings":2,"directPropositionIds":[pid]}
+            path.write_text(json.dumps({"version":"1.0.0","sourceRegistryDigest":"a","priorities":[row,row]}))
+            impact = {}
+            self.assertEqual(b.load_coverage(path, root, [a], impact, "b")["status"], "STALE_REGISTRY")
+            self.assertFalse(impact)
+            self.assertEqual(b.load_coverage(path, root, [a], impact, "a")["distinctMatchedPropositions"], 1)
+            self.assertTrue(impact["heritage"][pid]["activeRejected"])
+            self.assertFalse(impact["heritage"][pid]["historicalConstructionLead"])
 
     def test_native_dependency_hints_are_digest_bound(self):
         a = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=nld", "clp")
