@@ -69,6 +69,8 @@ import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
 import * as snags from '../application/snags';
 import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
+import * as groundWorks from '../application/ground-works';
+import { D1GroundWorksStore } from './adapters/d1-ground-works-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
 import * as snagLinks from '../application/snag-links';
@@ -141,11 +143,17 @@ import {
   type AgencyInvoiceDeps,
 } from '../application/agency-invoices';
 import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
+import * as invoices from '../application/invoices';
+import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import { sendPermitReminders } from '../application/site-permit-reminders';
 import * as lendingNotes from '../application/lending-notes';
+import * as welcome from '../application/welcome';
+import { D1WelcomeStore } from './adapters/d1-welcome-store';
+import * as quotations from '../application/quotations';
+import { D1QuotationStore } from './adapters/d1-quotation-store';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
 import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
@@ -155,7 +163,12 @@ import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
+import * as workRulesHours from '../application/work-rules-hours';
+import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
 import * as jointCommittees from '../application/joint-committees';
+import * as workerCategories from '../application/worker-categories';
+import * as economicUnemployment from '../application/economic-unemployment';
+import { D1EconomicNoticeStore } from './adapters/d1-economic-notice-store';
 import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
 import {
   emailSignature,
@@ -248,11 +261,13 @@ interface Context {
     CrewMessageDeps &
     SiteDiaryDeps &
     SnagDeps &
+    groundWorks.GroundWorksDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
     DossierDeps &
     AgencyInvoiceDeps &
+    invoices.InvoiceDeps &
     safety.SafetyDeps &
     SignatureDeps &
     PlanningDeps &
@@ -670,6 +685,43 @@ const SITE_HANDLERS = {
     }),
   'agencyInvoiceLine.update': siteMutation((c, b) => changeInvoiceLine(c.sites, c.actor, id(c), b)),
   'agencyInvoiceLine.decide': siteMutation((c, b) => decideInvoiceLine(c.sites, c.actor, id(c), b)),
+  'invoices.list': siteRead(
+    (c) => invoices.listInvoices(c.sites, c.actor),
+    (value) => value,
+  ),
+  'invoices.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await invoices.createInvoice(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'invoice.get': siteRead(
+    (c) => invoices.readInvoice(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'invoice.update': siteMutation((c, b) => invoices.updateInvoice(c.sites, c.actor, id(c), b)),
+  'invoice.discard': siteMutation((c, b) => invoices.discardInvoice(c.sites, c.actor, id(c), b)),
+  'invoice.issue': siteMutation((c, b) => invoices.issueInvoice(c.sites, c.actor, id(c), b)),
+  'invoice.lines.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await invoices.addInvoiceLine(c.sites, c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'invoice.line.remove': siteMutation((c, b) =>
+    invoices.removeInvoiceLine(c.sites, c.actor, id(c), c.params['lineId'] ?? '', b),
+  ),
+  'project.billable': siteRead(
+    (c) => invoices.readBillable(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'invoiceTaxCodes.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await invoices.addTaxCode(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'invoiceTaxCode.update': siteMutation((c, b) =>
+    invoices.updateTaxCode(c.sites, c.actor, id(c), b),
+  ),
+  'invoiceSettings.save': siteMutation((c, b) => invoices.saveInvoiceSettings(c.sites, c.actor, b)),
   'safety.get': siteRead(
     (c) => safety.readSafety(c.sites, c.actor),
     (value) => value,
@@ -913,6 +965,66 @@ const SITE_HANDLERS = {
       bytes,
     );
     return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
+  'workOrder.groundWorks.get': siteRead(
+    (c) => groundWorks.readGroundWorksPage(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.groundWorks.put': siteMutation((c, b) =>
+    groundWorks.saveGroundWorks(c.sites, c.actor, id(c), b),
+  ),
+  'workOrder.groundFindings.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await groundWorks.recordFinding(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored finding, so a resend from the outbox is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.finding,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'groundFinding.report': siteMutation(async (c, b) => {
+    const result = await groundWorks.reportFinding(c.sites, c.actor, id(c), b);
+    return result.ok ? { ok: true, value: result.value.finding } : result;
+  }),
+  'groundFinding.photo.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await groundWorks.uploadFindingPhoto(
+      c.sites,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'groundFinding.photo.get': async (c) => {
+    const result = await groundWorks.readFindingPhoto(
+      c.sites,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
   },
   'snag.photo.get': async (c) => {
     const result = await snags.readSnagPhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? '');
@@ -1388,11 +1500,86 @@ const SITE_PERMIT_HANDLERS = {
   'readyCheck.get': siteRead(
     (c) =>
       readyCheckInputs(
-        { ...c.sites, permits: new D1SitePermitStore(c.env.DB) },
+        {
+          ...c.sites,
+          permits: new D1SitePermitStore(c.env.DB),
+          welcome: new D1WelcomeStore(c.env.DB),
+        },
         c.actor,
         c.url.searchParams.get('date'),
       ),
     (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065). */
+function welcomeDeps(c: Context): welcome.WelcomeDeps {
+  return { ...c.sites, welcome: new D1WelcomeStore(c.env.DB) };
+}
+
+const WELCOME_HANDLERS = {
+  'welcomeRecords.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await welcome.recordWelcome(welcomeDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'welcomeRecord.remove': siteMutation((c, b) =>
+    welcome.withdrawWelcome(welcomeDeps(c), c.actor, id(c), b),
+  ),
+  'workstationSheet.save': siteMutation((c, b) =>
+    welcome.saveWorkstationSheet(welcomeDeps(c), c.actor, id(c), b),
+  ),
+  'workstationSheet.remove': siteMutation((c, b) =>
+    welcome.removeWorkstationSheet(welcomeDeps(c), c.actor, id(c), b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Itemised quotations and tax codes (B1, ADR 0067); administrators only. */
+function quotationDeps(c: Context): quotations.QuotationDeps {
+  return {
+    quotations: new D1QuotationStore(c.env.DB),
+    sites: c.sites.store,
+    clock: c.sites.clock,
+    newId: () => crypto.randomUUID(),
+  };
+}
+
+const QUOTATION_HANDLERS = {
+  'taxCodes.list': siteRead(
+    (c) => quotations.listTaxCodes(quotationDeps(c), c.actor),
+    (value) => value,
+  ),
+  'taxCodes.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await quotations.addTaxCode(quotationDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'taxCode.update': siteMutation((c, b) =>
+    quotations.updateTaxCode(quotationDeps(c), c.actor, id(c), b),
+  ),
+  'quotations.list': siteRead(
+    (c) => quotations.listQuotations(quotationDeps(c), c.actor),
+    (value) => value,
+  ),
+  'quotations.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await quotations.addQuotation(quotationDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'quotation.get': siteRead(
+    (c) => quotations.getQuotation(quotationDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.revisions.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await quotations.amendQuotation(quotationDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'quotationRevision.save': siteMutation((c, b) =>
+    quotations.saveDraft(quotationDeps(c), c.actor, id(c), b),
+  ),
+  'quotationRevision.move': siteMutation((c, b) =>
+    quotations.moveRevision(quotationDeps(c), c.actor, id(c), b),
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -1536,6 +1723,68 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** The hours the company's work rules state, from a date (BC41, ADR 0063). */
+function workRulesDeps(c: Context): workRulesHours.WorkRulesHoursDeps {
+  return { workRules: new D1WorkRulesHoursStore(c.env.DB), clock: c.sites.clock };
+}
+
+const WORK_RULES_HOURS_HANDLERS = {
+  'workRulesHours.list': siteRead(
+    (c) => workRulesHours.listWorkRulesHours(workRulesDeps(c), c.actor),
+    (value) => value,
+  ),
+  'workRulesHours.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await workRulesHours.addWorkRulesHours(workRulesDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'workRulesHours.remove': siteRead(
+    (c) => workRulesHours.removeWorkRulesHours(workRulesDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Economic unemployment on the plan, per worker (BC42 Part B, ADR 0064). */
+function economicDeps(c: Context): economicUnemployment.EconomicUnemploymentDeps {
+  return { ...c.sites, notices: new D1EconomicNoticeStore(c.env.DB) };
+}
+
+const ECONOMIC_UNEMPLOYMENT_HANDLERS = {
+  'economicUnemployment.get': siteRead(
+    (c) =>
+      economicUnemployment.readEconomicUnemployment(
+        economicDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (value) => value,
+  ),
+  'economicUnemployment.days.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await economicUnemployment.addEconomicDay(economicDeps(c), c.actor, body);
+      // A replay answers 200 with the stored day, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'economicUnemployment.day.delete': siteRead(
+    (c) => economicUnemployment.removeEconomicDay(economicDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'economicUnemployment.notices.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await economicUnemployment.createNotice(economicDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'economicUnemployment.notice.update': siteMutation((c, b) =>
+    economicUnemployment.correctNotice(economicDeps(c), c.actor, id(c), b),
+  ),
+  'economicUnemployment.notice.delete': siteRead(
+    (c) => economicUnemployment.removeNotice(economicDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** The joint committee per staff group, from a date (BC29, ADR 0050). */
 function jointCommitteeDeps(c: Context): jointCommittees.JointCommitteeDeps {
   return { committees: new D1JointCommitteeStore(c.env.DB), clock: c.sites.clock };
@@ -1554,6 +1803,19 @@ const JOINT_COMMITTEE_HANDLERS = {
     }),
   'jointCommittee.remove': siteRead(
     (c) => jointCommittees.removeJointCommittee(jointCommitteeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026).
+  'engagement.workerCategory.set': siteMutation((c, b) =>
+    sites.setWorkerCategory(c.sites, c.actor, id(c), b),
+  ),
+  ...ECONOMIC_UNEMPLOYMENT_HANDLERS,
+  'workerCategories.list': siteRead(
+    (c) =>
+      workerCategories.listWorkerCategories(
+        { ...c.sites, committees: new D1JointCommitteeStore(c.env.DB) },
+        c.actor,
+      ),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -2485,9 +2747,12 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_PERMIT_HANDLERS,
   ...VEHICLE_PAPER_HANDLERS,
   ...LENDING_NOTE_HANDLERS,
+  ...WELCOME_HANDLERS,
+  ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
+  ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
 };
@@ -2585,12 +2850,14 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     crewMessages: new D1CrewMessageStore(env.DB),
     siteDiary: new D1SiteDiaryStore(env.DB),
     snags: new D1SnagStore(env.DB),
+    groundWorks: new D1GroundWorksStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
+    invoices: new D1InvoiceStore(env.DB),
     safety: new D1SafetyStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
@@ -2751,9 +3018,17 @@ export default {
     const result = await photos.photoMaintenance(siteDeps(env, deps), now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
     const snagPhotos = await snags.snagPhotoMaintenance(siteDeps(env, deps), now);
+    // Photos of ground findings (BC27) follow the photo retention of their accepted work order.
+    const findingPhotos = await groundWorks.findingPhotoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
     console.log(
-      JSON.stringify({ level: 'info', message: 'photo maintenance', ...result, snagPhotos }),
+      JSON.stringify({
+        level: 'info',
+        message: 'photo maintenance',
+        ...result,
+        snagPhotos,
+        findingPhotos,
+      }),
     );
     // Expense receipts (BC14, ADR 0037): their own period in whole years under Record retention.
     const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);

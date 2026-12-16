@@ -122,4 +122,5 @@ export const nl: CoreMessages = {
   'error.invalid': 'Controleer de aangeduide waarde.',
   'nav.plan': 'Planning',
   'nav.customers': 'Klanten',
+  'nav.invoices': 'Facturen',
 };

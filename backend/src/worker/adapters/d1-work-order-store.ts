@@ -20,6 +20,9 @@ interface Row {
   version: number;
   created_at: string;
   updated_at: string;
+  ground_works: number;
+  ground_findings_open: number;
+  ground_plans_received: number;
 }
 
 interface ChangeRow {
@@ -32,7 +35,12 @@ interface ChangeRow {
   occurred_at: string;
 }
 
-const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assignee_name
+const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assignee_name,
+  -- Ground works and utility plans (BC27, ADR 0066): the office's mark and open findings.
+  EXISTS (SELECT 1 FROM work_order_ground_works g WHERE g.work_order_id = o.id AND g.flagged = 1) AS ground_works,
+  (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.told_at IS NULL) AS ground_findings_open,
+  -- ADR 0069: whether a plans-received day is recorded on a marked order, never the day itself.
+  EXISTS (SELECT 1 FROM work_order_ground_works g WHERE g.work_order_id = o.id AND g.flagged = 1 AND g.plans_received_on IS NOT NULL) AS ground_plans_received
   FROM work_orders o
   JOIN worksites s ON s.id = o.worksite_id
   LEFT JOIN workers w ON w.id = o.assignee_worker_id`;
@@ -51,6 +59,9 @@ const toOrder = (r: Row): WorkOrder => ({
   version: r.version,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
+  groundWorks: r.ground_works === 1,
+  groundFindingsOpen: r.ground_findings_open,
+  groundPlansReceived: r.ground_plans_received === 1,
 });
 
 export class D1WorkOrderStore implements WorkOrderStore {
@@ -89,6 +100,14 @@ export class D1WorkOrderStore implements WorkOrderStore {
     const rows = await this.db
       .prepare(`${SELECT} WHERE o.state = ? ORDER BY o.updated_at LIMIT 200`)
       .bind(state)
+      .all<Row>();
+    return rows.results.map(toOrder);
+  }
+
+  async listPlannedOn(date: string): Promise<WorkOrder[]> {
+    const rows = await this.db
+      .prepare(`${SELECT} WHERE o.planned_on = ? ORDER BY o.created_at LIMIT 500`)
+      .bind(date)
       .all<Row>();
     return rows.results.map(toOrder);
   }

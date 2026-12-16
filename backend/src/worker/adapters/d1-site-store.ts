@@ -17,6 +17,7 @@ import type {
   SiteRegion,
   SiteRole,
   Worker,
+  WorkerCategory,
   Worksite,
 } from '../../domain/sites';
 
@@ -46,6 +47,7 @@ interface EngagementRow {
   ends_on: string | null;
   posting_status: 'unknown' | 'domestic' | 'posted' | 'exempt';
   posting_note: string | null;
+  worker_category: WorkerCategory;
   version: number;
 }
 interface ProjectRow {
@@ -107,6 +109,7 @@ const toEngagement = (r: EngagementRow): Engagement => ({
   endsOn: r.ends_on,
   postingStatus: r.posting_status,
   postingNote: r.posting_note,
+  workerCategory: r.worker_category,
   version: r.version,
 });
 const toProject = (r: ProjectRow): Project => ({
@@ -149,7 +152,12 @@ type Table = 'employers' | 'workers' | 'engagements' | 'projects' | 'worksites' 
 const COLUMNS: Readonly<Record<Table, Readonly<Record<string, string>>>> = {
   employers: { displayName: 'display_name', state: 'state', temporaryAgency: 'temporary_agency' },
   workers: { displayName: 'display_name', userId: 'user_id', active: 'active' },
-  engagements: { endsOn: 'ends_on', postingStatus: 'posting_status', postingNote: 'posting_note' },
+  engagements: {
+    endsOn: 'ends_on',
+    postingStatus: 'posting_status',
+    postingNote: 'posting_note',
+    workerCategory: 'worker_category',
+  },
   projects: {
     label: 'label',
     contractValueExclVatCents: 'contract_value_excl_vat_cents',
@@ -208,6 +216,7 @@ export class D1SiteStore implements SiteStore {
     patch: Readonly<Record<string, unknown>>,
     version: number,
     now: string,
+    action = `${RESOURCE[table]}.updated`,
   ): Promise<boolean> {
     const assignments: string[] = [];
     const values: unknown[] = [];
@@ -222,7 +231,7 @@ export class D1SiteStore implements SiteStore {
       this.db
         .prepare(`UPDATE ${table} SET ${assignments.join(', ')} WHERE id = ? AND version = ?`)
         .bind(...values, now, id, version),
-      this.audit(actorId, `${RESOURCE[table]}.updated`, table, id, now, true),
+      this.audit(actorId, action, table, id, now, true),
     ]);
     return (result?.meta.changes ?? 0) === 1;
   }
@@ -428,6 +437,25 @@ export class D1SiteStore implements SiteStore {
       { postingStatus: posting.status, postingNote: posting.note },
       version,
       now,
+    );
+  }
+
+  setEngagementCategory(
+    actorId: string,
+    id: string,
+    category: WorkerCategory,
+    version: number,
+    now: string,
+  ): Promise<boolean> {
+    // Its own audit action (BC29, ADR 0050 amendment), without the value, as the posting status.
+    return this.update(
+      actorId,
+      'engagements',
+      id,
+      { workerCategory: category },
+      version,
+      now,
+      'engagement.worker-category.set',
     );
   }
 

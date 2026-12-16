@@ -131,6 +131,28 @@ class FindingLedgerTests(unittest.TestCase):
         r = {"propositionId":pid,"propositionDigest":"a","route":"ACQUIRE_OR_VERIFY_SOURCE"}
         return p, [r], {pid:[h]}
 
+    def test_scope_metrics_separate_rejected_cohort_and_other_corpus_records(self):
+        import copy
+        p, rows, history = self.make()
+        rows[0]["currentlyRejected"] = True
+        other = copy.deepcopy(p["records"][0])
+        other.update(propositionId="lk-outside", priority="P2", assessments=[])
+        p["records"].append(other)
+        history["lk-outside"] = copy.deepcopy(history["lk-test"])
+        report = mod.finding_ledger.build(p, rows, history)
+        m = report["summary"]["scopeMetrics"]
+        self.assertEqual(m["corpus"]["materialObservations"], 2)
+        self.assertEqual(m["reconciliationCohort"]["materialObservations"], 1)
+        self.assertEqual(m["currentlyRejected"]["affectedPropositions"], 1)
+        self.assertEqual(m["outsideReconciliationCohort"]["validatedAssessmentLinkedObservations"], 0)
+        self.assertEqual(m["sourceCandidatesByScope"]["SHARED"], 1)
+        self.assertEqual(report["summary"]["closureVerificationStatus"], "NOT_IMPLEMENTED")
+        self.assertEqual(report["summary"]["verifiedClosures"], 0)
+        rows[0]["currentlyRejected"] = False
+        m = mod.finding_ledger.build(p, rows, history)["summary"]["scopeMetrics"]
+        self.assertEqual(m["currentlyRejected"]["materialObservations"], 0)
+        self.assertEqual(m["reconciliationCohort"]["materialObservations"], 1)
+
     def test_findings_preserved_across_date_and_digest_change(self):
         p, rows, history = self.make()
         first = mod.finding_ledger.build(p, rows, history)
