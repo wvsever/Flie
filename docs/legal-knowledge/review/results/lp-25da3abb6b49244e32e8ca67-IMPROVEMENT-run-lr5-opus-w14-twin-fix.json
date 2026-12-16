@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-25da3abb6b49244e32e8ca67",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-twin-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "43a11243c7c92df1c36cb8fbce70a8f6d2fee9f1",
+  "startedAt": "2026-12-16T11:57:30Z",
+  "completedAt": "2026-12-16T12:00:29Z",
+  "assigned": ["lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.6,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.8,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records, none for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-twin-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  },
+  "items": [
+    {
+      "propositionId": "lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824",
+      "inputSha256": "20bc5a94238682107c4e6784d176521489411c48976b4aa2ab346e8f81b4bbcb",
+      "outputSha256": "378d3555c3ba6287b0594e3dcbf9fb3a94092e866c79434d2dd89bee37881e8a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Orchestrator finding, run-lr5-orchestrator; no reviewer result file for this package] The record says no binding text was found for the full-day-only rule and rests on leaflet E29. Its twin lk-4d050fd4 (economic unemployment, same rule) has a binding basis in the archived unemployment royal decree of 25 November 1991: art. 99, 3° counts only the loss of a full working day under the worker's normal schedule, unless art. 74, § 1 allows half days (port workers and ministerial categories; § 1, 3° has had no text since 1 March 2026).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Lead with art. 99, 3°, with art. 74, § 1 as exception and arts. 44 and 46, § 1, 1° as context where they apply; label E29 as guidance; remove the stale 'no binding text found' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Justel text of the royal decree of 25 November 1991: art. 99, 3° counts in P (hours of temporary unemployment without wage, any cause) only the loss of a full working day under the normal schedule unless art. 74, § 1 derogates; art. 74, § 1 allows half unemployment days only for art. 28, § 3, 1° and 3° workers (3° without text since 1 March 2026) and ministerial categories; a search of the archived ministerial decree (NL and FR) found no art. 74 category. Art. 44 (without work and wage) and art. 46, § 1, 1° (guaranteed wage counts as wage) apply to the interrupted-day case and were added as context. Art. 99, 3° now leads (e8-e10), art. 74, § 1 is the exception (e11-e13), arts. 44 and 46 are conditions (e14-e16); kind changed from prohibition to financial; E29 kept as labelled guidance; stale limitation replaced; dated LR5 limitation added; review null.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-09073563713e41f1113ce950",
+            "p-a5992b3545b9b89970a0c231",
+            "p-84f2f66f75d40a683bcd6e10",
+            "p-754a243ed6ab447205274a03"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Art. 46, § 1, 1° covering the bad-weather wage of an interrupted day under the royal decree of 16 December 1981 is recorded as an inference in limitations; no archived text says so expressly."
+    }
+  ]
+}

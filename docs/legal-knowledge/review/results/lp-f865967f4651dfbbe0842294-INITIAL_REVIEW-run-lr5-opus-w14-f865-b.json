@@ -1,0 +1,657 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f865967f4651dfbbe0842294",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-f865-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:26Z",
+  "completedAt": "2026-12-16T11:02:43Z",
+  "assigned": [
+    "lk-4735cff0-8fdc-408a-97fe-774d73e09ae8",
+    "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+    "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+    "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+    "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+    "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+    "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+    "lk-b17259fe-1183-4441-9840-0b82273009de",
+    "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+    "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4735cff0-8fdc-408a-97fe-774d73e09ae8",
+      "inputSha256": "21665f85e6bea10568b4aaa2ba3477f2e68a4fb2b1bab4ba7edb2f346a1021cb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record restates the scope (art. 1), exclusions (art. 3) and prohibited days (art. 4) of the Act of 6 April 1960 inside an art. 48 unemployment-benefit record. That Act is independently amendable (art. 4, 1° and art. 4bis were repealed by the Act of 18 May 2026 from 1 June 2026, which already forced an edit here) and has its own records (lk-640a0db1 definition, lk-1e0a77f8 prohibition per the context bundle); the restatement is also incomplete (art. 3, 3°-5°, e.g. registered self-employed contractors, and art. 5 derogations omitted).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8", "e9", "e10", "e12", "e13", "e14"],
+          "proposedCorrection": "Keep in this record only the art. 48 § 1, 4°, c) exclusion (activities that may not be carried out under the Act of 6 April 1960) and add a DEPENDS_ON edge to the 1960 Act prohibition and scope records with bound digests instead of restating them; move the combined construction-worker reading to limitations or the dependent records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 48 § 3 (refusal of benefits, even for inactive days, when the activity by hours or income is no longer secondary) is a separate rule with its own trigger, its own start-date rule (§ 3, second paragraph) and it applies 'zelfs indien de activiteit wordt uitgeoefend buiten de voorwaarden van de §§ 1 en 1bis'; it is not an exception to the § 1 permission.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Split § 3 into its own record (trigger: activity no longer secondary by hours or income; consequence: refusal of benefits including inactive days; start dates per § 3, second paragraph; applies also outside §§ 1 and 1bis).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Actor covers all unemployed, but only the temporarily unemployed Sunday/inactive-day deduction is stated; for the fully unemployed no benefit is paid for each Saturday worked and one is deducted for each Sunday (art. 48 § 1, fourth paragraph). The exemptions from the three-month condition (§ 1, second paragraph) and the guardianship exemption are also omitted; limitations disclose this only in general terms.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Either restrict the actor to the temporarily unemployed or add the fully-unemployed Saturday/Sunday rule and the three-month exemptions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'obligation' for what is a conditional entitlement (benefits may be kept if conditions are met).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Use an entitlement/permission kind or state the condition structure explicitly."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1503d0c06c0022702c8ec161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43c7e791ffe730992f67682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ca8cf1784f7e5a8fdca5010",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "construction-works-royal-decree-1960-05-30 (archived, not read for this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "21665f85e6bea10568b4aaa2ba3477f2e68a4fb2b1bab4ba7edb2f346a1021cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on temporary unemployment with a side activity fall under art. 48 and the 1960 Act exclusion; Flie relevance is low (no side-activity tracking).",
+        "blind": true
+      },
+      "notes": "Quotes and art. 48 § 1 reading are correct against the consolidated RD of 25 Nov 1991 (art. 48 as amended to 1 Oct 2022) and the 1960 Act as amended by the Act of 18 May 2026 (art. 19, in force 1 June 2026, checked in labour-act-2026-05-18). Blocking issue is compound structure only."
+    },
+    {
+      "propositionId": "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+      "inputSha256": "f348ea7c6d881e7698812f9eae510538b0a50c23a5b9224a2bb900a43f702a72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f348ea7c6d881e7698812f9eae510538b0a50c23a5b9224a2bb900a43f702a72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Delegation concerns temporary-unemployment training plans for manual workers (arts. 49-51), which construction employers use; not in force, so no current obligation.",
+        "blind": true
+      },
+      "notes": "Art. 51ter correctly stated as a delegation to the King with undetermined entry into force (Act of 27 Dec 2012, art. 48); archived text updated to 15 June 2026 shows no later change."
+    },
+    {
+      "propositionId": "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+      "inputSha256": "5b160dbdc3161d4b43c361f44d967dd0f7103ba83c1f3f7bb2cfb02edb166700",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The comparator is the supplement of the same employer's manual workers receiving benefits under art. 51 (economic unemployment), not any temporary unemployment; the record says 'on temporary unemployment'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'manual workers of the same employer on economic unemployment under art. 51'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The doubling rule (§ 7, sixth paragraph) was inserted separately by the Act of 27 Dec 2012 with undetermined entry into force; it is flagged, but a not-in-force rule inside an in-force quantity list is easy to misread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the doubling rule to limitations or a separate not-in-force record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5b160dbdc3161d4b43c361f44d967dd0f7103ba83c1f3f7bb2cfb02edb166700",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers with white-collar staff may use the art. 77/4 scheme if art. 77/1 conditions are met.",
+        "blind": true
+      },
+      "notes": "Art. 77/4 § 7 amounts, fund derogation and EUR 5 default verified in the consolidated text (updated to 15 June 2026)."
+    },
+    {
+      "propositionId": "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+      "inputSha256": "b6490469353368a71176a04ebe142b4e58ad64298dbc059faf2a750df2f00713",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'exception' for what is a prerequisite/postponement condition of the art. 77/4 suspension.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Use a condition or prohibition kind."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8858110aa775d2c61cb167d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6490469353368a71176a04ebe142b4e58ad64298dbc059faf2a750df2f00713",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers suspending white-collar employees under art. 77/4.",
+        "blind": true
+      },
+      "notes": "Art. 77/5 §§ 1-2 correctly stated; unchanged since 1 Jan 2012 in the archived text."
+    },
+    {
+      "propositionId": "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+      "inputSha256": "02585d36844d32e7183200a9f48fbd05df046c69cce53b460b7e5c40729cc345",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The § 6 supplement derogation is stated only as 'the Commission may allow a lower supplement'. § 6, first paragraph, says the Commission 'staat ... een afwijking toe' (must grant) for company plans of § 2, 3° (undertakings without union delegation) where the undertaking concluded an agreement with all white-collar employees and shows effective consultation with all; only the second paragraph is discretionary (plans under 2° and 3°, unanimous decision). For small construction companies without a union delegation the mandatory case is the relevant one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move § 6 to its own record (actor: Commission 'Ondernemingsplannen') stating the mandatory derogation with its two conditions, the discretionary unanimous derogation, and the EUR 2 floor; cite the § 6 passages.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record combines the scope restriction (§ 2, employer), the company-plan approval procedure (§ 3, Commission/Director-General) and the supplement derogation (§ 6, Commission): distinct actors and independently amendable consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into: (a) § 2 scope restriction with its cascade and content requirements; (b) § 3 plan submission and two-week decision; (c) § 6 supplement derogation. Link (a) to the 'undertaking in difficulty' definition (lk-b17259fe) with DEPENDS_ON.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The cascade is simplified: in undertakings with a union delegation the fallback is a company-level agreement and, if no result within two weeks after formal invitation, an approved company plan (§ 2, 2°); undertakings without delegation may use an approved plan (3°) or a company-level agreement (4°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the cascade per § 2, 1°-4°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebcc86185fdf1645bbd7ddd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "02585d36844d32e7183200a9f48fbd05df046c69cce53b460b7e5c40729cc345",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers (PC 124/200 white-collar staff) fall under the 1968 CAO Act scope of art. 77/1 § 1.",
+        "blind": true
+      },
+      "notes": "Quotes and § 2/§ 3 content are correct; blocking issues are the compound structure and the partial modality of the § 6 derogation."
+    },
+    {
+      "propositionId": "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+      "inputSha256": "de8017d498843781965ef1182c507be28b2a00a28c8d14d64da5b9027e2eea28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The normative content is led by RVA leaflet E21 (actor, action and quantities from guidance) although the binding texts are archived and read: art. 51, § 3quater and § 7, third paragraph, of the Act of 3 July 1978 (late communication: normal wage only for the period before the communication) and art. 1 of the royal decree of 3 May 1999 (normal-wage-economic-unemployment-royal-decree-1999-05-03: normal wage for seven days from the first day of actual suspension, then normal wage capped at the unemployment-benefit wage ceiling). The RD is only mentioned in limitations, not cited as evidence. Guidance may not lead a normative record where binding text exists.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Rewrite actor/action from the Act and the RD of 3 May 1999 (cite its art. 1 as evidence): employer (manual workers, art. 51 economic suspension) that communicates the first effective day late pays the normal wage for the actually suspended days before the communication; first 7 days full normal wage, then capped at the benefit wage ceiling. Keep the E21 practice ('accepted from the working day before the sending') only as labelled RVA guidance pointing to open-question row 37.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "EUR 3,500.99 is a stale guidance figure with unknown source; the RD sets no euro amount. Presenting it as a quantity invites use in calculations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e10"],
+          "proposedCorrection": "Drop the euro figure from quantities or mark it as a historical guidance value; state that the cap is the unemployment-benefit wage ceiling (indexed, guidance value EUR 3,571.18 from 1 Sept 2026 per T66).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 51, § 3quater, third paragraph: the employer is exempted from the monthly communication if a communication was already made that month for the worker under art. 49, § 2 or art. 50, third paragraph; not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the exemption."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c36f097ca6fb5f13213b3db0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "de8017d498843781965ef1182c507be28b2a00a28c8d14d64da5b9027e2eea28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers placing manual workers on economic unemployment (art. 51, PC 124 regime) must make the monthly first-day communication.",
+        "blind": true
+      },
+      "notes": "RD of 3 May 1999 art. 1 read in legal-sources and confirms the 7-day/capped split; the start date 'working day before sending' exists only in guidance and conflicts in wording with the Act (row 37 of Q-e694eb3e, unresolved)."
+    },
+    {
+      "propositionId": "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+      "inputSha256": "0e769fabb37f283bbbe41f4e871317c9594c959481ae9d20caf744129fb4ca97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The PC 124 agreement made generally binding by RD of 22 Oct 2026 (pc124-supplementary-unemployment-cao-binding-2026-10-22, in force 1 Oct 2025 to 30 Sept 2027) is archived: its chapters VII-VIII charge only the art. 51, § 8 'wettelijke vergoeding' to Constructiv and pay fixed EUR amounts, not a wage percentage; it does not mention the art. 29 supplement. The limitation still says this is not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation: the archived PC 124 agreement does not charge the art. 29 supplement to Constructiv; whether another binding agreement does remains unknown."
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 29 applies 'onverminderd' the art. 51, § 8 and art. 77/4, § 7 supplements (cumulative); not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the supplement is due in addition to the art. 51 § 8 / 77/4 § 7 supplements."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0e769fabb37f283bbbe41f4e871317c9594c959481ae9d20caf744129fb4ca97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on temporary unemployment other than force majeure receive this supplement from their employer unless a binding agreement or percentage guarantee applies.",
+        "blind": true
+      },
+      "notes": "Art. 29 as amended by the Acts of 5 Nov 2023 and 22 Dec 2023 (both in force 1 Jan 2024) verified; no later amendment in the archived text to 15 June 2026."
+    },
+    {
+      "propositionId": "lk-b17259fe-1183-4441-9840-0b82273009de",
+      "inputSha256": "cf1d2c45b1e6b586904a434f090387837dd1774829e65f4b57c3640be19fdf94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The production-fall route also needs a dossier with documents proving the weighted production fall and the method (beyond VAT returns), and the confirming-trend requirement only applies when the fall is not in the last quarter; the record simplifies both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add the production dossier requirement and state the trend condition precisely."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf1d2c45b1e6b586904a434f090387837dd1774829e65f4b57c3640be19fdf94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction undertakings seeking white-collar economic suspension must qualify under one criterion.",
+        "blind": true
+      },
+      "notes": "Four alternative criteria of art. 77/1 § 4 (as amended to 3 Dec 2023) correctly stated."
+    },
+    {
+      "propositionId": "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+      "inputSha256": "dee75e46ec24e94cf3dcd11ebb7ace3bccfcfcb7dc75ae3c254b5d2f15d1f6ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8858110aa775d2c61cb167d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dee75e46ec24e94cf3dcd11ebb7ace3bccfcfcb7dc75ae3c254b5d2f15d1f6ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers using art. 77/4 for white-collar staff.",
+        "blind": true
+      },
+      "notes": "Art. 77/7 maxima and the 2:1 equivalence verified; unchanged since 1 Jan 2012."
+    },
+    {
+      "propositionId": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+      "inputSha256": "99462a000de2750e99f75b8dfec2531a03e8dbd3ded4c29fbabc3a1f4f2ca020",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record states only that the employer or delegate decides, but omits the legal consequence and the rest of art. 3: the decision is what gives rise to the bad-weather wage payment (art. 1bis full day wage / art. 2 half wage with the Fund paying the complement, cross-referenced as 'artikel 1'), and the second paragraph grants full discretion over when work resumes and over requiring the worker to remain available for reasonable tasks under shelter or with protective clothing; art. 4 releases the employer from payment if the worker disobeys those instructions. Without the consequence the record has no operative effect (no trigger-consequence pair).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State: within the decree's scope (art. 1 activities, PC 124), the employer or delegate decides with full discretion whether bad weather requires suspension of work, when work resumes and whether the worker must stay available for reasonable sheltered or protected tasks; that decision triggers the bad-weather wage under arts. 1bis/2; cite art. 3, second paragraph and link art. 4 (release from payment).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Bad weather affects work' is vaguer than the text: the worker must have been fit for work when presenting at work and be unable to continue the work in progress because of bad weather (arts. 1bis, 2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use the statutory conditions."
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' for a power/decision rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Use a permission or obligation kind."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9dcd3047ed98ece95fd9a82",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "99462a000de2750e99f75b8dfec2531a03e8dbd3ded4c29fbabc3a1f4f2ca020",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applies to PC 124 employers with the listed normal activities; relevant to recording weather stoppages.",
+        "blind": true
+      },
+      "notes": "RD of 16 Dec 1981 consolidated to 23 June 1999 (only amendment: RD 3 May 1999, arts. 1bis and 2, in force 1 Oct 1999); art. 3 unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

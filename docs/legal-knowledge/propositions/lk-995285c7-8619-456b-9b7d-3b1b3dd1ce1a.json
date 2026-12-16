@@ -1,38 +1,156 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
   "kind": "obligation",
-  "title": "RVA guidance (E29, T79): monthly ASR scenario 5 with hours of bad-weather temporary unemployment (code 5.2)",
+  "title": "After each month the employer of a worker suspended under art. 26, 49, 50, 51 or 77/4 of the Employment Contracts Act (among other cases) provides, on its own initiative, the certificate of temporary unemployment stating the hours of unemployment (unemployment royal decree art. 137, section 1, 2°, b), by transmitting its data electronically and immediately giving the worker a copy (art. 138bis, section 1); RVA guidance (E29, T79): done by a monthly ASR scenario 5 with code 5.2 for bad weather",
   "actor": {
-    "text": "Employer of workers put on temporary unemployment (RVA guidance E29 and T79).",
-    "evidenceIds": ["e1", "e6"]
+    "text": "Employer (or its appointee or agent, art. 138bis, section 1) of a worker whose performance is temporarily reduced or suspended under art. 26, 28, 1°, 49, 50, 51 or 77/4 of the Employment Contracts Act of 3 July 1978, or under art. 5 of the Act of 19 March 1991 on the special dismissal rules for staff representatives (art. 137, section 1, first paragraph, 2°).",
+    "evidenceIds": ["e7", "e8", "e10"]
   },
   "action": {
-    "text": "Must, on its own initiative after the end of each month, file an ASR scenario 5 via the social-security portal or batch, recording in the calendar grid the hours of temporary unemployment preceded by the code for the form of unemployment (code 5.2 for bad weather), and give the worker a copy for information.",
-    "evidenceIds": ["e1", "e2", "e4", "e5", "e6"]
+    "text": "Must, on its own initiative, after the end of the month, provide the worker's 'certificate of temporary unemployment' stating the hours of unemployment (art. 137, section 1, first paragraph, 2°, b), of the unemployment royal decree of 25 November 1991). It does so by transmitting the data of that certificate by an electronic technique, in the manner and under the conditions of the Act of 24 February 2003, and by immediately giving the worker (the insured person) a copy of the electronic communication, drawn up in a language the worker understands (art. 138bis, section 1, first and third paragraphs).",
+    "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e13", "e14"]
   },
   "conditions": [
     {
-      "text": "In principle only 1 ASR per month and per worker, even if several forms of temporary unemployment occur during the month.",
+      "text": "The electronic-transmission duty of art. 138bis, section 1, first paragraph, covers the documents of art. 137, sections 1 and 2; its second paragraph excludes only the 'unemployment certificate' at the end of a contract (art. 137, section 1, first paragraph, 1°), the 'work certificate' (art. 137, section 2, 2°) and the wage book (art. 137, section 1, first paragraph, 6°). The certificate of temporary unemployment of art. 137, section 1, first paragraph, 2°, b), is not excluded.",
+      "evidenceIds": ["e10", "e11", "e12"]
+    },
+    {
+      "text": "RVA guidance (E29, T79; not law) on the channel: after the end of each month the employer files an electronic ASR scenario 5 via the social-security portal or batch, recording in the calendar grid the hours of temporary unemployment preceded by the code for the form of unemployment (code 5.2 for bad weather), and gives the worker a print of the declaration for information.",
+      "evidenceIds": ["e1", "e2", "e4", "e5", "e6"]
+    },
+    {
+      "text": "RVA guidance (E29, not law): in principle only 1 ASR per month and per worker, even if several forms of temporary unemployment occur during the month.",
       "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "After the end of each month.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "After the end of each month (art. 137, section 1, first paragraph, 2°, b)); the copy to the worker immediately after the electronic communication (art. 138bis, section 1, third paragraph).",
+      "evidenceIds": ["e9", "e13", "e1"]
+    },
+    {
+      "text": "Art. 138bis, section 1, has its wording from the royal decree of 20 January 2017 (in force 8 February 2017); its reference to art. 137, sections 1 and 2, results from the royal decree of 9 July 2024 (in force 1 January 2025).",
+      "evidenceIds": ["e15", "e16"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Source is RVA information sheet E29 (archive title: update of 16 June 2026): administrative guidance (INSTRUCTION) stating the RVA's practice, not legislation. The underlying statutory rules (art. 50 of the Employment Contracts Act of 3 July 1978, the unemployment royal decree of 25 November 1991 and its ministerial decree) were not read for this proposition and prevail over the leaflet.",
-    "Also cites T79 (same guidance status). Hours-per-day data for the ASR may overlap with Flie's internal time records, but internal time is separate from official declarations; Flie does not file ASRs.",
-    "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist."
+    "Unemployment royal decree of 25 November 1991 (unemployment-royal-decree-1991) read in the archived Justel consolidation with text updates to 14 October 2026; force on 16 December 2026 was not verified against the Belgian Official Gazette.",
+    "The mode and conditions of the electronic transmission are those of the Act of 24 February 2003 on the modernisation of social-security management and electronic communication between undertakings and the federal authority, which is not archived in legal-sources/ and was not read; the naming of the declaration as ASR scenario 5, code 5.2 and the one-ASR-per-month practice are stated only as RVA guidance.",
+    "Also cites T79 (rva-infoblad-t79-construction, same guidance status). Hours-per-day data for the ASR may overlap with Flie's internal time records, but internal time is separate from official declarations; Flie does not file ASRs.",
+    "RVA information sheet E29 (rva-infoblad-e29-construction-bad-weather, update of 16 June 2026) is administrative guidance (INSTRUCTION): it is cited only for the RVA's practice and examples, never as law; the binding texts cited lead and prevail.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w14-883a-a and -b, package lp-883a22178c7de68e96c5cc05) found the monthly duty rested on leaflets E29 and T79 although art. 137, section 1, 2°, b), of the unemployment royal decree is archived. Rebuilt with art. 137 leading; ASR details kept as form guidance; the stale note that the statutory rules were not read is removed.",
+    "The royal decree of 9 July 2024 (temporary-unemployment-control-card-royal-decree-2024-07-09), art. 7, sections 2 and 3, kept the earlier wording of arts. 137 and 138bis applicable to temporary unemployment up to 30 June 2025 (a date the Minister could move to no later than 31 December 2025) for employers and workers authorised to use a paper control card; that transitional regime has ended and is not stated here.",
+    "LR5 improvement 2026-12-16: two blind Opus final reviews (run-lr5-opus-w14-g8-fa and -fb, package lp-4a689bbb35039915d1db2cc8) found that art. 138bis, section 1, of the same archived decree makes the electronic transmission of the certificate data and the worker's copy binding law, although the record called the legal basis unknown and stated them as guidance only. Art. 138bis (e10 to e16) now leads the action, actor and timing; the limitation calling the legal basis unknown was replaced by one naming the unarchived Act of 24 February 2003; ASR details stay as guidance; the actor list of art. 137, section 1, 2°, was completed.",
+    "LR5 improvement 2026-12-16: two blind Opus final reviews (run-lr5-opus-w14-fin2-fa and -fb, package lp-279d5a49dd053c8e2c4d3930) found that the binding rule (art. 137, section 1, first paragraph, 2°, b), with art. 138bis, section 1) is the same as in the active records lk-fc475247-8bca-4fc1-9851-6c55a7740ae9 (leaflet E29) and lk-c4d671b9-0414-42a5-8ad3-53e2c7f576c4 (leaflet E21), and that this record linked to neither. Merged into lk-fc475247, which now carries this record's complete actor list, the art. 138bis exclusions, the worker's copy in an understandable language, the 2017 wording date and the E29/T79 ASR guidance (code 5.2, one ASR per month) as labelled guidance. The E21 twin lk-c4d671b9 is left to a separate merge decision. This record is kept as history.",
+    "Research proposition, not validated; not legal advice and not an executable rule; empty collections mean not recorded, not that none exist."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
+    {
+      "id": "e7",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-03f9c371ff57b0670446cdde",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever overhandigt uit eigen beweging:"
+    },
+    {
+      "id": "e8",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-03f9c371ff57b0670446cdde",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aan de werknemer wiens arbeidsprestaties tijdelijk verminderd of geschorst zijn in toepassing van de artikelen 26, 28, 1"
+    },
+    {
+      "id": "e9",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-03f9c371ff57b0670446cdde",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bewijs van tijdelijke werkloosheid \" vermeldend de uren van werkloosheid, na het verstrijken van de maand;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever, zijn aangestelde of lasthebber moet op de wijze en binnen de voorwaarden bepaald door de wet van 24 februari 2003"
+    },
+    {
+      "id": "e11",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "door middel van een elektronische techniek overmaken."
+    },
+    {
+      "id": "e12",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verplichting voorzien in het eerste lid geldt evenwel niet voor :"
+    },
+    {
+      "id": "e13",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bezorgt de werkgever, zijn aangestelde of lasthebber onmiddellijk aan de sociaal verzekerde een afschrift van de in het eerste lid bedoelde elektronische mededelingen."
+    },
+    {
+      "id": "e14",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit afschrift is in een voor de sociaal verzekerde begrijpelijke taal opgesteld."
+    },
+    {
+      "id": "e15",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<KB 2017-01-20/13, art. 2, 258; Inwerkingtreding : 08-02-2017>"
+    },
+    {
+      "id": "e16",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-b5bba7cf68e41e6eaae4606b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(4)<KB 2024-07-09/07, art. 4, 326; Inwerkingtreding : 01-01-2025>"
+    },
     {
       "id": "e1",
       "sourceId": "rva-infoblad-e29-construction-bad-weather",
@@ -102,14 +220,10 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "d6356d79478d99a331327c2171290a1a642c234fddc4d1e2a44ea9349cc2d930",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: leaflets E29 and T79 (guidance, not law) are quoted exactly on the monthly ASR scenario 5 with code 5.2 for bad weather, and E21 says the same for economic unemployment. It concerns the monthly declaration of a construction employer or its social secretariat."
+  "review": null,
+  "lifecycle": {
+    "state": "MERGED",
+    "reason": "Verified duplicate (final review run-lr5-opus-w14-fin2-fa, confirmed by -fb's twin note): lk-fc475247-8bca-4fc1-9851-6c55a7740ae9 states the same duty of art. 137, section 1, first paragraph, 2°, b), and art. 138bis, section 1, of the royal decree of 25 November 1991 with the same quotations; this record's unique content (actor list including art. 5 of the Act of 19 March 1991, art. 138bis exclusions, language of the copy, E29/T79 ASR guidance) was carried over to the survivor.",
+    "successorIds": ["lk-fc475247-8bca-4fc1-9851-6c55a7740ae9"]
   }
 }
