@@ -48,7 +48,7 @@ def identity(row):
             return ("EU", "CELEX", celex, row.get("instrumentDate") or "", language, version)
     # Belgian NUMAC identifies the instrument, not language or consolidation.
     # Preserve publisher, path, query and fragment unless all manifestation fields are explicit.
-    m = re.search(r"/eli/[^/]+/(\d{4})/(\d{2})/(\d{2})/(\d{10})(?:/|$)", path)
+    m = re.search(r"/eli/[^/]+/(\d{4})/(\d{2})/(\d{2})/(\d{4}[A-Za-z0-9]\d{5})(?:/|$)", path)
     if m and host in {"www.ejustice.just.fgov.be", "ejustice.just.fgov.be", "wallex.wallonie.be"}:
         return ("BE", "NUMAC", m[4], "-".join(m.groups()[:3]),
                 row.get("language") or "UNKNOWN", row.get("version") or "UNKNOWN",
@@ -83,7 +83,7 @@ def instrument_keys(row):
     key = identity(row)
     if key[0] == "EU":
         celex = key[2]
-        return {("CELEX", "3" + celex[1:9])} if celex.startswith("0") else {("CELEX", celex)}
+        return {("CELEX", "3" + celex.partition("-")[0][1:])} if celex.startswith("0") else {("CELEX", celex)}
     if key[0] == "BE":
         return {("NUMAC", key[2].upper())}
     return {("NUMAC", x.upper()) for x in re.findall(
@@ -110,15 +110,58 @@ def match_labels(labels, candidates):
         keys = label_keys(label)
         for row in candidates:
             sid = row["id"]
-            if (keys & instrument_keys(row) or
+            if (keys & instrument_keys(row) or (row.get("url") and row["url"] in label) or
                     re.search(r"(?<![A-Za-z0-9_-])" + re.escape(sid) + r"(?![A-Za-z0-9_-])", label)):
                 out.add(sid)
     return out
 
 
+def proposition_lead(root, pid, cache):
+    from legalfactory import priority
+    if not re.fullmatch(r"lk-[a-f0-9-]+", pid):
+        return None
+    if pid not in cache:
+        path = root / "docs/legal-knowledge/propositions" / (pid + ".json")
+        if not path.is_file():
+            cache[pid] = None
+        else:
+            prop = json.loads(path.read_text())
+            cache[pid] = {
+                "priority": priority.priority_of(prop)[0],
+                "activeRejected": ((prop.get("review") or {}).get("decision") == "REJECTED"
+                                   and (prop.get("lifecycle") or {}).get("state", "ACTIVE") == "ACTIVE"),
+                "historicalConstructionLead": False,
+            }
+    return cache[pid]
+
+
+def load_coverage(path, root, candidates, impact, registry_digest):
+    """Consume the existing coverage projection as historical material-finding leads."""
+    if not path:
+        return {"status": "UNAVAILABLE"}
+    data = json.loads(path.read_text())
+    if data.get("version") != "1.0.0" or not isinstance(data.get("priorities"), list):
+        return {"status": "UNSUPPORTED_REPORT"}
+    if data.get("sourceRegistryDigest") != registry_digest:
+        return {"status": "STALE_REGISTRY", "baseCommit": data.get("baseCommit")}
+    props, matched = {}, set()
+    for row in data["priorities"]:
+        if not row.get("materialFindings"):
+            continue
+        for sid in match_labels([row["source"]], candidates):
+            for pid in row.get("directPropositionIds", []):
+                lead = proposition_lead(root, pid, props)
+                if lead is not None:
+                    impact.setdefault(sid, {}).setdefault(pid, dict(lead))
+                    matched.add(pid)
+    # Counts in coverage rows can overlap. Do not add them up or infer per-item relevance
+    # from a source-level aggregate. Use distinct proposition IDs for review priority only.
+    return {"status": "HISTORICAL_LEADS", "baseCommit": data.get("baseCommit"),
+            "asOf": data.get("asOf"), "distinctMatchedPropositions": len(matched)}
+
+
 def load_assessments(root, candidates=(), impact=None):
     # Historical reviews are leads, not proof of present applicability or review validity.
-    from legalfactory import priority
     reviewed, findings, unresolved = set(), collections.defaultdict(set), []
     impact = impact if impact is not None else collections.defaultdict(dict)
     props = {}
@@ -141,12 +184,10 @@ def load_assessments(root, candidates=(), impact=None):
         labels.update(relevance.get("missingSources", []))
         matched = match_labels(labels, candidates)
         matched.update(sid for sid, digest in a.get("sourceDigests", {}).items() if not digest)
-        if matched and re.fullmatch(r"lk-[a-f0-9-]+", pid):
-            if pid not in props:
-                prop = root / "docs/legal-knowledge/propositions" / (pid + ".json")
-                props[pid] = priority.priority_of(json.loads(prop.read_text()))[0] if prop.is_file() else "UNKNOWN"
+        lead = proposition_lead(root, pid, props) if matched else None
+        if lead is not None:
             for sid in matched:
-                entry = impact.setdefault(sid, {}).setdefault(pid, {"priority": props[pid], "historicalConstructionLead": False})
+                entry = impact.setdefault(sid, {}).setdefault(pid, dict(lead))
                 if relevance.get("value") in {"DIRECT", "CONDITIONAL"}:
                     entry["historicalConstructionLead"] = True
                     findings[sid].add(pid)
@@ -236,7 +277,7 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
                 current = historical.setdefault(pid, dict(entry))
                 current["historicalConstructionLead"] |= entry["historicalConstructionLead"]
         high = {pid for pid, entry in historical.items() if entry["historicalConstructionLead"]
-                and entry["priority"] in {"P0", "P1"}}
+                and entry.get("activeRejected") and entry["priority"] in {"P0", "P1"}}
         # A reused ID with different manifestation is not safe for automatic
         # replacement or repeated downloads. A reviewer can assign a distinct ID.
         other_manifestations = [(r["id"], archive_state(root, r, indexed, reviewed))
@@ -295,6 +336,7 @@ def main():
     parser.add_argument("--registry", type=pathlib.Path, required=True)
     parser.add_argument("--output", type=pathlib.Path, required=True)
     parser.add_argument("--dependencies", type=pathlib.Path)
+    parser.add_argument("--coverage", type=pathlib.Path)
     parser.add_argument("--previous", type=pathlib.Path)
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--day", default=dt.date.today().isoformat())
@@ -310,6 +352,9 @@ def main():
                if line.strip() for r in [json.loads(line)]}
     impact = {}
     reviewed, findings, assessment_leads = load_assessments(ROOT, candidates, impact)
+    from legalfactory import queue
+    coverage_leads = load_coverage(args.coverage, ROOT, candidates, impact,
+                                   queue.sha(sorted([k, v.get("sha256", "")] for k, v in indexed.items())))
     registry_sha = file_digest(ROOT / "docs/legal-knowledge/generated/sources.jsonl")
     unresolved, critical = load_dependencies(args.dependencies, findings, candidates, registry_sha)
     # Explicit, structured manifest references are ranking hints, never legal conclusions.
@@ -330,7 +375,7 @@ def main():
     write("backlog.json", {"schemaVersion":"1.0.0", "asOf":args.day, "rows":rows,
                           "counts":dict(collections.Counter(r["status"] for r in rows)),
                           "unresolvedChecklist":checklist, "assessmentLeads":assessment_leads,
-                          "unresolvedDependencies":unresolved,
+                          "unresolvedDependencies":unresolved, "coverageLeadStatus":coverage_leads,
                           "priorityBasis":"historical P0/P1 construction leads, construction lead count, distinct historical propositions, dependency hints; not current readiness"})
     write("batch.json", {"status":"ACQUISITION_CANDIDATES_ONLY", "sources":selected})
 
