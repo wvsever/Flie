@@ -87,6 +87,8 @@ class GitStore:
         self.max_mib = max_mib if max_mib is not None else bound("QUEUE_GIT_MAX_MIB", 512, 64, 4096)
         self.commits = set()
         self.comparisons = OrderedDict()
+        self.combined_trees = OrderedDict()
+        self.navigation_snapshot = None
         self.fetches = 0
         self.run("init", "--bare", "--template=", str(self.gitdir), init=True)
         self.run("config", "remote.origin.url", remote)
@@ -248,18 +250,33 @@ class GitStore:
         oid(root)
         check(0 < len(changes) <= self.max_files, "combined tree exceeds file bound")
         expected = {}
+        for change in changes:
+            path = path_name(change["path"].encode("utf-8"))
+            check(path not in expected and change["mode"] == "100644" and change["type"] == "blob",
+                  "unexpected combined tree entry")
+            if "sha" in change:
+                sha = oid(change["sha"])
+            else:
+                content = change["content"].encode("utf-8")
+                sha = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+            expected[path] = sha
+        # Cache only exact local computations, never mutable merge permission.
+        # The caller still independently materializes the tree via GitHub.
+        key = (root, tuple(sorted(expected.items())))
+        if key in self.combined_trees:
+            self.combined_trees.move_to_end(key)
+            return self.combined_trees[key]
         with tempfile.TemporaryDirectory(dir=self.root) as directory:
             index = Path(directory) / "index"
             self.run("read-tree", root, index=index)
             rows = []
             for change in changes:
-                path = path_name(change["path"].encode("utf-8"))
-                check(path not in expected and change["mode"] == "100644" and change["type"] == "blob",
-                      "unexpected combined tree entry")
-                sha = (oid(change["sha"]) if "sha" in change else
-                       oid(self.run("hash-object", "-w", "--stdin",
-                                    data=change["content"].encode("utf-8")).decode().strip()))
-                expected[path] = sha
+                path = change["path"]
+                sha = expected[path]
+                if "sha" not in change:
+                    actual = oid(self.run("hash-object", "-w", "--stdin",
+                                          data=change["content"].encode("utf-8")).decode().strip())
+                    check(actual == sha, "generated blob identity mismatch")
                 rows.append(b"100644 " + sha.encode() + b"\t" + path.encode() + b"\0")
             self.run("update-index", "-z", "--index-info", data=b"".join(rows), index=index)
             # Promised source blobs need not be downloaded merely to hash the tree.
@@ -270,6 +287,9 @@ class GitStore:
             c["status"] in ("added", "modified") and c["mode"] == "100644"
             and expected.get(c["filename"]) == c["sha"] for c in actual),
             "combined Git tree has unexpected changes")
+        self.combined_trees[key] = tree
+        while len(self.combined_trees) > 16 or sum(len(k[1]) for k in self.combined_trees) > 2 * self.max_files:
+            self.combined_trees.popitem(last=False)
         return tree
 
 
