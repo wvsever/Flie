@@ -18,6 +18,23 @@ export const SUBCONTRACTOR_COUNTINGS: readonly SubcontractorCounting[] = [
 ];
 export const AGENCY_ATTENDANCES: readonly AgencyAttendance[] = ['rsz-service', 'flie'];
 export const WITHHOLDING_EVIDENCES: readonly WithholdingEvidence[] = ['optional', 'every-check'];
+/**
+ * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
+ * suspension in PC 124 (ADR 0064, amendment of 16 December 2026): Monday to Saturday as the RVA's
+ * leaflet E21 counts, or Monday to Friday. The royal decree of 30 July 2010 defines no working day,
+ * so no legal instrument gives a value and the default is unknown (null): the page shows both
+ * counts (D-047877e9-2593-41f5-8123-bc55b8264a28, Q-815241d0-7ca9-43fa-af7e-952bc450058d).
+ */
+export type EconomicNoticeCount = 'rva-e21' | 'weekdays';
+/** On whose advice the company chose, as a kind of adviser; never a person's name. */
+export type ChoiceAdvice = 'social-secretariat' | 'accountant' | 'lawyer' | 'other';
+export const ECONOMIC_NOTICE_COUNTS: readonly EconomicNoticeCount[] = ['rva-e21', 'weekdays'];
+export const CHOICE_ADVICES: readonly ChoiceAdvice[] = [
+  'social-secretariat',
+  'accountant',
+  'lawyer',
+  'other',
+];
 export const WITHHOLDING_YEARS_MIN = 1;
 export const WITHHOLDING_YEARS_MAX = 30;
 
@@ -46,6 +63,13 @@ export interface CompanyChoiceValues {
   readonly workerTrips: boolean;
   readonly workerMaterials: boolean;
   readonly workerSignature: boolean;
+  /**
+   * The company's own count for the economic-unemployment notice, or null (unknown, the default).
+   * Shown as the company's unvalidated value; it changes the page's advice only.
+   */
+  readonly economicNoticeCount: EconomicNoticeCount | null;
+  /** On whose advice the count was chosen, where given. */
+  readonly economicNoticeAdvice: ChoiceAdvice | null;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -87,7 +111,8 @@ export type ChoiceCard =
   | 'withholding'
   | 'invoiceArchive'
   | 'workerInvoiceFields'
-  | 'workerScreens';
+  | 'workerScreens'
+  | 'economicNotice';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -95,6 +120,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'invoiceArchive',
   'workerInvoiceFields',
   'workerScreens',
+  'economicNotice',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -123,6 +149,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  economicNoticeCount: null,
+  economicNoticeAdvice: null,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -134,6 +162,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     invoiceArchive: null,
     workerInvoiceFields: null,
     workerScreens: null,
+    economicNotice: null,
   },
   version: 0,
 };
@@ -142,8 +171,8 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `workerInvoiceFields` or a worker-screen choice, from a page saved before that choice existed,
- * keeps the current value.
+ * `workerInvoiceFields`, a worker-screen choice or the economic-unemployment count, from a page
+ * saved before that choice existed, keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
   body: Readonly<Record<string, unknown>>,
@@ -178,6 +207,14 @@ export function readChoiceValues(
     if (typeof value !== 'boolean') return { ok: false, field };
     screens[field] = value;
   }
+  const count =
+    'economicNoticeCount' in body ? body['economicNoticeCount'] : current.economicNoticeCount;
+  if (count !== null && !(ECONOMIC_NOTICE_COUNTS as readonly unknown[]).includes(count))
+    return { ok: false, field: 'economicNoticeCount' };
+  const advice =
+    'economicNoticeAdvice' in body ? body['economicNoticeAdvice'] : current.economicNoticeAdvice;
+  if (advice !== null && !(CHOICE_ADVICES as readonly unknown[]).includes(advice))
+    return { ok: false, field: 'economicNoticeAdvice' };
   return {
     ok: true,
     values: {
@@ -188,6 +225,9 @@ export function readChoiceValues(
       invoiceArchive: archive,
       workerInvoiceFields: workerFields,
       ...screens,
+      economicNoticeCount: count as EconomicNoticeCount | null,
+      // An adviser without a count says nothing: unknown stays without one.
+      economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
     },
   };
 }
@@ -210,6 +250,11 @@ export function changedCards(
   if (before.workerInvoiceFields !== after.workerInvoiceFields) changed.push('workerInvoiceFields');
   if (WORKER_SCREEN_FIELDS.some((field) => before[field] !== after[field]))
     changed.push('workerScreens');
+  if (
+    before.economicNoticeCount !== after.economicNoticeCount ||
+    before.economicNoticeAdvice !== after.economicNoticeAdvice
+  )
+    changed.push('economicNotice');
   return changed;
 }
 
@@ -247,4 +292,27 @@ export function invoiceArchiveUntilSql(years = String(INVOICE_ARCHIVE_YEARS)): s
   const shift = `'+${String(SENT_IN_YEAR_SHIFT_HOURS)} hours'`;
   return `printf('%04d-12-31', max(CAST(substr(spent_on, 1, 4) AS INTEGER),
     CAST(strftime('%Y', COALESCE(submitted_at, created_at), ${shift}) AS INTEGER)) + ${years})`;
+}
+
+/**
+ * The last day the invoice archive keeps an invoice or credit note Flie issued: 31 December of the
+ * seventh year after the year of its date of issue. VAT Code art. 60, § 3 keeps invoices "gedurende
+ * zeven jaar te rekenen vanaf 1 januari van het jaar volgend op" their date
+ * (legal-sources/vat-code-art-60.html), and art. 53, § 2 makes a document that corrects an invoice
+ * count as an invoice (legal-sources/vat-code-art-53.html). Flie records the date of issue as the
+ * company's local day, so no time-zone margin is needed (ADR 0068, amendment of 15 December 2026).
+ */
+export function issuedInvoiceArchiveUntil(issuedOn: string): string {
+  return `${String(Number(issuedOn.slice(0, 4)) + INVOICE_ARCHIVE_YEARS).padStart(4, '0')}-12-31`;
+}
+
+/**
+ * The same day as `issuedInvoiceArchiveUntil`, as SQL: `year` is the SQL for the year of issue
+ * (a bound parameter or a column expression), `years` the SQL for the number of years.
+ */
+export function issuedInvoiceArchiveUntilSql(
+  year = 'CAST(substr(issued_on, 1, 4) AS INTEGER)',
+  years = String(INVOICE_ARCHIVE_YEARS),
+): string {
+  return `printf('%04d-12-31', CAST(${year} AS INTEGER) + ${years})`;
 }

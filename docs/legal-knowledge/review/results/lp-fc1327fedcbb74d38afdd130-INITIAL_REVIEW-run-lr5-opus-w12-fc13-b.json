@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fc1327fedcbb74d38afdd130",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-fc13-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:53Z",
+  "completedAt": "2026-12-16T07:04:31Z",
+  "assigned": [
+    "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+    "lk-14428a5f-f7db-4233-bcae-ab21da44d9ca",
+    "lk-315c22c2-4a64-4d23-b9e8-e05b77206714",
+    "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+    "lk-9c098f56-e6c8-47a2-aeed-903ccefa8c05",
+    "lk-b4b5aa98-98f9-4845-ad8b-2e992222db1f",
+    "lk-c79f43a2-fceb-4829-bf96-500f48c9c39e",
+    "lk-eeb175ae-8e4e-4f0a-be28-8488160ab6ec",
+    "lk-f239fd15-b5ab-4a70-9dc7-3ca8a3c8eaec",
+    "lk-fd5fc5ff-b118-408c-870b-a93032328133"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+      "inputSha256": "31ccb5c7177e6ed99f554a3ecbfdcedef0554994247bea1fd52be06eb5aace9d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Every evidence item is the Flemish government web page (guidance), yet the record is an obligation whose action reproduces the page's list. The binding text is archived and in force: Foreign Workers Act art. 12/4 § 1 (Flemish Region version, in force 1 January 2026) and Flemish Government decree of 7 December 2018 art. 79/1 (version from 16 October 2026) and 79/2. It differs from the page: (a) for service provision from an EEA state/Switzerland the decree requires proof of the right of residence or a residence permit of more than three months in that state, not 'at least three months' valid residence'; (b) Limosa proof is required only where the activity is a posting within art. 138 of the Programme Law of 27 December 2006, not 'unless exempt'; (c) the foreign social security certificate may be replaced by the receipt of its application only where the certificate is not present at the start of the service; (d) the decree's second situation covers employment by a Belgium-established employer or user of a service, with Dimona or Limosa 'in voorkomend geval'; (e) the Act requires due diligence 'bij de aanstelling' of the direct (sub)contractor, while 'before the works start' comes from the page only. The limitations note some of this, but the operative fields still state the guidance as law.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Rebase actor, action, conditions and timing on Act art. 12/4 § 1 (Flemish Region) and decree arts. 79/1-79/2 with their own quotes (principal, contractor and intermediate contractor; direct (sub)contractor in a risk sector of art. 79/3; the data per situation as worded in art. 79/1; the receipt rule of its last paragraph; 'bij de aanstelling'). Keep the page only as secondary guidance and mark the page-only elements (e.g. 'before the works start', five-year retention) as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty although the due-diligence duty has binding limits: Act art. 12/4 § 1, last paragraph (Flemish Region, in force 1 January 2026) excludes a principal who is a natural person engaging a contractor for exclusively private purposes; decree art. 79/3, 1° defines the construction risk sector as works of art. 30bis § 1, 1° of the Act of 27 June 1969 'met behoud van de toepassing van de voorwaarden, vermeld in artikel 30bis, §9' (the page's EUR 30,000 / EUR 5,000 thresholds), and the duty applies only where the direct (sub)contractor belongs to a risk sector. A company could apply the duty where it does not apply, or miss that it does.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add exceptions/conditions from Act art. 12/4 § 1 (private-purpose natural-person principal excluded; duty only where the direct contractor is in a risk sector) and decree art. 79/3, 1° (works of art. 30bis § 1, 1°, subject to the art. 30bis § 9 conditions), noting that the § 9 thresholds themselves are in a text not read here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95bd1ddaefa0ebb428c49dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3a4c5eb5badcd45fcf4789a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13db2417f640c3b6fba77605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-634a153e1d0b03d9ec88ec35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fbcd76e7e7ca52d4a9e20e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels and Walloon chain-liability rules for third-country nationals (not examined)",
+        "Royal decree implementing art. 30bis § 9 of the Act of 27 June 1969 (thresholds referred to by decree art. 79/3, 1°)"
+      ],
+      "attestation": {
+        "propositionSha256": "31ccb5c7177e6ed99f554a3ecbfdcedef0554994247bea1fd52be06eb5aace9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies hiring direct (sub)contractors for works in the Flemish Region fall in the risk sector of decree art. 79/3, 1° (works of art. 30bis § 1, 1°).",
+        "blind": true
+      },
+      "notes": "Content is led by the Vlaanderen.be page; the binding Act art. 12/4 (Flemish Region) and Flemish Government decree art. 79/1-79/3 (in force, versions from 1 January 2026 and 16 October 2026) were read and differ in wording and scope."
+    },
+    {
+      "propositionId": "lk-14428a5f-f7db-4233-bcae-ab21da44d9ca",
+      "inputSha256": "84e7c118cfa1bfc431946a3a01ffc3f18276773a3e605f10592a5831926d410c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor also mentions market stalls and vehicles for itinerant activities, which are a separate limb of the same sentence and not part of the title's construction rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the actor to employers whose vehicles are mainly used in civil or building construction or interior cleaning; mention the other limbs only in limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-942f8df7963940869fc0d5dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028a82c90564cea435384db8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd0b2bd575fc65ff663caf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84e7c118cfa1bfc431946a3a01ffc3f18276773a3e605f10592a5831926d410c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers using vehicles mainly for building or civil-engineering activity are named in Code of Economic Law art. III.25, third paragraph.",
+        "blind": true
+      },
+      "notes": "Quotes and amendment notes match the archived consolidation; the King's power to change the activities is recorded; current-force caveat stated."
+    },
+    {
+      "propositionId": "lk-315c22c2-4a64-4d23-b9e8-e05b77206714",
+      "inputSha256": "9c02dc8b9081c43f040df8621bf70250b66f865225ddd454156da40d103807a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7623fe7a56533f8a7cb2b6a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27fb0f0f22a4e75856690430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb2e926bbcac27732074b060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5599f935d9adc06f4ff10984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca008d3c5e62274ae4e761a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8fd3b7d719b2f141c1d61da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43fbe0aaa68548594c74ea15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3f58d2cc1968cfd1d2dd0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e85e6f867f61762194894d80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e21951a6f5758cda87856718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4fab7a97a892bc1cad974e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b98c370625e787d25c71aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb6536a4f4b186a20d8041b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e42b832b0df15a94e9201f0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64104cc97bc878cb52759591",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8110e6d90dcb63aad1e1b954",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d2553f3409290814dacca3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later EU-Switzerland Joint Committee decisions amending Annex II (not searched)"
+      ],
+      "attestation": {
+        "propositionSha256": "9c02dc8b9081c43f040df8621bf70250b66f865225ddd454156da40d103807a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies posting workers to or receiving posted workers from Switzerland are governed by the coordination rules taken into Annex II.",
+        "blind": true
+      },
+      "notes": "Annex II art. 1 and part A list verified in the consolidation and in Decision 1/2012 (art. 1 replacement, art. 3 entry into force the day after 31 March 2012); the consolidation's non-binding status and the unknown later decisions are disclosed."
+    },
+    {
+      "propositionId": "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+      "inputSha256": "344ad6009b9fa0f93518ec0952aef84246a1d6290fb1d72bf4a14a312e8b72dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9abec6e7bd7703c160a6a06b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676dfe51b2609f38befaa07f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-549a2613ae7da64a34c653d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f8ae2b05674944bfcf93ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1beef7e60270d8b898018cb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5553230904e7b504df9150b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-565bdec9d93e0daf0b056752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c64cb0300239955d89aa40c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Withdrawal Agreement Part Two Title III (not archived)",
+        "EUR-Lex consolidation of the TCA of 1 January 2027 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "344ad6009b9fa0f93518ec0952aef84246a1d6290fb1d72bf4a14a312e8b72dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers posting to the UK, or UK employers posting to Belgian sites, fall under SSC.11 because Belgium is listed in Annex SSC-8.",
+        "blind": true
+      },
+      "notes": "SSC.10(3), SSC.11(1)-(9) and Annex SSC-8 (M1, Belgium listed) match the archived consolidation; SSC.2 personal scope and SSC.69 termination clause read as context and do not change the rule."
+    },
+    {
+      "propositionId": "lk-9c098f56-e6c8-47a2-aeed-903ccefa8c05",
+      "inputSha256": "511c065bd93a8157feee4a8ebc83c4f1f6b9083bc06e36e988dd3af525b2c8a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The contractor's duty to attach its derogation request to the offer (decree art. 17, last paragraph) has a different actor from the authority's power to derogate and is folded into timing; the authorities' duty to notify the Commission of the requests is omitted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Either split the contractor's duty into its own record or state it as a separate actor/condition, and mention the notification of requests to the Commission.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbcf97b309a5a6409deff756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae957a06709db2e312281a4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7aa5aadf9dd7bfc397dc7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08ff6418dada1460eb3b1e90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6dfdc9a07772c9b67eb1559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf225df84fb0510167c53ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "511c065bd93a8157feee4a8ebc83c4f1f6b9083bc06e36e988dd3af525b2c8a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognised Belgian contractors bidding for subsidised or local public works may be concerned by a derogation request under Act art. 21 and royal decree art. 17.",
+        "blind": true
+      },
+      "notes": "Act art. 21 (versions of 1994 and 2015) and royal decree art. 17 verified; the outdated cross-references in art. 17, 3° and 4° and the Proximus paragraph are disclosed."
+    },
+    {
+      "propositionId": "lk-b4b5aa98-98f9-4845-ad8b-2e992222db1f",
+      "inputSha256": "e648a54c6fb8094dceffb5f88013c00ffee82ac63a49f97e44f4f959ef7dbb54",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record combines (1) the classification of works into categories and subcategories (art. 4), (2) which recognitions include other (sub)categories (art. 5 §§ 2-5), (3) the permission to perform complementary works of another (sub)category unless the specifications say otherwise (art. 5 § 6) and (4) the rule for classifying a mixed contract by its largest price share and the bidder's recognition in only one of several equal categories (art. 5 § 7). These have different actors (Minister/authority, contractor, contracting authority) and consequences and are independently amendable; the 'definition' kind fits only (1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into: a definition of the categories/subcategories (art. 4, with the Minister's power to specify them); a rule on included recognitions (art. 5 §§ 2-5, listing all inclusions, including § 4 cross-category inclusions at three classes lower, and the provisional-recognition exclusion); a permission for complementary works (art. 5 § 6); and a classification rule for mixed contracts (art. 5 § 7). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The inclusion list gives only examples; art. 5 § 4 (e.g. D includes E and G three classes lower) and the other § 2 inclusions are not stated, so the title's 'except as listed' cannot be checked from the record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "List all inclusions of art. 5 §§ 2-4 in the successor record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-328b055768ac116ca7d63218",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85ea68078574425bbafe21d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e944906e54cb2543939638b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335e54240ac92ba2409639a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bb3664b2bfbfea8c5a2a3b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e63a032f929af840b4ffe0d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c57399be7bde42f5907c3027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e648a54c6fb8094dceffb5f88013c00ffee82ac63a49f97e44f4f959ef7dbb54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies seeking recognition for public works are classified in the categories and subcategories of royal decree art. 4.",
+        "blind": true
+      },
+      "notes": "Quotes verified against royal decree arts. 4 and 5 (text updated to 26 April 2024); content is correct but bundles four independently amendable rules."
+    },
+    {
+      "propositionId": "lk-c79f43a2-fceb-4829-bf96-500f48c9c39e",
+      "inputSha256": "6348de20bef2475dca5407a84bf87443412d55115f22c013a3f262a7fab732f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The authorities' duty in art. III.23, second paragraph, to make the numbers a key to their data is stated as a condition of the entity's duty; it is a separate duty of a different actor and not a prerequisite.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the second paragraph to limitations or a separate record; leave conditions empty or state that the duty applies in all dealings with administrative and judicial authorities.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b7d11b29569135bef1290f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd45b537d20957570f96354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-942f8df7963940869fc0d5dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2782542af267046fd61f838d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18689bb15bad5ab56a05b439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f53c647e1c999a1d226d1f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6348de20bef2475dca5407a84bf87443412d55115f22c013a3f262a7fab732f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies are entities that must register in the KBO under art. III.16 and so must use their enterprise number with authorities.",
+        "blind": true
+      },
+      "notes": "Art. III.23 and the art. I.4, 1° definition verified against the consolidation (amendment of 2018 in force 1 November 2018)."
+    },
+    {
+      "propositionId": "lk-eeb175ae-8e4e-4f0a-be28-8488160ab6ec",
+      "inputSha256": "4e52a9fd9380ccb39d494a5260697e6f1140fe536bdfb53f9d9cd6fb5315ba3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 15 says the transfer 'kan ... plaatsvinden' in the listed cases: it is a permission with conditions, not an obligation of the undertaking; the kind 'obligation' could be read as a duty to request a transfer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Classify as a permission/procedure (transfer may be granted, on request through the art. 6 procedure, when the conditions are met).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2669377900c86bada6f13b69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08ff6418dada1460eb3b1e90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c57399be7bde42f5907c3027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be7e6fcff6f04f3d601b5f2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe96f066bd28f4407b21c67d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e52a9fd9380ccb39d494a5260697e6f1140fe536bdfb53f9d9cd6fb5315ba3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies holding a recognition that merge, split or convert from a sole proprietorship are concerned by royal decree art. 15.",
+        "blind": true
+      },
+      "notes": "Art. 15 §§ 1-2 and art. 7 verified; content is accurate."
+    },
+    {
+      "propositionId": "lk-f239fd15-b5ab-4a70-9dc7-3ca8a3c8eaec",
+      "inputSha256": "72490acb0afd49f706f68f690d523ffabd73ebc0029784eb575c6e98a4312e83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-877e7effb3fa9aea000dbd08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-524a558205bc2f314b2c933c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f12fc28c6b8c5930d836c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2dfdcc77986a7e470ce08cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aec6a282459b6e7b2c41acd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f13175e8aaeb3139728361e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f62866f2c7ce9484676c085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5672d8627fde45ac2640e08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78d0b1f24d6aa61dcf2be2f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68441650c3e72169a0dffd37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630111affda3be787499a7f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7466f32d9657b2031955a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc3af708b4960f499bfb43d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3f6fff19f1534d9e8dbb3de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a2658698247537d84ff1620",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-636cba52d3666b4c3a5c5250",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8d877208da58291d34dcdf1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later EEA Joint Committee decisions amending Annex VI (archived but not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "72490acb0afd49f706f68f690d523ffabd73ebc0029784eb575c6e98a4312e83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies posting workers to or receiving workers from Iceland, Liechtenstein or Norway are governed by the coordination rules taken into Annex VI.",
+        "blind": true
+      },
+      "notes": "Decision 76/2011 arts. 1, 4 and the annex, and the 76/2011 row in notice 2012/C 394/12 (1.6.2012) verified."
+    },
+    {
+      "propositionId": "lk-fd5fc5ff-b118-408c-870b-a93032328133",
+      "inputSha256": "f364395386c9422c85a6ee87e79f63b3b6ac6472249f0779462ff698aad4334a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says a deleted enterprise number is 'never reassigned', while art. 7 says it cannot be assigned again 'aan een derde' by the KBO; the record also folds transfer rules (arts. 5-6, but not art. 4 for legal persons) into a format definition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'is not assigned again to a third party' and either add art. 4 or move the transfer rules to a separate record.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88225f8644d65d70c0d06fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9b0a4d220beb68c25e47fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1f25cf123509cd9e75acc44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b96cf896c7358b8bd52a244",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe21a0baf8136c6f4edb9558",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d088e60aa242c22cfa2dce0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85c0c1ac35ce1d05ae0b57db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dd51118eb512bf16da781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0168639f4b592c5b3b2ea20b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff015e6c1179b3530239d574",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f364395386c9422c85a6ee87e79f63b3b6ac6472249f0779462ff698aad4334a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies, their clients and subcontractors carry enterprise numbers in the format set by royal decree of 24 June 2003 art. 3.",
+        "blind": true
+      },
+      "notes": "Arts. 3, 5, 6 and 7 verified against the consolidation updated to 7 August 2020; the check-digit method is correctly left unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}

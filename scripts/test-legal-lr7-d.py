@@ -75,6 +75,25 @@ class RoutingTests(unittest.TestCase):
     def test_not_ready_without_existing_gate(self):
         self.assertEqual(mod.route(row(), {"existingFactoryReady":None}), "RECONCILE_RESTRICTIONS_AND_REVIEW")
 
+    def test_audit_does_not_conflate_history_or_final_review_with_acceptance(self):
+        r = {"priority": "P0", "currentlyRejected": True, "assessmentHistory": [{"id": "old"}],
+             "currentAssessments": [], "missingDimensions": ["legalForce"], "unknownDimensions": ["legalForce"],
+             "conflicts": [], "currentRevisionChangeKinds": ["SUBSTANTIVE"],
+             "currentDigestFinalReviewResults": [{"phase": "FINAL_REVIEW"}],
+             "readinessVerifiedByExistingGate": False, "propositionDigest": "new",
+             "publishedHistory": [{"phase": "IMPROVEMENT", "completedAt": "2026-12-13T10:00:00Z",
+                                   "item": {"inputSha256": "old", "outputSha256": "new"}}]}
+        m = mod.audit_metrics([r])
+        self.assertEqual(m["total"]["historicalAssessmentCoverageOfRejected"], 1)
+        self.assertEqual(m["total"]["currentAssessmentCoverage"], 0)
+        self.assertEqual(m["total"]["completeCurrentDimensionCoverage"], 0)
+        self.assertEqual(m["total"]["improvedWithCurrentDigestFinalReview"], 1)
+        self.assertEqual(m["total"]["improvedWithExistingGateReady"], 0)
+        self.assertEqual(m["total"]["improvementCompletionDateObservations"], {"2026-12-13": 1})
+        self.assertEqual(m["formalLR7Acceptance"], "NOT_ATTESTED")
+        r["currentDigestFinalReviewResults"] = []
+        self.assertEqual(mod.audit_metrics([r])["total"]["improvedWithoutCurrentDigestFinalReview"], 1)
+
     def test_all_priorities_and_retained_baseline(self):
         i = {"propositionId":"lk-test","currentDigest":"x","priority":"P3","candidateReasons":[],
              "sourceRegistryIssues":[],"unresolvedDependencies":[]}
@@ -111,6 +130,28 @@ class FindingLedgerTests(unittest.TestCase):
         p = {"baseCommit":"commit","asOf":"2026-12-13","records":[q]}
         r = {"propositionId":pid,"propositionDigest":"a","route":"ACQUIRE_OR_VERIFY_SOURCE"}
         return p, [r], {pid:[h]}
+
+    def test_scope_metrics_separate_rejected_cohort_and_other_corpus_records(self):
+        import copy
+        p, rows, history = self.make()
+        rows[0]["currentlyRejected"] = True
+        other = copy.deepcopy(p["records"][0])
+        other.update(propositionId="lk-outside", priority="P2", assessments=[])
+        p["records"].append(other)
+        history["lk-outside"] = copy.deepcopy(history["lk-test"])
+        report = mod.finding_ledger.build(p, rows, history)
+        m = report["summary"]["scopeMetrics"]
+        self.assertEqual(m["corpus"]["materialObservations"], 2)
+        self.assertEqual(m["reconciliationCohort"]["materialObservations"], 1)
+        self.assertEqual(m["currentlyRejected"]["affectedPropositions"], 1)
+        self.assertEqual(m["outsideReconciliationCohort"]["validatedAssessmentLinkedObservations"], 0)
+        self.assertEqual(m["sourceCandidatesByScope"]["SHARED"], 1)
+        self.assertEqual(report["summary"]["closureVerificationStatus"], "NOT_IMPLEMENTED")
+        self.assertEqual(report["summary"]["verifiedClosures"], 0)
+        rows[0]["currentlyRejected"] = False
+        m = mod.finding_ledger.build(p, rows, history)["summary"]["scopeMetrics"]
+        self.assertEqual(m["currentlyRejected"]["materialObservations"], 0)
+        self.assertEqual(m["reconciliationCohort"]["materialObservations"], 1)
 
     def test_findings_preserved_across_date_and_digest_change(self):
         p, rows, history = self.make()

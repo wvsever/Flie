@@ -61,3 +61,44 @@ The planner now exposes `sourceBlockers` and per-linked-finding `remediationElig
 ## Persistent material finding diagnostics
 
 The unified LR7-D reconciliation artifact also contains `finding-ledger.json` and `finding-ledger.md`. These preserve immutable review-result/finding observation IDs, input/current digest, assessment links and invalidation reasons independently of assessment freshness. Observations linked to validated assessments are distinguished from protocol-review-only observations. Exact semantic-text matches and code/path overlap candidates retain separate reviewer provenance; neither is an automatic merge or contradiction decision. Evidence-backed correction matches are candidates only; an explicit independent finding-resolution contract is still required before verified closure. Existing readiness and dispatch gates are unchanged. Source candidates are deduplicated conservatively, ranked by linked material finding impact and exact source-ID/checklist matches; indexed sources are marked for independent reassessment, never verified by acquisition. Unresolved identity, amendments and other free-text gaps need review rather than guessed URLs or automatic fetching. The report additionally compares legacy exact-date selection and current projection coverage on the identical checkout for the pinned 96 and supplemental P2/P3/UNKNOWN populations. This is a date-filter comparison, not a legal correctness or before/after readiness attestation.
+
+
+## Independent programme audit — 16 December 2026
+
+Pinned evidence: main `8201944c3f02412f482c9042d58f23462b14b42b`; [successful LR7 pipeline 49735197383](https://github.com/wvsever/Flie/actions/runs/49735197383) on ancestor `9c54e3cb32ef166e8663c124218b1b1bc3963cf0`, three intervening commits limited to source acquisition tooling/docs. [Reconciliation and finding ledger](https://github.com/wvsever/Flie/actions/runs/49735197383/artifacts/16970890106), [inventory](https://github.com/wvsever/Flie/actions/runs/49735197383/artifacts/16969548686), [source coverage](https://github.com/wvsever/Flie/actions/runs/49735197383/artifacts/16970426221). These are snapshot observations, not new semantic attestations.
+
+| Priority | Original cohort | Current rejected | Current rejected with historical sidecars | Currently valid coverage |
+| --- | ---: | ---: | ---: | ---: |
+| P0 | 48 | 48 | 48 | 0 |
+| P1 | 48 | 48 | 48 | 0 |
+| P2 | 507 | 490 | 56 | 0 |
+| P3 | 606 | 602 | 3 | 0 |
+| UNKNOWN | 0 | 0 | 0 | 0 |
+
+All 1,209 original IDs reconciled; 168 structurally valid sidecars, all stale for both TEMPORAL_COVERAGE_UNKNOWN and TEMPORAL_VERIFICATION_UNKNOWN. No complete current multidimensional assessment of the cohort. 155 rejected IDs have historical sidecars; historical coverage is not current legal correctness. Current structured findings/conflicts are zero because current assessment coverage is zero. Persistent ledger: 2,320 material observations (2,263 reassess required, 49 corrected unverified candidates, 8 disputed across seven IDs), 212 validated assessment-linked major open observations, 351 overlap candidates, zero verified closures. 309 acquisition candidates are leads, not distinct verified missing instruments. Source coverage: 1,348 registered rows, 1,342 downloaded, 1,334 indexed, seven fully reviewed; 2,562 propositions source-blocked and 5,335 unknown. The source universe is unknown. All 1,188 rejected records remain restricted by the retrieval contract; exact whole-corpus mode counts must be taken from the LR7-E run output, not inferred from rejection counts.
+
+21 current-digest substantive CORRECT improvements were published (11 with completion date December 12, 10 December 13), all earlier P1-005 work, not demonstrated explicit LR7-D handoffs. 16 lack current-digest final review; two have CORRECT and three PASS final review results. Three pass the existing Factory gate; none is attested as formally accepted under LR7-D. All 1,209 rows route to assessment/conflict resolution, not dispatch. 3,189 of 7,897 corpus records pass the existing evidence-validated gate; zero LR7 current sidecars is a separate measurement. Throughput is matching current-revision completion-date observations, not PR merge dates or all superseded improvements.
+
+Claims snapshot revision 397: 303 ledger entries, 246 queued, 52 complete, one blocked and four claimed reviewer packages; no active improver lease observed. The four lease expirations were 07:17:38, 07:17:42, 07:32:46 and 10:17:46 UTC on December 16; these were unexpired at inspection. Queued claims are not abandoned claims; completion is not acceptance. Re-query live claims before any action. No claim acquired or altered.
+
+### ADR 0061 phase gates
+
+- LR7-A: baseline and current rejection population reconciled; deterministic repeat passed. Inventory infrastructure verified; no claim of independent semantic classification. The inventory reports 1,188 navigation-index omissions and 116 unknown rejection reasons; verify intended retrieval-index scope before classifying omissions as defects.
+- LR7-B: assessment infrastructure, structural validation and deterministic tests verified; current coverage and semantic completeness not established. Do not equate valid file with valid current assessment.
+- LR7-C: 96/96 historical coverage, zero current; tracker #279 remains open. Reconcile historical divergence and primary evidence at current digest.
+- LR7-D: no verified explicit lifecycle acceptance; preserve finding ledger, restricted retrieval and independent final review.
+- LR7-E: implementation and deterministic mode-count comparison passed; representative semantic scenarios and rollout acceptance not established.
+- LR7-F: existing operations, fenced claims and deterministic CI implemented; actual end-to-end acceptance, recovery and stale-claim reconciliation require execution evidence. #309 remains open; do not infer missing implementation from its historical title.
+- LR7-G: no published or current adversarial assessments in the inspected run. Representative independent scenario audit and residual defect rate not established.
+
+### Independently executable follow-up packages
+
+Use current main and live claims, no orchestrator; never duplicate active semantic work. Each package is a diagnostic or conditional handoff, not a claim or authorization.
+
+- AUDIT-01 (temporal/reconciliation): work only on reporting and projection of the 96 pinned IDs; consume independently published temporal results. Verify all dated evidence, conflict and acceptance blockers, keep #279 open until satisfied. Do not duplicate the active temporal or LR7-C reviewers.
+- AUDIT-02 (source metrics): reconcile the 309 acquisition candidates against exact authoritative instrument, language, version and index bindings; coordinate with existing acquisition agents. Verify why the source coverage report includes differently worded labels of the same NUMAC; preserve unknown scope and do not infer findings resolved from acquisition.
+- AUDIT-03 (final review routing): on latest main identify the 16 current-digest improved records without final review and the two CORRECT dispositions; route through existing claims only after checking active work and exact digest. Keep restrictions until independent gate passes; distinguish LR5 history from LR7-D attribution.
+- AUDIT-04 (operational evidence): reconcile live claim leases, submission and publication responses, merge ancestry, review identity, failed/abandoned attempts and per-day accepted throughput; do not reclaim unexpired leases. Distinguish no data from zero.
+- AUDIT-05 (LR7-G): prepare independently claimed representative positive, negative, unknown, sector, transition and conflicting-source scenarios; record denominator and residual defect rate with uncertainty. Never fabricate reviewer attestations or promote propositions from test results.
+
+The existing LR7-D reconciliation now exposes historical versus current coverage, complete versus incomplete dimension coverage, matching improvements versus final-review observations, and completion-date observations by priority. The existing quality workflow publishes retrieval counts alongside the reconciliation and logs the machine-readable summary. Neither change alters legal propositions, claims, policy or review gates. No phase completion attested by this audit.

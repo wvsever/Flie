@@ -400,7 +400,11 @@ class Ledger:
         return out
 
     def summary(self):
-        """Counts of claims by state and of members completed or blocked by completed claims."""
+        """Raw attempt totals plus a read-only latest-attempt projection.
+
+        A QUEUED entry is a released/expired attempt, not an independently
+        eligible package. Never use this projection to acquire or release a claim.
+        """
         data = self.load()
         states = {s: 0 for s in STATES}
         completed = blocked = 0
@@ -409,5 +413,30 @@ class Ledger:
             done = c.get("completion") or {}
             completed += len(done.get("completed", []))
             blocked += len(done.get("blocked", []))
+        # A retry appends a new fenced attempt, retaining prior attempts for audit.
+        # Group only identical session/role/package/member-digest bindings; independent
+        # reviewers and new digests must not disappear from the projection.
+        groups = {}
+        for c in data["claims"]:
+            key = (c["packageId"], c["role"], c["session"],
+                   tuple(sorted((m["id"], m["digest"]) for m in c["members"])))
+            groups.setdefault(key, []).append(c)
+        latest_states = {s: 0 for s in STATES}
+        historical_states = {s: 0 for s in STATES}
+        for attempts in groups.values():
+            latest = max(attempts, key=lambda c: c.get("fence", 0))
+            latest_states[latest["state"]] += 1
+            for c in attempts:
+                if c is not latest:
+                    historical_states[c["state"]] += 1
         return {"revision": data["revision"], "states": states, "membersCompleted": completed,
-                "membersBlocked": blocked}
+                "membersBlocked": blocked,
+                "attemptProjection": {
+                    "totalAttempts": len(data["claims"]),
+                    "distinctSessionPackageRoleDigestBindings": len(groups),
+                    "latestAttemptStates": latest_states,
+                    "earlierAttemptStates": historical_states,
+                    "notice": ("Latest attempt states are diagnostic, not eligible work, live leases, "
+                               "unique accepted propositions or legal acceptance. Use claims.status "
+                               "and current-digest planning for operational eligibility.")
+                }}
