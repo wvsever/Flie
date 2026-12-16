@@ -172,6 +172,49 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises(batch.Ineligible):
             batch.coalesce_changes(q, BASE, [dict(c, path="docs/legal-sources.md") for c in changes], {})
 
+    def test_cross_member_proposition_references_fail_closed(self):
+        first = "lk-11111111-1111-4111-8111-111111111111"
+        second = "lk-22222222-2222-4222-8222-222222222222"
+        a = {"path": "docs/legal-knowledge/propositions/" + first + ".json", "sha": A}
+        b = {"path": "docs/legal-knowledge/review/results/second.json", "sha": B}
+        with patch.object(batch, "exact_blobs", return_value={
+                A: json.dumps({"id": first}).encode(),
+                B: json.dumps({"propositionId": second, "dependencyDigests": {first: "digest"}}).encode()}):
+            with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                batch.member_dependency_check(SimpleNamespace(), [[a], [b]], {})
+            # A correction and its own review stay in the same source member.
+            batch.member_dependency_check(SimpleNamespace(), [[a, b], [{"path": "docs/notes.md"}]], {})
+        with patch.object(batch, "exact_blobs", return_value={
+                A: json.dumps({"id": first}).encode(),
+                B: json.dumps({"propositionId": second}).encode()}):
+            batch.member_dependency_check(SimpleNamespace(), [[a], [b]], {})
+
+    def test_navigation_regenerated_from_exact_combined_propositions(self):
+        first = "lk-11111111-1111-4111-8111-111111111111"
+        second = "lk-22222222-2222-4222-8222-222222222222"
+        paths = ["docs/legal-knowledge/propositions/" + pid + ".json" for pid in (first, second)]
+        nav = "docs/legal-knowledge/propositions/README.md"
+        changes = [{"path": path, "mode": "100644", "type": "blob", "sha": sha}
+                   for path, sha in zip(paths + [nav, nav], (A, B, A, B))]
+        renderer = SimpleNamespace(build=Mock(return_value={nav: b"combined navigation\n"}))
+        original = {"lk-33333333-3333-4333-8333-333333333333": {"title": "Original"}}
+        with patch.object(batch, "base_navigation_inputs", return_value=(renderer, original, b"register")), \
+                patch.object(batch, "exact_blobs", return_value={
+                    A: json.dumps({"id": first, "title": "First"}).encode(),
+                    B: json.dumps({"id": second, "title": "Second"}).encode()}), \
+                patch.object(batch, "tree_of", return_value=BASE), \
+                patch.object(batch, "entry", return_value=None):
+            preview = batch.coalesce_changes(SimpleNamespace(), BASE, changes, {}, preview=True)
+            self.assertEqual(preview, changes[:2])
+            renderer.build.assert_not_called()
+            combined = batch.coalesce_changes(SimpleNamespace(), BASE, changes, {})
+            self.assertEqual(combined[:2], changes[:2])
+            self.assertEqual(combined[2]["content"], "combined navigation\n")
+            self.assertEqual(set(renderer.build.call_args.args[1]), set(original) | {first, second})
+            self.assertEqual(len(original), 1)
+        with self.assertRaisesRegex(batch.Ineligible, "navigation register change"):
+            batch.coalesce_changes(SimpleNamespace(), BASE, changes + [{"path": batch.REGISTER}], {})
+
     def test_diagnostics_distinguish_admission_reasons(self):
         self.assertEqual(batch.admission_reason(batch.Ineligible("source CI is not green")), "SOURCE_CI_NOT_GREEN")
         self.assertEqual(batch.admission_reason(batch.Ineligible("source PR paths overlap")), "PATH_OVERLAP")
@@ -619,6 +662,16 @@ class LocalGitTests(unittest.TestCase):
             self.store.diff(self.base, head)
         # Compare cold and warm local latency; the real API benchmark is separate.
         print(f"Git fixture benchmark files=1200 cold_ms={cold_ms:.2f} warm_ms={warm_ms:.2f}")
+
+    def test_exact_blob_read_from_filtered_store(self):
+        (self.repo / "original.md").write_text("changed\n")
+        head = self.commit("changed")
+        comparison = self.store.compare(self.base, head)
+        sha = comparison["files"][0]["sha"]
+        self.assertEqual(self.store.read_blobs([sha]), {sha: b"changed\n"})
+        self.assertEqual(self.store.read_blobs([sha, sha]), {sha: b"changed\n"})
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.read_blobs([head])  # a commit is never a blob
 
     def test_rename_delete_mode_and_symlink_inventory(self):
         self.git("mv", "original.md", "renamed.md")
