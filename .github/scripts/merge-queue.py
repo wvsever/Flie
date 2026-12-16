@@ -132,7 +132,17 @@ def reset_immutable_cache():
     IMMUTABLE_CACHE_BYTES = IMMUTABLE_CACHE_HITS = IMMUTABLE_CACHE_MISSES = 0
 
 
+_recovery_spec = importlib.util.spec_from_file_location(
+    "merge_queue_recovery", Path(__file__).with_name("merge-queue-recovery.py"))
+recovery = importlib.util.module_from_spec(_recovery_spec)
+_recovery_spec.loader.exec_module(recovery)
+
+
 def api(method, path, body=None, token=None):
+    return recovery.call(lambda: _api_once(method, path, body, token), method, path, notice, sleep)
+
+
+def _api_once(method, path, body=None, token=None):
     global IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
     # The worker's ordinary token is fixed. Never share a read made with an
     # explicit token or memoize any write, check run, ref, review or PR state.
@@ -1022,12 +1032,15 @@ def main(continuous=False):
         print(f"::warning title=Flie merge queue::{problem}; no PR was evaluated")
         return 0
     # Reconcile a missed post-merge CI dispatch as well as a lost scheduled wake-up.
-    if enabled and not ci_runs(main_sha()):
-        dispatch_ci("main")
-        request_followup(enabled)
     try:
+        if enabled and not ci_runs(main_sha()):
+            dispatch_ci("main")
+            request_followup(enabled)
         return (reconcile(owner, owner_token) if continuous and enabled
                 else sweep(owner, owner_token, enabled))
+    except (urllib.error.URLError, TimeoutError, ConnectionError):
+        request_followup(enabled)
+        raise
     finally:
         summary(enabled)
 
@@ -1176,7 +1189,8 @@ def policy_changed(verified):
         return False
     root = Path(__file__).resolve().parents[2]
     for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
-                 ".github/scripts/ci-scope.py", ".github/workflows/merge-queue.yml"):
+                 ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
+                 ".github/workflows/merge-queue.yml"):
         content = (root / name).read_bytes()
         local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
         if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
@@ -1203,6 +1217,10 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
             "merge_queue_batch", Path(__file__).with_name("merge-queue-batch.py"))
         batch = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(batch)
+        try:
+            recovery.cleanup(sys.modules[__name__], batch)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            recovery.diagnostic(notice, "CLEANUP_REFS", error)
     while monotonic() < deadline:
         if policy_changed(verified_policy):
             request_followup(True)
@@ -1283,4 +1301,6 @@ def request_followup(enabled):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--successor"]:
+        sys.exit(0 if recovery.dispatch_successor(sys.modules[__name__], sleep) else 1)
     sys.exit(main(continuous=True))
