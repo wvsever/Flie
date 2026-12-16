@@ -83,7 +83,7 @@ def main():
         else:
             outcome = row["outcome"]
         review.append({"id": row["id"], "authority": row["authority"], "outcome": outcome,
-                       **{key: row[key] for key in ("sha256", "bytes", "reason", "httpStatus") if key in row}})
+                       **{key: row[key] for key in ("sha256", "bytes", "reason", "httpStatus", "acquisitionRunId") if key in row}})
     new_links = {}
     discovery_links = dict(old_links)
     for row in discovery["results"]:
@@ -112,6 +112,7 @@ def main():
         "checkedAt": registered["checkedAt"],
         "registeredCounts": registered["counts"],
         "candidateCounts": candidates["counts"],
+        "dedicatedAcquisition": candidates.get("dedicatedAcquisition", {"status": "LEGACY_OR_UNAVAILABLE"}),
         "discoveryCounts": discovery["counts"],
         "baselineAvailable": bool(baseline),
         "review": review,
@@ -127,6 +128,7 @@ def main():
     pr_report = {"status": report["status"], "checkedAt": report["checkedAt"],
                  "fingerprint": fingerprint, "actionableCount": report["actionableCount"],
                  "review": actionable,
+                 "dedicatedAcquisition": report["dedicatedAcquisition"],
                  "newDiscoveryLinkCounts": {key: len(value) for key, value in new_links.items()}}
     (root / "review-pr.json").write_text(json.dumps(pr_report, indent=2, ensure_ascii=False) + "\n",
                                          encoding="utf-8")
