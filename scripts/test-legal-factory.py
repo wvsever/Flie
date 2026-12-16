@@ -963,6 +963,36 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         self.assertEqual(plan["packages"][0]["members"], args[1]["members"])
         self.assertEqual(args[0], before)
         self.assertEqual(plan, improvement.remediation_plan(*args))
+        target = plan["packages"][0]["findingTargets"][0]
+        self.assertEqual(target["originFindingId"], "f1")
+        self.assertEqual(target["inputDigest"], "a" * 64)
+        self.assertEqual(target["observationId"], "lf-" + queue.sha(["review/result.json", pid(1), "f1"]))
+
+    def test_finding_bound_claim_requires_complete_mapping(self):
+        from legalfactory import improvement
+        args = self.make()
+        targets = improvement.remediation_plan(*args)["packages"][0]["findingTargets"]
+        claim = {"findingTargets": targets, "fence": 3}
+        target = targets[0]
+        target["finding"]["path"] = "/action"
+        f = dict(target["finding"], resolution="OPEN", resolutionNote="Still unresolved")
+        m = {k: target[k] for k in ("observationId", "originResultReference", "originResultSha256",
+                                  "originFindingId", "originFindingSha256")}
+        m["improvementFindingId"] = "f1"
+        edit = {"propositionId": pid(1), "inputSha256": target["inputDigest"], "findings": [f],
+                "findingMappings": [m]}
+        result = {"items": [edit], "remediationClaim": {
+            "fence": 3, "findingTargetsSha256": queue.sha(targets)}}
+        improvement.validate_claim_mapping(result, claim)
+        edit["findingMappings"] = []
+        with self.assertRaisesRegex(ValueError, "every authorized finding"):
+            improvement.validate_claim_mapping(result, claim)
+        edit["findingMappings"] = [dict(m, originResultSha256="0"*64)]
+        with self.assertRaisesRegex(ValueError, "provenance mismatch"):
+            improvement.validate_claim_mapping(result, claim)
+        result["remediationClaim"]["fence"] = 2
+        with self.assertRaisesRegex(ValueError, "fence"):
+            improvement.validate_claim_mapping(result, claim)
 
     def test_future_domain_gap_does_not_block_independent_construction_correction(self):
         from legalfactory import improvement, quality, queue
