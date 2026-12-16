@@ -650,16 +650,20 @@ class AssessmentTest(Fixture):
     def setUp(self):
         super().setUp()
         for rel in ("docs/legal-knowledge/review/quality-assessment.schema.json",
-                    "docs/legal-knowledge/review/quality-domains.json"):
+                    "docs/legal-knowledge/review/quality-domains.json",
+                    "docs/legal-knowledge/review/temporal-attestation.schema.json"):
             (self.seed / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(HERE.parent / rel, self.seed / rel)
         shutil.copytree(HERE.parent / "docs/legal-knowledge/review/policy", self.seed / "docs/legal-knowledge/review/policy")
         for n in (1, 2, 3):
             write_json(self.seed / queue.PROP_DIR / f"{pid(n)}.json", self.prop(n))
-        (self.seed / queue.SOURCES).write_text(json.dumps({"id": "src-a", "sha256": HEX, "authority": "LEGISLATION"}) + "\n")
+        (self.seed / queue.SOURCES).write_text(json.dumps({"id": "src-a", "sha256": HEX, "authority": "LEGISLATION",
+                                                         "status": "VERIFIED"}) + "\n")
         passages = self.seed / "docs/legal-knowledge/generated/passages/src-a.jsonl"
         passages.parent.mkdir(parents=True, exist_ok=True)
-        passages.write_text("".join(json.dumps({"id": "p-" + f"{n:024x}"}) + "\n" for n in (1, 2, 3)))
+        passages.write_text("".join(json.dumps({"id": "p-" + f"{n:024x}", "source": "src-a",
+                                              "sourceSha256": HEX, "versionId": "", "status": "VERIFIED",
+                                              "authority": "LEGISLATION"}) + "\n" for n in (1, 2, 3)))
         git(self.seed, "add", "-A")
         git(self.seed, "commit", "--quiet", "-m", "quality contract")
         git(self.seed, "push", "--quiet", "origin", "main")
@@ -714,6 +718,67 @@ class AssessmentTest(Fixture):
         files = git(self.origin, "ls-tree", "-r", "--name-only", published["result"]["branch"]).splitlines()
         self.assertIn(f"docs/legal-knowledge/review/assessments/{qa}.json", files)
         self.assertTrue(remote.publishable(f"docs/legal-knowledge/review/assessments/{qa}.json"))
+
+    def test_temporal_exclusive_claim_submission_and_publication(self):
+        from legalfactory import temporal_attestation as t
+
+        # Two genuine review records in a synthetic corpus. The temporal operation never emits a third result.
+        original = self.review({"packageId": "lp-" + "1" * 24})
+        assessment = self.assessment(original)
+        qa_id = quality.assessment_id(assessment)
+        write_json(self.seed / assessment["resultReference"], original)
+        write_json(self.seed / quality.ASSESSMENTS / f"{qa_id}.json", assessment)
+        verification = copy.deepcopy(original)
+        verification["packageId"] = "lp-" + "2" * 24
+        verification["actor"]["sessionId"] = SESSION_A
+        verification["startedAt"] = "2026-12-13T08:00:00Z"
+        verification["completedAt"] = "2026-12-13T08:30:00Z"
+        verification["sourceSnapshot"] = [{"sourceId": "src-a", "sourceSha256": HEX}]
+        ref = f"{queue.RESULTS}/" + remote.results_mod.RESULT_NAME.format(
+            package=verification["packageId"], phase="FINAL_REVIEW", session=SESSION_A)
+        write_json(self.seed / ref, verification)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-qm", "synthetic independent reviews")
+        git(self.seed, "push", "-q", "origin", "main")
+        self.clock.advance(86400)
+        ex = self.runner()
+        self.assertEqual(queue.read_sources(ex.root)["src-a"]["status"], "VERIFIED")
+        defined = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
+        package = defined["result"]["package"]
+        claim = self.ok(ex, "claims.claim", {"packageId": package["packageId"], "role": "REVIEWER",
+                                             "queueRequestId": defined["requestId"]})
+        fence = claim["result"]["fence"]
+        qid, overlap = self.define(ex, [1], SESSION_B)
+        refused = self.send(ex, self.request("claims.claim", {"packageId": overlap["packageId"],
+                            "role": "REVIEWER", "queueRequestId": qid}, SESSION_B))
+        self.assertEqual(refused["status"], "CONFLICT")
+        att = {"schemaVersion": "1.0.0", "assessmentId": qa_id, "assessmentSha256": queue.sha(assessment),
+               "propositionId": pid(1), "propositionDigest": self.digest(1), "digestVersion": protocol.DIGEST_VERSION,
+               "dependencyDigests": {}, "originalResultReference": assessment["resultReference"],
+               "originalResultSha256": assessment["resultSha256"], "verificationResultReference": ref,
+               "verificationResultSha256": queue.sha(verification), "reviewerSession": SESSION_A,
+               "policyVersion": "2.1.0", "verifiedOn": "2026-12-13", "verifiedThrough": "2026-12-13",
+               "dimensionDigests": {"productRelevance/construction": queue.sha(assessment["productRelevance"]["construction"])},
+               "jurisdiction": "BE", "applicabilityScope": "Synthetic only", "intervalBoundarySemantics": "HALF_OPEN",
+               "epochs": {pid(1): [{"from": "2026-01-01", "until": None, "legalForce": "IN_FORCE",
+                   "application": "APPLICABLE", "condition": None, "boundaryKind": "APPLICATION",
+                   "rationale": "Synthetic only", "evidence": [{"sourceId": "src-a", "sourceSha256": HEX,
+                   "versionId": "", "passageId": "p-" + f"{1:024x}", "provision": "synthetic article"}]}]},
+               "continuity": "CONFIRMED", "methodology": "Synthetic only", "rationale": "Synthetic only", "blockers": []}
+        params = {"packageId": package["packageId"], "fence": fence, "attestations": [att]}
+        wrong = self.send(ex, self.request("submit.temporal", dict(params, fence=fence+1)))
+        self.assertEqual(wrong["errors"][0]["code"], "STALE_FENCE")
+        submitted = self.ok(ex, "submit.temporal", params)
+        ident = t.attestation_id(att)
+        self.assertEqual(submitted["result"]["attestations"], [ident])
+        duplicate = self.send(ex, self.request("submit.temporal", params))
+        self.assertEqual(duplicate["errors"][0]["code"], "DUPLICATE_SUBMISSION")
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]})
+        path = f"{t.DIRECTORY}/{ident}.json"
+        branch = published["result"]["branch"]
+        self.assertEqual(json.loads(git(self.origin, "show", f"{branch}:{path}")), att)
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), path)
+        self.ok(ex, "publish.sync", {"publicationRequestId": published["requestId"]})
 
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()

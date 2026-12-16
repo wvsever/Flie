@@ -23,6 +23,12 @@ on:
     paths:
       - 'scripts/legalfactory/**'
       - 'scripts/legal-factory.py'
+      - 'scripts/legal-review.py'
+      - 'scripts/legal-index.py'
+      - 'docs/legal-knowledge/proposition.schema.json'
+      - '.github/scripts/run-parallel.sh'
+      - '.github/scripts/apt-install.sh'
+      - '.nvmrc'
       - 'scripts/legal-lr7-*.py'
       - 'scripts/test-legal-lr7-*.py'
       - 'scripts/test-legal-quality.py'
@@ -42,6 +48,12 @@ on:
     paths:
       - 'scripts/legalfactory/**'
       - 'scripts/legal-factory.py'
+      - 'scripts/legal-review.py'
+      - 'scripts/legal-index.py'
+      - 'docs/legal-knowledge/proposition.schema.json'
+      - '.github/scripts/run-parallel.sh'
+      - '.github/scripts/apt-install.sh'
+      - '.nvmrc'
       - 'scripts/legal-lr7-*.py'
       - 'scripts/test-legal-lr7-*.py'
       - 'scripts/test-legal-quality.py'
@@ -131,29 +143,25 @@ jobs:
             lr7-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl', 'scripts/legal-review.py', 'scripts/legal-index.py') }}-
             lr7-${{ steps.pdftotext.outputs.version }}-
 
-      - name: LR7-A rejection inventory
+      - name: Generate independent LR7 inventory and quality projections in parallel
         if: steps.scope.outputs.reconcile == 'true'
         env:
           REPEAT: ${{ steps.scope.outputs.repeat }}
         run: |
-          python3 scripts/legal-factory.py rejection-inventory --output "$RUNNER_TEMP/lr7-a"
-          if [ "$REPEAT" = true ]; then
-            python3 scripts/legal-factory.py rejection-inventory --output "$RUNNER_TEMP/lr7-a-repeat"
-            diff -r "$RUNNER_TEMP/lr7-a" "$RUNNER_TEMP/lr7-a-repeat"
-          fi
+          set -euo pipefail
+          export ASOF="$(git log -1 --format=%cs)"
+          mkdir -p "$RUNNER_TEMP/lr7-d-quality" "$RUNNER_TEMP/lr7-evidence-cache"
+          cache="$RUNNER_TEMP/lr7-evidence-cache/evidence-cache.json"
+          if [ -f "$cache" ]; then cp "$cache" "$RUNNER_TEMP/lr7-d-quality/evidence-cache.json"; fi
+          # Each command reads the same immutable checkout and writes its own output directory.
+          # Only the evidence-validated projection writes the evidence/extraction caches.
+          bash .github/scripts/run-parallel.sh \
+            'LR7-A rejection inventory::set -euo pipefail; python3 scripts/legal-factory.py rejection-inventory --output "$RUNNER_TEMP/lr7-a"; if [ "$REPEAT" = true ]; then python3 scripts/legal-factory.py rejection-inventory --output "$RUNNER_TEMP/lr7-a-repeat"; diff -r "$RUNNER_TEMP/lr7-a" "$RUNNER_TEMP/lr7-a-repeat"; fi' \
+            'LR7-B quality projection::set -euo pipefail; python3 scripts/legal-factory.py quality-assessment --as-of "$ASOF" --output "$RUNNER_TEMP/lr7-b"; if [ "$REPEAT" = true ]; then python3 scripts/legal-factory.py quality-assessment --as-of "$ASOF" --output "$RUNNER_TEMP/lr7-b-repeat"; diff -r "$RUNNER_TEMP/lr7-b" "$RUNNER_TEMP/lr7-b-repeat"; fi' \
+            'LR7-D evidence-validated projection::set -euo pipefail; python3 scripts/legal-factory.py quality-assessment --as-of "$ASOF" --validate-evidence --output "$RUNNER_TEMP/lr7-d-quality"'
+          cp "$RUNNER_TEMP/lr7-d-quality/evidence-cache.json" "$cache"
+          git diff --exit-code
           sed '/^## Every rejected ID/,$d' "$RUNNER_TEMP/lr7-a/rejection-inventory.md" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: LR7-B quality projection
-        if: steps.scope.outputs.reconcile == 'true'
-        env:
-          REPEAT: ${{ steps.scope.outputs.repeat }}
-        run: |
-          asof=$(git log -1 --format=%cs)
-          python3 scripts/legal-factory.py quality-assessment --as-of "$asof" --output "$RUNNER_TEMP/lr7-b"
-          if [ "$REPEAT" = true ]; then
-            python3 scripts/legal-factory.py quality-assessment --as-of "$asof" --output "$RUNNER_TEMP/lr7-b-repeat"
-            diff -r "$RUNNER_TEMP/lr7-b" "$RUNNER_TEMP/lr7-b-repeat"
-          fi
           cat "$RUNNER_TEMP/lr7-b/quality-baseline.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: LR7-C reconciliation of the baseline cohort
@@ -167,19 +175,15 @@ jobs:
           if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-c" "$RUNNER_TEMP/lr7-c-repeat"; fi
           cat "$RUNNER_TEMP/lr7-c/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: LR7-D evidence-validated projection and remediation routing
+      - name: LR7-D remediation routing
         if: steps.scope.outputs.reconcile == 'true'
         env:
           REPEAT: ${{ steps.scope.outputs.repeat }}
         run: |
+          set -euo pipefail
           git fetch --no-tags --depth=1 origin "$BASELINE"
-          mkdir -p "$RUNNER_TEMP/lr7-d-baseline" "$RUNNER_TEMP/lr7-d-quality" "$RUNNER_TEMP/lr7-evidence-cache"
+          mkdir -p "$RUNNER_TEMP/lr7-d-baseline"
           git archive "$BASELINE" docs/legal-knowledge/propositions | tar -x -C "$RUNNER_TEMP/lr7-d-baseline"
-          cache="$RUNNER_TEMP/lr7-evidence-cache/evidence-cache.json"
-          if [ -f "$cache" ]; then cp "$cache" "$RUNNER_TEMP/lr7-d-quality/evidence-cache.json"; fi
-          asof=$(git log -1 --format=%cs)
-          python3 scripts/legal-factory.py quality-assessment --as-of "$asof" --validate-evidence --output "$RUNNER_TEMP/lr7-d-quality"
-          cp "$RUNNER_TEMP/lr7-d-quality/evidence-cache.json" "$cache"
           for target in lr7-d $([ "$REPEAT" = true ] && echo lr7-d-repeat); do
             python3 scripts/legal-lr7-d.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --baseline-dir "$RUNNER_TEMP/lr7-d-baseline/docs/legal-knowledge/propositions" --baseline-commit "$BASELINE" --output "$RUNNER_TEMP/$target"
           done
