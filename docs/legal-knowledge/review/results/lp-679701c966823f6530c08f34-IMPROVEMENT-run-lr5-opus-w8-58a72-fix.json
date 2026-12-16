@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-679701c966823f6530c08f34",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-58a72-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "05f1947b469f2eb3dc76e31475420041242f7e46",
+  "startedAt": "2026-12-16T01:46:55Z",
+  "completedAt": "2026-12-16T01:54:13Z",
+  "assigned": [
+    "lk-6cd2a290-5da2-4450-bd34-a2c904979403",
+    "lk-7ea0b22b-e165-4e49-b683-93da168d55f4",
+    "lk-81e2256c-e3d4-46c8-bd54-78a356ee8667"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6cd2a290-5da2-4450-bd34-a2c904979403",
+      "inputSha256": "3169455a23d456f7b18ecb39c209cb81c3f15dd23a617166dab7af2ac41dbe9f",
+      "outputSha256": "214802a020191903e76719c6ce2b405ca730102b64e8510433c62a9aea58927e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w8-58a72-fin-a f1] The record presents the art. 10 fines as amounts to be raised by the criminal surcharges ('2,5 opdecimes'). Since 1 September 2026 Book 1 of the Criminal Code of 29 February 2024 is in force (introduction act art. 38, archived as criminal-code-book-1-introduction-act-2024-02-29). Its art. 78, para 1, first paragraph, 9 deg, reads a special-law fine with a maximum above 25 euro as a level-1 penalty, and its second paragraph sets the minimum and maximum fine as the amount in the special law multiplied by 8, with the surcharges only for facts before the Code entered into force. The very passage cited as e6 (Act of 5 March 1952, art. 1, third paragraph, inserted by the Act of 16 March 2026) sends special laws without a penalty level to that art. 78, para 1, second paragraph. Stating 'before the criminal surcharges (2,5 opdecimes)' therefore misstates the fine regime applicable on 16 December 2026 for art. 10, first and second paragraphs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "State that for facts from 1 September 2026 art. 10 is read as a level-1 penalty under Criminal Code art. 78, para 1 (9 deg), with the fine bounds equal to the statutory amounts multiplied by 8 (art. 78, para 1, second paragraph; para 6: no heavier penalty than the special law), and that the opdeciemen of the Act of 5 March 1952 apply only to facts before that date; cite the Criminal Code passage, adjust the title's 'amounts before criminal surcharges' and drop the implication that 2,5 opdecimes apply.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed against the archived Criminal Code Book I introduction act: art. 78, § 1, first paragraph, 9° reads a special-law maximum fine of more than 25 euro as a level 1 penalty, and the second paragraph sets the fine bounds at the special-law amounts multiplied by 8, the opdeciemen applying only to facts before the Code's entry into force (art. 38: 1 September 2026); art. 1, third paragraph, of the Act of 5 March 1952 refers special laws without a level to that paragraph. Title and quantities now state 1,600-8,000 and 800-4,000 euro for facts from 1 September 2026 (arithmetic), the surcharges at the time of the facts for earlier facts (number not stated in the archive), art. 78, §§ 5 and 6, and the Criminal Code passages as evidence (e7-e14). Other level 1 penalties of art. 36 and the milder-law rule of art. 2 are stated as not analysed.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494",
+            "p-703159d59cb01216ba73bebc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-58a72-fin-a f2] Art. 10, second paragraph (publicly altering one's own title by deleting or adding words) is a separate offence with a different trigger and fine from unlawful use of the title; keeping it here is tolerable but it could be its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Consider a separate record for art. 10, second paragraph, or explain the non-split in the limitations.",
+          "resolutionNote": "Kept together and explained in a limitation: both paragraphs punish the public use of the same reserved title by its bearer, and the fines are stated separately in the quantities.",
+          "resolutionEvidence": ["p-703159d59cb01216ba73bebc"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w8-58a72-fin-b f1] Since 1 September 2026 Book I of the Criminal Code of 29 February 2024 (criminal-code-book-1-introduction-act-2024-02-29, art. 38) is in force. Its art. 78, § 1, first paragraph, 9°, and second paragraph read a special-law penalty consisting of a fine above 25 euro as a level 1 penalty, with the minimum and maximum fine equal to the amount in the special law multiplied by 8, unless the facts predate the Code, in which case the opdeciemen apply. The archived art. 1, third paragraph, of the Act of 5 March 1952 that the record itself cites (e6) refers to that art. 78, § 1, second paragraph. The record states art. 10's fines as 200-1,000 and 100-500 euro before 2.5 opdecimes, which is the rule only for facts before 1 September 2026; for current facts the range is 1,600-8,000 and 800-4,000 euro, and the other level 1 penalties (e.g. work penalty, probation) become available (art. 36). The title and quantities therefore misstate the current sanction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "Add the Criminal Code of 29 February 2024, Book I, arts. 36 and 78, § 1, 9° and second paragraph (in force 1 September 2026) as evidence; state that for facts from 1 September 2026 art. 10's fines are read as a level 1 penalty with amounts multiplied by 8 (1,600-8,000 and 800-4,000 euro) and that the opdeciemen apply only to earlier facts; adjust the title accordingly.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed against the archived Criminal Code Book I introduction act: art. 78, § 1, first paragraph, 9° reads a special-law maximum fine of more than 25 euro as a level 1 penalty, and the second paragraph sets the fine bounds at the special-law amounts multiplied by 8, the opdeciemen applying only to facts before the Code's entry into force (art. 38: 1 September 2026); art. 1, third paragraph, of the Act of 5 March 1952 refers special laws without a level to that paragraph. Title and quantities now state 1,600-8,000 and 800-4,000 euro for facts from 1 September 2026 (arithmetic), the surcharges at the time of the facts for earlier facts (number not stated in the archive), art. 78, §§ 5 and 6, and the Criminal Code passages as evidence (e7-e14). Other level 1 penalties of art. 36 and the milder-law rule of art. 2 are stated as not analysed.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494",
+            "p-703159d59cb01216ba73bebc"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-58a72-fin-b f2] Art. 10, first paragraph (assuming the title without entitlement), and second paragraph (altering the title one bears) are distinct offences with different triggers and fines; kept together here because both protect the same title and are clearly separated in the quantities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Consider a separate record for the alteration offence of art. 10, second paragraph, or state why the two are kept together.",
+          "resolutionNote": "Kept together and explained in a limitation: both paragraphs punish the public use of the same reserved title by its bearer, and the fines are stated separately in the quantities.",
+          "resolutionEvidence": ["p-703159d59cb01216ba73bebc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd7bad8285a725caf2c541d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bd549fb4afb15abe674fff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b40e1967740c43e7ac9787f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-452a4db420631fbcd121b8ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703159d59cb01216ba73bebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72a398812f5c41c2c8d4889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Penalty regime brought up to date for the Criminal Code Book I in force 1 September 2026 (art. 78 conversion, level 1, x8); title, timing, quantities and limitations changed."
+    },
+    {
+      "propositionId": "lk-7ea0b22b-e165-4e49-b683-93da168d55f4",
+      "inputSha256": "ab33d7eee85e5be7550b3959b90572abeffe646e8d1497ed866b10291f2036dc",
+      "outputSha256": "e6278c3366b4e7caad1936384cdda4cf720e9470f6ec6f297a7a7b16172cb947",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-58a72-fin-a f1] The record joins two rules with distinct triggers and beneficiaries: the buyer's or principal's entitlement to draw on the security for loss caused by the seller's or contractor's delay or non-performance (royal decree art. 3, fifth paragraph) and the release regime (sixth and seventh paragraphs: release in halves at provisional and final acceptance, the buyer's duty to grant release within fifteen days of the request, and interest at the legal rate owed to the seller or contractor). Under the LR5 atomicity probe a distinct trigger or independently amendable consequence gets its own record; an entitlement and a duty with interest sanction are mixed in one action under kind 'deadline'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) an entitlement record for the drawing right (fifth paragraph; trigger: delay or non-performance attributable to the seller or contractor) and (b) a deadline record for release in halves and the fifteen-day release duty with legal interest (sixth and seventh paragraphs), keeping in (b) the 'without prejudice to the fourth paragraph' reference and its unresolved numbering as an exception linked to (a).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: royal decree art. 3, fifth paragraph ('mag ... voorafnemen') and sixth and seventh paragraphs (release in halves, fifteen-day release duty, legal interest) have different triggers and modalities. Split into lk-ce1615a0-f466-469d-839b-30adad4454af (drawing right, financial) and lk-2d28f234-0808-4782-abdc-2145254f3448 (release, deadline); both DEPENDS_ON the lodging record lk-a6a6457c-9d42-4db6-93fb-677fd75d7e15 and state art. 1 scope, art. 2 exclusions and transitional points; the unresolved 'fourth paragraph' reference is kept as an exception note in the release record, without a typed edge because the archived text does not settle which paragraph is meant.",
+          "resolutionEvidence": [
+            "p-78828b49887d5a6ae1fe3779",
+            "p-2a6a66654b2fb17346c311c4",
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-c3743f1c103f2d0f3757c0c3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-58a72-fin-b f1] The record joins two rules with different triggers and modalities: the buyer's or principal's right to draw on the security for loss from delay or non-performance attributable to the seller or contractor (royal decree art. 3, fifth paragraph; 'mag', triggered by default) and the release regime (sixth and seventh paragraphs; release in halves at provisional and final acceptance, the buyer's duty to grant release within fifteen days of the request and the seller's or contractor's right to legal interest after that). The actor field names two parties and the action mixes 'may' and 'must'; the kind 'deadline' fits only the release regime. Each is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) an entitlement record for the drawing right (fifth paragraph) and (b) a deadline record for the release in halves, the fifteen-day release duty and the interest, with the drawing right linked as the 'without prejudice' qualification (EXCEPTION_TO or note) and the unclear paragraph reference kept.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: royal decree art. 3, fifth paragraph ('mag ... voorafnemen') and sixth and seventh paragraphs (release in halves, fifteen-day release duty, legal interest) have different triggers and modalities. Split into lk-ce1615a0-f466-469d-839b-30adad4454af (drawing right, financial) and lk-2d28f234-0808-4782-abdc-2145254f3448 (release, deadline); both DEPENDS_ON the lodging record lk-a6a6457c-9d42-4db6-93fb-677fd75d7e15 and state art. 1 scope, art. 2 exclusions and transitional points; the unresolved 'fourth paragraph' reference is kept as an exception note in the release record, without a typed edge because the archived text does not settle which paragraph is meant.",
+          "resolutionEvidence": [
+            "p-78828b49887d5a6ae1fe3779",
+            "p-2a6a66654b2fb17346c311c4",
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-c3743f1c103f2d0f3757c0c3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89b0b75e0ddd2891abf04dc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa24d4c06202abc861badcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a66654b2fb17346c311c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e1f26d0f74ff0a6fa278f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-ce1615a0-f466-469d-839b-30adad4454af",
+        "lk-2d28f234-0808-4782-abdc-2145254f3448"
+      ],
+      "unreadSources": [
+        "Ministerial decree setting the documents for release by the Deposit and Consignment Office (not archived)"
+      ],
+      "notes": "Marked SPLIT with lifecycle and a dated limitation; text kept."
+    },
+    {
+      "propositionId": "lk-81e2256c-e3d4-46c8-bd54-78a356ee8667",
+      "inputSha256": "d90ba91f3cce7b36d2aabc20290bb6d0c1fa3961b9a236c3e3452bf0d9b6484b",
+      "outputSha256": "5a8e268b5138e90b8c2e832b0f495c1515d6e9087fe0c452402b1ed354cb993d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w8-58a72-fin-a f1] The record bundles rules of different actors and triggers: the non-recognised seller's or contractor's duty to guarantee completion or refund (Act art. 12, second paragraph), the form of the completion surety by a credit institution, mortgage company or insurer (royal decree art. 4, first paragraph), the notary's own duty to mention the surety agreement in the deed of sale and annex a copy (art. 4, second paragraph), the contractor's duty to deliver a certificate of the surety within thirty days (third paragraph), the end of the surety at provisional acceptance (fourth paragraph) and the buyer's privilege on the guarantee (Act art. 12, third paragraph). The notary's duty and the privilege have distinct actors or legal effects and are independently amendable; the title alone runs to six rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e8", "e9", "e11", "e4"],
+          "proposedCorrection": "Split into at least: (a) Act art. 12, second paragraph, with royal decree art. 4, first and fourth paragraphs (guarantee of completion or refund, form of the completion surety, end at provisional acceptance); (b) royal decree art. 4, third paragraph (contractor's certificate within thirty days, suspensive-condition start); (c) royal decree art. 4, second paragraph (notary's mention and annex in the deed of sale); and (d) the buyer's privilege under Act art. 12, third paragraph, with the Mortgage Act reference stated as unread; link them with SPLIT_FROM and the appropriate DEPENDS_ON edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against Act art. 12 and royal decree art. 4: split into lk-67d9bb3b-6c41-40ba-a602-df1471227f60 (duty to guarantee completion or refund, surety form, end at provisional acceptance), lk-f6a3f0f8-e23f-4a0a-8f0b-7f3e02fbe8c8 (contractor's certificate within thirty days), lk-6f0d6d4b-84f2-479f-998b-5172bbdf22a1 (notary's mention and annex) and lk-3f2de6ce-7355-43e7-8980-05c812407de9 (buyer's or principal's privilege; Mortgage Act art. 27 not archived, stated as unknown); the last three DEPENDS_ON the first; each states art. 1 scope, art. 2 exclusions and the 1993, 2012 and 2026 version points.",
+          "resolutionEvidence": [
+            "p-2a6a66654b2fb17346c311c4",
+            "p-89b0b75e0ddd2891abf04dc4",
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-c3743f1c103f2d0f3757c0c3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w8-58a72-fin-b f1] The record still joins rules of four different actors with different triggers: the non-recognised seller's or contractor's duty to guarantee completion or refund (Act art. 12, second paragraph); the form of the completion guarantee as a joint surety given by a credit institution, mortgage company or insurer (royal decree art. 4, first paragraph); the notary's duty to mention the surety agreement in the deed of sale and annex a copy (second paragraph); the contractor's duty to give the principal a certificate within thirty days (third paragraph); the end of the surety at provisional acceptance (fourth paragraph); and the buyer's or principal's privilege on the guarantee (Act art. 12, third paragraph). The protocol requires a distinct actor or independently amendable consequence to get its own record; the notary's duty and the privilege in particular are separate rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e8", "e9", "e11"],
+          "proposedCorrection": "Split into at least: (a) the seller's or contractor's duty to guarantee completion or refund, with the surety form and the end at provisional acceptance; (b) the contractor's certificate within thirty days (contract for works); (c) the notary's mention and annex in the deed of sale; (d) the buyer's or principal's privilege on the guarantee (Mortgage Act not read, limited).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against Act art. 12 and royal decree art. 4: split into lk-67d9bb3b-6c41-40ba-a602-df1471227f60 (duty to guarantee completion or refund, surety form, end at provisional acceptance), lk-f6a3f0f8-e23f-4a0a-8f0b-7f3e02fbe8c8 (contractor's certificate within thirty days), lk-6f0d6d4b-84f2-479f-998b-5172bbdf22a1 (notary's mention and annex) and lk-3f2de6ce-7355-43e7-8980-05c812407de9 (buyer's or principal's privilege; Mortgage Act art. 27 not archived, stated as unknown); the last three DEPENDS_ON the first; each states art. 1 scope, art. 2 exclusions and the 1993, 2012 and 2026 version points.",
+          "resolutionEvidence": [
+            "p-2a6a66654b2fb17346c311c4",
+            "p-89b0b75e0ddd2891abf04dc4",
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-c3743f1c103f2d0f3757c0c3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa24d4c06202abc861badcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a66654b2fb17346c311c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e1f26d0f74ff0a6fa278f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b0b75e0ddd2891abf04dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-67d9bb3b-6c41-40ba-a602-df1471227f60",
+        "lk-f6a3f0f8-e23f-4a0a-8f0b-7f3e02fbe8c8",
+        "lk-6f0d6d4b-84f2-479f-998b-5172bbdf22a1",
+        "lk-3f2de6ce-7355-43e7-8980-05c812407de9"
+      ],
+      "unreadSources": [
+        "Mortgage Act of 16 December 1851, art. 27 (hypotheekwet; not archived)",
+        "Mortgage Act of 16 December 1851, art. 27, 5° (privilege rank)"
+      ],
+      "notes": "Marked SPLIT with lifecycle and a dated limitation; text kept."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-fix/run-lr5-opus-w8-58a72-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Successor digests: lk-ce1615a0-f466-469d-839b-30adad4454af d40ad11634aba269dc7630ed53db6e1122fa231ee8e1692638d22bf703a3f5dc; lk-2d28f234-0808-4782-abdc-2145254f3448 a998c1ee1f1a9628d71da316920f6f16ef63a55acf8d68d2a1302d0f964d360c; lk-67d9bb3b-6c41-40ba-a602-df1471227f60 7c6389b0a0c4bda89b773240a903eaa031d0fa5d2ff9a6eb3ce4d8217cfb6d57; lk-f6a3f0f8-e23f-4a0a-8f0b-7f3e02fbe8c8 94ac5e4de8f98739089c352e7845975b9d9649425529f81ed287243a0c24d117; lk-6f0d6d4b-84f2-479f-998b-5172bbdf22a1 be857d55f4b02a51c4a517ba731827e853563d43624852177abe2ab94277050d; lk-3f2de6ce-7355-43e7-8980-05c812407de9 80ad23ff2d24096808e3b34ab344f592564eceb22a8b58f8e994475bcd09fe91. No unassigned record has a typed relationship to lk-7ea0b22b-e165-4e49-b683-93da168d55f4 or lk-81e2256c-e3d4-46c8-bd54-78a356ee8667 (only their split parent lk-fe57db13-9747-4483-a23e-db2dc311976f lists them as successorIds)."
+}
