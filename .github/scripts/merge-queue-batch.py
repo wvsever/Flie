@@ -276,7 +276,8 @@ def eligibility_failures(q, pr, owner):
     # main advances. For a constituent (never merged directly by this module),
     # the complete raw diff, regular modes, unchanged base blobs, disjoint
     # changes and exact combined-tree CI provide the conflict proof instead.
-    # Explicit conflicts and missing/invalid metadata still fail closed.
+    # Explicit conflicts fail closed unless exact regular-file inventory
+    # proves that only allowlisted generated navigation overlaps.
     checks = {
         "NOT_QUEUE_CANDIDATE": bool(q.candidates([pr])),
         "OTHER_REPOSITORY": q.same_repo(pr),
@@ -287,7 +288,15 @@ def eligibility_failures(q, pr, owner):
         "MERGEABILITY_METADATA_INVALID": "mergeable" in pr
             and (pr["mergeable"] is True or pr["mergeable"] is False or pr["mergeable"] is None),
     }
-    return [reason for reason, passed in checks.items() if not passed]
+    failures = [reason for reason, passed in checks.items() if not passed]
+    if failures == ["SOURCE_CONFLICT"] and isinstance(getattr(q, "REPO", None), str):
+        try:
+            navigation_conflict_changes(q, pr, pr["base"]["sha"], {})
+        except (Ineligible, KeyError, urllib.error.HTTPError):
+            pass
+        else:
+            failures.clear()
+    return failures
 
 
 def eligible(q, pr, owner):
@@ -455,9 +464,15 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
+    result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props)
+    return result
+
+
+def exact_member_inventory(q, base, head, comparison, cache, has_props):
+    changed = comparison.get("files", [])
     ancestor = comparison["merge_base_commit"]["sha"]
     roots = [tree_of(q, sha, cache) for sha in (ancestor, base, head)]
-    result = []
+    result, navigation_overlap = [], False
     for file in changed:
         path = file["filename"]
         require(file["status"] in ("added", "modified") and not file.get("previous_filename"),
@@ -469,6 +484,8 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         # propositions; only this explicit derived-file exception may diverge.
         require(before == current or (has_props and path in NAV_PATHS),
                 "main has independently changed this path")
+        if before != current and path in NAV_PATHS:
+            navigation_overlap = True
         if path in NAV_PATHS and current is not None:
             require(current[:2] == ("100644", "blob"), "navigation is not a regular file")
         require(after is not None and after[:2] == ("100644", "blob") and after[2] == file["sha"],
@@ -482,7 +499,7 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
                      or before is not None and (file["old_mode"], file["old_sha"]) == (before[0], before[2])),
                     "raw Git diff disagrees with exact tree entries")
         result.append({"path": path, "mode": "100644", "type": "blob", "sha": after[2]})
-    return result
+    return result, navigation_overlap
 
 
 def blob_text(q, sha, cache):
@@ -535,6 +552,70 @@ def merge_text(base, versions):
     require(len(result.encode("utf-8")) <= TEXT_MAX_BYTES and len(result.splitlines()) <= TEXT_MAX_LINES,
             "merged shared text exceeds bounds")
     return result
+
+
+def navigation_conflict_changes(q, pr, base, cache):
+    """Prove an explicit conflict consists only of derived navigation overlap.
+
+    Require complete raw Git changes, exact base and regular file modes. No
+    overlapping authored record, code, registry edit, deletion or rename may
+    use this exception. This proof never grants merge permission.
+    """
+    head = pr["head"]["sha"]
+    require(SHA.fullmatch(base) and SHA.fullmatch(head) and pr["base"]["sha"] == base,
+            "navigation recovery requires exact head and base")
+    require(local_store(q) is not None, "navigation recovery requires exact local Git")
+    comparison = comparison_for(q, base, head)
+    changed = comparison["files"]
+    require(comparison["behind_by"] > 0 and comparison["ahead_by"] > 0
+            and 0 < len(changed) == pr["changed_files"] <= file_limit(q),
+            "navigation recovery requires complete divergent manifest")
+    names = [f["filename"] for f in changed]
+    require(len(set(names)) == len(names) and _scope.classify(names) == "legal"
+            and REGISTER not in names and bool(set(names) & NAV_PATHS)
+            and any(_scope.PROPOSITION.fullmatch(p) for p in names),
+            "navigation recovery requires proposition and generated navigation changes")
+    result, overlap = exact_member_inventory(q, base, head, comparison, cache, True)
+    require(overlap, "no verified generated navigation overlap")
+    return result
+
+
+def repair_navigation_conflict(q, pr, owner, base):
+    """Fast-forward an ordinary owner PR with an exact two-parent repaired tree."""
+    require(q.candidates([pr]) and q.same_repo(pr) and q.owner_authored(pr, owner)
+            and not q.publication_id(pr["head"]["ref"]) and pr.get("mergeable") is False,
+            "navigation repair not eligible")
+    number, head, branch = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
+    require(not branch.startswith(("legal-factory/", "merge-queue/")) and branch != "main",
+            "protected or fenced branch")
+    require(not q.unresolved_threads(number)
+            and q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
+            "navigation repair has unresolved review")
+    cache = {}
+    changes = navigation_conflict_changes(q, pr, base, cache)
+    combined = coalesce_changes(q, base, changes, cache)
+    root = tree_of(q, base, cache)
+    tree = verified_tree(q, root, combined)
+    fresh = q.api("GET", f"/pulls/{number}")
+    ref = urllib.parse.quote("heads/" + branch, safe="/")
+    require(q.main_sha() == base and q.candidates([fresh]) and q.same_repo(fresh)
+            and q.owner_authored(fresh, owner) and fresh["base"]["sha"] == base
+            and fresh["head"]["sha"] == head and fresh["head"]["ref"] == branch
+            and not q.unresolved_threads(number)
+            and q.owner_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{number}/reviews")))
+            and q.api("GET", f"/git/ref/{ref}")["object"]["sha"] == head,
+            "navigation repair snapshot changed")
+    new = q.api("POST", "/git/commits", {
+        "message": "Merge main: regenerate derived proposition navigation",
+        "tree": tree, "parents": [head, base]})["sha"]
+    commit = q.api("GET", f"/git/commits/{new}")
+    require(commit["tree"]["sha"] == tree and [p["sha"] for p in commit["parents"]] == [head, base],
+            "navigation repair commit differs from plan")
+    require(q.main_sha() == base and q.api("GET", f"/git/ref/{ref}")["object"]["sha"] == head,
+            "navigation repair snapshot changed")
+    q.api("PATCH", f"/git/refs/{ref}", {"sha": new, "force": False})
+    q.notice(f"#{number}: regenerated navigation on {new[:12]}; fresh CI required")
+    return new
 
 
 def git_blob_id(raw):
@@ -671,10 +752,19 @@ def base_navigation_inputs(q, base, cache):
         register = entry(q, root, REGISTER, cache)
         require(register is not None and register[:2] == ("100644", "blob"), "missing register")
         paths[REGISTER] = register[2]
-        # The trusted checkout already has almost all base blobs. Read bytes
-        # only if they match the exact object ID; fetch all missing blobs once.
-        checkout = Path(__file__).resolve().parents[2]
+        # Retain only the previous verified corpus snapshot in this private
+        # worker. Each new tree enumerates exact path/blob IDs again; unchanged
+        # records can reuse parsed values without re-reading 8k checkout files.
+        previous = getattr(store, "navigation_snapshot", None)
+        prior_paths, prior_props, prior_register = previous if previous else ({}, {}, b"")
+        props, missing = {}, {}
         for path, sha in paths.items():
+            if path != REGISTER and prior_paths.get(path) == sha:
+                props[Path(path).stem] = prior_props[Path(path).stem]
+            elif path != REGISTER or prior_paths.get(path) != sha:
+                missing[path] = sha
+        checkout = Path(__file__).resolve().parents[2]
+        for path, sha in missing.items():
             if ("exact-blob", sha) in cache:
                 continue
             local = checkout / path
@@ -682,16 +772,20 @@ def base_navigation_inputs(q, base, cache):
                 raw = local.read_bytes()
                 if git_blob_id(raw) == sha:
                     cache[("exact-blob", sha)] = raw
-        blobs = exact_blobs(q, set(paths.values()), cache)
-        props = {}
-        for path, sha in paths.items():
+        blobs = exact_blobs(q, set(missing.values()), cache)
+        for path, sha in missing.items():
             if path == REGISTER:
                 continue
             value = decode_record(blobs[sha])
             pid = Path(path).stem
             require(value.get("id") == pid, "proposition path/id mismatch")
             props[pid] = value
-        cache[key] = renderer, props, blobs[register[2]]
+        register_bytes = blobs[register[2]] if REGISTER in missing else prior_register
+        store.navigation_snapshot = paths, props, register_bytes
+        cache[key] = renderer, props, register_bytes
+        batch_diagnostic(q, "navigation_input_cache", base=base, total=len(props),
+                         reused=len(props) - sum(p != REGISTER for p in missing),
+                         loaded=len(missing))
     return cache[key]
 
 

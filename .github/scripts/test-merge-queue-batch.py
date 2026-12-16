@@ -774,6 +774,60 @@ class LocalGitTests(unittest.TestCase):
             tree = self.store.combined_tree(self.store.tree(base), combined)
             self.assertEqual(len(self.store.diff(self.store.tree(base), tree)), 3)
 
+    def test_navigation_conflict_and_incremental_snapshot_in_real_git(self):
+        for path in batch.NAV_CODE:
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((Path(batch.__file__).resolve().parents[2] / path).read_bytes())
+        register = self.repo / batch.REGISTER
+        register.parent.mkdir(parents=True, exist_ok=True)
+        register.write_text("")
+        ids = ["lk-11111111-1111-4111-8111-111111111111",
+               "lk-22222222-2222-4222-8222-222222222222"]
+        props = {pid: {"id": pid, "title": f"Original {i}"} for i, pid in enumerate(ids)}
+        paths = {pid: self.repo / f"docs/legal-knowledge/propositions/{pid}.json" for pid in ids}
+        for pid, path in paths.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(props[pid]))
+        inputs = self.commit("trusted renderer and corpus")
+        q = SimpleNamespace(notice=Mock())
+        with patch.object(batch, "local_store", return_value=self.store):
+            renderer = batch.trusted_navigation(q, self.store.tree(inputs), {})
+            renderer.write(self.repo, renderer.build(self.repo, props))
+            common = self.commit("common navigation")
+            batch.base_navigation_inputs(q, common, {})
+            main_props = dict(props, **{ids[0]: dict(props[ids[0]], title="Main change")})
+            paths[ids[0]].write_text(json.dumps(main_props[ids[0]]))
+            renderer.write(self.repo, renderer.build(self.repo, main_props))
+            base = self.commit("main edits first")
+            with patch.object(batch, "decode_record", wraps=batch.decode_record) as decode:
+                _, parsed, _ = batch.base_navigation_inputs(q, base, {})
+                self.assertEqual(parsed, main_props)
+                self.assertEqual(decode.call_count, 1)
+            self.git("checkout", "--detach", common)
+            source_props = dict(props, **{ids[1]: dict(props[ids[1]], title="Source change")})
+            paths[ids[1]].write_text(json.dumps(source_props[ids[1]]))
+            renderer.write(self.repo, renderer.build(self.repo, source_props))
+            head = self.commit("source edits second")
+            pr = {"number": 1, "head": {"sha": head, "ref": "research/source"},
+                  "base": {"sha": base, "ref": "main"}, "changed_files": 2, "mergeable": False}
+            changes = batch.navigation_conflict_changes(q, pr, base, {})
+            combined = batch.coalesce_changes(q, base, changes, {})
+            expected = renderer.build(self.repo, {ids[0]: main_props[ids[0]], ids[1]: source_props[ids[1]]})
+            self.assertEqual({c["path"]: c["content"].encode() for c in combined if "content" in c}, expected)
+            root = self.store.tree(base)
+            tree = self.store.combined_tree(root, combined)
+            with patch.object(self.store, "run", wraps=self.store.run) as run:
+                self.assertEqual(self.store.combined_tree(root, list(reversed(combined))), tree)
+                run.assert_not_called()
+            # A substantive overlap can never be repaired as generated navigation.
+            paths[ids[0]].write_text(json.dumps(dict(props[ids[0]], title="Conflicting legal change")))
+            conflict = self.commit("source edits first too")
+            pr["head"]["sha"] = conflict
+            pr["changed_files"] = 3
+            with self.assertRaisesRegex(batch.Ineligible, "independently changed"):
+                batch.navigation_conflict_changes(q, pr, base, {})
+
     def test_exact_blob_read_from_filtered_store(self):
         (self.repo / "original.md").write_text("changed\n")
         head = self.commit("changed")

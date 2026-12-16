@@ -698,10 +698,28 @@ def ci_approval_state(pr, base, runs, workflow="ci.yml"):
                    and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
                            and (p.get("base") or {}).get("sha") == base
                            for p in r.get("pull_requests") or [])]
-        if len(matches) != 1:
-            unresolved.append(suite)
+        if len(matches) == 1:
+            recovered.extend(matches)
             continue
-        recovered.extend(matches)
+        # Actions uses the same App for CI, LR7, and other workflows. A suite
+        # with no target match is not automatically unrelated: verify a
+        # unique exact PR binding in the other known validation workflow.
+        other_workflow = {"ci.yml": "legal-quality.yml", "legal-quality.yml": "ci.yml"}.get(workflow)
+        if not matches and not rows and other_workflow:
+            other = api("GET", f"/actions/workflows/{other_workflow}/runs?check_suite_id={suite}&per_page=100")
+            other_rows = other["workflow_runs"]
+            if other.get("total_count", len(other_rows)) > len(other_rows):
+                raise RuntimeError("Incomplete other-workflow suite listing")
+            unrelated = [r for r in other_rows if r.get("check_suite_id") == suite
+                         and r.get("head_sha") == head and r.get("head_branch") == branch
+                         and r.get("event") == "pull_request" and isinstance(r.get("id"), int)
+                         and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                                 and (p.get("base") or {}).get("sha") == base
+                                 for p in r.get("pull_requests") or [])]
+            if len(unrelated) == 1 and len(other_rows) == 1:
+                notice(f"#{pr['number']}: suite {suite} belongs to {other_workflow}, not {workflow}")
+                continue
+        unresolved.append(suite)
     merged = list({r["id"]: r for r in runs + recovered}.values())
     if unresolved:
         return "hidden", merged, unresolved
@@ -974,6 +992,27 @@ def factory_sync(pr, publication, base, enabled):
     return True
 
 
+def navigation_repair(pr, owner, base):
+    # Load only the same trusted implementation as the batch executor. No PR
+    # code is imported or checked out. A narrow repair may also run with size=1.
+    if not all(re.fullmatch(r"[0-9a-f]{40}", x) for x in (base, pr["head"]["sha"])):
+        return None
+    if not owner_authored(pr, owner) or publication_id(pr["head"]["ref"]):
+        return None
+    spec = importlib.util.spec_from_file_location(
+        "merge_queue_navigation_repair", Path(__file__).with_name("merge-queue-batch.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    try:
+        return module.repair_navigation_conflict(sys.modules[__name__], pr, owner, base)
+    except (module.Ineligible, urllib.error.HTTPError, KeyError) as error:
+        notice(f"#{pr['number']}: generated-navigation recovery refused: {type(error).__name__}")
+        return None
+    finally:
+        if module._store is not None:
+            module._store.close()
+
+
 def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=None, try_batch=None,
              observed_base=None):
     """Decide one candidate. Returns 'merged', 'busy' (in flight; holds later syncs and merges), 'retry' (re-check
@@ -1038,6 +1077,12 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         # evidence and the other required checks) judges the result. An agent is needed only for a
         # real conflict, a refused update or a failing check.
         if pr["mergeable"] is False:
+            repaired = navigation_repair(pr, owner, base) if enabled else None
+            if repaired:
+                mark(pr, "queue:waiting", f"Generated navigation regenerated on {repaired[:12]}; fresh CI required", enabled)
+                # The next sweep checks for a genuine PR run or a hidden held
+                # check before dispatching. Do not mask an approval here.
+                return "busy"
             mark(pr, "queue:blocked", "Merge conflict with main; the owning agent must merge main and resolve it "
                  "(for a conflict only in the generated navigation index, take main's and regenerate it)", enabled)
             return "skip"
