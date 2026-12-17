@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-26b08564a97f08a3f604ea79",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-g4-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:49:08Z",
+  "completedAt": "2026-12-16T19:51:17Z",
+  "assigned": [
+    "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+    "lk-349a1333-7f41-4ac3-aee0-3d21d7aab860",
+    "lk-5cdbcf0a-b4f8-4802-8089-467ac925952c",
+    "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+    "lk-9f6b910c-49be-439a-91a8-ada3ca35be7b",
+    "lk-af1fda79-cea0-4bdb-a7d0-e6f4a6f029df",
+    "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+      "inputSha256": "4e2e1960f0389405071a5041fddc3f1eaf3dfe5338432d95562c1e2e89ae591c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The scope condition states chapter 8 only through art. 4.8.1 § 1 (durable bound use, or use not mixing with the soil) and leaves crushing outside it undecided. The same article, § 6 (cited passage p-988c73ae428f0b4152ed934a), provides that recycled aggregates used under chapter 9 of title IV (in or on the soil, art. 4.9.1 § 3) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3) is not excepted, so the crusher authorisation duties also reach aggregates produced for in-soil use (e.g. backfill crushed from site rubble), the typical construction case. The stated scope boundary is therefore too narrow and would misclassify such crushers as outside or undecided.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend the scope condition: chapter 8 applies under art. 4.8.1 § 1 and, by § 6, also to recycled aggregates used under chapter 9 (in or on the soil), except subsection 1 of section 4 and arts. 4.8.16-4.8.17; section 2 (arts. 4.8.2-4.8.3) is not excepted. Quote § 6 as evidence and drop or reword 'crushing outside that scope is not decided'. Optionally also note § 7 (titles I and III apply unless otherwise provided).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e09bfb412663a20dd55ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9c3a053333f978c381ad1ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government decree of 24 October 2024 amending Brudalex (own transitional provisions) - not archived; Brudalex consolidation after 13 February 2025 - not archived",
+        "Brussels environmental-permits ordinance of 5 June 1997 (registration regime) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4e2e1960f0389405071a5041fddc3f1eaf3dfe5338432d95562c1e2e89ae591c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and demolition contractors operating crushers for recycled aggregates in or for Brussels are directly covered.",
+        "blind": true
+      },
+      "notes": "Art. 4.8.3 § 5 wording, 1 August 2025 entry into force and the future-law status of art. 4.8.5 (13 August 2027) verified against the archived HTML; atomic; no other ACTIVE record states § 5. Blocked only by the incomplete chapter 8 scope (art. 4.8.1 § 6)."
+    },
+    {
+      "propositionId": "lk-349a1333-7f41-4ac3-aee0-3d21d7aab860",
+      "inputSha256": "3d9ab92ef0c431c24b20eb9c04059ae0382f0ab10f5bdaed863a15f3117db384",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d6367c346d1230dc2b645c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8133f9b5bb48f3aa4ca2009",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated annex to the Brussels Government decree of 4 March 1999 (classified installations list) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3d9ab92ef0c431c24b20eb9c04059ae0382f0ab10f5bdaed863a15f3117db384",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors operating crushers or other mechanical treatment of non-hazardous waste in Brussels fall under this rubric.",
+        "blind": true
+      },
+      "notes": "Row 48 (2-20 kW class 2, >20 kW class 1B, rubric 44 excluded) matches the art. 5.1 § 1 table; in force 23 January 2017; current-list currency correctly kept UNKNOWN; no duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-5cdbcf0a-b4f8-4802-8089-467ac925952c",
+      "inputSha256": "cd441ab4f4c8ffe705387c6bd2dc5b3938eecbbb43f9e1bd0953a5346e5b33f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895a0d6ef656bb76996426f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated annex to the Brussels Government decree of 4 March 1999 (classified installations list) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "cd441ab4f4c8ffe705387c6bd2dc5b3938eecbbb43f9e1bd0953a5346e5b33f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors storing excavated soil in Brussels can operate such stores.",
+        "blind": true
+      },
+      "notes": "Rows 22.1 (sludge up to 100 m2, class 1C) and 22.2 (sludge and/or excavated soil above 100 m2, class 1B) match the art. 5.1 table; the gap for excavated soil up to 100 m2 is correctly left undecided; distinct from risk-list record lk-31b95933 and treatment row lk-f6a15abc."
+    },
+    {
+      "propositionId": "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+      "inputSha256": "506f4df631e69379467e2900a6153bd0991b8ea6907f2978d50124da62050bbc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The scope condition states chapter 8 only through art. 4.8.1 § 1 (durable bound use, or use not mixing with the soil) and leaves crushing outside it undecided. The same article, § 6 (cited passage p-988c73ae428f0b4152ed934a), provides that recycled aggregates used under chapter 9 of title IV (in or on the soil, art. 4.9.1 § 3) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3) is not excepted, so the crusher authorisation duties also reach aggregates produced for in-soil use (e.g. backfill crushed from site rubble), the typical construction case. The stated scope boundary is therefore too narrow and would misclassify such crushers as outside or undecided.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend the scope condition: chapter 8 applies under art. 4.8.1 § 1 and, by § 6, also to recycled aggregates used under chapter 9 (in or on the soil), except subsection 1 of section 4 and arts. 4.8.16-4.8.17; section 2 (arts. 4.8.2-4.8.3) is not excepted. Quote § 6 as evidence and drop or reword 'crushing outside that scope is not decided'. Optionally also note § 7 (titles I and III apply unless otherwise provided).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government decree of 24 October 2024 amending Brudalex (own transitional provisions) - not archived; Brudalex consolidation after 13 February 2025 - not archived",
+        "Brussels environmental-permits ordinance of 5 June 1997 (registration regime) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "506f4df631e69379467e2900a6153bd0991b8ea6907f2978d50124da62050bbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition contractors running mobile crushers on Brussels building and demolition sites are the primary addressees.",
+        "blind": true
+      },
+      "notes": "Art. 4.8.2 § 2 wording (two cases), 1 August 2025 entry into force verified; atomic; no duplicate ACTIVE record. Blocked by the incomplete chapter 8 scope: § 6 brings in-soil (chapter 9) aggregates, the usual on-site backfill case, within chapter 8."
+    },
+    {
+      "propositionId": "lk-9f6b910c-49be-439a-91a8-ada3ca35be7b",
+      "inputSha256": "189a044e890cf5cf9126fa0c1bd7c49e08894f7033253cb5ccf318c545144d82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor adds 'the holder of the land where it is run', which the cited row does not name; who carries the soil-ordinance consequences of a risk activity is set by the soil ordinance of 5 March 2009, which this record expressly does not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Drop the land holder from the actor, or state it as a limitation pointing to the soil ordinance.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ce88e7f7a492fa2aa7e3b95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a925b773632311443dfadba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd31382994bb1b5a799163f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated annex to the Brussels Government decree of 17 December 2009 (risk-activity list) - not archived",
+        "Brussels soil ordinance of 5 March 2009 (consequences of a risk activity) - not read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "189a044e890cf5cf9126fa0c1bd7c49e08894f7033253cb5ccf318c545144d82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors running depots of non-hazardous (often inert) construction waste in Brussels are concerned.",
+        "blind": true
+      },
+      "notes": "Row 47 as printed in the art. 5.3 § 1 table (only sub-rubric B >2,000 m2, class 1B; inert stores not risk activities) verified; the record correctly flags that § 1 does not list rubric 47 among the replaced rubrics and states the row only as printed; currency UNKNOWN; distinct from classification record lk-5805c998."
+    },
+    {
+      "propositionId": "lk-af1fda79-cea0-4bdb-a7d0-e6f4a6f029df",
+      "inputSha256": "2221018fc16ff5e2779b7180eac035c8cf40798fe618ae584ee7e355001cd0af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa382d4d313919620bff90c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8133f9b5bb48f3aa4ca2009",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dfcdd07287c93158e825a6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399537f03865a96254ff067e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated annex to the Brussels Government decree of 4 March 1999 (classified installations list) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2221018fc16ff5e2779b7180eac035c8cf40798fe618ae584ee7e355001cd0af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors operating waste collection points or container parks in Brussels may fall under rubric 51.",
+        "blind": true
+      },
+      "notes": "Row 51 (up to 1,000 t/year class 2; above 1,000 to 100,000 t/year class 1B; rubrics 44 and 220 excluded) matches the art. 5.1 table; distinct from risk-list record lk-a6b3fb3d; no duplicate."
+    },
+    {
+      "propositionId": "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb",
+      "inputSha256": "86ac24873737e2abcbd028e92ec98eef30fb2a58b7046db58aafa052e7ff409d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The scope condition states chapter 8 only through art. 4.8.1 § 1 (durable bound use, or use not mixing with the soil) and leaves crushing outside it undecided. The same article, § 6 (cited passage p-988c73ae428f0b4152ed934a), provides that recycled aggregates used under chapter 9 of title IV (in or on the soil, art. 4.9.1 § 3) also comply with chapter 8, except subsection 1 of section 4 and arts. 4.8.16-4.8.17. Section 2 (arts. 4.8.2-4.8.3) is not excepted, so the crusher authorisation duties also reach aggregates produced for in-soil use (e.g. backfill crushed from site rubble), the typical construction case. The stated scope boundary is therefore too narrow and would misclassify such crushers as outside or undecided.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend the scope condition: chapter 8 applies under art. 4.8.1 § 1 and, by § 6, also to recycled aggregates used under chapter 9 (in or on the soil), except subsection 1 of section 4 and arts. 4.8.16-4.8.17; section 2 (arts. 4.8.2-4.8.3) is not excepted. Quote § 6 as evidence and drop or reword 'crushing outside that scope is not decided'. Optionally also note § 7 (titles I and III apply unless otherwise provided).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government decree of 24 October 2024 amending Brudalex (own transitional provisions) - not archived; Brudalex consolidation after 13 February 2025 - not archived",
+        "Consolidated annex to the Brussels Government decree of 4 March 1999 (classified installations list) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "86ac24873737e2abcbd028e92ec98eef30fb2a58b7046db58aafa052e7ff409d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors operating a fixed crusher in Brussels for recycled aggregates are covered.",
+        "blind": true
+      },
+      "notes": "Art. 4.8.2 § 1 wording and 1 August 2025 entry into force verified; atomic; no duplicate. Blocked by the incomplete chapter 8 scope (art. 4.8.1 § 6)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

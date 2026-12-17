@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
   "kind": "obligation",
   "title": "Brussels Planning Code art. 192: the permit may include a schedule imposing the order of execution of the authorised works and charges and the time within which permit conditions and charges must be met, secured by financial guarantees that are forfeited to the authority if the schedule is not respected; the schedule can be revised on a reasoned request for unforeseen circumstances, and a permit ending an infringement sets the time to start and finish the remedial works",
@@ -88,6 +88,7 @@
     "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 9 December 2026, later amendments and the equally authentic French text were not verified.",
     "Art. 101/1 sets the lapse periods per phase (separate proposition). The schedule, dates and guarantee amount are in the individual permit; Flie could record them from the permit, not derive them.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "LR5 improvement 2026-12-16: split into lk-35c189c4-bfe3-412e-9067-b9b62c06d464, lk-bcea4619-97f2-477a-abeb-b0d72613c049 because the blind Opus initial review run-lr5-opus-w21-e9d2-a (review -b passed it with a minor actor finding) found it bundled the optional schedule of art. 192, first to third paragraphs, with the mandatory period in a permit ending an infringement (fourth paragraph), which has a different trigger and modality (package lp-e9d22bbacab6ad015033bfa6). This record keeps its original text and history and is no longer the active statement of these rules.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -104,14 +105,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "db7e3e40765f78694eeab9ab61d5316c2c3ef078efa3b8d9e5f3fcea382c3ae8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 192 supports the schedule, guarantees and revision; main's fuller wording of the guarantee claim (used by priority on the abandoned site, in consultation with the municipality) was adopted with the split quotes e2 and e5."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; the blind Opus initial review run-lr5-opus-w21-e9d2-a (review -b passed it with a minor actor finding) found it bundled the optional schedule of art. 192, first to third paragraphs, with the mandatory period in a permit ending an infringement (fourth paragraph), which has a different trigger and modality. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-35c189c4-bfe3-412e-9067-b9b62c06d464",
+      "lk-bcea4619-97f2-477a-abeb-b0d72613c049"
+    ]
   }
 }

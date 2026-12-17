@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4c26a36f17ed1d901e77ee0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-c4c2-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "56737b2c03c0b5fcdd5035aaef0c069936a91cdf",
+  "startedAt": "2026-12-16T17:49:28Z",
+  "completedAt": "2026-12-16T17:57:34Z",
+  "assigned": [
+    "lk-b67ab916-1801-4bd7-96ef-af0e6af87eb7",
+    "lk-c127ceea-166a-42a6-9518-e5dc3d65e106"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-imp/run-lr5-opus-w19-c4c2-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "items": [
+    {
+      "propositionId": "lk-b67ab916-1801-4bd7-96ef-af0e6af87eb7",
+      "inputSha256": "798da3ef18824e777144c7d9ea2fda89238379783aa6bea1dbe8acb07f783b69",
+      "outputSha256": "14b6e23de8d27c899a2fa31405db50b6cef12b1c1824ef281a784b7772f0adec",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 173/1, par. 1 contains two consequences: routing of the transport report (art. 190, par. 2 or art. 200) and the works contractor holding the client's declaration that no technical report is required. Art. 200 (version from 23 January 2025) confirms the uitvoerder reports before transport starts, so the actor is right; the combination is coherent but the declaration duty could be separate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally split the client-declaration duty from the transport-report routing, or state that the 3.5 t exception covers only the report, not the declaration.",
+          "resolutionNote": "Split: the declaration duty is now lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45, which states that the art. 173/1, par. 2 vehicle-mass derogation lifts only the report.",
+          "resolutionEvidence": ["p-8aa9def2dcd80669b66cd5f3", "p-295fd8943f03fcd11670796f"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 173/1, par. 3 allows the report for organised regular removal from utility works or of grondbrij to be made by agreement with the recognised soil management organisation; not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add par. 3 as an alternative reporting form.",
+          "resolutionNote": "Par. 3 (both sentences, quoted) is an alternative reporting form in both reporting successors lk-8a600daa-36c3-4f97-9be4-e180f6b4565d and lk-95e03745-0c58-414b-b8a6-e524e0963574.",
+          "resolutionEvidence": ["p-dcf381ee159f8c2e0a5c57d3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines three independently triggered consequences of art. 173/1: (a) transport reporting under art. 190, par. 2 where the technical report is drawn up later at a storage/cleaning facility, (b) transport reporting under art. 200 where no technical report is required, and (c) the contractor holding the client (bouwheer) declaration that no technical report is required. The par. 2 exception (vehicles below 3.5 t) applies only to the reporting duties, but as written it attaches to the whole record and can be read as also relieving the contractor of holding the declaration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (1) transport reporting under art. 200 by the uitvoerder before transport where no technical report is required, with the par. 2 under-3.5 t exception and the par. 3 mutual-agreement modality; (2) transport reporting under art. 190, par. 2 where the technical report is drawn up after the works in an intermediate storage site, soil-cleaning centre or dredging facility, with the par. 2 exception; (3) the uitvoerder holds the bouwheer declaration that no technical report is required (no 3.5 t exception).",
+          "resolutionNote": "Verified in art. 173/1 (version 1356545 from 1 April 2019), art. 190 par. 2 (1356563) and art. 200 (1520657 from 23 January 2025, no later version archived). Split as proposed: lk-8a600daa-36c3-4f97-9be4-e180f6b4565d (art. 190 par. 2 route, actor not named by the passive text, DEPENDS_ON lk-a204d28f), lk-95e03745-0c58-414b-b8a6-e524e0963574 (art. 200 route, works contractor reports before transport and the delivered quantity after the works), lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45 (client declaration, no vehicle-mass exception). Each states the art. 159 chapter scope and the art. 173 trigger (DEPENDS_ON lk-3b97731e). The original is SPLIT with review set to null. Reviewer a rated this MINOR; the archived text supports b: three triggers and an exception that reaches only two of them.",
+          "resolutionEvidence": [
+            "p-8aa9def2dcd80669b66cd5f3",
+            "p-295fd8943f03fcd11670796f",
+            "p-dcf381ee159f8c2e0a5c57d3",
+            "p-fcd344d321691957008896b5",
+            "p-25f01f101b82cc522e5f68f3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into three atomic successors on the archived VLAREBO text. The decree of 16 October 2026 (Chapter 5) was checked and does not amend arts. 159, 173, 173/1, 190 or 200. lk-48235cfe (art. 173/1 par. 2 exception, unassigned) has no relationship to the original; it still states the derogation 'from article 173/1 §1' and now applies to the two reporting successors.",
+      "successorIds": [
+        "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+        "lk-95e03745-0c58-414b-b8a6-e524e0963574",
+        "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45"
+      ]
+    },
+    {
+      "propositionId": "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+      "inputSha256": "b55dedd4e459bc95226b19ad9845424b0152041879f21ad1e9d406ec06a944ec",
+      "outputSha256": "ae4f7c70db5a969e0761d3ce1f3726630b47edb814848f2af8f6cddcd7786640",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 21, second paragraph (version from 12 February 2024) excludes installations closed before 11 February 1946, temporary and mobile installations, among others; Annex I note (4) applies the VLAREM I explanations and exceptions as in force on 31 May 2015. The condition only refers generically to 'historical rubric exceptions'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Reference art. 21, second paragraph exclusions and Annex I note (4).",
+          "resolutionNote": "Added the five art. 21, second-paragraph exclusions as an exception (e10-e14) and a condition quoting Annex I notes (1) and (4) and art. 21, first paragraph 1° and 2° (e6-e9), as on the twin records of this table.",
+          "resolutionEvidence": ["p-b564b7b32e629bfb1133cd69", "p-4b62adab5e717eb82d53e244"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 21, second paragraph excludes certain installations from being risk installations (closed before 11 February 1946, temporary, mobile installations, functional paving, remediation-works installations); the record refers only generically to scope exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation pointing to the VLAREBO art. 21, second paragraph exclusions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Stated as an exception with quotations rather than only a limitation; art. 21 version 1494946 from 12 February 2024, open-ended, no later version archived.",
+          "resolutionEvidence": ["p-b564b7b32e629bfb1133cd69"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived)"
+      ],
+      "notes": "Row 2.4.7 category A unchanged. Reviewers differ on applicability (a: CONFIRMED low relevance; b: NOT_APPLICABLE); the record now states relevance is indirect (land acquisition or transfer), without a construction-site duty."
+    }
+  ]
+}

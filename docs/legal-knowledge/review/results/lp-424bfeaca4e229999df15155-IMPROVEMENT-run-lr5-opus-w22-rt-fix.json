@@ -1,0 +1,689 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-424bfeaca4e229999df15155",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-rt-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c039b866a58ad1a3f524d09a68330c05987affa",
+  "startedAt": "2026-12-16T23:45:05Z",
+  "completedAt": "2026-12-16T23:49:51Z",
+  "assigned": [
+    "lk-0a9adbbc-2ba6-4ad4-a32c-88bf3dcf1902",
+    "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+    "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+    "lk-c60c9d99-3f03-4aa0-b3c1-4e8a8c97982f",
+    "lk-da63e59a-f230-4c7e-8498-164657e5e625",
+    "lk-dfacdd51-f2db-4213-b279-2884d5ea0b6e",
+    "lk-f24dde27-b2f3-485e-b04c-d259ba9330a4",
+    "lk-83095565-0069-4baf-8f81-9b74e200b3d9",
+    "lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f",
+    "lk-9a3a2141-b7c4-43ca-9642-67ce3b185966",
+    "lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20",
+    "lk-f5d0c37e-1ee0-46ce-a961-d19a352de381",
+    "lk-723b0032-09d7-4e51-87d3-cd60bcdcd217"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a9adbbc-2ba6-4ad4-a32c-88bf3dcf1902",
+      "inputSha256": "62c001e6de4d553f668ac0d05faf405cd59855d257f696b159598795c9d4c013",
+      "outputSha256": "53b49b18ab2b13a0150accb50713bfb24598e75df764cf2a00a743da52ce4fe5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] DEPENDS_ON targets lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb, which is now SPLIT into lk-1015fa80 (art. 16.6.1) and lk-22013a5e (art. 16.6.5). The record relies on the infringement regime and EUR 50 to 400,000 fine of DABM art. 16.6.6, which neither successor holds; lk-b35272e3 records it (Omgevingshandhavingsbesluit art. 5 with art. 16.6.6, §§ 1-2). The limitation also cited the split record as holding the full sanction scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Retarget the edge to lk-b35272e3 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 16.6.6, § 2 (p-77dfa1b9752c21bcd7357a64) and Omgevingshandhavingsbesluit art. 5 (p-03288790f59fac47d915894f), both quoted in lk-b35272e3 (e1, e4). DEPENDS_ON retargeted to lk-b35272e3-2f28-42e6-9992-e1d41796d4b3; limitation now points to lk-b35272e3 for art. 16.6.6 and to lk-1015fa80 / lk-22013a5e for the offence route and art. 16.6.5. The parenthetical list of art. 16.6.6, § 1, second paragraph exclusions was completed (death; safety or environmental impact report) from p-e928c9f19b3a897496966bce. No Criminal Code art. 78 conversion applied: title XVI sets its own range.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-03288790f59fac47d915894f",
+            "p-e928c9f19b3a897496966bce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b414e0a-2d51-428d-9ab5-77291bc8765f": "6317d4e0c0fc100155be3a6146bb0bbce42427044f2b182bb56c693fbd55cf4a",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679"
+      },
+      "notes": "Dependency retargeted from the SPLIT lk-97ada61c to lk-b35272e3 (art. 16.6.6); substantive annex row unchanged."
+    },
+    {
+      "propositionId": "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+      "inputSha256": "8147e61f99d235f20d1ddaba724ad3e16058e8f6e1c6ddbc2a8d210b1bef575b",
+      "outputSha256": "6388e94700f527cf9f856042424aced6f4bc3a6ab400451e88f7bfdf7d9e7ea4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] DEPENDS_ON targets lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb, which is now SPLIT into lk-1015fa80 (art. 16.6.1) and lk-22013a5e (art. 16.6.5). The record relies on the infringement regime and EUR 50 to 400,000 fine of DABM art. 16.6.6, which neither successor holds; lk-b35272e3 records it (Omgevingshandhavingsbesluit art. 5 with art. 16.6.6, §§ 1-2). The limitation also cited the split record as holding the full sanction scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Retarget the edge to lk-b35272e3 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 16.6.6, § 2 (p-77dfa1b9752c21bcd7357a64) and Omgevingshandhavingsbesluit art. 5 (p-03288790f59fac47d915894f), both quoted in lk-b35272e3 (e1, e4). DEPENDS_ON retargeted to lk-b35272e3-2f28-42e6-9992-e1d41796d4b3; limitation now points to lk-b35272e3 for art. 16.6.6 and to lk-1015fa80 / lk-22013a5e for the offence route and art. 16.6.5. The parenthetical list of art. 16.6.6, § 1, second paragraph exclusions was completed (death; safety or environmental impact report) from p-e928c9f19b3a897496966bce. No Criminal Code art. 78 conversion applied: title XVI sets its own range.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-03288790f59fac47d915894f",
+            "p-e928c9f19b3a897496966bce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7": "35b8938dc1b481d8c5cdd35e5c545ad58a592357868a775d5c9c29691dbcdf8d",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679"
+      },
+      "notes": "Dependency retargeted from the SPLIT lk-97ada61c to lk-b35272e3 (art. 16.6.6); substantive annex row unchanged."
+    },
+    {
+      "propositionId": "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+      "inputSha256": "196099659c0c2a03358aa884ae15cda6e63735c82fcf7ee42c7232ba90c2a667",
+      "outputSha256": "3c4df5fb9a9dd167accdbe03575761a8422ad0f19c44899181816389c6060069",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] DEPENDS_ON targets lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb, which is now SPLIT into lk-1015fa80 (art. 16.6.1) and lk-22013a5e (art. 16.6.5). The record relies on the infringement regime and EUR 50 to 400,000 fine of DABM art. 16.6.6, which neither successor holds; lk-b35272e3 records it (Omgevingshandhavingsbesluit art. 5 with art. 16.6.6, §§ 1-2). The limitation also cited the split record as holding the full sanction scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Retarget the edge to lk-b35272e3 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 16.6.6, § 2 (p-77dfa1b9752c21bcd7357a64) and Omgevingshandhavingsbesluit art. 5 (p-03288790f59fac47d915894f), both quoted in lk-b35272e3 (e1, e4). DEPENDS_ON retargeted to lk-b35272e3-2f28-42e6-9992-e1d41796d4b3; limitation now points to lk-b35272e3 for art. 16.6.6 and to lk-1015fa80 / lk-22013a5e for the offence route and art. 16.6.5. The parenthetical list of art. 16.6.6, § 1, second paragraph exclusions was completed (death; safety or environmental impact report) from p-e928c9f19b3a897496966bce. No Criminal Code art. 78 conversion applied: title XVI sets its own range.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-03288790f59fac47d915894f",
+            "p-e928c9f19b3a897496966bce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-783027f4-8a6a-4c86-9020-33f16ea58c08": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679"
+      },
+      "notes": "Dependency retargeted from the SPLIT lk-97ada61c to lk-b35272e3 (art. 16.6.6); substantive annex row unchanged."
+    },
+    {
+      "propositionId": "lk-c60c9d99-3f03-4aa0-b3c1-4e8a8c97982f",
+      "inputSha256": "ddcb92fc988c05121ce2ee9d175ea29b8aaac1d9f64e1ebda4c367b6b02a973a",
+      "outputSha256": "417c64ed9d390b1703e6188655a2c29ec88869f5affe77697541336845dba08d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] DEPENDS_ON targets lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb, which is now SPLIT into lk-1015fa80 (art. 16.6.1) and lk-22013a5e (art. 16.6.5). The record relies on the infringement regime and EUR 50 to 400,000 fine of DABM art. 16.6.6, which neither successor holds; lk-b35272e3 records it (Omgevingshandhavingsbesluit art. 5 with art. 16.6.6, §§ 1-2). The limitation also cited the split record as holding the full sanction scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Retarget the edge to lk-b35272e3 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 16.6.6, § 2 (p-77dfa1b9752c21bcd7357a64) and Omgevingshandhavingsbesluit art. 5 (p-03288790f59fac47d915894f), both quoted in lk-b35272e3 (e1, e4). DEPENDS_ON retargeted to lk-b35272e3-2f28-42e6-9992-e1d41796d4b3; limitation now points to lk-b35272e3 for art. 16.6.6 and to lk-1015fa80 / lk-22013a5e for the offence route and art. 16.6.5. The parenthetical list of art. 16.6.6, § 1, second paragraph exclusions was completed (death; safety or environmental impact report) from p-e928c9f19b3a897496966bce. No Criminal Code art. 78 conversion applied: title XVI sets its own range.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-03288790f59fac47d915894f",
+            "p-e928c9f19b3a897496966bce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679"
+      },
+      "notes": "Dependency retargeted from the SPLIT lk-97ada61c to lk-b35272e3 (art. 16.6.6); substantive annex row unchanged."
+    },
+    {
+      "propositionId": "lk-da63e59a-f230-4c7e-8498-164657e5e625",
+      "inputSha256": "c6a7495a88254dbff2f5d4b4c49bd8801d833758f1b1c352a268f474caea9c6b",
+      "outputSha256": "0c0a4661d4f2ba4c00ce7a48c8e8c447572c1311dd900080147033b990da2f88",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] DEPENDS_ON targets lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb, which is now SPLIT into lk-1015fa80 (art. 16.6.1) and lk-22013a5e (art. 16.6.5). The record relies on the infringement regime and EUR 50 to 400,000 fine of DABM art. 16.6.6, which neither successor holds; lk-b35272e3 records it (Omgevingshandhavingsbesluit art. 5 with art. 16.6.6, §§ 1-2). The limitation also cited the split record as holding the full sanction scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Retarget the edge to lk-b35272e3 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 16.6.6, § 2 (p-77dfa1b9752c21bcd7357a64) and Omgevingshandhavingsbesluit art. 5 (p-03288790f59fac47d915894f), both quoted in lk-b35272e3 (e1, e4). DEPENDS_ON retargeted to lk-b35272e3-2f28-42e6-9992-e1d41796d4b3; limitation now points to lk-b35272e3 for art. 16.6.6 and to lk-1015fa80 / lk-22013a5e for the offence route and art. 16.6.5. The parenthetical list of art. 16.6.6, § 1, second paragraph exclusions was completed (death; safety or environmental impact report) from p-e928c9f19b3a897496966bce. No Criminal Code art. 78 conversion applied: title XVI sets its own range.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-03288790f59fac47d915894f",
+            "p-e928c9f19b3a897496966bce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-491cdf93-6aa7-4198-9c01-4098d06cd9b5": "e831adf039f7f8a7f1d1e413add0fee51eef628c16ffe5664c8e91a90794cc1a",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679"
+      },
+      "notes": "Dependency retargeted from the SPLIT lk-97ada61c to lk-b35272e3 (art. 16.6.6); substantive annex row unchanged."
+    },
+    {
+      "propositionId": "lk-dfacdd51-f2db-4213-b279-2884d5ea0b6e",
+      "inputSha256": "2d58170a25346e7a59791c5d1f7543ddce0702ca202da60a4ecc2f387f94b310",
+      "outputSha256": "ecfa5e3cfb401412279dbeadaf50bf2e42d365ec3d5506de5afb89e7c8cc1c80",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] DEPENDS_ON targets lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb, which is now SPLIT into lk-1015fa80 (art. 16.6.1) and lk-22013a5e (art. 16.6.5). The record relies on the infringement regime and EUR 50 to 400,000 fine of DABM art. 16.6.6, which neither successor holds; lk-b35272e3 records it (Omgevingshandhavingsbesluit art. 5 with art. 16.6.6, §§ 1-2). The limitation also cited the split record as holding the full sanction scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Retarget the edge to lk-b35272e3 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 16.6.6, § 2 (p-77dfa1b9752c21bcd7357a64) and Omgevingshandhavingsbesluit art. 5 (p-03288790f59fac47d915894f), both quoted in lk-b35272e3 (e1, e4). DEPENDS_ON retargeted to lk-b35272e3-2f28-42e6-9992-e1d41796d4b3; limitation now points to lk-b35272e3 for art. 16.6.6 and to lk-1015fa80 / lk-22013a5e for the offence route and art. 16.6.5. The parenthetical list of art. 16.6.6, § 1, second paragraph exclusions was completed (death; safety or environmental impact report) from p-e928c9f19b3a897496966bce. No Criminal Code art. 78 conversion applied: title XVI sets its own range.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-03288790f59fac47d915894f",
+            "p-e928c9f19b3a897496966bce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679"
+      },
+      "notes": "Dependency retargeted from the SPLIT lk-97ada61c to lk-b35272e3 (art. 16.6.6); substantive annex row unchanged."
+    },
+    {
+      "propositionId": "lk-f24dde27-b2f3-485e-b04c-d259ba9330a4",
+      "inputSha256": "566913da82f3539726971da522237a1166de7c0dd5f3b014902a7eb2038f08c9",
+      "outputSha256": "5d932cb364d1ff4d3b3605d9192ce9dcf919ebea0688095491aaeddf6a01df86",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] DEPENDS_ON targets lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb, which is now SPLIT into lk-1015fa80 (art. 16.6.1) and lk-22013a5e (art. 16.6.5). The record relies on the infringement regime and EUR 50 to 400,000 fine of DABM art. 16.6.6, which neither successor holds; lk-b35272e3 records it (Omgevingshandhavingsbesluit art. 5 with art. 16.6.6, §§ 1-2). The limitation also cited the split record as holding the full sanction scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Retarget the edge to lk-b35272e3 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 16.6.6, § 2 (p-77dfa1b9752c21bcd7357a64) and Omgevingshandhavingsbesluit art. 5 (p-03288790f59fac47d915894f), both quoted in lk-b35272e3 (e1, e4). DEPENDS_ON retargeted to lk-b35272e3-2f28-42e6-9992-e1d41796d4b3; limitation now points to lk-b35272e3 for art. 16.6.6 and to lk-1015fa80 / lk-22013a5e for the offence route and art. 16.6.5. The parenthetical list of art. 16.6.6, § 1, second paragraph exclusions was completed (death; safety or environmental impact report) from p-e928c9f19b3a897496966bce. No Criminal Code art. 78 conversion applied: title XVI sets its own range.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-03288790f59fac47d915894f",
+            "p-e928c9f19b3a897496966bce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-28f3c7d0-b69d-48b3-8dff-702c7f41e1b8": "17ecdbf4f8b3d7981e5801d97110075d0fc2f0ebd5e1b87da64c1fbf73ead813",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679"
+      },
+      "notes": "Dependency retargeted from the SPLIT lk-97ada61c to lk-b35272e3 (art. 16.6.6); substantive annex row unchanged."
+    },
+    {
+      "propositionId": "lk-83095565-0069-4baf-8f81-9b74e200b3d9",
+      "inputSha256": "3513fc3e99d6c94f79bd7087c03add5705546ed2542559714e3a2ba368fc14d0",
+      "outputSha256": "dc02c9cf5f9fbd5ce30afa5d5bd14cfffab66afd80698bab85d8a6d4e7f69ce3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] DEPENDS_ON targets lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be, now SPLIT into lk-5dbc1ec9 (art. 3.2.1), lk-237e0aea (art. 3.2.4) and lk-2416242c (art. 3.2.5). The joint-coordinator rule of art. 3.2.1 §§ 4-5 presupposes only the appointment duty of art. 3.2.1 §§ 1-3, held by lk-5dbc1ec9.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retarget the edge to lk-5dbc1ec9 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 3.2.1 (version from 3 November 2026, p-499ac9397219a75b8466f424, §§ 1-4 p-b9009d272fb4fd9b48083387, p-8396367cbb4965c960513e53, p-7f75a1dcf9d75403cb114c4e). DEPENDS_ON retargeted to lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b; arts. 3.2.4 and 3.2.5 are not prerequisites of the joint appointment, so no edge to lk-237e0aea or lk-2416242c. Limitation cross-reference updated (§§ 1-3 and § 4, first sentence, which lk-5dbc1ec9 states in its action).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-b9009d272fb4fd9b48083387",
+            "p-8396367cbb4965c960513e53"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-499ac9397219a75b8466f424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f75a1dcf9d75403cb114c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c7498fd8f9f15c46b534e6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b": "c96772fca606ed8817b9bd7bcda5326177bcea343bca3e02bb08ca5333f1d0a6"
+      },
+      "notes": "Dependency retargeted from the SPLIT lk-6fc575bc to lk-5dbc1ec9 (art. 3.2.1 §§ 1-3)."
+    },
+    {
+      "propositionId": "lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f",
+      "inputSha256": "3dfd9c9a9b82c392033b80883573e70b4b3c079c37844281ad9f891ce5caf202",
+      "outputSha256": "b4d75a6689dc9e63adb696e0f3f6581f786f21c7a1f7e1e22f47f7028b21ca98",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] EXCEPTION_TO targets lk-be47b4a6-056a-4047-b7de-85332da2b5f4, now SPLIT into lk-654558d4 (arts. 15.4.1-15.4.2 with 15.5.1/15.5.2) and lk-0a232fe4 (arts. 15.8.12-15.8.16). The art. 15.5.6 defence relieves the operator of the art. 15.4.1 cost duty, held by lk-654558d4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Retarget the edge to lk-654558d4 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 15.4.1 ('onverminderd de eventuele latere toepassing van artikelen 15.5.1 tot en met 15.5.6', p-63eff049856dae7327812cce) and art. 15.8.12 (p-8043a0713a358615e88360d5). EXCEPTION_TO retargeted to lk-654558d4-edb0-4cee-9d54-bb744c272519. No edge to lk-0a232fe4 was added: the defence is an exception to the operator's cost duty; the authority's recovery under art. 15.8.12 is only cross-referenced in the limitations, as that text is likewise without prejudice to arts. 15.5.1-15.5.6. DEPENDS_ON lk-1a35d7fc kept.",
+          "resolutionEvidence": ["e4", "p-63eff049856dae7327812cce", "p-8043a0713a358615e88360d5"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/relationships",
+          "explanation": "[orchestrator check] Observation for unassigned records (not edited): lk-654558d4 exceptions restate the four defences of arts. 15.5.3-15.5.6, the 90-day forfeiture claim of art. 15.5.1 and the soil exclusion of art. 15.5.2, duplicating lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6 and lk-1a35d7fc, and it names the SPLIT lk-814dee65 as their record; lk-0a232fe4 also cites lk-814dee65, and lk-1a35d7fc still cites the SPLIT lk-be47b4a6 for art. 15.4.1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In a separate assignment: reduce lk-654558d4 exceptions to a cross-reference to the defence records and lk-1a35d7fc, and replace the lk-814dee65 / lk-be47b4a6 cross-references in lk-654558d4, lk-0a232fe4 and lk-1a35d7fc."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8043a0713a358615e88360d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd",
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d"
+      },
+      "notes": "Exception edge retargeted from the SPLIT lk-be47b4a6 to lk-654558d4 (art. 15.4.1)."
+    },
+    {
+      "propositionId": "lk-9a3a2141-b7c4-43ca-9642-67ce3b185966",
+      "inputSha256": "c7abba2d94a69c81c656248a5d0b9b3754dd80aed16bd3e2cecef2839d23a7ba",
+      "outputSha256": "11d283d0b52566bc679f48be7fe4f62a8b647c347c404b200d4a96930d211e74",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] EXCEPTION_TO targets lk-be47b4a6-056a-4047-b7de-85332da2b5f4, now SPLIT into lk-654558d4 (arts. 15.4.1-15.4.2 with 15.5.1/15.5.2) and lk-0a232fe4 (arts. 15.8.12-15.8.16). The art. 15.5.4 defence relieves the operator of the art. 15.4.1 cost duty, held by lk-654558d4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Retarget the edge to lk-654558d4 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 15.4.1 ('onverminderd de eventuele latere toepassing van artikelen 15.5.1 tot en met 15.5.6', p-63eff049856dae7327812cce) and art. 15.8.12 (p-8043a0713a358615e88360d5). EXCEPTION_TO retargeted to lk-654558d4-edb0-4cee-9d54-bb744c272519. No edge to lk-0a232fe4 was added: the defence is an exception to the operator's cost duty; the authority's recovery under art. 15.8.12 is only cross-referenced in the limitations, as that text is likewise without prejudice to arts. 15.5.1-15.5.6. DEPENDS_ON lk-1a35d7fc kept.",
+          "resolutionEvidence": ["e4", "p-63eff049856dae7327812cce", "p-8043a0713a358615e88360d5"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/relationships",
+          "explanation": "[orchestrator check] Observation for unassigned records (not edited): lk-654558d4 exceptions restate the four defences of arts. 15.5.3-15.5.6, the 90-day forfeiture claim of art. 15.5.1 and the soil exclusion of art. 15.5.2, duplicating lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6 and lk-1a35d7fc, and it names the SPLIT lk-814dee65 as their record; lk-0a232fe4 also cites lk-814dee65, and lk-1a35d7fc still cites the SPLIT lk-be47b4a6 for art. 15.4.1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In a separate assignment: reduce lk-654558d4 exceptions to a cross-reference to the defence records and lk-1a35d7fc, and replace the lk-814dee65 / lk-be47b4a6 cross-references in lk-654558d4, lk-0a232fe4 and lk-1a35d7fc."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8043a0713a358615e88360d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd",
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d"
+      },
+      "notes": "Exception edge retargeted from the SPLIT lk-be47b4a6 to lk-654558d4 (art. 15.4.1)."
+    },
+    {
+      "propositionId": "lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20",
+      "inputSha256": "aa6640aac5285ce49f93280a0c6824614a7e70337d57e251ffd7838384bf8f40",
+      "outputSha256": "d6fe021fa18038872570bde2b620b76959ecab29124c7a6178159da0bf445225",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] EXCEPTION_TO targets lk-be47b4a6-056a-4047-b7de-85332da2b5f4, now SPLIT into lk-654558d4 (arts. 15.4.1-15.4.2 with 15.5.1/15.5.2) and lk-0a232fe4 (arts. 15.8.12-15.8.16). The art. 15.5.3 defence relieves the operator of the art. 15.4.1 cost duty, held by lk-654558d4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Retarget the edge to lk-654558d4 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 15.4.1 ('onverminderd de eventuele latere toepassing van artikelen 15.5.1 tot en met 15.5.6', p-63eff049856dae7327812cce) and art. 15.8.12 (p-8043a0713a358615e88360d5). EXCEPTION_TO retargeted to lk-654558d4-edb0-4cee-9d54-bb744c272519. No edge to lk-0a232fe4 was added: the defence is an exception to the operator's cost duty; the authority's recovery under art. 15.8.12 is only cross-referenced in the limitations, as that text is likewise without prejudice to arts. 15.5.1-15.5.6. DEPENDS_ON lk-1a35d7fc kept.",
+          "resolutionEvidence": ["e4", "p-63eff049856dae7327812cce", "p-8043a0713a358615e88360d5"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/relationships",
+          "explanation": "[orchestrator check] Observation for unassigned records (not edited): lk-654558d4 exceptions restate the four defences of arts. 15.5.3-15.5.6, the 90-day forfeiture claim of art. 15.5.1 and the soil exclusion of art. 15.5.2, duplicating lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6 and lk-1a35d7fc, and it names the SPLIT lk-814dee65 as their record; lk-0a232fe4 also cites lk-814dee65, and lk-1a35d7fc still cites the SPLIT lk-be47b4a6 for art. 15.4.1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In a separate assignment: reduce lk-654558d4 exceptions to a cross-reference to the defence records and lk-1a35d7fc, and replace the lk-814dee65 / lk-be47b4a6 cross-references in lk-654558d4, lk-0a232fe4 and lk-1a35d7fc."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8043a0713a358615e88360d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd",
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d"
+      },
+      "notes": "Exception edge retargeted from the SPLIT lk-be47b4a6 to lk-654558d4 (art. 15.4.1)."
+    },
+    {
+      "propositionId": "lk-f5d0c37e-1ee0-46ce-a961-d19a352de381",
+      "inputSha256": "71854264c87ebed98735df03acd2bc92fb387b6aef73a6b625255aa91a1dbfd3",
+      "outputSha256": "ff11b25eeb7c9a4944540a6a94b5db968a90552eb4963f6b69637f19ece8050a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] EXCEPTION_TO targets lk-be47b4a6-056a-4047-b7de-85332da2b5f4, now SPLIT into lk-654558d4 (arts. 15.4.1-15.4.2 with 15.5.1/15.5.2) and lk-0a232fe4 (arts. 15.8.12-15.8.16). The art. 15.5.5 defence relieves the operator of the art. 15.4.1 cost duty, held by lk-654558d4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Retarget the edge to lk-654558d4 and update the cross-reference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against the archived DABM art. 15.4.1 ('onverminderd de eventuele latere toepassing van artikelen 15.5.1 tot en met 15.5.6', p-63eff049856dae7327812cce) and art. 15.8.12 (p-8043a0713a358615e88360d5). EXCEPTION_TO retargeted to lk-654558d4-edb0-4cee-9d54-bb744c272519. No edge to lk-0a232fe4 was added: the defence is an exception to the operator's cost duty; the authority's recovery under art. 15.8.12 is only cross-referenced in the limitations, as that text is likewise without prejudice to arts. 15.5.1-15.5.6. DEPENDS_ON lk-1a35d7fc kept.",
+          "resolutionEvidence": ["e4", "p-63eff049856dae7327812cce", "p-8043a0713a358615e88360d5"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/relationships",
+          "explanation": "[orchestrator check] Observation for unassigned records (not edited): lk-654558d4 exceptions restate the four defences of arts. 15.5.3-15.5.6, the 90-day forfeiture claim of art. 15.5.1 and the soil exclusion of art. 15.5.2, duplicating lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6 and lk-1a35d7fc, and it names the SPLIT lk-814dee65 as their record; lk-0a232fe4 also cites lk-814dee65, and lk-1a35d7fc still cites the SPLIT lk-be47b4a6 for art. 15.4.1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In a separate assignment: reduce lk-654558d4 exceptions to a cross-reference to the defence records and lk-1a35d7fc, and replace the lk-814dee65 / lk-be47b4a6 cross-references in lk-654558d4, lk-0a232fe4 and lk-1a35d7fc."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8043a0713a358615e88360d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd",
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d"
+      },
+      "notes": "Exception edge retargeted from the SPLIT lk-be47b4a6 to lk-654558d4 (art. 15.4.1)."
+    },
+    {
+      "propositionId": "lk-723b0032-09d7-4e51-87d3-cd60bcdcd217",
+      "inputSha256": "2fb854034460b1a08cbe91011d0b3a7c4af49fa29619818797a75a61198e9365",
+      "outputSha256": "0ceb3a6b7105197ae01058a559d583bc7023eaf3c1a2be3aa7c917662302729c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[orchestrator run-lr5-orchestrator] Twin of lk-0080b41b, which this wave corrected by binding the Energy Decree definitions of 'onderneming in moeilijkheden' (art. 1.1.3, 93°/1) and 'startdatum' (113°/2) and adding art. 7.1.3 as an IMPLEMENTS reference. Energiebesluit art. 6.2.2, § 4 uses the same terms for cogeneration expertise dossiers, but this record left both concepts undefined and had empty conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Apply the same correction: bind both definitions, clarify the beneficiary role and add art. 7.1.3 as unresolved IMPLEMENTS.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 6.2.2, § 4 (p-0b2205b0fa5c00b10c7caea2) uses 'startdatum' and 'onderneming in moeilijkheden'; Energy Decree art. 1.1.3, 93°/1 (p-8ab2659d91532284df06d9d4) and 113°/2 (p-2e2b6ba21ddeef2df7a124d2) define them; art. 7.1.3 (p-8caef36f5df1841a36a278a5) expressly covers 'warmtekracht certificaten'. Bound e2-e12 as in lk-0080b41b plus e13 (48/36-month validity of the start date, relevant to cogeneration installations above 25 MW); conditions, actor, timing, authorityType and the IMPLEMENTS unresolved reference added; schema 1.2.0; review set to null. Energiebesluit art. 1.1.1, § 1 (applies the Energy Decree definitions) noted as not bound across versions; earlier definition wordings stay unknown.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-8ab2659d91532284df06d9d4",
+            "p-2e2b6ba21ddeef2df7a124d2",
+            "p-8caef36f5df1841a36a278a5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b2205b0fa5c00b10c7caea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e2b6ba21ddeef2df7a124d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8caef36f5df1841a36a278a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Aligned with corrected twin lk-0080b41b; definitions and art. 7.1.3 bound.",
+      "unreadSources": [
+        "Earlier (pre-13 August 2026) wordings of Energy Decree art. 1.1.3, 93°/1 and 113°/2: not archived"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "exit 0 in worktree after edits; warnings only (version-date notices on unrelated records)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8481 records, 2376 edges: 0 errors, 19 warnings, 0 cycles; no DEPENDENCY_ON_INACTIVE; lk-723b0032 has the expected UNRESOLVED_REFERENCES research-gap warning"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w22/stage-fix/run-lr5-opus-w22-rt-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

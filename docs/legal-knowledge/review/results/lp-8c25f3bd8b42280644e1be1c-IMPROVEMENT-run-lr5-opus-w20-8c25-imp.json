@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8c25f3bd8b42280644e1be1c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-8c25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9160e2aa4af4538308198df1efc157e89261ac5d",
+  "startedAt": "2026-12-16T19:25:59Z",
+  "completedAt": "2026-12-16T19:37:50Z",
+  "assigned": [
+    "lk-026aebdd-fc04-4a57-9cb5-8c29d2eb3f61",
+    "lk-0f40a114-2970-4699-85e5-e06513700554",
+    "lk-0c1e221e-174b-480f-8ee7-0cbcf2007d9a",
+    "lk-1847805e-d13d-44cb-bb83-277580d94170",
+    "lk-59ea2b7f-79ab-493d-b767-30e6d2771e6b",
+    "lk-736012fd-ae5c-44d4-9dba-e18267830f79",
+    "lk-b1a0a7ee-8572-47e0-9320-9f0a38a6edbc",
+    "lk-c1c2a189-2ba2-41ec-b54e-be9d8d61ac17"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.8,
+      "detail": "exit 0; 8279 propositions (19 new successors); only pre-existing version warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.0,
+      "detail": "8279 records, 2103 edges, 0 errors, 0 cycles; none of the 17 warnings concerns a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w20/stage-imp/run-lr5-opus-w20-8c25-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-026aebdd-fc04-4a57-9cb5-8c29d2eb3f61",
+      "inputSha256": "2e9a00e2ee14e54d99c9e343c502836cc34059acc97719f1a5273f9b6e11343c",
+      "outputSha256": "18773af8d4222273650e33419c5604794afb9d5aa733f1dda4c427efa283b45b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Supersede with a record citing art. 4.32 (and art. 1.3 for day counting) of the electricity technical regulation approved by Brugel decision 259 (in force 1 April 2024, as amended by decisions 305 and 380), with the 'primary network user' actor and the 'as early as possible and at the latest two days before' low-voltage wording; keep decision 80 art. 171 only as historical text valid until 31 March 2024.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (legal-sources/brugel-decision-259-2024-electricity-technical-regulation.pdf, decision arts. 2-3; also published in the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation in force from 1 April 2024. The decision 80 (2018) regulation cited as the sole evidence was therefore no longer in force on the record date; the limitation that later replacement was 'not checked' does not cure a record stated as current law. The successor is art. 4.32 of the 2024 regulation (coordinated version at 1 April 2026), whose wording differs: it applies to the 'utilisateur du réseau de distribution primaire'; for low voltage the DSO informs 'le plus tôt possible et au plus tard, deux jours avant le début de l'interruption'; and the exemption concerns 'interruptions' of less than a quarter of an hour. Working days follow art. 1.3 (which now also presumes receipt of a notification on the third working day).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archive: Brugel decision 259 art. 1 approves Sibelga's new electricity regulation, art. 2 repeals all previous versions of the technical regulations and art. 3 sets entry into force on 1 April 2024 (p-2a1a123a1f9b4e10779e453d, p-17d2836c3b9426565496717f, p-1b89c597002ad74e646eaa96); decision 80 entered into force on 1 January 2019 (p-7a95581f99253ed223ead086). Following the wave decision, the record is made historical (legalValidity applicationFrom 2019-01-01, applicationUntil 2024-04-01 exclusive, lifecycle HISTORICAL, title prefixed) and keeps its original evidence. The successor article seen in the unofficial coordination (art. 4.32, p-b3fd448c4d9c2e61c6e97772) and its changed low-voltage wording are named in a limitation and the lifecycle reason, labelled unofficial. No successor stating the 2024 rule is created: the authentic Gazette text is archived only as a PDF without a usable text layer and the Sibelga coordination is a secondary source, so the 2024 wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-2a1a123a1f9b4e10779e453d",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96",
+            "p-7a95581f99253ed223ead086"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "explanation": "[Opus a f2] High-voltage and low-voltage notices have different addressees, periods and exceptions (the quarter-hour exemption applies only to low voltage); consider separate records when superseding.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not split: the record now documents only repealed 2018 text for 2019 to March 2024 and no successor is created; the different high- and low-voltage addressees, periods and the low-voltage-only quarter-hour exception are kept distinct in the title and claims, and a dated limitation records why no split was made.",
+          "resolutionEvidence": ["p-e54032e5db825add91fc9fc3"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Supersede with a successor citing the Brugel 2024 electricity technical regulation art. 4.32 (and its working-day/term-computation article) in the version in force after decisions 305 (2024) and 380 (2026): high voltage at least 10 days (5 days to regularise a provisional repair), low voltage as early as possible and at the latest 2 days before, except interruptions under 15 minutes, emergency excepted; actor DSO towards primary network users. Keep this record as historical (1 January 2019 to 31 March 2024). Verify the wording against the authentic Gazette text, since the archived coordinated version is a secondary Sibelga coordination.",
+          "rootCause": "STALE_VERSION",
+          "id": "f3",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived: brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2-3; also in the Official Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, p. 32422) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation from 1 April 2024. Decision 80 (2018) annex A is therefore repealed and was not in force on the record's reference date; the record cites only repealed text and treats the currency question as merely 'not verified' although the repealing decision is archived. In the current regulation the rule is art. 4.32 (coordinated version at 1 April 2026), and the low-voltage alinea now reads that the DSO informs the primary low-voltage network user 'le plus tôt possible et au plus tard, deux jours avant le début de l'interruption', except for interruptions under a quarter of an hour; the users are now 'utilisateur du réseau de distribution primaire'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archive: Brugel decision 259 art. 1 approves Sibelga's new electricity regulation, art. 2 repeals all previous versions of the technical regulations and art. 3 sets entry into force on 1 April 2024 (p-2a1a123a1f9b4e10779e453d, p-17d2836c3b9426565496717f, p-1b89c597002ad74e646eaa96); decision 80 entered into force on 1 January 2019 (p-7a95581f99253ed223ead086). Following the wave decision, the record is made historical (legalValidity applicationFrom 2019-01-01, applicationUntil 2024-04-01 exclusive, lifecycle HISTORICAL, title prefixed) and keeps its original evidence. Art. 4.32 of the unofficial coordination (p-b3fd448c4d9c2e61c6e97772) is named in a limitation, labelled unofficial; the proposed successor from the coordinated text is not created because a secondary source may not lead. No successor stating the 2024 rule is created: the authentic Gazette text is archived only as a PDF without a usable text layer and the Sibelga coordination is a secondary source, so the 2024 wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-2a1a123a1f9b4e10779e453d",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96",
+            "p-7a95581f99253ed223ead086"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e54032e5db825add91fc9fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf21bdd1a283ac510fc19df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3fd448c4d9c2e61c6e97772",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-electricity-technical-regulation-2024-gazette: archived, but the PDF text layer extracts as glyph numbers; the authentic 2024 wording could not be read, so it stays UNKNOWN (the Sibelga coordination was read only as a secondary source). Decisions 305 (2024) and 380 (2026) not read for these articles.",
+        "brugel-decision-136-2020-technical-regulations: decision only; the amended regulation text of 2020 is not archived, so whether it changed these 2018 articles is unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-16: made historical (1 January 2019 to 31 March 2024) on Brugel decision 259 arts. 1-3; no successor (2024 wording unknown; unofficial art. 4.32 named only as such)."
+    },
+    {
+      "propositionId": "lk-0f40a114-2970-4699-85e5-e06513700554",
+      "inputSha256": "8696ddfc595ae36a60cf499a2a8a45b07db390f15a74b4106244dd9b5a0b4811",
+      "outputSha256": "22102d942c4bf2e786fecec335beab3d688278f6de4cb862c545fb39c0eebb35",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Supersede with a record citing art. 3.19 § 1 of the electricity technical regulation approved by Brugel decision 259 (in force 1 April 2024, coordinated at 1 April 2026); consider a separate record for the new § 2 notice and regrouping duty, which is directly relevant to renovation works merging units.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (legal-sources/brugel-decision-259-2024-electricity-technical-regulation.pdf, decision arts. 2-3; also published in the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation in force from 1 April 2024. The decision 80 (2018) regulation cited as the sole evidence was therefore no longer in force on the record date; the limitation that later replacement was 'not checked' does not cure a record stated as current law. The successor art. 3.19 § 1 of the 2024 regulation keeps the prohibition but refers to separate connections 'au sens du RGIE' and to a 'disposition explicite' in the connection contract; a new § 2 adds that when two installations on separate connections are combined in one unit the owners inform the DSO before the works start and must regroup the meters under one connection within the period set by the DSO (at least two months).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archive: Brugel decision 259 art. 1 approves Sibelga's new electricity regulation, art. 2 repeals all previous versions of the technical regulations and art. 3 sets entry into force on 1 April 2024 (p-2a1a123a1f9b4e10779e453d, p-17d2836c3b9426565496717f, p-1b89c597002ad74e646eaa96); decision 80 entered into force on 1 January 2019 (p-7a95581f99253ed223ead086). Following the wave decision, the record is made historical (legalValidity applicationFrom 2019-01-01, applicationUntil 2024-04-01 exclusive, lifecycle HISTORICAL, title prefixed) and keeps its original evidence. Art. 3.19 §§ 1-2 of the unofficial coordination (p-d5b885ca3ab88fbae2af92b6, p-937619de8b3a962c79924bf7), including the new notice and meter-regrouping duty, are named in a limitation labelled unofficial; no record for § 2 is created because its binding text is not readable in the archive. No successor stating the 2024 rule is created: the authentic Gazette text is archived only as a PDF without a usable text layer and the Sibelga coordination is a secondary source, so the 2024 wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-2a1a123a1f9b4e10779e453d",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96",
+            "p-7a95581f99253ed223ead086"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Supersede with a successor citing art. 3.19 § 1 of the 2024 regulation in the version in force; consider a separate record for the art. 3.19 § 2 notification and meter-regrouping duty. Keep this record historical for 1 January 2019 to 31 March 2024.",
+          "rootCause": "STALE_VERSION",
+          "id": "f2",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived: brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2-3; also in the Official Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, p. 32422) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation from 1 April 2024. Decision 80 (2018) annex A is therefore repealed and was not in force on the record's reference date; the record cites only repealed text and treats the currency question as merely 'not verified' although the repealing decision is archived. The current rule is art. 3.19 § 1 of the 2024 regulation (separate connections 'au sens du RGIE'; prior written DSO authorisation or explicit provision in the connection contract), and a new § 2 adds that owners merging two separately connected installations into one unit inform the DSO before works start and must regroup meters under one connection within the period the DSO sets (at least two months).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archive: Brugel decision 259 art. 1 approves Sibelga's new electricity regulation, art. 2 repeals all previous versions of the technical regulations and art. 3 sets entry into force on 1 April 2024 (p-2a1a123a1f9b4e10779e453d, p-17d2836c3b9426565496717f, p-1b89c597002ad74e646eaa96); decision 80 entered into force on 1 January 2019 (p-7a95581f99253ed223ead086). Following the wave decision, the record is made historical (legalValidity applicationFrom 2019-01-01, applicationUntil 2024-04-01 exclusive, lifecycle HISTORICAL, title prefixed) and keeps its original evidence. Art. 3.19 of the unofficial coordination is named in a limitation, labelled unofficial. No successor stating the 2024 rule is created: the authentic Gazette text is archived only as a PDF without a usable text layer and the Sibelga coordination is a secondary source, so the 2024 wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-2a1a123a1f9b4e10779e453d",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96",
+            "p-7a95581f99253ed223ead086"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1b6ca94fff6932c71f11928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b885ca3ab88fbae2af92b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-937619de8b3a962c79924bf7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-electricity-technical-regulation-2024-gazette: archived, but the PDF text layer extracts as glyph numbers; the authentic 2024 wording could not be read, so it stays UNKNOWN (the Sibelga coordination was read only as a secondary source). Decisions 305 (2024) and 380 (2026) not read for these articles.",
+        "brugel-decision-136-2020-technical-regulations: decision only; the amended regulation text of 2020 is not archived, so whether it changed these 2018 articles is unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-16: made historical (1 January 2019 to 31 March 2024) on Brugel decision 259 arts. 1-3; no successor (2024 wording unknown; unofficial art. 3.19 named only as such)."
+    },
+    {
+      "propositionId": "lk-0c1e221e-174b-480f-8ee7-0cbcf2007d9a",
+      "inputSha256": "692124597ab41314c7f0e47fa371c5703a125482855707bef6e044c3c012a088",
+      "outputSha256": "50d198b556dfcae9cd5a1ec7922465bb4cf77b8e1729badcf7a208e39000ac48",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Supersede with records citing arts. 3.54-3.56 of the 2024 regulation (Brugel decision 259, in force 1 April 2024, coordinated at 1 April 2026), with the 56 kVA scope and the art. 3.13 § 4 reference; read art. 3.13 § 4 for the private-domain length condition instead of decision 80 art. 87 § 5.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1",
+          "explanation": "[Opus a f1] Brugel decision 259 of 21 February 2024 (legal-sources/brugel-decision-259-2024-electricity-technical-regulation.pdf, decision arts. 2-3; also published in the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation in force from 1 April 2024. The decision 80 (2018) regulation cited as the sole evidence was therefore no longer in force on the record date; the limitation that later replacement was 'not checked' does not cure a record stated as current law. The successor provisions differ materially: art. 3.54 § 2 limits the no-study rule to low-voltage requests below 56 kVA (§ 3 requires a detail study above 56 kVA); art. 3.55 limits the five-day completeness check to those < 56 kVA requests; art. 3.56 refers to the conditions of art. 3.13 § 4 (not art. 87 § 5), requires the network to be 'disponible à proximité' and adds a 40-working-day execution period for other installations up to 56 kVA.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archive: Brugel decision 259 art. 1 approves Sibelga's new electricity regulation, art. 2 repeals all previous versions of the technical regulations and art. 3 sets entry into force on 1 April 2024 (p-2a1a123a1f9b4e10779e453d, p-17d2836c3b9426565496717f, p-1b89c597002ad74e646eaa96); decision 80 entered into force on 1 January 2019 (p-7a95581f99253ed223ead086). Following the wave decision, the record is made historical (legalValidity applicationFrom 2019-01-01, applicationUntil 2024-04-01 exclusive, lifecycle HISTORICAL, title prefixed) and keeps its original evidence. Each split successor (lk-a24ca08d-0578-410b-b185-876ef46d98ca, lk-18a3bd42-6142-4a1a-b5b9-2f76c7069dba, lk-f88618bc-5d6e-415b-8b6e-27e644204594) is historical with that period and names the unofficial successor article (3.54 § 2, 3.55, 3.56; p-5a85e8f4ce6aa8ab93cd0e91, p-6755c81239da43058c0e6e85, p-7755ea20b07a5ef366bd23ca) and its changes (below 56 kVA, art. 3.13 § 4 reference, forty-working-day period) as unofficial. No successor stating the 2024 rule is created: the authentic Gazette text is archived only as a PDF without a usable text layer and the Sibelga coordination is a secondary source, so the 2024 wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-2a1a123a1f9b4e10779e453d",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96",
+            "p-7a95581f99253ed223ead086"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into separate records (no-study rule and file charge; five-day completeness check; ten-day offer with its three cumulative conditions), each citing the successor article of the 2024 regulation.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "explanation": "[Opus a f2] The record joins three independently amendable rules with different triggers and consequences: the no-prior-study rule with a file-opening charge (art. 116 § 1), the DSO's five-day completeness answer (art. 117) and the DSO's ten-day offer for simple connections up to 25 kVA (art. 118). The actor field also mixes the applicant and the DSO.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-a24ca08d-0578-410b-b185-876ef46d98ca (art. 116 § 1, no prior study and file charge; kind exception), lk-18a3bd42-6142-4a1a-b5b9-2f76c7069dba (art. 117, five-day completeness check, DSO) and lk-f88618bc-5d6e-415b-8b6e-27e644204594 (art. 118 al. 1, ten-day offer with its three conditions, DSO), each with the section 5.3 low-voltage scope heading, the art. 3 day count where relevant, and historical dates. The original is SPLIT.",
+          "resolutionEvidence": [
+            "p-6c49408ba90cd4c81a2dcb53",
+            "p-86b754749cdec7571a1f9209",
+            "p-f469929534b8361d0f9c8d70",
+            "p-85ada42a14bfe9884228bc33"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Supersede with successors citing the 2024 regulation arts. 3.54 § 2, 3.55 and 3.56 (version after decisions 305 and 380), each stating the < 56 kVA scope and the art. 3.13 § 4 condition as currently worded; keep this record as historical for 1 January 2019 to 31 March 2024.",
+          "rootCause": "STALE_VERSION",
+          "id": "f3",
+          "explanation": "[Opus b f1] Brugel decision 259 of 21 February 2024 (archived: brugel-decision-259-2024-electricity-technical-regulation, decision arts. 2-3; also in the Official Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette, p. 32422) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation from 1 April 2024. Decision 80 (2018) annex A is therefore repealed and was not in force on the record's reference date; the record cites only repealed text and treats the currency question as merely 'not verified' although the repealing decision is archived. The current low-voltage connection rules are arts. 3.54-3.56 of the 2024 regulation and differ materially: the no-study rule and the five-day completeness check now apply only to requests for a connection capacity below 56 kVA (above 56 kVA a detail study is required, art. 3.54 § 3); the ten-day offer refers to art. 3.13 § 4 instead of art. 87 § 5 and also runs from the agreement on the project for >56 kVA; a new 40-working-day execution limit applies to other installations up to 56 kVA (art. 3.56 al. 3).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archive: Brugel decision 259 art. 1 approves Sibelga's new electricity regulation, art. 2 repeals all previous versions of the technical regulations and art. 3 sets entry into force on 1 April 2024 (p-2a1a123a1f9b4e10779e453d, p-17d2836c3b9426565496717f, p-1b89c597002ad74e646eaa96); decision 80 entered into force on 1 January 2019 (p-7a95581f99253ed223ead086). Following the wave decision, the record is made historical (legalValidity applicationFrom 2019-01-01, applicationUntil 2024-04-01 exclusive, lifecycle HISTORICAL, title prefixed) and keeps its original evidence. Successors lk-a24ca08d-0578-410b-b185-876ef46d98ca, lk-18a3bd42-6142-4a1a-b5b9-2f76c7069dba and lk-f88618bc-5d6e-415b-8b6e-27e644204594 are historical (1 January 2019 to 31 March 2024). No successor stating the 2024 rule is created: the authentic Gazette text is archived only as a PDF without a usable text layer and the Sibelga coordination is a secondary source, so the 2024 wording stays UNKNOWN.",
+          "resolutionEvidence": [
+            "p-2a1a123a1f9b4e10779e453d",
+            "p-17d2836c3b9426565496717f",
+            "p-1b89c597002ad74e646eaa96",
+            "p-7a95581f99253ed223ead086"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "In the successor set, split into (a) no orientation/detail study for low-voltage requests below 56 kVA, file opening charged; (b) DSO completeness answer within five working days; (c) DSO technical and financial conditions within ten working days when the three conditions are met.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Opus b f2] The record joins three independently amendable rules with different triggers and deadlines: no prior study for a low-voltage request (art. 116 § 1), the DSO's five-day completeness check (art. 117) and the DSO's ten-day offer for simple connections (art. 118 al. 1). The actor also mixes the applicant and the DSO.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split as proposed into three successors (lk-a24ca08d-0578-410b-b185-876ef46d98ca, lk-18a3bd42-6142-4a1a-b5b9-2f76c7069dba, lk-f88618bc-5d6e-415b-8b6e-27e644204594), but on the 2018 text made historical, not on the 2024 coordinated text (secondary source).",
+          "resolutionEvidence": [
+            "p-6c49408ba90cd4c81a2dcb53",
+            "p-86b754749cdec7571a1f9209",
+            "p-f469929534b8361d0f9c8d70"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c49408ba90cd4c81a2dcb53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b754749cdec7571a1f9209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f469929534b8361d0f9c8d70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d2d1c0653003a4647523fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf21bdd1a283ac510fc19df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85ada42a14bfe9884228bc33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1da0d89af34e2ee94d05f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dc757028cb032b3373633a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a85e8f4ce6aa8ab93cd0e91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1979efa89b0c7d32404aa5f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6755c81239da43058c0e6e85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7755ea20b07a5ef366bd23ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e859de679e4b41a83309fc8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-electricity-technical-regulation-2024-gazette: archived, but the PDF text layer extracts as glyph numbers; the authentic 2024 wording could not be read, so it stays UNKNOWN (the Sibelga coordination was read only as a secondary source). Decisions 305 (2024) and 380 (2026) not read for these articles.",
+        "brugel-decision-136-2020-technical-regulations: decision only; the amended regulation text of 2020 is not archived, so whether it changed these 2018 articles is unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into three historical successors (arts. 116 § 1, 117, 118 al. 1 of the 2018 regulation); no 2024 successor.",
+      "successorIds": [
+        "lk-a24ca08d-0578-410b-b185-876ef46d98ca",
+        "lk-18a3bd42-6142-4a1a-b5b9-2f76c7069dba",
+        "lk-f88618bc-5d6e-415b-8b6e-27e644204594"
+      ]
+    },
+    {
+      "propositionId": "lk-1847805e-d13d-44cb-bb83-277580d94170",
+      "inputSha256": "ab64a6869eabf19fbadc507ea422227aa71d2edbb1da316832cdd9c5fa304702",
+      "outputSha256": "c431f0a30bd530b35cde70034cc7ea9a9446f2bfde8edbb914e151cfb40c0622",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) repair of affected final slopes or plot boundaries as soon as possible and (b) 24-hour notice of each repair of an actual instability above 250 m³ affecting a final slope or the plot boundary, both scoped to rubric 60 installations under art. 5.60.1; keep the rubric 60 scope and exclusions in each.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus a f1] Art. 5.60.8 sets two duties with different triggers and consequences: the first paragraph requires the operator to repair any affected final slope or plot boundary as soon as possible (no volume threshold), the second requires a report within 24 hours of each repair of an actual instability above 250 m³ to two divisions by fax, e-mail or letter. The record's timing, conditions and quantities mix them, so the 250 m³ threshold reads as if it qualified the repair duty.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 5.60.8 (p-f5025b86828b8bc26ada89cd; unchanged in the Codex copy of 13 December 2026, p-2632466ea169a8367c4455bb): the first sentence (repair as soon as possible) has no threshold; the second (24-hour notice) applies to repairs of actual instabilities above 250 m³. Split into lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63 and lk-aef1fabd-f284-4735-81d5-68bd971e105f, each with the art. 5.60.1 scope, the rubric 60 thresholds and the rubric 60 exclusions.",
+          "resolutionEvidence": [
+            "p-f5025b86828b8bc26ada89cd",
+            "p-2632466ea169a8367c4455bb",
+            "p-28136c51a8ff752e516df673",
+            "p-ed608898a619ca194c9ecd1c"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) repair duty (alinea 1, as soon as possible, any affected final slope or plot boundary) and (b) reporting duty (alinea 2, > 250 m³, within 24 hours, fax/e-mail/letter to the environmental enforcement and natural resources divisions), each with the rubric 60 scope condition and exclusions.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "explanation": "[Opus b f1] Art. 5.60.8 contains two independently amendable duties with different triggers and timing: repair any affected final slope or plot boundary as soon as possible (no volume threshold), and report each repair of an actual instability above 250 m³ within 24 hours by fax, e-mail or letter to two divisions. The record joins them in one action and one timing line.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As for review a f1: split into lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63 (repair) and lk-aef1fabd-f284-4735-81d5-68bd971e105f (24-hour notice by fax, e-mail or letter to the two divisions).",
+          "resolutionEvidence": ["p-f5025b86828b8bc26ada89cd", "p-2632466ea169a8367c4455bb"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Carry the rubric 60 exclusions as exceptions in the successors, quoting p-ed608898a619ca194c9ecd1c.",
+          "id": "f3",
+          "explanation": "[Opus b f2] Unlike the art. 5.60.6 record, this record leaves exceptions empty although the rubric 60 exclusions (functional raising above ground level, filling exposed below-ground structures with soil fit for use, waste falling under rubric 2) are in the same cited passage; they are only mentioned in limitations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors carry the rubric 60 exclusions (functional raising above ground level, filling exposed below-ground structures with soil fit for use, waste under rubric 2) as exceptions quoting p-ed608898a619ca194c9ecd1c.",
+          "resolutionEvidence": ["p-ed608898a619ca194c9ecd1c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2632466ea169a8367c4455bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9623a5508c473317d0b3977",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into repair and notice successors with scope and exclusions; currency confirmed in the 13 December 2026 Codex copy.",
+      "successorIds": [
+        "lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63",
+        "lk-aef1fabd-f284-4735-81d5-68bd971e105f"
+      ]
+    },
+    {
+      "propositionId": "lk-59ea2b7f-79ab-493d-b767-30e6d2771e6b",
+      "inputSha256": "5b96c1f66acaa0d244551a2edc494c66d129e32d938092b538eba4ca5c1a6fd5",
+      "outputSha256": "59a7519b5f12f08600761fd4363598dd270980a24d7ca9a394854ec1744dd708",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) proof of the raw material declaration on request during transport and storage, unless the declaration derogates, and (b) the written user agreement between the declaration holder and each user, with its amendment on change of conditions.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus a f1] Art. 2.4.2.6 contains two independent duties with different actors and triggers: the holder of the raw materials must show proof of the raw material declaration to the supervisor on request during transport and storage (derogable in the declaration), and the holder of the declaration must lay down the conditions of use in a written agreement signed with every user, amended and re-signed when conditions change. The record merges both into one actor and action.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 2.4.2.6 (Codex version 1499141 from 29 March 2025, p-0ef908ddeedf1dfae5ab60ee): al. 1-2 bind the holder of the raw materials (proof on request, derogable in the declaration), al. 3 the declaration holder (written agreement with each user, amended on change). Split into lk-57e7a309-2e42-4a49-a5c7-c999839c8d09 and lk-052e3860-bb4c-4e09-8704-623372a565d2.",
+          "resolutionEvidence": ["p-0ef908ddeedf1dfae5ab60ee"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER",
+          "id": "f2",
+          "explanation": "[Opus a f2] The availability of declarations in OVAM's online counter and register (e4) is information, not a condition of either duty; move it to limitations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The OVAM register sentence (al. 4) is no longer a condition; both successors mention it in a limitation as information.",
+          "resolutionEvidence": ["p-0ef908ddeedf1dfae5ab60ee"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) proof-on-request duty of the holder of the raw materials during transport and storage, with the derogation that the declaration may provide; (b) written-agreement duty of the declaration holder with each user, including notification of changed conditions and re-signature by users who continue. Move the OVAM register sentence (alinea 4) to context or limitations rather than a condition.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "explanation": "[Opus b f1] Art. 2.4.2.6 contains two independent duties with different actors and triggers: the holder of the raw materials shows proof of the declaration to the supervisor on request during transport and storage (alinea 1, derogable in the declaration, alinea 2), and the holder of the declaration records the conditions of use in a written agreement signed with each user and amends it on any change (alinea 3). The record merges them into one actor and action.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As for review a f1: split into lk-57e7a309-2e42-4a49-a5c7-c999839c8d09 and lk-052e3860-bb4c-4e09-8704-623372a565d2; al. 4 moved to limitations.",
+          "resolutionEvidence": ["p-0ef908ddeedf1dfae5ab60ee"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ef908ddeedf1dfae5ab60ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38bab989024fd1bf158785ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-16: split by actor and duty.",
+      "successorIds": [
+        "lk-57e7a309-2e42-4a49-a5c7-c999839c8d09",
+        "lk-052e3860-bb4c-4e09-8704-623372a565d2"
+      ]
+    },
+    {
+      "propositionId": "lk-736012fd-ae5c-44d4-9dba-e18267830f79",
+      "inputSha256": "0524fb0660bb294c478cbcb523d62adacfad256656f873ca14d5e09a82f6998d",
+      "outputSha256": "599a3ef3773fff55684f1c7ed29456de09ce23a3d9088d36c0748bda79709c5f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into separate records for § 1, § 2, § 3 first paragraph (prohibition with declaration exception) and § 3 second paragraph (removal before handover unless reused on site).",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus a f1] The record combines at least four independently amendable rules of art. 5.3.3.5: § 1 construction function and visual and plan distinction from the soil; § 2 use of non-shaped building material per the VLAREBO art. 171 list unless the declaration or delivery note says otherwise; § 3 first paragraph exclusion of building materials for raising ground and backfilling excavations unless the declaration allows it (a prohibition, recorded only as an 'exception'); § 3 second paragraph removal of temporary site constructions before handover unless reused on the site (a separate trigger and deadline).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 5.3.3.5 (Codex version 1499395 from 8 April 2024, p-f607fb0027726663b862119b, p-4ea884d78be7df3cd13ba0d0, p-27d22b7550958b4c596182f6). Split into lk-de315ef9-8f4d-42a7-9df0-ddb57e4644bb (§ 1), lk-a31a7353-7b8d-46e0-b9fc-a2c73f1a2c26 (§ 2, with both derogation routes and a DEPENDS_ON link to the 88° definition), lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a (§ 3 al. 1, recorded as a prohibition with the declaration exception) and lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b (§ 3 al. 2, removal before handover unless reusable on site).",
+          "resolutionEvidence": [
+            "p-f607fb0027726663b862119b",
+            "p-4ea884d78be7df3cd13ba0d0",
+            "p-27d22b7550958b4c596182f6"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "OTHER",
+          "id": "f2",
+          "explanation": "[Opus a f2] e2 duplicates part of e1; e3-e5 cite passages that the bundle marks as context, which is acceptable but the evidence set should match the split records.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The duplicate e2 is not carried into the § 1 successor; each successor cites only its own paragraph plus, where linked, the definition it depends on.",
+          "resolutionEvidence": ["p-f607fb0027726663b862119b"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into at least: (a) § 1 construction function and distinguishability; (b) § 2 non-shaped material per VLAREBO art. 171 list with its two derogation routes; (c) § 3 al. 1 prohibition on raising ground/backfilling excavations unless the raw material declaration provides otherwise (as a prohibition); (d) § 3 al. 2 removal of temporary site constructions before handover unless reusable as building material on the site.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "explanation": "[Opus b f1] The record joins four independently amendable requirements of art. 5.3.3.5: construction function and visual/plan distinguishability (§ 1), use of non-shaped building material per the VLAREBO art. 171 list unless the declaration or delivery note says otherwise (§ 2), exclusion of building materials for raising ground and backfilling excavations unless the declaration allows (§ 3 al. 1), and removal of temporary site constructions before handover (§ 3 al. 2). They have different triggers and consequences; the § 3 al. 1 ban is presented as an 'exception'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As for review a f1: four successors, § 3 al. 1 stated as a prohibition.",
+          "resolutionEvidence": [
+            "p-f607fb0027726663b862119b",
+            "p-4ea884d78be7df3cd13ba0d0",
+            "p-27d22b7550958b4c596182f6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f607fb0027726663b862119b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ea884d78be7df3cd13ba0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d22b7550958b4c596182f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1db50ba7883f675d626fc35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarebo-2007 art. 171 (list of applications for structural soil use): archived, not read; the list's content stays UNKNOWN in the § 2 successor."
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into four rules; VLAREBO art. 171 list still unread (UNKNOWN).",
+      "successorIds": [
+        "lk-de315ef9-8f4d-42a7-9df0-ddb57e4644bb",
+        "lk-a31a7353-7b8d-46e0-b9fc-a2c73f1a2c26",
+        "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+        "lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b"
+      ]
+    },
+    {
+      "propositionId": "lk-b1a0a7ee-8572-47e0-9320-9f0a38a6edbc",
+      "inputSha256": "0c045f4bd79ec6da21861c5d44cfd493efaaf52bf13cb13e761705de0a877a34",
+      "outputSha256": "c41b20711e64bb2ceb3b2f27bb482412dc06ea3e93915f63acb71446dd7df6e9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into one definition record per term (at least construction and demolition waste, building material, recycled aggregates, backfilling and shaped building material; business residual waste if needed), each quoting the full definition and placing it in the action/definition field.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus a f1] The record bundles six separate definitions (11°/1 construction and demolition waste, 6°/1 business residual waste, 12° building material, 29° recycled aggregates, 60°/2 backfilling, 88° shaped building material), each independently amendable and used by different operative rules; five are placed in 'conditions', which they are not. The title also shortens some definitions beyond the text (12° applies 'depending on the application and where available'; 60°/2 also requires the waste to replace non-waste materials and be suitable for the purpose).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotes verified in art. 1.2.1 § 2 (Codex version 1546414 from 23 July 2026). Split into one definition record per term, each with the full definition in the action field and the § 2 introductory sentence as scope: 11°/1 lk-904aa3bb-23d3-442e-96ee-9a3fe4066016, 6°/1 lk-5c47e001-8c1c-4f7d-9e4c-af02c29d9f3a, 12° lk-9610a7fe-9db3-4e59-a214-d887233eb990 (with 'naargelang de toepassing en voor zover beschikbaar'), 29° lk-cb0f26ff-6003-4a00-86f5-c20ac322e362, 60°/2 lk-c5375cbb-3b0b-4d71-89ec-715d58dcc515 (with the replacement and suitability conditions), 88° lk-9790a6e6-f4e2-4daf-b692-2eee7d3a0e8f.",
+          "resolutionEvidence": [
+            "p-1779a164b4b47395d7c3a512",
+            "p-873fb0821dd13c858368ac09",
+            "p-aa31101884c11e8409b33408",
+            "p-0356f74ee647624047d716e0",
+            "p-1e5fa9937a4ce347a11bc178"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into one definition record per term (bouw- en sloopafval 11°/1; bedrijfsrestafval 6°/1; bouwstof 12°; gerecycleerde granulaten 29°; opvulling 60°/2; vormgegeven bouwstof 88°), each citing Codex version 1546414 (from 23 July 2026).",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "explanation": "[Opus b f1] Six separate, independently amendable definitions of art. 1.2.1 § 2 (11°/1, 6°/1, 12°, 29°, 60°/2, 88°) are bundled in one definition record; five are put under 'conditions' although they are not conditions of the construction-and-demolition-waste definition. Each defined term can be amended or renumbered on its own and is used by different operative rules.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As for review a f1: six definition records.",
+          "resolutionEvidence": [
+            "p-1779a164b4b47395d7c3a512",
+            "p-873fb0821dd13c858368ac09",
+            "p-aa31101884c11e8409b33408",
+            "p-0356f74ee647624047d716e0",
+            "p-1e5fa9937a4ce347a11bc178"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either cite art. 5.2.16.3 § 3 as evidence or limit the statement to what 11°/1 says.",
+          "id": "f3",
+          "explanation": "[Opus b f2] The limitation that packaging and household contents are expressly outside construction and demolition waste 'also stated in art. 5.2.16.3 § 3' cites a provision not in the evidence; the definition itself only excludes packaging of the building materials used and 'loose elements not part of the construction'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 5.2.16.3 § 3 (version from 1 July 2024) is now quoted as evidence in the 11°/1 successor: 'aangezien deze afvalstoffen expliciet zijn uitgesloten van de definitie bouw- en sloopafval in artikel 1.2.1 11°/1' (packaging and inboedelafval).",
+          "resolutionEvidence": ["p-faf06847c0103cc268b69249"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faf06847c0103cc268b69249",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-16: six definitions split into six records.",
+      "successorIds": [
+        "lk-904aa3bb-23d3-442e-96ee-9a3fe4066016",
+        "lk-5c47e001-8c1c-4f7d-9e4c-af02c29d9f3a",
+        "lk-9610a7fe-9db3-4e59-a214-d887233eb990",
+        "lk-cb0f26ff-6003-4a00-86f5-c20ac322e362",
+        "lk-c5375cbb-3b0b-4d71-89ec-715d58dcc515",
+        "lk-9790a6e6-f4e2-4daf-b692-2eee7d3a0e8f"
+      ]
+    },
+    {
+      "propositionId": "lk-c1c2a189-2ba2-41ec-b54e-be9d8d61ac17",
+      "inputSha256": "39c6053aeb77e5cfb15375808a5ea8de7fc41ebed480a8b2dcbf82a6595feaf4",
+      "outputSha256": "495b2492809744186b0a9cf65af3a3b503bfd8fd929b4cf5a3aa57e335aa164d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) proof to recognised soil management organisations that contaminated soil materials from earth, dredging or clearing works went to a permitted processor and (b) proof that soil materials applied outside Flanders went to an installation authorised under the law there; do not restrict (b) to contaminated soil.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus a f1] Art. 6.1.1.4/1 has two paragraphs with different triggers, objects and addressees: the first concerns contaminated soil materials and proof to the recognised soil management organisations of removal to a permitted processor in the volume-balance check; the second concerns soil materials applied outside the Flemish Region (not qualified as contaminated) and proof of transfer to an installation authorised there, without a named addressee. The title places both under 'contaminated soil materials', which narrows the second paragraph.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Reviewers disagree (a SPLIT, b PASS). Decided from art. 6.1.1.4/1 (Codex version 1356496 from 1 April 2019, p-0c2d94aa895453ad34893682): al. 1 concerns 'verontreinigde bodemmaterialen', the volume-balance check and proof 'aan de erkende bodembeheerorganisaties' of removal to a 'vergunde verwerker'; al. 2 concerns 'de bodemmaterialen die buiten het Vlaamse Gewest worden toegepast' (not limited to contaminated soil), proof of transfer to an installation authorised under the law there, and names no addressee. Different object, destination and addressee, so split into lk-6750c5e7-67f3-4877-926c-9c577c941ef6 and lk-5771bf44-8cef-4bd4-875d-51a313fb84d6.",
+          "resolutionEvidence": ["p-0c2d94aa895453ad34893682"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c2d94aa895453ad34893682",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarebo-2007 title X (volume balance, soil management organisations): not read."
+      ],
+      "notes": "LR5 improvement 2026-12-16: split by paragraph; review b's PASS considered and overruled from the text.",
+      "successorIds": [
+        "lk-6750c5e7-67f3-4877-926c-9c577c941ef6",
+        "lk-5771bf44-8cef-4bd4-875d-51a313fb84d6"
+      ]
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Brussels electricity records follow the wave decision: made historical on Brugel decision 259 arts. 1-3 (applicationUntil 2024-04-01), no 2024 successors; lk-0c1e221e split into three historical successors. Flemish compound records split into 17 successors. No unassigned record has a DEPENDS_ON/EXCEPTION_TO edge to a split original."
+}

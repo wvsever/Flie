@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e76120632e67262427c2673",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-g5-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f366a7c84a99d8e8e691efecb86e22d1d82af54f",
+  "startedAt": "2026-12-17T00:53:25Z",
+  "completedAt": "2026-12-17T00:57:06Z",
+  "assigned": [
+    "lk-59a17a7d-5a42-47c1-a152-b150c669aa3e",
+    "lk-5fcf86c3-c5be-4791-a56a-d052a669b111",
+    "lk-75bef8f9-134e-4dc6-9bf8-8c72f549d393",
+    "lk-cd885e88-7e34-4557-afa9-24fb41057008",
+    "lk-d77ad20e-4cca-4e2a-aca1-bf2bc3d4e5f6",
+    "lk-d8333f01-10dd-4800-859e-9ecf77fd8965",
+    "lk-da03dff1-116d-4704-9577-24fbf46cb01f",
+    "lk-db08a38e-2a9a-4d96-a469-5c88109e84f7",
+    "lk-dbb45270-4295-4c49-a47c-c531facf6ab7",
+    "lk-e4a95c32-2f9e-4b31-9c70-4ea6b823fd15"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-59a17a7d-5a42-47c1-a152-b150c669aa3e",
+      "inputSha256": "83b5b3f284676aeb2e89d5e871c19de64d498535d3813e94cc13c6663e1551c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00592fa79d8267a66cac2970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dda0a1446e55b24081bdce2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-566b96ba23a365f6fb805b98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f78711fa54d11d9932de49f0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-374f6cc4ad1defdd99195159",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6cbadcf78e14c89a474212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VEKA model inspection report (guidance, not law)"],
+      "attestation": {
+        "propositionSha256": "83b5b3f284676aeb2e89d5e871c19de64d498535d3813e94cc13c6663e1551c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it owns a renewable electricity installation above 200 kW for which it seeks green certificates through an expertise dossier; solar is exempt.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 6.1.4 version 1414436 (from 1 January 2021, no end, no future version), Title VI Ch. I Section II Subsection II; § 3 solar exemption and art. 6.1.2 expertise/standard dossier split correctly stated. Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. Energy Decree art. 7.1.1 (2009 source) still provides green certificates for start dates from 2013 under banding; the record's UNKNOWN on whether new projects still qualify is acceptable. No duplicate: the twin lk-75bef8f9 covers § 1, third paragraph; lk-bb1975b0 states only the § 3 exemption; predecessor lk-dda0a144 is SPLIT."
+    },
+    {
+      "propositionId": "lk-5fcf86c3-c5be-4791-a56a-d052a669b111",
+      "inputSha256": "7eb4f0015f5e6ec5f954f29100b1556ea5d8511d26f6d9eb70d36582852a51af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The forfeiture of the guarantee under art. 7.11.4, § 5, second paragraph, 7° is a consequence of breach, not a quantity of this rule; placing it under quantities mislabels it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Move the guarantee-forfeiture sentence to limitations (as a linked consequence) or to a separate consequence record; leave quantities empty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb5b5103d5bcc98126da7a10",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a5e4084839dd59001b28478f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d2c7bfe851ca900e587b806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e2f81472c5c7cea3486404",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d8abfdfbab31553d58e7326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9e6a757fa754ee22d33e18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996e059847e692fc60985d4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5cdd386d091eb078a1bb1f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff2321ab3cf3e9e2235c1c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5a6e5f8b8c270b8de884234",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecf43a8fbdd277a399c90840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a5e7e759341e67962870056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8eef307baf779ab13627129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e490bd0918fd6b7e3d71ed9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76c460d044b3095ff0fe23f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b5f49dfadf0fa5609b2a157",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e75af79ea9dd8489b941047",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Government decree of 10 July 2020 (art. 16 transitional rule) and previous wording of art. 7.11.2",
+        "Ministerial call decisions under art. 7.11.1, § 2"
+      ],
+      "attestation": {
+        "propositionSha256": "7eb4f0015f5e6ec5f954f29100b1556ea5d8511d26f6d9eb70d36582852a51af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for Chapter XI investment support for its own new solar installation above 25 kW AC or small wind turbine must observe the incentive-effect timing.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 7.11.2 version 1404025 (from 17 May 2021; publisher note on BVR 10 July 2020 art. 16 transitional rule confirmed), art. 7.11.1 version 1508327, art. 7.11.3 version 1526516 (§ 3 last paragraph and § 5 second paragraph 20 % reduction confirmed, so the unresolved cross-reference limitation is correct), art. 7.11.4 version 1483048 (§ 2, 2°/1 and § 5, second paragraph, 7°). Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. Checked together with twin lk-cd885e88 (third paragraph); predecessor lk-de5a8c21 is SPLIT; no ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-75bef8f9-134e-4dc6-9bf8-8c72f549d393",
+      "inputSha256": "d03b4d3255a606712029bddca87b1425ea905195d764c35eab72459ff9909101",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00592fa79d8267a66cac2970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dda0a1446e55b24081bdce2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-566b96ba23a365f6fb805b98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f78711fa54d11d9932de49f0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-374f6cc4ad1defdd99195159",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6cbadcf78e14c89a474212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VEKA model inspection report (guidance, not law)"],
+      "attestation": {
+        "propositionSha256": "d03b4d3255a606712029bddca87b1425ea905195d764c35eab72459ff9909101",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if a construction company holds a renewable electricity installation above 1 MW receiving green certificates whose measurements are not all made by the network or transmission operator; solar is exempt.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 6.1.4, § 1, third paragraph (version 1414436 from 1 January 2021, no future version) and § 3. Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. Checked together with twin lk-59a17a7d; no other ACTIVE record states this paragraph. Related separate rule: art. 6.1.5 requires a new inspection report above 1 MW when a change under its first paragraph, 2° is notified (not a defect here)."
+    },
+    {
+      "propositionId": "lk-cd885e88-7e34-4557-afa9-24fb41057008",
+      "inputSha256": "a22ed56fe66cf4ca9a1386bf8fdcd6c7d1be6bd676b805f7d49b09cc2b32a584",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb5b5103d5bcc98126da7a10",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a5e4084839dd59001b28478f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d2c7bfe851ca900e587b806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069654e39ecbb9d004c5301e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d31a9ffdd1c519ee59434b0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fceb5029c526cd0302aeb5a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e2f81472c5c7cea3486404",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d8abfdfbab31553d58e7326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9e6a757fa754ee22d33e18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996e059847e692fc60985d4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5cdd386d091eb078a1bb1f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Government decree of 10 July 2020 (art. 16 transitional rule) and previous wording of art. 7.11.2",
+        "Ministerial call decisions under art. 7.11.1, § 2"
+      ],
+      "attestation": {
+        "propositionSha256": "a22ed56fe66cf4ca9a1386bf8fdcd6c7d1be6bd676b805f7d49b09cc2b32a584",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for Chapter XI support for a permit-requiring solar or wind installation must hold and attach an admissible permit application at filing.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 7.11.2, § 1, third paragraph (version 1404025) and art. 7.11.3, § 1, second paragraph, 10° (version 1526516); separate payment-stage permit duty (7.11.4, § 3, 9°) and guarantee forfeiture (§ 5, 4°) correctly excluded. Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. Checked with twin lk-5fcf86c3; no ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-d77ad20e-4cca-4e2a-aca1-bf2bc3d4e5f6",
+      "inputSha256": "013a7832090ba846f91cdfdb500b8c141aa69e1ce7c60a647884bcd389c2ec4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b18da5a65344d61297f8ac69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d77ad20e4ccade2a5ca1bf2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c60e240aaeceb62eb0756b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-806027d62e6bc7a02f16d66f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-666d452db2a1e0e9299d974d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a163da13d73946d921495b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energy Decree arts. 4.1.7 and 4.1.22; Act of 29 April 1999 art. 11; Act of 12 April 1965 art. 15/5undecies"
+      ],
+      "attestation": {
+        "propositionSha256": "013a7832090ba846f91cdfdb500b8c141aa69e1ce7c60a647884bcd389c2ec4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The prohibition binds distribution network operators and their operating companies (and via art. 3.2.7 supply-licence holders), not a construction company.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 3.1.14 version 1377025 and art. 3.1.9 version 1377021 (both from 21 June 2019, no future version) sit in Title III, Ch. I, Section I, Subsection IV, so the art. 3.1.9 exclusion reaches art. 3.1.14; art. 3.2.7 (version 1162072) extension correctly noted as separate. Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. No other ACTIVE record states art. 3.1.14, first paragraph."
+    },
+    {
+      "propositionId": "lk-d8333f01-10dd-4800-859e-9ecf77fd8965",
+      "inputSha256": "23bf70d956257feff72b394ff0b5628f2d37458d35e26d02c346501227ca009d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says \"creating or transferring real rights\", but art. 9.2.8/1, § 1 covers only the creation or transfer of a superficies (opstalrecht) or emphyteusis (erfpacht) by the owner; sale in full ownership (art. 9.2.8) and other real rights are not covered. The actor field is correct, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle: \"Energiebesluit art. 9.2.8/1, § 1: owner creating or transferring a superficies or emphyteusis on a non-residential building or unit holds a non-residential EPC\".",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b543eb2f4ecf0c07a452cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Ministerial determination under art. 9.2.10/1"],
+      "attestation": {
+        "propositionSha256": "23bf70d956257feff72b394ff0b5628f2d37458d35e26d02c346501227ca009d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns a non-residential building or unit in Flanders and creates or transfers a superficies or emphyteusis on it must hold a non-residential EPC, subject to arts. 9.2.10 and 9.2.10/0.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 9.2.8/1 version 1483084, art. 9.2.10 version 1483087, art. 9.2.10/0 version 1483088 (all from 7 September 2023, no future version); art. 9.2.10/1 (version 1454294) refers only to arts. 9.2.8 and 9.2.9, so the UNKNOWN is fair; art. 9.2.6, § 2 deems every non-residential unit climatised, so the art. 9.1.1 EPB scope limit does not restrict this EPC duty. Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. Related ACTIVE records (lk-a0c9d1f0 declaratory-deed exception, lk-846bf55e § 2 deed statement) state different rules; no duplicate."
+    },
+    {
+      "propositionId": "lk-da03dff1-116d-4704-9577-24fbf46cb01f",
+      "inputSha256": "318076480c1f3891cf880bbe87eb0e81089b4b4a5adfe77d337cf5809e79d4f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73ca267408710f0a56dacc5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fe44605df9777b9b004e153",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74604594f567010374fbb3c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Energiebesluit annex I (quality cogeneration criteria)"],
+      "attestation": {
+        "propositionSha256": "318076480c1f3891cf880bbe87eb0e81089b4b4a5adfe77d337cf5809e79d4f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only if a construction company operates a cogeneration installation and applies for cogeneration certificates; otherwise not triggered.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 6.2.10 version 1482779 (from 7 September 2023, no future version), Title VI Ch. II Section II Subsection III; § 3 both paragraphs correctly stated; §§ 4-5 correctly noted as separate. Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. Annex I not read (recorded as unread). Whether new installations can still obtain cogeneration certificates was not verified by the record; acceptable as the record states a calculation rule, not an entitlement. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-db08a38e-2a9a-4d96-a469-5c88109e84f7",
+      "inputSha256": "3def7d507e3c6bb999eb60f18c0f6138aac462c5198160e4d80c152132519595",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d62659d7b6b9d810d1366ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a0cbc707dd890a35e0b56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eced4a9acffa467c4f1cf552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd7804b880d61b68e32b498d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a30aa717b161f6966e4b6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d75f2d25d2c81d20a5b867e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Energiebesluit annex IV/3 (premium amounts)"],
+      "attestation": {
+        "propositionSha256": "3def7d507e3c6bb999eb60f18c0f6138aac462c5198160e4d80c152132519595",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Closed historical premium for owners of small non-photovoltaic installations commissioned 2006-2020; all application routes in art. 7.16.2, § 3 had closed by 17 December 2026.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 7.16.2 version 1533957 (from 21 November 2025, no future version), Title VII Ch. XVI Section II; § 1 scope, § 3 closing dates (31 December 2025) and § 4 capacity rule and fallback confirmed; art. 12.3.24 (version 1439351) correctly treated as separate. Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. Related ACTIVE records lk-d48ebbe9 and lk-c6d2d922 cover deadlines, not the § 4 capacity rule; no duplicate."
+    },
+    {
+      "propositionId": "lk-dbb45270-4295-4c49-a47c-c531facf6ab7",
+      "inputSha256": "6cf39e6f6a170bcd91a14eb000e8bcdbcc6860fc8b53855d6070eddab16e917a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title \"Residential real-right deed EPC statement\" suggests any real-right deed, but art. 9.2.3/1, § 2 covers only private deeds creating or transferring a superficies or emphyteusis; the actor field is correct, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle: \"Energiebesluit art. 9.2.3/1, § 2: whoever draws up a private deed creating or transferring a superficies or emphyteusis on a residential building or unit states whether a valid residential EPC exists and was communicated\".",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50c960768fc6ef558498d9b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5705be721ee0dc3def9ce6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55e530968d449954cfb67994",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-044a547907683760a9018bb8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rules under art. 9.2.5 on which certificate parts must be used"
+      ],
+      "attestation": {
+        "propositionSha256": "6cf39e6f6a170bcd91a14eb000e8bcdbcc6860fc8b53855d6070eddab16e917a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company drafting a private deed creating or transferring a superficies or emphyteusis on a Flemish residential building or unit must include the EPC statement.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 9.2.3/1 version 1483055 (from 7 September 2023, no future version; only §§ 1-3, the § 4 expropriation passage belongs to art. 9.2.3), art. 9.2.5 version 1536412 (from 8 January 2026), art. 12.3.22 version 1483149 and art. 9.2.5/0 (version 1483075, concerns only § 1, first paragraph). Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. No other ACTIVE record states art. 9.2.3/1, § 2 (lk-6aad5cfe covers § 1)."
+    },
+    {
+      "propositionId": "lk-e4a95c32-2f9e-4b31-9c70-4ea6b823fd15",
+      "inputSha256": "5a0fbfd8327d42df81dc979e77beeeb3029e2ab057fa0d0e5273e4fb261b8823",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action also states the recovery of support already granted (§ 4, third paragraph). Recovery is a distinct repayment consequence and is better kept as a linked consequence than as part of the milestone duty; it does not change the milestones themselves.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Limit the action to meeting the § 4 milestones with the loss or reduction of support; move recovery and the option of a new principle application to limitations or a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-759878b865dc8db7c23eb41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab20cb64e178140d6501f0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe5d4c2cb27a1f6bc739f5f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c34c1107deda2d4019298fd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4f5d12cb0ebcc567d76c57fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e5af234a0b1f734dda6c24",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-df53b8c1acd97f139a5681ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03ce4666a49d29792e47c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a54e24c1be932952c65ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ca86064c1f1894df95b0f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Ministerial call decisions under art. 7.6.1, § 2"],
+      "attestation": {
+        "propositionSha256": "5a0fbfd8327d42df81dc979e77beeeb3029e2ab057fa0d0e5273e4fb261b8823",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds biomethane production projects with a principle decision under Chapter VI; a construction company is not normally such a project holder.",
+        "blind": true
+      },
+      "notes": "Verified against legal-sources/flemish-energy-decree-2010.json (Codex): art. 7.6.3 version 1430278 (from 13 August 2021, no future version), art. 7.6.1 version 1404125, art. 12.3.19 version 1546012 (from 20 July 2026, after art. 52 of the decree of 29 May 2026 repealed the second and third paragraphs of each paragraph); § 4 regimes before and from 1 September 2022 correctly stated. Checked the Government decree of 29 May 2026 (legal-sources/flemish-energy-climate-amending-decree-2026-05-29.html, arts. 2-70): it does not amend the cited articles; the Codex copy lists no future version of them. Three milestones are cumulative conditions of one forfeiture rule; kept as one record. Other ACTIVE 7.6.x records (lk-12f7db6c § 5, lk-6f1b1d60 art. 7.6.2) state different rules; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.2,
+      "detail": "run once by the orchestrator at f366a7c84a99d8e8e691efecb86e22d1d82af54f for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at f366a7c84a99d8e8e691efecb86e22d1d82af54f for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

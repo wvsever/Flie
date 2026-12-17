@@ -1,0 +1,819 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d2ec6cd085150e6a89d37063",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-dmg-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4d795388e20117b06ffa16db3c106aaeda53d12",
+  "startedAt": "2026-12-16T23:54:23Z",
+  "completedAt": "2026-12-16T23:59:25Z",
+  "assigned": [
+    "lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c",
+    "lk-1015fa80-5443-4439-a623-b19af3b2eef6",
+    "lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e",
+    "lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7",
+    "lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9",
+    "lk-654558d4-edb0-4cee-9d54-bb744c272519",
+    "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+    "lk-f41505b0-5674-4956-babe-02597df3733a",
+    "lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f",
+    "lk-9a3a2141-b7c4-43ca-9642-67ce3b185966",
+    "lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20",
+    "lk-f5d0c37e-1ee0-46ce-a961-d19a352de381",
+    "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c",
+      "inputSha256": "f0e69d8cc945e3ca7944bb46de8bfc7badd07d0aa312ca29a95e3564e0fa15de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Cross-reference to lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b, which is SPLIT (successors lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6, lk-1a35d7fc). The pointer should name the successors.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace lk-814dee65 by the successor records of arts. 15.5.1 and 15.5.3-15.5.6.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8043a0713a358615e88360d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f402bc1b7dd061ccf85644",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-310b6b5506feeefdaa265982",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "attestation": {
+        "propositionSha256": "f0e69d8cc945e3ca7944bb46de8bfc7badd07d0aa312ca29a95e3564e0fa15de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Arts. 15.8.12-15.8.14, 15.8.16 and the 15.8.15 waiver match the archived text (versions 2007, 2009, 2024; no later versions listed). Competent authority per art. 15.8.1. No duplicate found."
+    },
+    {
+      "propositionId": "lk-1015fa80-5443-4439-a623-b19af3b2eef6",
+      "inputSha256": "5955e66ca0831ce98a1ea96c169dea917fa957882fb61eb17a098e8c0fd033ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The special ranges point to lk-7a0621fc and lk-74e7d3a0, both SPLIT; the active records are lk-a05e51a6 (16.6.2), lk-ca9dc713 (16.6.3), lk-c2a6263a, lk-8fc31a2b, lk-804d6d04 and lk-2787c4a1. Restating the special ranges here also duplicates those records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point to the active successor records and keep only a short pointer to the special offences instead of restating their ranges.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The list of heavier special offences omits art. 16.6.3quater, third and fourth paragraphs (non-compliance with art. 25, § 3, 2° of the Nature Conservation Decree, same heavier ranges); the title names only species, special-protection-zone habitats and forest clearance.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 25, § 3, 2° Nature Conservation Decree offence of art. 16.6.3quater, third and fourth paragraphs.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e14"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The note says the Government list of infringements and the Kaderdecreet Vlaamse Handhaving were not archived; both the Kaderdecreet (flemish-enforcement-framework-decree-2023) and the Omgevingshandhavingsbesluit (flemish-environmental-enforcement-government-decree-2025-05-23) are archived and partly recorded (e.g. lk-b35272e3). Art. 16.1.3, § 4, second paragraph (Government may end the equation with an infringement) is also not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say the instruments are archived but not read for this record, and mention that the Government may end art. 16.1.3, § 4.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9072a336390926a0049ebc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e741039a1f63c29dcdcc0749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18f7012c02dd98eb36529b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5955e66ca0831ce98a1ea96c169dea917fa957882fb61eb17a098e8c0fd033ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any company, including a construction contractor, that breaches a Flemish environmental rule enforced by title XVI is exposed to this general offence.",
+        "blind": true
+      },
+      "notes": "Art. 16.6.1, § 1 (from 1 April 2026) and its exclusions 1°, 3°, 5°, 6° match the archived text; special ranges of 16.6.2, 16.6.3, 16.6.3ter-quinquies verified. Ranges taken from the decree; no Criminal Code art. 78 conversion applied, consistent with the wave instruction. No duplicate."
+    },
+    {
+      "propositionId": "lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e",
+      "inputSha256": "d01d5ab1d2a6e2ff7cbba5bdd245439e204a52d4816d6b04944ed3967178f419",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The special offences are said to be recorded in lk-7a0621fc and lk-74e7d3a0, both SPLIT.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point to lk-a05e51a6, lk-ca9dc713, lk-c2a6263a, lk-8fc31a2b, lk-804d6d04 and lk-2787c4a1.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Section I (offences) also contains art. 16.6.1, § 2 (failure to execute measures, Manure Decree order) and art. 16.6.3quater, third and fourth paragraphs; the parenthetical list in the title reads as exhaustive.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'such as' or add the art. 16.6.1, § 2 and art. 16.6.3quater offences.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9072a336390926a0049ebc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1015fa80-5443-4439-a623-b19af3b2eef6": "5955e66ca0831ce98a1ea96c169dea917fa957882fb61eb17a098e8c0fd033ae"
+      },
+      "attestation": {
+        "propositionSha256": "d01d5ab1d2a6e2ff7cbba5bdd245439e204a52d4816d6b04944ed3967178f419",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any company, including a construction contractor, whose environmental offence is prosecuted administratively in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 16.6.5 (from 1 April 2026) verified; section I of chapter VI runs arts. 16.6.1-16.6.5 in the archived table of contents. Infringement fine of art. 16.6.6, § 2 correctly kept apart."
+    },
+    {
+      "propositionId": "lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7",
+      "inputSha256": "ca91fa004181587c2e3d0204baefabefeadc8e9655a68726cc5d78b879773d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Cross-reference to lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b, which is SPLIT (successors lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6, lk-1a35d7fc).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace lk-814dee65 by the successor records.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "Art. 15.1.6, § 5 also excludes damage from activities to which the Euratom Treaty applies; the summary names only nuclear risks and the convention incidents.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the Euratom Treaty activities to the § 5 exclusion.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b81c2a4010576ad01c9ee1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f41505b0-5674-4956-babe-02597df3733a": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b"
+      },
+      "attestation": {
+        "propositionSha256": "ca91fa004181587c2e3d0204baefabefeadc8e9655a68726cc5d78b879773d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Arts. 15.2.1-15.2.2 (from 30 April 2007), scope art. 15.1.2 and exclusions art. 15.1.6 match the archived text; art. 15.2.3 correctly not used as evidence (undated heading)."
+    },
+    {
+      "propositionId": "lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9",
+      "inputSha256": "e0495d7c184d79a584adf8f36cd6d7755c11dce4db6f7f5c2e9efd46ad7676ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Cross-reference to lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b, which is SPLIT (successors lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6, lk-1a35d7fc).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace lk-814dee65 by the successor records.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "For soil damage, the person bound to prevent and remedy it at its own cost is designated under the Soil Decree (art. 15.8.3, second paragraph) and remediation follows the Soil Decree (art. 15.3.11); the actor text presents the title XV operator without that qualification (only the limitations mention art. 15.3.11).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note in the actor or a condition that for soil damage the liable person is determined under the Soil Decree (art. 15.8.3).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "Art. 15.1.6, § 5 also excludes activities under the Euratom Treaty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the Euratom Treaty activities.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39b6617e7acff04c999b57e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f41505b0-5674-4956-babe-02597df3733a": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b"
+      },
+      "attestation": {
+        "propositionSha256": "e0495d7c184d79a584adf8f36cd6d7755c11dce4db6f7f5c2e9efd46ad7676ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Art. 15.3.1 (1°-3°) and art. 15.3.3 (from 30 April 2007) verified; duties share the trigger 'damage has occurred'. Authority powers (15.3.2, 15.8.6-15.8.7) correctly left as limitations."
+    },
+    {
+      "propositionId": "lk-654558d4-edb0-4cee-9d54-bb744c272519",
+      "inputSha256": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Cross-reference to lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b, which is SPLIT (successors lk-d1587fbb, lk-9a3a2141, lk-f5d0c37e, lk-2b0e8be6, lk-1a35d7fc). The defences are now held by records that declare EXCEPTION_TO this record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the active successor records.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "For soil damage the person liable for prevention and remediation costs is designated under the Soil Decree (art. 15.8.3, second paragraph); not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that for soil damage the liable person is determined under the Soil Decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f41505b0-5674-4956-babe-02597df3733a": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b"
+      },
+      "attestation": {
+        "propositionSha256": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Arts. 15.4.1-15.4.2, cost definition 15.1.1, 30°, 15.5.1-15.5.6 and 15.1.6 verified against the archived text. Joint liability of 'partijen' correctly stated."
+    },
+    {
+      "propositionId": "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+      "inputSha256": "61318dd12f194f9513f6303d692a91fb5b8c8a13718195e935fd8145dab16ac9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 4.3.1, second paragraph (version from 1 December 2025): no environmental impact assessment for projects or parts exclusively for defence or civil-emergency response where the Government so decides case by case; not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 4.3.1, second paragraph exclusion.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the mandatory assessment for designated categories (art. 4.3.3, § 1, 1°), the initiator's screening duty (art. 4.3.6, §§ 1, 3) and the authority's 90-day decision (art. 4.3.6, § 2, a different actor). Acceptable as one procedure, but a later split by actor would be cleaner.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally split the authority's decision term into its own record.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5725a1881333b08c14e3583f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d24fcfaa16c1da41bc0ba84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575ea860e4cdf895a5a35dbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f7eb71abf47de634b01e0a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 24 October 2025 implementing title IV DABM, annexes 1 and 2 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "61318dd12f194f9513f6303d692a91fb5b8c8a13718195e935fd8145dab16ac9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it is itself the permit applicant (initiator) for a designated project, for example its own depot or a development it applies for.",
+        "blind": true
+      },
+      "notes": "Art. 4.3.3 (6 April 2026 to 31 December 2099), art. 4.3.6 (from 20 August 2026) and art. 4.1.1, 5°, d) (1 December 2025 to 31 May 2029) are the versions in force on 16 December 2026; future versions (2029, 2100, 3000) correctly not stated as current law. The 10 July 2026 amendment decree does not touch title IV."
+    },
+    {
+      "propositionId": "lk-f41505b0-5674-4956-babe-02597df3733a",
+      "inputSha256": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The reading that 'op het terrein van de onderneming' qualifies only transport, so use and storage on a client's site are covered, is an interpretation; it matches the English wording of the Environmental Liability Directive annex III ('onsite transport'), but that directive is not archived. The text states the reading as settled.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Label the item 7 reading as an interpretation pending comparison with Directive 2004/35/EC annex III.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 15.1.1, 6° excludes from damage to protected species and habitats the previously identified adverse effects of acts expressly authorised under the Nature Conservation Decree, and 13° excludes water effects covered by art. 1.7.2.5.4 of the Integrated Water Policy Decree; neither exclusion of the definitions is mentioned in this scope record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both definitional exclusions.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The scope record sends art. 15.1.6, §§ 2-3 and 5-6 to the obligation record lk-28f60ca7, which itself depends on this record; the scope record should hold the whole exclusion article.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State all art. 15.1.6 exclusions here (including the Euratom Treaty activities of § 5).",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba5e6163e10c7008a7ec7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c5b43377ccbfbb8879a13bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Directive 2004/35/EC (Environmental Liability Directive), annex III (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Arts. 15.1.1 (2024), 15.1.2, 15.1.5, 15.1.6 (2007) and annex IV (from 29 January 2017) verified. A future annex IV version (date blank) only updates item 12 to Regulation (EU) 2024/1157 and does not affect the record."
+    },
+    {
+      "propositionId": "lk-2b0e8be6-a256-4ab1-98bf-25f7f645ce4f",
+      "inputSha256": "b4d75a6689dc9e63adb696e0f3f6581f786f21c7a1f7e1e22f47f7028b21ca98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4cd6ded2ea994efaff6efb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "attestation": {
+        "propositionSha256": "b4d75a6689dc9e63adb696e0f3f6581f786f21c7a1f7e1e22f47f7028b21ca98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.6 (from 30 April 2007): state-of-knowledge defence, limited to remedial measures with absence of fault; soil-damage exclusion (art. 15.5.2), 90-day term and dependencies verified against the archived text. Dependency digests bound."
+    },
+    {
+      "propositionId": "lk-9a3a2141-b7c4-43ca-9642-67ce3b185966",
+      "inputSha256": "11d283d0b52566bc679f48be7fe4f62a8b647c347c404b200d4a96930d211e74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "attestation": {
+        "propositionSha256": "11d283d0b52566bc679f48be7fe4f62a8b647c347c404b200d4a96930d211e74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.4 (from 30 April 2007): compulsory-order defence with the own-emission counter-exception; soil-damage exclusion (art. 15.5.2), 90-day term and dependencies verified against the archived text. Dependency digests bound."
+    },
+    {
+      "propositionId": "lk-d1587fbb-70c1-4ee0-bcbd-9a35a172be20",
+      "inputSha256": "d6fe021fa18038872570bde2b620b76959ecab29124c7a6178159da0bf445225",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "attestation": {
+        "propositionSha256": "d6fe021fa18038872570bde2b620b76959ecab29124c7a6178159da0bf445225",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.3 (from 30 April 2007): third-party defence with the art. 15.5.1, § 4 prior recourse; soil-damage exclusion (art. 15.5.2), 90-day term and dependencies verified against the archived text. Dependency digests bound."
+    },
+    {
+      "propositionId": "lk-f5d0c37e-1ee0-46ce-a961-d19a352de381",
+      "inputSha256": "ff11b25eeb7c9a4944540a6a94b5db968a90552eb4963f6b69637f19ece8050a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519": "f6092b72e41e0d369d55c48bfdb99ed0ea039fbe18d3e436a8018d8893215efd"
+      },
+      "attestation": {
+        "propositionSha256": "ff11b25eeb7c9a4944540a6a94b5db968a90552eb4963f6b69637f19ece8050a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.5 (from 30 April 2007): permit defence, limited to remedial measures with absence of fault; soil-damage exclusion (art. 15.5.2), 90-day term and dependencies verified against the archived text. Dependency digests bound."
+    },
+    {
+      "propositionId": "lk-1a35d7fc-8466-4d89-b2f4-48d2309cd4b0",
+      "inputSha256": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The cost duty is said to be recorded in lk-be47b4a6-056a-4047-b7de-85332da2b5f4, which is SPLIT; the active record is lk-654558d4-edb0-4cee-9d54-bb744c272519.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point to lk-654558d4.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b0a315ea343acd5d66e20bc863158af7b7149e74165ec73a9b71f4e7ae02654d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor is an operator under title XV when its occupational activity falls under annex IV (for example waste management or use and storage of dangerous substances) or damages protected species or habitats through fault.",
+        "blind": true
+      },
+      "notes": "Art. 15.5.1, §§ 1-4 (from 30 April 2007) verified: 90-day forfeiture, 60-day decision, Minafonds limit, recourse after the third party; art. 15.5.2 soil exclusion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

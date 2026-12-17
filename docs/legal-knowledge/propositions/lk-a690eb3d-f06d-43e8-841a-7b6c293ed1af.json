@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-a690eb3d-f06d-43e8-841a-7b6c293ed1af",
   "kind": "deadline",
-  "title": "EPB feasibility study for new buildings above 1,000 m²",
+  "title": "EPB feasibility study for new buildings with more than 1,000 m² useful floor area (EPB chapter scope)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -25,35 +25,107 @@
       "versionStart": "2021-01-01",
       "versionEnd": "",
       "quote": "Voor nieuw op te richten gebouwen met een totale bruikbare vloeroppervlakte kleiner dan 1000 m2 geldt de algemene haalbaarheidsstudie die voor het hele Vlaamse Gewest wordt opgesteld. De minister legt die algemene haalbaarheidsstudie vast."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk van toepassing op gebouwen waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken, en waarvoor een aanvraag tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen wordt ingediend. Dit hoofdstuk is ook van toepassing op de gebouwen waarvoor de verplichting tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen vervangen werd door de melding."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Elk gebouw dat geen industrieel gebouw en geen niet voor bewoning bestemd gebouw in een landbouwbedrijf is, en waarin mensen wonen, werken, logeren, sporten, verzorgd worden, inkopen doen, hun vrije tijd doorbrengen, enzovoort wordt altijd beschouwd als geklimatiseerd.\nAls bij de melding of bij de aanvraag van de omgevingsvergunning voor stedenbouwkundige handelingen, nog niet bekend is of het gebouw na ingebruikname zal worden geklimatiseerd, wordt het gebouw beschouwd als een geklimatiseerd gebouw."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-52b3e017a2290864ebecda93",
+      "versionId": "1230283",
+      "versionStart": "2014-01-01",
+      "versionEnd": "",
+      "quote": "Opslagruimten en bergruimten die zich in het gebouw bevinden maar die niet geklimatiseerd worden, vallen alleen buiten het toepassingsgebied van dit hoofdstuk op voorwaarde dat de constructieonderdelen die de scheiding vormen tussen het geklimatiseerde deel van en het niet-geklimatiseerde deel, voldoen aan de maximale warmtedoorgangscoëfficiënt of aan de minimale warmteweerstand, vermeld in bijlage VII."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-5189acd03c0c08484d7c4722",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een haalbaarheidsstudie wordt uitgevoerd voor de technologieën aangeduid in functie van de gebouwbestemming en de bruikbare vloeroppervlakte, zoals gevoegd als bijlage 18/1."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-9b93ebcec5348a2418917912",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het VEKA stelt via een webapplicatie een rapporteringsformulier, zoals gevoegd als bijlage 18/2, ter beschikking. Via dit formulier worden de resultaten van de haalbaarheidsstudie gerapporteerd. Dit rapporteringsformulier geldt als bewijs dat een haalbaarheidsstudie werd uitgevoerd."
     }
   ],
   "actor": {
-    "text": "Building client",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Building client (bouwheer)",
+    "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Submit EPB feasibility study to VEKA",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Submit an EPB feasibility study (EPB-haalbaarheidsstudie) to VEKA; under the implementing ministerial decree the results are reported through the web reporting form VEKA makes available, which serves as proof that a study was carried out",
+    "evidenceIds": ["e1", "e7"]
   },
   "conditions": [
     {
-      "text": "New building with total useful floor area greater than 1,000 m².",
-      "evidenceIds": ["e1", "e2"]
+      "text": "The building is newly constructed (nieuw op te richten) and has a total useful floor area of more than 1,000 m².",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The building falls within the scope of the EPB chapter (Energiebesluit art. 9.1.1): energy is used in it to reach a specific indoor temperature, and an application for an environmental permit for urban-planning acts is submitted, or a notification (melding) replaces that permit duty. Every building in which people live, work, stay, do sport, receive care, shop or spend leisure time is always treated as climatised, unless it is an industrial building or a non-residential building on a farm; a building whose climatisation is not yet known at the application or notification is treated as climatised.",
+      "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "The study covers the technologies designated by building use and useful floor area in annex 18/1 of the ministerial decree of 28 December 2018 (art. 68/1); annex 18/1 is not archived, so the list of technologies is unknown.",
+      "evidenceIds": ["e6"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Unclimatised storage rooms inside the building fall outside the EPB chapter only if the construction elements separating them from the climatised part meet the maximum U-value or minimum thermal resistance of annex VII (art. 9.1.3).",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "timing": [
     {
-      "text": "Within one month after permit application or notification.",
+      "text": "At the latest one month after the application for the urban-planning permit or environmental permit for urban-planning acts is submitted, or after the notification.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Threshold: total useful floor area of more than 1,000 m² (strictly greater). For new buildings of less than 1,000 m² the general feasibility study for the whole Flemish Region, set by the minister, applies instead; a building of exactly 1,000 m² is not expressly covered by either sentence.",
       "evidenceIds": ["e1", "e2"]
     }
   ],
-  "quantities": [],
   "limitations": [
     "Archived article 9.1.13., publisher version 1414527; start metadata 2021-01-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
     "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
-    "General feasibility study applies below 1,000 m² in the quoted version; exact equality not resolved here.",
-    "VEKA EPB-pedia applicability guidance checked 2026-12-12 requires new construction heated or cooled to a specific indoor temperature and aggregation of useful floor areas across multiple buildings in one application or notification. Verify the ministerial decision of 11 January 2008, annex I, before operationalising those scope conditions; they are not established by the quoted article alone. The special study trigger is strictly greater than 1,000 m²; the article's general-study wording is strictly less than 1,000 m², so exact equality remains unresolved for the general-study branch."
+    "For new buildings with a total useful floor area of less than 1,000 m² the general feasibility study drawn up for the whole Flemish Region applies; the minister sets it (art. 9.1.13, second paragraph). That general study imposes no submission by the building client in the quoted text. The article does not say which branch covers a building of exactly 1,000 m²; this stays unresolved.",
+    "VEKA EPB-pedia guidance (checked 2026-12-12) says that the useful floor areas of several buildings in one application or notification are added up. This is agency guidance, not law; the archived binding text does not settle aggregation, which stays unknown.",
+    "Ministerial decree of 28 December 2018, art. 68/3 (from 1 January 2021) also requires the building client to keep the study for which the reporting form was submitted available for three years, to hand it to VEKA on simple request, and to sign it together with its author. That retention duty is a separate implementing rule and is not restated here. The reporting form (annex 18/2) is not archived.",
+    "No archived future version of art. 9.1.13 or art. 9.1.1 was found (the archived Energiebesluit lists no later versions for these articles).",
+    "LR5 improvement 2026-12-17: added the binding EPB chapter scope of art. 9.1.1 (climatised building, permit application or notification, presumption of climatisation) as a condition and the art. 9.1.3 storage-room rule as an exception; the scope no longer rests on VEKA guidance.",
+    "LR5 improvement 2026-12-17: the VEKA aggregation reading is labelled as guidance; the unarchived ministerial decision of 11 January 2008 reference is replaced by the archived ministerial decree of 28 December 2018, arts. 68/1 and 68/3; the general-study sentence (e2) is cited only in the limitation on studies below 1,000 m²."
   ],
   "review": null
 }

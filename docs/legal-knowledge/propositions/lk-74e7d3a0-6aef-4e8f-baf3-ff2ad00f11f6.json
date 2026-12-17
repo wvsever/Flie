@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6",
   "kind": "prohibition",
   "title": "DABM arts. 16.6.3ter-16.6.3quinquies (from 12 July 2018): it is an offence, intentionally or through lack of foresight or care and in breach of environmental rules, to capture, damage, kill or trade protected wild species or damage their nests, resting or breeding places, to cause significant damage to protected habitats inside a definitively designated special protection area, or to make a wooded area disappear wholly or partly and give the land another use; penalties are one month to five years and EUR 100 to 500,000 (intentional) or one month to three years and EUR 100 to 350,000 (negligent)",
@@ -108,7 +108,8 @@
     "Criminal penalties are quoted as the consolidated DABM states them. Whether the new Belgian Criminal Code, or a Flemish decree implementing the Kaderdecreet Vlaamse Handhaving, restates these ranges in penalty levels was not checked in this source; compare the enforcement propositions (for example lk-c4d3f2fb, lk-75196dff) before relying on the amounts.",
     "In the archived text the penalty sentences of art. 16.6.3ter (species, e1 and e5) end without a full stop and its point 3° is shown as repealed ('...'); the negligent variant of art. 16.6.3ter and the provisions on art. 25 § 3, 2° of the Nature Conservation Decree in art. 16.6.3quater were read but not quoted.",
     "Whether a tree-covered area counts as forest (Forest Decree art. 3) and whether a felling or clearance is lawful depends on permits under the Forest Decree and the environmental permit decree, which were not researched. Species and habitat lists are in the annexes to the Nature Conservation Decree, not archived here.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-16: split into 4 atomic successors, each with a SPLIT_FROM edge and the original's regulatory link: lk-c2a6263a-4096-48c0-af6e-8df043986b2f (the protected-species offence (art. 16.6.3ter, including possession and appropriation)); lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d (the habitat-damage offence in a special protection area (art. 16.6.3quater, first and second paragraphs)); lk-804d6d04-3f89-47a6-abfe-30f900f8a162 (the offence of non-compliance with art. 25 § 3, 2° of the Nature Conservation Decree (art. 16.6.3quater, third and fourth paragraphs)); lk-2787c4a1-8685-4f65-8790-c384e9dded92 (the deforestation offence (art. 16.6.3quinquies)). The penalty statement above is incomplete: since 1 April 2026 art. 16.6.5 (p-398a6f479c714e7d4c575513, Afdeling I 'Misdrijven') sanctions these offences, when prosecuted administratively, with an alternative administrative fine of EUR 50 to 2,000,000; each successor states it. This record keeps its text, evidence and history unchanged otherwise; read the successors for the current rules."
   ],
   "secondOpinions": [
     {
@@ -124,14 +125,15 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "af994373c1c8f134104ff9a12f851271dbfef87abdd2b39efa0f11de72ed8095",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: DABM arts. 16.6.3ter to 16.6.3quinquies (from 12 July 2018, the only versions listed) were read; offences and penalty ranges are quoted exactly and the limitations flag the penalty-level question. It bears on site clearance and earthworks in Flanders."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the separate offences of DABM arts. 16.6.3ter, 16.6.3quater (two offences) and 16.6.3quinquies and omitting the art. 16.6.5 alternative administrative fine; LR5 reviews run-lr5-opus-w22-ecb0-a and -b (ATOMICITY and QUANTITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+      "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+      "lk-804d6d04-3f89-47a6-abfe-30f900f8a162",
+      "lk-2787c4a1-8685-4f65-8790-c384e9dded92"
+    ]
   }
 }

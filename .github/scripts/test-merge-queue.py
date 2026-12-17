@@ -1501,7 +1501,7 @@ class FormattingRepair(unittest.TestCase):
         aggregate = job(2, q.CHECK, "failure", ["Require every selected job to succeed"])
         formatting = job(1, "Legal formatting and repository checks", "failure", ["Check changed reduced-scope files with locked Prettier"])
         self.assertTrue(q.format_jobs_only([formatting, aggregate]))
-        workflow = (Path(__file__).resolve().parents[1] / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        workflow = (pathlib.Path(__file__).resolve().parents[1] / "workflows" / "ci.yml").read_text(encoding="utf-8")
         for step in q.FORMAT_JOB_STEPS.values():
             self.assertIn(f"- name: {step}\n", workflow)
         self.assertFalse(q.format_jobs_only([formatting, aggregate,

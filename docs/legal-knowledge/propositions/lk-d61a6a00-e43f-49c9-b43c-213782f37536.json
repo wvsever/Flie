@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d61a6a00-e43f-49c9-b43c-213782f37536",
   "kind": "reference",
-  "title": "CWaPE register page of connection regulations and model contracts: the rules the Walloon electricity and gas distribution system operators set for network users, suppliers and others (unilateral connection regulations or proposed contracts, with technical prescriptions supplementing the CWaPE technical regulation) must all be approved by the CWaPE before they enter into force; the page lists only the latest approved versions, earlier versions being available on request",
+  "title": "CWaPE register page 'Règlements et contrats' (regulator guidance, not law) read with the binding R.T. Gaz: the page says that the rules the Walloon electricity and gas distribution system operators set for network users, suppliers and others (unilateral regulations or proposed contracts, with technical prescriptions supplementing the technical regulation) must all be approved by the CWaPE before they enter into force, and lists only the latest approved versions; the statutory basis of that approval requirement is not archived and stays UNKNOWN; for gas, the binding R.T. Gaz (Government decree of 12 July 2007) has the distribution system operator (GRD) establish its general connection conditions and submit them to the CWaPE (art. 89), communicate them to the CWaPE at the latest 60 days and publish them at the latest 15 days before they enter into force (art. 15)",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -88,15 +88,35 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Le contrat de raccordement est toujours d'application lorsque la capacité souscrite est supérieure ou égale à 250 m³(n) par heure."
+    },
+    {
+      "id": "e9",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-538c3551f3a9da2210ac2db4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1er. Le GRD met à la disposition du public les informations suivantes et les publie notamment sur un serveur accessible via Internet, au plus tard 15 jours avant leur entrée en vigueur:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-538c3551f3a9da2210ac2db4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1. les conditions générales des contrats de raccordement et d'accès à conclure en vertu du présent R.T.GAZ;"
     }
   ],
   "actor": {
-    "text": "Walloon electricity and gas distribution system operators and the local transmission system operator (Elia).",
-    "evidenceIds": ["e2"]
+    "text": "For the binding duty: the Walloon gas distribution system operator (GRD). The page itself addresses the electricity and gas distribution system operators and the local transmission system operator.",
+    "evidenceIds": ["e2", "e6"]
   },
   "action": {
-    "text": "Have their connection regulations, model contracts and supplementary technical prescriptions approved by the CWaPE before these enter into force.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Under the R.T. Gaz, establish the general connection conditions and submit them to the CWaPE, communicate them to the CWaPE at the latest 60 days and publish them at the latest 15 days before they enter into force. The CWaPE page adds that all the operators' regulations and contracts must be approved by the CWaPE before entry into force; that statement is guidance and its statutory basis is UNKNOWN.",
+    "evidenceIds": ["e1", "e6", "e7", "e9", "e10"]
   },
   "conditions": [
     {
@@ -108,27 +128,31 @@
       "evidenceIds": ["e4", "e5"]
     },
     {
-      "text": "For gas, the R.T. Gaz has the GRD establish its general connection conditions and submit them to the CWaPE under art. 15, which has them sent to the CWaPE at the latest 60 days before they enter into force (arts. 15, § 2 and 89); a connection contract always applies for a subscribed capacity of 250 m³(n)/h or more (art. 90, § 1).",
-      "evidenceIds": ["e6", "e7", "e8"]
+      "text": "For gas, the R.T. Gaz has the GRD establish its general connection conditions and submit ('soumises') them to the CWaPE in accordance with art. 15 (art. 89); art. 15 has the GRD publish the general conditions of connection and access contracts at the latest 15 days before they enter into force (§ 1) and communicate them to the CWaPE without delay and at the latest 60 days before (§ 2); a connection contract always applies for a subscribed capacity of 250 m³(n)/h or more (art. 90, § 1). None of these articles uses the word approval.",
+      "evidenceIds": ["e6", "e7", "e8", "e9", "e10"]
+    },
+    {
+      "text": "Use as a register: the page lists only the latest approved versions; earlier versions are available on request.",
+      "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Approval must precede entry into force.",
+      "text": "According to the page (guidance): the CWaPE's approval precedes entry into force.",
       "evidenceIds": ["e1"]
-    }
-  ],
-  "quantities": [
+    },
     {
-      "text": "The register shows only the latest approved versions; earlier versions are available on request.",
-      "evidenceIds": ["e3"]
+      "text": "R.T. Gaz: communication to the CWaPE at the latest 60 days and publication at the latest 15 days before entry into force (applicable tariffs: as soon as approved by the competent authority).",
+      "evidenceIds": ["e7", "e9"]
     }
   ],
+  "quantities": [],
   "limitations": [
     "Package rq-c460ea7f18d7cd05451d2306f5bf878a (passage p-478fdb76…). Source: CWaPE web page 'Règlements et contrats' (archived HTML, SHA-256 44803363…), an instruction page of the Walloon energy regulator, not law; the date of the archived copy and whether the page has changed since were not verified.",
-    "The approval requirement is stated by the regulator's page; of its statutory basis only the gas technical regulation (walloon-gas-distribution-technical-regulation-2007, Wallex web text) was read for the follow-up of 10 December 2026: arts. 15, 89 and 90, recorded above, say 'soumises' (submitted) and do not themselves use the word approval; the gas and electricity decrees and the electricity technical regulation were not read. Of the tables listing each operator's documents, only the gas connection rows were checked (passage p-b17dd867…); the electricity tables and technical prescriptions were not.",
+    "The approval requirement is stated only by the regulator's page, which is guidance. Of its possible statutory basis only the gas technical regulation (walloon-gas-distribution-technical-regulation-2007, Wallex web text) is archived: arts. 15, 89 and 90 say 'soumises' (submitted) and set publication and communication periods, but do not use the word approval; the Walloon gas decree of 19 December 2002, the electricity decree of 12 April 2001 and the electricity technical regulation were not archived, so whether CWaPE approval is a legal precondition for entry into force is UNKNOWN. Of the tables listing each operator's documents, only the gas connection rows were checked (passage p-b17dd867…); the electricity tables and technical prescriptions were not.",
     "Use for Flie: a Walloon operator rule (for example the ORES or CWaPE-approved gas connection regulations) should be cited with its approval date and checked against this register for a newer version before it is shown to a company; Flie cannot itself confirm which version is current.",
+    "LR5 improvement 2026-12-16 (blind reviews run-lr5-opus-w22-b78f-a and -b, AUTHORITY): the guidance page no longer leads a normative approval duty; the binding R.T. Gaz submission, communication (60 days) and publication (15 days, art. 15, § 1, now quoted) duties lead, the page's approval statement is labelled as guidance with its statutory basis UNKNOWN, and the 'latest versions only' note moved from quantities to conditions.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
   ],
   "secondOpinions": [
@@ -145,14 +169,5 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "96ee1da2fab32ff8503d0bdaceebb50936ea2c25fb14f5b4be41fae6c43f24eb",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's added R.T. Gaz quotes (arts. 15, 89 and 90) are exact and the claim keeps their wording 'soumises' rather than calling it an approval, as the limitation says; regulator guidance, not law, used to check which operator conditions are current."
-  }
+  "review": null
 }
