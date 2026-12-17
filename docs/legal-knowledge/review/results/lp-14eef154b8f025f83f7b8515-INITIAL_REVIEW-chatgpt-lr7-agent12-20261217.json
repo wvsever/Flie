@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14eef154b8f025f83f7b8515",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-agent12-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:48:50Z",
+  "completedAt": "2026-12-17T16:28:19Z",
+  "assigned": [
+    "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+    "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+    "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+    "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+    "lk-ff882596-407a-477e-9f85-2c5ba683ca3f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The reference does not identify the actual covered activities or bind the incorporated definition; original wording must not be used for a current scope decision.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "missingSource": "VAT RD 1 art. 20(2), applicable historical version and replacement of article 1; current social-security and tax scope"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT RD 1 art. 20(2), applicable historical version and replacement of article 1; current social-security and tax scope"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Notice counts as an application under article 3, not an unconditional permanent transfer; the referenced procedure is absent from the structured record.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN",
+          "missingSource": "Historical art. 3 registration procedure, original repeal instrument and visual Gazette page"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical art. 3 registration procedure, original repeal instrument and visual Gazette page"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+      "inputSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Missing incorporation/statutes, establishment evidence, all applicants' professional-register proof, authorized signatories, specific VAT evidence and category-specific accreditation. The opening clause expressly requires attachments on pain of inadmissibility; article 5(2) substitution also needs verification.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "resolution": "OPEN",
+          "missingSource": "Full art. 5(2), historical art. 2(5), repeal instrument and original Gazette pages"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c13974912b7010baa8df60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full art. 5(2), historical art. 2(5), repeal instrument and original Gazette pages"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "inputSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The notice is a new application under article 3. The application procedure and conditions are not encoded; provisional continuity must not be confused with approval.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "missingSource": "Historical art. 3 registration procedure, repeal instrument and original Gazette page"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical art. 3 registration procedure, repeal instrument and original Gazette page"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The transition ends on the last day of the quarter when the platform becomes operational. No evidence establishes that event date, so historical applicability cannot be calculated from this record.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "missingSource": "Official evidence of central platform operational date, historical arts. 3 and 12 and repeal chain"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official evidence of central platform operational date, historical arts. 3 and 12 and repeal chain"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+      "inputSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "PC 124 scope is a referenced legal definition, not an enumerated set of activities. Historical joint committee scope and underlying declaration obligation remain unbound.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "missingSource": "Historical PC 124 scope and article 30bis(7); original Gazette page"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Historical PC 124 scope and article 30bis(7); original Gazette page"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Explicit historical date limits exclude a new 2026 construction operation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+      "inputSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record refers to arts. 30 and 31 but does not state the data to be submitted or reconcile the historical versions of those provisions.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "missingSource": "Historical arts. 30 and 31 content, art. 38 scope and original Gazette page"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical arts. 30 and 31 content, art. 38 scope and original Gazette page"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Explicit historical date limits exclude a new 2026 construction operation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+      "inputSha256": "1846cef4c0cf7e831cd54b3b85b994b0d0300e202d516721a15eba973c60ab48",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Conditions 1, 7, 9, 10 and 13 are materially under-specified: eligible establishment, distinct director restrictions and five-year serious/repeated infringement tests. The foreign VAT number is conditional under paragraph 5 and only required where it exists.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolution": "OPEN",
+          "missingSource": "Historical art. 2(2)-(5), financial criteria ministerial decree, repeal chain and original Gazette pages"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e3ad3ac1300f77695d06d6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3850be47fa7c1f7de2bd9a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ce6fb1c3431e5e1f2d78b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25aae485c36a402d9a2cc375",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical art. 2(2)-(5), financial criteria ministerial decree, repeal chain and original Gazette pages"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1846cef4c0cf7e831cd54b3b85b994b0d0300e202d516721a15eba973c60ab48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ff882596-407a-477e-9f85-2c5ba683ca3f",
+      "inputSha256": "8b11c971c3018d8d259d53adbb6609310b15eff0030dbd9e44910f07b8cdfc39",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The request is conditional on missing documents or no useful data in accessible public databases. The record describes this but does not bind the historical application procedure and exception context.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN",
+          "missingSource": "Historical art. 5(2), art. 3 procedure, repeal instrument and original Gazette page"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac12a61656e65e57edb4c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical art. 5(2), art. 3 procedure, repeal instrument and original Gazette page"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8b11c971c3018d8d259d53adbb6609310b15eff0030dbd9e44910f07b8cdfc39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.3
+    }
+  ],
+  "notes": "Independent bounded historical classification against cited original Gazette passages. Original PDF visual checks and incomplete cross-reference/amendment chains explicitly retained; no remediation or present-day retrieval promotion."
+}
