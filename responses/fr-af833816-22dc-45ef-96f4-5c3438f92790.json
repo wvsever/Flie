@@ -1,0 +1,95 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T19:38:30Z",
+  "executorCommit": "2474129855ce1b0b3100936ceff93c0b6e1a27af",
+  "requestCommit": "df360c99eccb27810c05c4ce319d1d627cba4e30",
+  "runAttempt": "1",
+  "runId": "50140275574",
+  "startedAt": "2026-12-17T19:38:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-af833816-22dc-45ef-96f4-5c3438f92790",
+ "requestSha256": "ed87166560a2c6a2cf81c686a16bc760d4bc850ba97c78b156a2df42edfcc885",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 374,
+    "packageId": "lp-56bb699294b8cce21f7dffec",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 375,
+    "packageId": "lp-0afa832a733101f1d1b37c8d",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 376,
+    "packageId": "lp-5394a60e04f94e945b902a8a",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 318,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 98,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 17,
+     "COMPLETE": 109,
+     "IMPROVING": 0,
+     "QUEUED": 191,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 416
+   },
+   "membersBlocked": 31,
+   "membersCompleted": 1018,
+   "revision": 574,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 17,
+    "COMPLETE": 109,
+    "IMPROVING": 0,
+    "QUEUED": 289,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261217-agent18-c7fc790f",
+ "status": "OK"
+}
