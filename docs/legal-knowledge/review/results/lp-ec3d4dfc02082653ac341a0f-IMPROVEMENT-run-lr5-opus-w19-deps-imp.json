@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ec3d4dfc02082653ac341a0f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-deps-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e63838ca5dbde7a308d8daef01c0a24de9a8992e",
+  "startedAt": "2026-12-16T18:15:52Z",
+  "completedAt": "2026-12-16T18:21:38Z",
+  "assigned": [
+    "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+    "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+    "lk-c9cfd6bf-5183-4246-9ecf-eecba72072f4",
+    "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+      "inputSha256": "b14e52d6cd2b026c902777eabff55664c87cff46a16d42ce01b92e02cd583b4a",
+      "outputSha256": "196099659c0c2a03358aa884ae15cda6e63735c82fcf7ee42c7232ba90c2a667",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator graph] DEPENDENCY_ON_INACTIVE: the DEPENDS_ON relationship targets lk-501532f6-85d9-4289-85fd-06bbff45140b, which is retired (MERGED into lk-8c77a728-0fdd-4533-92af-0dba058a63ab and lk-783027f4-8a6a-4c86-9020-33f16ea58c08). Its limitation also names lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395, now SPLIT.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Retarget to the successor that states the rule this record depends on and update the text that names the old record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the annex 1, art. 12 row (p-8f669aa46c59c63588c9369e) lists only the art. 5.60.3, § 4 register duty, which lk-783027f4 states (same permit reservation, chapter 5.60 scope, rubric 60 thresholds and exclusions); the § 2 acceptance rule of lk-8c77a728 is not listed by this row. DEPENDS_ON retargeted to lk-783027f4; the limitation naming lk-501532f6 and lk-0eb3ad8f (SPLIT) rewritten to name lk-783027f4 and lk-8c77a728. Annex row, decree art. 5 and DABM art. 16.6.6 fine re-checked; no other error found.",
+          "resolutionEvidence": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "DEPENDS_ON retargeted from lk-501532f6 (MERGED) to lk-783027f4 (art. 5.60.3, § 4); limitation updated. No content error found."
+    },
+    {
+      "propositionId": "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+      "inputSha256": "7cbbcdda26e3adae3cf6c7ef6bba030f5c67dc11ff9f9ace11ebf5da778d59cc",
+      "outputSha256": "3d35efa3772ae134a27736399c18fa041a451a16c013ab83dda470e8948610b6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator graph] DEPENDENCY_ON_INACTIVE: the DEPENDS_ON relationship targets lk-a204d28f-32f4-4e43-bb2c-32ca19b62b2d, which is retired (SPLIT into lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c and lk-dbc794ce-892f-4161-85cc-04ae8c833f57).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retarget to the successor that states the rule this record depends on and update the text that names the old record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: art. 173/1, § 1, first paragraph (p-8aa9def2dcd80669b66cd5f3) refers to 'de procedure, vermeld in artikel 190, § 2, eerste lid', the transport report stated in lk-7dd97d76; the receiving facility's receipt report (second paragraph, lk-dbc794ce) is not part of that procedure. DEPENDS_ON retargeted to lk-7dd97d76; the limitation now names both successors. Art. 173/1 and art. 190, § 2 re-checked; actor (passive voice, executor and carrier only as data items), exceptions and § 3 alternative form are correct.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "DEPENDS_ON retargeted from lk-a204d28f (SPLIT) to lk-7dd97d76 (art. 190, § 2, first paragraph); limitation updated. No content error found."
+    },
+    {
+      "propositionId": "lk-c9cfd6bf-5183-4246-9ecf-eecba72072f4",
+      "inputSha256": "f4c01feed5f9fb3392b758bf7ff46532d45799846d95f3aff56997555b7940c2",
+      "outputSha256": "d43123ed8015eb477cbf38c47d0b7a6993dc63982a758b2e16df2bc03f89135c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator graph] DEPENDENCY_ON_INACTIVE: the DEPENDS_ON relationship targets lk-45ef0346-b226-421a-89c4-8ce468b4e970, which is retired (SPLIT into lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0 and lk-a32a8fda-4974-4bc0-a3c7-c1f4ef01d91d).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Retarget to the successor that states the rule this record depends on and update the text that names the old record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: §§ 2 to 4 of art. 31 apply to making available 'in strijd met de bepaling van § 1'; the § 1 prohibition with its carve-outs and the art. 32/32bis derogations is stated in lk-1d21b017. The works-council information duty (lk-a32a8fda) is a duty of the third party, not the prohibition; it is named in a limitation only. DEPENDS_ON retargeted to lk-1d21b017.",
+          "resolutionEvidence": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[improver] Art. 31 § 1 (p-8f81190847ad6cfd750ffd4d) provides that if the third party, after a request, refuses to give its works council members the copy of the instructions part of the written agreement, the agreement is deemed not to exist for art. 31. The record's first exception stated the written-instructions carve-out without this rule, so it overstated when instructions escape the prohibition and thus when §§ 2-4 do not arise. It also cited the 2013 paragraphs as 'second and third paragraphs', which the article's own cross-references ('tweede lid', 'derde lid') do not support consistently.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add the refusal-of-copy rule to the first exception and use neutral paragraph wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the refusal rule with new quotes e13 and e14 from p-8f81190847ad6cfd750ffd4d; paragraph numbering replaced by 'the paragraphs added to § 1 in 2013'; timing text says the carve-outs and the information/refusal rule were inserted by the Act of 27 December 2012, art. 21, in force 10 January 2013 (e10).",
+          "resolutionEvidence": ["e13", "e14", "e10", "p-8f81190847ad6cfd750ffd4d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "DEPENDS_ON retargeted from lk-45ef0346 (SPLIT) to lk-1d21b017; refusal-of-copy rule added to the art. 31 § 1 exception (e13-e14); timing wording corrected."
+    },
+    {
+      "propositionId": "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+      "inputSha256": "b597885b5104759ddbfee611a8c2ab2f3fdba68eca08d59319a40b8d0636cf3c",
+      "outputSha256": "fa42805fc8c60b90b114851027490aab91709498792909a6b6f8f5b8805c72a1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator graph] DEPENDENCY_ON_INACTIVE: the DEPENDS_ON relationship targets lk-90154822-981e-45d2-9d0f-77e692284e3f, which is retired (SPLIT into lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe, lk-e8c907e8-8307-4523-9b11-335a2990ac17 and lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Retarget to the successor that states the rule this record depends on and update the text that names the old record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the dependency (evidence e10, e11) is the eligibility rule of art. 77/1, §§ 1-2 and art. 77/2, stated in lk-d6e95897; the company-plan procedure (lk-e8c907e8, reached through lk-d6e95897) and the supplement derogation (lk-1120c6a4) are not what the notice duty depends on. DEPENDS_ON retargeted to lk-d6e95897; the new limitation names lk-e8c907e8.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[improver] The scope condition summarised art. 77/1, § 2 as 'a deposited sector collective agreement or, failing one, a company collective agreement or a company plan approved under § 3'. The archived text (p-54af684b8b726a4b28a82c59) is a cascade: with a union delegation a company agreement, and a company plan only after two weeks of fruitless negotiation started by formal invitation of the delegation (2°); without a union delegation an approved company plan (3°) or a collective agreement (4°). The summary omitted the negotiation step and option 4°, misstating eligibility.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State the § 2, 1° to 4° cascade as written.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Condition restated with the full cascade and new quotes e25 (2°, company agreement with a union delegation), e26 (approved plan after fruitless negotiation) and e27 (4°, collective agreement without union delegation) from p-54af684b8b726a4b28a82c59. Notice, RVA communication, works-council communication, § 4 repetition, art. 77/3, 77/5 and 77/7 conditions re-checked against art. 77/4 and found correct.",
+          "resolutionEvidence": ["e25", "e26", "e27", "p-54af684b8b726a4b28a82c59"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "DEPENDS_ON retargeted from lk-90154822 (SPLIT) to lk-d6e95897; art. 77/1, § 2 instrument cascade corrected (e25-e27)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records, none for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8253 records, 2055 edges: 0 errors, 0 dependency cycles, 17 warnings (UNRESOLVED_REFERENCES on other records); no DEPENDENCY_ON_INACTIVE warning and no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-dep/run-lr5-opus-w19-deps-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

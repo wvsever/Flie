@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-86d35c2fdc0183764033b443",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-fixA-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8fe881807506cd979d1e42d04110ef327a4afeef",
+  "startedAt": "2026-12-17T01:00:20Z",
+  "completedAt": "2026-12-17T01:04:55Z",
+  "assigned": [
+    "lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2",
+    "lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32",
+    "lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18",
+    "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2",
+      "inputSha256": "f19948d883ad774d11892c8081ddd6eb005eb86c9ec17706cf3f21166b4371c8",
+      "outputSha256": "61fb8822443b7315c913603edeacda2def7aa05056a4237db8fca7237a6facbf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[run-lr5-opus-w23-g2-fa f1] The record presents the 5-unit threshold as the current rule ('currently at least 5', 'These thresholds are in force') and states the gas-connection restriction of Energy Decree art. 4.1.16/1 for permits applied for from 1 January 2021 without an end. It omits Energy Decree art. 4.1.16/2 (version 1490001, from 1 January 2025), which in derogation from art. 4.1.16/1 bars any gas distribution connection for residential and non-residential buildings for which a permit for urban-planning acts concerning new construction is applied for from 1 January 2025. For new apartment buildings applied for from 2025 the definition therefore no longer decides whether a (collective CHP or renewable-backed) gas connection is possible; its practical effect is limited to applications filed from 2021 to 2024.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add art. 4.1.16/2 of the Energy Decree (passage of version 1490001) as evidence and state in title, conditions and timing that the definition applies for art. 4.1.16/1, which for new-build permit applications filed from 1 January 2025 is overridden by the general gas-connection ban of art. 4.1.16/2; drop 'currently' from the title and describe the 5-unit threshold as the one for applications from 2023 (in practice 2023-2024).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Energy Decree art. 4.1.16/2 (version 1490001 from 1 January 2025, no end date) reads 'In afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1 voorzien aardgasdistributienetbeheerders voor residentiële gebouwen en niet-residentiële gebouwen waarvoor vanaf 1 januari 2025 een omgevingsvergunning voor stedenbouwkundige handelingen aangaande nieuwbouw worden aangevraagd niet meer in een aansluiting'. Added as evidence and as an exception with a cross-reference to lk-789e0dd9 (RESEARCH_REVIEWED, states that ban); timing now limits the practical effect to new-build applications filed 2021-2024; the subdivision-permit and non-new-build interplay is left unknown. No typed edge added: no schema type fits a definition and a later derogating rule. 'currently' removed from the title.",
+          "resolutionEvidence": ["p-3a48d10a537099036346479e", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[run-lr5-opus-w23-g2-fb f1] The title ('currently at least 5') and timing ('These thresholds are in force') present the 5-unit threshold as the current operative rule, but Energy Decree art. 4.1.16/2 (version 1490001 from 1 January 2025), which expressly derogates from art. 4.1.16/1, bars any gas distribution connection for residential and non-residential buildings whose environmental permit for urban planning acts concerning new construction is applied for from 1 January 2025. For new apartment buildings the definition therefore only decides the outcome for permit applications filed from 1 January 2021 to 31 December 2024 (and possibly subdivision-permit cases), and a reader would wrongly infer that a new building with fewer than 5 units applied for in 2025 or later can still be connected. The context passage p-3a48d10a537099036346479e is in the bundle and record lk-789e0dd9-9b48-4409-8c6b-958874cefd6c states that rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Drop 'currently' from the title and timing; add that art. 4.1.16/2 (from 1 January 2025, in derogation from art. 4.1.16/1) stops gas connections for new-build permits applied for from 1 January 2025, so the thresholds matter in practice for applications filed 2021 to 2024; cite the art. 4.1.16/2 passage and add a relationship to lk-789e0dd9-9b48-4409-8c6b-958874cefd6c.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Energy Decree art. 4.1.16/2 (version 1490001 from 1 January 2025, no end date) reads 'In afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1 voorzien aardgasdistributienetbeheerders voor residentiële gebouwen en niet-residentiële gebouwen waarvoor vanaf 1 januari 2025 een omgevingsvergunning voor stedenbouwkundige handelingen aangaande nieuwbouw worden aangevraagd niet meer in een aansluiting'. Added as evidence and as an exception with a cross-reference to lk-789e0dd9 (RESEARCH_REVIEWED, states that ban); timing now limits the practical effect to new-build applications filed 2021-2024; the subdivision-permit and non-new-build interplay is left unknown. No typed edge added: no schema type fits a definition and a later derogating rule. 'currently' removed from the title.",
+          "resolutionEvidence": ["p-3a48d10a537099036346479e", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fbe9d7b1a32c3a4e823810d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe9eb14015243bfad0b59f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a48d10a537099036346479e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324": "26a03826e835f10091d4fa3b198df3c504b767b61945bfe6f97309fbd50f3261"
+      },
+      "unreadSources": [],
+      "notes": "Art. 4.1.16/2 derogation added (e6); thresholds no longer called the current operative rule."
+    },
+    {
+      "propositionId": "lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32",
+      "inputSha256": "6c15f6a1f5db6949d7f55148fce546b9231b25a3f701647b5a54726e6c13648f",
+      "outputSha256": "6891860d8c256bdcffa67bb0326017fab76938b62d96dbc3d9c71657764bcaae",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[run-lr5-opus-w23-g4-fa f1] Energy Decree art. 4.1.16/2 (version 1490001 from 1 January 2025, archived and shown as context) derogates from arts. 4.1.15, 4.1.16 and 4.1.16/1: gas distribution network operators no longer connect residential or non-residential buildings for which the environmental permit for urban-planning acts concerning new build is applied for from 1 January 2025. The record presents the qualifying-system definition as applying to all large projects with permits applied for from 1 January 2021, without an end, and says no later rule was found; for new-build permits applied for from 2025 a qualifying renewable main heating no longer opens a gas connection. This changes the current applicability of the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add to the conditions and timing that, under Energy Decree art. 4.1.16/2, the gas-connection route of art. 4.1.16/1 (and so this definition) matters only for new-build projects whose permit for urban-planning acts was applied for from 1 January 2021 up to and including 31 December 2024; for new-build permit applications from 1 January 2025 no gas connection is provided at all. Note also art. 4.7/1.1 (no propane or butane networks in the areas under arts. 4.1.16/1 and 4.1.16/2) as linked context.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: Energy Decree art. 4.1.16/2 (version 1490001 from 1 January 2025, no end date) reads 'In afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1 voorzien aardgasdistributienetbeheerders voor residentiële gebouwen en niet-residentiële gebouwen waarvoor vanaf 1 januari 2025 een omgevingsvergunning voor stedenbouwkundige handelingen aangaande nieuwbouw worden aangevraagd niet meer in een aansluiting'. Added as evidence and as an exception with a cross-reference to lk-789e0dd9 (RESEARCH_REVIEWED, states that ban); timing now limits the practical effect to new-build applications filed 2021-2024; the subdivision-permit and non-new-build interplay is left unknown. No typed edge added: no schema type fits a definition and a later derogating rule. The limitation saying no later rule was found now names arts. 4.1.16/1 and 4.1.16/2. Art. 4.7/1.1 (propane/butane networks) was not added: it bars network construction, not the definition's subject.",
+          "resolutionEvidence": ["p-3a48d10a537099036346479e", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-283d6d373497468c1cdc129b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe9eb14015243bfad0b59f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a48d10a537099036346479e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 4.1.16/2 derogation added (e8) with timing 2021-2024."
+    },
+    {
+      "propositionId": "lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18",
+      "inputSha256": "2fc9e82f1e0a1bdf71b361cbd9e0d214d6d883a896aad2ed2f31638e2c658ec0",
+      "outputSha256": "55e587761eec7867e3548c144966fee5cf35ac64a85fe395320ed3870bfc65e6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[run-lr5-orchestrator twin] Same gap as twins lk-7f59a4c3 (§ 2) and lk-b2ea670d (§ 3): the record calls 5 the current threshold and omits Energy Decree art. 4.1.16/2, which bars gas connections for new-build permits applied for from 1 January 2025; both final reviewers passed this record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Apply the art. 4.1.16/2 correction if the text supports it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Energy Decree art. 4.1.16/2 (version 1490001 from 1 January 2025, no end date) reads 'In afwijking van artikel 4.1.15, 4.1.16 en 4.1.16/1 voorzien aardgasdistributienetbeheerders voor residentiële gebouwen en niet-residentiële gebouwen waarvoor vanaf 1 januari 2025 een omgevingsvergunning voor stedenbouwkundige handelingen aangaande nieuwbouw worden aangevraagd niet meer in een aansluiting'. Added as evidence and as an exception with a cross-reference to lk-789e0dd9 (RESEARCH_REVIEWED, states that ban); timing now limits the practical effect to new-build applications filed 2021-2024; the subdivision-permit and non-new-build interplay is left unknown. No typed edge added: no schema type fits a definition and a later derogating rule. The text supports the correction: 4.1.16/2 derogates expressly from 4.1.16/1; it names buildings, not subdivision permits, which the record states.",
+          "resolutionEvidence": ["p-3a48d10a537099036346479e", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78467324d6058a71f30cc091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe9eb14015243bfad0b59f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a48d10a537099036346479e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324": "26a03826e835f10091d4fa3b198df3c504b767b61945bfe6f97309fbd50f3261"
+      },
+      "unreadSources": [],
+      "notes": "Twin correction: art. 4.1.16/2 derogation added (e8)."
+    },
+    {
+      "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+      "inputSha256": "831477292758d4f63b38b8f0cc910a65a86e155185d6cda7323a7633afa2f625",
+      "outputSha256": "3211c8132336a05cc385a29c0eedb215ce99ed8afcc34850bf8a71adfae3a189",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0",
+          "explanation": "[run-lr5-opus-w23-g1-fa f1] The DEPENDS_ON edge targets lk-cf33548f-08d9-4c54-9afe-1d3d935cd3f2, whose formal status is REJECTED and which is excluded from affirmative retrieval; no active record holds the Energiedecreet art. 4/1.2.2 § 3 base duty. The record therefore binds its prerequisite to a rejected proposition, and the record does not say the target is rejected. The substantive reading of art. 3/1.1.1 § 5 is otherwise correct (version 1407440, no later or future version; decree of 29 May 2026 does not amend it; definition 50° unchanged in the 2027 version).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Create (or have reassessed) an active record for Energiedecreet art. 4/1.2.2 § 3, first paragraph (network operator or central-source manager ensures individual meters), and retarget the DEPENDS_ON edge to it; otherwise remove the edge and state in the limitations that the base-duty record is rejected and the duty is stated here from e2 only.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: lk-cf33548f has review decision REJECTED (2026-12-10), and the only other records citing p-cea414bdd86ab9f6363d5af7 are this record, lk-73c9c4ea (meter requirements) and the REJECTED lk-a2469872; no active record holds the art. 4/1.2.2 § 3 base duty. The DEPENDS_ON edge was removed and a limitation now states the base duty from e2 (\"zorgt ervoor dat ... individuele verbruiksmeters geïnstalleerd worden\") and the target's rejected status, so the record stands on its own.",
+          "resolutionEvidence": ["p-cea414bdd86ab9f6363d5af7", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42dbbf7df4e00e376d302a89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea414bdd86ab9f6363d5af7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cf33548f-08d9-4c54-9afe-1d3d935cd3f2": "1511cca86b3f9a7b3a89ee4cda3bddcd19aa2f0cdb606ee4777b73378fb9efd1"
+      },
+      "unreadSources": [],
+      "notes": "DEPENDS_ON to rejected lk-cf33548f removed; base duty stated in the record."
+    },
+    {
+      "propositionId": "lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693",
+      "inputSha256": "8cec58c8f77bd9f6126ebd5f781ff9c37f0bcd9d797adeb31561ddd802d30625",
+      "outputSha256": "660776b45c4711e9ccd391e416c3eea6fb84184f8f74432c00237b591b319a1a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[run-lr5-opus-w23-g1-fa f1] The record joins two independently applicable duties of art. 5/1.7.1 § 4: the cost statement to VEKA by 1 March (every supplier or network operator that received compensation) and the repayment to the Energy Fund by 1 May, which has its own trigger (costs lower than the compensation received under § 2, third paragraph), its own recipient and its own deadline. A repayment duty is a separate rule from the notification duty; stating it as a 'condition' of the statement duty misstates its legal role.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into (1) the 1 March cost-statement duty and (2) the 1 May repayment of the difference to the Energy Fund when actual costs are lower than the compensation received, each keeping the § 2 and § 5 historical scope (compensation from 2019, Energy Fund financing stopped on 1 January 2021); keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: § 4 has two sentences, the statement to VEKA 'tegen uiterlijk 1 maart' and, 'Indien dat bedrag lager is', the repayment to the Energiefonds 'tegen uiterlijk 1 mei'. Split into lk-744ef2be-cb57-4b79-85b0-dc53ee26afa6 (cost statement) and lk-8c478bf9-9bc3-43ea-b4e3-752bd0f339a9 (repayment), each with the § 2 (from 2019) and § 5 (financing stopped 1 January 2021) historical scope; original marked SPLIT.",
+          "resolutionEvidence": [
+            "p-ee67e4354e0f76be758f07e9",
+            "p-e9ac08f82cb05878057ae6ff",
+            "p-8e1208628f62511d7680e9f2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[run-lr5-opus-w23-g1-fb f1] Art. 5/1.7.1 § 4 holds two independently amendable duties of the same actor with different triggers, deadlines and addressees: (1) send VEKA a statement of the costs actually incurred by 1 March of the following year; (2) where those costs are lower than the compensation received under § 2, third paragraph, repay the difference to the Energy Fund by 1 May. A repayment duty is a separate rule from a reporting duty; folding it into a 'condition' of the statement duty (and into the title) makes the record compound.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "SPLIT into two successor records: (a) statement of actual costs to VEKA by 1 March of the following year; (b) repayment of the excess of the compensation received over the actual costs to the Energy Fund by 1 May. Keep in both the § 2 (compensation from 2019) and § 5 (Energy Fund financing stopped 1 January 2021) context and the historical reading.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: § 4 has two sentences, the statement to VEKA 'tegen uiterlijk 1 maart' and, 'Indien dat bedrag lager is', the repayment to the Energiefonds 'tegen uiterlijk 1 mei'. Split into lk-744ef2be-cb57-4b79-85b0-dc53ee26afa6 (cost statement) and lk-8c478bf9-9bc3-43ea-b4e3-752bd0f339a9 (repayment), each with the § 2 (from 2019) and § 5 (financing stopped 1 January 2021) historical scope; original marked SPLIT.",
+          "resolutionEvidence": [
+            "p-ee67e4354e0f76be758f07e9",
+            "p-e9ac08f82cb05878057ae6ff",
+            "p-8e1208628f62511d7680e9f2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee67e4354e0f76be758f07e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9ac08f82cb05878057ae6ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1208628f62511d7680e9f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No other record has a typed edge to this split original.",
+      "successorIds": [
+        "lk-744ef2be-cb57-4b79-85b0-dc53ee26afa6",
+        "lk-8c478bf9-9bc3-43ea-b4e3-752bd0f339a9"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "exit 0; warnings only (lk-6c913af8 ENDS_SOON pre-existing from the quoted art. 1.1.1 version)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8502 records, 2404 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w23/stage-fix/run-lr5-opus-w23-fixA-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

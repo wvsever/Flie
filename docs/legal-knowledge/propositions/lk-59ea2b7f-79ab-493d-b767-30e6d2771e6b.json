@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-59ea2b7f-79ab-493d-b767-30e6d2771e6b",
   "kind": "obligation",
   "title": "VLAREMA art. 2.4.2.6 (version from 29 March 2025): during transport and storage of raw materials the holder shows proof of the raw material declaration (grondstofverklaring) to the supervisor on request, unless the declaration provides otherwise; the holder of the declaration puts the conditions of use in a written agreement signed by itself and by each user, renewed when the conditions change",
@@ -77,6 +77,7 @@
   "timing": [],
   "quantities": [],
   "limitations": [
+    "LR5 improvement 2026-12-16: split into lk-57e7a309-2e42-4a49-a5c7-c999839c8d09 (proof of the declaration on request, holder of the raw materials) and lk-052e3860-bb4c-4e09-8704-623372a565d2 (written agreement between the declaration holder and each user); the OVAM register sentence is information, not a condition.",
     "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 2.4.2.6 is shown in its version 'vanaf 2025-03-29'. Later amendments were not verified.",
     "Recycled aggregates certified under the unit regulation use a delivery note rather than a declaration in some provisions (art. 5.3.3.5 § 2); which document applies to a given material was not examined.",
     "For Flie: a site could store the signed user agreement and declaration number of a secondary material as documents; Flie does not check the OVAM register.",
@@ -90,14 +91,13 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "5b96c1f66acaa0d244551a2edc494c66d129e32d938092b538eba4ca5c1a6fd5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREMA art. 2.4.2.6 (version from 29 March 2025) was read in full and the quotes match. It applies to a contractor that holds, transports or uses a raw material under a raw material declaration."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound of two duties of VLAREMA art. 2.4.2.6 with different actors and triggers.",
+    "successorIds": [
+      "lk-57e7a309-2e42-4a49-a5c7-c999839c8d09",
+      "lk-052e3860-bb4c-4e09-8704-623372a565d2"
+    ]
   }
 }

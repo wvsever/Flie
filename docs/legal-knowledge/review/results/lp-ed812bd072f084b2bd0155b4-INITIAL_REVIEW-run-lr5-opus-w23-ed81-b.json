@@ -1,0 +1,500 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ed812bd072f084b2bd0155b4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-ed81-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "92064923ba1cfd0f4478f3f9bff242902a060848",
+  "startedAt": "2026-12-17T00:23:29Z",
+  "completedAt": "2026-12-17T00:26:39Z",
+  "assigned": [
+    "lk-b7c03a9f-a09c-4c82-9e7b-17ad85c69f34",
+    "lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6",
+    "lk-bb1975b0-1d99-4c64-a964-52a9d4e5f6a7",
+    "lk-bc7d68d9-1146-4f47-aa24-18e6d4e5f6a7",
+    "lk-bcf7a134-31b6-4497-aa53-163fd4e5f6a7",
+    "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+    "lk-bfa71f14-8266-4315-a5a1-b570c3d4e5f6",
+    "lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9",
+    "lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693",
+    "lk-c674af13-3d8e-4ab2-916f-c5a4d703b812"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7c03a9f-a09c-4c82-9e7b-17ad85c69f34",
+      "inputSha256": "38c12a0af28f5898855bcf517b5dad12b3095761d1bd535e198417ea5dabd51f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 7.11.2 (version 1404025, in force since 17 May 2021, no end date, no future version; not touched by the Government decree of 29 May 2026) carries the codex note that the previous version keeps applying to projects whose support applications were filed before that date (BVR 10 July 2020, art. 16). Support under art. 7.11.1 is only available through calls opened under art. 7.11.3; whether a call is open is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add limitations: applications filed before 17 May 2021 follow the previous version; applications are only possible within a call under art. 7.11.3 and current call status is unknown (call decisions not archived)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d2c7bfe851ca900e587b806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e876f6d819a7031d0f8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ca86064c1f1894df95b0f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial call decisions and VEKA call announcements (not archived)",
+        "BVR 10 July 2020 art. 16 transitional text (only codex note read)"
+      ],
+      "attestation": {
+        "propositionSha256": "38c12a0af28f5898855bcf517b5dad12b3095761d1bd535e198417ea5dabd51f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company could apply for art. 7.11.1 call support for a solar installation above 25 kW or a small wind turbine, and then must meet these applicant conditions on the filing date.",
+        "blind": true
+      },
+      "notes": "Text matches art. 7.11.2 § 3 verbatim; conditions cumulative (al de volgende). No duplicate: lk-de5a8c21 covers § 1. Art. 7.11.4 § 5 repeats the recovery-decision ground as a refusal ground; not a conflict."
+    },
+    {
+      "propositionId": "lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6",
+      "inputSha256": "8b0ddf68687f0796593f7e32d4beac2cce8bc6c29cac308ea2aa13a763b8521f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The same § 4 keeps the earlier 10% tightening paragraphs for EPW units from 2015 and EPN units from 2017 for non-compliance with arts. 9.1.12/2 and 9.1.12/3. The record does not say that for files from 1 January 2023 the fourth paragraph (15%/30%) is the applicable rule rather than an addition to the 10%.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation: for EPW/EPN files notified or applied for from 1 January 2023 the 15%/15%/30% regime of the fourth paragraph applies in place of the earlier 10% paragraphs; the 10% paragraphs govern older cohorts."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8b0ddf68687f0796593f7e32d4beac2cce8bc6c29cac308ea2aa13a763b8521f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building or designing new EPW/EPN units in Flanders (chapter scope art. 9.1.1: heated/cooled buildings with permit or notification) is affected by the tightened E-level target.",
+        "blind": true
+      },
+      "notes": "Verified against art. 9.1.11 version 1465049 (from 6 Feb 2023, no end, no future version) and art. 9.1.12/4 version 1508359: its second lid is the 45 degree C design supply temperature, the 130% efficiency rule is the third lid, as the limitation says. Government decree 29 May 2026 does not amend arts. 9.1.11 or 9.1.12/2-9.1.12/4 (its art. 33 repeals art. 9.1.12 second lid only; art. 68 cohort 2027). No duplicate record on § 4."
+    },
+    {
+      "propositionId": "lk-bb1975b0-1d99-4c64-a964-52a9d4e5f6a7",
+      "inputSha256": "7030079709908f0c4e060c2e5bfc17d97aa5b68ec294431202e010469735ce6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-566b96ba23a365f6fb805b98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7030079709908f0c4e060c2e5bfc17d97aa5b68ec294431202e010469735ce6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns a solar installation above 200 kW and receives green certificates is exempt from the § 1 inspection report requirement; otherwise the record has little construction impact.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.4 § 3 (version 1414436, from 1 Jan 2021, no end, no future version) exempts solar installations from the whole § 1 duty, including the two-yearly renewal above 1 MW. VEKA's § 2 control power still applies. Companion record lk-dda0a144 states § 1; no duplicate. Whether new solar installations can still obtain green certificates is a separate question (Energy Decree) not decided here."
+    },
+    {
+      "propositionId": "lk-bc7d68d9-1146-4f47-aa24-18e6d4e5f6a7",
+      "inputSha256": "84d8dabf5214cc0a8e54c7f21b5e898952d077f4c002477966d94a027788a79e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record omits the substance of the referenced conditions: art. 7.9.2/0/1 § 2 makes the loan subject to a result obligation to renovate within five years of the inheritance or gift to label C/B/A depending on the loan size (max 30,000, 45,000 or 60,000 euro), the dwelling must lie in the Flemish Region, the number of loans is capped at the number of units after works, and the loan cannot be combined with the interest subsidy of arts. 7.15.2-7.15.5.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add these points as conditions/limitations or link to records covering art. 7.9.2/0/1 and § 2-§ 4 of art. 7.9.2/0."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor combines the Region's credit line to the energy house (first lid) with the energy house granting the loan to natural persons (third lid).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Make the energy house granting the loan the actor and keep the credit line as context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c26f46cce178d2e18018a34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc7d68d911463f477a2418e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf445c85783899851a888001",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "84d8dabf5214cc0a8e54c7f21b5e898952d077f4c002477966d94a027788a79e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The loan is for natural persons who inherited or received a dwelling as a gift in 2021-2022; a construction company is neither borrower nor lender.",
+        "blind": true
+      },
+      "notes": "Art. 7.9.2/0 version 1454622 (from 1 Sep 2022) is still the current version, no future version. Acquisition window 1 Jan 2021 - 31 Dec 2022 is closed; the archived text sets no application deadline, so whether loans can still be granted for acquisitions in that window is unknown. Title 'Historical' and the expired-window limitation are correct."
+    },
+    {
+      "propositionId": "lk-bcf7a134-31b6-4497-aa53-163fd4e5f6a7",
+      "inputSha256": "8a0a815bcffded4451115ca20774be4902348fa403fc60797fed1d6bb7b2fdc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Biomethane support (art. 7.6.1) is granted only through calls; the minister sets the call budget and the mechanism is evaluated every two years (art. 7.6.1 §§ 2, 4). Call decisions are not archived, so whether a call is open or new principle applications are possible is unknown; the record only says live call dates need review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that applications are possible only while a call is open, that call decisions are not archived and that current availability is unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d48c9e287307658e7fd4112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf7a13431b684978a53163f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c1fb54c628cdb674adb4f28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Ministerial call decisions and VEKA call announcements (not archived)"],
+      "attestation": {
+        "propositionSha256": "8a0a815bcffded4451115ca20774be4902348fa403fc60797fed1d6bb7b2fdc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company could only be an applicant if it operates a biomethane production installation; the rule is otherwise of low construction relevance.",
+        "blind": true
+      },
+      "notes": "Art. 7.6.3 § 1 version 1430278 (from 13 Aug 2021, no end, no future version) read in full, with arts. 7.6.1 and 7.6.2. Neighbouring records lk-12f7db6c (§ 5) and lk-e4a95c32 (§ 4) state other rules; no duplicate."
+    },
+    {
+      "propositionId": "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+      "inputSha256": "515393af8af9cf8c29e4dd03822a3a9368834ca26a774121ba295396b0b3ee1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-21aeef9c97b6f61d83299a37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "515393af8af9cf8c29e4dd03822a3a9368834ca26a774121ba295396b0b3ee1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns E-level requirements for office parts of buildings, relevant to construction designers and builders, with current applicability left unresolved as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.11 § 3 version 1465049 read in full: § 3 still derogates from § 1, which now only sets EPW-unit E-levels, so the office exemption is a legacy cross-reference; the record states this, keeps it unresolved and points to § 3/1 for EPN units from 2017. Conditions cumulative (elk van de volgende); 'kleiner dan 800 m3' and 'ten hoogste 40 %' bounds correct. No amendment by the decree of 29 May 2026; no duplicate."
+    },
+    {
+      "propositionId": "lk-bfa71f14-8266-4315-a5a1-b570c3d4e5f6",
+      "inputSha256": "98b63b67b85cb82673db1a6619b0b2264cc591123c6d24c3b15ca1d46636a0b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action names art. 7.2.27/1 without saying what it does. Art. 7.2.27/1 (version from 1 Jul 2023) excludes projects that have not drawn 75% of the credit line within the five-year term of art. 7.2.22 § 1 from the support system for two years; the waiver means that exclusion does not apply once.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe the effect: renouncing the awarded funds within 36 months of the ministerial decision avoids, once, the two-year exclusion of art. 7.2.27/1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82609c44cbe8f539a805457e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfa71f148266531575a1b570",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a6e61e9528422c5078a8e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "BVR 14 February 2020 and MB 10 September 2021 call decisions and the award decisions under art. 7.2.25 § 3 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "98b63b67b85cb82673db1a6619b0b2264cc591123c6d24c3b15ca1d46636a0b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns promoters of projects selected in the 2020 and 2021 emergency-purchase dwelling renovation calls, not construction-company obligations.",
+        "blind": true
+      },
+      "notes": "Art. 12.3.30 version 1465070 (from 6 Feb 2023, no end) matches. The 36-month windows run from the ministerial award decisions, whose dates are not archived; given the 2020 and 2021 calls they have most likely expired, but this is not verified."
+    },
+    {
+      "propositionId": "lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9",
+      "inputSha256": "6080b001068502c5162cf963183d42aa3050ae3e17562388d115490f454ca631",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "§ 4/1, § 4/2 and § 4/3 of the same article derogate from § 4 ('In afwijking van paragraaf 4'): the compensations of § 2 first lid 4° and fifth lid, second lid 6°, and first lid 7° and seventh lid are paid per quarter on the basis of quarterly reporting, not on a 15 March claim. The record leaves exceptions empty and applies the 15 March claim to the compensation in general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions citing § 4/1-§ 4/3 and limit the action to the compensations of § 2 not covered by those derogations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The cited version 1535851 ends on 31 December 2026; the future version 1552306 from 1 January 2027 keeps § 4 word for word, and § 1 limits the compensation to calendar year 2029 at the latest.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the 2027 version keeps the same § 4 wording and that the scheme runs until calendar year 2029 at the latest."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10bd269bc9ac16cce5d469ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24f323d9f76b3516c90d3851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce1cd28c53493f98daa5c38f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6080b001068502c5162cf963183d42aa3050ae3e17562388d115490f454ca631",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty lies on energy houses (intermunicipal bodies) claiming compensation from VEKA, not on construction companies.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.9.3/1 versions 1535851 (2026) and 1552306 (from 2027)."
+    },
+    {
+      "propositionId": "lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693",
+      "inputSha256": "b82c1c8290e7f4ca1e9fd9d9c5057923ee9408146ab6857a893fdf9e9ad3e9c6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "§ 2 grants the compensation from calendar year 2019 and § 5 of the same article ends the financing via the Energy Fund on 1 January 2021. The § 4 statement and repayment therefore only concern compensation received for 2019 and 2020 (last statement due 1 March 2021, repayment by 1 May 2021). The record presents an ongoing annual duty and does not mention § 5.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the record historical: the duty applied to compensation received for 2019-2020 only, with the last statement due by 1 March 2021 and any repayment by 1 May 2021; add § 5 as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action combines the cost statement to VEKA with the separate repayment of any excess to the Energy Fund.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the repayment as a dependent condition or split it, when the record is made historical."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c319013667099c50f903faae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee67e4354e0f76be758f07e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1208628f62511d7680e9f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b82c1c8290e7f4ca1e9fd9d9c5057923ee9408146ab6857a893fdf9e9ad3e9c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to heat or cold suppliers and network operators, not to construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 5/1.7.1 version 1414364 (from 1 Jan 2021, no end, no future version) read in full."
+    },
+    {
+      "propositionId": "lk-c674af13-3d8e-4ab2-916f-c5a4d703b812",
+      "inputSha256": "fae45f599b805cbfb91ddded903166ceade19ffc2ec16f3e9d1fdc218ec72149",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty, but the same section (Afdeling I) sets eligibility conditions for this subsidy: art. 7.2.2 (micro-CHP max 50 kW electrical and quality CHP; heat pumps only if they cannot be used for cooling and meet the COP minima; only in legally permitted buildings wholly in the Flemish Region), art. 7.2.3 (title such as ownership, registered lease, erfpacht or opstal) and art. 7.2.4 (application on VEKA form before the works; only invoices dated after the application; first-come ranking until the 200,000 euro yearly budget is used). No other record covers these articles, so the record overstates eligibility.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the conditions of arts. 7.2.2-7.2.4 (with those articles as evidence) or link to separate records covering them; keep 7.2.5 (cumulation up to 100%) as context.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Applications are only possible within a period announced by VEKA and subject to Energy Fund credits; such announcements are not archived, so whether new applications are possible now is unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that current availability is unknown and not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c76c767d4ec196f4e06f9fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b06479a78530ab75f4ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e9230ee04e8bd89dc10eb54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VEKA announcements of application periods (not archived)"],
+      "attestation": {
+        "propositionSha256": "fae45f599b805cbfb91ddded903166ceade19ffc2ec16f3e9d1fdc218ec72149",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is commercial and not eligible, but it may install heat pumps for eligible non-commercial or public clients.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.1 version 1414480 (from 1 Jan 2021, no end, no future version) matches. Arts. 7.2.2-7.2.5 read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

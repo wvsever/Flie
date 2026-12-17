@@ -1,0 +1,584 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d99f81b5b91e462921af7fe3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-b78f2-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4d795388e20117b06ffa16db3c106aaeda53d12",
+  "startedAt": "2026-12-16T23:54:23Z",
+  "completedAt": "2026-12-16T23:56:47Z",
+  "assigned": [
+    "lk-d61a6a00-e43f-49c9-b43c-213782f37536",
+    "lk-46b66feb-d522-49a6-a769-318bda223943",
+    "lk-a3bc7754-f0c9-4b74-967b-60dcf1ee12ed",
+    "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad",
+    "lk-0d80b8b8-f612-4be4-8ea0-418d8d6aa241",
+    "lk-2883e80f-a651-4320-a35c-2b90d047ab52",
+    "lk-49b550b4-7673-45bd-8e8a-8514c5bdffe8",
+    "lk-9a2cbc40-1530-4e63-abb1-b09ad8061c34",
+    "lk-b8011bb2-8a74-4e5f-95c0-d359161a6057",
+    "lk-95bc492c-7c08-4bd0-a504-81f623473f42"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d61a6a00-e43f-49c9-b43c-213782f37536",
+      "inputSha256": "8b2fb87518f54535eb2ff7a75dde3792c14e0eccc3825c21d6b96ea01c2846fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Reference record bundles the page's approval statement with three R.T. Gaz duties (art. 89 submission, art. 15 § 1 publication, art. 15 § 2 communication) and art. 90 § 1; acceptable for a reference record, but the long title reads as a compound rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Shorten the title to the register's role and the UNKNOWN approval basis, and leave the R.T. Gaz periods in conditions/timing.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-478fdb76cd27cb7f6e2d6733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e31c018fb14c88bfad39f71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43f5c8152c9a3b40d42d4ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-538c3551f3a9da2210ac2db4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts >= 250 m3(n)/h (not archived)",
+        "Walloon electricity decree of 12 April 2001 and electricity technical regulation (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8b2fb87518f54535eb2ff7a75dde3792c14e0eccc3825c21d6b96ea01c2846fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon gas connection rules (R.T. Gaz and the CWaPE-approved connection conditions) bind a construction company acting as network user, building owner or contractor working near a connection in Wallonia.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived CWaPE page and R.T. Gaz arts. 15, 89 and 90; guidance page correctly labelled, approval basis kept UNKNOWN. No duplicate of arts. 15/89 found among active records."
+    },
+    {
+      "propositionId": "lk-46b66feb-d522-49a6-a769-318bda223943",
+      "inputSha256": "e5e502212db9b036258e9f82d66c6be1d69e7212a6b66bcd6b42b00fa86ce4a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c9a8da914428ebd028bdea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c94112705bdc71aa4201e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0204be89548fac6c0a9527d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e58f63df91c0c84d6d34c3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b16480c7028b71a74a06a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2981992e5f4d5f0933377fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated federal grid code (royal decree of 22 April 2019) after 2019 amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e5e502212db9b036258e9f82d66c6be1d69e7212a6b66bcd6b42b00fa86ce4a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The federal grid code reaches a construction company only when its staff enter installations of a transmission grid user with metering equipment (e.g. electrical contractors at industrial sites).",
+        "blind": true
+      },
+      "notes": "Art. 278, art. 265, art. 2 § 2, art. 380 and definition 59° checked in the 2019 Gazette text; currency after 2019 stays UNKNOWN as stated. No other active record states art. 278 (predecessor lk-dcfb89e2 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-a3bc7754-f0c9-4b74-967b-60dcf1ee12ed",
+      "inputSha256": "2978bcab024fdb9441249da11324b33acff0c0cb93336e44fcc9e7ac9f36de97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c9a8da914428ebd028bdea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7bd68ab7714d7b3a915f15d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df48f5eb87da8e75fb82cfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0204be89548fac6c0a9527d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e58f63df91c0c84d6d34c3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b16480c7028b71a74a06a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2981992e5f4d5f0933377fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated federal grid code (royal decree of 22 April 2019) after 2019 amendments (not archived)",
+        "Federal grid code art. 306 (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "2978bcab024fdb9441249da11324b33acff0c0cb93336e44fcc9e7ac9f36de97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The federal grid code reaches a construction company only when its staff enter installations of a transmission grid user with metering equipment (e.g. electrical contractors at industrial sites).",
+        "blind": true
+      },
+      "notes": "Art. 273 §§ 1-2 (FR/NL), art. 265, art. 2 § 2, art. 380 checked in the 2019 Gazette text; currency after 2019 stays UNKNOWN. No other active record states art. 273 § 2."
+    },
+    {
+      "propositionId": "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad",
+      "inputSha256": "2b140bb49ded38f66ad71db4d7d1934ece3904e03c337415e5d7472f6dfa706d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The record joins the contractual IV.f removal request with the separate statutory art. 106 owner's right to request removal and cost rule; they are clearly labelled and closely linked, but art. 106 has a different trigger (no URD still using the connection).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally keep art. 106 as a linked context condition only, or give it its own record if it is to be used independently.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba027f90bf1fa4111eebc13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f097187cb8879c0e15ce814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts >= 250 m3(n)/h (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2b140bb49ded38f66ad71db4d7d1934ece3904e03c337415e5d7472f6dfa706d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon gas connection rules (R.T. Gaz and the CWaPE-approved connection conditions) bind a construction company acting as network user, building owner or contractor working near a connection in Wallonia.",
+        "blind": true
+      },
+      "notes": "CWaPE-approved 2015 connection regulation read in the archived PDF; its own clause says the R.T. Gaz prevails in case of contradiction; R.T. Gaz checked in the archived Wallex text (in force from 21/08/2007, no end date shown); IV.f removal-before-demolition term and art. 106 §§ 1-2 match. No other active record states art. 106."
+    },
+    {
+      "propositionId": "lk-0d80b8b8-f612-4be4-8ea0-418d8d6aa241",
+      "inputSha256": "ed8f1ef2258742506528a79cd8955effb5e91a28536dbe9e503c6504a41ac983",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The binding art. 4 § 1 / art. 55 § 1 exclusivity restated here is the lead rule of active lk-9e83eb20 (with IV.b/IV.d, which already bars anyone but the GRD from moving the GRD-owned part); IV.f is a distinct clause addressed to the URD/owner and covers the meter, so this is overlap rather than a true duplicate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a relationship to lk-9e83eb20 (e.g. RELATED/REFINES) instead of restating art. 4 § 1 and art. 55 § 1 in the title.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37703ac9ca0e77655c627255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts >= 250 m3(n)/h (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ed8f1ef2258742506528a79cd8955effb5e91a28536dbe9e503c6504a41ac983",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon gas connection rules (R.T. Gaz and the CWaPE-approved connection conditions) bind a construction company acting as network user, building owner or contractor working near a connection in Wallonia.",
+        "blind": true
+      },
+      "notes": "CWaPE-approved 2015 connection regulation read in the archived PDF; its own clause says the R.T. Gaz prevails in case of contradiction; R.T. Gaz checked in the archived Wallex text (in force from 21/08/2007, no end date shown); IV.f no-moving term and arts. 4 § 1 and 55 § 1 match."
+    },
+    {
+      "propositionId": "lk-2883e80f-a651-4320-a35c-2b90d047ab52",
+      "inputSha256": "7bc9112d58254d2d4a9967ecd18eea515d2dd6e4bd5d9353c2c0201204199a51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/authorityType",
+          "explanation": "authorityType LEGISLATION although the record also carries contract-term conditions from the CWaPE-approved regulation; sibling records use MIXED.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set authorityType to MIXED for consistency.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts >= 250 m3(n)/h (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7bc9112d58254d2d4a9967ecd18eea515d2dd6e4bd5d9353c2c0201204199a51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon gas connection rules (R.T. Gaz and the CWaPE-approved connection conditions) bind a construction company acting as network user, building owner or contractor working near a connection in Wallonia.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz checked in the archived Wallex text (in force from 21/08/2007, no end date shown); CWaPE-approved 2015 connection regulation read in the archived PDF; its own clause says the R.T. Gaz prevails in case of contradiction; Art. 57 § 2 and the IV.e/IV.f information terms match; the change-of-real-rights extension is correctly marked contract-only. Single active record for art. 57 § 2."
+    },
+    {
+      "propositionId": "lk-49b550b4-7673-45bd-8e8a-8514c5bdffe8",
+      "inputSha256": "5282f31334507fd63a5c75063da3cec3e5909b85d6efdb4fbfd539322db275fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/authorityType",
+          "explanation": "authorityType LEGISLATION although contract-term conditions from the CWaPE-approved regulation are included; sibling records use MIXED.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set authorityType to MIXED for consistency.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4862f4c9f106164e806e8253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts >= 250 m3(n)/h (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5282f31334507fd63a5c75063da3cec3e5909b85d6efdb4fbfd539322db275fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon gas connection rules (R.T. Gaz and the CWaPE-approved connection conditions) bind a construction company acting as network user, building owner or contractor working near a connection in Wallonia.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz checked in the archived Wallex text (in force from 21/08/2007, no end date shown); CWaPE-approved 2015 connection regulation read in the archived PDF; its own clause says the R.T. Gaz prevails in case of contradiction; Art. 57 § 1 and the IV.e/IV.f consultation terms match; the 'pour le compte de' extension is correctly attributed to IV.e. Single active record for art. 57 § 1; IV.k is separately lk-95bc492c."
+    },
+    {
+      "propositionId": "lk-9a2cbc40-1530-4e63-abb1-b09ad8061c34",
+      "inputSha256": "e1a1a01eefe7ebc304a1fd2fb5e0f63c1e45f9603219676ef2d829d1280ce48e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/authorityType",
+          "explanation": "authorityType TECHNICAL_SPEC while the record also cites binding R.T. Gaz arts. 17, 87 and 90; sibling records with the same structure use MIXED.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use MIXED (or align the convention across the package).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6ac840b312bb23950c12b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts >= 250 m3(n)/h (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e1a1a01eefe7ebc304a1fd2fb5e0f63c1e45f9603219676ef2d829d1280ce48e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon gas connection rules (R.T. Gaz and the CWaPE-approved connection conditions) bind a construction company acting as network user, building owner or contractor working near a connection in Wallonia.",
+        "blind": true
+      },
+      "notes": "CWaPE-approved 2015 connection regulation read in the archived PDF; its own clause says the R.T. Gaz prevails in case of contradiction; R.T. Gaz checked in the archived Wallex text (in force from 21/08/2007, no end date shown); IV.e safety-rules term and art. 17 § 3 parallel match; IV.j test consent kept in lk-6126d818."
+    },
+    {
+      "propositionId": "lk-b8011bb2-8a74-4e5f-95c0-d359161a6057",
+      "inputSha256": "b4898d227d25ecdc4943e3f27c445d82f6949857dc56d423a74df3d5d3e6c042",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a0b2a266237c875147a6bda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts >= 250 m3(n)/h (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b4898d227d25ecdc4943e3f27c445d82f6949857dc56d423a74df3d5d3e6c042",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon gas connection rules (R.T. Gaz and the CWaPE-approved connection conditions) bind a construction company acting as network user, building owner or contractor working near a connection in Wallonia.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz checked in the archived Wallex text (in force from 21/08/2007, no end date shown); CWaPE-approved 2015 connection regulation read in the archived PDF; its own clause says the R.T. Gaz prevails in case of contradiction; Art. 56 § 2 and IV.f damage-reporting and liability terms match. Single active record for art. 56 § 2."
+    },
+    {
+      "propositionId": "lk-95bc492c-7c08-4bd0-a504-81f623473f42",
+      "inputSha256": "24ac26e9574d19fae14c5cb8a40f4c9e1407fb978732450419bfb702e313e77f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f0b2de0e91635f375c96de83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6d1711b3d1767d86db5648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4862f4c9f106164e806e8253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts >= 250 m3(n)/h (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "24ac26e9574d19fae14c5cb8a40f4c9e1407fb978732450419bfb702e313e77f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon gas connection rules (R.T. Gaz and the CWaPE-approved connection conditions) bind a construction company acting as network user, building owner or contractor working near a connection in Wallonia.",
+        "blind": true
+      },
+      "notes": "CWaPE-approved 2015 connection regulation read in the archived PDF; its own clause says the R.T. Gaz prevails in case of contradiction; R.T. Gaz checked in the archived Wallex text (in force from 21/08/2007, no end date shown); IV.k third paragraph (consult and follow GRD advice; costs on URD) matches; art. 57 § 1 parallel correctly described as narrower. No duplicate of IV.k third paragraph found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

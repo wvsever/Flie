@@ -1,0 +1,1155 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b78f8a6ea5fc8268472ac4dd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-b78f-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "96255bc246421c99e810c6425fcb8932f67a227e",
+  "startedAt": "2026-12-16T23:22:17Z",
+  "completedAt": "2026-12-16T23:41:23Z",
+  "assigned": [
+    "lk-3710ff81-b1da-4390-bc61-df9ef3a6e737",
+    "lk-38fe9518-10ba-466c-872f-969110afb1d0",
+    "lk-605b91f8-18b3-4350-98fe-7df6d019207c",
+    "lk-9ad63b64-a1fb-40f3-8a6c-dc2016cdf78f",
+    "lk-ab57f615-aedb-4f8b-afa9-98d6818bce4d",
+    "lk-b26b467b-f51a-4e0f-978f-f44d2bac0208",
+    "lk-d61a6a00-e43f-49c9-b43c-213782f37536",
+    "lk-dcfb89e2-30aa-4d61-a2a7-b127e097286b",
+    "lk-f04effd2-f962-4e20-92ce-40e34e56aba0",
+    "lk-f7f01d06-573e-42e4-b404-89cbede97051"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3710ff81-b1da-4390-bc61-df9ef3a6e737",
+      "inputSha256": "c307dac021a37b222eb59eba63849c0ec3d7a5ce8313488456fbfc86649554e7",
+      "outputSha256": "b5b21f12b41c314c95f52fcd60cf3d4f37e41801ab57465ca19edcb79ed7fb77",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines two independently amendable rules with different actors and triggers: art. 33 (a discretionary power of the permitting authority to grant deviations on a reasoned request, optionally after advice) and art. 34 (a duty of the permit applicant to obtain the advice of a recognised body for government-use constructions that deviate, and for buildings of 7,500 m2 or more publicly accessible area). Actor, modality (may vs must) and trigger differ.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e7"],
+          "proposedCorrection": "Split into (a) art. 33 deviation power of the permitting authority (permission/authority record) and (b) art. 34 advice duty of the applicant, with §1 and §2 as alternative triggers; link (b) to the art. 36 / current permit-dossier requirement.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-2c74577e (art. 33, kind exception: the permitting authority's discretionary deviation power on a reasoned request, its own 30-day advice term, scope arts. 2 and 3 and the art. 38 exemption) and lk-11ca0087 (art. 34, obligation of the applicant with § 1 and § 2 as alternative triggers, art. 39 start UNKNOWN, art. 36 as history and addendum B31 as the current dossier requirement). Original marked SPLIT, review set to null.",
+          "resolutionEvidence": [
+            "p-528942333adef8319336b019",
+            "p-7cb7e8c9eab399dd57420a35",
+            "p-0710a801f817f40afb2fe2b2",
+            "p-0fc6417a6a48e46e38f8adc6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] Art. 39 makes art. 34 enter into force only on the first day of the third month after the bodies are recognised; the title's 'versions from 31 March 2011' reads as an in-force date for art. 34, but whether and when recognition occurred is unknown. The current permit-dossier rules (archived flemish-permit-government-decree-2015, Addendum B31) still ask for the art. 34 advice, which suggests but does not prove that art. 34 is operative.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "State art. 34 legal force as UNKNOWN unless the recognition decision is archived; do not present 31 March 2011 as its start date.",
+          "resolutionNote": "lk-11ca0087 states in its title and timing that art. 34 enters into force three months after recognition of the bodies (art. 39) and that, no recognition decision being archived, its start date is UNKNOWN; 31 March 2011 is presented only as the Codex version date.",
+          "resolutionEvidence": ["p-431c2981957dfc02b77c7e86"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Art. 36 amends the 2004 dossier decree for the former urban-planning permit; the current dossier requirement is in the environmental-permit dossier rules (Addendum B31 'Advies toegankelijkheid'). Cite the current requirement rather than the 2004 amendment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Replace e8 as operative support by the current environmental-permit dossier provision, keeping art. 36 as history.",
+          "resolutionNote": "lk-11ca0087 cites addendum B31 'Advies toegankelijkheid' of the environmental-permit implementing decree (archived, quoted) as the current dossier requirement and keeps art. 36 only as history.",
+          "resolutionEvidence": ["p-0fc6417a6a48e46e38f8adc6", "p-3481d8d55ae036164322163a"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins two independently amendable rules with different actors and modalities: art. 33 (a power of the permitting authority to grant deviations on a reasoned request, with optional advice of a recognised body) and art. 34 (an obligation of the permit applicant to obtain the advice of a recognised body for government constructions that deviate from the regulation and for buildings of at least 7,500 m2 publicly accessible area). Kind 'obligation' does not fit the art. 33 permission.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e7"],
+          "proposedCorrection": "Split into (a) art. 33 deviation power of the permitting authority (permission, 30-day advice period when advice is sought) and (b) art. 34 advice obligation of the applicant, whose entry into force depends on art. 39 (first day of the third month after recognition of the bodies; recognition not verified, keep UNKNOWN), with art. 36 dossier consequence as context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-2c74577e (art. 33, kind exception: the permitting authority's discretionary deviation power on a reasoned request, its own 30-day advice term, scope arts. 2 and 3 and the art. 38 exemption) and lk-11ca0087 (art. 34, obligation of the applicant with § 1 and § 2 as alternative triggers, art. 39 start UNKNOWN, art. 36 as history and addendum B31 as the current dossier requirement). Original marked SPLIT, review set to null.",
+          "resolutionEvidence": [
+            "p-528942333adef8319336b019",
+            "p-7cb7e8c9eab399dd57420a35",
+            "p-0710a801f817f40afb2fe2b2"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f2] Art. 39 makes arts. 34 and 36 enter into force only after recognition of the bodies; whether that happened is unknown here, so the art. 34 duty must not be presented as currently in force without that caveat in the title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State in the art. 34 successor title that its force depends on the art. 39 recognition, status UNKNOWN.",
+          "resolutionNote": "The art. 34 successor lk-11ca0087 says in its title that its force depends on the art. 39 recognition, status UNKNOWN.",
+          "resolutionEvidence": ["p-431c2981957dfc02b77c7e86"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-528942333adef8319336b019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6a97c320549ac3bd86f9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cb7e8c9eab399dd57420a35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0710a801f817f40afb2fe2b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3481d8d55ae036164322163a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fc6417a6a48e46e38f8adc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e925e26cbae8c02190640037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb69e360f1cb58c8f68f65ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial recognition decisions under art. 39 of the Flemish accessibility regulation (not archived)"
+      ],
+      "notes": "Arts. 33, 34, 36, 38, 39, art. 3 and addendum B31 re-read; split into two successors; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-2c74577e-8554-41ef-8ab8-23a873f0923b",
+        "lk-11ca0087-a329-4c09-9d65-7aa9e8897b21"
+      ]
+    },
+    {
+      "propositionId": "lk-38fe9518-10ba-466c-872f-969110afb1d0",
+      "inputSha256": "af29d7bddc21a5b00f323e048c61d07ff6fd7222a515a23b4b513168577a7b78",
+      "outputSha256": "34af4bb5efd561443f63246fe2e307b8e7ab80ba68fc75c7209f23b7baebf205",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Four independently triggered contractual rules are combined: payment of the full offer before connection works (unless the offer says otherwise), no commissioning or continued service before full payment of connection invoices, a 15-day payment term for other GRD invoices, and cancellation costs of at least 5% of the offer. They have different triggers and consequences and are separately amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into: (a) prepayment of the offer before works; (b) commissioning only after full payment (with the 'payment equals order' exception); (c) 15-day term for other invoices; (d) cancellation cost minimum 5%.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four contract-term successors: lk-62283e95 (prepayment before works, offer terms as exception), lk-6c5d6878 (commissioning only after full payment, 'payment equals order' as exception), lk-cd685ab2 (15 days for other invoices, account credited within the period) and lk-24e1322d (cancellation costs of at least 5%, with the credit note). Original marked SPLIT.",
+          "resolutionEvidence": ["p-3b2d2205c4e52071a09cedae", "p-258e6d52c00040df850d076f"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] These are the operators' general connection conditions; under R.T. Gaz arts. 87-88 they bind the URD as contract terms once it orders, subject to particular terms in the offer or connection contract (ORES 2025 and RESA 2021 contracts not read). The record says 'not law' correctly; the binding effect should be expressed as contractual, and the statutory approval power under the Walloon gas decree is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Keep the 'contract terms, not law' qualification in each successor and note that an ORES or RESA connection contract may set other terms.",
+          "resolutionNote": "Each successor states that the terms bind as general connection conditions under R.T. Gaz art. 87 (unless the connection contract provides otherwise) and art. 90, § 1, not as law, and that the unarchived ORES and RESA contracts may set other terms.",
+          "resolutionEvidence": ["p-ab2d32e84f6bf84734e08278", "p-9b68db606f337ddac5db0f80"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title combines four independently amendable rules of IX.a-IX.c with different triggers: prepayment of the full offer before connection works (unless the offer says otherwise), commissioning or keeping in service only after full payment of the connection invoices (except where payment equals the order), payment of other GRD invoices within 15 days of receipt, and cancellation costs of at least 5% of the offer. The structured action covers only the prepayment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into separate records for prepayment, commissioning after payment, 15-day payment of other invoices, and cancellation costs (minimum 5%, with the credit note mentioned in IX.a for any excess paid).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four contract-term successors: lk-62283e95 (prepayment before works, offer terms as exception), lk-6c5d6878 (commissioning only after full payment, 'payment equals order' as exception), lk-cd685ab2 (15 days for other invoices, account credited within the period) and lk-24e1322d (cancellation costs of at least 5%, with the credit note). Original marked SPLIT.",
+          "resolutionEvidence": ["p-3b2d2205c4e52071a09cedae", "p-258e6d52c00040df850d076f"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The exception 'except where payment of the connection is equivalent to ordering it' is put in conditions; and IX.a says a credit note is then issued to the URD on cancellation, which is not reflected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Move the exceptions to /exceptions and mention the credit note.",
+          "resolutionNote": "The offer's particular terms and the 'payment equals order' case are now exceptions in lk-62283e95 and lk-6c5d6878; the credit note of IX.a is stated in lk-24e1322d, without guessing what it covers.",
+          "resolutionEvidence": ["p-3b2d2205c4e52071a09cedae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-258e6d52c00040df850d076f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b2d2205c4e52071a09cedae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-876aba7778cabfbcd833b43f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES gas connection contract >=250 m3(n)/h approved 4 September 2025 (not archived)",
+        "RESA gas connection contract >=250 m3(n)/h approved 25 November 2021 (not archived)"
+      ],
+      "notes": "IX.a-IX.e and R.T. Gaz arts. 87-92 re-read; split into four contract-term successors; original SPLIT, review null.",
+      "successorIds": [
+        "lk-62283e95-be03-49f7-b3ee-94c5f68bdb3f",
+        "lk-6c5d6878-ccfb-492c-b1ad-5eeece511daf",
+        "lk-cd685ab2-5f42-4fa2-998b-8e717b402d80",
+        "lk-24e1322d-8e75-4189-b583-bf4c920bd634"
+      ]
+    },
+    {
+      "propositionId": "lk-605b91f8-18b3-4350-98fe-7df6d019207c",
+      "inputSha256": "5a76d12212a5d0509bcd5c63bd350c0189e9fb8acef024f03f74340a5954c4ee",
+      "outputSha256": "0a08c561808a06760bc821ac8d2d047b993674173cd0064cc6831908125ca3eb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The normative claims (RfG/DCC connection rules apply only to new installations; 1 November 2019 decides new vs existing) are led solely by a CWaPE web page. The binding texts, Regulations (EU) 2016/631 and 2016/1388 (arts. 4) and the CWaPE decision on installations to be considered existing, are not archived and were not read; the brief and policy say agency web pages never lead a normative record. How the reference date applies (contract, main plant order, commissioning) is defined in those texts and is unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Archive and cite the RfG and DCC regulations (version in force, including any revision) and the CWaPE decision; until then restate the record as a reference to what the CWaPE page announces, with the legal rule and reference-date test as UNKNOWN.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: RfG, DCC and the CWaPE decision on existing installations are not in legal-sources. The record is recast from threshold to reference: the title and action report what the CWaPE page announces (guidance), and the legal rule, the reference-date test and the cases where existing units become subject are stated as UNKNOWN.",
+          "resolutionEvidence": ["p-98873a664f1596ef0e6edf01", "p-7723278d35030fc05b569cb1"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor ('owners of generating units and consumption installations') is broad; for a construction company the relevance is limited to electricians commissioning generating units, and the operative technical requirement (C10/11) is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Narrow the actor and relevance statement.",
+          "resolutionNote": "Actor narrowed: the CWaPE as author; relevance for a construction company limited to installers commissioning generating units; the page gives no technical requirement itself (C10/11 not archived).",
+          "resolutionEvidence": ["p-2033f55e569b55c3366fed3b"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The normative claim (RfG and DCC connection requirements apply only to new installations; 1 November 2019 decides new versus existing) is led solely by the CWaPE web page, which is guidance. The binding texts (Regulation (EU) 2016/631 art. 4, Regulation (EU) 2016/1388 art. 4, and the CWaPE decision on installations to be considered existing) are not archived; the page itself says how the reference date applies is set in that decision. Guidance must not lead a normative threshold record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Archive and cite RfG/DCC art. 4 and the CWaPE decision on existing installations and restate the rule from them (including the substantial-modification and other cases where existing units become subject to requirements); otherwise recast the record as a register-page reference with the rule and the reference date marked UNKNOWN/guidance only.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: RfG, DCC and the CWaPE decision on existing installations are not in legal-sources. The record is recast from threshold to reference: the title and action report what the CWaPE page announces (guidance), and the legal rule, the reference-date test and the cases where existing units become subject are stated as UNKNOWN.",
+          "resolutionEvidence": ["p-98873a664f1596ef0e6edf01", "p-7723278d35030fc05b569cb1"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The page mentions derogations that the regulator may grant under uniform criteria and the art. 4.2 widening of existing installations; the binding exceptions (e.g. modernisation or substantial modification) are not covered.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add once the binding texts are read.",
+          "resolutionNote": "The binding derogations and substantial-modification cases cannot be added without the unarchived texts; the limitations now state them as UNKNOWN.",
+          "resolutionEvidence": ["p-98873a664f1596ef0e6edf01"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2033f55e569b55c3366fed3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98873a664f1596ef0e6edf01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7723278d35030fc05b569cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8660a757b3009347f9d1bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2016/631 (RfG), version in force (not archived)",
+        "Regulation (EU) 2016/1388 (DCC), version in force (not archived)",
+        "CWaPE decision on installations to be considered existing under the European network codes (not archived)",
+        "Synergrid C10/11 (not archived)"
+      ],
+      "notes": "Register page re-read; recast as a guidance reference with the binding rule UNKNOWN; review set to null."
+    },
+    {
+      "propositionId": "lk-9ad63b64-a1fb-40f3-8a6c-dc2016cdf78f",
+      "inputSha256": "ae60d5caeeb38f5ff599f8a36e7bbc26dac72af5019d08a4fa44e1deaff76d43",
+      "outputSha256": "f4abb32b5b7af553c69123b1a4e577317a086cec80598452437d1dffc212af75",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The title and exceptions present art. 2 § 2 as the complete list of exclusions, but art. 3 (version from 21 September 2011) further limits scope: the regulation does not apply to works on buildings with a total publicly accessible area below 150 m2 (except listed access provisions, and with a proportionality exception for renovations), and for 400 m2 or less only ground-floor parts (and non-ground-floor parts unless an equivalent room exists) are covered; arts. 4 and 5 set separate rules for listed building types. A negative scenario (renovating a 120 m2 shop) would be wrongly shown as in scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add art. 3 thresholds (150 m2 and 400 m2) and the arts. 4-5 carve-outs as scope conditions/exceptions, or state explicitly in the title that the record covers only art. 2 and that arts. 3 to 5 further limit scope (with a dependency to the art. 3 record).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 3 (version from 21 September 2011): the title now says art. 2 is not the whole scope; the 150 m² exclusion with the access provisions that still apply and the proportionality limit is an exception, the 400 m² rule on covered parts is a condition (full rule cross-referenced to lk-8a8d40fb), arts. 4 and 5 are named, and art. 38 is in timing.",
+          "resolutionEvidence": ["p-3a3f6534a82398851bd1e4ce", "p-80f9a4d1c9a860251b31466c"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] The second condition relies on the 2009 explanatory report ('Verslag aan de Vlaamse Regering'); it is labelled as such, but the interpretive statement should sit in limitations rather than among conditions so that commentary is not read as a scope condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move the explanatory-report statements to limitations.",
+          "resolutionNote": "The explanatory-report statement is no longer a stand-alone condition: the condition is now led by the binding art. 3 text (only new, rebuilt, renovated or extended parts), with the report cited after it as interpretation only. The quotation was kept rather than deleted to preserve the evidence history.",
+          "resolutionEvidence": ["p-3a3f6534a82398851bd1e4ce", "p-ff68d69b0d4402effab9eab1"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] 'Stedenbouwkundige vergunning' and 'meldingsplicht' must be read under the current environmental-permit framework; the record says this was not read. The 23 May 2003 architect-exemption decree is archived (flemish-architect-exemption-decree-2003-05-23) and its art. 3 list could be cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Cite the archived 2003 decree art. 3 for the excepted technical works.",
+          "resolutionNote": "The archived 2003 architect-exemption decree, art. 3 (version from 1 September 2009), is now quoted and summarised for the excepted technical works (items 2° to 14°; 1° excluded); the current environmental-permit framework is still noted as not read for this scope record.",
+          "resolutionEvidence": ["p-8dde0d7dcf9d689ff15a5b86"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title lists only the art. 2, par. 2 exclusions; art. 3 (version from 21 September 2011) further excludes acts on buildings with a total publicly accessible area below 150 m2 (only the access-related provisions then apply) and arts. 3-8 narrow scope by building type. The limitation 'within the scope of arts. 2 to 10' flags this but the title reads as an exhaustive scope statement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the title or limitations that arts. 3-10 further delimit scope, including the 150 m2 exclusion of art. 3, and that art. 38 exempted applications filed before 1 March 2010.",
+          "resolutionNote": "Title and claims now state that arts. 3 to 10 further delimit scope, with the art. 3 150 m² exclusion and the art. 38 exemption of applications filed before 1 March 2010.",
+          "resolutionEvidence": ["p-3a3f6534a82398851bd1e4ce", "p-80f9a4d1c9a860251b31466c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb69e360f1cb58c8f68f65ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dc293202e1f5e21f8f553d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82fa4e06d601d5d004ae96de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dde0d7dcf9d689ff15a5b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff68d69b0d4402effab9eab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbd373351fd8d13f27949709",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Flemish environmental-permit rules on permit and notification duties, as they replace the urban-planning permit (not read for this scope record)"
+      ],
+      "notes": "Arts. 2, 3, 11, 38 and the 2003 decree's art. 3 re-read; scope limits added from the binding text; review set to null."
+    },
+    {
+      "propositionId": "lk-ab57f615-aedb-4f8b-afa9-98d6818bce4d",
+      "inputSha256": "35b23c7b934de6584a01f3c739eed6cf1a044d77d721e44bfccbf42fe9624d2a",
+      "outputSha256": "2fdb03447bb9d16799d54c803267868029203cab3574c0a8357346600211de42",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The rule that any change in or to the room housing the connection that affects its accessibility or visibility may only be done in consultation with the GRD, and that surveillance must always remain possible, is binding text in R.T. Gaz art. 105 (passage p-aef29745394a5365abdde89c, Section 3.2), which applies to every connection, not only to 250 m3(n)/h or more. The record leads with the contractual 2015 regulation, limits scope to large connections and wrongly states that the R.T. Gaz passages read say nothing about changes to the meter room.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "Lead the meter-room rule with R.T. Gaz art. 105 (all Walloon gas connections), cite IV.k only as the parallel contract term, and remove the incorrect limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: R.T. Gaz art. 105 (passage p-aef29745…) states the meter-room rule for every connection (Title III scope, art. 48). Successor lk-1e2de4d7 is led by art. 105 with IV.k as the parallel contract term; the original's incorrect limitation is corrected by a dated note in the SPLIT original.",
+          "resolutionEvidence": ["p-aef29745394a5365abdde89c", "p-c87019ae447ae4f487385c6a"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Two independently amendable duties are combined: the URD's duty to give the GRD permanent access (R.T. Gaz art. 17 § 2; IV.k first paragraph) and the consultation duty for changes to the connection room (R.T. Gaz art. 105). They have different triggers and appear in different binding articles; cost and interruption consequences are also mixed in.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Split into an access duty record (art. 17 § 2) and a meter-room modification record (art. 105), each with its contractual consequences.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-745c08a6 (access duty led by R.T. Gaz art. 17, § 2, IV.k as contractual extension, cost recovery and interruption as contractual consequences) and lk-1e2de4d7 (meter-room changes, R.T. Gaz art. 105). Reviewer b called the meter-room rule contract-only; the archived R.T. Gaz art. 105 shows it is binding law, so reviewer a's reading is followed.",
+          "resolutionEvidence": ["p-becc2f06f23ac5612d6ba6b3", "p-aef29745394a5365abdde89c"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f3] The 'quantities' hold a cost-recovery right and an interruption right after formal notice, which are consequences, not quantities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Move them to consequences/limitations.",
+          "resolutionNote": "The cost recovery and interruption are now conditions marked 'contractual consequence, not a quantity' in lk-745c08a6.",
+          "resolutionEvidence": ["p-f0b2de0e91635f375c96de83", "p-3e6d1711b3d1767d86db5648"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record combines distinct duties and consequences of IV.k: the URD's duty to ensure easy access at all times; the separate duty to carry out changes to the room housing the connection only in consultation with the GRD and keep surveillance possible; GRD cost recovery when access fails (also against the owner); and interruption after formal notice. Different triggers and actors (URD vs owner).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into (a) access duty, led by the binding R.T. Gaz art. 17, par. 2 (permanent access to GRD-owned/used installations on the URD's site on simple oral request) with IV.k as contractual supplement extending it to the URD's installations and meter; (b) consultation before changes to the connection room affecting accessibility or visibility (contract only); consequences (cost invoicing, interruption after formal notice) as conditions/consequences, not quantities.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-745c08a6 (access duty led by R.T. Gaz art. 17, § 2, IV.k as contractual extension, cost recovery and interruption as contractual consequences) and lk-1e2de4d7 (meter-room changes, R.T. Gaz art. 105). Reviewer b called the meter-room rule contract-only; the archived R.T. Gaz art. 105 shows it is binding law, so reviewer a's reading is followed.",
+          "resolutionEvidence": ["p-becc2f06f23ac5612d6ba6b3", "p-aef29745394a5365abdde89c"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] The binding R.T. Gaz art. 17, par. 2 is placed as a condition under a contractual lead and its narrower scope (installations over which the GRD has ownership or use) is not distinguished from IV.k (URD installations and connection).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Let the binding text lead the access successor and state the difference in scope.",
+          "resolutionNote": "Art. 17, § 2 leads lk-745c08a6; its narrower scope (installations the GRD owns or uses on the URD's site) is distinguished from IV.k (the URD's own installations and the connection including the meter).",
+          "resolutionEvidence": ["p-becc2f06f23ac5612d6ba6b3", "p-f0b2de0e91635f375c96de83"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-becc2f06f23ac5612d6ba6b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef29745394a5365abdde89c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0b2de0e91635f375c96de83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0272cff2c6afc453f32f4a51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6d1711b3d1767d86db5648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6ac840b312bb23950c12b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ORES and RESA gas connection contracts >=250 m3(n)/h (not archived)"],
+      "notes": "IV.k and R.T. Gaz arts. 17, 48 and 105 re-read; split into access and meter-room successors; original SPLIT, review null.",
+      "successorIds": [
+        "lk-745c08a6-6658-4489-bc10-6a69d60a40ef",
+        "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0"
+      ]
+    },
+    {
+      "propositionId": "lk-b26b467b-f51a-4e0f-978f-f44d2bac0208",
+      "inputSha256": "033070ef0ba70c122fad0cfb6c7e3a5f4d7b2474fedafac69eb4fdd63122f413",
+      "outputSha256": "189a32bbd701ac277687eef1a56a815f1d4cc1743b8e68562584b11a13e70a67",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title states art. 25ter of the Walloon gas market decree, its periods and the amounts of EUR 25 and EUR 50 a day, as current law, but the only evidence is a 2015 reproduction in an operator's contractual regulation. The decree itself is not archived; its current wording was not verified, and § 1 amounts are indexed annually under art. 25quinquies (e8), so EUR 25/50 are base amounts and not the amounts payable today. What is not archived must stay unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e8"],
+          "proposedCorrection": "Archive the consolidated gas decree and cite art. 25ter in force; until then state the periods and amounts as the 2015 reproduced text with current wording and indexed amounts UNKNOWN, and drop them from the title as current figures.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: the Walloon gas decree of 19 December 2002 is not archived; the only text is the 2015 reproduction required by art. 25quinquies, § 3. Title and quantities now state the periods and EUR 25/50 as the 2015 reproduced text, current wording UNKNOWN, and EUR 25/50 as unindexed base amounts whose current values are UNKNOWN.",
+          "resolutionEvidence": ["p-2e944a9ed87b7f43c907e58d", "p-fa8d44db2dd992aacfaf85fb"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The record sits in the regulation for connections of 250 m3(n)/h or more, for which the only applicable period is the one in the connection contract (§ 1, 3°); the 30/60 working-day and six-month periods concern smaller connections. The title should make this clear.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that for connections of 250 m3(n)/h or more the period is the contract period.",
+          "resolutionNote": "The title now says that for non-simple connections of 250 m³ or more, the connections the regulation covers, the period is the one in the connection contract.",
+          "resolutionEvidence": ["p-2e944a9ed87b7f43c907e58d"]
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] The claimant is the final customer, not the contractor; relevance to a construction company is indirect (planning).",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "No correction proposed; the limitations already say the claimant is the final customer and the contractor's interest is planning only.",
+          "resolutionEvidence": ["p-2e944a9ed87b7f43c907e58d"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title states statutory rules of art. 25ter of the Walloon gas decree of 19 December 2002 (periods, EUR 25/50 a day, claim within 30 calendar days) as current law, but the only evidence is a 2015 reproduction in an operator connection regulation; the decree's consolidated text is not archived, so its current wording is unverified. The amounts are index-linked annually by the Government (art. 25quinquies, e8), so EUR 25/50 are base amounts, not current amounts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e8"],
+          "proposedCorrection": "Archive the consolidated gas decree and cite art. 25ter in the version in force; until then state the record as 'art. 25ter as reproduced in 2015, current wording UNKNOWN' and the amounts as unindexed base amounts.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: the Walloon gas decree of 19 December 2002 is not archived; the only text is the 2015 reproduction required by art. 25quinquies, § 3. Title and quantities now state the periods and EUR 25/50 as the 2015 reproduced text, current wording UNKNOWN, and EUR 25/50 as unindexed base amounts whose current values are UNKNOWN.",
+          "resolutionEvidence": ["p-2e944a9ed87b7f43c907e58d", "p-fa8d44db2dd992aacfaf85fb"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The entitlement, the claim procedure (registered mail within 30 days), the GRD payment period and the mediation complaint are separable procedural rules.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Consider separate records for the claim and mediation procedure.",
+          "resolutionNote": "Not split: the entitlement, the claim by registered mail, the operator's payment period and the mediation complaint form one statutory compensation scheme of art. 25ter with one actor pair (final customer and operator); separate records would not be independently usable. Reasoned in a dated limitation.",
+          "resolutionEvidence": ["p-2e944a9ed87b7f43c907e58d", "p-e0b58464363151a10b6a2203"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f3] Art. 25ter par. 4 (urgent injunction by the CWaPE) and art. 25quinquies par. 1 (cap at full compensation) are not mentioned; the R.T. Gaz derogations from the periods were not checked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add as context or exceptions.",
+          "resolutionNote": "Added from the archived texts: the urgent CWaPE injunction with administrative fine (§ 4), the full-reparation cap (art. 25quinquies, § 1) and R.T. Gaz art. 85 (six-month normal period for non-simple connections, GRD extension, agreed period from 250 m³(n)/h), stated without claiming it is the derogation art. 25ter refers to.",
+          "resolutionEvidence": [
+            "p-69b6c227825ae11a7c2d0481",
+            "p-fa8d44db2dd992aacfaf85fb",
+            "p-0f4535aed0dbe0fb866cf4f2",
+            "p-1c8ad5994146243fbbb569fa",
+            "p-3eebd709ed0a82757b54595b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e944a9ed87b7f43c907e58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b58464363151a10b6a2203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69b6c227825ae11a7c2d0481",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa8d44db2dd992aacfaf85fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f4535aed0dbe0fb866cf4f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eebd709ed0a82757b54595b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8ad5994146243fbbb569fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market, consolidated text (not archived)"
+      ],
+      "notes": "VII.a reproduction of arts. 25ter-25quinquies and R.T. Gaz art. 85 re-read; currency and indexation stated as UNKNOWN; review null."
+    },
+    {
+      "propositionId": "lk-d61a6a00-e43f-49c9-b43c-213782f37536",
+      "inputSha256": "96ee1da2fab32ff8503d0bdaceebb50936ea2c25fb14f5b4be41fae6c43f24eb",
+      "outputSha256": "8b2fb87518f54535eb2ff7a75dde3792c14e0eccc3825c21d6b96ea01c2846fe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The normative claim that every operator regulation and model contract must be approved by the CWaPE before it enters into force is led by the regulator's web page, which is guidance. The archived binding text (R.T. Gaz arts. 15 and 89) requires the GRD to establish and submit (soumettre) its general connection conditions and to communicate them 60 days before entry into force; it does not state an approval requirement, and the gas and electricity decrees that might confer one are not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Restate as a reference record: the CWaPE page lists the latest approved versions (gas: 2014 and 2015 Synergrid regulations; ORES 2025 and RESA 2021 contracts); state the binding R.T. Gaz submission/communication duty from arts. 15 and 89; mark any prior-approval requirement as UNKNOWN until the decrees are archived.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: R.T. Gaz arts. 15 and 89 say 'soumises' and set communication (60 days) and publication (15 days) periods, with no approval wording; the gas and electricity decrees are not archived. The title, actor and action now lead with the binding R.T. Gaz duties (art. 15, § 1 now quoted) and label the page's approval statement as guidance with its statutory basis UNKNOWN.",
+          "resolutionEvidence": [
+            "p-9e31c018fb14c88bfad39f71",
+            "p-43f5c8152c9a3b40d42d4ae0",
+            "p-538c3551f3a9da2210ac2db4",
+            "p-478fdb76cd27cb7f6e2d6733"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f2] 'The register shows only the latest approved versions' is not a quantity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move to limitations.",
+          "resolutionNote": "Moved out of quantities into a condition on the use of the register (the quotation must stay attached to a claim).",
+          "resolutionEvidence": ["p-478fdb76cd27cb7f6e2d6733"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The normative claim that all operator regulations and model contracts 'must be approved by the CWaPE before they enter into force' is taken from the CWaPE web page (guidance). The only binding text read, R.T. Gaz arts. 15 and 89, says the general connection conditions are 'soumises' (submitted) and communicated at least 60 days before entry into force, not approved; the gas and electricity decrees are not archived. The action states the guidance as an operator obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Recast the record as a register reference: the page states that approval precedes entry into force (guidance); the statutory approval basis is UNKNOWN; the binding R.T. Gaz requires submission/communication to the CWaPE (art. 15, par. 2, at the latest 60 days before entry into force; art. 89).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: R.T. Gaz arts. 15 and 89 say 'soumises' and set communication (60 days) and publication (15 days) periods, with no approval wording; the gas and electricity decrees are not archived. The title, actor and action now lead with the binding R.T. Gaz duties (art. 15, § 1 now quoted) and label the page's approval statement as guidance with its statutory basis UNKNOWN.",
+          "resolutionEvidence": [
+            "p-9e31c018fb14c88bfad39f71",
+            "p-43f5c8152c9a3b40d42d4ae0",
+            "p-538c3551f3a9da2210ac2db4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-478fdb76cd27cb7f6e2d6733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e31c018fb14c88bfad39f71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43f5c8152c9a3b40d42d4ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-538c3551f3a9da2210ac2db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (not archived)",
+        "Walloon decree of 12 April 2001 on the regional electricity market (not archived)"
+      ],
+      "notes": "Register page and R.T. Gaz arts. 15, 89, 90 re-read; binding submission duties lead, approval statement labelled guidance; review null."
+    },
+    {
+      "propositionId": "lk-dcfb89e2-30aa-4d61-a2a7-b127e097286b",
+      "inputSha256": "a0b95e61127b199383a6eb2132e9907231b633e0606be6fb5523c19f47fdd8e9",
+      "outputSha256": "16c51e955f3a94983188e84b9ed21b6328bcc83c8419d4eba2968e57a6bce961",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Two separate rules from different articles are combined: the prohibition on breaking the TSO's seals on metering equipment without prior written consent (art. 273 § 2, with the TSO's restoration/data-replacement consequence) and the confidentiality and no-disturbance responsibility of any person entering installations with metering equipment (art. 278). Different triggers, modalities (prohibition vs responsibility) and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e10", "e11", "e12"],
+          "proposedCorrection": "Split into an art. 273 § 2 seal prohibition record and an art. 278 access-conduct record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-a3bc7754 (art. 273, § 2 seal prohibition with the TSO's restoration and data-replacement consequence) and lk-46b66feb (art. 278 confidentiality and no-disturbance responsibility on access), each with the art. 265 definition, the art. 2, § 2 scope exclusions and the transmission-grid-user definition. Original marked SPLIT.",
+          "resolutionEvidence": ["p-df48f5eb87da8e75fb82cfe9", "p-8c94112705bdc71aa4201e0b"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Only the 2019 Gazette text is archived; later amendments of the federal grid code were not checked (Justel not archived). The record discloses this, but the legal force on the review date stays unverified.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Keep CURRENCY marked unverified in each successor.",
+          "resolutionNote": "Each successor keeps the limitation that only the 2019 Gazette text is archived and later amendments were not verified; legal force on the review date stays UNKNOWN.",
+          "resolutionEvidence": ["p-6e58f63df91c0c84d6d34c3d"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Two separate articles with different actors and triggers are combined: art. 273, par. 2 (no breaking of TSO seals on metering equipment without prior written consent; TSO may restore at the grid user's cost and replace suspect data under art. 306) and art. 278 (any person entering installations with metering equipment respects confidentiality of metering data and must not disturb grid security or cause damage).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e10"],
+          "proposedCorrection": "Split into an art. 273, par. 2 seal prohibition and an art. 278 access-conduct record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-a3bc7754 (art. 273, § 2 seal prohibition with the TSO's restoration and data-replacement consequence) and lk-46b66feb (art. 278 confidentiality and no-disturbance responsibility on access), each with the art. 265 definition, the art. 2, § 2 scope exclusions and the transmission-grid-user definition. Original marked SPLIT.",
+          "resolutionEvidence": ["p-df48f5eb87da8e75fb82cfe9", "p-8c94112705bdc71aa4201e0b"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] Only the 2019 Gazette text was read; later amendments of the federal grid code are not verified (correctly disclosed).",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Keep the UNKNOWN currency caveat in each successor.",
+          "resolutionNote": "Currency caveat kept in both successors.",
+          "resolutionEvidence": ["p-6e58f63df91c0c84d6d34c3d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7bd68ab7714d7b3a915f15d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df48f5eb87da8e75fb82cfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c94112705bdc71aa4201e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0204be89548fac6c0a9527d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b16480c7028b71a74a06a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2981992e5f4d5f0933377fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e58f63df91c0c84d6d34c3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0553a9462b1f203783b175aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated royal decree of 22 April 2019 (federal grid code) with later amendments, Justel (not archived)"
+      ],
+      "notes": "Arts. 2, 265, 267, 273, 278 and 380 re-read in the Gazette excerpt; split into two successors; original SPLIT.",
+      "successorIds": [
+        "lk-a3bc7754-f0c9-4b74-967b-60dcf1ee12ed",
+        "lk-46b66feb-d522-49a6-a769-318bda223943"
+      ]
+    },
+    {
+      "propositionId": "lk-f04effd2-f962-4e20-92ce-40e34e56aba0",
+      "inputSha256": "17513dc24ed28ca44c60383aff68a179ef0e5c00ff26d498c5e4dabc710c0c93",
+      "outputSha256": "346948d5dd13a3ad94295a0d4e8c37e3e16e846a4773dbb07d9ef622bdcd38de",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] At least five duties with different triggers are combined: prior consultation before works near the connection, informing third parties, a ban on moving GRD equipment, immediate damage reporting, communicating safety rules before works or tests, and requesting removal before demolition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into separate records, at least: consultation before nearby works; informing third parties; no moving of GRD equipment; reporting damage; removal request before demolition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into six successors: lk-49b550b4 (prior consultation, R.T. Gaz art. 57, § 1) and lk-2883e80f (informing third parties, art. 57, § 2), both shared with lk-f7f01d06; lk-0d80b8b8 (no moving of GRD equipment, IV.f, with R.T. Gaz arts. 4, § 1 and 55, § 1); lk-b8011bb2 (damage reporting, R.T. Gaz art. 56, § 2); lk-9a2cbc40 (safety rules before works or tests, IV.e, with art. 17, § 3 as parallel); lk-074fe988 (removal request before demolition, IV.f, with art. 106).",
+          "resolutionEvidence": [
+            "p-4862f4c9f106164e806e8253",
+            "p-c7b48c9b59ea4edd87bccd7a",
+            "p-a34c5f3865d81d3f9c5fc697",
+            "p-5acc87c3e9270ea1aad17669",
+            "p-8a0b2a266237c875147a6bda",
+            "p-aba027f90bf1fa4111eebc13"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The consultation duty and the duty to inform contractors are binding text in R.T. Gaz art. 57 §§ 1-2 (applying to every URD or building owner, whatever the capacity) and removal/cost is R.T. Gaz art. 106. The record leads with the contractual regulation for 250 m3(n)/h or more and frames the scope as large connections only; binding text must lead and the scope must follow the R.T. Gaz. The contract's broader terms (change of real rights, demolition request) should be marked as contract terms.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Lead the consultation and information duties with R.T. Gaz art. 57 for all Walloon gas connections; keep IV.e/IV.f only as parallel contract terms for 250 m3(n)/h or more.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: R.T. Gaz art. 57 (Title III, scope art. 48, no capacity limit) states the consultation and information duties and art. 106 the removal on the owner's request. lk-49b550b4 and lk-2883e80f are led by art. 57 for every Walloon gas connection, with IV.e/IV.f as contract terms; the change-of-real-rights and 'for their account' extensions and the demolition request are marked as contract terms.",
+          "resolutionEvidence": [
+            "p-4862f4c9f106164e806e8253",
+            "p-c7b48c9b59ea4edd87bccd7a",
+            "p-aba027f90bf1fa4111eebc13",
+            "p-c87019ae447ae4f487385c6a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] The consultation and third-party information duties duplicate lk-f7f01d06-573e-42e4-b404-89cbede97051; successor records should be deduplicated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "The duplicated duties now live once, in successors shared by lk-f04effd2 and lk-f7f01d06 (SPLIT_FROM both).",
+          "resolutionEvidence": ["p-5ccaeb58e358f3b9c5117f1c", "p-44045bdc49279b6316abd187"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record bundles at least five independently amendable duties: prior consultation before works near the connection (IV.e), informing third parties (on works or a change of real rights), prohibition on moving GRD equipment, immediate reporting of damage, communicating safety rules before works or tests, and requesting removal of the connection before demolition at the owner's cost (IV.f). Several overlap with lk-f7f01d06-573e-42e4-b404-89cbede97051.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split by duty; let the binding R.T. Gaz art. 57 lead the consultation and third-party information successors (with IV.e/IV.f as contractual supplement), and keep the demolition removal request as a separate contractual record with R.T. Gaz art. 106 as context. Coordinate with lk-f7f01d06 to avoid duplicates.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into six successors: lk-49b550b4 (prior consultation, R.T. Gaz art. 57, § 1) and lk-2883e80f (informing third parties, art. 57, § 2), both shared with lk-f7f01d06; lk-0d80b8b8 (no moving of GRD equipment, IV.f, with R.T. Gaz arts. 4, § 1 and 55, § 1); lk-b8011bb2 (damage reporting, R.T. Gaz art. 56, § 2); lk-9a2cbc40 (safety rules before works or tests, IV.e, with art. 17, § 3 as parallel); lk-074fe988 (removal request before demolition, IV.f, with art. 106).",
+          "resolutionEvidence": [
+            "p-4862f4c9f106164e806e8253",
+            "p-c7b48c9b59ea4edd87bccd7a",
+            "p-a34c5f3865d81d3f9c5fc697",
+            "p-5acc87c3e9270ea1aad17669",
+            "p-aba027f90bf1fa4111eebc13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4862f4c9f106164e806e8253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a0b2a266237c875147a6bda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37703ac9ca0e77655c627255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba027f90bf1fa4111eebc13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f097187cb8879c0e15ce814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6ac840b312bb23950c12b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a1d964c898aff9ed9a0a95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-263c0b51e916e4f7cb7fca87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES and RESA gas connection contracts >=250 m3(n)/h (not archived)",
+        "Walloon rules on underground pipe plans and excavation works (not read)"
+      ],
+      "notes": "IV.e, IV.f and R.T. Gaz arts. 4, 48, 55, 56, 57, 99, 101, 106 re-read; split into six successors, two shared with lk-f7f01d06; original SPLIT, review null.",
+      "successorIds": [
+        "lk-49b550b4-7673-45bd-8e8a-8514c5bdffe8",
+        "lk-2883e80f-a651-4320-a35c-2b90d047ab52",
+        "lk-0d80b8b8-f612-4be4-8ea0-418d8d6aa241",
+        "lk-b8011bb2-8a74-4e5f-95c0-d359161a6057",
+        "lk-9a2cbc40-1530-4e63-abb1-b09ad8061c34",
+        "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad"
+      ]
+    },
+    {
+      "propositionId": "lk-f7f01d06-573e-42e4-b404-89cbede97051",
+      "inputSha256": "327d7437ebec39c4908f79a316cef9eb8c4b285cee52c2ef03c71d823fb7089b",
+      "outputSha256": "e4d108604ca23fd950499b20abbb8b84bf8b398adcb66eb8a6ea59fded670a06",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The first two duties (consult the GRD before works near the connection that risk damaging the network; inform third parties on works or change of real rights) duplicate lk-f04effd2-f962-4e20-92ce-40e34e56aba0 (IV.e) from the same regulation and the same binding R.T. Gaz art. 57; two records state the same rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6", "e7"],
+          "proposedCorrection": "Merge the consultation and information duties into one successor led by R.T. Gaz art. 57 and keep only the distinct IV.k 'consult and follow GRD advice for works in the immediate vicinity of the pipes, at the URD's cost' as its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagree (a: MERGE, b: SPLIT). The record also holds the distinct IV.k consult-and-follow-advice duty, so it cannot simply be merged; it is SPLIT, and its duplicated IV.f consultation and information duties go to successors shared with lk-f04effd2 (lk-49b550b4, lk-2883e80f, each with SPLIT_FROM edges to both originals), which removes the duplicate without a separate merge record. The IV.k duty is lk-95bc492c.",
+          "resolutionEvidence": [
+            "p-4862f4c9f106164e806e8253",
+            "p-c7b48c9b59ea4edd87bccd7a",
+            "p-44045bdc49279b6316abd187",
+            "p-5ccaeb58e358f3b9c5117f1c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The consultation and information duties are binding in R.T. Gaz art. 57 for every URD or building owner, not only for connections of 250 m3(n)/h or more; the record leads with the contractual regulation and limits scope accordingly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Lead with R.T. Gaz art. 57 for all Walloon gas connections; mark the contract-only extensions (change of real rights; 'follow its advice'; costs) as contract terms.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-49b550b4 and lk-2883e80f are led by R.T. Gaz art. 57 for every Walloon gas connection; the change of real rights, 'follow its advice' and cost bearing are marked as contract terms (the last two in lk-95bc492c).",
+          "resolutionEvidence": [
+            "p-4862f4c9f106164e806e8253",
+            "p-c7b48c9b59ea4edd87bccd7a",
+            "p-f0b2de0e91635f375c96de83"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] Three duties with different triggers are combined (consultation before risky works, information of third parties, consult-and-follow-advice for works in the immediate vicinity of the pipes with cost bearing).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split as part of the merge/split restructuring above.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Three duties separated as above.",
+          "resolutionEvidence": [
+            "p-44045bdc49279b6316abd187",
+            "p-f0b2de0e91635f375c96de83",
+            "p-3e6d1711b3d1767d86db5648"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Three duties with different triggers are combined: consultation if planned works risk damaging the network (IV.f), information of third parties on works or a change of real rights, and the IV.k duty to consult the GRD and follow its advice on works in the immediate vicinity of the pipes with the cost of resulting connection changes. The first two duplicate lk-f04effd2-f962-4e20-92ce-40e34e56aba0.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into the IV.k 'consult and follow advice' duty (with cost of modifications) and merge the IV.f consultation and information duties with the corresponding successors of lk-f04effd2, led by R.T. Gaz art. 57.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: IV.k consult-and-follow-advice duty with its cost consequence is lk-95bc492c; the IV.f consultation and information duties are merged with the corresponding lk-f04effd2 successors lk-49b550b4 and lk-2883e80f, led by R.T. Gaz art. 57.",
+          "resolutionEvidence": [
+            "p-f0b2de0e91635f375c96de83",
+            "p-3e6d1711b3d1767d86db5648",
+            "p-4862f4c9f106164e806e8253",
+            "p-c7b48c9b59ea4edd87bccd7a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0b2de0e91635f375c96de83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6d1711b3d1767d86db5648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4862f4c9f106164e806e8253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ORES and RESA gas connection contracts >=250 m3(n)/h (not archived)"],
+      "notes": "IV.f, IV.k and R.T. Gaz art. 57 re-read; split into three successors, two shared with lk-f04effd2; original SPLIT, review null.",
+      "successorIds": [
+        "lk-49b550b4-7673-45bd-8e8a-8514c5bdffe8",
+        "lk-2883e80f-a651-4320-a35c-2b90d047ab52",
+        "lk-95bc492c-7c08-4bd0-a504-81f623473f42"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13,
+      "detail": "exit 0; no error, and no warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5,
+      "detail": "exit 0; 0 errors, no warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w22/stage-imp/run-lr5-opus-w22-b78f-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 72
+  }
+}

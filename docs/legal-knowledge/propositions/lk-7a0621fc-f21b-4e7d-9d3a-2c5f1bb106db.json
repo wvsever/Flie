@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db",
   "kind": "prohibition",
   "title": "DABM arts. 16.6.2-16.6.4 (versions from 2018 and 2012): whoever, in breach of environmental rules, introduces or spreads substances, micro-organisms, noise, vibrations or radiation into water, soil or air, or abandons, manages or transfers waste, is punishable by one month to five years' imprisonment and a fine of EUR 100 to 500,000 if intentional, or one month to three years and EUR 100 to 350,000 if through lack of foresight or care; a person who abandons waste is ordered by the criminal court to collect, transport and treat it and may have to repay public clean-up costs",
@@ -124,7 +124,8 @@
     "Construction-relevant examples (dust, noise and vibration from works, run-off or dewatering discharges, leaving or mixing construction waste, wrong transfer of excavated soil) are illustrations, not findings; whether a given act breaches a 'milieuvoorschrift' depends on the underlying rule.",
     "The fine of EUR 43.75 and the municipal-sanction route in art. 16.6.2 § 2 are quoted from the consolidated text; art. 16.6.3 § 2 allows municipal sanctions for small waste nuisance without restating the default fine.",
     "Under art. 16.6.6 an emission or waste offence can never be downgraded to an administrative infringement (see the general-offence proposition in this batch).",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-16: split into 3 atomic successors, each with a SPLIT_FROM edge and the original's regulatory link: lk-a05e51a6-92e9-4755-996f-e70f1d7249b0 (the emission offence with its § 2 municipal-sanction derogation and EUR 43.75 default fine (art. 16.6.2)); lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f (the waste offence with its § 2 municipal-sanction derogation, which states no default fine (art. 16.6.3)); lk-c42ad44b-2a2f-4723-92d6-476aaa66989a (the court-ordered collection, transport and treatment of abandoned waste and possible cost repayment (art. 16.6.4)). The penalty statement above is incomplete: since 1 April 2026 art. 16.6.5 (p-398a6f479c714e7d4c575513, Afdeling I 'Misdrijven') sanctions the offences of arts. 16.6.2 and 16.6.3, when prosecuted administratively, with an alternative administrative fine of EUR 50 to 2,000,000; the two offence successors state it. This record keeps its text, evidence and history unchanged otherwise; read the successors for the current rules."
   ],
   "secondOpinions": [
     {
@@ -134,14 +135,14 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "de53129ccdd88bab26dcf1d66b9742821b956796cb663c3613a2fb6ac4d32fc6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: DABM arts. 16.6.2 and 16.6.3 (from 12 July 2018) and 16.6.4 (from 1 June 2012), the only versions listed, were read; offences, penalty ranges, the municipal route and the court order on abandoned waste are quoted exactly. It bears on dust, noise, discharges and construction waste on Flemish sites."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the emission offence (DABM art. 16.6.2), the waste offence (art. 16.6.3) and the criminal court's clean-up order (art. 16.6.4) and omitting the art. 16.6.5 alternative administrative fine; LR5 reviews run-lr5-opus-w22-ecb0-a and -b (ATOMICITY and QUANTITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+      "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f",
+      "lk-c42ad44b-2a2f-4723-92d6-476aaa66989a"
+    ]
   }
 }

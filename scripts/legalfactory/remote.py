@@ -19,7 +19,7 @@ import sys
 import tempfile
 import time
 
-from . import claims, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
+from . import claims, contextview, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -78,6 +78,17 @@ def stamp(moment):
 
 def response_path(request_id):
     return f"responses/{request_id}.json"
+
+
+def stored_response_files(response):
+    """Canonical response plus optional bounded navigation sidecar, stored atomically."""
+    request_id = response["requestId"]
+    canonical = dumps(response)
+    files = {response_path(request_id): canonical}
+    summary = contextview.response_summary(response, canonical)
+    if summary is not None:
+        files[contextview.response_summary_path(request_id)] = summary
+    return files
 
 
 def response_file(request_id, name):
@@ -384,7 +395,7 @@ class Executor:
         if self.store.exists(response_path(request_id)):
             return None
         response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
-        files[response_path(request_id)] = dumps(response)
+        files.update(stored_response_files(response))
         try:
             if self.pending_publication and response["status"] == "OK":
                 branch, commit, base, expected_head = self.pending_publication
@@ -408,7 +419,7 @@ class Executor:
                                                                         "nothing was stored for this request"}]
             response["files"] = []
             try:
-                self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+                self.store.write(stored_response_files(response), f"respond {request_id} CONFLICT")
             except AlreadyExists:
                 self.store.refresh()
                 if self.store.exists(response_path(request_id)):

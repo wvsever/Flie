@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5d2344b110ce1418ba0ae9be",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-fin2-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4d795388e20117b06ffa16db3c106aaeda53d12",
+  "startedAt": "2026-12-17T00:11:37Z",
+  "completedAt": "2026-12-17T00:14:51Z",
+  "assigned": [
+    "lk-b7569466-97d7-4967-bd3e-31fdcd22b49d",
+    "lk-11f79795-1e62-4a6d-abf7-10dd1fcc5632",
+    "lk-b26b467b-f51a-4e0f-978f-f44d2bac0208",
+    "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad",
+    "lk-492b7768-e98f-4664-9e95-bc29906b500c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7569466-97d7-4967-bd3e-31fdcd22b49d",
+      "inputSha256": "7bd4ca95cafaa64c8f5d008d4fc524d498743ac48968aac79f077f0238eebe47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The title says the duty has no counterpart in the R.T. Gaz. That is true for informing third parties, but R.T. Gaz art. 108 (section 3.4, transfer of property or use) is the binding rule for the same trigger: the acquirer takes over the previous owner's rights and obligations and concludes a new connection contract where needed, and the existing contract stays in force until the transfer is notified to the GRD. It is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation pointing to R.T. Gaz art. 108 as related binding context on a transfer of the building (a different duty: notification to the GRD and takeover of rights and obligations, not information to third parties).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45a88d137e2c1dc772b70090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f88043a27e6f24f491be5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b2d990df6ba46d75e3c1880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c647fb3db9d639b3c1f4c075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15228d72628ce71ff7314bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb3426d5eeeea8bbf2ee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db84620b31737688725c1a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (consolidated, current wording) - not archived",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m3(n)/h or more - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7bd4ca95cafaa64c8f5d008d4fc524d498743ac48968aac79f077f0238eebe47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Wallonia can be the URD or owner of its own premises with a gas connection of 250 m3(n)/h or more and is otherwise only indirectly concerned, as the record states.",
+        "blind": true
+      },
+      "notes": "IV.e lines 24-26 and IV.f lines 1-3 verified; section II (R.T. Gaz prevails, only the URD bound) and R.T. Gaz arts. 87 and 90 § 1 verified in the archived Wallex text (in force from 21/08/2007, no end date). CWaPE register lists the 26 March 2015 regulation as the latest version. Split from lk-2883e80f is clean; no other ACTIVE record states the change-of-real-rights duty (lk-f7f01d06, lk-f04effd2, lk-2883e80f are SPLIT)."
+    },
+    {
+      "propositionId": "lk-11f79795-1e62-4a6d-abf7-10dd1fcc5632",
+      "inputSha256": "2404189e86b676da4462a5a4515d77c36be779e59995c00522a2332ed545d13d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4862f4c9f106164e806e8253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-897e1d06ef435e5357b60362",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8675a749c71f8da1f2f8ce08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3555d05cdc076a0138d4d26a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45a88d137e2c1dc772b70090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f88043a27e6f24f491be5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b2d990df6ba46d75e3c1880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c647fb3db9d639b3c1f4c075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15228d72628ce71ff7314bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb3426d5eeeea8bbf2ee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db84620b31737688725c1a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (consolidated, current wording) - not archived",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m3(n)/h or more - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2404189e86b676da4462a5a4515d77c36be779e59995c00522a2332ed545d13d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor working near a Walloon gas service line for the URD or owner is one of the third parties to be informed and to whom the URD's duties are passed on.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz art. 57 § 2 verified verbatim (Title III connection code, scope art. at line 833 of the Wallex text); works-related part of IV.e and IV.f stated as contract terms with the differences noted; MIXED authority appropriate. Transitional arts. 99 and 101 noted. No ACTIVE duplicate: lk-49b550b4 covers art. 57 § 1; predecessors lk-2883e80f, lk-f04effd2, lk-f7f01d06 are SPLIT."
+    },
+    {
+      "propositionId": "lk-b26b467b-f51a-4e0f-978f-f44d2bac0208",
+      "inputSha256": "b8295137c9ecea6f8197f6cbe79b5cfe1f4c182529503d435d1291443ad09df2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "Reproduced § 3 opens the mediation complaint only where the network operator has not answered within the required period or has refused compensation; the record states the three-month limit and the admissibility proof but not this trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e20"],
+          "proposedCorrection": "Add to the mediation condition: available where the operator does not answer within 30 calendar days or refuses the compensation (reproduced § 3, first sentence).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d0c93c76cf12b5fdc54bb8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e944a9ed87b7f43c907e58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b58464363151a10b6a2203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69b6c227825ae11a7c2d0481",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa8d44db2dd992aacfaf85fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-150b290f863cabd1f49917af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8c5b698bb584c596901b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f4535aed0dbe0fb866cf4f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eebd709ed0a82757b54595b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8ad5994146243fbbb569fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c647fb3db9d639b3c1f4c075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73aeecf3c0afe5cd8b40d680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-682bc5b0c9a804e7902e3e51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a74be6ea03450246a1f0068f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b610b178119fc59f4aa2722f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23b1180dbb9de96e702113aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f43d01376d94eb182f431c36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08355375c3f78cb4358ee995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-118219dd889278b4e269071c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (consolidated, current wording of arts. 25ter and 25quinquies and indexed amounts) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b8295137c9ecea6f8197f6cbe79b5cfe1f4c182529503d435d1291443ad09df2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the final customer of a gas connection for its own premises; for client sites the right belongs to the client, as stated.",
+        "blind": true
+      },
+      "notes": "All quotations verified against both reproductions (2015 regulation VII.a and ORES 2014); 1°-3° periods, EUR 25/50 base amounts, indexation, reproduction duty, full-reparation cap, § 4 injunction and R.T. Gaz art. 85 §§ 1-3 correct. Current decree wording and amounts correctly kept UNKNOWN. lk-d8fcccb5 is MERGED into this record; no other ACTIVE record states art. 25ter."
+    },
+    {
+      "propositionId": "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad",
+      "inputSha256": "32a31fe6ac2234c6a5ff03c36f9aacee0ac798cd93824190bd0618509dc173e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "IV.h says a connection 'peut être enlevé par le GRD' on the owner's registered-letter request; the title says the GRD 'removes' it, which reads as a duty. The conditions state it correctly as 'may remove'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "In the title, write 'the GRD may remove a connection on the owner's written request by registered letter'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f983fcf71024e6b5c5808a67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aba027f90bf1fa4111eebc13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f097187cb8879c0e15ce814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74f05af0f3e377ebee5f36d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8675a749c71f8da1f2f8ce08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3555d05cdc076a0138d4d26a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c647fb3db9d639b3c1f4c075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15228d72628ce71ff7314bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb3426d5eeeea8bbf2ee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db84620b31737688725c1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45a88d137e2c1dc772b70090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bbc93d5b17bab22f5288a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9da01f43f752454131a34bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f88043a27e6f24f491be5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b2d990df6ba46d75e3c1880",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002 (consolidated, current wording) - not archived",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m3(n)/h or more - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "32a31fe6ac2234c6a5ff03c36f9aacee0ac798cd93824190bd0618509dc173e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition contractors in Wallonia work on buildings whose gas connection must be removed first, and the record frames this as a client checklist item, not the contractor's own duty.",
+        "blind": true
+      },
+      "notes": "IV.f demolition clause, IV.h removal and cost clauses, R.T. Gaz art. 106 §§ 1-2 verified; the R.T. Gaz has no demolition-specific rule (searched). The possible IV.h/art. 106 § 2 cost contradiction is correctly left UNKNOWN with section II priority stated. Joining the removal request with its form and cost rules is one removal scheme; acceptable. No ACTIVE duplicate (lk-f04effd2 SPLIT)."
+    },
+    {
+      "propositionId": "lk-492b7768-e98f-4664-9e95-bc29906b500c",
+      "inputSha256": "cce976a17960f9afb7c6fe2b350928def593c2d9556869bb8ddeb1f0a1cfff93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9177b466a33dfa6340995d62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6cd7c0ea2d36f673e89d5a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08476a34aa176a35857a5ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bf33b0b25028b2d020d23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12aec8aba4894187a72b6cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca7961a155f2406f4391bbf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad17608588f98200dec12b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e771738d0b44dd7e21f5c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82fbaa70c051f493d2013bc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a608cd1935b58eeecdf85ab5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c337a17ec2744acc2a870ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9a46dacf78450af1bf749a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a724682977772969e0e18a10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cce976a17960f9afb7c6fe2b350928def593c2d9556869bb8ddeb1f0a1cfff93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors build new industrial buildings in Flanders whose installations must meet Annex XII when the building is climatised and the permit or notification dates from 1 March 2017.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.12/4 version 1508359 (from 2024-07-05, no end, no future version) first paragraph verified; art. 9.1.1 (single version from 2017-02-23) scope, climatisation presumption and modification/regularisation rules verified; arts. 9.1.20, 9.1.21, 9.1.22, 9.1.27, 9.1.28, 9.1.30 § 2 verified; decree of 29 May 2026 art. 68 limits arts. 36-37 to files from 1 January 2027, correctly stated; art. 41 (9.1.30 § 2 second paragraph) does not affect the quoted first paragraph. Energy Decree art. 11.1.9 § 1 verified. Dependency digest of lk-f4973d45 recomputed and matches. Annex XII content correctly left out as a pointer rule. lk-796c6e3b covers the second and third paragraphs, not a duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

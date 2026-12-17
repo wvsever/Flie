@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d51c468f27996c4bd92aa56e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-d51c-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:19:20Z",
+  "completedAt": "2026-12-16T19:21:51Z",
+  "assigned": [
+    "lk-023ac60b-e625-4a63-b283-42f4746ff94f",
+    "lk-0a19d790-0cf4-4641-8dd5-0b27404585cd",
+    "lk-0ab0bfaa-9cee-40e7-86a7-0d0755f808f0",
+    "lk-0b356b5a-f289-45c1-b3f6-4d3992e2fcf1",
+    "lk-12d6d195-b602-4d5e-a6df-fd68db546352",
+    "lk-1846c63d-bf60-4aad-995c-900348398241",
+    "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+    "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+    "lk-2ad7c532-8559-4778-bba3-cda998627889",
+    "lk-3a827f1b-c250-46e2-9585-f75981ce9848"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-023ac60b-e625-4a63-b283-42f4746ff94f",
+      "inputSha256": "e5135b19b6906f296c3f70bd9600dca66fe5efe00cbc8059375e4c62be26e8a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 98 § 1, 7° (deforestation), 8°/1 (silhouette of a listed tree), 9° (protected vegetation) and 10° b-c (habitual parking of vehicles, placing movable dwellings, with the campsite carve-out) are only mentioned in the limitations; § 2 last sentence (minor-works exemption list never applies to protected or listed property) and § 3 (municipal regulations may add permit duties) are not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the omitted degrees (at least 10° b, habitual vehicle parking, which is relevant to contractor yards) to conditions and add a limitation that the § 2 exemption list does not apply to protected or listed property and that § 3 regulations can require a permit for other works.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d613a8144f870ba8e19b0de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e5135b19b6906f296c3f70bd9600dca66fe5efe00cbc8059375e4c62be26e8a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 98 § 1 read in full in the archived Justel HTML (notes up to ORD 2017-11-30/19, in force 1 September 2019); the ordinance of 22 October 2026 and the decree of 9 July 2026 do not amend art. 98. One list-based rule; atomic. Exemption decree is a separate record and correctly left as a limitation."
+    },
+    {
+      "propositionId": "lk-0a19d790-0cf4-4641-8dd5-0b27404585cd",
+      "inputSha256": "e3628c73b9c635f1a2c019a42a2a8b8e67678405d9b3ce684adb4e25b7a2a891",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record combines the delegated official's 30/90-day decision deadline (art. 197/21 first and second paragraphs) with a distinct, independently amendable legal consequence in a separate article: the deemed grant of a solar-only permit on silence, subject to the grid-connection-capacity condition, derogating from the art. 178/1 deemed refusal (art. 197/22). It also bundles the no-consultation/no-publicity rule (art. 197/21 fourth paragraph), which applies only to 1°-3°. A deemed permit changes legal status (works may start) and needs its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 197/21 decision deadlines with the inapplicability of arts. 177/1, 178 § 2 second paragraph and 191 as conditions, and (b) art. 197/22 deemed grant for 197/19 § 1, 1° applications within existing connection capacity, otherwise art. 178/1 deemed refusal; optionally (c) the no-consultation rule for 1°-3°. Link (b) DEPENDS_ON (a).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 197/19 § 1 last paragraph (for property under art. 123/2 § 1, 3°, only solar applications under 1° follow chapter IIIter) is a scope condition but is only in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the heritage restriction into conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e3628c73b9c635f1a2c019a42a2a8b8e67678405d9b3ce684adb4e25b7a2a891",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 197/19-197/22 (inserted by BESL 2026-07-09/28, in force 20 August 2026); art. 176 third paragraph confirmed as the 45-day acknowledgement of a complete file."
+    },
+    {
+      "propositionId": "lk-0ab0bfaa-9cee-40e7-86a7-0d0755f808f0",
+      "inputSha256": "4a93270d745d2f1b8a584aaf6cf2cd4c3fc2814c7cc53efdbc4d1508d21c1ad9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 100 § 1 second paragraph (authorities may require a declaration committing the applicant to transfer public roads, spaces, buildings and land to the municipality free of charge once works start) and § 3 (Government sets compulsory charges and values; within perimeters set by the municipal council the authorities may not impose charges of a different extent) are omitted; the § 4 register is included though the title says §§ 1-2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the ownership-transfer declaration and the § 3 limits as conditions or limitations and align the title with §§ 1-4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-807e344ad02216a8642008e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4a93270d745d2f1b8a584aaf6cf2cd4c3fc2814c7cc53efdbc4d1508d21c1ad9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 100 read in full; last amended by ORD 2017-11-30/19 (in force 1 September 2019), no 2026 amendment. Authority power correctly stated as 'may'; the implementing decree on charges is not in the passages and is correctly left unknown."
+    },
+    {
+      "propositionId": "lk-0b356b5a-f289-45c1-b3f6-4d3992e2fcf1",
+      "inputSha256": "a29c90e18df93b74cd79315da97ad4e6c8e7f49eac888ec0206441259ffa6201",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record is typed as a definition but states an administrative duty of the contact point (guide, assist, ensure time limits, publish a guide); it creates no duty for the applicant.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Change kind to an authority obligation/procedure type, or note that it is an authority duty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-391cf8f2881063a500fe91ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e48134b79cd93fc236b08a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d551b5b76342cd2ffe88ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a29c90e18df93b74cd79315da97ad4e6c8e7f49eac888ec0206441259ffa6201",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 188/13 (inserted by BESL 2026-07-09/28, in force 20 August 2026) read in full; quotes match. Single actor and rule."
+    },
+    {
+      "propositionId": "lk-12d6d195-b602-4d5e-a6df-fd68db546352",
+      "inputSha256": "c044093d2e497f873847574578a3697a46fc60a4d41b8a9e71f232ec55eeaa2b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two distinct rules with different actors, articles and consequences are combined: art. 156 § 2 (college of mayor and aldermen: 75/90/160 days, counted from the art. 125 acknowledgement; on silence the file passes automatically to the delegated official under art. 156/1) and art. 178 § 2 (delegated official: 75/160/450 days counted from the art. 176 acknowledgement, with the public-procurement and study-duration adjustments, the 60-day extension for an additional study, and on silence deemed refusal under art. 178/1). Each is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Split into one record for art. 156 § 2 (college) and one for art. 178 § 2 (delegated official), each with its own summer extension, and link the missed-deadline consequences (arts. 156/1 and 178/1).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e500eb781bcbfc6bcb6d858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631deef28d2a6a11b6eff2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f056e690b5dcfbff3294f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1803b404342554f5dca1dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c044093d2e497f873847574578a3697a46fc60a4d41b8a9e71f232ec55eeaa2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Amounts verified against the bracketed current text (ORD 2017-11-30/19, in force 1 September 2019); no 2026 amendment of arts. 156 or 178. Reading of the 30-day summer extension is correct."
+    },
+    {
+      "propositionId": "lk-1846c63d-bf60-4aad-995c-900348398241",
+      "inputSha256": "3d4a36300cd076e10c46e13b296e0e53021f617bfc7b7c423012f39aae173343",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f56ab4d5968f6a3704ce2eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df62973d571e70a77448862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30248ffefbfdd8062752d5d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d4a36300cd076e10c46e13b296e0e53021f617bfc7b7c423012f39aae173343",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 157 § 1 read in full; quotes and reading (no use of a college permit until 20 days pass without a reasoned suspension; start for mixed projects at the lifting of the art. 101 § 7 suspension; text reproduced in the permit) are correct. Scope limitation to college permits is correct."
+    },
+    {
+      "propositionId": "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+      "inputSha256": "2578632f4064f0d465e3db46c216c5b5c0674ebc5d5fd81f86aea55421c1d742",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84186d5fbbb3dd1c8bb9820d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03724212f03e227ac65f67d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2578632f4064f0d465e3db46c216c5b5c0674ebc5d5fd81f86aea55421c1d742",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 12/1 read in full (ORD 2009-05-14/09 and ORD 2017-11-30/19); quotes, start day, inclusion of the expiry day, weekend/holiday shift and sending-date rule are correct. Holiday-date authorisation correctly left as context."
+    },
+    {
+      "propositionId": "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+      "inputSha256": "07438fc6e9dc5eaea8f6153ddc09c6d330280d060d4beade8c9a27dc0600d9f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The § 3 ten-year lapse period for green-space and heritage permits is not an exception to the §§ 4-8 suspensions but to the § 1 lapse rule, and is outside the title's §§ 4-8 scope; the § 7 nullity on final refusal of the environmental permit is a distinct consequence kept here because it ends the same mixed-project suspension (justified non-split). § 6 duty of the issuing authority to inform a holder who is not a party of the end of the suspension and the § 7 environmental-permit litigation suspensions are only in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the § 3 ten-year rule to the art. 101 § 1 lapse record (or a limitation) and add the § 6 notification of the end of the suspension as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3663205304eedc3b690c3f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "07438fc6e9dc5eaea8f6153ddc09c6d330280d060d4beade8c9a27dc0600d9f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 101 §§ 4-8 read in full (ORD 2017-11-30/19, in force 1 September 2019; no later amendment). The alternative suspension grounds share one consequence (the lapse period does not run) and are kept together as one rule."
+    },
+    {
+      "propositionId": "lk-2ad7c532-8559-4778-bba3-cda998627889",
+      "inputSha256": "b72bdbafa5808b7e20751b4b860ac27522d77343a5ca8bd4d031c11c2f7391e4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines three independently amendable rules with different triggers and actors: the permit condition allowing the Region or municipality to carry out surveys or excavations for at most 21 days (§ 2), the permit holder's duty to inform the owner, tenant or user and the contractors by registered letter within five days of a Government extension decision (§ 3 third paragraph, an offence under art. 300, 12°), and the suspension or lapse of the permit by operation of law (§ 3 fourth paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 245 § 2 archaeological condition and 21-day period, (b) art. 245 § 3 holder notification duty within five days, and (c) art. 245 § 3 suspension and lapse of the permit; link (b) and (c) to (a).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The timing states that archaeological operations last no more than 21 days, but art. 245 § 2 third paragraph suspends that period when the surveys or excavations are not feasible through force majeure or through the fault of the permit holder, provided the Region or municipality notifies the holder of the facts within five days on pain of lapse; § 2 fourth paragraph also lets prescribed surveys start as soon as the permit is issued. The 21-day boundary is therefore overstated for a contractor planning the site.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add as exception: the 21-day period is suspended for force majeure or the holder's fault, if the Region or municipality notifies the holder of the justifying facts within five days of their occurrence (otherwise the suspension lapses); add that prescribed prior surveys may begin once the permit is issued.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b72bdbafa5808b7e20751b4b860ac27522d77343a5ca8bd4d031c11c2f7391e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 245 read in full; quotes match; art. 300, 12° confirmed as the offence for omitting the § 3 notices."
+    },
+    {
+      "propositionId": "lk-3a827f1b-c250-46e2-9585-f75981ce9848",
+      "inputSha256": "93af7d81a9589d1ad7a34577dfa9bd67acb98f1671b87e42aa6a0dea25f5fe03",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two rules with distinct actors, triggers and consequences are combined: the applicant's right to appeal to the Government within thirty days of receipt of a decision or of the expiry of the delegated official's decision period (art. 188/1 first paragraph), and the college's suspensive appeal against a delegated-official decision where the municipality is neither applicant nor initially competent, which must be sent simultaneously to the applicant by registered letter on pain of inadmissibility (second paragraph). The hearing before the Planning College is a third procedural rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the applicant's appeal and its 30-day periods and (b) the college's suspensive appeal with its service requirement; keep the hearing as a condition of (a) or its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa8c9794f73cc586aefb5835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11129c323ebae28893181ca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e1525ddd11f4a062167b3e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "93af7d81a9589d1ad7a34577dfa9bd67acb98f1671b87e42aa6a0dea25f5fe03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permits govern building, renovation and demolition works that a Belgian construction company carries out or applies for in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 188/1 read in full (inserted by ORD 2017-11-30/19, in force 1 September 2019); quotes and reading are correct; art. 197/15 derogation for chapter IIIbis confirmed (15 days, no time limit after silence, no Planning College)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14fde5a2cfff9f1c3560b4b1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-fixB-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8fe881807506cd979d1e42d04110ef327a4afeef",
+  "startedAt": "2026-12-17T01:00:21Z",
+  "completedAt": "2026-12-17T01:06:50Z",
+  "assigned": [
+    "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+    "lk-c6f3a082-67e0-4a83-bf10-cd26a419e5b3",
+    "lk-afe34239-0d12-42db-ba41-5d4e4e117c63"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error; date warnings only (lk-51506d46 NOT_YET_IN_FORCE, lk-afe34239 ENDS_SOON from the quoted art. 1.1.1 version ending 2026-12-31, as before)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 8500 records, 2403 edges, 0 errors, 19 warnings, none for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w23/stage-fix/run-lr5-opus-w23-fixB-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "items": [
+    {
+      "propositionId": "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+      "inputSha256": "e4811339ece83a617f8e3231a4a31336524c108ff5dd772fe8b3bfb6895fa126",
+      "outputSha256": "1613d2853eb8181527ac7aed8424541560bba7b985ff990d6cbe34c54c9b3dde",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus g2-fa f1] The record states a procedural rule for the premiums of arts. 6.4.1/1 to 6.4.1/5/1 in the version from 1 January 2027 but does not say which of those premiums can still be applied for. In the archived texts art. 6.4.1/1 sets rates only for applications up to 28 February 2026, art. 6.4.1/1/5 covers only invoices up to 31 December 2024 with a 24-month look-back, art. 6.4.1/1/6 closed on 30 June 2026, no new vouchers under art. 6.4.1/1/3 since 2021, while art. 6.4.1/1/1 has rows for applications up to 31 December 2027 and art. 6.4.1/1/4 payment requests remain possible. Without this, the record reads as if all listed premiums are open in 2027, contrary to the wave requirement to state the period and whether new applications are possible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add timing entries (with evidence from the archived arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/1/3, 6.4.1/1/4, 6.4.1/1/5, 6.4.1/5 and 6.4.1/5/1) stating per premium the application periods and that the final-invoice rule only has effect for premiums still open, as done in twin records lk-886f278a and lk-d33d491d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified per article in the archived Energiebesluit: art. 6.4.1/1 (1536065) sets rates and caps only for applications up to 28 February 2026; art. 6.4.1/1/1 (1536071) has rows for applications from 1 March 2026 to 31 December 2027; art. 6.4.1/1/2 (1508095) covers commissioning 2021-2023 with application within three months; art. 6.4.1/1/4, § 4 (1536094) bars new vouchers under art. 6.4.1/1/3 from 2021; art. 6.4.1/1/4, § 1 allows payment requests up to twelve months after the five-year period, and § 5 limits premiums under the procedure as in force on 1 January 2025 to applications up to 30 June 2026; art. 6.4.1/1/5 (1454224) covers invoices 2021-2024 with a 24-month look-back; art. 6.4.1/1/6 closed after 30 June 2026 (§ 5/1); arts. 6.4.1/5 and 6.4.1/5/1 can be applied for at the latest up to 28 February 2026. None of these articles has an archived future version or is amended by the decree of 29 May 2026 (its arts. 17-20 touch only arts. 6.4.1/5/2, 6.4.1/6, 6.4.1/6/3 and 6.4.1/8). Added as seven timing entries with quoted evidence e9-e23; supplements of old vouchers marked UNKNOWN.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-813471889569088b03547deb",
+            "p-09cbbac20817ce33b3c1fb25",
+            "p-2f36d55dfde4a6ae2872574a",
+            "p-4392e24cce9dc9abb9732827",
+            "p-dd23119c211f2b63494b31fe",
+            "p-c8c22825c5901228700013bb",
+            "p-340f1787b5a6bce02506ad24",
+            "p-d7f10e3f5ed7f7517edec9e2",
+            "p-3519dac65fe6aacaac2e171b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus g2-fa f2] Title lacks the article and paragraph (art. 6.4.1/6, § 5, first paragraph) and the actor 'Energy premium applicant' does not name the investor or the single desk/DSO channel.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: 'Flemish Energiebesluit art. 6.4.1/6, § 5, first paragraph (version from 1 January 2027): ...'; actor: the investor applying for the listed premiums.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title now names art. 6.4.1/6, § 5, first paragraph; actor names the investor who applies (art. 6.4.1/1, § 1) and the association of co-owners for common parts (art. 6.4.1/2, § 2). The DSO/single-desk channel is not stated in § 5 and was not added.",
+          "resolutionEvidence": [
+            "p-340f1787b5a6bce02506ad24",
+            "p-893a202e173824c08b9cbd68",
+            "p-2a6a4f4d9a382749bbaf7847"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus g2-fb f1] The record does not say which premiums in the range arts. 6.4.1/1 to 6.4.1/5/1 can still be applied for under the 2027 version (e.g. art. 6.4.1/1 sets no rate after 28 February 2026, art. 6.4.1/1/5 and 6.4.1/1/6 are closed, art. 6.4.1/1/1 has rows to 31 December 2027); the second 'exception' (art. 18 replacing the reference) is a version-change note rather than an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a limitation pointing to the open and closed premiums in the range (as done in twin lk-d33d491d) and move the art. 18 note from exceptions to limitations.",
+          "resolutionNote": "Open and closed premiums in the range added as timing (see f1). The art. 18 replacement note was removed from the exceptions and restated in the version timing entry (it states when and how the wording changed), with its art. 17 context.",
+          "resolutionEvidence": [
+            "p-cb907779d5159db7e3920032",
+            "p-7369de9097f82bead196f68d",
+            "p-af3bdf0dcf39ffa497ece9d5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-813471889569088b03547deb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09cbbac20817ce33b3c1fb25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3519dac65fe6aacaac2e171b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial implementing decrees on premium application procedures (not archived)"
+      ],
+      "notes": "Corrected in place. Twin lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d (2025 version, unassigned, not edited) lacks the same per-premium application periods; follow-up suggested."
+    },
+    {
+      "propositionId": "lk-c6f3a082-67e0-4a83-bf10-cd26a419e5b3",
+      "inputSha256": "1ecab81cc377dde1c3d16872b6213a77f602a96aed6f34b66f4031c1f30af9ee",
+      "outputSha256": "ff65f6ae60e28463d60cc19d5b7f2010801086229dec7a29869966f4b8d99036",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "explanation": "[Opus g3-fa f1] The timing item says without qualification that for a new holder of the real right the right on an activated voucher ends on the date of the transfer of ownership. Art. 6.4.1/1/4, § 3, fourth paragraph (version 1536094) limits this to applicants who became the new holder of the real right from 1 January 2021 ('aanvragers die vanaf 1 januari 2021 de nieuwe houder ... zijn geworden ... In hoofde van de nieuwe houder ... beëindigd'); for transfers before 2021 art. 6.4.1/1/3 keeps the voucher attached to the dwelling ('De voucher blijft verbonden aan de woning of wooneenheid'). As written the record wrongly ends the voucher for 2017-2020 transfers. The same unqualified statement is repeated in the second LR5 limitation. The sibling record lk-a13d95ef states it correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Change timing[2] (and the matching limitation) to: 'For a person who became the new holder of the real right in the dwelling, collective residential building or housing unit from 1 January 2021, the right on an activated voucher ends on the date of the transfer of ownership (art. 6.4.1/1/4, § 3, fourth paragraph); for earlier transfers the voucher stays attached to the dwelling or unit (art. 6.4.1/1/3).' Alternatively drop the item and refer to lk-a13d95ef-c1ae-4d38-8f07-52d6b1a39e84, which already states this rule.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 6.4.1/1/4, § 3, fourth paragraph (1536094) applies only to applicants who became the new holder of the real right from 1 January 2021; art. 6.4.1/1/3 (1447951) keeps the voucher attached to the dwelling or unit. Timing entry rewritten with both quotes (e11, e12); the matching limitation was rewritten and now refers to lk-a13d95ef for the new-holder rule.",
+          "resolutionEvidence": ["p-5f0b638e9bafb0b6ca4932b1", "p-819da9767a43ca892f0c21b5"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus g3-fa f2] The record says only that no new vouchers can be activated; it does not say that supplements for already activated vouchers depend on final invoices within five years of the activating invoice (art. 6.4.1/1/3), so that windows opened by activations up to 2021 run out by the end of 2026 at the latest, while the individual art. 6.4.1/1 premiums the supplement rides on closed for new individual applications after 28 February 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a limitation noting the five-year timely-execution window and that, with activations closed from 2021 (2021 invoices under the choice route), the windows end by 31 December 2026 at the latest; whether any supplement can still be paid after the closure of the art. 6.4.1/1 premiums is not settled by the archived text and stays UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing entry added for the five-year timely-execution window (art. 6.4.1/1/3, quoted e13), concluding on that reading that the windows end by 31 December 2026 at the latest; whether supplements can still be paid after the art. 6.4.1/1 premiums closed is recorded as UNKNOWN.",
+          "resolutionEvidence": ["p-edc49953b2738e6c77ed594b", "p-2f36d55dfde4a6ae2872574a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus g3-fb f1] The last limitation says the record 'now concerns only vouchers already activated', while the title and conditions state the (historical) activation conditions; the new-holder end of the voucher right in timing is also stated as the exception in lk-a13d95ef.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Reword the limitation to say the activation conditions are historical and matter only for vouchers activated before 1 January 2021 (or under the 2021 choice); keep the new-holder rule as a cross-reference to lk-a13d95ef.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The limitation that said the record concerns only vouchers already activated was replaced: the activation conditions are historical and matter only for vouchers activated before 2021 or under the 2021 choice route.",
+          "resolutionEvidence": ["p-edc49953b2738e6c77ed594b", "p-2f36d55dfde4a6ae2872574a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edc49953b2738e6c77ed594b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-819da9767a43ca892f0c21b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f0b638e9bafb0b6ca4932b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial technical requirements for the ventilation system and executors (art. 6.4.1/1/3, last paragraph; not archived)"
+      ],
+      "notes": "Corrected in place; art. 6.4.1/1/3 and 6.4.1/1/4 have no archived future version and are not amended by the decree of 29 May 2026."
+    },
+    {
+      "propositionId": "lk-afe34239-0d12-42db-ba41-5d4e4e117c63",
+      "inputSha256": "75e9abc0e34aaf87af1dbf367a6cc366112a1c774ada7199596f7c86a1049224",
+      "outputSha256": "f5e371106adc494ecdce77a6cd35dfdaa2d773a42309f2a68d09192eaff3587e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus g4-fb f1] The record omits art. 9.2.7/4 (version 1536417, from 8 January 2026): where the owner holds a small non-residential EPC under art. 9.2.7/1, § 2, second paragraph (an EPC for a residential unit on a site with at least one non-residential unit), the duties of art. 9.2.7/3 apply to those buildings and units. This extends the very duty stated here to residential units. Conversely, the second exception presents art. 9.2.7/0 as a derogation for small non-residential units, but art. 9.2.7/0 refers to art. 9.2.6, § 2, second paragraph, which concerns an EPC for non-residential buildings drawn up for a residential unit; it moves such units to the art. 9.2.6/3 duty and is not an exception to art. 9.2.7/3 for small non-residential units.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add to conditions (scope): under art. 9.2.7/4 the art. 9.2.7/3 duty also applies to a residential unit for which the owner holds a small non-residential EPC under art. 9.2.7/1, § 2, second paragraph (residential unit on an own site with at least one non-residential unit). Restate the art. 9.2.7/0 item as a related rule for residential units holding an EPC for non-residential buildings under art. 9.2.6, § 2, second paragraph (they fall under art. 9.2.6/3), not as an exception for small non-residential units; quote art. 9.2.7/4 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 9.2.7/4 (1536417) applies the duties of art. 9.2.7/3 where the owner holds a small non-residential EPC under art. 9.2.7/1, § 2, second paragraph (1536416: EPC for a residential unit on the same own site as a unit with non-residential use). Art. 9.2.7/0 (1536415) refers to art. 9.2.6, § 2, second paragraph (1536414), the same construction for an EPC for non-residential buildings, and applies art. 9.2.6/3. Added art. 9.2.7/4 as a scope condition (e9, e10); art. 9.2.7/0 removed from the exceptions and restated as a related rule for residential units (e7, e11, e6); the art. 9.2.10 limitation adjusted accordingly.",
+          "resolutionEvidence": [
+            "p-2d066eba178678d86229a934",
+            "p-d5bc6ad3123fe3a756ad22d2",
+            "p-e487a1c26dd98bcd437093f4",
+            "p-f002a876d900b5412126e615"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus g4-fb f2] Art. 1.1.1, 72°/0/1 excludes from 'niet-residentiële eenheid' units in temporary buildings used up to two years, units for worship, workshops (werkplaatsen), industrial units, non-residential farm units and electricity cabins; 'grote niet-residentiële eenheid' (47°/1) builds on that term, but the small-unit definition 60°/1 refers to a unit with a non-residential main use and does not repeat the exclusions. Under 47°/2/1 a unit with more than 70% industrial floor area has main use industry. Workshops and site buildings are directly relevant to construction companies; the record is silent on whether they fall in scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a limitation: the 72°/0/1 exclusions (temporary buildings up to two years, worship, workshops, industrial units, non-residential farm units, electricity cabins) apply to 'niet-residentiële eenheid'; whether they also limit 'kleine niet-residentiële eenheid' (60°/1) is not stated and stays unknown; units whose main use is industry (more than 70% industrial floor area, 47°/2/1) are outside 60°/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 1.1.1, 72°/0/1, 47°/1, 47°/2/1 and 60°/1 (versions 1545945 and 1552302 identical on these points). Limitation added that the 72°/0/1 exclusions (including workshops and industrial units) are not repeated in 60°/1 and their effect on small units is unknown, and that the relation of an industrial main use (47°/2/1) to 60°/1 is not stated; the scope condition points to this (e12).",
+          "resolutionEvidence": [
+            "p-529d425bbe28251596643a74",
+            "p-00fe90f3698c193dcca0fcde",
+            "p-13a618f326bae84e2b8c23e0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus g4-fa f1] The scope condition gives the definition of a small non-residential unit (art. 1.1.1, 60°/1) but not two scope points: (1) the exclusions of art. 1.1.1, 72°/0/1 (temporary buildings, places of worship, workshops (werkplaatsen), industrial units, agricultural units, electricity cabins) are attached to 'niet-residentiële eenheid' and thus to large units (47°/1); 60°/1 does not expressly incorporate them, so whether a small workshop or industrial unit of a construction company falls under art. 9.2.7/3 is not settled by the text; (2) art. 9.2.7/4 (version 1536417 from 8 January 2026) extends the duties of art. 9.2.7/3 to residential units for which the owner holds a small non-residential EPC under art. 9.2.7/1, § 2, second paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add a limitation that the 72°/0/1 exclusions are not expressly applied to small units and their effect stays unknown, and add art. 9.2.7/4 as a linked scope extension.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both points addressed: the 72°/0/1 question as in f2 and art. 9.2.7/4 as a scope condition as in f1.",
+          "resolutionEvidence": ["p-529d425bbe28251596643a74", "p-2d066eba178678d86229a934"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rules on the form and content of the small non-residential EPC and the demolition notification (not archived)"
+      ],
+      "notes": "Corrected in place; art. 9.2.7/3 (1508363) has no archived future version and is not amended by the decree of 29 May 2026."
+    }
+  ]
+}

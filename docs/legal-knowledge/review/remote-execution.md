@@ -27,6 +27,14 @@ Use `currentUnansweredIds`, `unansweredByLane`, `unansweredOver15Minutes` and `o
 
 The executor report also compares adjacent equal UTC windows (start exclusive, end inclusive) using retained durable response commit timestamps. `previousWindow`, `responseCountDelta`, and `duplicateResponseObservationsInWindows` are technical response metrics, not independent legal outcomes. Latency distributions include minimum, mean, P50, P90, P95 and maximum with sample counts; latency remains a bounded current-window sample. The provenance identifies the response revision and checkout; the snapshot is non-atomic. `verifiedMaterialFindingClosure` deliberately remains unavailable in this report: consult authoritative independent finding-resolution evidence rather than treating an OK response as a legal defect resolved.
 
+## Bounded response and request context
+
+The [targeted schema index](remote/request-schema-index.md) is generated from the canonical request schema. Read its envelope and operation line map, then the exact parameter line at the same commit; relative schema references are resolved from the canonical schema. Regenerate with `python3 scripts/legalfactory/contextview.py` when the request contract changes. The remote interface regression suite checks that the index is exact and current.
+
+Canonical responses keep their original schema, write-once path and full contents. For a response exceeding 8,192 UTF-8 bytes the executor additionally writes a navigation view (at most 4,096 bytes) to `response-summaries/<requestId>.json` in the same atomic response commit. The view records the canonical path, SHA-256 and bytes, status, counts, bounded file/error previews and, when space permits, inclusive one-based LF line ranges for top-level and direct result fields. These JSON slices are fragments, not standalone JSON documents. Small responses and older responses may have no view. A missing view does not imply a pending request.
+
+Remote sessions may read the view first for bulk discovery, validation or reporting, then retrieve the required canonical fields and linked files at the same response revision. If field ranges are absent, inspect the canonical response directly. Always read every material diagnostic, exact claim/fence/digest binding and required legal source before acting. Counts and selected scalars are navigational; neither a successful status nor an all-valid structural result constitutes semantic legal approval. The view is not included in the canonical response's files list and is not a new Factory operation. It does not change request replay, publication or claim validation.
+
 ## Operations
 
 | Operation | Parameters (required in bold) | Result and files |

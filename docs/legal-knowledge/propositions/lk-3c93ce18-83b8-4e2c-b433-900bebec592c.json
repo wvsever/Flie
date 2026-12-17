@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3c93ce18-83b8-4e2c-b433-900bebec592c",
   "kind": "obligation",
   "title": "Brussels Planning Code art. 175/16: a permit application for any project listed in annex B must include an impact report describing at least the project and the construction site including the execution schedule, the significant environmental effects of project and site, the measures to avoid or reduce them, the alternatives studied, any EPB proposal, and the author's contact details and expertise; the applicant may first ask the authority what information is required",
@@ -114,6 +114,7 @@
     "Annex B is part of the same archived source but its project list was not read for this proposition. The report must also hold, where required, the appropriate assessment under the nature conservation legislation (6°), the additional information of annex F (7°) and a non-technical summary (8°) (read, not quoted). Without an opinion of the competent authority in time the applicant relies on the administration's opinion, and the opinion does not prevent later requests for more information (read, not quoted). For projects concerning only renewable energy the scope and level of detail cannot be widened by that scoping opinion (paragraph added by decree of 9 July 2026, in force 20 August 2026, read, not quoted).",
     "A contractor may be asked for construction-site data (schedule, nuisance measures) for this report; the report's author must be a competent expert, which Flie cannot assess.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w21-ea76-imp): split after blind Opus initial reviews run-lr5-opus-w21-ea76-a and -b (package lp-ea76e0c1ad36a6848c4183c8) (review a: SPLIT; review b: PASS with the same atomicity point as a MINOR) found two separately amendable rules with different triggers: lk-690f254e-cdec-424f-aa1d-c1a61849b3f5 (impact report and its nine elements, art. 175/16 first and second paragraphs, with the art. 175/15 scope) and lk-944c1352-d9b8-4010-977c-fce0a8ebe086 (optional scoping opinion with the thirty/forty-five-day deadlines and the renewable-energy derogation in force 20 August 2026). This record keeps its text and history and should not be used on its own.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -124,14 +125,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "af71225a69edebf5c10735042483fb31fd1d8929b12936bc09e9962fe08d618f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 175/16 CoBAT still supports the impact report content; main's quotes (e7, e8) on site effects and alternatives are in the same article."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 175/16 impact-report duty with the optional pre-application scoping opinion; blind Opus initial reviews run-lr5-opus-w21-ea76-a and -b (package lp-ea76e0c1ad36a6848c4183c8). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+      "lk-944c1352-d9b8-4010-977c-fce0a8ebe086"
+    ]
   }
 }

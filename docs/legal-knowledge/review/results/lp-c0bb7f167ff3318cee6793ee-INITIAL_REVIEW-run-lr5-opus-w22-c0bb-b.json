@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c0bb7f167ff3318cee6793ee",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-c0bb-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:16:07Z",
+  "completedAt": "2026-12-16T23:18:19Z",
+  "assigned": [
+    "lk-0809b33c-c952-469c-958f-92657e5e4d86",
+    "lk-0de749f3-3d6a-4f5a-95e2-9edf51a3a2dd",
+    "lk-103c20a0-fd83-490d-8e83-aa6ea61fa68d",
+    "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+    "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+    "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+    "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+    "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+    "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+    "lk-1a917db3-e2b4-407e-a3e6-fafdd4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0809b33c-c952-469c-958f-92657e5e4d86",
+      "inputSha256": "12f9112ec7e8077649a7a73a9cf2c45986469e73d05763a21ec0ad7291f5e495",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 6.2/1.7 § 2 (version 1526507, from 2025-05-20, no later or future version) sets the one-month final-application step only within the project-specific banding factor procedure for the project categories listed in § 1 (new projects with start date from 1 January 2013), after a provisional banding factor under § 1 fifth paragraph and the permit conditions of § 2, first paragraph. The record has no conditions and a generic 'support applicant' actor, so title and actor suggest a deadline for every support applicant (SELF_CONTAINED). The legal consequence is also omitted: the provisional banding factor and validated methodology lapse when the first final application is not filed within one month after the last permit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: project in a § 1 category for which a project-specific banding factor is calculated; a provisional banding factor was granted/requested under § 1; trigger is obtaining the last required environmental, urban-planning or omgevingsvergunning. Add the consequence (lapse of the provisional banding factor and validated methodology, § 2 third paragraph) citing the same passage, and note that an applicant may instead apply directly for a definitive banding factor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6ee3c456c1540db4c9b53bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c618555dacf9fc1322c65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf6b9374ad551213d821e3ee",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "12f9112ec7e8077649a7a73a9cf2c45986469e73d05763a21ec0ad7291f5e495",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to an owner of a production installation in a § 1 project-specific category, which a construction company could be but rarely is.",
+        "blind": true
+      },
+      "notes": "Quote and version current; scope and consequence missing."
+    },
+    {
+      "propositionId": "lk-0de749f3-3d6a-4f5a-95e2-9edf51a3a2dd",
+      "inputSha256": "241dc54f674d8da1ef2f91335bdedf95e0811ccaf05ecd830bb94a90c3ccb896",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e292356f132d50af76ff95a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120db8b54ecaf2ef5a856099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3290f2dde8ba55b87631cd4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "241dc54f674d8da1ef2f91335bdedf95e0811ccaf05ecd830bb94a90c3ccb896",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company that is a grid user with a pre-2021 small installation without a digital meter falls in the exception.",
+        "blind": true
+      },
+      "notes": "Art. 7.13.2 § 5 version 1527314 (from 2025-06-19) is current with no future version; exception correctly limited to §§ 1-3 (§ 4 still applies)."
+    },
+    {
+      "propositionId": "lk-103c20a0-fd83-490d-8e83-aa6ea61fa68d",
+      "inputSha256": "46895c20e865c5b620f6e5b4a8f6f0215db861dc8a3ef196eb065e4188a823aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eea9bafb0106b803be1ddab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9eb74291e939f5a293bc2c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46895c20e865c5b620f6e5b4a8f6f0215db861dc8a3ef196eb065e4188a823aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Authority duty towards an applicant for cogeneration certificates, which may include a company operating a CHP installation.",
+        "blind": true
+      },
+      "notes": "Art. 6.2.2 § 1 version 1482778 current; VEKA two-month notice of incompleteness for CHP expertise dossiers correctly stated."
+    },
+    {
+      "propositionId": "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+      "inputSha256": "8aec04e716e33141e64ea0dfc3b7215b0e3ffc5a4594d1fe861bb6812a22a1dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-effa814110725614d92b5dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca31f72702d7161b10d5afbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5faf1b1a1eec585fed2892b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8aec04e716e33141e64ea0dfc3b7215b0e3ffc5a4594d1fe861bb6812a22a1dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor performing renovation works in an OCMW noodkoopwoning project is the payee.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.26 version 1482940 current; consistent with art. 7.2.22 § 1 as amended from 2026-07-20 (loan paid directly to contractors). Limitations adequately avoid a contractor entitlement."
+    },
+    {
+      "propositionId": "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+      "inputSha256": "c255d3c7b22cd1364e3036bcaf4d6b4f527ed218c394661f209078f0b734f2b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 7.6.3 § 5 also requires 4° a description of the energy sources and 5° a reference to the permits granted; the limitation flags non-exhaustiveness but the items could simply be listed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add items 4° and 5° to the condition text and drop the non-exhaustive limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe5d4c2cb27a1f6bc739f5f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab20cb64e178140d6501f0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a0eebbad5680fa5ac7dd23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c255d3c7b22cd1364e3036bcaf4d6b4f527ed218c394661f209078f0b734f2b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to an applicant with a principle decision for biomethane investment support under the call system of art. 7.6.1.",
+        "blind": true
+      },
+      "notes": "Art. 7.6.3 version 1430278 current, no future version; call-based scheme (art. 7.6.1)."
+    },
+    {
+      "propositionId": "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+      "inputSha256": "a0e6feddb89672446a9408eecfd94f75e7f0076647cc875f70481073a91d4dbe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 6.2/3.16 belongs to the guarantees-of-origin regime: § 1 limits it to installations producing heat or cold from renewable sources with a nominal thermal capacity of at least 300 kW, and § 2 concerns injection into a heat or cold network measured by the network operator. § 3 is a deviation from art. 6.2/3.3 § 3 that conditions the grant of guarantees of origin. Title, actor and conditions present a free-standing biennial inspection duty for any heat or cooling producer whose network operator is not independent, which is broader than the text (SELF_CONTAINED).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reframe as a guarantee-of-origin condition: for renewable heat/cold installations of at least 300 kW thermal that inject into a heat or cold network and seek guarantees of origin, where the network operator is not independent of the producer, the producer submits a compliant inspection report (art. 6.2/3.3 § 2) to the production registrar every two years, in derogation from art. 6.2/3.3 § 3. Cite § 1 as evidence and link to the art. 6.2/3.3 § 3 record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12fb75b52b7f3dde23e7a335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f58d99488ea22445a4a8892",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd971abcbf9d72aeda474bfc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0e6feddb89672446a9408eecfd94f75e7f0076647cc875f70481073a91d4dbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only to a company producing renewable heat or cold for a heat network and seeking guarantees of origin.",
+        "blind": true
+      },
+      "notes": "Art. 6.2/3.16 version 1424855 current; quote accurate; scope missing."
+    },
+    {
+      "propositionId": "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+      "inputSha256": "ffec42d601c8d327e48f5137f06a9d758559b2d4fc8bace66a3e5d2421d88a1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b5f49dfadf0fa5609b2a157",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76c460d044b3095ff0fe23f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e75af79ea9dd8489b941047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2e445a985a71329d4433b61",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ffec42d601c8d327e48f5137f06a9d758559b2d4fc8bace66a3e5d2421d88a1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company that obtained call-based investment support for a solar installation above 25 kW AC or a small wind turbine (art. 7.11.1) is the applicant.",
+        "blind": true
+      },
+      "notes": "Art. 7.11.4 version 1483048 current, no future version; deadline, trigger and absolute 36/42-month limits correctly stated; § 3 conditions flagged in limitations."
+    },
+    {
+      "propositionId": "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+      "inputSha256": "77b0d8136288097e6f23bad2571fa066f54ba7bc80151b509251bd8f8246628e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-170fe3156cddfcfb9cc5177b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2e6d23f4e92e95f6eab8467f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "77b0d8136288097e6f23bad2571fa066f54ba7bc80151b509251bd8f8246628e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a company operating a cogeneration installation in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 10.1.3 version 1414535 current, no future version. Ministerial specification of technical characteristics not archived; limitation adequate."
+    },
+    {
+      "propositionId": "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+      "inputSha256": "0acd9de9d75fb302e9a312a8da9c13d119963f173d37c1740cc701596d2ac96e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28ef6e411f6d3d5f86a1011c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89cc54a119fd4c59eeeedd30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17a0aaa924e6e52834c1a1a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0acd9de9d75fb302e9a312a8da9c13d119963f173d37c1740cc701596d2ac96e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a company owning a renewable installation above 1 MW that seeks guarantees of origin.",
+        "blind": true
+      },
+      "notes": "Art. 6.2/3.3 § 3 version 1381621 current; condition and exception accurate. Heat installations follow the art. 6.2/3.16 deviation; § 6 five-year rule is separate."
+    },
+    {
+      "propositionId": "lk-1a917db3-e2b4-407e-a3e6-fafdd4e5f6a7",
+      "inputSha256": "8a5182cee80f1b7002c6c9bb02b85c28d2e379bd4eccef6ac7fa271f79bbd515",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.8.1 § 5 contains two independently amendable rules with different actors: the first paragraph makes the premium repayable on disposal within three years of first registration or lease termination within three years of lease start (two years for vehicle-sharing providers); the second paragraph obliges the owner, the lessee and the leasing company to notify VEKA. The record merges them and, through the combined actor, attributes repayment to the leasing company, which the text does not do.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) repayment of the premium by the premium beneficiary on early disposal/lease termination (e1) and (b) notification to VEKA by owner, lessee and leasing company (e2).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The scheme closed for registrations no later than 1 March 2021 (extendable by the minister three times by one month, § 4), so the three-year windows ran out around 2024; the record does not state that period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the premium applied to registrations up to 1 March 2021 (at most 1 June 2021 if extended) and that repayment windows have therefore expired for practical purposes."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a917db3e2b4207e53e6fafd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3342228a84fffcffffd85784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cfe83fcb3d24f4aba5100b2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a5182cee80f1b7002c6c9bb02b85c28d2e379bd4eccef6ac7fa271f79bbd515",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company that leased or bought a premium vehicle (where eligible, e.g. as vehicle-sharing provider) or acted as leasing company is concerned, historically only.",
+        "blind": true
+      },
+      "notes": "Art. 7.8.1 version 1414502 current text but historical scheme."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

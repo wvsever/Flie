@@ -1,0 +1,685 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-82b08ae9b80f04d5099e7729",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-g8-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:53:18Z",
+  "completedAt": "2026-12-16T19:55:43Z",
+  "assigned": [
+    "lk-14f48186-3d96-4960-8e1f-f030e843d6c8",
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+    "lk-8926333a-3849-4fe7-86d8-51a9458ed729",
+    "lk-975381cf-f9db-4694-bbc7-f704285ed112",
+    "lk-986928f9-feed-44e9-9c1b-71a9707d4d34",
+    "lk-e9557f6b-5f3e-46cd-a5e8-b2912b81c645",
+    "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858",
+    "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+    "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-14f48186-3d96-4960-8e1f-f030e843d6c8",
+      "inputSha256": "f87ffade5eacb1859b95f17e54bdcda2d4d7a214569561855abb0a7e7640f4e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The art. 247 compensation for damage from the suspension or lapse is listed as a condition of the suspension; it is a separate consequence (a right to compensation set and granted by the Government), not a condition on which the suspension depends.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move the art. 247 compensation from conditions to limitations (or a linked record) and describe it as a consequence, not a condition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a70c2e693e4187e9c76d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Government implementing rules on archaeological compensation (art. 247; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f87ffade5eacb1859b95f17e54bdcda2d4d7a214569561855abb0a7e7640f4e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out a Brussels planning permit on a site where archaeological goods of exceptional value are found may have to stop works under the suspended permit.",
+        "blind": true
+      },
+      "notes": "Art. 245 § 3 fourth paragraph and art. 247 checked in the archived Justel text (updated to 27 Oct 2026, no amendment note). Correct reading; no active duplicate (original lk-2ad7c532 not active)."
+    },
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "d3b18368b82258b3f70af1c5e6be33dd75938b5af16ba236e906c29fae92f3bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1803b404342554f5dca1dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cb84e9f8b71a217e1d0c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdea5eb878234b0df0848f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d104489524d86b4b55016bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86fd3ca07e2e09a6d84c60e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6aa20389d21f82259bf1f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a39c1b441aac0c0e1a3172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0334328ee154136d52199e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Government decree on summer holiday dates (art. 12/1; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d3b18368b82258b3f70af1c5e6be33dd75938b5af16ba236e906c29fae92f3bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies applying for Brussels urban planning permits decided by the delegated official rely on these decision periods.",
+        "blind": true
+      },
+      "notes": "Arts. 178, 178/1, 178/2, 177/1, 191, 197/1 and 197/13 read in the archived text; periods, extensions, suspensions and transitional chapter IIIbis correctly stated; no active duplicate."
+    },
+    {
+      "propositionId": "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb",
+      "inputSha256": "8d03313fd15b1e1e8e1ecabe3af17a7a839c8e12e52c5c873f0ea0d6902c7773",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code (not archived)"],
+      "attestation": {
+        "propositionSha256": "8d03313fd15b1e1e8e1ecabe3af17a7a839c8e12e52c5c873f0ea0d6902c7773",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels permits for construction works may carry this archaeological condition, which the holder and its contractor must respect on site.",
+        "blind": true
+      },
+      "notes": "Art. 245 § 2 and art. 300, 10° read; 21-day limit, suspension and 5-day notice correctly stated with the lapse reading flagged in limitations; no active duplicate."
+    },
+    {
+      "propositionId": "lk-8926333a-3849-4fe7-86d8-51a9458ed729",
+      "inputSha256": "b7c56cc66a968b493d12ee1104de6cb134e3ec6b238bd558ec7741d807af7e33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Brussels Government decree of 9 July 2026 (BESL 2026-07-09/28) itself, including any transitional rules (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b7c56cc66a968b493d12ee1104de6cb134e3ec6b238bd558ec7741d807af7e33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers and construction companies filing solar or heat-pump permit applications in Brussels benefit from the exclusion of consultation and special publicity.",
+        "blind": true
+      },
+      "notes": "Art. 197/21 fourth paragraph and art. 197/19 scope read; 1° to 3° limitation and heritage restriction correct; no active duplicate."
+    },
+    {
+      "propositionId": "lk-975381cf-f9db-4694-bbc7-f704285ed112",
+      "inputSha256": "811f30eb3360c09c0b6587778fed6d31ee4c9df1ef957ec3f04f066c8851f7da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858": "b728bc92cf3965106e9448673e446f787891e2cbe21a7a1f87e3352806c2e626"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Brussels Government decree of 9 July 2026 (BESL 2026-07-09/28) itself, including any transitional rules (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "811f30eb3360c09c0b6587778fed6d31ee4c9df1ef957ec3f04f066c8851f7da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers filing solar-only permit applications in Brussels may rely on a deemed permit within the existing grid-connection capacity.",
+        "blind": true
+      },
+      "notes": "Art. 197/22 read; deemed grant only for 1° within existing connection capacity, art. 178/1 otherwise; dependency digest on lk-ec53492b bound; no active duplicate."
+    },
+    {
+      "propositionId": "lk-986928f9-feed-44e9-9c1b-71a9707d4d34",
+      "inputSha256": "7ec290d9a8d4f59999019c881ff770060c140f244b063b7269b1bc8f586b5283",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa8c9794f73cc586aefb5835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11129c323ebae28893181ca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e1525ddd11f4a062167b3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f6aa20389d21f82259bf1f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b918896c32795eccb1afb8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2c82b0d6c14978ed6be077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a39c1b441aac0c0e1a3172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0334328ee154136d52199e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84186d5fbbb3dd1c8bb9820d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03724212f03e227ac65f67d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Government rules on lodging appeals and organising hearings (art. 188/1, last paragraph; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7ec290d9a8d4f59999019c881ff770060c140f244b063b7269b1bc8f586b5283",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that applied for a Brussels urban planning permit may appeal a refusal or conditions under this article.",
+        "blind": true
+      },
+      "notes": "Art. 188/1 first, third and fourth paragraphs, arts. 188/2-188/3 and 197/15 read; correct; no active duplicate."
+    },
+    {
+      "propositionId": "lk-e9557f6b-5f3e-46cd-a5e8-b2912b81c645",
+      "inputSha256": "112061ac8e0c451a5cbd6835f566b3141806111e65ce52768dc2523750c908cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa8c9794f73cc586aefb5835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11129c323ebae28893181ca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e1525ddd11f4a062167b3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f6aa20389d21f82259bf1f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b918896c32795eccb1afb8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2c82b0d6c14978ed6be077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a39c1b441aac0c0e1a3172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0334328ee154136d52199e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code (not archived)"],
+      "attestation": {
+        "propositionSha256": "112061ac8e0c451a5cbd6835f566b3141806111e65ce52768dc2523750c908cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding a delegated-official permit in Brussels must take account of the college's suspensive appeal before starting works.",
+        "blind": true
+      },
+      "notes": "Art. 188/1 second paragraph and art. 197/15 § 1 read; correct; no active duplicate."
+    },
+    {
+      "propositionId": "lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858",
+      "inputSha256": "b728bc92cf3965106e9448673e446f787891e2cbe21a7a1f87e3352806c2e626",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "Art. 197/21, third paragraph, makes arts. 177/1 and 191 inapplicable during the procedure as a whole: the applicant's amendment procedure and the authority's request for changes are unavailable, not merely non-suspensive. The condition reads as if amendments remain possible without suspending the period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State that arts. 177/1 (applicant's amendment of the application), 178 § 2 second paragraph (summer extension) and 191 (changes imposed by the authority) do not apply during the handling of the application, so neither mechanism, nor any suspension it would cause, is available.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45e60a4412e27931ff99b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12a635bc01d1ed120578f764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ff337cbfae32691607698a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1981bd5950ac40bdf5fd05dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Brussels Government decree of 9 July 2026 (BESL 2026-07-09/28) itself, including any transitional rules (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b728bc92cf3965106e9448673e446f787891e2cbe21a7a1f87e3352806c2e626",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers and renovation contractors filing chapter IIIter solar or heat-pump permit applications in Brussels rely on these periods.",
+        "blind": true
+      },
+      "notes": "Arts. 197/19, 197/21 first to third paragraphs, 123/2 § 1 and 176 read; periods and scope correct; one minor wording point on arts. 177/1 and 191; no active duplicate."
+    },
+    {
+      "propositionId": "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+      "inputSha256": "d8c3bdedd7027d861b0747dffd5ebc074b1128c0dc44513e573d4bf6e0d55841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e500eb781bcbfc6bcb6d858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631deef28d2a6a11b6eff2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f056e690b5dcfbff3294f9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f56ab4d5968f6a3704ce2eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf354e476ddf0c2840794885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5b73f56a8c63e5f248beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Government decree on summer holiday dates (art. 12/1; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d8c3bdedd7027d861b0747dffd5ebc074b1128c0dc44513e573d4bf6e0d55841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies applying for Brussels urban planning permits decided by the college of mayor and aldermen rely on these periods.",
+        "blind": true
+      },
+      "notes": "Arts. 156, 156/1, 126/1 § 2, 178/2 and 191 read; periods 75/90/160 days, extensions and referral correct; no active duplicate."
+    },
+    {
+      "propositionId": "lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6",
+      "inputSha256": "c42f1fb7340418681b8113e3a11721befa9c73691b172e75034645a1b925d969",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-74ac8214-e3b5-4b52-a928-19a66cf1a2cb": "8d03313fd15b1e1e8e1ecabe3af17a7a839c8e12e52c5c873f0ea0d6902c7773"
+      },
+      "unreadSources": ["French text of the Brussels Planning Code (not archived)"],
+      "attestation": {
+        "propositionSha256": "c42f1fb7340418681b8113e3a11721befa9c73691b172e75034645a1b925d969",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding a Brussels permit must pass on the Government's extension decision to the owner and contractors within five days.",
+        "blind": true
+      },
+      "notes": "Art. 245 § 3 first to third paragraphs and art. 300, 12° read; correct; dependency digest on lk-74ac8214 bound; no active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

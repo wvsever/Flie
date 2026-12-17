@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3ab4114f204d32e43fa0be76",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-fx-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "615685b408f2c834c4eb3d419a9f48da92a41d56",
+  "startedAt": "2026-12-16T22:04:55Z",
+  "completedAt": "2026-12-16T22:09:57Z",
+  "assigned": [
+    "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+    "lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec",
+    "lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+      "inputSha256": "881e7b73eb0b3759e72497b884597cecc513557a38cec937ae063cc64f910472",
+      "outputSha256": "81f20b990afa79aa428a03de45e74c370f4fb0028f86531072480a2fa7667e6c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus g1-fb f1] The record states the impact-report duty for every annex B (not annex A) permit application with an empty exceptions array and no link, but art. 205 § 2 of the same Code exempts the permit application from the impact-assessment formalities where the planning certificate application was already subject to an impact assessment and the permit application, filed within the art. 204 two-year period, matches the certificate or departs from it only on aspects outside annexes A and B (counter-exception: changes falling under annex B require a report under arts. 175/15 and following). This exemption is stated in the active record lk-50472125, which is neither linked nor mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception: under art. 205 § 2 the permit application is exempt from the impact-report formalities where the certificate application was subject to an impact assessment and the permit application, filed within the art. 204 period, matches the certificate or departs only on aspects outside annexes A and B; a change within annex B still requires a report under arts. 175/15 and following. Quote art. 205 § 2 (passage p-b431338dee4f067749534853) and add an EXCEPTION_TO/DEPENDS_ON link to lk-50472125.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 205 § 2 (p-b431338dee4f067749534853, in force 1 September 2019). Added an exception stating the exemption and its annex A/B counter-exception (annex B changes still need an impact report under arts. 175/15 ff.), quoting art. 205 § 2 (e17, e18) and its Justel marker (e19), and a DEPENDS_ON link to the ACTIVE record lk-50472125-f40c-4fac-849b-855fe40a869f, which is cross-referenced, not duplicated.",
+          "resolutionEvidence": ["p-b431338dee4f067749534853"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus g1-fa f1] The action says elements 1 to 5, 8 and 9 are required 'in every case', but element 5 is the EPB proposal 'dat eventueel wordt geëist', which the record's own second condition correctly limits to cases where the 2 May 2013 Brussels Air, Climate and Energy Code requires one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say 'elements 1 to 4, 8 and 9 in every case, element 5 where an EPB proposal is required, element 6 where an appropriate assessment is required and element 7 according to the project's characteristics'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Element 5 reads 'het EPB-voorstel dat eventueel wordt ge�ist'. The action now says elements 1 to 4, 8 and 9 in every case, element 5 where an EPB proposal is required, element 6 where an appropriate assessment is required and element 7 according to the project's characteristics.",
+          "resolutionEvidence": ["p-6cdfd03d113dd56f0741a8c4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus g1-fa f2] The limitation puts chapter IIIter at arts. 197/15 to 197/22 and says art. 197/19 is not in the extracted passages. In the archived consolidation chapter IIIter covers only arts. 197/19 to 197/22 (arts. 197/15 to 197/18 are section III of chapter IIIbis). Art. 197/19 is archived: § 2 applies chapter III of title IV, which contains arts. 175/15 to 175/17, to those applications unless chapter IIIter expressly provides otherwise. Arts. 197/20 to 197/22 remove the advisory consultations and the special publicity for the 1° to 3° applications, but they do not remove the impact-report duty. The effect therefore does not 'stay unknown'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Correct the article range to 197/19 to 197/22. State that under art. 197/19 § 2 the impact-report duty continues to apply to renewable-only applications covered by annex B, because chapter IIIter sets no derogation from it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the archived table of contents puts arts. 197/15 to 197/18 in chapter IIIbis (section III, appeal) and chapter IIIter at arts. 197/19 to 197/22. Art. 197/19 § 2 (p-854df7ed0e3b3575aea4aa98) applies chapter III of title IV (arts. 123/4 to 197, including arts. 175/15 to 175/17) unless chapter IIIter expressly provides otherwise; arts. 197/20 to 197/22 contain no derogation from the impact report. Corrected the range, replaced the unknown and added a scope condition quoting art. 197/19 § 2 (e20, e21); whether a renewable-energy project is listed in annex B stays unchecked.",
+          "resolutionEvidence": [
+            "p-854df7ed0e3b3575aea4aa98",
+            "p-924759a41fc0c37660bf7eab",
+            "p-2d53381212edcff5113b3b4d",
+            "p-db949777b8ed824b76538354"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus g1-fb f2] The limitation says art. 197/19 is not in the extracted passages and its effect on annex B projects stays unknown, but art. 197/19 is in the archived consolidation (passage p-854df7ed0e3b3575aea4aa98); its § 2 states that chapter III of title IV (which contains art. 175/16) applies to the chapter IIIter renewable-energy applications insofar as chapter IIIter does not expressly provide otherwise, and arts. 197/20 to 197/22 do not set aside the impact report.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the unknown with: art. 197/19 § 2 keeps chapter III of title IV, including art. 175/16, applicable to renewable-energy-only applications except where chapter IIIter provides otherwise; arts. 197/20 to 197/22 do not remove the impact report.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the archived table of contents puts arts. 197/15 to 197/18 in chapter IIIbis (section III, appeal) and chapter IIIter at arts. 197/19 to 197/22. Art. 197/19 § 2 (p-854df7ed0e3b3575aea4aa98) applies chapter III of title IV (arts. 123/4 to 197, including arts. 175/15 to 175/17) unless chapter IIIter expressly provides otherwise; arts. 197/20 to 197/22 contain no derogation from the impact report. Corrected the range, replaced the unknown and added a scope condition quoting art. 197/19 § 2 (e20, e21); whether a renewable-energy project is listed in annex B stays unchecked.",
+          "resolutionEvidence": [
+            "p-854df7ed0e3b3575aea4aa98",
+            "p-924759a41fc0c37660bf7eab",
+            "p-2d53381212edcff5113b3b4d",
+            "p-db949777b8ed824b76538354"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (only the Dutch Justel consolidation is archived)",
+        "Annexes A, B and F project lists (archived, not read for this record)",
+        "Government implementing decree on impact-report elements (not archived)"
+      ],
+      "notes": "Art. 205 § 2 exemption added as exception with DEPENDS_ON lk-50472125; art. 197/19 § 2 scope condition; chapter IIIter range corrected; element 5 conditional; 2026 paragraph of art. 175/16 restated."
+    },
+    {
+      "propositionId": "lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec",
+      "inputSha256": "dba193c731ec72628985e018153d16fd62a32115586aa6a4a2bab023ebc4c7a0",
+      "outputSha256": "3a5f43527647a101f294bbeeddb663ebac2027e05e4c4e546458a285e664258e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus g2-fa f1] The record lists only the Government's exemption, but art. 330 § 3, second paragraph (passage p-f088ab7783b911cb33ae949e, as replaced by ORD 2017-11-30/19, art. 230, in force 1 September 2019) applies art. 193 to applications for a simplified regularisation permit (acts and works carried out without a permit before 1 January 2000) 'met uitzondering van de vereiste om vóór elke bezetting over te gaan tot een controlebezoek'. For those permits the control visit before use does not apply. The exceptions list therefore misses a statutory exception in the same Code and overstates the rule's scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. 330 § 3, second paragraph: for a simplified regularisation permit under art. 330 § 3 (works carried out before 1 January 2000 without a required permit), the requirement of a control visit before any occupation does not apply; cite the passage p-f088ab7783b911cb33ae949e with an exact quote.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 330 § 3, second paragraph (as replaced by ORD 2017-11-30/19, art. 230, in force 1 September 2019) applies art. 193 to simplified regularisation permit applications 'met uitzondering van de vereiste om v��r elke bezetting over te gaan tot een controlebezoek'. The extraction places that paragraph in a passage labelled 'Art. 125' (p-c7c0164964e9e855d8101c04) directly after p-f088ab7783b911cb33ae949e. Added the exception with quotes e2 to e4 and a title clause; limitation explains the passage label.",
+          "resolutionEvidence": ["p-c7c0164964e9e855d8101c04", "p-f088ab7783b911cb33ae949e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7c0164964e9e855d8101c04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f088ab7783b911cb33ae949e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (only the Dutch Justel consolidation is archived)",
+        "Government decree exempting acts and works from the fire service control visit (not archived)"
+      ],
+      "notes": "Art. 330 § 3 exception (no control visit before occupation for simplified regularisation permits) added; title extended."
+    },
+    {
+      "propositionId": "lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143",
+      "inputSha256": "45dc05e7263ddde44f7665b526a52460f01600b97dbbc721de30d020be5796d3",
+      "outputSha256": "2c74f1ab7c0fabd52ba3310c77501e51fc6a9b6874b26a264f92aa1ad359ba1a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus g3-fa f1] The fourth condition is not a prerequisite of the art. 218/231 rule but a different rule: art. 177 § 2, 2° (delegated-official procedure) requires Royal Commission advice only where the application concerns the protected parts of a listed or protected property (or one under procedure), makes that advice binding to that extent, is 'onder voorbehoud van § 4' (Government exemption list) and has its own timing in art. 177 § 3 (30 days, procedure continues without late advice; possible 60-day extension for a further study). Listed as a condition it narrows or confuses the art. 218 trigger under AND logic, and it imports a second independently amendable requirement into an atomic successor. It also leaves unsaid that, for planning permits, the advice is 'already required and organised' by art. 177, so the art. 218 second-paragraph Government procedure with deemed favourable advice appears to apply only to other permits; the timing entry currently presents the deemed-favourable rule without that bound.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Remove the art. 177 § 2, 2° item from conditions (and e6 from the operative fields). In limitations, state that for urban planning permits the Commission's advice is required and organised by art. 177 §§ 2-4 (protected parts only, binding to that extent, subject to the § 4 exemption list and the § 3 periods), so that the second paragraph of art. 218 (Government-organised procedure, deemed favourable advice) applies only where no legislative provision already organises the advice; how art. 218 bears on works on non-protected parts of a listed property stays unknown. Optionally record art. 177 § 2, 2° as its own proposition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 177 §§ 2-4 (p-a51994d0af8062373c35767f) and art. 123/2 § 1, 3° (p-e89b27fae240e9dcd9310bea). Removed the art. 177 § 2, 2° item from the conditions. Limitations and a bounding timing item now state that permits for listed or protected property are issued by the delegated official and that art. 177 already requires and organises the Commission's advice (protected parts only, binding to that extent, subject to the § 4 list, § 3 periods), so the art. 218 Government-organised deemed-favourable procedure does not govern it; the effect of art. 218 on works on non-protected parts stays unknown. No separate art. 177 § 2, 2° record created.",
+          "resolutionEvidence": [
+            "p-a51994d0af8062373c35767f",
+            "p-e89b27fae240e9dcd9310bea",
+            "p-adbb267dd7b62d90f8718212"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus g3-fb f1] The art. 177 par. 2, 2deg consultation (protected parts only, binding on the delegated official, subject to art. 177 par. 4 exemptions and the art. 197/21 derogation) is a separate procedural rule with a narrower scope, listed here as a condition of the art. 218 advice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the art. 177 par. 2, 2deg statement to limitations as a related rule (or a RELATED relationship), noting its par. 4 reservation and the art. 197/21 derogation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same correction as the MAJOR finding: the art. 177 § 2, 2° rule moved out of the conditions into the limitations and a bounding timing item, with its § 4 reservation and the art. 197/21 derogation.",
+          "resolutionEvidence": ["p-a51994d0af8062373c35767f"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus g3-fa f2] The note on art. 197/21, fourth paragraph omits art. 197/19 § 1, second subparagraph: for a property under art. 123/2 § 1, 3° (listed, protected or under procedure) chapter IIIter applies only to applications for solar installations of 100 kW or less (1°), not to heat pumps or combinations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add that for listed or protected property (art. 123/2 § 1, 3°) chapter IIIter, and thus the art. 197/21 derogation, covers only the solar applications of art. 197/19 § 1, 1° (197/19 § 1, second subparagraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added to the limitation on art. 197/21: for a property under art. 123/2 § 1, 3°, chapter IIIter applies only to the solar applications of art. 197/19 § 1, 1° (art. 197/19 § 1, second subparagraph).",
+          "resolutionEvidence": ["p-854df7ed0e3b3575aea4aa98"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-adbb267dd7b62d90f8718212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (only the Dutch Justel consolidation is archived)",
+        "Government decree organising the art. 218 advice procedure (not archived)",
+        "Government exemption list under art. 177 § 4 (not archived)"
+      ],
+      "notes": "Art. 177 § 2, 2° removed from conditions; stated in limitations and a bounding timing item that art. 177 organises the advice for planning permits, so the art. 218 deemed-favourable procedure does not govern it; art. 197/19 § 1 limit for listed property added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 dependency cycles; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-fix/run-lr5-opus-w21-fx-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

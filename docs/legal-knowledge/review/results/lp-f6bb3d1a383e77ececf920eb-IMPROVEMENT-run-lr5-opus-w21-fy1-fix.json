@@ -1,0 +1,653 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f6bb3d1a383e77ececf920eb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-fy1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5289f701abdda21267fb611f577c892efb380ed2",
+  "startedAt": "2026-12-16T22:18:11Z",
+  "completedAt": "2026-12-16T22:25:29Z",
+  "assigned": [
+    "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+    "lk-217578b3-e045-48bf-97e7-d291f2fd60dd",
+    "lk-4417537f-e4be-4711-af21-026b962bd593",
+    "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+    "lk-0e1c6e85-7e54-4f77-90bc-cb398cece94f",
+    "lk-0f15d332-a4b9-4cac-93f6-5e8a15938f94",
+    "lk-1a2fe61d-a2a0-4838-bffe-1439139ebcde",
+    "lk-1c37d8a1-e197-4268-94bd-fae2ce96723b",
+    "lk-2a4e8cf3-4d84-4e10-a033-a884be733b1a",
+    "lk-3008a560-4ea0-4234-ae2d-4443b5180d43",
+    "lk-38a3ecd7-2d32-48ec-9b7f-c50ec3a6c258"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+      "inputSha256": "5f5829afd2850bb74953592f56054b38eb441e8559c8f24e001d91e16a7380cc",
+      "outputSha256": "23b826eee887e7e7dc4864b8b7f27ba2fb101174b871217e92446c6988188384",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus r1-fa f1] The 2026 paragraph derogates from 'het vierde lid' of art. 175/16, which is the rule that the opinion does not prevent later requests for additional information; for renewable-energy-only projects the scope and level of detail may not be widened after the opinion. The record states timing[2] without this limit and its limitation reads the derogation as relating to the scoping-opinion rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Restate the exception as a derogation from the fourth paragraph (timing[2]); qualify timing[2] accordingly and correct the limitation on paragraph counting.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in the archived Justel text (p-6cdfd03d113dd56f0741a8c4): art. 175/16 has four paragraphs before the 2026 addition (report with elements 1° to 9°; Government power; scoping opinion; later-request rule), so the derogation limits the later-request rule. Title, exception, timing[2] and limitations[1] now state that for a renewable-energy-only project the scope and level of detail may not be widened as a result of the opinion given, in derogation from the fourth paragraph; whether a later request within the opinion's scope stays possible is recorded as not settled by the text.",
+          "resolutionEvidence": ["p-6cdfd03d113dd56f0741a8c4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus r1-fa f2] The limitation says the Code's rules on time limits were not read; art. 12/1 (archived, p-62f595df2caef1ad2cdd0abf) counts periods from the day after receipt, includes the expiry day and moves an expiry on a Saturday, Sunday or public holiday to the next working day.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with the art. 12/1 counting rule.",
+          "resolutionNote": "Art. 12/1 re-read (p-62f595df2caef1ad2cdd0abf); quoted as e8 and e9, added to timing[0] and limitations[2] replaced with the counting rule.",
+          "resolutionEvidence": ["p-62f595df2caef1ad2cdd0abf"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "explanation": "[Opus r1-fb f1] The paragraph added by BESL 2026-07-09/28 derogates from the fourth paragraph, the later-request rule; for a renewable-energy-only project the authorities can therefore not later widen the scope or level of detail beyond the opinion. timing[2] states the later-request rule without this limit and the limitation reads the derogation as relating to the third paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Qualify timing[2] with the renewable-energy derogation from 20 August 2026, restate the exception as derogating from the fourth paragraph, and replace the limitation with the paragraph count from the archived text.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as f1: timing[2] now carries the fifth-paragraph derogation from 20 August 2026, the exception derogates from the fourth paragraph and limitations[1] gives the paragraph count read in the archived text.",
+          "resolutionEvidence": ["p-6cdfd03d113dd56f0741a8c4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (only the Dutch Justel consolidation is archived)",
+        "Government decree of 9 July 2026 (BESL 2026-07-09/28) itself (only its Justel consolidation marker is archived)"
+      ],
+      "notes": "Renewable-energy derogation reattached to the fourth paragraph (later-request rule) in title, exception, timing[2] and limitations; art. 12/1 counting rule added."
+    },
+    {
+      "propositionId": "lk-217578b3-e045-48bf-97e7-d291f2fd60dd",
+      "inputSha256": "29b96510978f94090e9f68a45def86dfc2611783da5088afb90083f7469fb32a",
+      "outputSha256": "528dc6198012b98790b84864d2261a703b05de611cd795473a53421f8d013a5b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus r1-fa f1] The actor 'the applicant (verzoeker) that asks for and obtains the mayor's exception' does not tell a construction company that the executing contractor is a verzoeker bound to post the mayor's decision on site (and jointly liable under art. 55).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "State in actor (and the title) that verzoeker (impétrant) is defined in art. 2, 6° as any person who intends to carry out, carries out or has carried out the worksite, or for whose account it is carried out; add the art. 2, 6° passage as evidence.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. The title and actor now quote that definition (French 'impétrant') and state that it covers the executing contractor and the person for whose account the works are carried out, with art. 55 (joint liability), art. 54 (lead verzoeker, coordination title not in force) and art. 2, 7° (coordinated verzoeker); the duty to state reasons is attributed to the verzoeker that files the exception request and the posting duty to the verzoeker of the worksite.",
+          "resolutionEvidence": [
+            "p-1526e6e76a12658c3029cfe5",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Actor restated under art. 2, 6° (verzoeker covers the executing contractor and the client), with arts. 2, 7°, 54 and 55; no other change."
+    },
+    {
+      "propositionId": "lk-4417537f-e4be-4711-af21-026b962bd593",
+      "inputSha256": "258bbc22a9d9cb091da6a0f8b8dad57dc9409513ffb95c32077c756e7141024d",
+      "outputSha256": "0fb61883ef60640c24fc2c2a102aa16544fc71ca44196f2ea037ce97c014e323",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus r1-fa f1] The actor 'the applicant (verzoeker) of a worksite' reads as the person who applied for the execution permit, whereas the contractor carrying out the works is itself bound by the art. 64, § 1 duty and jointly liable under art. 55.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "State in actor (and the title) that verzoeker (impétrant) is defined in art. 2, 6° as any person who intends to carry out, carries out or has carried out the worksite, or for whose account it is carried out; add the art. 2, 6° passage as evidence.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. The title and actor now quote that definition (French 'impétrant') and state that it covers the executing contractor and the person for whose account the works are carried out, with art. 55 (joint liability), art. 54 (lead verzoeker, coordination title not in force) and art. 2, 7° (coordinated verzoeker).",
+          "resolutionEvidence": [
+            "p-1526e6e76a12658c3029cfe5",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Actor restated under art. 2, 6° (verzoeker covers the executing contractor and the client), with arts. 2, 7°, 54 and 55; no other change."
+    },
+    {
+      "propositionId": "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+      "inputSha256": "35b1b6adcd40b42a5eb703c51582e2706842410862a9f13f18b7e60059d2de3f",
+      "outputSha256": "b6b29c20ca2df48505e452f95f11ca770e45b21d797339f8b185a8edcfec4e32",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of run-lr5-opus-w21-r1-fa f1 on lk-4417537f and lk-217578b3, verified in the archived Dutch text] The record renders 'verzoeker' (French 'impétrant') as 'applicant', which hides that under art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' the term covers the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out. Art. 59 puts the real-time reporting duty on 'de verzoeker of zijn afgevaardigde'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State the actor under the art. 2, 6° definition with that quote as evidence (noting art. 54, art. 55 and art. 2, 7° where relevant); where the rule by its nature binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Title and actor now state the verzoeker under that definition (executing contractor and client) or its delegate, with art. 55, art. 54 and art. 2, 7°, and quote decree art. 49, § 1, 1° for the deferred coordination title. Formal review reset to null.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c207ab6320f1e3fb76981340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Actor restated under art. 2, 6° with arts. 2, 7°, 54, 55 and decree art. 49, § 1, 1°; review reset."
+    },
+    {
+      "propositionId": "lk-0e1c6e85-7e54-4f77-90bc-cb398cece94f",
+      "inputSha256": "742d9d2f9abee050974be44c67910f7d4ec86f1448a98dd2b9056d49087d29c8",
+      "outputSha256": "d9b7fd0e2c2310b3815846a9f98b2cfe2f896287f318f555e7995979dbc812b1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of run-lr5-opus-w21-r1-fa f1 on lk-4417537f and lk-217578b3, verified in the archived Dutch text] The record renders 'verzoeker' (French 'impétrant') as 'applicant', which hides that under art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' the term covers the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out. The record's inferred actor names the 'applicant (verzoeker)' without the definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State the actor under the art. 2, 6° definition with that quote as evidence (noting art. 54, art. 55 and art. 2, 7° where relevant); where the rule by its nature binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. The inferred actor now quotes that definition (executing contractor and client); the article stays impersonal and not in force.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e72f7354ff8b3edf0f098b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fa5b573c948299ee2a1d3ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a8634d1a6752187a0a1c4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Inferred actor restated under art. 2, 6°; no other change."
+    },
+    {
+      "propositionId": "lk-0f15d332-a4b9-4cac-93f6-5e8a15938f94",
+      "inputSha256": "e57877215937faa1441ad43828d9d589578206692df2cd6197aae1052a5458cd",
+      "outputSha256": "e31e717dc7f25c5dbb9c00572337cc82a3a60bbb44791caff1511f0817bba50f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of run-lr5-opus-w21-r1-fa f1 on lk-4417537f and lk-217578b3, verified in the archived Dutch text] The record renders 'verzoeker' (French 'impétrant') as 'applicant', which hides that under art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' the term covers the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out. Art. 90 ties the photo duty to the filing of the start notice or execution declaration, so it binds the verzoeker that files it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the actor under the art. 2, 6° definition with that quote as evidence (noting art. 54, art. 55 and art. 2, 7° where relevant); where the rule by its nature binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' and art. 56, § 1 (p-731f741450df289ed4ed7933). Title and actor now state the verzoeker that files the start notice or execution declaration (for the start notice the verzoeker or delegate that obtained the permit), which may be the contractor or the client; arts. 54 and 55 (Book III) are noted as not covering art. 90 (Book IX) by their terms. Formal review reset to null.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be35dc6e58c9bff0139560b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Actor stated precisely as the verzoeker that files the notice or declaration; review reset."
+    },
+    {
+      "propositionId": "lk-1a2fe61d-a2a0-4838-bffe-1439139ebcde",
+      "inputSha256": "c05956219270193bc0cbb898c87c475ef1e5569fa42c9bbdb8b22978c8dc8093",
+      "outputSha256": "4c2d0ad0384f1375a54d1e139ae7244bf428f08af5acbd078542707c6f78b368",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of run-lr5-opus-w21-r1-fa f1 on lk-4417537f and lk-217578b3, verified in the archived Dutch text] The record renders 'verzoeker' (French 'impétrant') as 'applicant', which hides that under art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' the term covers the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out. The actor paraphrased the definition as 'every person who intends to carry out a site or for whose account it is carried out', omitting the person who carries out or has carried out the site.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "State the actor under the art. 2, 6° definition with that quote as evidence (noting art. 54, art. 55 and art. 2, 7° where relevant); where the rule by its nature binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' and decree art. 1, § 1 (p-be34825de552b81831c9c5c6), which applies the ordinance's art. 2 definitions. The actor now quotes the full definition; the limitation on the actor was aligned.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60be872c9e76563170ff6942",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be34825de552b81831c9c5c6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists",
+        "Annexes of the decree of 4 April 2019 (images in the Gazette)"
+      ],
+      "notes": "Actor completed with the full art. 2, 6° definition via decree art. 1, § 1; limitation aligned."
+    },
+    {
+      "propositionId": "lk-1c37d8a1-e197-4268-94bd-fae2ce96723b",
+      "inputSha256": "1844a5ca3cbd3726870e438757d620a9027c58a549c1737ca53c47047cb5f6a4",
+      "outputSha256": "18fdfbac1dee18be6734b6d99bac8d2ee3283b19c51e4f1be9f6aa8264d7763f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of run-lr5-opus-w21-r1-fa f1 on lk-4417537f and lk-217578b3, verified in the archived Dutch text] The record renders 'verzoeker' (French 'impétrant') as 'applicant', which hides that under art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' the term covers the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out. Art. 36, § 4 uses 'aanvrager' (the person who filed the execution-permit application), a narrower term than the defined 'verzoeker'; the record did not distinguish them or say that art. 74 names no actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State the actor under the art. 2, 6° definition with that quote as evidence (noting art. 54, art. 55 and art. 2, 7° where relevant); where the rule by its nature binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd', art. 36, § 4 and art. 72, § 2 (p-07c6530620c25539ce9780d5). Title and actor now state that the art. 36, § 4 referral right belongs to the aanvrager who filed the permit application, that art. 74 names no actor, and that whether another verzoeker may lodge a request is not settled by the text.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1a1697d7a5b6db1171db5f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc724b7ba77b8e2727b468c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c6530620c25539ce9780d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Actor stated precisely (aanvrager vs. defined verzoeker); art. 72, § 2 quoted."
+    },
+    {
+      "propositionId": "lk-2a4e8cf3-4d84-4e10-a033-a884be733b1a",
+      "inputSha256": "23b73c1b60cef2c56fa8909baf943560396c13907bb5d90e8d52c47c3f55bac3",
+      "outputSha256": "9933d65ed2567116c26a9773c64b08a5f71f5db40f118d9cc804dba5bc56db82",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of run-lr5-opus-w21-r1-fa f1 on lk-4417537f and lk-217578b3, verified in the archived Dutch text] The record renders 'verzoeker' (French 'impétrant') as 'applicant', which hides that under art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' the term covers the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out. Art. 87, § 1 charges the fee to 'de verzoeker die een aanvraag indient', so it binds the verzoeker that files.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "State the actor under the art. 2, 6° definition with that quote as evidence (noting art. 54, art. 55 and art. 2, 7° where relevant); where the rule by its nature binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' and art. 87, § 1 and § 2 (p-b2983cd1e722c5b58c0f14ae). Title, actor and exception now state the verzoeker that files the request, declaration or notice under that definition, with the coordinated-site sharing rule (art. 2, 7°; coordination title deferred by decree art. 49, § 1, 1°). Formal review reset to null.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2983cd1e722c5b58c0f14ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Actor stated precisely as the filing verzoeker; sharing rule quoted; review reset."
+    },
+    {
+      "propositionId": "lk-3008a560-4ea0-4234-ae2d-4443b5180d43",
+      "inputSha256": "8fcf6c668239504eb0ec96c8221e1cc0840e4228d60a30dc42301cc5ac20c165",
+      "outputSha256": "266b5d46078266ec856019a4cb5f3af444a60c8a80451a01ffa096d756b27cd2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of run-lr5-opus-w21-r1-fa f1 on lk-4417537f and lk-217578b3, verified in the archived Dutch text] The record renders 'verzoeker' (French 'impétrant') as 'applicant', which hides that under art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' the term covers the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out. The title and actor say 'the applicant'; only a limitation mentions the definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e12", "e13"],
+          "proposedCorrection": "State the actor under the art. 2, 6° definition with that quote as evidence (noting art. 54, art. 55 and art. 2, 7° where relevant); where the rule by its nature binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'. Title and actor now state the verzoeker under that definition (executing contractor and client), with art. 55, art. 54 and art. 2, 7°, and quote decree art. 49, § 1, 1° for the deferred coordination title, as in the twin records.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Actor restated under art. 2, 6° with arts. 2, 7°, 54, 55 and decree art. 49, § 1, 1°."
+    },
+    {
+      "propositionId": "lk-38a3ecd7-2d32-48ec-9b7f-c50ec3a6c258",
+      "inputSha256": "df01a44699b999a6ff7ea153ac39f409c5bfc291f996498c59f8508293ccd59a",
+      "outputSha256": "c9657853dfcd542eabcdf536ee858e578c00ea6df685bbf81e4180549eae30eb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Orchestrator, twin of run-lr5-opus-w21-r1-fa f1 on lk-4417537f and lk-217578b3, verified in the archived Dutch text] The record renders 'verzoeker' (French 'impétrant') as 'applicant', which hides that under art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' the term covers the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out. Art. 81, § 1, 2° names the 'institutionele verzoeker' (art. 2, 8°), rendered 'institutional applicant' without its definition; § 1, 1° reaches 'eenieder'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "State the actor under the art. 2, 6° definition with that quote as evidence (noting art. 54, art. 55 and art. 2, 7° where relevant); where the rule by its nature binds only the person filing an application or declaration, say so precisely.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in art. 2, 6° (p-1526e6e76a12658c3029cfe5): 'Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd' and art. 2, 8° (same passage). Title and actor now state that § 1, 1° reaches anyone and § 1, 2° the institutional verzoeker under art. 2, 8°; whether a private contractor for such a body is itself one is left open. The stale reference to the split lk-8c1151bc now names its successors. Formal review reset to null.",
+          "resolutionEvidence": ["p-1526e6e76a12658c3029cfe5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (only the Dutch Justel consolidation is archived)",
+        "Any commencement decree for the deferred coordination title (Book II, title 4) adopted after the archived Justel lists"
+      ],
+      "notes": "Actor restated (eenieder; art. 2, 8° institutional verzoeker); stale split reference updated; review reset."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
