@@ -298,6 +298,7 @@ class Executor:
         self._snapshots = {}
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
+        self._assessment_context = None
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -322,6 +323,19 @@ class Executor:
             else:
                 self._snapshots[validated] = queue.snapshot(self.root, with_commit=True)
         return self._snapshots[validated]
+
+    def assessment_context(self, snap):
+        """Read-only LR7 inputs for the pinned main snapshot. Never cache claims or staged results."""
+        from . import policy, quality
+        if self._assessment_context is None or self._assessment_context[0] is not snap:
+            schema, domains = quality.load_contract(self.root)
+            policies = policy.load(self.root / quality.REVIEW / "policy")
+            passages = quality.index_passages(self.root)
+            indexed = {f"{queue.RESULTS}/{name}": result for name, result in snap["results"]}
+            digests = {i: r["digest"] for i, r in snap["records"].items()}
+            incoming = quality.dependency_incoming(snap["raw"])
+            self._assessment_context = (snap, (schema, domains, policies, passages, indexed, digests, incoming))
+        return self._assessment_context[1]
 
     def validator(self):
         if self._validator is None:
@@ -869,12 +883,13 @@ def op_complete(ex, request, given):
 def op_status(ex, request, given):
     p = params(given, optional={"packageId": PACKAGE})
     led = ex.ledger_factory()
-    status = led.status(ex.now())
+    data = led.load()
+    status = led.status(ex.now(), data=data)
     if "packageId" in p:
         status = {k: [r for r in v if r["packageId"] == p["packageId"]] for k, v in status.items()}
     mine = [{k: c.get(k) for k in ("packageId", "role", "state", "fence", "expiresAt", "attempt")}
-            for c in led.load()["claims"] if c["session"] == request["sessionId"]]
-    return {"status": status, "summary": led.summary(), "ownClaims": mine}, {}
+            for c in data["claims"] if c["session"] == request["sessionId"]]
+    return {"status": status, "summary": led.summary(data=data), "ownClaims": mine}, {}
 
 
 def op_expire(ex, request, given):
@@ -990,14 +1005,18 @@ PASSAGES = "docs/legal-knowledge/generated/passages"
 def passage_sources(root, ids):
     """{passage ID: source ID} for the IDs found in the per-source passage files."""
     wanted, found = set(ids), {}
+    if not wanted:
+        return found
+    candidates = re.compile("|".join(re.escape(pid) for pid in sorted(wanted)))
     for path in sorted((pathlib.Path(root) / PASSAGES).glob("*.jsonl")):
         with open(path, encoding="utf-8") as handle:
             for line in handle:
-                for pid in wanted - set(found):
-                    if pid in line and json.loads(line).get("id") == pid:
+                if candidates.search(line):
+                    pid = json.loads(line).get("id")
+                    if pid in wanted and pid not in found:
                         found[pid] = path.stem
-        if len(found) == len(wanted):
-            break
+                        if len(found) == len(wanted):
+                            return found
     return found
 
 
@@ -1008,11 +1027,23 @@ def op_source_passages(ex, request, given):
     missing = [i for i in p["passageIds"] if i not in sources]
     if missing:
         raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"not in the passage index: {', '.join(missing)}")
+    groups = {}
     for passage in p["passageIds"]:
-        run = ex.tools.run("legal-index.py", "--passage", passage, "--source", sources[passage])
-        if run["exitCode"] != 0:
-            raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"{passage}: {tail(run['stderr'] or run['stdout'], 300)}")
-        files[f"passages/{passage}.txt"] = run["stdout"].encode()
+        groups.setdefault(sources[passage], []).append(passage)
+    for source, ids in groups.items():
+        if len(ids) == 1:
+            passage = ids[0]
+            run = ex.tools.run("legal-index.py", "--passage", passage, "--source", source)
+            if run["exitCode"] != 0:
+                raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"{passage}: {tail(run['stderr'] or run['stdout'], 300)}")
+            files[f"passages/{passage}.txt"] = run["stdout"].encode()
+        else:
+            with tempfile.TemporaryDirectory() as temp:
+                run = ex.tools.run("legal-index.py", "--passages", *ids, "--source", source, "--output-dir", temp)
+                if run["exitCode"] != 0:
+                    raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"{source}: {tail(run['stderr'] or run['stdout'], 300)}")
+                for passage in ids:
+                    files[f"passages/{passage}.txt"] = (pathlib.Path(temp) / (passage + ".txt")).read_bytes()
     return {"passages": sorted(files)}, files
 
 
@@ -1633,12 +1664,15 @@ def op_submit_result(ex, request, given):
     if phase in REVIEW_PHASES:
         if p.get("propositions"):
             raise invalid("a review submits findings only; corrections are an IMPROVEMENT under an IMPROVER claim")
+        # Rebuild from the complete current main + staged result population for each submission.
+        # A cached main-only index would miss a newly staged improvement and weaken independence.
+        writers_index = protocol.writer_index(known)
         own = [i["propositionId"] for i in result["items"]
-               if request["sessionId"] in protocol.writers(known, i["propositionId"], i["inputSha256"])]
+               if request["sessionId"] in protocol.indexed_writers(writers_index, i["propositionId"], i["inputSha256"])]
         if own:
             raise Refusal("CONFLICT", "SELF_REVIEW", "a reviewer may not review a digest it wrote: "
                                                      + ", ".join(sorted(own)))
-        for qa_id, a in check_assessments(ex, snap, result, name, known, p.get("assessments") or []):
+        for qa_id, a in check_assessments(ex, snap, result, name, writers_index, p.get("assessments") or []):
             files[f"/submissions/{request['requestId']}/assessments/{qa_id}.json"] = pretty(a)
     elif p.get("assessments"):
         raise invalid("assessments describe a review; an IMPROVEMENT result carries none")
@@ -1680,22 +1714,19 @@ def assessment_list(value, name):
     return value
 
 
-def check_assessments(ex, snap, result, name, known, assessments):
+def check_assessments(ex, snap, result, name, writers_index, assessments):
     """LR7 quality assessments of the submitted review (quality-assessment.schema.json). Each must name this result
     (resultReference, resultSha256), its reviewer session and a reviewed digest, and be fresh against main: the
     same checks the projection applies. A refusal for a stale binding carries the expected digests."""
     if not assessments:
         return []
-    from . import policy, quality
-    schema, domains = quality.load_contract(ex.root)
+    from . import quality
+    schema, domains, policies, passages, main_results, digests, incoming = ex.assessment_context(snap)
     reference = f"{queue.RESULTS}/{name}"
-    indexed = {f"{queue.RESULTS}/{filename}": previous for filename, previous in snap["results"]}
-    indexed[reference] = result
-    policies = policy.load(ex.root / quality.REVIEW / "policy")
-    registry = queue.read_sources(ex.root)
-    passages = quality.index_passages(ex.root)
+    # Overlay only this result without mutating the shared pinned main context.
+    indexed = {**main_results, reference: result}
+    registry = snap["sources"]
     raw = snap["raw"]
-    digests = {i: r["digest"] for i, r in snap["records"].items()}
     out, seen = [], set()
     for n, a in enumerate(assessments):
         where = f"assessments[{n}]"
@@ -1703,15 +1734,18 @@ def check_assessments(ex, snap, result, name, known, assessments):
             if a.get("resultReference") != reference:
                 raise ValueError(f"resultReference must be {reference}")
             pid = a.get("propositionId")
-            writers = protocol.writers(known, pid, a.get("propositionDigest")) if pid in raw else set()
+            digest = a.get("propositionDigest")
+            writers = (protocol.indexed_writers(writers_index, pid, digest)
+                       if pid in raw and isinstance(digest, str) else set())
             stale = quality.validate_assessment(a, schema, domains, raw, digests, registry, indexed, policies,
-                                                passages, writers=writers)
+                                                passages, writers=writers, incoming=incoming)
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
             raise Refusal("INVALID", "ASSESSMENT_INVALID", f"{where}: {error}"[:1500]) from None
         if stale:
             item = next(i for i in result["items"] if i["propositionId"] == pid)
             expected = quality.dependencies(raw, digests, pid, [x for x in [
-                a["dimensions"].get("uniqueness", {}).get("canonicalId")] if x] + list(item.get("dependencyDigests", {})))
+                a["dimensions"].get("uniqueness", {}).get("canonicalId")] if x] + list(item.get("dependencyDigests", {})),
+                                            incoming=incoming)
             refs = {e for d in list(a["dimensions"].values()) + list(a["productRelevance"].values())
                     for e in d["evidenceRefs"] if e.startswith("p-")}
             sources = (quality.source_binding(raw, registry, {pid, *expected}, result, refs, passages)
@@ -2443,6 +2477,17 @@ SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claim
                         "submit.result", "submit.temporal"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
+
+# Only explicitly audited handlers that never need PDF extraction or evidence caches.
+LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status"})
+
+
+def lightweight_read_only(raw):
+    try:
+        operation = json.loads(raw).get("operation") if len(raw) <= MAX_REQUEST_BYTES else None
+    except (ValueError, AttributeError, UnicodeDecodeError):
+        return False
+    return isinstance(operation, str) and operation in LIGHTWEIGHT_READ_ONLY
 
 
 def lane_of(raw):
