@@ -881,9 +881,15 @@ def combined_changes(q, data, owner):
     return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
 
-def verified_tree(q, root, changes):
+def verified_tree(q, root, changes, *, existing_commit=False):
     store = local_store(q)
     expected = git_call(store.combined_tree, root, changes) if store is not None else None
+    if existing_commit and expected is not None:
+        # Final reconciliation independently reconstructs the tree locally.
+        # The immediately following commit_matches() compares it with the
+        # existing GitHub commit's tree and ordered parents. Recreating the
+        # same remote tree here adds a write without strengthening that proof.
+        return expected
     actual = group_write(q, "POST", "/git/trees", {"base_tree": root, "tree": changes}, "CREATE_TREE")["sha"]
     require(expected is None or actual == expected, "GitHub combined tree differs from local Git tree")
     return actual
@@ -1177,8 +1183,18 @@ def group_ci(q, pr, workflow):
         raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
     if state == "pending":
         run = q.latest_run(runs, head, ref)
-        if q.now() - q.parse_time(run["created_at"]) > q.datetime.timedelta(minutes=q.CI_STUCK_MINUTES):
-            raise _recovery.InfrastructureFailure("COMBINED_CI", "CI_STUCK")
+        # Match the ordinary queue's reservation policy: waiting for a runner
+        # is not active validation. Abandon only the integration reservation
+        # (or optional preparation), never mark an untested source as green.
+        waiting_for_runner = run["status"] in {"queued", "requested", "waiting", "pending"}
+        limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting_for_runner else q.CI_STUCK_MINUTES
+        age = q.now() - q.parse_time(run["created_at"])
+        if age > q.datetime.timedelta(minutes=limit):
+            reason = "CI_RUNNER_WAIT_EXHAUSTED" if waiting_for_runner else "CI_STUCK"
+            batch_diagnostic(q, "validation_reservation_expired", pr=pr["number"], head=head,
+                             workflow=workflow, status=run["status"], limitMinutes=limit,
+                             ageSeconds=int(age.total_seconds()), reason=reason)
+            raise _recovery.InfrastructureFailure("COMBINED_CI", reason)
         return "busy"
     if state == "failed":
         run = q.latest_run(runs, head, ref)
@@ -1270,7 +1286,7 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
             if state == "busy":
                 return "busy"
             require(state == "success", "combined LR7 reconciliation failed")
-        tree = verified_tree(q, root, changes)
+        tree = verified_tree(q, root, changes, existing_commit=True)
         head = pr["head"]["sha"]
         require(commit_matches(q, head, data, tree), "combined commit differs from exact planned tree")
         fresh = q.api("GET", f"/pulls/{pr['number']}")
