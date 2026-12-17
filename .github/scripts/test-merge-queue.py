@@ -934,6 +934,22 @@ class QueueSimulation(unittest.TestCase):
         self.assertIn("no longer holding the queue", self.decisions(1)[0][1])
         self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
 
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 10)
+    def test_runner_wait_releases_reservation_without_merging_unvalidated_head(self):
+        self.gh.add(1)
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+        self.gh.up_to_date.add("h1")
+        run = self.gh.runs["h1"][-1]
+        run.update(status="queued", conclusion=None, created_at="2026-12-14T11:55:00Z")
+        self.sweep()
+        self.assertEqual(self.gh.updates(), [])
+        run["created_at"] = "2026-12-14T11:49:00Z"
+        self.sweep()
+        self.assertTrue(any("no longer holding the queue" in reason for _, reason in self.decisions(1)))
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+        self.assertEqual(self.gh.merges(), [])
+
     def test_legal_research_branch_behind_main_is_synchronized(self):
         # Regression (#164, #188 on 14 Dec 2026): research branches that touch legal files stayed
         # queue:stale for ever because only the Factory or a maintainer was allowed to sync them.
@@ -1483,8 +1499,11 @@ class FormattingRepair(unittest.TestCase):
 
     def test_ci_failure_shape(self):
         aggregate = job(2, q.CHECK, "failure", ["Require every selected job to succeed"])
-        formatting = job(1, "Legal formatting and repository checks", "failure", ["Format legal JSON"])
+        formatting = job(1, "Legal formatting and repository checks", "failure", ["Check changed reduced-scope files with locked Prettier"])
         self.assertTrue(q.format_jobs_only([formatting, aggregate]))
+        workflow = (pathlib.Path(__file__).resolve().parents[1] / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        for step in q.FORMAT_JOB_STEPS.values():
+            self.assertIn(f"- name: {step}\n", workflow)
         self.assertFalse(q.format_jobs_only([formatting, aggregate,
                                             job(3, "Legal knowledge index", "failure", ["Test discovery"])]))
         self.assertFalse(q.format_jobs_only([job(1, "Legal formatting and repository checks", "failure",
@@ -1514,7 +1533,7 @@ class FormattingRepair(unittest.TestCase):
                 writes.append((method, route, body))
                 return {"sha": "tree2" if route == "/git/trees" else "new"}
             if route.startswith("/actions/runs/"):
-                return {"jobs": [job(1, "Legal formatting and repository checks", "failure", ["Format legal JSON"])]}
+                return {"jobs": [job(1, "Legal formatting and repository checks", "failure", ["Check changed reduced-scope files with locked Prettier"])]}
             if route == "/git/commits/head":
                 return {"message": "agent edit", "tree": {"sha": "tree"}}
             if route == "/git/blobs/blob":
