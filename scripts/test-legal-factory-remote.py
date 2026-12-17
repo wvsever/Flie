@@ -576,6 +576,31 @@ class PendingLaneRoutingTest(Fixture):
 
 
 class PublicationLaneTest(Fixture):
+    def test_only_disjoint_fenced_queue_syncs_can_overlap(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        base, head, other = ("a" * 40, "b" * 40, "c" * 40)
+        session = "flie-merge-queue"
+        branch = remote.REQUEST_PREFIX + session
+        def row(target, expected_base=base, expected_head=head):
+            rid = "fr-" + str(uuid.uuid4())
+            body = {"operation": "publish.sync", "requestId": rid, "sessionId": session,
+                    "baseCommit": expected_base, "parameters": {"publicationRequestId": target,
+                    "expectedBase": expected_base, "expectedHead": expected_head}}
+            return ("", f"{remote.REQUEST_DIR}/{rid}.json", json.dumps(body).encode())
+        a, b = ("fr-" + str(uuid.uuid4()) for _ in range(2))
+        first, second = row(a), row(b, expected_head=other)
+        self.assertTrue(cli.independent_queue_syncs(branch, [first, second], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, row(a)], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, row(b, other)], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, second], {b}))
+        self.assertFalse(cli.independent_queue_syncs(remote.REQUEST_PREFIX + SESSION_A, [first, second], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, second, ("", "bad", b"{}")], set()))
+        value = json.loads(second[2])
+        value["parameters"].pop("expectedHead")
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, (*second[:2], json.dumps(value).encode())], set()))
+
     def test_independent_claim_completes_while_publication_is_validating(self):
         from concurrent.futures import ThreadPoolExecutor
 
@@ -1169,6 +1194,54 @@ class AssessmentTest(Fixture):
                 "resultReference": name, "resultSha256": queue.sha(review), "provenance": "INDEPENDENT_SEMANTIC",
                 "dimensions": dims, "productRelevance": {"construction": dim},
                 "findingSubcodes": [{"findingId": "f1", "subcode": "OUTSIDE_PRODUCT_SCOPE"}]}
+
+    def test_pinned_assessment_context_reuses_static_inputs_and_keeps_stale_refusal(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        good = self.assessment(review)
+        with mock.patch.object(quality, "index_passages", wraps=quality.index_passages) as passages, \
+                mock.patch.object(quality, "dependency_incoming", wraps=quality.dependency_incoming) as incoming:
+            for assessment, expected in ((dict(good, sourceDigests={"src-a": "d" * 64}), "STALE"),
+                                         (dict(good, resultSha256="0" * 64), "INVALID"),
+                                         (good, "OK")):
+                response = self.send(ex, self.request("submit.result", {"fence": fence, "result": review,
+                                                                       "assessments": [assessment]}, SESSION_B),
+                                     SESSION_B)
+                self.assertEqual(response["status"], expected, response["errors"])
+            self.assertEqual(passages.call_count, 1)
+            self.assertEqual(incoming.call_count, 1)
+
+    def test_dependency_index_preserves_transitive_and_missing_bindings(self):
+        raw = {"a": {"relationships": [{"type": "DEPENDS_ON", "target": "missing"}]},
+               "b": {"relationships": [{"type": "EXCEPTION_TO", "target": "a"}]},
+               "c": {"relationships": [{"type": "DEFINES", "target": "b"}]}}
+        digests = {"a": "ha", "b": "hb", "c": "hc"}
+        incoming = quality.dependency_incoming(raw)
+        self.assertEqual(quality.dependencies(raw, digests, "a", incoming=incoming),
+                         {"b": "hb", "c": "hc", "missing": None})
+        for pid in raw:
+            self.assertEqual(quality.dependencies(raw, digests, pid, ["unknown"], incoming=incoming),
+                             quality.dependencies(raw, digests, pid, ["unknown"]))
+        self.assertNotIn("unknown", incoming)
+
+    def test_writer_index_matches_independence_oracle_including_successors(self):
+        records = [
+            {"phase": "IMPROVEMENT", "actor": {"sessionId": SESSION_A},
+             "items": [{"propositionId": pid(1), "inputSha256": "old", "outputSha256": "new",
+                        "successorIds": [pid(2)]}]},
+            {"phase": "IMPROVEMENT", "actor": {"sessionId": SESSION_B},
+             "items": [{"propositionId": pid(1), "inputSha256": "same", "outputSha256": "same"},
+                       {"propositionId": pid(2), "inputSha256": "old", "outputSha256": "new"}]},
+            {"phase": "FINAL_REVIEW", "actor": {"sessionId": SESSION_B}, "items": []},
+        ]
+        index = protocol.writer_index(records)
+        for ident in (pid(1), pid(2), pid(3)):
+            for digest in ("old", "new", "same", "unknown"):
+                self.assertEqual(protocol.indexed_writers(index, ident, digest),
+                                 protocol.writers(records, ident, digest))
+        self.assertEqual(protocol.indexed_writers(index, pid(2), "unknown"), {SESSION_A})
+        self.assertEqual(protocol.indexed_writers(index, pid(2), "new"), {SESSION_A, SESSION_B})
 
     def test_assessment_is_checked_staged_and_published(self):
         ex = self.runner()

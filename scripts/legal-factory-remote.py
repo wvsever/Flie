@@ -294,6 +294,40 @@ def cmd_process(args):
     return 0
 
 
+def independent_queue_syncs(branch, rows, known_pending):
+    """Only independent, explicitly fenced, same-base queue syncs may overlap.
+
+    Do not parallelize arbitrary sessions, mixed operations, dependent
+    requests or duplicate targets. Each selected row still passes the full
+    process_branch/Executor validation and atomic response/publication CAS.
+    """
+    if branch != remote.REQUEST_PREFIX + "flie-merge-queue" or len(rows) < 2:
+        return False
+    bases, targets, ids = set(), set(), set()
+    try:
+        for _, path, raw in rows:
+            request = json.loads(raw)
+            p = request["parameters"]
+            rid = request["requestId"]
+            target = p["publicationRequestId"]
+            base, head = p["expectedBase"], p["expectedHead"]
+            if (request["operation"] != "publish.sync" or request["sessionId"] != "flie-merge-queue"
+                    or request["baseCommit"] != base or not remote.REQUEST_ID.fullmatch(rid)
+                    or path != f"{remote.REQUEST_DIR}/{rid}.json"
+                    or not remote.REQUEST_ID.fullmatch(target)
+                    or not remote.protocol.COMMIT.fullmatch(base)
+                    or not remote.protocol.COMMIT.fullmatch(head)
+                    or request_dependencies(raw) & known_pending
+                    or target in targets or rid in ids):
+                return False
+            bases.add(base)
+            targets.add(target)
+            ids.add(rid)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+    return len(bases) == 1
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
@@ -376,12 +410,12 @@ def cmd_sweep(args):
         passes += 1
         before = sum(statuses.values())
         deferred = set()
-        def visit(worker, sha, branch):
+        def visit(worker, sha, branch, rows=None):
             local_statuses = collections.Counter()
             local_deferred = set()
             try:
                 process_branch(worker, branch, sha, main_ref, args.lane, answered, local_statuses,
-                               active[branch], known_pending, cycles, local_deferred)
+                               active[branch] if rows is None else rows, known_pending, cycles, local_deferred)
                 return local_statuses, local_deferred, 0, 0
             except SystemExit as error:
                 print(f"{branch}: skipped: {error}", file=sys.stderr)
@@ -413,8 +447,8 @@ def cmd_sweep(args):
             visited += 1
             if args.lane == "publication":
                 pub_rows = lane_rows
-                # Keep sync operations sequential (shared publication branches), and
-                # preserve each request branch's internal ordering.
+                # General publication branches keep their internal ordering.
+                # The narrow fenced queue-sync cohort is handled separately below.
                 if args.publication_workers > 1 and all(json.loads(raw).get("operation") == "publish.prepare"
                                                         for raw in pub_rows):
                     parallel.append((sha, branch))
@@ -429,7 +463,21 @@ def cmd_sweep(args):
                     collect(future.result())
             ex.store.refresh()
         for sha, branch in sequential:
-            collect(visit(ex, sha, branch))
+            rows = active[branch]
+            if (args.lane == "publication" and args.publication_workers > 1
+                    and independent_queue_syncs(branch, rows, known_pending)):
+                # Separate executors and private response-store refs; the
+                # shared response ref arbitrates each atomic push via CAS.
+                # No other publication branch visit overlaps this cohort.
+                print(f"Parallel fenced queue syncs: {len(rows)} requests, "
+                      f"{args.publication_workers} workers", flush=True)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
+                    futures = [pool.submit(visit, executor(args), sha, branch, [row]) for row in rows]
+                    for future in futures:
+                        collect(future.result())
+                ex.store.refresh()
+            else:
+                collect(visit(ex, sha, branch))
         processing_seconds += time.monotonic() - processing_started
         # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
         if failed or skipped or sum(statuses.values()) == before:
