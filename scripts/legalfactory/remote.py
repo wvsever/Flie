@@ -294,6 +294,7 @@ class Executor:
         self.ledger_factory, self.store = ledger_factory, store
         self._snapshot_fn = snapshot
         self._snapshots = {}
+        self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
@@ -312,7 +313,7 @@ class Executor:
             if self._snapshot_fn:
                 self._snapshots[validated] = self._snapshot_fn(validated)
             elif validated:
-                snap = queue.snapshot(self.root, with_commit=True)
+                snap = self.snapshot(False)
                 graph_ok, _ = queue.validate_graph(snap["raw"])
                 evidence_ok = queue.validate_evidence(self.root, snap["raw"], snap["sources"], snap["digestFn"])
                 self._snapshots[validated] = queue.revalidate(snap, graph_ok, evidence_ok)
@@ -720,7 +721,8 @@ def op_claim(ex, request, given):
         try:
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
-                                                package["assessmentAsOf"], led.load(), ex.now())
+                                                package["assessmentAsOf"], led.load(), ex.now(),
+                                                run_reports=ex._remediation_reports)
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if not any(k["packageId"] == package["packageId"] for k in recheck["recheckPackages"]):
@@ -733,7 +735,8 @@ def op_claim(ex, request, given):
             claim_now = ex.now()
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
-                                                claim_now.date().isoformat(), led.load(), claim_now)
+                                                claim_now.date().isoformat(), led.load(), claim_now,
+                                                run_reports=ex._remediation_reports)
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if (recheck["counts"]["RECHECK"] or
@@ -989,7 +992,8 @@ def op_remediation_plan(ex, request, given):
     package = ex.find_package(request, p)
     try:
         plan = improvement.plan_rejected(ex.root, ex.snapshot(True), package, p["selectedIds"],
-                                         p["asOf"], ex.ledger(request).load(), ex.now())
+                                         p["asOf"], ex.ledger(request).load(), ex.now(),
+                                         run_reports=ex._remediation_reports)
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"],
@@ -1003,7 +1007,8 @@ def op_remediation_discover(ex, request, given):
         raise invalid("asOf cannot lie in the future")
     snap = ex.snapshot(True)
     try:
-        plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now())
+        plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now(),
+                                         run_reports=ex._remediation_reports)
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
