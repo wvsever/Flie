@@ -8,6 +8,7 @@ JSON response on the response branch, where any session reads it as an ordinary 
 Nothing here calls a model, uses a secret beyond the workflow's own token, runs a command named by a request or
 writes to main. Request payloads, proposition text and legal documents are untrusted data: every parameter is checked
 against a fixed type and pattern, and external programs run only with argument lists built from checked values."""
+import concurrent.futures
 import datetime
 import hashlib
 import json
@@ -17,6 +18,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 from . import claims, contextview, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
@@ -1956,13 +1958,35 @@ def run_check(ex, cwd, name, script, *args):
             "seconds": run["seconds"], "output": tail(run["stdout"] + run["stderr"], 3000)}
 
 
+# A publication sweep already permits multiple independent worktrees. Allow at
+# most one additional validation worker per process, not one per publication.
+_PUBLICATION_CHECK_SLOT = threading.BoundedSemaphore(1)
+
+
 def default_publish_checks(ex, worktree, base_ref):
-    return [run_check(ex, worktree, "guard", "legal-factory.py", "guard", "--base", base_ref, "--worktree"),
-            run_check(ex, worktree, "results", "legal-factory.py", "validate"),
-            run_check(ex, worktree, "graph", "legal-factory.py", "graph"),
-            run_check(ex, worktree, "navigation index", "legal-factory.py", "navindex", "--check"),
-            run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind"),
-            assessment_check(ex, worktree)]
+    """Run every check on the same prepared worktree; preserve the report order.
+    Structural checks are read-only. Keep evidence and quality checks together
+    and sequential because they can share validation caches. The worktree is
+    never committed or removed until both groups have completed."""
+    def structural():
+        return [run_check(ex, worktree, "guard", "legal-factory.py", "guard", "--base", base_ref, "--worktree"),
+                run_check(ex, worktree, "results", "legal-factory.py", "validate"),
+                run_check(ex, worktree, "graph", "legal-factory.py", "graph"),
+                run_check(ex, worktree, "navigation index", "legal-factory.py", "navindex", "--check")]
+
+    def semantic():
+        return [run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind"),
+                assessment_check(ex, worktree)]
+
+    if not _PUBLICATION_CHECK_SLOT.acquire(blocking=False):
+        return structural() + semantic()
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            future = pool.submit(semantic)
+            rows = structural()
+            return rows + future.result()
+    finally:
+        _PUBLICATION_CHECK_SLOT.release()
 
 
 def assessment_check(ex, worktree):
