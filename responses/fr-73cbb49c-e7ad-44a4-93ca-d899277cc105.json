@@ -1,0 +1,200 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T15:44:17Z",
+  "executorCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "requestCommit": "f96b041e09d5177fda946ffd414e93f740645021",
+  "runAttempt": "1",
+  "runId": "50091636892",
+  "startedAt": "2026-12-17T15:44:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 231785,
+   "path": "responses/fr-73cbb49c-e7ad-44a4-93ca-d899277cc105/results.jsonl",
+   "sha256": "b0582fb59acfb1519db9c64b966b40b19a486ef8d915f147cdafc336d715d212"
+  }
+ ],
+ "operation": "retrieval.query",
+ "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc105",
+ "requestSha256": "b9e4a202b73a059a1e9521ace2cfdacfa24651a413b7b130b11daaee83e6c7c9",
+ "result": {
+  "asOf": "2026-12-17",
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "committedDomains": [
+   "construction"
+  ],
+  "corpusDigest": "501fac5a656ce1a06484daf74dc0f424cae64b62fc43b64c1dbf846737f269b3",
+  "domain": "construction",
+  "domains": {
+   "cleaning": "CANDIDATE",
+   "construction": "CURRENT",
+   "employment-agencies": "CANDIDATE",
+   "logistics": "CANDIDATE",
+   "maintenance": "CANDIDATE",
+   "manufacturing": "CANDIDATE"
+  },
+  "evidenceValidationPerformed": true,
+  "file": "results.jsonl",
+  "modes": {
+   "ACTIONABLE": 112,
+   "CONTEXTUAL": 11,
+   "EXCLUDED": 0,
+   "HISTORICAL": 3,
+   "RESTRICTED": 8376
+  },
+  "modesAsked": [
+   "RESTRICTED"
+  ],
+  "notice": "Research only: no retrieval mode certifies compliance or permits an executable rule (ADR 0025); applicability to a scenario must still be confirmed; RESTRICTED records never support an affirmative answer.",
+  "policyVersion": "2.1.0",
+  "propositions": 8502,
+  "restrictedFirstReason": {
+   "formal status REJECTED": 1186,
+   "historical record without a passed review": 34,
+   "legal force UNKNOWN at 2026-12-17": 4422,
+   "lifecycle MERGED": 25,
+   "lifecycle SPLIT": 556,
+   "lifecycle SUPERSEDED": 10,
+   "not factory-ready": 1950,
+   "review status FAILED": 117,
+   "review status STALE": 76
+  },
+  "restrictionDiagnostics": {
+   "actionableUnknownDimensions": {
+    "applicability": 112,
+    "domainRelevance": 112
+   },
+   "existingGateReadyByMode": {
+    "ACTIONABLE": 112,
+    "CONTEXTUAL": 11,
+    "EXCLUDED": 0,
+    "HISTORICAL": 3,
+    "RESTRICTED": 4422
+   },
+   "modesByPriority": {
+    "P0": {
+     "ACTIONABLE": 23,
+     "CONTEXTUAL": 1,
+     "EXCLUDED": 0,
+     "HISTORICAL": 3,
+     "RESTRICTED": 1321
+    },
+    "P1": {
+     "ACTIONABLE": 60,
+     "CONTEXTUAL": 0,
+     "EXCLUDED": 0,
+     "HISTORICAL": 0,
+     "RESTRICTED": 2764
+    },
+    "P2": {
+     "ACTIONABLE": 29,
+     "CONTEXTUAL": 10,
+     "EXCLUDED": 0,
+     "HISTORICAL": 0,
+     "RESTRICTED": 2672
+    },
+    "P3": {
+     "ACTIONABLE": 0,
+     "CONTEXTUAL": 0,
+     "EXCLUDED": 0,
+     "HISTORICAL": 0,
+     "RESTRICTED": 1424
+    },
+    "UNKNOWN": {
+     "ACTIONABLE": 0,
+     "CONTEXTUAL": 0,
+     "EXCLUDED": 0,
+     "HISTORICAL": 0,
+     "RESTRICTED": 195
+    }
+   },
+   "notice": "Observed conditions overlap and may not independently determine the mode. Unknown relevance/applicability are not established legal defects. Counts do not authorize remediation, confirm scenario applicability or change retrieval gates.",
+   "restrictedFormalRejections": 1187,
+   "restrictedGateReadyWithUnknownLegalForce": 4422,
+   "restrictedObservedConditions": {
+    "ADVERSE_ASSESSMENT": 164,
+    "APPLICABILITY_UNKNOWN": 8376,
+    "DOMAIN_RELEVANCE_UNKNOWN": 8376,
+    "EXISTING_GATE_NOT_READY": 3954,
+    "FORMAL_REJECTION": 1187,
+    "LEGAL_FORCE_UNKNOWN": 8308,
+    "REVIEW_BLOCKED": 87,
+    "REVIEW_FAILED": 1304,
+    "REVIEW_PENDING": 1945,
+    "REVIEW_STALE": 618,
+    "SUCCESSOR_LIFECYCLE": 591
+   },
+   "restrictedObservedConditionsByPriority": {
+    "P0": {
+     "ADVERSE_ASSESSMENT": 48,
+     "APPLICABILITY_UNKNOWN": 1321,
+     "DOMAIN_RELEVANCE_UNKNOWN": 1321,
+     "EXISTING_GATE_NOT_READY": 99,
+     "FORMAL_REJECTION": 48,
+     "LEGAL_FORCE_UNKNOWN": 1310,
+     "REVIEW_BLOCKED": 20,
+     "REVIEW_FAILED": 48,
+     "REVIEW_STALE": 31,
+     "SUCCESSOR_LIFECYCLE": 42
+    },
+    "P1": {
+     "ADVERSE_ASSESSMENT": 48,
+     "APPLICABILITY_UNKNOWN": 2764,
+     "DOMAIN_RELEVANCE_UNKNOWN": 2764,
+     "EXISTING_GATE_NOT_READY": 473,
+     "FORMAL_REJECTION": 48,
+     "LEGAL_FORCE_UNKNOWN": 2757,
+     "REVIEW_BLOCKED": 45,
+     "REVIEW_FAILED": 48,
+     "REVIEW_STALE": 380,
+     "SUCCESSOR_LIFECYCLE": 411
+    },
+    "P2": {
+     "ADVERSE_ASSESSMENT": 65,
+     "APPLICABILITY_UNKNOWN": 2672,
+     "DOMAIN_RELEVANCE_UNKNOWN": 2672,
+     "EXISTING_GATE_NOT_READY": 1786,
+     "FORMAL_REJECTION": 489,
+     "LEGAL_FORCE_UNKNOWN": 2622,
+     "REVIEW_BLOCKED": 17,
+     "REVIEW_FAILED": 569,
+     "REVIEW_PENDING": 1015,
+     "REVIEW_STALE": 185,
+     "SUCCESSOR_LIFECYCLE": 137
+    },
+    "P3": {
+     "ADVERSE_ASSESSMENT": 3,
+     "APPLICABILITY_UNKNOWN": 1424,
+     "DOMAIN_RELEVANCE_UNKNOWN": 1424,
+     "EXISTING_GATE_NOT_READY": 1405,
+     "FORMAL_REJECTION": 602,
+     "LEGAL_FORCE_UNKNOWN": 1424,
+     "REVIEW_BLOCKED": 5,
+     "REVIEW_FAILED": 639,
+     "REVIEW_PENDING": 740,
+     "REVIEW_STALE": 21
+    },
+    "UNKNOWN": {
+     "APPLICABILITY_UNKNOWN": 195,
+     "DOMAIN_RELEVANCE_UNKNOWN": 195,
+     "EXISTING_GATE_NOT_READY": 191,
+     "LEGAL_FORCE_UNKNOWN": 195,
+     "REVIEW_PENDING": 190,
+     "REVIEW_STALE": 1,
+     "SUCCESSOR_LIFECYCLE": 1
+    }
+   },
+   "restrictedPopulation": 8376,
+   "schemaVersion": "1.0.0"
+  },
+  "results": 106,
+  "retrievalVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "sourceRegistryDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-20261217-agent14-env",
+ "status": "OK"
+}
