@@ -1,0 +1,4025 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-51fcb7e1-99ef-4bb3-9ca8-17b9bd203684",
+  "sessionId": "gpt62-20261217-vlarebo-a9",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 343,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "packageId": "lp-a77945dd08d97f2d49df447b",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "gpt62-20261217-vlarebo-a9"
+      },
+      "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "startedAt": "2026-12-17T15:18:00Z",
+      "completedAt": "2026-12-17T15:26:00Z",
+      "assigned": [
+        "lk-07a566ee-9ec6-4792-8f17-f60914ff0e71",
+        "lk-0c6611d0-dad0-434c-a8b3-587522e35f11",
+        "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+        "lk-37d22b13-3196-4f1b-878a-125ce7ec41f3",
+        "lk-442e2fa4-dccb-4440-ac27-6629fd89429c",
+        "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+        "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+        "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+        "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+        "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+        "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+        "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-07a566ee-9ec6-4792-8f17-f60914ff0e71",
+          "inputSha256": "40cfe29a09467c207b114588ee84ffb73ff685477a127c25b728be4f697c63b0",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Eligibility must distinguish the investigation conditions from eligible actors and cost/date conditions under articles 54/15/2 and 54/15/4.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "missingSource": "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "A construction enterprise that is an eligible land owner, user or operator may need this for PFAS-affected property, not merely because it excavates.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-32fe4d9f049133800344ea4a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a4f99ba1f8518db6985d277",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-45d9d12c95c41ef1527833bd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "40cfe29a09467c207b114588ee84ffb73ff685477a127c25b728be4f697c63b0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-0c6611d0-dad0-434c-a8b3-587522e35f11",
+          "inputSha256": "a1a08074f311d73d6095626ef40da5eec9c72ef65271352a0196bdadf87a1ea9",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Articles 54/1-4 limit this scheme to eligible persons, projects and costs, subject to budget and de minimis conditions; the PFAS descriptive-investigation scheme has separate rates.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "missingSource": "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Potentially relevant when a construction enterprise is an eligible landowner or otherwise qualifies under the specific remediation scheme.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a357403f827100c18cab4487",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d514fb750a7da766f1994ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f656a73c5cf267456112483f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-482caa96ceb70fe7742c87a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e888de406db92d0e9b150a9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "a1a08074f311d73d6095626ef40da5eec9c72ef65271352a0196bdadf87a1ea9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+          "inputSha256": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Article 9 concerns the amount of security required under the Bodemdecreet; it is not itself the trigger for furnishing security or the later modification procedure in articles 11-12.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "missingSource": "Bodemdecreet security-trigger provisions and complete applicable version chain",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to a construction developer or contractor only if that entity is the security provider under the soil-remediation obligations.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-268a926d5ed17ad29ad4e22e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet security-trigger provisions and complete applicable version chain"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-37d22b13-3196-4f1b-878a-125ce7ec41f3",
+          "inputSha256": "cb1b977868bd1b1c0d4ef91202bdf919dc645a53e15eee066030625c14ba0cb3",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Article 129(5) sets the organisation's annual programme and its supporting content; article 131(4) is the approval procedure, not the initial submission obligation.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "A recognised remediation organisation is not interchangeable with an excavation or construction contractor.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-19bbe353cad48f89cf244c05",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c4859bcdb8f21300d8d9494a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7785481123e2fc18448b01c2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "cb1b977868bd1b1c0d4ef91202bdf919dc645a53e15eee066030625c14ba0cb3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-442e2fa4-dccb-4440-ac27-6629fd89429c",
+          "inputSha256": "8a508ec3a3a1b2b262ef43054c629a67f507d13cdc71a72965df74c65140a4c4",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Article 136 also addresses the first proposal and financial forecasts; article 135 and 137 govern submission and approval. The record is a narrow subsequent-proposal deadline.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The deadline is for recognised remediation organisations, not general construction contractors.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e63850c47b43d5e85b149356",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e41b3aeca2665c86f0063618",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "8a508ec3a3a1b2b262ef43054c629a67f507d13cdc71a72965df74c65140a4c4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+          "inputSha256": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The original single paragraph required payment by 31 December of the subsidy year. Article 25 of the 16 October 2026 decree added a discretionary deferral and documentary proof. The older proposition is accurate only for its former wording.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "An authority's payment timetable to a recognised organisation is not a construction company payment entitlement.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f20b21dea9a08b99e90694a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-529dfc6fc5716972f44ea88e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77372ba574e2e1a8ece0ed56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c39761fa44d1b10bf4d56bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1fa46494327cc1183e91413e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-450400ae5c06d5e58fef07d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+          "inputSha256": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Articles 136-139 govern supporting programme and annual application; article 23, publication on 26 November and article 84(2) support the 6 December boundary; the linked statutory scheme remains incompletely read.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "A recognised organisation's digital subsidy process is not an ordinary construction company's administrative duty.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c39761fa44d1b10bf4d56bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1fa46494327cc1183e91413e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-450400ae5c06d5e58fef07d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e41b3aeca2665c86f0063618",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+          "inputSha256": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Article 129(5) defines the programme contents; article 97 defines the agreements; article 135(2) determines the annual application context.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Recognised remediation organisations, not construction companies generally, submit these reports.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6f5f2f80d05cd0e2005b106f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c4859bcdb8f21300d8d9494a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7785481123e2fc18448b01c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+          "inputSha256": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The special start-subsidy derogation allows the recognised organisation to receive a higher sum and requires deductions over the next three years.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Applies to the subsidy of recognised remediation organisations, not the general invoice or remuneration of a construction company.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-81d62e577ed243d5f0959153",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+          "inputSha256": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 139 distinguishes ordinary annual subsidy from earliest possible start-subsidy application and a revised application procedure.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Recognised remediation organisation funding administration, not general construction site administration.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+          "inputSha256": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The reserve threshold is set by the relevant article 137 decision, and the proof refers to article 129(6); these are organisation-specific rather than a universal amount.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Not an ordinary construction business subsidy-payment right; applies to the recognised remediation organisation.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-529dfc6fc5716972f44ea88e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77372ba574e2e1a8ece0ed56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c39761fa44d1b10bf4d56bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1fa46494327cc1183e91413e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-450400ae5c06d5e58fef07d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c4859bcdb8f21300d8d9494a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7785481123e2fc18448b01c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e41b3aeca2665c86f0063618",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        },
+        {
+          "propositionId": "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c",
+          "inputSha256": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The historical registered-letter submission and annual application correctly reproduce the archived paragraphs. Article 23 replaced both methods with digital submissions to the minister. The older text must not be used as current procedure.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The former procedure concerned recognised remediation organisations, not ordinary construction companies.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d3cd5f72d03d7763127461e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c39761fa44d1b10bf4d56bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1fa46494327cc1183e91413e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-450400ae5c06d5e58fef07d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.3
+        }
+      ],
+      "policyVersion": "2.1.0",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        },
+        {
+          "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+          "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+        },
+        {
+          "sourceId": "special-act-institutional-reform-1980-08-08",
+          "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        }
+      ],
+      "notes": "LR7 funding classification. No approval; preserve historical wording and restricted retrieval."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-07a566ee-9ec6-4792-8f17-f60914ff0e71",
+        "propositionDigest": "40cfe29a09467c207b114588ee84ffb73ff685477a127c25b728be4f697c63b0",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The three cumulative investigation conditions match the text, including OVAM decision, expert supervision and applicant payment. Article 54/15/2 separately excludes exempt persons, enterprises failing de minimis requirements and persons subject to an infringement report; these are not restated.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Eligibility must distinguish the investigation conditions from eligible actors and cost/date conditions under articles 54/15/2 and 54/15/4.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "No complete provision-level amendment and application chain was verified.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Eligibility must distinguish the investigation conditions from eligible actors and cost/date conditions under articles 54/15/2 and 54/15/4.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure"
+            ],
+            "scenario": {
+              "actor": "Person under article 54/15/2 applying for cofinancing",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One eligibility test for a descriptive investigation with three cumulative conditions.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The three investigation predicates are cumulative, but the article 54/15/2 eligibility reference is not expanded.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "A construction enterprise that is an eligible land owner, user or operator may need this for PFAS-affected property, not merely because it excavates.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Industrial operators or owners can meet the same actor conditions.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 54/15/3; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6a4f99ba1f8518db6985d277",
+              "p-45d9d12c95c41ef1527833bd"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-0c6611d0-dad0-434c-a8b3-587522e35f11",
+        "propositionDigest": "a1a08074f311d73d6095626ef40da5eec9c72ef65271352a0196bdadf87a1ea9",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The minister sets a percentage within 20-80 percent, with discretionary differentiation by enterprise or remediation-exemption status. The text does not promise any fixed rate.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Articles 54/1-4 limit this scheme to eligible persons, projects and costs, subject to budget and de minimis conditions; the PFAS descriptive-investigation scheme has separate rates.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "No complete provision-level amendment and application chain was verified.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Articles 54/1-4 limit this scheme to eligible persons, projects and costs, subject to budget and de minimis conditions; the PFAS descriptive-investigation scheme has separate rates.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history"
+            ],
+            "scenario": {
+              "actor": "Minister",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One discretionary rate-setting power with two numeric limits.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "A range is not an entitlement; the minister's implementing rate and scheme scope are needed for computation.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially relevant when a construction enterprise is an eligible landowner or otherwise qualifies under the specific remediation scheme.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Manufacturing landowners may have the same eligible remediation exposure.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 54/5; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-1d514fb750a7da766f1994ea",
+              "p-f656a73c5cf267456112483f",
+              "p-482caa96ceb70fe7742c87a3",
+              "p-2e888de406db92d0e9b150a9"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+        "propositionDigest": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The approved cost estimate, power to accept a lower amount on limited drawdown risk and higher amount on treatment-performance risk reproduce the three paragraphs.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Bodemdecreet security-trigger provisions and complete applicable version chain"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 9 concerns the amount of security required under the Bodemdecreet; it is not itself the trigger for furnishing security or the later modification procedure in articles 11-12.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Bodemdecreet security-trigger provisions and complete applicable version chain"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Bodemdecreet security-trigger provisions and complete applicable version chain"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "No complete provision-level amendment and application chain was verified.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Bodemdecreet security-trigger provisions and complete applicable version chain"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Article 9 concerns the amount of security required under the Bodemdecreet; it is not itself the trigger for furnishing security or the later modification procedure in articles 11-12.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Bodemdecreet security-trigger provisions and complete applicable version chain"
+            ],
+            "scenario": {
+              "actor": "OVAM",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One amount-setting rule with discretionary lower/higher adjustments.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The estimate and discretionary adjustments are bounded; exact trigger and scope of the underlying security obligation must be established separately.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Bodemdecreet security-trigger provisions and complete applicable version chain"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to a construction developer or contractor only if that entity is the security provider under the soil-remediation obligations.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Manufacturing operators may be liable security providers in a qualifying remediation scenario.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 9; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-37d22b13-3196-4f1b-878a-125ce7ec41f3",
+        "propositionDigest": "cb1b977868bd1b1c0d4ef91202bdf919dc645a53e15eee066030625c14ba0cb3",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The OVAM approval or refusal deadline is 60 days after presentation; refusal requires a revised programme within the period OVAM sets. The proposition accurately distinguishes OVAM and the organisation.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 129(5) sets the organisation's annual programme and its supporting content; article 131(4) is the approval procedure, not the initial submission obligation.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "No complete provision-level amendment and application chain was verified.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Article 129(5) sets the organisation's annual programme and its supporting content; article 131(4) is the approval procedure, not the initial submission obligation.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "OVAM and recognised soil remediation organisation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct OVAM decision and organisation resubmission obligations with different triggers.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The conditional resubmission depends on refusal and is not a second fixed 60-day deadline.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "A recognised remediation organisation is not interchangeable with an excavation or construction contractor.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Useful for organisations coordinating remediation of industrial premises, not a duty of manufacturers generally.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 131(4); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-442e2fa4-dccb-4440-ac27-6629fd89429c",
+        "propositionDigest": "8a508ec3a3a1b2b262ef43054c629a67f507d13cdc71a72965df74c65140a4c4",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The next programme proposals are due by 28 February of the fourth subsidy year of the running programme, not five years after recognition.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 136 also addresses the first proposal and financial forecasts; article 135 and 137 govern submission and approval. The record is a narrow subsequent-proposal deadline.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "No complete provision-level amendment and application chain was verified.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Article 136 also addresses the first proposal and financial forecasts; article 135 and 137 govern submission and approval. The record is a narrow subsequent-proposal deadline.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "Recognised soil remediation organisation seeking a subsidy programme",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One deadline for subsequent programme proposals.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The deadline is precise, but it does not supply the complete proposal content and recognition conditions.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "The deadline is for recognised remediation organisations, not general construction contractors.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Industrial operators may interact with such organisations but do not thereby acquire their deadline.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 136; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+        "propositionDigest": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The original single paragraph required payment by 31 December of the subsidy year. Article 25 of the 16 October 2026 decree added a discretionary deferral and documentary proof. The older proposition is accurate only for its former wording.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "New article 140 and the amendment must be considered for contemporary subsidy payment; the old record cannot be relied on as an unconditional current deadline.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "EXPIRED",
+            "rationale": "The former wording ceased to apply when the relevant amendment became binding on 6 December 2026 (Gazette 26 November and special act article 84(2)); the article itself remains in amended form.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "New article 140 and the amendment must be considered for contemporary subsidy payment; the old record cannot be relied on as an unconditional current deadline.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "Subsidy-paying authority",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One historical payment deadline.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The old unconditional deadline is coherent within the former text, but no longer expresses the whole current provision.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "An authority's payment timetable to a recognised organisation is not a construction company payment entitlement.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Industrial beneficiaries may interact with remediation organisations but do not receive this authority deadline directly.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 140 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+        "propositionDigest": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Article 23 changes both registered-letter submissions into digital submissions to the minister. The five-year programme and annual application after Government approval match the new text. The optional start subsidy paragraph remains separate.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Articles 136-139 govern supporting programme and annual application; article 23, publication on 26 November and article 84(2) support the 6 December boundary; the linked statutory scheme remains incompletely read.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The 6 December commencement of the particular amendment is supported; force and application of the entire linked subsidy scheme are not verified.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Articles 136-139 govern supporting programme and annual application; article 23, publication on 26 November and article 84(2) support the 6 December boundary; the linked statutory scheme remains incompletely read.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "Recognised remediation organisation seeking article 98 subsidy",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Two submission duties with separate triggers, plus separate optional start subsidy context.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Both steps require different triggers; approval of the programme precedes the annual application. No automatic subsidy award follows submission.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "A recognised organisation's digital subsidy process is not an ordinary construction company's administrative duty.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context for industrial remediation funding organisations, not all manufacturers.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 135 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+        "propositionDigest": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The three required inputs match the full article: two recent programmes, present/next-year agreement receipts forecast, and previous financial year auditor-attested report.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 129(5) defines the programme contents; article 97 defines the agreements; article 135(2) determines the annual application context.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "No complete provision-level amendment and application chain was verified.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Article 129(5) defines the programme contents; article 97 defines the agreements; article 135(2) determines the annual application context.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "Recognised soil remediation organisation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One document checklist for one subsidy application.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The three document classes are cumulative; this proposition is not a general financial reporting requirement.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Recognised remediation organisations, not construction companies generally, submit these reports.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for industrial partners unless they are the recognised organisation.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 138; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+        "propositionDigest": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The contribution cap reflects the first paragraph. The second paragraph concerns an OVAM-approved assessment framework for accepted third-party costs; article 135 additionally contains a start-subsidy derogation from article 134(1). The proposition's generic reservation is not sufficient for a complete cap rule.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The special start-subsidy derogation allows the recognised organisation to receive a higher sum and requires deductions over the next three years.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "No complete provision-level amendment and application chain was verified.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The special start-subsidy derogation allows the recognised organisation to receive a higher sum and requires deductions over the next three years.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "Recognised soil remediation organisation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One subsidy-cap reference with qualifications.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The maximum cannot be used without the article 135 start-subsidy exception and treatment of accepted third-party costs.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Applies to the subsidy of recognised remediation organisations, not the general invoice or remuneration of a construction company.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Industrial operators' contributions to organisations are contextual, not a manufacturer subsidy ceiling.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 134; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+        "propositionDigest": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The dates 31 March, 30 days and 30 November are supported, but the proposition does not capture the renewed 30-day admissibility review after amendments or the Government's prior-year over/underpayment adjustment power.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 139 distinguishes ordinary annual subsidy from earliest possible start-subsidy application and a revised application procedure.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "No complete provision-level amendment and application chain was verified.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Article 139 distinguishes ordinary annual subsidy from earliest possible start-subsidy application and a revised application procedure.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "Recognised soil remediation organisation seeking annual subsidy",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Organisation application, minister's review and Government decision are separate legal actions.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Three dates belong to three actors and procedural phases; the revised-application loop and separate start application must not be conflated.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Recognised remediation organisation funding administration, not general construction site administration.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Industrial partners may rely on the organisation's administration indirectly.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 139; archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+        "propositionDigest": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The default 31 December deadline and discretionary deferral to the year proof is provided, including the reserve threshold and auditor-attested equivalent, match amended paragraphs. Article 25 and article 84(2) support 6 December.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The reserve threshold is set by the relevant article 137 decision, and the proof refers to article 129(6); these are organisation-specific rather than a universal amount.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The 6 December commencement of the particular amendment is supported; force and application of the entire linked subsidy scheme are not verified.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The reserve threshold is set by the relevant article 137 decision, and the proof refers to article 129(6); these are organisation-specific rather than a universal amount.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "Subsidy-paying authority",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Authority payment rule, discretionary deferral and organisation proof procedure.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The deferral is optional for the Government, conditional on demonstrated reserve level; proof is a distinct organisation obligation.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Not an ordinary construction business subsidy-payment right; applies to the recognised remediation organisation.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant only to industrial remediation organisation funding context.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 140 (from 6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d",
+              "p-c4859bcdb8f21300d8d9494a",
+              "p-7785481123e2fc18448b01c2",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c",
+        "propositionDigest": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-20261217-vlarebo-a9",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+        "resultSha256": "6433051466de6cbf6914221583f076e7425a4b30614597a5b3b693e856d92127",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The historical registered-letter submission and annual application correctly reproduce the archived paragraphs. Article 23 replaced both methods with digital submissions to the minister. The older text must not be used as current procedure.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The prior programme and annual procedure remain historically interpretable; use the amended text for current method and retain separate start-subsidy treatment.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target clause and relevant local cross-references were inspected; full linked legal conditions and amendment chain remain unverified.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          },
+          "legalForce": {
+            "value": "EXPIRED",
+            "rationale": "The former wording ceased to apply when the relevant amendment became binding on 6 December 2026 (Gazette 26 November and special act article 84(2)); the article itself remains in amended form.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The prior programme and annual procedure remain historically interpretable; use the amended text for current method and retain separate start-subsidy treatment.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ],
+            "scenario": {
+              "actor": "Recognised remediation organisation seeking article 98 subsidy",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Actor matches the proposition's stated legal role",
+                "The specific VLAREBO scheme and trigger apply",
+                "No general construction-company obligation inferred"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Two submissions with distinct triggering facts.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The related subsidy propositions were compared, including prior and subsequent versions; no complete semantic duplicate review was performed.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Full corpus semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Programme and application have distinct triggers. The former registered-letter requirement has been replaced.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "The former procedure concerned recognised remediation organisations, not ordinary construction companies.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical funding context for industrial remediation, not manufacturer administration generally.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Soil remediation funding or administration may affect a site or client but no maintenance-specific obligation follows.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "No logistics-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Logistics site/actor facts"
+            ]
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "No cleaning-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Cleaning site/actor facts"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "No staffing-specific legal predicate was identified in the reviewed provisions.",
+            "reviewedScope": "VLAREBO Art. 135 (pre-6 December 2026); archived clause and targeted context, not a complete eligibility or payment decision.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d4f8dde7c5de25cdcafcbd45",
+              "p-1c39761fa44d1b10bf4d56bf",
+              "p-1fa46494327cc1183e91413e",
+              "p-450400ae5c06d5e58fef07d4",
+              "p-c1ecddcbc5cb8c30c05a264d"
+            ],
+            "missingSources": [
+              "Employment-agency site/actor facts"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "createdAt": "2026-12-17T15:26:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
