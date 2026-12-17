@@ -907,6 +907,37 @@ class AssessmentTest(Fixture):
         self.assertEqual(queue.read_sources(ex.root)["src-a"]["status"], "VERIFIED")
         defined = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
         package = defined["result"]["package"]
+        manifest = ex.stored_json(defined["requestId"], "temporal-review.json")
+        self.assertEqual(manifest["purpose"], "EVIDENCE_LEADS_ONLY")
+        self.assertFalse(manifest["semanticApproval"])
+        self.assertEqual(manifest["packageId"], package["packageId"])
+        self.assertEqual(manifest["baseCommit"], package["baseCommit"])
+        self.assertEqual(manifest["manifestSha256"], queue.sha({
+            k: v for k, v in manifest.items() if k != "manifestSha256"}))
+        self.assertEqual(defined["result"]["temporalReview"]["manifestSha256"], manifest["manifestSha256"])
+        entry = manifest["assessments"][0]
+        self.assertEqual(entry["assessmentId"], qa_id)
+        self.assertEqual(entry["assessmentSha256"], queue.sha(assessment))
+        self.assertEqual(entry["originalResultSha256"], queue.sha(original))
+        self.assertEqual(entry["reviewStatus"], "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED")
+        self.assertEqual(entry["dimensionDigests"]["productRelevance/construction"],
+                         queue.sha(assessment["productRelevance"]["construction"]))
+        passage_id = "p-" + f"{1:024x}"
+        binding = manifest["passages"][passage_id]
+        self.assertEqual(binding["sourceSha256"], HEX)
+        self.assertEqual(binding["versionId"], "")
+        self.assertTrue(binding["authoritativeVerifiedCandidate"])
+        repeated = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
+        self.assertEqual(ex.stored_json(repeated["requestId"], "temporal-review.json"), manifest)
+
+        # Preparation remains diagnostic when a candidate row is unavailable.
+        snap = ex.snapshot(False)
+        ctx = remote.temporal_context(ex.root, snap)
+        missing_lookup = (*ctx[:-1], {})
+        missing = t.prepare_review(ex.root, snap, package, [assessment], missing_lookup)
+        self.assertIsNone(missing["passages"][passage_id])
+        self.assertFalse(missing["semanticApproval"])
+        self.assertIn("PASSAGE_MISSING", {b["code"] for b in missing["assessments"][0]["preparationBlockers"]})
         claim = self.ok(ex, "claims.claim", {"packageId": package["packageId"], "role": "REVIEWER",
                                              "queueRequestId": defined["requestId"]})
         fence = claim["result"]["fence"]
