@@ -839,7 +839,7 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         if pid not in records:
             raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
-    budget = ["--budget", str(p["budget"])] if "budget" in p else []
+    budget = ["--budget", str(p.get("budget", 24000))]
     if len(ids) == 1:
         pid = ids[0]
         out = tool_output(ex.tools.run("legal-context.py", "--proposition", pid, *budget), f"legal-context.py for {pid}")
@@ -865,7 +865,7 @@ def op_bundle_review(ex, request, given):
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
         args = ["--ids", *ids, "--output", str(out)]
-        if p.get("lean"):
+        if p.get("lean", True):
             args.append("--lean")
         if "withFindingsFrom" in p:
             paths = []
