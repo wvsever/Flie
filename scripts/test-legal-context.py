@@ -4,6 +4,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 path = pathlib.Path(__file__).with_name("legal-context.py")
 spec = importlib.util.spec_from_file_location("legal_context", path)
@@ -166,6 +167,23 @@ class LegalContextTests(unittest.TestCase):
                              {"example-act-1990": ["p-" + "1" * 24, "p-" + "2" * 24]})
             with self.assertRaises(ValueError):
                 context.package_targets("rq-" + "c" * 32, temp)
+
+
+class ReviewPackageInputTests(unittest.TestCase):
+    def test_shared_source_order_loaded_once_without_changing_windows(self):
+        spec = importlib.util.spec_from_file_location(
+            "review_package", pathlib.Path(__file__).with_name("legal-review-package.py"))
+        package = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(package)
+        orders = {}
+        prop = {"evidence": [{"sourceId": "s", "passageId": p}
+                             for p in ("b", "c", "missing")]}
+        with mock.patch.object(package, "passage_order", return_value=["a", "b", "c", "d"]) as load:
+            expected = [("s", "a", False), ("s", "b", True), ("s", "c", True),
+                        ("s", "d", False), ("s", "missing", True)]
+            self.assertEqual(package._passage_window(None, None, orders, prop, 1, any_cited=True), expected)
+            self.assertEqual(package._passage_window(None, None, orders, prop, 1, any_cited=True), expected)
+            load.assert_called_once_with("s")
 
 
 if __name__ == "__main__":

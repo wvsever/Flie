@@ -1283,6 +1283,32 @@ class SubmissionTest(Fixture):
         refused = self.send(self.runner(), body)
         self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "SYNC_HEAD_CHANGED"))
 
+    def test_noop_sync_refuses_main_advance_during_checks(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        base = git(self.origin, "rev-parse", "main")
+        body = self.request("publish.sync", {"publicationRequestId": published["requestId"],
+                                             "expectedBase": base, "expectedHead": head}, baseCommit=base)
+        tip = remote.remote_branch_tip
+        reads = []
+
+        def racing_tip(executor, name):
+            value = tip(executor, name)
+            if name == executor.main_ref:
+                reads.append(value)
+                if len(reads) > 1:
+                    return "a" * 40
+            return value
+
+        with mock.patch.object(remote, "remote_branch_tip", side_effect=racing_tip):
+            refused = self.send(self.runner(), body)
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "SYNC_BASE_CHANGED"))
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+
     def test_sync_failed_checks_leave_head_unchanged(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
@@ -1397,6 +1423,9 @@ class ReadOperationsTest(Fixture):
         self.assertTrue(discovered["result"]["allIndexedSources"])
         self.assertEqual(discovered["result"]["recheckPackages"], explicit["result"]["recheckPackages"])
         self.assertEqual(missing["result"]["affectedPropositions"], 0)
+        self.assertEqual(discovered["result"]["dispatchablePropositions"], 1)
+        self.assertEqual(discovered["result"]["nonDispatchablePropositions"], 0)
+        self.assertEqual(missing["result"]["dispatchablePropositions"], 0)
         data = ex.stored_json(discovered["requestId"], "plan.json")
         self.assertEqual(data["matchedSourceIds"], ["src-a"])
         self.assertEqual(data["packages"], [])
