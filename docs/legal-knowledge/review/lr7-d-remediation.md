@@ -205,3 +205,16 @@ explicit mapping is not silently replaced by a heuristic. OPEN and BOUNDED
 mapped corrections remain visible as unresolved or unverified. Only the
 existing independently validated resolution sidecar can establish closure.
 This is reporting only, not a new claim, approval or retrieval gate.
+
+## Correction-chain follow-up diagnostics
+
+Each finding observation now includes `correctionFollowups`: per-candidate
+references to subsequent independent exact-output final reviews, clean and
+adverse reviews, explicit resolution attestation IDs and an advisory next
+action. A clean PASS without a finding-specific link is distinguished from
+a verified resolution. Stale linked evidence requires reverification;
+changed output digests require reassessment. Self-reviews are excluded,
+and later adverse reviews remain visible. The Markdown and JSON summaries
+count correction chains, not distinct defects or claimable packages.
+These diagnostics do not dispatch work, create new review packages, grant
+claims or change existing closure, acceptance or retrieval requirements.

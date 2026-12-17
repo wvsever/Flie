@@ -929,8 +929,14 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         path = f"context/{pid}.md"
         index.append({"id": pid, "digest": records[pid]["digest"], "file": path, "bytes": len(files[path])})
-    return {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
-                                      "section never proves that no exception, amendment or derogation exists"}, files
+    result = {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
+                                         "section never proves that no exception, amendment or derogation exists"}
+    shared = contextview.shared_context_view(files)
+    if shared is not None:
+        raw, metadata = shared
+        files[metadata["file"]] = raw
+        result["sharedContext"] = metadata
+    return result, files
 
 
 def op_bundle_review(ex, request, given):
@@ -2257,7 +2263,10 @@ def _where(value, name):
 
 
 def _quality_cache(ex):
-    path = ex.root / ".cache" / "legal-quality" / "evidence-cache.json"
+    # The queue and quality projection use the same content-bound evidence validator.
+    # Share its pass receipts (not reports or live ledger state) with the Factory
+    # workflow cache, which already restores docs/legal-knowledge/review/.cache.
+    path = ex.root / queue.EVIDENCE_CACHE
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -2278,7 +2287,7 @@ def op_source_coverage(ex, request, given):
     from . import quality, sourcecoverage
     cache = _quality_cache(ex)
     projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None)
-    report = sourcecoverage.build(ex.root, projection, cache_dir=cache.parent / "source-coverage")
+    report = sourcecoverage.build(ex.root, projection, cache_dir=ex.root / ".cache" / "legal-quality" / "source-coverage")
     return {"baseCommit": report["baseCommit"], "metrics": report["metrics"],
             "confirmedCompleteness": report["confirmedCompleteness"]}, sourcecoverage.files(report)
 
