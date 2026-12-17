@@ -1,0 +1,66 @@
+name: Prepare reviewed heritage sources 2026-12-17
+on:
+  push:
+    branches: [acquisition/prepare-reviewed-heritage-20261217]
+    paths:
+      - .github/workflows/prepare-reviewed-heritage-20261217.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: prepare-reviewed-heritage-20261217
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/acquisition/prepare-reviewed-heritage-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 10
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - name: Retrieve retained exact acquisition artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/wvsever/Flie/actions/artifacts/16967931063 --jq '.workflow_run.id' | grep -Fx 49730031034
+          gh run download 49730031034 --name legal-source-candidates --dir "$RUNNER_TEMP/reviewed-candidates"
+      - name: Isolate publication from preparation workflow
+        run: |
+          set -euo pipefail
+          prep=$(git rev-parse HEAD)
+          git switch -c acquisition/reviewed-heritage-20261217 aa4cc8f06c0d3b4c2058e6f37bc3ef09a20eb424
+          git checkout "$prep" -- docs/legal-acquisition-reviewed-2026-12-17-heritage.json docs/legal-acquisition-review-2026-12-17-heritage.md
+      - name: Run existing reviewed importer and archive gates
+        run: |
+          set -euo pipefail
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
+          python3 .github/scripts/import-reviewed-legal-sources.py "$RUNNER_TEMP/reviewed-candidates" --manifest docs/legal-acquisition-reviewed-2026-12-17-heritage.json --run-id 49730031034 --apply
+          python3 .github/scripts/ci-retry.py -- npm ci --ignore-scripts
+          ./node_modules/.bin/prettier --write scripts/legal-sources.ts docs/legal-acquisition-reviewed-2026-12-17-heritage.json
+          node scripts/legal-sources.ts verify
+          python3 scripts/legal-index.py --build
+          python3 scripts/legal-personal-data.py --check
+          python3 scripts/legal-index.py --check
+          python3 - <<'PY'
+          import json, pathlib
+          approved=json.loads(pathlib.Path("docs/legal-acquisition-reviewed-2026-12-17-heritage.json").read_text())["sources"]
+          rows={r["id"]:r for r in map(json.loads,pathlib.Path("docs/legal-knowledge/generated/sources.jsonl").read_text().splitlines())}
+          for s in approved:
+              r=rows[s["id"]]
+              assert r["sha256"] == s["rawSha256"] and r["extraction"] == "EXTRACTED" and r["passages"] > 0, s["id"]
+              print(s["id"], r["passages"])
+          PY
+      - name: Publish only validated heritage source changes
+        run: |
+          set -euo pipefail
+          git add docs/legal-acquisition-reviewed-2026-12-17-heritage.json docs/legal-acquisition-review-2026-12-17-heritage.md scripts/legal-sources.ts docs/legal-sources.md legal-sources/flemish-heritage-subsidy-amendment-2026-04-03.html legal-sources/flemish-heritage-enforcement-amendment-2025-12-12.html legal-sources/flemish-heritage-local-policy-amendment-2022-09-02.html docs/legal-knowledge/generated/
+          git diff --cached --name-only
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive and index three reviewed heritage instruments"
+          git push origin HEAD:refs/heads/acquisition/reviewed-heritage-20261217
