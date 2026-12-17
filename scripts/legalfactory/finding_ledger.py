@@ -194,6 +194,73 @@ def resolution_history(obs, q, history, as_of):
     return sorted(records, key=lambda x: (x["completedAt"], x["resolutionId"]))
 
 
+def correction_followups(obs, history):
+    """Advisory next actions per correction chain, never claim or closure authority."""
+    by_ref = {h["reference"]: h for h in history}
+    writers = collections.defaultdict(set)
+    for h in history:
+        item = h.get("item", {})
+        if h["phase"] == "IMPROVEMENT" and item.get("outputSha256") != item.get("inputSha256"):
+            writers[item.get("outputSha256")].add(h["actor"]["sessionId"])
+    followups = []
+    for c in obs["correctionCandidates"]:
+        output = c["outputDigest"]
+        correction = by_ref[c["resultReference"]]
+        completed = protocol._instant(correction["completedAt"])
+        reviews = [h for h in history
+                   if h["phase"] == "FINAL_REVIEW" and h["actor"]["role"] == "REVIEWER"
+                   and h["actor"]["sessionId"] not in writers[output]
+                   and protocol._instant(h["completedAt"]) > completed
+                   and h.get("item", {}).get("inputSha256") == output]
+        clean = [h for h in reviews if h["item"]["disposition"] == "PASS"
+                 and not h["item"].get("unreadSources")
+                 and h["item"].get("attestation", {}).get("evidenceRead") is True
+                 and h["item"].get("attestation", {}).get("contextRead") is True
+                 and not any(f["severity"] in protocol.BLOCKING and f["resolution"] in ("OPEN", "BOUNDED")
+                             for f in h["item"].get("findings", []))]
+        latest_clean = max((protocol._instant(h["completedAt"]) for h in clean), default=None)
+        adverse = [h for h in reviews if h not in clean and
+                   (latest_clean is None or protocol._instant(h["completedAt"]) >= latest_clean)]
+        links = [r for r in obs["resolutionHistory"]
+                 if r["improvementResultReference"] == c["resultReference"]
+                 and r["improvementFindingId"] == c["findingId"]
+                 and r["currentDigestReviewed"] == output
+                 and (not c["resultSha256"] or r["improvementResultSha256"] == c["resultSha256"])]
+        valid = [r for r in links if r["currentEvidenceValid"] and not r["disputed"]]
+        if not c["currentDigestMatches"]:
+            action = "REASSESS_CHANGED_OUTPUT_DIGEST"
+        elif obs["closureVerified"] and any(r["outcome"] == "RESOLVED" for r in valid):
+            action = "NO_FOLLOWUP_VERIFIED_LINK"
+        elif adverse or obs["state"] in ("DISPUTED", "DISPUTED_RESOLUTION"):
+            action = "RECONCILE_ADVERSE_REVIEW_OR_CONFLICT"
+        elif any(r["outcome"] in ("OPEN", "BOUNDED") for r in valid):
+            action = "REMEDIATE_REMAINING_FINDING"
+        elif links:
+            action = "REVERIFY_EXISTING_RESOLUTION_LINK"
+        elif c["proposedResolution"] == "OPEN":
+            action = "REMEDIATE_REMAINING_FINDING"
+        elif clean:
+            action = "INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED"
+        elif not reviews:
+            action = "INDEPENDENT_FINAL_REVIEW_REQUIRED"
+        else:
+            action = "RECONCILE_ADVERSE_REVIEW_OR_CONFLICT"
+        followups.append({
+            "improvementResultReference": c["resultReference"],
+            "improvementResultSha256": c["resultSha256"],
+            "improvementFindingId": c["findingId"],
+            "outputDigest": output,
+            "mappingBasis": c["mappingBasis"],
+            "proposedResolution": c["proposedResolution"],
+            "independentFinalReviewReferences": sorted(h["reference"] for h in reviews),
+            "cleanFinalReviewReferences": sorted(h["reference"] for h in clean),
+            "adverseFinalReviewReferences": sorted(h["reference"] for h in adverse),
+            "explicitResolutionIds": sorted(r["resolutionId"] for r in links),
+            "nextAction": action,
+        })
+    return followups
+
+
 def source_key(text):
     text = normalize(text)
     urls = re.findall(r"https://[^\s<>()\[\]\"'\x60]+", text)
@@ -369,6 +436,7 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                     obs["state"] = "RESOLUTION_REJECTED"
                 elif any(r["outcome"] == "RESOLVED" for r in obs["resolutionHistory"]):
                     obs["state"] = "RESOLUTION_REVERIFICATION_REQUIRED"
+                obs["correctionFollowups"] = correction_followups(obs, observations)
                 ledger.append(obs)
     ledger.sort(key=lambda f:f["observationId"])
     grouped, overlaps = collections.defaultdict(list), collections.defaultdict(set)
@@ -385,6 +453,8 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                        "closureVerificationStatus":"EXPLICIT_SAME_PROPOSITION_ATTESTATIONS_ONLY",
                        "distinctUnderlyingDefectCount":None,
                        "historicalExplicitResolutionObservations":sum(bool(f["resolutionHistory"]) for f in ledger),
+                       "correctionFollowupCounts":dict(sorted(collections.Counter(
+                           c["nextAction"] for f in ledger for c in f["correctionFollowups"]).items())),
                        "scopeMetrics":scope_metrics(ledger, gaps, rows),
                        "sourceCandidates":len(gaps),
                        "constructionBlockingClassification":"CONSERVATIVE_CANDIDATE_NOT_VERIFIED",
@@ -408,6 +478,11 @@ def markdown(report):
              f"- Indexed but not independently reviewed: {s['indexedAwaitingIndependentReview']}","",
              "| Observation state | Count |","|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in sorted(s["states"].items())]
+    if s.get("correctionFollowupCounts"):
+        lines += ["", "## Correction-chain follow-up candidates", "",
+                  "Counts are correction links, not distinct findings or live claim eligibility.", "",
+                  "| Next action | Count |", "|---|---:|"]
+        lines += [f"| {k} | {v} |" for k, v in sorted(s["correctionFollowupCounts"].items())]
     scope = s.get("scopeMetrics")
     if scope:
         lines += ["", "## Population scope (historical observations)", "",

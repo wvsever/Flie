@@ -557,6 +557,34 @@ class FindingLedgerTests(unittest.TestCase):
         history["lk-test"].extend([improvement, final])
         return p, rows, history, a, indexed, final
 
+    def test_correction_followups_distinguish_bare_pass_and_verified_link(self):
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+
+        def report():
+            return mod.finding_ledger.build(p, rows, history)
+
+        def action():
+            observation = report()["observations"][0]
+            followup, = observation["correctionFollowups"]
+            return followup["nextAction"]
+
+        self.assertEqual(action(), "NO_FOLLOWUP_VERIFIED_LINK")
+        a["staleReasons"] = ["SOURCE_DIGEST_CHANGED_OR_MISSING"]
+        self.assertEqual(action(), "REVERIFY_EXISTING_RESOLUTION_LINK")
+        a["staleReasons"] = []
+        del a["findingResolutions"]
+        self.assertEqual(action(), "INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED")
+        self.assertEqual(report()["summary"]["correctionFollowupCounts"],
+                         {"INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED": 1})
+        self.assertEqual(report()["summary"]["verifiedClosures"], 0)
+        final["actor"]["sessionId"] = "writer"
+        self.assertEqual(action(), "INDEPENDENT_FINAL_REVIEW_REQUIRED")
+        final["actor"]["sessionId"] = "reviewer-b"
+        final["item"]["disposition"] = "REJECT"
+        self.assertEqual(action(), "RECONCILE_ADVERSE_REVIEW_OR_CONFLICT")
+        p["records"][0]["propositionDigest"] = "c"
+        self.assertEqual(action(), "REASSESS_CHANGED_OUTPUT_DIGEST")
+
     def test_explicit_final_resolution_and_stale_reopening(self):
         p, rows, history, a, indexed, final = self.resolution_fixture()
         self.assertEqual(mod.finding_ledger.validate_resolution_links(

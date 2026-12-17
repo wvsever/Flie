@@ -688,7 +688,10 @@ def op_packages_find(ex, request, given):
 # ---- operations: claims -------------------------------------------------------------------------------------------
 
 def replayed(ex, led, request):
-    claim, entry = led.find_request(request["requestId"])
+    data = led.load()
+    if request["requestId"] in data.get("expireReceipts", {}):
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another request; use a new UUID")
+    claim, entry = led.find_request(request["requestId"], data)
     if claim is None:
         return None
     if (entry.get("actor") != request["sessionId"] or
@@ -875,6 +878,13 @@ def op_status(ex, request, given):
 def op_expire(ex, request, given):
     params(given)
     led = ex.ledger(request)
+    data = led.load()
+    receipt = data.get("expireReceipts", {}).get(request["requestId"])
+    claim, _ = led.find_request(request["requestId"], data)
+    if claim is not None or (receipt is not None and receipt["requestDigest"] != led.request_digest):
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another request; use a new UUID")
+    if receipt is not None:
+        return {"revision": receipt["revision"], "requeued": receipt["requeued"]}, {}
     revision = led.retrying(lambda: led.expire_stale())
     return {"revision": revision, "requeued": led.last_expired}, {}
 
@@ -919,8 +929,14 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         path = f"context/{pid}.md"
         index.append({"id": pid, "digest": records[pid]["digest"], "file": path, "bytes": len(files[path])})
-    return {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
-                                      "section never proves that no exception, amendment or derogation exists"}, files
+    result = {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
+                                         "section never proves that no exception, amendment or derogation exists"}
+    shared = contextview.shared_context_view(files)
+    if shared is not None:
+        raw, metadata = shared
+        files[metadata["file"]] = raw
+        result["sharedContext"] = metadata
+    return result, files
 
 
 def op_bundle_review(ex, request, given):
@@ -2268,7 +2284,10 @@ def _where(value, name):
 
 
 def _quality_cache(ex):
-    path = ex.root / ".cache" / "legal-quality" / "evidence-cache.json"
+    # The queue and quality projection use the same content-bound evidence validator.
+    # Share its pass receipts (not reports or live ledger state) with the Factory
+    # workflow cache, which already restores docs/legal-knowledge/review/.cache.
+    path = ex.root / queue.EVIDENCE_CACHE
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -2289,7 +2308,7 @@ def op_source_coverage(ex, request, given):
     from . import quality, sourcecoverage
     cache = _quality_cache(ex)
     projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None)
-    report = sourcecoverage.build(ex.root, projection, cache_dir=cache.parent / "source-coverage")
+    report = sourcecoverage.build(ex.root, projection, cache_dir=ex.root / ".cache" / "legal-quality" / "source-coverage")
     return {"baseCommit": report["baseCommit"], "metrics": report["metrics"],
             "confirmedCompleteness": report["confirmedCompleteness"]}, sourcecoverage.files(report)
 
