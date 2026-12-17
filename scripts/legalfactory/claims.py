@@ -464,11 +464,11 @@ class Ledger:
         now = now or self.now()
         return [c for c in self.load()["claims"] if c["state"] in ACTIVE and _parse(c["expiresAt"]) > now]
 
-    def status(self, now=None):
-        """Live, expired (lease over but not yet requeued) and stale claims."""
+    def status(self, now=None, *, data=None):
+        """Live, expired and stale claims from a single read-only ledger snapshot."""
         now = now or self.now()
         out = {"live": [], "expired": [], "stale": []}
-        for c in self.load()["claims"]:
+        for c in (self.load() if data is None else data)["claims"]:
             row = {"packageId": c["packageId"], "session": c["session"], "role": c["role"], "state": c["state"],
                    "fence": c.get("fence"), "expiresAt": c["expiresAt"]}
             if c["state"] in ACTIVE:
@@ -477,13 +477,13 @@ class Ledger:
                 out["stale"].append(row)
         return out
 
-    def summary(self):
+    def summary(self, *, data=None):
         """Raw attempt totals plus a read-only latest-attempt projection.
 
         A QUEUED entry is a released/expired attempt, not an independently
         eligible package. Never use this projection to acquire or release a claim.
         """
-        data = self.load()
+        data = self.load() if data is None else data
         states = {s: 0 for s in STATES}
         completed = blocked = 0
         for c in data["claims"]:
