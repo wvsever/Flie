@@ -109,7 +109,9 @@ def cache_report(family, hit, matched):
         free = shutil.disk_usage(".").free
     except OSError:
         free = None
-    emit("CI cache diagnostic v1: ", {"family": family, "state": cache_state(hit, matched),
+    # setup-node reports whether a cache was restored, not its exact key match.
+    state = ("restored_unknown" if hit == "true" else "miss" if hit == "false" else "unknown") if family == "npm" else cache_state(hit, matched)
+    emit("CI cache diagnostic v1: ", {"family": family, "state": state,
                                        "localAllocatedKiB": sum(sizes) if None not in sizes else None,
                                        "workspaceFreeBytes": free})
 
