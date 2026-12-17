@@ -766,6 +766,57 @@ class ClaimTest(Fixture):
         self.assertEqual(response["result"]["fence"], lost["result"]["fence"])
         self.assertEqual(len(ex.ledger_factory().load()["claims"]), 1)
 
+    def test_interrupted_expiration_replays_only_original_requeued_claims(self):
+        ex = self.runner()
+        first, fence = self.claim(ex, [1], ttl=60)
+        second, _ = self.claim(ex, [2], ttl=120)
+        self.clock.advance(61)
+        body = self.request("claims.expire", {})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        self.assertEqual(lost["result"]["requeued"],
+                         [{"packageId": first["packageId"], "session": SESSION_A, "fence": fence}])
+        self.clock.advance(60)
+        before = ex.ledger_factory().load()
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["result"], lost["result"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+        self.assertEqual(ex.ledger_factory().status()["expired"][0]["packageId"], second["packageId"])
+        fresh = self.ok(self.runner(), "claims.expire", {})
+        self.assertEqual(fresh["result"]["requeued"][0]["packageId"], second["packageId"])
+
+    def test_interrupted_noop_expiration_does_not_reap_future_leases(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        body = self.request("claims.expire", {})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        self.assertEqual(lost["result"]["requeued"], [])
+        self.clock.advance(61)
+        before = ex.ledger_factory().load()
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["result"], lost["result"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+        self.assertEqual(ex.ledger_factory().status()["expired"][0]["fence"], fence)
+
+    def test_expiration_receipt_rejects_reused_request_id(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        body = self.request("claims.expire", {})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        changed = {**body, "operation": "claims.renew",
+                   "parameters": {"packageId": package["packageId"], "fence": fence}}
+        response, _ = ex.process(json.dumps(changed).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual((response["status"], response["errors"][0]["code"]),
+                         ("CONFLICT", "REQUEST_ID_REUSED"))
+        changed = {**body, "createdAt": "2026-12-12T09:01:00Z"}
+        response, _ = ex.process(json.dumps(changed).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual((response["status"], response["errors"][0]["code"]),
+                         ("CONFLICT", "REQUEST_ID_REUSED"))
+        self.assertEqual(ex.ledger_factory().load(), before)
+
     def test_interrupted_renewal_does_not_extend_lease_twice(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1], ttl=60)
