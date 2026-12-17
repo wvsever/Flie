@@ -589,7 +589,7 @@ def main(argv=None):
         if args.json or not args.output_dir or not args.output_dir.is_dir():
             parser.error("--propositions requires an existing --output-dir and Markdown output")
         if (len(set(args.propositions)) != len(args.propositions) or
-                any(not re.fullmatch(r"lk-[0-9a-f-]{36}", pid) for pid in args.propositions)):
+                any(not re.fullmatch(r"lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}", pid) for pid in args.propositions)):
             parser.error("--propositions requires distinct full proposition IDs")
     elif args.output_dir:
         parser.error("--output-dir requires --propositions")
@@ -599,6 +599,7 @@ def main(argv=None):
     if args.build_cache:
         print(folder)
         return 0
+
     def targets_for(pid):
         prop = json.loads((PROPOSITIONS / (pid + ".json")).read_text(encoding="utf-8"))
         return proposition_targets(prop)
@@ -618,6 +619,7 @@ def main(argv=None):
         raise ValueError("unknown source ID: " + ", ".join(unknown))
     mentions = json.loads((folder / "mentions.json").read_text())
     # Bound memory across the batch; no cache is reused across CLI invocations.
+
     @functools.lru_cache(maxsize=32 if args.propositions else None)
     def load(sid):
         return load_units(folder, sid)
