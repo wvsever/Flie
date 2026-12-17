@@ -350,6 +350,9 @@ def plan_rejected(root, snap, package, selected, as_of, ledger, now):
 
 def plan_from_reports(root, snap, package, selected, projection, inventory, ledger, now):
     """Shared planner adapter; remote calls build their own reports, CI reuses its local reports."""
+    from functools import lru_cache
+
+    @lru_cache(maxsize=None)
     def read_record(ref):
         import json
         path = (root / ref).resolve()

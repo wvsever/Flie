@@ -1,6 +1,7 @@
 """Reconcile Flie's durable, opt-in PR queue using only trusted main code."""
 import base64
 from collections import OrderedDict
+from contextlib import contextmanager
 import datetime
 import decimal
 import hashlib
@@ -50,6 +51,7 @@ IMMUTABLE_CACHE_MISSES = 0
 TELEMETRY_API_CALLS = 0
 TELEMETRY_RATE_LIMIT_FAILURES = 0
 TELEMETRY_API_FAMILIES = {}
+TELEMETRY_API_TIMINGS = {}
 RECONCILE_PHASES = {}
 
 
@@ -80,19 +82,45 @@ def api_family(request):
     return method + ":" + family
 
 
+@contextmanager
 def telemetry_urlopen(request, timeout):
-    """Count physical queue API requests without changing their outcome."""
+    """Measure physical API attempts through response consumption, excluding retry sleeps."""
     global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
     TELEMETRY_API_CALLS += 1
     family = api_family(request)
     TELEMETRY_API_FAMILIES[family] = TELEMETRY_API_FAMILIES.get(family, 0) + 1
+    data = TELEMETRY_API_TIMINGS.setdefault(family, {"calls": 0, "seconds": 0.0, "maxSeconds": 0.0,
+                                                     "outcomes": {}})
+    started = time.perf_counter()
+    outcome = "success"
     try:
-        return urllib.request.urlopen(request, timeout=timeout)
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            yield response
     except urllib.error.HTTPError as error:
+        outcome = "http_" + str(error.code) if 100 <= error.code <= 599 else "http_other"
         if error.code == 429 or (error.code == 403 and error.headers and
                 (error.headers.get("X-RateLimit-Remaining") == "0" or error.headers.get("Retry-After"))):
             TELEMETRY_RATE_LIMIT_FAILURES += 1
         raise
+    except (TimeoutError, urllib.error.URLError, ConnectionError):
+        outcome = "transport_error"
+        raise
+    except Exception:
+        outcome = "response_error"
+        raise
+    finally:
+        elapsed = max(0, time.perf_counter() - started)
+        data["calls"] += 1
+        data["seconds"] += elapsed
+        data["maxSeconds"] = max(data["maxSeconds"], elapsed)
+        data["outcomes"][outcome] = data["outcomes"].get(outcome, 0) + 1
+
+
+def api_timing_snapshot():
+    return {name: {"calls": data["calls"], "seconds": round(data["seconds"], 3),
+                   "maxSeconds": round(data["maxSeconds"], 3),
+                   "outcomes": dict(sorted(data["outcomes"].items()))}
+            for name, data in sorted(TELEMETRY_API_TIMINGS.items())}
 
 
 def setting(name, default, low, high):
@@ -1309,6 +1337,8 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
 def main(continuous=False):
     global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
     TELEMETRY_API_CALLS = TELEMETRY_RATE_LIMIT_FAILURES = 0
+    TELEMETRY_API_FAMILIES.clear()
+    TELEMETRY_API_TIMINGS.clear()
     DECISIONS.clear()
     RECONCILE_PHASES.clear()
     reset_immutable_cache()
@@ -1345,6 +1375,7 @@ def summary(enabled):
     notice("Queue telemetry v1: " + json.dumps({"apiCalls": TELEMETRY_API_CALLS,
         "rateLimitFailures": TELEMETRY_RATE_LIMIT_FAILURES, "batchSize": BATCH_SIZE,
         "apiFamilies": dict(sorted(TELEMETRY_API_FAMILIES.items())),
+        "apiTimings": api_timing_snapshot(),
         "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES,
         "reconcilePhases": {name: {"calls": data["calls"], "seconds": round(data["seconds"], 3),
                                    "maxSeconds": round(data["maxSeconds"], 3)}
@@ -1355,6 +1386,14 @@ def summary(enabled):
     lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", "",
              f"Immutable API reads: {IMMUTABLE_CACHE_HITS} cache hit(s), {IMMUTABLE_CACHE_MISSES} miss(es).",
              "Live head, checks, rules and reviews are never cached.", ""]
+    if TELEMETRY_API_TIMINGS:
+        lines += ["### API attempt timings (including response consumption)", "",
+                  "| Endpoint family | Calls | Total seconds | Max seconds | Non-success attempts |",
+                  "| --- | ---: | ---: | ---: | ---: |"]
+        lines += [f"| {name} | {data['calls']} | {data['seconds']:.3f} | {data['maxSeconds']:.3f} | "
+                  f"{data['calls'] - data['outcomes'].get('success', 0)} |"
+                  for name, data in sorted(TELEMETRY_API_TIMINGS.items())]
+        lines.append("")
     if RECONCILE_PHASES:
         lines += ["### Reconciliation phase timings", "", "| Phase | Calls | Total seconds | Max seconds |",
                   "| --- | ---: | ---: | ---: |"]
