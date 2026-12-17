@@ -1,0 +1,1055 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T10:08:28Z",
+  "executorCommit": "2a8359fc0f3f13e73a78a376bf0b4323b331d507",
+  "requestCommit": "c552a449fe549be46ba5a1a80537d640f92fcec3",
+  "runAttempt": "1",
+  "runId": "50027511279",
+  "startedAt": "2026-12-17T10:08:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-17c01700-83c1-4f41-8d01-000000000005",
+ "requestSha256": "92978456df0971b73d45541839916586186eb12aa1d693a07ee7d08187c22082",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "a9be031d47aa1c4a19a8fcf108585f4dcb07fcfc4805959d51f4bba1bc41afe9",
+   "digestVersion": "2",
+   "executorCommit": "2a8359fc0f3f13e73a78a376bf0b4323b331d507",
+   "mainCommit": "2a8359fc0f3f13e73a78a376bf0b4323b331d507",
+   "propositionDigests": {
+    "lk-0701aa37-7621-499d-ac87-b74a2fa0608f": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+    "lk-08bec99c-f91c-4f0d-8c1c-3bae8bc5648c": "b24ac516cb8d28e4668c24e870b06bd2c6a6e87c88690efa3493e85acd745f71",
+    "lk-0f34bbf3-aa94-463e-917d-c49eef4ef87d": "a35d11e6210e2fb8af138d70d154b09be669a372c48ffac3c8e46836dc65fc8b",
+    "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+    "lk-1382e93c-dd6f-4dc1-99cc-35f5827219c2": "a30206327755d985f17b2e48198ae718f60d0cf4c81b0cdde4a7388c8f61dd23",
+    "lk-34e5b890-8383-4df1-a88d-968e0ec3910f": "1edae992d3780d9acebec07effc23ab75b0893f75d86bae30c2a2b20055de36f",
+    "lk-35dba91e-200a-4627-ae4d-00bff61477f4": "84a7afa7f0221867da8a9f93602195d8a88db6191a808759364c4cf5bd02e5f9",
+    "lk-49633d77-569c-4937-a61a-472a4634161d": "cef8c9e0c971e219999eba09e33c3bd7f4aaa755865e4a76b64f1e30f60af908",
+    "lk-6df412f6-e660-42d0-a5d9-636afcb042d9": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+    "lk-829a947b-1d97-4472-94db-ac9edd53818f": "43b27375fb785b45fb13ec7a6c038beaa4a434ce12410764803b430b67b2f9d8",
+    "lk-84486baa-81aa-489d-ac00-1d108aa03a32": "fdb8696d042f03e4111c4a802d4d6adfbf4ce84d5e76c91661484a34fddadc91",
+    "lk-86a57bd3-b162-4802-890d-6788f9fc1cbd": "e245fe067f4d5b40a6f3dfc30b1d6fa0282dfee5eeb85506d1fb1c54e7cfa84b"
+   },
+   "sourcesDigest": "38d4f8fbd945f2bd035ea4defdd080f3e2f59e3dca2d955e90f110d82d84db7e",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "kind": "main"
+   },
+   "validatorFingerprint": "b00af7e230414e7945089bb18492636fc45ad02fdd7f7dba18b20b64cc3a41b9"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 3d44331333af; main is 2a8359fc0f3f",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "b24ac516cb8d28e4668c24e870b06bd2c6a6e87c88690efa3493e85acd745f71",
+    "diagnostics": [],
+    "digest": "b24ac516cb8d28e4668c24e870b06bd2c6a6e87c88690efa3493e85acd745f71",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cdfd0131c4ae392b9ffed651",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cdfd0131c4ae392b9ffed651",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-34491f5cc9fd694edf89628d",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0cf5d7630292047e0c476ded",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a3532b6ec0f3df77fdf1c391",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a3532b6ec0f3df77fdf1c391",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a3532b6ec0f3df77fdf1c391",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a3532b6ec0f3df77fdf1c391",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a3532b6ec0f3df77fdf1c391",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ecc20bf4eccfa5b004f86539",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-ecc20bf4eccfa5b004f86539",
+      "sourceId": "programme-act-2022-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a3532b6ec0f3df77fdf1c391",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-075cfbba322c9d3ced2f60ba",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-075cfbba322c9d3ced2f60ba",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-27bc4fdca90248f020d0177b",
+      "sourceId": "health-insurance-royal-decree-1996-07-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-27bc4fdca90248f020d0177b",
+      "sourceId": "health-insurance-royal-decree-1996-07-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-27bc4fdca90248f020d0177b",
+      "sourceId": "health-insurance-royal-decree-1996-07-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-27bc4fdca90248f020d0177b",
+      "sourceId": "health-insurance-royal-decree-1996-07-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-08bec99c-f91c-4f0d-8c1c-3bae8bc5648c",
+    "valid": true
+   },
+   {
+    "currentDigest": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+    "diagnostics": [],
+    "digest": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-88bbdde0e3f3c112b0180cd2",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-88bbdde0e3f3c112b0180cd2",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-88bbdde0e3f3c112b0180cd2",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-88bbdde0e3f3c112b0180cd2",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-88bbdde0e3f3c112b0180cd2",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-88bbdde0e3f3c112b0180cd2",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-dad4c71f48f81b06a2585811",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b867fd6f1e76d482cb9acb7a",
+      "sourceId": "threshold-royal-decree-2016-02-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-08a77652cd60e6a4886c35ed",
+      "sourceId": "threshold-royal-decree-2016-02-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-6df412f6-e660-42d0-a5d9-636afcb042d9",
+    "valid": true
+   },
+   {
+    "currentDigest": "a35d11e6210e2fb8af138d70d154b09be669a372c48ffac3c8e46836dc65fc8b",
+    "diagnostics": [],
+    "digest": "a35d11e6210e2fb8af138d70d154b09be669a372c48ffac3c8e46836dc65fc8b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e25375e004eb50018665e06d",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e25375e004eb50018665e06d",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e25375e004eb50018665e06d",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e25375e004eb50018665e06d",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ce6fea47393e9fe05d9f22bc",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-826f2faf2eceef8c752e557d",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-0f34bbf3-aa94-463e-917d-c49eef4ef87d",
+    "valid": true
+   },
+   {
+    "currentDigest": "1edae992d3780d9acebec07effc23ab75b0893f75d86bae30c2a2b20055de36f",
+    "diagnostics": [],
+    "digest": "1edae992d3780d9acebec07effc23ab75b0893f75d86bae30c2a2b20055de36f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b32e93f1436e33fec4f0bbf1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b32e93f1436e33fec4f0bbf1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b32e93f1436e33fec4f0bbf1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7a95581f99253ed223ead086",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-34e5b890-8383-4df1-a88d-968e0ec3910f",
+    "valid": true
+   },
+   {
+    "currentDigest": "fdb8696d042f03e4111c4a802d4d6adfbf4ce84d5e76c91661484a34fddadc91",
+    "diagnostics": [],
+    "digest": "fdb8696d042f03e4111c4a802d4d6adfbf4ce84d5e76c91661484a34fddadc91",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fd4c1ff28a7aaa8db8471ea1",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fd4c1ff28a7aaa8db8471ea1",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e9de9bc0fd3c9e764f8854db",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e9de9bc0fd3c9e764f8854db",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e9de9bc0fd3c9e764f8854db",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bf68cab2f662f9119f7ff798",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-bf68cab2f662f9119f7ff798",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2e52c0e755d75f1cb22e805e",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-e9de9bc0fd3c9e764f8854db",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-195f694d210cc512c4eabe1f",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-544b34955ca80de6070dfbd2",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-626f54d8ec1376615154d5eb",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-71ee8c68a67ce870175d79c4",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-0668fdb8f0f54bfd25dffa8e",
+      "sourceId": "income-tax-ratifying-act-2025-12-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-0668fdb8f0f54bfd25dffa8e",
+      "sourceId": "income-tax-ratifying-act-2025-12-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-84486baa-81aa-489d-ac00-1d108aa03a32",
+    "valid": true
+   },
+   {
+    "currentDigest": "e245fe067f4d5b40a6f3dfc30b1d6fa0282dfee5eeb85506d1fb1c54e7cfa84b",
+    "diagnostics": [],
+    "digest": "e245fe067f4d5b40a6f3dfc30b1d6fa0282dfee5eeb85506d1fb1c54e7cfa84b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-86a57bd3-b162-4802-890d-6788f9fc1cbd",
+    "valid": true
+   },
+   {
+    "currentDigest": "cef8c9e0c971e219999eba09e33c3bd7f4aaa755865e4a76b64f1e30f60af908",
+    "diagnostics": [],
+    "digest": "cef8c9e0c971e219999eba09e33c3bd7f4aaa755865e4a76b64f1e30f60af908",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-12b6669db38da66f7694134d",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-12b6669db38da66f7694134d",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-12b6669db38da66f7694134d",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-043dc82d3e2cb88de31fdf2c",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-49633d77-569c-4937-a61a-472a4634161d",
+    "valid": true
+   },
+   {
+    "currentDigest": "84a7afa7f0221867da8a9f93602195d8a88db6191a808759364c4cf5bd02e5f9",
+    "diagnostics": [],
+    "digest": "84a7afa7f0221867da8a9f93602195d8a88db6191a808759364c4cf5bd02e5f9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-35dba91e-200a-4627-ae4d-00bff61477f4",
+    "valid": true
+   },
+   {
+    "currentDigest": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+    "diagnostics": [],
+    "digest": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+    "valid": true
+   },
+   {
+    "currentDigest": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+    "diagnostics": [],
+    "digest": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c965d1374b1549b8d5246d64",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+    "valid": true
+   },
+   {
+    "currentDigest": "43b27375fb785b45fb13ec7a6c038beaa4a434ce12410764803b430b67b2f9d8",
+    "diagnostics": [],
+    "digest": "43b27375fb785b45fb13ec7a6c038beaa4a434ce12410764803b430b67b2f9d8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-415354cbf074d458b1e3f21e",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f9861c850f8b55981cd291d4",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ab474cfd3cc8fbfc187a0722",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2278a1d7feb7f14b6f3e023d",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2278a1d7feb7f14b6f3e023d",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2278a1d7feb7f14b6f3e023d",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2278a1d7feb7f14b6f3e023d",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-2278a1d7feb7f14b6f3e023d",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e63ae39aa7295325930e6aa1",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e63ae39aa7295325930e6aa1",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-820b1d019443bbba5e87a059",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-829a947b-1d97-4472-94db-ac9edd53818f",
+    "valid": true
+   },
+   {
+    "currentDigest": "a30206327755d985f17b2e48198ae718f60d0cf4c81b0cdde4a7388c8f61dd23",
+    "diagnostics": [],
+    "digest": "a30206327755d985f17b2e48198ae718f60d0cf4c81b0cdde4a7388c8f61dd23",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-1382e93c-dd6f-4dc1-99cc-35f5827219c2",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 12,
+   "valid": 12
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7-critical-20261217",
+ "status": "OK"
+}
