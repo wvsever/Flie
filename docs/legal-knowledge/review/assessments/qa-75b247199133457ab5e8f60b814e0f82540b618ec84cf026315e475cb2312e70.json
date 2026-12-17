@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000a",
+  "propositionDigest": "c1bcea1e3e50f03867a6148b012c0da1a99a203e6fef424e1cd0b53507e52803",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-tachograph-regulation-165-2014": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-17",
+  "reviewerSession": "chatgpt-20261217-tacho8",
+  "resultReference": "docs/legal-knowledge/review/results/lp-a0900310b950d414b1f5b2d9-INITIAL_REVIEW-chatgpt-20261217-tacho8.json",
+  "resultSha256": "ff259e20302f74f07a1e395d35dfe375feee73b21fcbab099674bb5c120f010a",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Article 20(1) requires lifecycle vulnerability detection and prevention and combating of misuse, and State-set testing frequency at least once every two years. Paragraphs 2–4 address documentation, certification tests and response. Full current legal correctness remains unverified.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The action omits combating misuse explicitly and combines manufacturer's duties with authority's frequency decision.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited archived provision supports the scoped statement; current-law and applicability sources are incomplete.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The archived consolidation alone does not establish a verified validity interval through the assessment date.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The archived provision identifies the actor or equipment conditions; no specific vehicle or operation and applicable exemption has been confirmed.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "scenario": {
+        "actor": "Belgian construction undertaking operating road vehicles",
+        "jurisdiction": "BE",
+        "facts": [
+          "Ordinary fleet operator, not assumed to be a manufacturer or approved workshop",
+          "Vehicle generation, mass, journey and exemption facts unspecified"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "The cited text contains independently testable requirements or different actor responsibilities, as described in the correctness rationale.",
+      "reviewedScope": "Semantic structure of the reviewed proposition only",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "No complete semantic comparison of the corpus or canonical duplicate identification has been performed.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": ["Full semantic duplicate comparison across related propositions"]
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The action omits combating misuse explicitly and combines manufacturer's duties with authority's frequency decision.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ]
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "Supplier security assurance may be relevant to fleet procurement but lifecycle testing obligations are manufacturer and authority duties.",
+      "reviewedScope": "Construction fleet administration",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logistics": {
+      "value": "INDIRECT",
+      "rationale": "Supplier security assurance may be relevant to fleet procurement but lifecycle testing obligations are manufacturer and authority duties.",
+      "reviewedScope": "Potential future Belgian logistics product domain",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "manufacturing": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional on manufacturing or supplying the regulated products, operating an approved workshop, or the identified equipment activity; ordinary industrial employers are not assumed to have that role.",
+      "reviewedScope": "Potential future Belgian manufacturing product domain",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "maintenance": {
+      "value": "CONDITIONAL",
+      "rationale": "Relevant only to the identified regulated equipment or approved workshop activities; ordinary building maintenance does not imply this role.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "cleaning": {
+      "value": "UNKNOWN",
+      "rationale": "No cleaning-specific operating facts or applicability assessment.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": ["Cleaning fleet activity and vehicle facts"]
+    },
+    "employment-agencies": {
+      "value": "UNKNOWN",
+      "rationale": "No employment-agency-specific operating facts or applicability assessment.",
+      "reviewedScope": "Tachograph product lifecycle security testing; archived 31 December 2024 text, Belgian use only as a conditional scenario",
+      "evidenceRefs": ["e1"],
+      "missingSources": ["Employment agency activity and fleet facts"]
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f3",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ]
+}

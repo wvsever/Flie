@@ -1,0 +1,522 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-a0900310b950d414b1f5b2d9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-tacho8"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T16:13:50Z",
+  "completedAt": "2026-12-17T16:15:45.893Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    }
+  ],
+  "assigned": [
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380005",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380006",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380008",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd38000d",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90001",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000e",
+    "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f890005",
+    "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f890006",
+    "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f890008",
+    "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380005",
+      "inputSha256": "a0ed8cbf03d9f741a84dcf585b4fcc2d7874865917c2a8097672966ee27598d0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Reliable authorised tachograph inputs can support fleet evidence; equipment design is not itself a carrier duty.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-867b8a6f4df417b780a7e239",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 4(2) supports precise reliable driver, activity and vehicle records and security of integrity and provenance. The two requirements are separately testable. Technical implementation and actual data processing purposes remain unverified.",
+      "attestation": {
+        "propositionSha256": "a0ed8cbf03d9f741a84dcf585b4fcc2d7874865917c2a8097672966ee27598d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380006",
+      "inputSha256": "fae01f19f25d9599fce577876ea3c700bf5acdaff8c8f43a07f2bb7bacdd706c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Interoperability and storage affect fleet data integrations; the regulated equipment requirements are not automatically requirements for every fleet application.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-867b8a6f4df417b780a7e239",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 4(2) requires interoperability across generations and sufficient storage for all required data; the requirements are separately testable. Detailed generation-specific standards and data requirements remain unverified.",
+      "attestation": {
+        "propositionSha256": "fae01f19f25d9599fce577876ea3c700bf5acdaff8c8f43a07f2bb7bacdd706c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380008",
+      "inputSha256": "bdaf04d8e61442d64726ce3509d305ed67183d68c7f6ea07bc4c1ddc8d2232fe",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Institutional limit on Commission implementing powers, not a general ban on all external fleet data collection.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94baddaa0727533b62f85bb8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 11 first paragraph directs Commission implementing acts for Articles 8–10 without authorising additional tachograph data; later paragraphs separately require border-crossing and activities provisions and set deadlines. The relevant implementing instruments and distinction between on-device and external data processing need confirmation.",
+      "attestation": {
+        "propositionSha256": "bdaf04d8e61442d64726ce3509d305ed67183d68c7f6ea07bc4c1ddc8d2232fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd38000d",
+      "inputSha256": "2d7fe6fb793d686a0323e0dfe22afc5ca7be182401efdc2172d952005698888c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "National penalties affect fleet compliance risk, but the proposition is a legislative duty and does not establish a Belgian fine or carrier action.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ffa119d9a968ce37c238e3c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 41(1) places sanction adoption and implementation on Member States; sanctions must satisfy the enumerated criteria and infringement classification. Paragraph 2 concerns notification. Belgian penalty provisions and Directive 2006/22/EC classification are not verified.",
+      "attestation": {
+        "propositionSha256": "2d7fe6fb793d686a0323e0dfe22afc5ca7be182401efdc2172d952005698888c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90001",
+      "inputSha256": "4c72aa2a34807f9e78f69170c5685b56235f2ea410b2098adc47257d3a0093e4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Commission committee procedure is not a construction or logistics administrative duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8627aa1fc6d1f47fd89eb40",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 42(3) invokes Article 5 of Regulation 182/2011; it additionally prohibits adoption where the committee gives no opinion and specifies written-procedure termination rules. The cross-reference alone omits the no-opinion and written-procedure conditions; Regulation 182/2011 has not been fully reviewed.",
+      "attestation": {
+        "propositionSha256": "4c72aa2a34807f9e78f69170c5685b56235f2ea410b2098adc47257d3a0093e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000e",
+      "inputSha256": "6c1ca4dbec308c0862fefa64f024ca5001d10967d353ed33e1ab646c0cb4173a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "An approval mark is relevant to fleet procurement and inspection evidence, but the marking duty is on product suppliers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45522c1f0b3bde9c5fcead37",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Annex II I(2) requires an indelible always-legible approval mark on device plates, each record sheet and each card. The complete mark specification, applicable product generation and current approval conditions remain unresolved.",
+      "attestation": {
+        "propositionSha256": "6c1ca4dbec308c0862fefa64f024ca5001d10967d353ed33e1ab646c0cb4173a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f890005",
+      "inputSha256": "c3057f6c3f743e4c21f6bfb4302294e41b8e89ddb77daf4dcfa6ed5c86e2bf2f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This is a technical selection criterion for tachograph positioning, not a ban on paid fleet software.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be308ffb30f4cdad8ff852ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 8(2) first sentence confines the connection to satellite positioning systems offering positioning free of charge. The referenced Article 8(1) purposes and detailed implementing standards remain unverified.",
+      "attestation": {
+        "propositionSha256": "c3057f6c3f743e4c21f6bfb4302294e41b8e89ddb77daf4dcfa6ed5c86e2bf2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f890006",
+      "inputSha256": "af9e8efdfd830e89fe621221992d046a9a3abafcb388022b979b5a1273f2d9ea",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The storage constraint informs authorised fleet integration and privacy; it applies to the tachograph itself, not automatically to external data stores.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be308ffb30f4cdad8ff852ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 8(2) limits permanent location storage to the specified positions and requires temporary positioning data to be inaccessible and automatically erased when no longer needed. Article 8(1) position list and temporary data conditions need further review.",
+      "attestation": {
+        "propositionSha256": "af9e8efdfd830e89fe621221992d046a9a3abafcb388022b979b5a1273f2d9ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f890008",
+      "inputSha256": "b780060035f74f5c3385d46ec459923da2084cdc086a31a9a3ccb4c5fdcc5a17",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Manufacturer and approval-authority duties, not ordinary vehicle maintenance notifications.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f16e419cb1c7ee76098a6f3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 12(5) requires prior notification of every hardware, software or material change and confirmation of extension or possible renewed certificate requirements by the authority. Different actors and approval paths are combined; detailed implementing provisions remain unverified.",
+      "attestation": {
+        "propositionSha256": "b780060035f74f5c3385d46ec459923da2084cdc086a31a9a3ccb4c5fdcc5a17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000a",
+      "inputSha256": "c1bcea1e3e50f03867a6148b012c0da1a99a203e6fef424e1cd0b53507e52803",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Supplier security assurance may be relevant to fleet procurement but lifecycle testing obligations are manufacturer and authority duties.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Current force and applicability are not established by the archived consolidation.",
+          "missingSource": "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action omits combating misuse explicitly and combines manufacturer's duties with authority's frequency decision.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cd6fd9aa815113bafdbb4531",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative amendment and transition chain for Regulation 165/2014; Regulation 561/2006 scope, relevant implementing instruments and Belgian derogations and national arrangements have not been fully verified."
+      ],
+      "registerLinks": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+      "notes": "Article 20(1) requires lifecycle vulnerability detection and prevention and combating of misuse, and State-set testing frequency at least once every two years. Paragraphs 2–4 address documentation, certification tests and response. The action omits combating misuse explicitly and combines manufacturer's duties with authority's frequency decision.",
+      "attestation": {
+        "propositionSha256": "c1bcea1e3e50f03867a6148b012c0da1a99a203e6fef424e1cd0b53507e52803",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "LR7 classification based on archived cited passages only, with full current-law and context not verified. No approval or remediation.",
+  "policyVersion": "2.1.0"
+}
