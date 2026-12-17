@@ -36139,8 +36139,20 @@
    "attempt": 1,
    "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
    "claimedAt": "2026-12-17T21:56:25Z",
-   "completion": null,
-   "expiresAt": "2026-12-18T01:56:25Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-0759b90a-b7b1-42ae-8efd-7cb0bcd49b10",
+     "lk-10f91ce2-b58d-4511-916a-9551bf1ba705",
+     "lk-23bc356e-c3d2-485f-9f22-a34350a7c12f",
+     "lk-4db62a0c-58a4-4d4a-9c9b-e15a2736c1ee",
+     "lk-66b80789-25c0-4b25-a6f5-d240c5e21298",
+     "lk-71b95b89-20dc-42cc-97f6-51942246b17b",
+     "lk-ae3f4d18-2019-4efe-a1bd-2d930ba78f07",
+     "lk-cbf5c816-2097-4a2d-bced-126078126cd8"
+    ]
+   },
+   "expiresAt": null,
    "fence": 453,
    "heartbeatAt": "2026-12-17T21:56:25Z",
    "history": [
@@ -36153,6 +36165,36 @@
      "requestDigest": "06ed2b316e6c0986124ba4bdba6aff5e53076b4404d74e67e3c632d7a9e47586",
      "requestId": "fr-96b4f311-fb2e-40a9-ae8a-6a41c1263104",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-20261217-energy-b",
+     "at": "2026-12-17T22:12:31Z",
+     "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "265769d02758d6cd33d380e3fda80bb81b837691a9a52696e7cc4699302148df",
+     "requestId": "fr-3e93dc8b-14a1-4ad5-b6cc-5a5d66012104",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "chatgpt-20261217-energy-b",
+     "at": "2026-12-17T22:12:31Z",
+     "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "265769d02758d6cd33d380e3fda80bb81b837691a9a52696e7cc4699302148df",
+     "requestId": "fr-3e93dc8b-14a1-4ad5-b6cc-5a5d66012104",
+     "to": "READY"
+    },
+    {
+     "actor": "chatgpt-20261217-energy-b",
+     "at": "2026-12-17T22:12:31Z",
+     "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "265769d02758d6cd33d380e3fda80bb81b837691a9a52696e7cc4699302148df",
+     "requestId": "fr-3e93dc8b-14a1-4ad5-b6cc-5a5d66012104",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -36192,7 +36234,7 @@
    "packageId": "lp-97d18b6277b653c8ec0b966b",
    "role": "REVIEWER",
    "session": "chatgpt-20261217-energy-b",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -37349,5 +37391,5 @@
  },
  "fence": 465,
  "ledgerVersion": "1.0.0",
- "revision": 671
+ "revision": 672
 }
