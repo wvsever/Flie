@@ -1,0 +1,779 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-a77945dd08d97f2d49df447b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261217-vlarebo-a9"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:18:00Z",
+  "completedAt": "2026-12-17T15:26:00Z",
+  "assigned": [
+    "lk-07a566ee-9ec6-4792-8f17-f60914ff0e71",
+    "lk-0c6611d0-dad0-434c-a8b3-587522e35f11",
+    "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+    "lk-37d22b13-3196-4f1b-878a-125ce7ec41f3",
+    "lk-442e2fa4-dccb-4440-ac27-6629fd89429c",
+    "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+    "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+    "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+    "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+    "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+    "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+    "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07a566ee-9ec6-4792-8f17-f60914ff0e71",
+      "inputSha256": "40cfe29a09467c207b114588ee84ffb73ff685477a127c25b728be4f697c63b0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Eligibility must distinguish the investigation conditions from eligible actors and cost/date conditions under articles 54/15/2 and 54/15/4.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "A construction enterprise that is an eligible land owner, user or operator may need this for PFAS-affected property, not merely because it excavates.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32fe4d9f049133800344ea4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a4f99ba1f8518db6985d277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45d9d12c95c41ef1527833bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet article 38(2), applicable de minimis instrument, full effective-date history and relevant OVAM standard procedure"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "40cfe29a09467c207b114588ee84ffb73ff685477a127c25b728be4f697c63b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-0c6611d0-dad0-434c-a8b3-587522e35f11",
+      "inputSha256": "a1a08074f311d73d6095626ef40da5eec9c72ef65271352a0196bdadf87a1ea9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Articles 54/1-4 limit this scheme to eligible persons, projects and costs, subject to budget and de minimis conditions; the PFAS descriptive-investigation scheme has separate rates.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Potentially relevant when a construction enterprise is an eligible landowner or otherwise qualifies under the specific remediation scheme.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a357403f827100c18cab4487",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d514fb750a7da766f1994ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f656a73c5cf267456112483f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-482caa96ceb70fe7742c87a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e888de406db92d0e9b150a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable ministerial rate-setting instrument, de minimis regulation and complete amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a1a08074f311d73d6095626ef40da5eec9c72ef65271352a0196bdadf87a1ea9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+      "inputSha256": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 9 concerns the amount of security required under the Bodemdecreet; it is not itself the trigger for furnishing security or the later modification procedure in articles 11-12.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Bodemdecreet security-trigger provisions and complete applicable version chain",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to a construction developer or contractor only if that entity is the security provider under the soil-remediation obligations.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-268a926d5ed17ad29ad4e22e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet security-trigger provisions and complete applicable version chain"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-37d22b13-3196-4f1b-878a-125ce7ec41f3",
+      "inputSha256": "cb1b977868bd1b1c0d4ef91202bdf919dc645a53e15eee066030625c14ba0cb3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 129(5) sets the organisation's annual programme and its supporting content; article 131(4) is the approval procedure, not the initial submission obligation.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "A recognised remediation organisation is not interchangeable with an excavation or construction contractor.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19bbe353cad48f89cf244c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4859bcdb8f21300d8d9494a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7785481123e2fc18448b01c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cb1b977868bd1b1c0d4ef91202bdf919dc645a53e15eee066030625c14ba0cb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-442e2fa4-dccb-4440-ac27-6629fd89429c",
+      "inputSha256": "8a508ec3a3a1b2b262ef43054c629a67f507d13cdc71a72965df74c65140a4c4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 136 also addresses the first proposal and financial forecasts; article 135 and 137 govern submission and approval. The record is a narrow subsequent-proposal deadline.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The deadline is for recognised remediation organisations, not general construction contractors.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e63850c47b43d5e85b149356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b3aeca2665c86f0063618",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8a508ec3a3a1b2b262ef43054c629a67f507d13cdc71a72965df74c65140a4c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+      "inputSha256": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The original single paragraph required payment by 31 December of the subsidy year. Article 25 of the 16 October 2026 decree added a discretionary deferral and documentary proof. The older proposition is accurate only for its former wording.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "An authority's payment timetable to a recognised organisation is not a construction company payment entitlement.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f20b21dea9a08b99e90694a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529dfc6fc5716972f44ea88e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77372ba574e2e1a8ece0ed56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+      "inputSha256": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Articles 136-139 govern supporting programme and annual application; article 23, publication on 26 November and article 84(2) support the 6 December boundary; the linked statutory scheme remains incompletely read.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "A recognised organisation's digital subsidy process is not an ordinary construction company's administrative duty.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b3aeca2665c86f0063618",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+      "inputSha256": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 129(5) defines the programme contents; article 97 defines the agreements; article 135(2) determines the annual application context.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Recognised remediation organisations, not construction companies generally, submit these reports.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f5f2f80d05cd0e2005b106f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4859bcdb8f21300d8d9494a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7785481123e2fc18448b01c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+      "inputSha256": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The special start-subsidy derogation allows the recognised organisation to receive a higher sum and requires deductions over the next three years.",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Applies to the subsidy of recognised remediation organisations, not the general invoice or remuneration of a construction company.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81d62e577ed243d5f0959153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+      "inputSha256": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 139 distinguishes ordinary annual subsidy from earliest possible start-subsidy application and a revised application procedure.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Recognised remediation organisation funding administration, not general construction site administration.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+      "inputSha256": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The reserve threshold is set by the relevant article 137 decision, and the proof refers to article 129(6); these are organisation-specific rather than a universal amount.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Not an ordinary construction business subsidy-payment right; applies to the recognised remediation organisation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-529dfc6fc5716972f44ea88e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77372ba574e2e1a8ece0ed56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4859bcdb8f21300d8d9494a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7785481123e2fc18448b01c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b3aeca2665c86f0063618",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    },
+    {
+      "propositionId": "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c",
+      "inputSha256": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The historical registered-letter submission and annual application correctly reproduce the archived paragraphs. Article 23 replaced both methods with digital submissions to the minister. The older text must not be used as current procedure.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The former procedure concerned recognised remediation organisations, not ordinary construction companies.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3cd5f72d03d7763127461e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Classification-only; no remediation or retrieval promotion. Archived clause scope verified, full linked legal context not asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "policyVersion": "2.1.0",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "notes": "LR7 funding classification. No approval; preserve historical wording and restricted retrieval."
+}
