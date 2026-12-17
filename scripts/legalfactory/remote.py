@@ -494,9 +494,14 @@ class Executor:
                 return claim
         raise Refusal("CONFLICT", "NO_LIVE_CLAIM", f"{request['sessionId']} holds no live claim on {package_id}")
 
-    def claim_view(self, led, package_id, session):
+    def claim_view(self, led, package_id, session, fence):
+        # A successful mutation can be followed by expiry/reacquisition before
+        # this read. Never disclose a successor attempt as the original claim.
+        now = self.now()
         for claim in led.load()["claims"]:
-            if claim["packageId"] == package_id and claim["session"] == session and claim["state"] in claims.ACTIVE:
+            if (claim["packageId"] == package_id and claim["session"] == session
+                    and claim.get("fence") == fence and claim["state"] in claims.ACTIVE
+                    and claims._parse(claim["expiresAt"]) > now):
                 view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
                                                   "attempt", "members")}
                 if "findingTargets" in claim:
@@ -698,7 +703,8 @@ def op_claim(ex, request, given):
     if package.get("scope", "").startswith("temporal:"):
         if p["role"] != "REVIEWER":
             raise invalid("temporal packages require an independent REVIEWER claim")
-        checked, _ = op_temporal_define(ex, request, {"assessmentIds": package["assessmentIds"]})
+        checked, _ = op_temporal_define(ex, request, {"assessmentIds": package["assessmentIds"]},
+                                        prepare_evidence=False)
         if checked["package"]["packageId"] != package["packageId"]:
             raise Refusal("STALE", "TEMPORAL_PACKAGE_CHANGED", "redefine the temporal package against current main")
     if package.get("scope", "").startswith("final-review:"):
@@ -736,7 +742,7 @@ def op_claim(ex, request, given):
                           {"items": recheck["items"]})
     base = ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
-    view = ex.claim_view(led, package["packageId"], request["sessionId"])
+    view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     return {"revision": revision, "fence": led.last_fence, "claim": view, "replayed": False}, {}
 
 
@@ -747,7 +753,7 @@ def op_renew(ex, request, given):
     if again:
         return again, {}
     revision = led.retrying(lambda: led.heartbeat(p["packageId"], request["sessionId"], p.get("ttl"), None, p["fence"]))
-    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"])}, {}
+    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"], p["fence"])}, {}
 
 
 def op_release(ex, request, given):
@@ -839,7 +845,7 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         if pid not in records:
             raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
-    budget = ["--budget", str(p["budget"])] if "budget" in p else []
+    budget = ["--budget", str(p.get("budget", 24000))]
     if len(ids) == 1:
         pid = ids[0]
         out = tool_output(ex.tools.run("legal-context.py", "--proposition", pid, *budget), f"legal-context.py for {pid}")
@@ -865,7 +871,7 @@ def op_bundle_review(ex, request, given):
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
         args = ["--ids", *ids, "--output", str(out)]
-        if p.get("lean"):
+        if p.get("lean", True):
             args.append("--lean")
         if "withFindingsFrom" in p:
             paths = []
@@ -1636,7 +1642,7 @@ def temporal_original(root, snap, ident, context):
     return a
 
 
-def op_temporal_define(ex, request, given):
+def op_temporal_define(ex, request, given, *, prepare_evidence=True):
     """Pin explicit immutable historical assessments, at most one per proposition and ten per package."""
     p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS})
     snap = ex.snapshot(False)
@@ -1656,7 +1662,18 @@ def op_temporal_define(ex, request, given):
     package = {"scope": scope, "packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
                "protocolVersion": version, "members": members, "size": len(members),
                "baseCommit": snap["baseCommit"], "assessmentIds": sorted(p["assessmentIds"]), "asOf": as_of}
-    return {"package": package}, {"package.json": dumps(package)}
+    result = {"package": package}
+    artifacts = {"package.json": dumps(package)}
+    if prepare_evidence:
+        manifest = temporal_attestation.prepare_review(ex.root, snap, package, selected, ctx)
+        artifacts["temporal-review.json"] = dumps(manifest)
+        result["temporalReview"] = {"artifact": "temporal-review.json",
+                                    "manifestSha256": manifest["manifestSha256"],
+                                    "assessmentCount": len(manifest["assessments"]),
+                                    "preparationBlockerCount": sum(len(a["preparationBlockers"])
+                                                                   for a in manifest["assessments"]),
+                                    "semanticApproval": False}
+    return result, artifacts
 
 
 def temporal_list(value, name):

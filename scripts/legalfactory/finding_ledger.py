@@ -24,20 +24,54 @@ def visible(history, as_of):
 
 
 def correction_candidates(pid, origin, history):
+    """Trace published corrections; explicit mappings take precedence over text leads."""
     matches = []
+    original = origin["finding"]
     for h in history:
         i = h.get("item", {})
         if (h["phase"] != "IMPROVEMENT" or i.get("inputSha256") != origin["inputDigest"]
                 or i.get("outputSha256") == i.get("inputSha256") or not i.get("outputSha256")
-                or protocol._instant(h["completedAt"]) < protocol._instant(origin["completedAt"])):
+                or protocol._instant(h["completedAt"]) <= protocol._instant(origin["completedAt"])):
             continue
+        mappings = i.get("findingMappings", [])
         for f in i.get("findings", []):
-            if (signature(pid, f) == origin["semanticMatchCandidate"] and f["resolution"] == "RESOLVED"
-                    and f.get("resolutionEvidence") and f.get("resolutionNote")):
-                matches.append({"resultReference":h["reference"],"findingId":f["id"],
-                                "outputDigest":i["outputSha256"],"resolutionEvidence":f["resolutionEvidence"],
-                                "resolutionNote":f["resolutionNote"],"improverSession":h["actor"]["sessionId"]})
-    return sorted(matches, key=lambda x:(x["resultReference"], x["findingId"]))
+            mapping = {
+                "observationId": origin["observationId"],
+                "originResultReference": origin["resultReference"],
+                "originResultSha256": origin.get("resultSha256"),
+                "originFindingId": original["id"],
+                "originFindingSha256": queue.sha(original),
+                "improvementFindingId": f["id"],
+            }
+            if mappings:
+                explicit = (mapping in mappings and bool(origin.get("resultSha256"))
+                            and bool(h.get("resultSha256"))
+                            and h["actor"]["role"] == "IMPROVER"
+                            and i.get("changeKind") == "SUBSTANTIVE"
+                            and i.get("disposition") == "CORRECT" and not i.get("successorIds")
+                            and f["code"] == original["code"] and f["path"] == original["path"]
+                            and f["severity"] in protocol.BLOCKING
+                            and (original["severity"] != "CRITICAL" or f["severity"] == "CRITICAL"))
+                if not explicit or f["resolution"] not in ("RESOLVED", "BOUNDED", "OPEN"):
+                    continue
+                basis = "EXPLICIT_IMPROVEMENT_MAPPING"
+            elif (signature(pid, f) == origin["semanticMatchCandidate"]
+                  and f["resolution"] == "RESOLVED"):
+                basis = "LEGACY_MATCH_CANDIDATE"
+            else:
+                continue
+            if f["resolution"] != "OPEN" and (not f.get("resolutionEvidence")
+                                               or not f.get("resolutionNote", "").strip()):
+                continue
+            matches.append({"resultReference": h["reference"], "resultSha256": h.get("resultSha256"),
+                            "findingId": f["id"], "findingSha256": queue.sha(f),
+                            "outputDigest": i["outputSha256"],
+                            "currentDigestMatches": i["outputSha256"] == origin["currentDigest"],
+                            "mappingBasis": basis, "proposedResolution": f["resolution"],
+                            "resolutionEvidence": f.get("resolutionEvidence", []),
+                            "resolutionNote": f.get("resolutionNote", ""),
+                            "improverSession": h["actor"]["sessionId"]})
+    return sorted(matches, key=lambda x: (x["resultReference"], x["findingId"]))
 
 
 def validate_resolution_links(a, result, item, indexed):
@@ -296,7 +330,8 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                        "overlapCandidate":queue.sha([pid,f["code"],f["path"]]),
                        "propositionId":pid,"priority":q["priority"],"inputDigest":i["inputSha256"],
                        "currentDigest":q["propositionDigest"],"currentDigestMatches":current,
-                       "resultReference":h["reference"],"completedAt":h["completedAt"],
+                       "resultReference":h["reference"],"resultSha256":h.get("resultSha256"),
+                       "completedAt":h["completedAt"],
                        "reviewer":h["actor"],"finding":f,
                        "validatedAssessmentIds":sorted(a["id"] for a in linked),
                        "currentlyValidAssessmentIds":sorted(valid),
@@ -305,8 +340,10 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                 obs["correctionCandidates"] = correction_candidates(pid, obs, observations)
                 if i["disposition"] == "CONFLICT" or q.get("conflicts"):
                     obs["state"] = "DISPUTED"
-                elif obs["correctionCandidates"]:
+                elif any(c["proposedResolution"] == "RESOLVED" for c in obs["correctionCandidates"]):
                     obs["state"] = "CORRECTED_UNVERIFIED_CANDIDATE"
+                elif any(c["proposedResolution"] == "BOUNDED" for c in obs["correctionCandidates"]):
+                    obs["state"] = "BOUNDED_CORRECTION_UNVERIFIED"
                 elif not current or not valid:
                     obs["state"] = "REASSESS_REQUIRED"
                 elif f.get("missingSource") or row.get("route") in ("ACQUIRE_OR_VERIFY_SOURCE","RESOLVE_DEPENDENCIES"):
