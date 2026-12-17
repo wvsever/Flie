@@ -248,6 +248,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
     blocked_claims = {m["id"] for c in ledger["claims"] if c["state"] == "BLOCKED"
                       for m in c["members"] if snap["records"].get(m["id"], {}).get("digest") == m["digest"]}
     indexed_sources = indexed_sources or {}
+    candidate_index = source_recheck.CandidateIndex(snap.get("sources", {}), indexed_sources)
     review_blockers = index_review_blockers(snap["results"], selected)
     items = []
     for pid in sorted(selected):
@@ -328,8 +329,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                 labels = source_recheck.missing_labels(item, sidecar)
                 if not labels:
                     continue
-                candidates = source_recheck.candidate_sources(labels, sidecar.get("sourceDigests", {}),
-                                                              snap.get("sources", {}), indexed_sources)
+                candidates = candidate_index.candidates(labels, sidecar.get("sourceDigests", {}))
                 if candidates:
                     targets.append({"assessmentId": a["id"], "resultReference": a["resultReference"],
                                     "resultSha256": sidecar["resultSha256"],
