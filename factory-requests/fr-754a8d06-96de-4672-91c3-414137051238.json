@@ -1,0 +1,1988 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-754a8d06-96de-4672-91c3-414137051238",
+  "sessionId": "chatgpt-20261217-agent18-c7fc790f",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 374,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "packageId": "lp-56bb699294b8cce21f7dffec",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261217-agent18-c7fc790f"
+      },
+      "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "startedAt": "2026-12-17T15:43:24Z",
+      "completedAt": "2026-12-17T16:40:22Z",
+      "assigned": [
+        "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+        "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+        "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+        "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84",
+        "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+        "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29",
+        "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+          "inputSha256": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Scope distinction: Vaccinating physician, not the construction employer. The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-69e9b2cb1999c7f1260ef6d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46ea56786f99c24dd80e85a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf5ef35f1200c6b1839999de",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-078125df03800fbb177ac49e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current version, complete chapter and applicable occupational medical procedures"
+          ],
+          "notes": "The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation. Restricted archival classification; no remediation or present-law attestation.",
+          "attestation": {
+            "propositionSha256": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+          "inputSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The containment summary omits the risk-analysis prerequisite, ministerial exception, and special rule for serious risk not definitively assessed. It combines distinct operator contexts and cannot establish general construction site requirements.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Scope distinction: Operator of laboratory, isolation unit or industrial biological process. The containment summary omits the risk-analysis prerequisite, ministerial exception, and special rule for serious risk not definitively assessed. It combines distinct operator contexts and cannot establish general construction site requirements.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e7005e9e7291c5af686c8f12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ecf1865ee92b2d5d6d85987",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-44781ddc99bef33ea9477538",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f3e8ac18137d616e24b1270",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full annexes VII.1-2 and VII.1-3, risk assessment, applicable ministerial determinations and current consolidation"
+          ],
+          "notes": "The containment summary omits the risk-analysis prerequisite, ministerial exception, and special rule for serious risk not definitively assessed. It combines distinct operator contexts and cannot establish general construction site requirements. Restricted archival classification; no remediation or present-law attestation.",
+          "attestation": {
+            "propositionSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+          "inputSha256": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The bilingual clause requires the previously specified training centres to apply a quality assurance system. This is a training-provider duty, relevant indirectly to employers checking certificates; the underlying 2022 scope and legal decree need to be established. A possible overlap with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c is noted but not independently verified.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Scope distinction: Training centre referred to by the previous paragraph. The bilingual clause requires the previously specified training centres to apply a quality assurance system. This is a training-provider duty, relevant indirectly to employers checking certificates; the underlying 2022 scope and legal decree need to be established. A possible overlap with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c is noted but not independently verified.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7442816d555ebd4f062826e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-50257cbc9555c43d957381b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-99c5c84c755036d3a3a3e8ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2726273ffb67ef35f507dc50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e9883341f0130ad1473d921",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "2022 CAO article 4, royal decree article 50quater, both generally binding decrees and current amendment chain; independent overlap verification"
+          ],
+          "notes": "The bilingual clause requires the previously specified training centres to apply a quality assurance system. This is a training-provider duty, relevant indirectly to employers checking certificates; the underlying 2022 scope and legal decree need to be established. A possible overlap with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c is noted but not independently verified. Restricted archival classification; no remediation or present-law attestation.",
+          "attestation": {
+            "propositionSha256": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84",
+          "inputSha256": "97f46d71400295ca941cf4ae2cc076240fe7d1af5be25109326dd7793a2a0d5e",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Both cited notice entries support the narrow format observation concerning CS final-act registrations and associated CO entries without committee suffix. The notice cannot establish which agreement binds an employer or a universal registration rule.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b3925d9ea981598bb7f2e7c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6ac3e865a8e15f790beaacb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b08aee5500dc9b1635cadc07",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9f8901cc7b1b4620a98716d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2e4de1cbc0aa83b344503ef5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full agreements and registry identifier rules if used operationally"
+          ],
+          "notes": "Both cited notice entries support the narrow format observation concerning CS final-act registrations and associated CO entries without committee suffix. The notice cannot establish which agreement binds an employer or a universal registration rule. Restricted archival classification; no remediation or present-law attestation.",
+          "attestation": {
+            "propositionSha256": "97f46d71400295ca941cf4ae2cc076240fe7d1af5be25109326dd7793a2a0d5e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+          "inputSha256": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/timing/0",
+              "explanation": "The entry supports the date, number and subject. Its stated term ends 30 June 2025 subject to termination and contrary provisions; the notice alone does not establish actual expiry, extension or present benefit entitlement. PSC 106.02 is not PC 124.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Scope distinction: Concrete-industry joint subcommittee. The entry supports the date, number and subject. Its stated term ends 30 June 2025 subject to termination and contrary provisions; the notice alone does not establish actual expiry, extension or present benefit entitlement. PSC 106.02 is not PC 124.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-df4c734ca63acd00e608a170",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2b9f5b42008d2435eb0ce256",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7470766299776fe83ff3631",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full CAO 183476, termination and extension provisions, successors and any generally binding decree"
+          ],
+          "notes": "The entry supports the date, number and subject. Its stated term ends 30 June 2025 subject to termination and contrary provisions; the notice alone does not establish actual expiry, extension or present benefit entitlement. PSC 106.02 is not PC 124. Restricted archival classification; no remediation or present-law attestation.",
+          "attestation": {
+            "propositionSha256": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29",
+          "inputSha256": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/timing/0",
+              "explanation": "The following passage confirms registration 174156; the notice records a stated term ending 31 January 2023 with termination clause. It neither supplies actual transport reimbursement rules nor proves expiration or current applicability.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Scope distinction: Concrete-industry joint subcommittee. The following passage confirms registration 174156; the notice records a stated term ending 31 January 2023 with termination clause. It neither supplies actual transport reimbursement rules nor proves expiration or current applicability.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b02e0e80c41dec76a8f3cfec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d10f75546f2641921ece1ff6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37d9ace0c1876636354b51a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8f8c34828de33aa57d48b576",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full CAO 174156, renewal and termination provisions, successors and binding decree"
+          ],
+          "notes": "The following passage confirms registration 174156; the notice records a stated term ending 31 January 2023 with termination clause. It neither supplies actual transport reimbursement rules nor proves expiration or current applicability. Restricted archival classification; no remediation or present-law attestation.",
+          "attestation": {
+            "propositionSha256": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+          "inputSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Scope distinction: The specified metal-related joint subcommittees. The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6ed01121a9eb340ab3b83468",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-246b381e39651e662f3c8490",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5e291e932b6dd5fbb5179260",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions"
+          ],
+          "notes": "The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task. Restricted archival classification; no remediation or present-law attestation.",
+          "attestation": {
+            "propositionSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13.1,
+          "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 5.1,
+          "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4"
+        }
+      ],
+      "policyVersion": "2.1.0",
+      "notes": "Agent 18 restricted LR7 classification of seven remaining claimed employment records; no approval or proposition changes. Source and current-law gaps remain explicit."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+        "propositionDigest": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current version, complete chapter and applicable occupational medical procedures"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Assigned archived text and selected surrounding passages read; full legal context remains incomplete.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current version, complete chapter and applicable occupational medical procedures"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the archived statement to the extent described; current force and external instruments are not resolved.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current version, complete chapter and applicable occupational medical procedures"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived record does not establish legal force through the assessment date; a deposit notice is not itself the binding agreement.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current version, complete chapter and applicable occupational medical procedures"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current version, complete chapter and applicable occupational medical procedures"
+            ],
+            "scenario": {
+              "actor": "Vaccinating physician, not the construction employer",
+              "jurisdiction": "BE",
+              "facts": [
+                "Well-being Code articles VII.1-59 to VII.1-61",
+                "Archived provision; current applicability not established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple separately testable duties, conditions or actor contexts.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current version, complete chapter and applicable occupational medical procedures"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "The physician must request a medical statement specifying type and date when prior vaccination is reported; the action omits this. Article VII.1-60 is conditional on recent vaccination or compulsory vaccinations against several diseases; the action generalizes its timing obligation.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect relevance through the specified service provider or operator; no standalone employer obligation established.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Indirect relevance through the specified service provider or operator; no standalone employer obligation established.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect relevance through the specified service provider or operator; no standalone employer obligation established.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "INDIRECT",
+            "rationale": "Indirect relevance through the specified service provider or operator; no standalone employer obligation established.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "INDIRECT",
+            "rationale": "Indirect relevance through the specified service provider or operator; no standalone employer obligation established.",
+            "reviewedScope": "Well-being Code articles VII.1-59 to VII.1-61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+        "propositionDigest": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "wellbeing-at-work-code-2017": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The containment summary omits the risk-analysis prerequisite, ministerial exception, and special rule for serious risk not definitively assessed. It combines distinct operator contexts and cannot establish general construction site requirements.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Full annexes VII.1-2 and VII.1-3, risk assessment, applicable ministerial determinations and current consolidation"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Assigned archived text and selected surrounding passages read; full legal context remains incomplete.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Full annexes VII.1-2 and VII.1-3, risk assessment, applicable ministerial determinations and current consolidation"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the archived statement to the extent described; current force and external instruments are not resolved.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Full annexes VII.1-2 and VII.1-3, risk assessment, applicable ministerial determinations and current consolidation"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived record does not establish legal force through the assessment date; a deposit notice is not itself the binding agreement.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Full annexes VII.1-2 and VII.1-3, risk assessment, applicable ministerial determinations and current consolidation"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The containment summary omits the risk-analysis prerequisite, ministerial exception, and special rule for serious risk not definitively assessed. It combines distinct operator contexts and cannot establish general construction site requirements.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Full annexes VII.1-2 and VII.1-3, risk assessment, applicable ministerial determinations and current consolidation"
+            ],
+            "scenario": {
+              "actor": "Operator of laboratory, isolation unit or industrial biological process",
+              "jurisdiction": "BE",
+              "facts": [
+                "Well-being Code articles VII.1-20 to VII.1-23",
+                "Archived provision; current applicability not established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple separately testable duties, conditions or actor contexts.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The containment summary omits the risk-analysis prerequisite, ministerial exception, and special rule for serious risk not definitively assessed. It combines distinct operator contexts and cannot establish general construction site requirements.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Full annexes VII.1-2 and VII.1-3, risk assessment, applicable ministerial determinations and current consolidation"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "The containment summary omits the risk-analysis prerequisite, ministerial exception, and special rule for serious risk not definitively assessed. It combines distinct operator contexts and cannot establish general construction site requirements.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the cleaning company falls within the identified sector or performs the specified activity; current conditions remain unverified.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the maintenance company falls within the identified sector or performs the specified activity; current conditions remain unverified.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect relevance through the specified service provider or operator; no standalone employer obligation established.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "INDIRECT",
+            "rationale": "Indirect relevance through the specified service provider or operator; no standalone employer obligation established.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the manufacturing company falls within the identified sector or performs the specified activity; current conditions remain unverified.",
+            "reviewedScope": "Well-being Code articles VII.1-20 to VII.1-23",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+        "propositionDigest": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "pc124-cao-2023-09-14-basic-safety": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The bilingual clause requires the previously specified training centres to apply a quality assurance system. This is a training-provider duty, relevant indirectly to employers checking certificates; the underlying 2022 scope and legal decree need to be established. A possible overlap with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c is noted but not independently verified.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "2022 CAO article 4, royal decree article 50quater, both generally binding decrees and current amendment chain; independent overlap verification"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Assigned archived text and selected surrounding passages read; full legal context remains incomplete.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "2022 CAO article 4, royal decree article 50quater, both generally binding decrees and current amendment chain; independent overlap verification"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the archived statement to the extent described; current force and external instruments are not resolved.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "2022 CAO article 4, royal decree article 50quater, both generally binding decrees and current amendment chain; independent overlap verification"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived record does not establish legal force through the assessment date; a deposit notice is not itself the binding agreement.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "2022 CAO article 4, royal decree article 50quater, both generally binding decrees and current amendment chain; independent overlap verification"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The bilingual clause requires the previously specified training centres to apply a quality assurance system. This is a training-provider duty, relevant indirectly to employers checking certificates; the underlying 2022 scope and legal decree need to be established. A possible overlap with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c is noted but not independently verified.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "2022 CAO article 4, royal decree article 50quater, both generally binding decrees and current amendment chain; independent overlap verification"
+            ],
+            "scenario": {
+              "actor": "Training centre referred to by the previous paragraph",
+              "jurisdiction": "BE",
+              "facts": [
+                "PC 124 basic safety CAO 14 September 2023 article 3",
+                "Archived provision; current applicability not established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One narrowly stated institutional rule, provider duty or bibliographic reference.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Possible overlap with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c remains to be independently verified.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The bilingual clause requires the previously specified training centres to apply a quality assurance system. This is a training-provider duty, relevant indirectly to employers checking certificates; the underlying 2022 scope and legal decree need to be established. A possible overlap with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c is noted but not independently verified.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "2022 CAO article 4, royal decree article 50quater, both generally binding decrees and current amendment chain; independent overlap verification"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "The bilingual clause requires the previously specified training centres to apply a quality assurance system. This is a training-provider duty, relevant indirectly to employers checking certificates; the underlying 2022 scope and legal decree need to be established. A possible overlap with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c is noted but not independently verified.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the cleaning company falls within the identified sector or performs the specified activity; current conditions remain unverified.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the maintenance company falls within the identified sector or performs the specified activity; current conditions remain unverified.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary logistics operations.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the employment-agencies company falls within the identified sector or performs the specified activity; current conditions remain unverified.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary manufacturing operations.",
+            "reviewedScope": "PC 124 basic safety CAO 14 September 2023 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84",
+        "propositionDigest": "97f46d71400295ca941cf4ae2cc076240fe7d1af5be25109326dd7793a2a0d5e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "cao-deposit-notice-2023-12-15": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Both cited notice entries support the narrow format observation concerning CS final-act registrations and associated CO entries without committee suffix. The notice cannot establish which agreement binds an employer or a universal registration rule.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full agreements and registry identifier rules if used operationally"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Assigned archived text and selected surrounding passages read; full legal context remains incomplete.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full agreements and registry identifier rules if used operationally"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the archived statement to the extent described; current force and external instruments are not resolved.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full agreements and registry identifier rules if used operationally"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived record does not establish legal force through the assessment date; a deposit notice is not itself the binding agreement.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full agreements and registry identifier rules if used operationally"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Both cited notice entries support the narrow format observation concerning CS final-act registrations and associated CO entries without committee suffix. The notice cannot establish which agreement binds an employer or a universal registration rule.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full agreements and registry identifier rules if used operationally"
+            ],
+            "scenario": {
+              "actor": "Reader of collective agreement deposit notices",
+              "jurisdiction": "BE",
+              "facts": [
+                "Gazette notice of 15 December 2023, quarry final acts",
+                "Archived provision; current applicability not established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One narrowly stated institutional rule, provider duty or bibliographic reference.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Both cited notice entries support the narrow format observation concerning CS final-act registrations and associated CO entries without committee suffix. The notice cannot establish which agreement binds an employer or a universal registration rule.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Full agreements and registry identifier rules if used operationally"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Both cited notice entries support the narrow format observation concerning CS final-act registrations and associated CO entries without committee suffix. The notice cannot establish which agreement binds an employer or a universal registration rule.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current cleaning obligation established.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current maintenance obligation established.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current logistics obligation established.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current employment-agencies obligation established.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current manufacturing obligation established.",
+            "reviewedScope": "Gazette notice of 15 December 2023, quarry final acts",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+        "propositionDigest": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "cao-deposit-notice-2023-12-15": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The entry supports the date, number and subject. Its stated term ends 30 June 2025 subject to termination and contrary provisions; the notice alone does not establish actual expiry, extension or present benefit entitlement. PSC 106.02 is not PC 124.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full CAO 183476, termination and extension provisions, successors and any generally binding decree"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Assigned archived text and selected surrounding passages read; full legal context remains incomplete.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full CAO 183476, termination and extension provisions, successors and any generally binding decree"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the archived statement to the extent described; current force and external instruments are not resolved.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full CAO 183476, termination and extension provisions, successors and any generally binding decree"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived record does not establish legal force through the assessment date; a deposit notice is not itself the binding agreement.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full CAO 183476, termination and extension provisions, successors and any generally binding decree"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The entry supports the date, number and subject. Its stated term ends 30 June 2025 subject to termination and contrary provisions; the notice alone does not establish actual expiry, extension or present benefit entitlement. PSC 106.02 is not PC 124.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full CAO 183476, termination and extension provisions, successors and any generally binding decree"
+            ],
+            "scenario": {
+              "actor": "Concrete-industry joint subcommittee",
+              "jurisdiction": "BE",
+              "facts": [
+                "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+                "Archived provision; current applicability not established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One narrowly stated institutional rule, provider duty or bibliographic reference.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The entry supports the date, number and subject. Its stated term ends 30 June 2025 subject to termination and contrary provisions; the notice alone does not establish actual expiry, extension or present benefit entitlement. PSC 106.02 is not PC 124.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full CAO 183476, termination and extension provisions, successors and any generally binding decree"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "The entry supports the date, number and subject. Its stated term ends 30 June 2025 subject to termination and contrary provisions; the notice alone does not establish actual expiry, extension or present benefit entitlement. PSC 106.02 is not PC 124.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary cleaning operations.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary maintenance operations.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary logistics operations.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current employment-agencies obligation established.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the manufacturing company falls within the identified sector or performs the specified activity; current conditions remain unverified.",
+            "reviewedScope": "Gazette notice of 15 December 2023, PSC 106.02 agreement 183476",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29",
+        "propositionDigest": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "cao-deposit-notice-2022-08-05": "58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The following passage confirms registration 174156; the notice records a stated term ending 31 January 2023 with termination clause. It neither supplies actual transport reimbursement rules nor proves expiration or current applicability.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full CAO 174156, renewal and termination provisions, successors and binding decree"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Assigned archived text and selected surrounding passages read; full legal context remains incomplete.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full CAO 174156, renewal and termination provisions, successors and binding decree"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the archived statement to the extent described; current force and external instruments are not resolved.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full CAO 174156, renewal and termination provisions, successors and binding decree"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived record does not establish legal force through the assessment date; a deposit notice is not itself the binding agreement.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full CAO 174156, renewal and termination provisions, successors and binding decree"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The following passage confirms registration 174156; the notice records a stated term ending 31 January 2023 with termination clause. It neither supplies actual transport reimbursement rules nor proves expiration or current applicability.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full CAO 174156, renewal and termination provisions, successors and binding decree"
+            ],
+            "scenario": {
+              "actor": "Concrete-industry joint subcommittee",
+              "jurisdiction": "BE",
+              "facts": [
+                "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+                "Archived provision; current applicability not established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One narrowly stated institutional rule, provider duty or bibliographic reference.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The following passage confirms registration 174156; the notice records a stated term ending 31 January 2023 with termination clause. It neither supplies actual transport reimbursement rules nor proves expiration or current applicability.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full CAO 174156, renewal and termination provisions, successors and binding decree"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "The following passage confirms registration 174156; the notice records a stated term ending 31 January 2023 with termination clause. It neither supplies actual transport reimbursement rules nor proves expiration or current applicability.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary cleaning operations.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary maintenance operations.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary logistics operations.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current employment-agencies obligation established.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the manufacturing company falls within the identified sector or performs the specified activity; current conditions remain unverified.",
+            "reviewedScope": "Gazette notice of 5 August 2022, PSC 106.02 transport costs",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+        "propositionDigest": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "joint-subcommittees-royal-decree-1985-03-13": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "75fdb03b3e01e4e647b5ebcaddd247517eb226bb1275034e8872e025edd57706",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Assigned archived text and selected surrounding passages read; full legal context remains incomplete.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the archived statement to the extent described; current force and external instruments are not resolved.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived record does not establish legal force through the assessment date; a deposit notice is not itself the binding agreement.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions"
+            ],
+            "scenario": {
+              "actor": "The specified metal-related joint subcommittees",
+              "jurisdiction": "BE",
+              "facts": [
+                "Royal decree 13 March 1985 article 3",
+                "Archived provision; current applicability not established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One narrowly stated institutional rule, provider duty or bibliographic reference.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Current article 1 scope, post-2012 amendments and Collective Agreements Act binding-force provisions"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "The archived article removes parent committee approval for agreements in the subcommittees established by article 1; it does not establish applicability to a particular employer or general binding force. Relevant to sectoral classification, not a company approval task.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary cleaning operations.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current maintenance obligation established.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The identified sector or institutional rule does not govern ordinary logistics operations.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current employment-agencies obligation established.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Reference or institutional context only; no standalone current manufacturing obligation established.",
+            "reviewedScope": "Royal decree 13 March 1985 article 3",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "createdAt": "2026-12-17T16:40:22Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
