@@ -1117,7 +1117,7 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
         return selected, skipped
     anchor = selected[0]
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
-    if len(queued) < 3 or "queue:priority" in q.labels(anchor) or not may_defer(q, anchor, skipped):
+    if len(queued) < 3 or "queue:priority" in q.labels(anchor) or not may_defer(q, anchor, []):
         return selected, skipped
     alternate, deferred = scan_once(q, listed, owner, base, size, preparing,
                                     skip_anchor=(anchor["number"], anchor["head"]["sha"]))
