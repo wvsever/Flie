@@ -123,7 +123,28 @@ def classify_ci(paths):
     return "full"
 
 
+# Full validation and browser validation are independent. Unknown paths fail closed.
+# The Markdown locator is a standalone CLI, not an application input.
+BROWSER_INDEPENDENT_EXACT = {"scripts/doc-sections.mjs"}
+
+
+def browser_relevant(path):
+    return not (path in BROWSER_INDEPENDENT_EXACT
+                or path in QUEUE_TOOLING_EXACT
+                or legal_tooling_path(path)
+                or classify([path]) != "full")
+
+
 ROUTING = {}
+
+
+def browser_required(mode, event):
+    if mode != "full":
+        return False
+    # Keep full main-push/deployment and explicit/unverifiable full runs intact.
+    return not (event in ("pull_request", "workflow_dispatch")
+                and ROUTING.get("reason") in ("FULL_PATHS", "MIXED_VALIDATION_SCOPES")
+                and ROUTING.get("browserRelevant") is False)
 
 
 def route_reason(code, **details):
@@ -132,7 +153,7 @@ def route_reason(code, **details):
 
 def routing_diagnostic(mode, event, head, manifest):
     data = dict(ROUTING, mode=mode, event=event, testedHead=head,
-                browserShardsSelected=6 if mode == "full" else 0,
+                browserShardsSelected=6 if browser_required(mode, event) else 0,
                 formattingManifestBytes=len(manifest.encode()))
     data.setdefault("reason", "UNCLASSIFIED_FULL_FALLBACK")
     return data
@@ -237,6 +258,7 @@ def diff_mode(base, changed=None):
               else "VERIFIED_" + mode.upper().replace("-", "_") if paths else "EMPTY_DIFF")
     route_reason(reason,
                  changedCount=len(paths), fullPathCount=len(full_paths),
+                 browserRelevant=not paths or any(browser_relevant(p) for p in paths),
                  fullPaths=[p[:240] for p in full_paths[:20]])
     if changed is not None and mode in ("legal", "queue-tooling"):
         # Python queue tools are covered by their own regression tests, not
@@ -295,7 +317,8 @@ def main():
     print(f"CI mode: {mode}")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         output.write(f"mode={mode}\nformat_paths={manifest}\nformat_head={head}\n"
-                     f"tested_head={tested_head or ''}\n")
+                     f"tested_head={tested_head or ''}\n"
+                     f"browser_required={str(browser_required(mode, event_name)).lower()}\n")
 
 
 if __name__ == "__main__":

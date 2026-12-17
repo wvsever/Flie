@@ -239,6 +239,43 @@ class FailureClassification(unittest.TestCase):
         self.assertEqual(q.setting("INFRA_RETRIES_TEST", 2, 0, 5), 2)
 
 
+class ApiTimingTest(unittest.TestCase):
+    def test_records_success_and_transport_failure_without_recording_request(self):
+        request = q.urllib.request.Request("https://api.github.com/repos/example/private/pulls/42?token=redacted")
+        response = Mock()
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=False)
+        response.read.return_value = b"{}"
+        with patch.object(q, "TELEMETRY_API_TIMINGS", {}), patch.object(q, "TELEMETRY_API_FAMILIES", {}), \
+                patch.object(q, "TELEMETRY_API_CALLS", 0), \
+                patch.object(q.time, "perf_counter", side_effect=[1.0, 3.0, 4.0, 5.0]), \
+                patch.object(q.urllib.request, "urlopen", side_effect=[response, TimeoutError("private")]):
+            with q.telemetry_urlopen(request, timeout=30) as received:
+                self.assertEqual(received.read(), b"{}")
+            with self.assertRaises(TimeoutError):
+                with q.telemetry_urlopen(request, timeout=30):
+                    self.fail("unexpected response")
+            self.assertEqual(q.api_timing_snapshot(), {"GET:pr_detail": {
+                "calls": 2, "seconds": 3.0, "maxSeconds": 2.0,
+                "outcomes": {"success": 1, "transport_error": 1}}})
+            self.assertEqual(q.TELEMETRY_API_CALLS, 2)
+
+    def test_http_errors_and_rate_limits_remain_fail_closed(self):
+        from email.message import Message
+        request = q.urllib.request.Request("https://api.github.com/graphql", method="POST")
+        headers = Message()
+        headers["Retry-After"] = "10"
+        error = q.urllib.error.HTTPError(request.full_url, 403, "rate limited", headers, None)
+        with patch.object(q, "TELEMETRY_API_TIMINGS", {}), patch.object(q, "TELEMETRY_API_FAMILIES", {}), \
+                patch.object(q, "TELEMETRY_API_CALLS", 0), patch.object(q, "TELEMETRY_RATE_LIMIT_FAILURES", 0), \
+                patch.object(q.urllib.request, "urlopen", side_effect=error):
+            with self.assertRaises(q.urllib.error.HTTPError):
+                with q.telemetry_urlopen(request, timeout=30):
+                    self.fail("unexpected response")
+            self.assertEqual(q.TELEMETRY_RATE_LIMIT_FAILURES, 1)
+            self.assertEqual(q.api_timing_snapshot()["POST:graphql"]["outcomes"], {"http_403": 1})
+
+
 class QueuePolicy(unittest.TestCase):
     def test_priority_and_eligibility(self):
         items = [pr(1, []), pr(2, [q.READY]), pr(3, [q.READY, q.PRIORITY]),
@@ -1323,6 +1360,41 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(len(before_poll), 2)
         self.assertEqual(before_poll[1] - before_poll[0], 1)
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_starts_bounded_current_base_ci_without_merging(self):
+        self.gh.add(1)
+        self.pending(1)
+        for number in (2, 3, 4, 5):
+            self.gh.add(number, ci="success")
+        self.gh.main = "m1"
+        self.gh.up_to_date.update({"h1", "h2", "h3", "h4"})
+        pulls = [self.gh.pulls[n] for n in (1, 2, 3, 4, 5)]
+        attempted = set()
+        with patch.object(q, "ci_approval_state", return_value=("missing", [], [])), patch.object(
+                q, "dispatch_branch_ci", return_value=True) as dispatch:
+            q.prewarm_ci(1, pulls, attempted)
+            self.assertEqual(dispatch.call_count, 2)
+            self.assertEqual([call.args[1] for call in dispatch.call_args_list], ["h2", "h3"])
+            q.prewarm_ci(1, pulls, attempted)
+            self.assertEqual(dispatch.call_count, 2)
+        self.assertEqual(self.gh.merges(), [])
+        self.assertEqual(self.gh.updates(), [])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_never_dispatches_stale_blocked_or_failed(self):
+        self.gh.add(1)
+        self.gh.add(2)
+        self.gh.add(3, labels=(q.READY, "queue:blocked"))
+        self.gh.add(4)
+        self.gh.main = "m1"
+        self.gh.up_to_date.update({"h1", "h3", "h4"})
+        with patch.object(q, "ci_approval_state", return_value=("failed", [], [])), patch.object(
+                q, "dispatch_branch_ci") as dispatch:
+            q.prewarm_ci(1, list(self.gh.pulls.values()), set())
+            dispatch.assert_not_called()
+        self.assertEqual(self.gh.merges(), [])
+        self.assertEqual(self.gh.updates(), [])
 
     def test_reserved_green_head_can_join_batch_without_single_merge(self):
         pull = self.gh.add(1)

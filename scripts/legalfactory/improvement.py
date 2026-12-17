@@ -131,6 +131,28 @@ def finding_targets(items):
     return sorted(targets.values(), key=lambda t: (t["propositionId"], t["observationId"]))
 
 
+def remediation_candidates(plan, records):
+    """Expose the existing planner's eligible corrections, not claimable packages.
+
+    The same complete gates decide IMPROVE in explicit and global planning.
+    Consumers must still define a pinned package and run remediation.plan.
+    """
+    candidates = []
+    for item in plan["items"]:
+        if item["route"] != "IMPROVE":
+            continue
+        targets = finding_targets([item])
+        candidates.append({
+            "propositionId": item["id"],
+            "propositionDigest": item["currentDigest"],
+            "priority": records[item["id"]]["priority"],
+            "constructionRelevance": item["constructionRelevance"],
+            "findingTargetsSha256": queue.sha(targets),
+            "findingObservationIds": [t["observationId"] for t in targets],
+        })
+    return sorted(candidates, key=lambda c: (c["priority"], c["propositionId"]))
+
+
 def validate_claim_mapping(result, claim):
     """Account for every authorized observation; a proposed disposition is not closure."""
     if "findingTargets" not in claim:
@@ -164,6 +186,30 @@ def validate_claim_mapping(result, claim):
                 raise ValueError("improvement finding classification mismatch")
             if not detail.get("resolutionNote", "").strip():
                 raise ValueError("mapped finding requires an explicit disposition rationale")
+
+
+def index_review_blockers(results, selected):
+    """Index adverse review rows once, preserving digest-less blocked observations."""
+    selected = set(selected)
+    by_id = {}
+    for name, result in results:
+        if result["phase"] == "IMPROVEMENT":
+            continue
+        ref = source_recheck.result_ref(name)
+        for blocked in result["blocked"]:
+            pid = blocked["propositionId"]
+            if pid in selected:
+                by_id.setdefault(pid, []).append((ref, blocked, "BLOCKED_REVIEW"))
+        for item in result["items"]:
+            pid = item["propositionId"]
+            if pid in selected and item["disposition"] in ("CONFLICT", "NEEDS_HUMAN", "INCOMPLETE", "REJECT"):
+                by_id.setdefault(pid, []).append((ref, item, "UNRESOLVED_REVIEW_DISPOSITION"))
+    return by_id
+
+
+def review_blocker_reasons(index, pid, digest, rechecked):
+    return {reason for ref, row, reason in index.get(pid, [])
+            if ref not in rechecked and row.get("inputSha256", digest) == digest}
 
 
 def remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now, indexed_sources=None):
@@ -202,6 +248,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
     blocked_claims = {m["id"] for c in ledger["claims"] if c["state"] == "BLOCKED"
                       for m in c["members"] if snap["records"].get(m["id"], {}).get("digest") == m["digest"]}
     indexed_sources = indexed_sources or {}
+    review_blockers = index_review_blockers(snap["results"], selected)
     items = []
     for pid in sorted(selected):
         rec, q, inv = snap["records"].get(pid), projected.get(pid), rejected.get(pid)
@@ -265,16 +312,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                                          "resultSha256": sidecar["resultSha256"],
                                          "findingSha256": queue.sha(detail), "finding": detail})
             # Also respect current blockers and disputed reviews not linked by a sidecar.
-            for name, result in snap["results"]:
-                if result["phase"] == "IMPROVEMENT" or source_recheck.result_ref(name) in rechecked:
-                    continue
-                if any(b["propositionId"] == pid and b.get("inputSha256", digest) == digest
-                       for b in result["blocked"]):
-                    reasons.append("BLOCKED_REVIEW")
-                if any(i["propositionId"] == pid and i["inputSha256"] == digest
-                       and i["disposition"] in ("CONFLICT", "NEEDS_HUMAN", "INCOMPLETE", "REJECT")
-                       for i in result["items"]):
-                    reasons.append("UNRESOLVED_REVIEW_DISPOSITION")
+            reasons.extend(sorted(review_blocker_reasons(review_blockers, pid, digest, rechecked)))
             if not findings:
                 reasons.append("NO_LINKED_MATERIAL_REMEDIATION_FINDING")
             # Historical sidecars may be stale precisely because their sources changed.
@@ -341,15 +379,57 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
             "counts": {route: sum(i["route"] == route for i in items) for route in ("IMPROVE", "RECHECK")}}
 
 
-def plan_rejected(root, snap, package, selected, as_of, ledger, now):
-    """Build authoritative, fresh inputs; do not accept caller-supplied assessments."""
-    projection = quality.build(root, as_of)
-    inventory = rejection_inventory.build(root, snap["baseCommit"])
+class RunReports:
+    """Bounded reuse of checkout-only reports in a single pinned executor run.
+
+    Never cache the ledger, time, claim eligibility, source recheck catalog or
+    plan. The executor owns the immutable main checkout; publication uses
+    separate worktrees. A different checkout requires a new executor.
+    """
+    def __init__(self):
+        self._key = None
+        self._inventory = None
+        self._projection = None
+        self._as_of = None
+
+    def get(self, root, snap, as_of):
+        root = root.resolve()
+        base = snap["baseCommit"]
+        if not base or queue.base_commit(root) != base:
+            raise ValueError("remediation report checkout no longer matches pinned snapshot")
+        key = (root, base)
+        if self._key is not None and key != self._key:
+            raise ValueError("remediation report cache cannot cross executor checkouts")
+        if self._inventory is None:
+            inventory = rejection_inventory.build(root, base)
+            if inventory["baseCommit"] != base:
+                raise ValueError("rejection inventory checkout mismatch")
+            self._inventory = inventory
+            self._key = key
+        if self._projection is None or self._as_of != as_of:
+            projection = quality.build(root, as_of)
+            if projection["baseCommit"] != base or projection["asOf"] != as_of:
+                raise ValueError("quality projection checkout or date mismatch")
+            self._projection = projection
+            self._as_of = as_of
+        return self._projection, self._inventory
+
+
+def plan_rejected(root, snap, package, selected, as_of, ledger, now, *, run_reports=None):
+    """Build authoritative inputs; do not accept caller-supplied assessments."""
+    if run_reports is None:
+        projection = quality.build(root, as_of)
+        inventory = rejection_inventory.build(root, snap["baseCommit"])
+    else:
+        projection, inventory = run_reports.get(root, snap, as_of)
     return plan_from_reports(root, snap, package, selected, projection, inventory, ledger, now)
 
 
 def plan_from_reports(root, snap, package, selected, projection, inventory, ledger, now):
     """Shared planner adapter; remote calls build their own reports, CI reuses its local reports."""
+    from functools import lru_cache
+
+    @lru_cache(maxsize=None)
     def read_record(ref):
         import json
         path = (root / ref).resolve()

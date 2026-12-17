@@ -13,6 +13,7 @@ if [ "$#" -eq 0 ]; then
   exit 2
 fi
 
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 names=()
@@ -23,7 +24,7 @@ for spec in "$@"; do
   command=${spec#*::}
   (
     start=$SECONDS
-    bash -c "$command" >"$dir/$i.log" 2>&1
+    python3 "$here/ci-resource.py" run "${names[$i]}" -- bash -c "$command" >"$dir/$i.log" 2>&1
     echo "$? $((SECONDS - start))" >"$dir/$i.result"
   ) &
   pids+=("$!")

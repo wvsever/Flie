@@ -216,6 +216,7 @@ def local_store(q):
     require(bool(os.environ.get("GH_TOKEN")), "local Git fetch token unavailable")
     if _store is None:
         _store = git_call(_git.GitStore, "https://github.com/" + repo + ".git", os.environ["GH_TOKEN"])
+    q.GIT_TIMING_SNAPSHOT = _store.timing_snapshot
     return _store
 
 
