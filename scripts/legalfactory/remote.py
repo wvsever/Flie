@@ -1975,7 +1975,11 @@ def default_publish_checks(ex, worktree, base_ref):
                 run_check(ex, worktree, "navigation index", "legal-factory.py", "navindex", "--check")]
 
     def semantic():
-        return [run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind"),
+        # The authoritative validator still checks all records and recomputes
+        # exact input keys, global inventory and temporal diagnostics. Reuse
+        # only successful per-record receipts, never whole publication verdicts.
+        return [run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind",
+                          "--validation-cache", queue.EVIDENCE_CACHE),
                 assessment_check(ex, worktree)]
 
     if not _PUBLICATION_CHECK_SLOT.acquire(blocking=False):
@@ -1997,6 +2001,55 @@ def assessment_check(ex, worktree):
 
 
 EXTRACTION_CACHE = ".cache/legal-index"
+_EVIDENCE_RECEIPT_LOCK = threading.Lock()
+
+
+def retain_evidence_receipts(root, worktree):
+    """Merge successful exact-input validation receipts from a private worktree.
+
+    Each publisher validates against its own copy; do not share a writable cache
+    between concurrent check subprocesses. Retain only canonical receipt pairs
+    and replace the runner's cache atomically. A receipt for an older record or
+    toolchain can only cause a miss, because the authoritative validator
+    recomputes the complete key on each read. Cache errors are non-authoritative.
+    """
+    source = pathlib.Path(worktree) / queue.EVIDENCE_CACHE
+    target = pathlib.Path(root) / queue.EVIDENCE_CACHE
+
+    def read_receipts(path):
+        try:
+            if path.is_symlink() or not path.is_file():
+                return {}
+            data = json.loads(path.read_bytes())
+            if not isinstance(data, dict):
+                return {}
+            return {pid: key for pid, key in data.items()
+                    if protocol.PROP_ID.fullmatch(pid) and isinstance(key, str)
+                    and re.fullmatch(r"[a-f0-9]{64}", key)}
+        except (OSError, ValueError, TypeError):
+            return {}
+
+    fresh = read_receipts(source)
+    if not fresh:
+        return
+    with _EVIDENCE_RECEIPT_LOCK:
+        previous = read_receipts(target)
+        merged = {**previous, **fresh}
+        if merged == previous:
+            return
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".evidence-receipts-",
+                                             delete=False) as out:
+                temp = pathlib.Path(out.name)
+                try:
+                    out.write(json.dumps(merged, sort_keys=True).encode())
+                    out.flush()
+                    temp.replace(target)
+                finally:
+                    temp.unlink(missing_ok=True)
+        except OSError:
+            pass  # never turn a valid publication into a failure for a cache
 
 
 def share_extraction_cache(root, worktree):
@@ -2191,6 +2244,7 @@ def op_publish_prepare(ex, request, given):
         if not ok:
             raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "deterministic checks failed; nothing was pushed",
                           summary)
+        retain_evidence_receipts(ex.root, wt)
         sessions = sorted({json.loads(raw)["actor"]["sessionId"] for _, _, raw, _ in staged}
                           | {json.loads(blob)["reviewerSession"] for _, _, blob in temporal})
         title = p.get("title") or f"Legal factory: publish {len(staged)} result(s) and {len(temporal)} temporal attestation(s)"
@@ -2249,11 +2303,14 @@ def op_publish_sync(ex, request, given):
     actual_base = remote_branch_tip(ex, ex.main_ref)
     if actual_base is None:
         raise claims.LedgerError("main not available for publication sync")
+    # Reject stale fenced work before fetching objects or creating a worktree.
+    if bound and actual_base != p["expectedBase"]:
+        raise Refusal("STALE", "SYNC_BASE_CHANGED", "main no longer matches the batch base; nothing was pushed")
+    if bound and head != p["expectedHead"]:
+        raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication head no longer matches; nothing was pushed")
     # Pin both objects rather than shared remote-tracking refs.
     ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, actual_base, head)
     base_ref = actual_base
-    if bound and actual_base != p["expectedBase"]:
-        raise Refusal("STALE", "SYNC_BASE_CHANGED", "main no longer matches the batch base; nothing was pushed")
     with Worktree(ex, head) as wt:
         before = ex.git("rev-parse", "HEAD", cwd=wt)
         if bound and before != p["expectedHead"]:
@@ -2287,6 +2344,7 @@ def op_publish_sync(ex, request, given):
         if not all(c["exitCode"] == 0 for c in steps + checks):
             raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "checks failed after the merge; nothing was pushed",
                           {"checks": checks, "steps": steps})
+        retain_evidence_receipts(ex.root, wt)
         if regenerated:
             ex.git("add", "--", *regenerated, cwd=wt)
             ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)

@@ -205,6 +205,77 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(choose.call_count, 2)
             start.assert_not_called()
 
+    def pending_sync_poll_fixture(self):
+        prs = [source(i, format(i, "040x"), f"legal-factory/publish/fr-{i}")
+               for i in range(1, 5)]
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(p.get("labels", [])), main_sha=lambda: BASE,
+                            notice=Mock(), now=Mock(return_value=clock), api=Mock(),
+                            FACTORY_BRANCH="requests", FACTORY_RESPONSES="responses",
+                            publication_id=lambda ref: ref.rsplit("/", 1)[-1],
+                            sync_request_id=lambda publication, head, base: publication + head + base)
+        batch.remember_pending_sync_poll(q, prs, BASE, prs)
+        ids = frozenset(q._batch_sync_poll_hint[2])
+        q.factory_file_inventory = Mock(side_effect=lambda ref, directory:
+                                       ids if ref == q.FACTORY_BRANCH else frozenset())
+        return q, prs, clock, ids
+
+    def test_all_stale_batch_polls_inventory_without_admission_or_writes(self):
+        q, prs, clock, ids = self.pending_sync_poll_fixture()
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            for i in range(batch.SYNC_POLL_MAX_SKIPS):
+                q.now.return_value = clock + datetime.timedelta(seconds=20 * (i + 1))
+                self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            q.api.assert_not_called()
+            self.assertEqual(q.factory_file_inventory.call_count, 2 * batch.SYNC_POLL_MAX_SKIPS)
+            self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_called_once()
+            prepare.assert_called_once()
+
+    def test_pending_sync_hint_invalidates_on_response_or_queue_changes(self):
+        for reason in ("answer", "missing", "priority", "head", "new", "base", "age", "inventory_error"):
+            with self.subTest(reason=reason):
+                q, prs, clock, ids = self.pending_sync_poll_fixture()
+                base = BASE
+                if reason == "answer":
+                    q.factory_file_inventory.side_effect = lambda ref, directory: (
+                        ids if ref == q.FACTORY_BRANCH else {next(iter(ids))})
+                elif reason == "missing":
+                    q.factory_file_inventory.side_effect = None
+                    q.factory_file_inventory.return_value = frozenset()
+                elif reason == "priority":
+                    prs[0]["labels"] = ["queue:priority"]
+                elif reason == "head":
+                    prs[0]["head"]["sha"] = B
+                elif reason == "new":
+                    prs.append(source(5))
+                elif reason == "base":
+                    base = OLD
+                elif reason == "age":
+                    q.now.return_value = clock + datetime.timedelta(seconds=batch.SYNC_POLL_MAX_SECONDS)
+                else:
+                    q.factory_file_inventory.side_effect = ValueError("truncated")
+                self.assertFalse(batch.pending_sync_poll(q, prs, base))
+                self.assertIsNone(q._batch_sync_poll_hint)
+                q.api.assert_not_called()
+
+    def test_pending_sync_hint_never_overrides_reservation(self):
+        for kwargs in ({"allow_prepare": False}, {"reserved": (1, A, BASE)}):
+            q, prs, clock, ids = self.pending_sync_poll_fixture()
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "choose", return_value=None) as choose, \
+                    patch.object(batch, "prepare") as prepare:
+                self.assertEqual(batch.step(q, "owner", "token", 6, **kwargs), "fallback")
+            choose.assert_called_once()
+            prepare.assert_not_called()
+            q.factory_file_inventory.assert_not_called()
+            self.assertIsNone(q._batch_sync_poll_hint)
+
     def test_reserved_attempt_never_prepares_or_uses_a_different_base(self):
         prs = [source(1, A), source(2, B)]
         q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,

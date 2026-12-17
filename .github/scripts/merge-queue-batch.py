@@ -1599,6 +1599,67 @@ def prepare_syncs(q, stale, base):
     return "busy" if new or pending else "fallback"
 
 
+# Skip at most two expensive re-admission scans while every prepared
+# publication is demonstrably waiting on its immutable sync request.
+SYNC_POLL_MAX_SKIPS = 2
+SYNC_POLL_MAX_SECONDS = 60
+
+
+def preparation_queue_signature(q, listed):
+    """Live candidate order/identity only; never an eligibility certificate."""
+    return tuple((p["number"], p["head"]["ref"], p["head"]["sha"],
+                  (p["head"].get("repo") or {}).get("full_name"),
+                  tuple(sorted(q.labels(p))))
+                 for p in q.candidates(listed))
+
+
+def remember_pending_sync_poll(q, listed, base, stale):
+    """Save a read-only scheduling hint after actual sync filing/recovery."""
+    ids = tuple(q.sync_request_id("batch:" + q.publication_id(pr["head"]["ref"]),
+                                  pr["head"]["sha"], base) for pr in stale)
+    if len(ids) < 2 or len(set(ids)) != len(ids):
+        return
+    q._batch_sync_poll_hint = (base, preparation_queue_signature(q, listed),
+                               ids, q.now(), 0)
+
+
+def pending_sync_poll(q, listed, base):
+    """Use complete live Factory inventories for a bounded *wait*, never a write.
+
+    Any changed head, arrival, label, order, base, response, missing request
+    or uncertain inventory returns to the ordinary full scan. A fixed
+    elapsed-time and poll-count budget also forces periodic revalidation
+    even when review state or CI changes are not visible in the PR listing.
+    """
+    hint = getattr(q, "_batch_sync_poll_hint", None)
+    if hint is None:
+        return False
+    q._batch_sync_poll_hint = None  # any failure invalidates the hint
+    expected_base, signature, ids, started, skips = hint
+    try:
+        age = (q.now() - started).total_seconds()
+        if (base != expected_base or skips >= SYNC_POLL_MAX_SKIPS
+                or not 0 <= age < SYNC_POLL_MAX_SECONDS
+                or preparation_queue_signature(q, listed) != signature):
+            return False
+        requests = q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests")
+        if not set(ids) <= requests:
+            return False
+        responses = q.factory_file_inventory(q.FACTORY_RESPONSES, "responses")
+        if set(ids) & responses:
+            return False
+        # The outer reconciliation loop still owns the original frozen
+        # preparation deadline. This never renews it or a sync wake lease.
+        q._batch_sync_poll_hint = (base, signature, ids, started, skips + 1)
+        batch_diagnostic(q, "pending_sync_poll", base=base, outstanding=len(ids),
+                         skippedScans=skips + 1, elapsedSeconds=int(age))
+        return True
+    except Exception as error:  # noqa: BLE001 - optional hint must fail back to full scan
+        batch_diagnostic(q, "pending_sync_poll_fallback", base=base,
+                         reason=type(error).__name__)
+        return False
+
+
 def preparation_identity(pr):
     return pr["number"], pr["head"]["ref"]
 
@@ -1634,6 +1695,7 @@ def defer_partial_admission(q, listed, base, data):
 def prepare(q, listed, owner, base, size):
     """Hold main while compatible members prepare; only Factory members need fenced sync."""
     q._batch_preparation_stale_count = 0
+    q._batch_sync_poll_hint = None
     # Re-run compatibility on the complete live listing so priority and
     # durable fairness are never bypassed. The caller may defer a smaller
     # green subset only while the larger cohort still exists.
@@ -1666,7 +1728,16 @@ def prepare(q, listed, owner, base, size):
             return "fallback"
         waiting |= state == "busy"
     if stale:
-        return prepare_syncs(q, stale, base)
+        outcome = prepare_syncs(q, stale, base)
+        # Only an all-stale cohort can take the read-only fast path. If even
+        # one source is current, keep polling/starting its exact CI normally.
+        if outcome == "busy" and not current:
+            try:
+                remember_pending_sync_poll(q, listed, base, stale)
+            except Exception as error:  # noqa: BLE001 - optional hint
+                batch_diagnostic(q, "pending_sync_poll_fallback", base=base,
+                                 reason=type(error).__name__)
+        return outcome
     # All selected exact heads have green CI and Factory members are current.
     # Retry final admission on fresh PR metadata before allowing a single merge
     # to advance main. Do not treat preparation as authorization to merge.
@@ -1913,6 +1984,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             close(q, pr, "infrastructure: duplicate active integration group")
         return "busy"
     if active:
+        q._batch_sync_poll_hint = None
         q._batch_prepared_cohort = None
         pr = q.api("GET", f"/pulls/{active[0]['number']}")
         try:
@@ -1937,11 +2009,16 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             raise
     # Still reconcile active groups above, even with no source candidates.
     if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
+        q._batch_sync_poll_hint = None
         q._batch_prepared_cohort = None
         return "fallback"
     base = q.main_sha()
     if reserved is not None and reserved[2] != base:
+        q._batch_sync_poll_hint = None
         return "fallback"
+    if reserved is None and allow_prepare and pending_sync_poll(q, listed, base):
+        return "preparing"
+    q._batch_sync_poll_hint = None
     deferred = []
     data = choose(q, listed, owner, base, size, deferred,
                   required_first=reserved[:2] if reserved is not None else None)
