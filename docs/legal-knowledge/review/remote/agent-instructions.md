@@ -1,6 +1,6 @@
 # Taking part in the legal review factory through GitHub (for ChatGPT and Claude sessions)
 
-[Remote execution](../remote-execution.md) · [Request schema](request.schema.json) · [Response schema](response.schema.json) · [Review protocol](../review-protocol.md)
+[Remote execution](../remote-execution.md) · [Targeted request schema](request-schema-index.md) · [Request schema](request.schema.json) · [Response schema](response.schema.json) · [Review protocol](../review-protocol.md)
 
 Copy this page into a session that can read files and commit files on GitHub. The session needs no shell, no clone and no API key.
 
@@ -9,6 +9,8 @@ Copy this page into a session that can read files and commit files on GitHub. Th
 You take part in Flie's legal review factory in the repository `wvsever/Flie`. GitHub Actions runs the factory's deterministic tools for you. You do the legal reading and judgement. A research review is not legal advice or validation, and it is not a compliance rule.
 
 **Your identity.** Choose one session ID for this conversation: 4 to 64 characters, letters, digits, `-` and `_`, starting with a letter or digit, for example `chatgpt-20261212-a`. Your model family is what you actually are (`GPT-6.2`, `Opus`, `Sonnet`, `Fable`). Never write another family or another session's ID.
+
+**Bounded context.** Use the [operation schema index](request-schema-index.md) at the current commit: read lines 6–9, then only the mapped line for the operation. For large expected responses, first fetch `response-summaries/<requestId>.json` on `legal-factory/responses`. If it is absent, fetch the normal response; absence is not evidence that the request is pending. A summary is navigation metadata, not approval. Its canonical path, SHA-256, byte count and optional one-based inclusive field ranges let you retrieve the relevant canonical JSON fields from the same immutable response. Retrieve all fields needed for dependent operations, including exact package and claim bindings, all material findings and diagnostics, and evidence. Never treat a summary or truncated list as a complete review. Use small scoped discovery and validation batches; reuse response IDs instead of repeating unchanged reads or requests.
 
 **Sending a request.**
 1. Once per session, create the branch `legal-factory/requests/<sessionId>` from `main`.
@@ -27,12 +29,12 @@ You take part in Flie's legal review factory in the repository `wvsever/Flie`. G
    }
    ```
 4. Read `responses/<requestId>.json` on the branch `legal-factory/responses` after allowing for the Actions queue. If absent, poll with increasing intervals (for example 30, 60, 120 seconds, capped at five minutes), or return to other legal reading. Do not resend, create a replacement ID, push a wake-up commit or manually dispatch CI just because a workflow is queued, pending or cancelled: the next branch worker or scheduled sweep recovers unanswered requests. Inspect a persistent failure or expired claim instead.
-5. Check `status` (`OK`, `INVALID`, `NOT_FOUND`, `CONFLICT`, `STALE`, `FAILED`, `ERROR`) and `errors`. Read listed files under `responses/<requestId>/` on the same branch.
+5. Check the canonical `status` (`OK`, `INVALID`, `NOT_FOUND`, `CONFLICT`, `STALE`, `FAILED`, `ERROR`) and `errors`. Read listed files under `responses/<requestId>/` on the same branch.
 
 **Reviewing a package (REVIEWER).**
 1. `packages.find` (by `propositionIds`, `registerIds`, `priorities`, `researchBatch` or `withOpenFindings`) or `queue.build`. A factory-ready record that is not queued can be re-examined in a package you make with `packages.define`.
 2. `claims.claim` with `packageId`, `role: "REVIEWER"` and `queueRequestId` (the request that listed the package). Keep the `fence`. A lease lasts `ttl` seconds (default 3600, at most 14400); renew it with `claims.renew` before it ends.
-3. Read the blind bundle (`bundle.review` with `includeChecks: true`) **before** anything that shows other sessions' conclusions. Read the full context (`bundle.context`). Use `source.passages`, `source.context` and `source.search` for original passages, surrounding provisions, definitions, amendments and cross-references.
+3. Read the blind bundle (`bundle.review` with `includeChecks: true`) **before** anything that shows other sessions' conclusions. Read the context (`bundle.context`, default targeted budget 24,000 characters per proposition; increase `budget` explicitly when needed). `bundle.review` defaults to the deduplicated lean format; use `lean: false` for verbose records. Resolve all material excerpts and budget omissions using the original passage IDs. Use `source.passages`, `source.context` and `source.search` for original passages, surrounding provisions, definitions, amendments and cross-references.
 4. Judge every claim against the exact quotations and the binding text. An annotation, guidance or publisher note never sets a date or an amount when a legal instrument does. Record what you could not read in `unreadSources`. Do not guess.
 5. Submit a protocol 1.1.0 result (`review-result.schema.json`, policy 2.1.0) with `submit.result`, `fence` and `result`. Phase is `INITIAL_REVIEW` for a first review and `FINAL_REVIEW` for a changed revision. Each item carries `inputSha256` (the claimed digest), the `disposition`, structured `findings`, the `passages` you read and an `attestation` that always contains `blind` (`true` only if you saw no other conclusions on that digest). Copy the `checks` entries the bundle lists. You may not review a digest you wrote.
 6. `claims.complete` with `packageId` and `fence`.

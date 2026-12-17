@@ -47,6 +47,8 @@ export interface DeletedPlans {
   readonly crewMessages: number;
   /** Site diary entries dated before the cutoff (ADR 0051). */
   readonly siteDiaryEntries: number;
+  /** Economic-unemployment notices whose last day is before the cutoff (BC42 Part B, ADR 0064). */
+  readonly economicNotices: number;
   readonly auditEvents: number;
 }
 

@@ -22,25 +22,32 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Hermetically sealed equipment requires permanent sealing at manufacturer premises including appropriately protected valves or service ports and tested leakage below 3 grams per year at pressure at least one quarter of maximum allowable pressure.",
+    "text": "Hermetically sealed equipment is equipment in which all parts containing F-gases are sealed during the manufacturing process at the manufacturer's premises by welding, brazing or a similar permanent connection, which may include capped valves or capped service ports that allow proper repair or disposal, and whose joints in the closed system have a tested leakage of less than 3 g per year under a pressure of at least one quarter of the maximum allowable pressure.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Cumulative elements: (1) every part containing F-gases is sealed; (2) the sealing is made during manufacture at the manufacturer's premises; (3) by welding, brazing or a similar permanent connection; (4) the tested leakage at the joints of the closed system is below 3 g per year at a pressure of at least one quarter of the maximum allowable pressure. Parts joined on site (installation) are not sealed at the manufacturer's premises.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Tested leakage below 3 g per year at the joints of the closed system.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Test pressure at least one quarter of the maximum allowable pressure.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "limitations": [
+    "LR5 improvement 2026-12-16: restated all elements of Article 3(9), including all parts, manufacturing stage and premises, the permanent connection and the joint-specific leak test, and stated capped valves or service ports as permitted, not required (findings of the GPT-6.2 near-ready and p1-005 readiness reviews and of wave-16 review b).",
+    "The Dutch \"met inbegrip van afgeschermde kleppen of afgeschermde service-aansluitingen\" is read as allowing such capped valves or ports within the sealed design, not as requiring them; the English text (\"which may include\", cited by an earlier review) is not archived. Consequences of the classification, such as the leak-check rules of Articles 4 and 5, are stated in separate records; no exemption is inferred from this definition alone.",
     "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and subsequent amendments.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "af7e7ec371263dcfd1e5e0f1cc357438d19f1fae66d472673fc1ac86390d9fbc",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 3(9) of Regulation 2024/573 was read and the definition is quoted in full. It decides whether equipment a technician services counts as hermetically sealed, which Art. 5(1) uses for the leak-check exemptions."
-  }
+  "review": null
 }

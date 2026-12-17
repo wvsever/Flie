@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea76e0c1ad36a6848c4183c8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-ea76-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bfb140eb7164f3cb60fbaa36ce368e35e6d7d4aa",
+  "startedAt": "2026-12-16T20:51:52Z",
+  "completedAt": "2026-12-16T21:06:50Z",
+  "assigned": [
+    "lk-3c93ce18-83b8-4e2c-b433-900bebec592c",
+    "lk-56d56cdb-47cf-4da4-917f-e2dbd417569e",
+    "lk-665cc7d6-cf86-4002-9656-25239d64fd12",
+    "lk-7635c930-65f2-43f5-a28d-a70c94d407f8"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; all quotations of the four assigned records and their ten new successors found in their passages"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-imp/run-lr5-opus-w21-ea76-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3c93ce18-83b8-4e2c-b433-900bebec592c",
+      "inputSha256": "af71225a69edebf5c10735042483fb31fd1d8929b12936bc09e9962fe08d618f",
+      "outputSha256": "8f7a2a51830be417155d211de811ada9f03b487eb82655ca4c8b8a39c97103c4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins two independently amendable rules of art. 175/16 with different actors and triggers: the applicant's duty to attach an impact report to an annex B application (first paragraph) and the optional pre-application scoping opinion procedure with the administration's 30-day and the authority's 45-day deadlines, the fallback on the administration's opinion and the renewable-energy limit added by the decree of 9 July 2026 (fourth to sixth paragraphs).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into (a) an obligation record: the applicant for a permit for an annex B project (not also in annex A, art. 175/15) attaches an impact report with the elements 1 to 9, and (b) a separate procedural record for the optional scoping opinion (30/45 days, fallback on the administration's opinion, later requests still possible, renewable-energy limit in force 20 August 2026).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 175/16 (p-6cdfd03d113dd56f0741a8c4): the first paragraph obliges the applicant for an annex B project to attach an impact report with nine elements; the paragraphs beginning 'De aanvrager kan' set an optional pre-application scoping opinion (administration thirty days, authority forty-five days, fallback on the administration's opinion, later requests still allowed) and the paragraph added by the decree of 9 July 2026 (in force 20 August 2026) limits it for renewable-energy-only projects. Different trigger and actors. Split into lk-690f254e-cdec-424f-aa1d-c1a61849b3f5 (impact report, with the art. 175/15 scope, p-f7e96d9b8bc4728a3abe8db6, and the art. 175/17 completeness check) and lk-944c1352-d9b8-4010-977c-fce0a8ebe086 (scoping opinion).",
+          "resolutionEvidence": ["p-6cdfd03d113dd56f0741a8c4", "p-f7e96d9b8bc4728a3abe8db6"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The title and action list only elements 1-5 and 9; the non-technical summary (8) is always required and 6-7 where applicable, which appears only in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name all nine elements in the obligation record, with 6 and 7 as conditional.",
+          "resolutionNote": "Successor lk-690f254e-cdec-424f-aa1d-c1a61849b3f5 names all nine elements, with 6 (appropriate assessment where required) and 7 (annex F information) as conditional and 5 (EPB proposal) where one is required; each is quoted.",
+          "resolutionEvidence": ["p-6cdfd03d113dd56f0741a8c4"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The optional pre-application scoping opinion (art. 175/16, third and fourth paragraphs, with the 2026 renewable-energy derogation) is a separate optional procedure with its own trigger; it is ancillary to the report duty and is acceptable here, but could be its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Optionally move the scoping request (30/45 days, reliance on the administration's opinion, later information requests, renewable-energy limit) to a separate record.",
+          "resolutionNote": "Accepted: the scoping request is a separate optional procedure; it is now its own record lk-944c1352-d9b8-4010-977c-fce0a8ebe086, with the renewable-energy derogation quoted.",
+          "resolutionEvidence": ["p-6cdfd03d113dd56f0741a8c4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+        "lk-944c1352-d9b8-4010-977c-fce0a8ebe086"
+      ],
+      "unreadSources": [
+        "French-language text of the Brussels Planning Code (CoBAT), equally authentic; only the Dutch Justel consolidation (updated to 27 October 2026) is archived",
+        "Annexes A, B, E and F of the Code (project lists and additional information) not read",
+        "Implementing Government decree on the content and presentation of the impact report (art. 175/16, second paragraph), not archived",
+        "Government decree of 9 July 2026 (BESL 2026-07-09/28) itself, not archived; text of art. 197/19 not in the extracted passages"
+      ]
+    },
+    {
+      "propositionId": "lk-56d56cdb-47cf-4da4-917f-e2dbd417569e",
+      "inputSha256": "cb39f2fc8387f806db4aa70b6ae21f6a9209dd5cf76ca64ed691753cb51c232b",
+      "outputSha256": "9db07c067d856687224121128c3b7a9c40b044c9dffd9ad2527b4510771d3c1e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins art. 301 (who may detect offences, site access, information requests, questioning, house-search limits: an authority power) with art. 302 (on-site oral stop order, confirmation on pain of lapse, 10-day notification to client and contractor, summary proceedings): different actors, triggers and consequences, separately amended (2009, 2014).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Split into (a) a reference/authority-power record for art. 301 access and investigation powers with the consent or police-judge condition for house searches, and (b) a record for art. 302 addressed to the contractor and client: stop works on an oral on-site order; the order lapses unless confirmed by the mayor or delegated official; report and confirmation served within ten days; lifting via summary proceedings; continuing works in breach is an offence under art. 300, 16°, and officials may seal the site (art. 303).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 301 and 302 (p-c2065c1bcfce6a88fde53529, p-285c6a3bf0e9520ae1c7fbe7): art. 301 gives officials detection, access, information and questioning powers with the house-search limit; art. 302 sets the oral on-site stop order addressed in effect to the client and the contractor, its confirmation on pain of lapse, ten-day service and summary proceedings. Split into lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf (art. 301, with art. 300, 17°) and lk-6690c8fa-1994-48f7-abd7-74be22a8134f (art. 302, with arts. 300, 16°, and 303, p-f48f3c2f1b6257a58dd0d3fe, p-4802489ed9797f53ca9bb29e).",
+          "resolutionEvidence": [
+            "p-c2065c1bcfce6a88fde53529",
+            "p-285c6a3bf0e9520ae1c7fbe7",
+            "p-f48f3c2f1b6257a58dd0d3fe",
+            "p-4802489ed9797f53ca9bb29e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The duty to stop is stated as the contractor's obligation, but its binding consequence (art. 300, 16°: continuing works in breach of the stop order or confirmation is an offence) is not cited; 'exceptions' lists lapse and summary proceedings, which are not exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Cite art. 300, 16° and move lapse and the remedy to conditions/limitations.",
+          "resolutionNote": "In lk-6690c8fa-1994-48f7-abd7-74be22a8134f, art. 300, 16° (continuing works in breach of the stop order or confirmation) is quoted and cited in the action; lapse without confirmation is a condition and the summary proceedings are timing/remedy, not exceptions.",
+          "resolutionEvidence": ["p-f48f3c2f1b6257a58dd0d3fe", "p-285c6a3bf0e9520ae1c7fbe7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record combines two independent rules with different actors and triggers: the officials' investigative powers under art. 301 (site access, information requests, questioning, house-search limits) and the on-site stop order regime of art. 302 addressed to the client and the contractor. The art. 301 powers are filed as a 'condition' of the stop-order duty, which they are not (Boolean/logic distortion: the stop order does not depend on access or questioning).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Remove e1/e6 and the art. 301 condition from this record, retitle it as art. 302 (oral stop order, confirmation by mayor or delegated official on pain of lapse, service within ten days by registered letter or bailiff, summary proceedings to lift it), and create a separate record for the art. 301 access and information powers with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as review a finding f1: the art. 301 powers are no longer a condition of the stop order; they are record lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf, and the stop-order record lk-6690c8fa-1994-48f7-abd7-74be22a8134f depends on it only for who the officials are.",
+          "resolutionEvidence": ["p-c2065c1bcfce6a88fde53529", "p-285c6a3bf0e9520ae1c7fbe7"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Lapse without confirmation and the summary-proceedings remedy are validity conditions and a remedy rather than exceptions to the duty to stop; the record also omits that continuing works in breach of the stop order or confirmation is itself an offence (art. 300, 16°) and that officials may seal the site (art. 303).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move lapse and remedy to conditions/limitations and add art. 300, 16° and art. 303 as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Lapse and remedy moved to conditions and timing; art. 300, 16° and the art. 303 sealing power (with art. 300, 17°) added with quotations in lk-6690c8fa-1994-48f7-abd7-74be22a8134f.",
+          "resolutionEvidence": ["p-f48f3c2f1b6257a58dd0d3fe", "p-4802489ed9797f53ca9bb29e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4802489ed9797f53ca9bb29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf",
+        "lk-6690c8fa-1994-48f7-abd7-74be22a8134f"
+      ],
+      "unreadSources": [
+        "French-language text of the Brussels Planning Code (CoBAT), equally authentic; only the Dutch Justel consolidation (updated to 27 October 2026) is archived",
+        "Government decree designating the officials under art. 301, not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-665cc7d6-cf86-4002-9656-25239d64fd12",
+      "inputSha256": "6b33ce4db6bca093368e4804788af8f6e8e7f3fdd28cfd2723eda42c1a47e5ab",
+      "outputSha256": "451e0f479993bab22a1030a0cd6d86b78123f17f25958ef72d8282cc0e0ca266",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins the finder's three-day declaration duty (§ 1, first paragraph; offence art. 300, 11°) with the preservation and access period of up to 21 working days, the Government extension and the owner's and permit holder's five-day onward notices (§ 2), the suspension and lapse of the permit (§ 3) and site restoration (§ 4): different actors (finder, owner, permit holder, Region) and triggers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) the finder's declaration within three days to site owner, Region and, for finds during permit execution, the permit holder (art. 300, 11°); (b) the preservation/access period of at most 21 working days from the declaration, suspended for force majeure or fault of the owner or permit holder, with the § 2 extension and the five-day registered-letter duties of the owner (to tenant/user) and the permit holder (to those charged with the works); (c) the suspension of a permit whose execution threatens the goods and its lapse on listing or protection, with compensation under art. 247.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 246 (p-eea72aef133e190c47573fc7): § 1 first paragraph binds the finder (three days); § 1 then sets a preservation and access period of at most twenty-one working days with a suspension rule; § 2 sets the Government extension with five-day notices by the owner and the permit holder; § 3 suspends and lapses the permit; art. 300, 11° and 12° (p-3d1af81072f7a12b6fe5693c) make the declaration and the notices offences. Split into four successors: lk-d22378bb-cc9b-4783-9e04-b51919e8763d (finder's report), lk-c20d0686-24cb-421b-9c76-8a520382fdf7 (preservation period and suspension), lk-f917b531-6442-4c6f-a007-c8a25908ba22 (§ 2 notices) and lk-e89f4232-c7f8-4d2d-b328-593159a9bf43 (§ 3 suspension and lapse with art. 247). Review a grouped the preservation period with § 2; it is kept separate because § 1 and § 2 have different triggers (declaration versus Government extension decision).",
+          "resolutionEvidence": [
+            "p-eea72aef133e190c47573fc7",
+            "p-3d1af81072f7a12b6fe5693c",
+            "p-5ff89f29eaa1adf0fb208f5f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] The 21-working-day period is suspended when surveys are impossible through force majeure or fault of the owner or permit holder (§ 1, third paragraph), which the record omits; the condition on the extension names only the permit holder although the owner must also inform the tenant or user.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add the suspension rule and both five-day duties.",
+          "resolutionNote": "lk-c20d0686-24cb-421b-9c76-8a520382fdf7 adds the suspension for force majeure or fault of the owner or permit holder and the Region's five-day notice on pain of lapse; lk-f917b531-6442-4c6f-a007-c8a25908ba22 states both five-day notices (owner to tenant or user; permit holder to those charged with the works).",
+          "resolutionEvidence": ["p-eea72aef133e190c47573fc7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] The record bundles distinct rules with different actors and triggers: the finder's three-day report duty (§ 1, first paragraph), the preservation/access period (§ 1, second paragraph), the permit suspension and lapse for accidental finds (§ 3), and the permit holder's five-day duty to inform everyone charged with the works after a Government extension (§ 2, third paragraph). The latter is filed as a 'condition' of the finder's duty, which it is not, and the parallel duty of the owner (to inform the tenant or user within five days) is omitted while only the permit holder's half is kept; art. 300, 12° makes forgetting the § 2 notifications an offence for owner or permit holder. Corpus practice splits art. 245 § 3 the same way (separate records for the extension and the suspension).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Keep this record to the finder's report and preservation duty (§ 1, with art. 300, 11°); create separate records for (a) the § 2 extension notifications by owner and permit holder within five days (art. 300, 12°) and (b) the § 3 suspension/lapse of the permit for accidental finds, with art. 247 compensation as context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as review a finding f1; the § 2 notices of both owner and permit holder, with art. 300, 12°, are lk-f917b531-6442-4c6f-a007-c8a25908ba22, parallel to the art. 245 § 3 record lk-f158739d-2da4-4bc4-95fe-e4a0080eadf6; the § 3 suspension is lk-e89f4232-c7f8-4d2d-b328-593159a9bf43, parallel to lk-14f48186-3d96-4960-8e1f-f030e843d6c8. The preservation period was split from the finder's report because the finder's duty and the passive preservation duty have different actors.",
+          "resolutionEvidence": ["p-eea72aef133e190c47573fc7", "p-3d1af81072f7a12b6fe5693c"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] The art. 300, 11° offence is a sanction, not a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move it to limitations or a sanction field.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. 300, 11° offence is no longer a condition; it is stated with the finder's action and in the limitations of lk-d22378bb-cc9b-4783-9e04-b51919e8763d, as in the parallel art. 245 § 3 record.",
+          "resolutionEvidence": ["p-3d1af81072f7a12b6fe5693c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e046f08c9b193c525444bec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+        "lk-c20d0686-24cb-421b-9c76-8a520382fdf7",
+        "lk-f917b531-6442-4c6f-a007-c8a25908ba22",
+        "lk-e89f4232-c7f8-4d2d-b328-593159a9bf43"
+      ],
+      "unreadSources": [
+        "French-language text of the Brussels Planning Code (CoBAT), equally authentic; only the Dutch Justel consolidation (updated to 27 October 2026) is archived",
+        "Government rules on compensation under art. 247, not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-7635c930-65f2-43f5-a28d-a70c94d407f8",
+      "inputSha256": "051a6df84a2589411e5899dc1d51e6b637d0d032045d8f0b23899bf3bbc05943",
+      "outputSha256": "6214a18372fb5a3af6832a7899083031c4a973aa6c1cd2b8e7bb9799c473c7b0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins two distinct procedural rules from different articles: the pre-decision defence right within thirty days of the sanctioning official's resumption letter (art. 313/4 § 3) and the post-decision suspensive appeal for annulment within thirty days of notification, with the four-month (+15 days) decision period and tacit confirmation (art. 313/9); triggers, addressees and consequences differ.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. 313/4 § 3: after the conciliation phase the sanctioning official notifies the resumption by registered letter; the offender may submit defence within thirty days of receipt and ask to be heard (hearing extends the art. 313/5 § 2 period by fifteen days); (b) art. 313/9 with art. 313/7: the fine decision is served within ten days; appeal by registered letter to the designated official within thirty days of notification, suspensive; decision within four months (+15 days if a hearing was asked), otherwise the fine is confirmed.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 313/4 § 3, 313/7 and 313/9 (p-a0b24d106a67b034a1497a69, p-3fb2ecc1ba9bc2c8668025ea, p-1f89dbf80282c9c129e25b0f): the defence right arises before the decision after the resumption letter; the appeal arises after notification of the fine decision, goes to a different official, is suspensive and is decided within four months (plus fifteen days) or the fine is confirmed. Split into lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a (art. 313/4 § 3) and lk-c13240a5-bc6e-4839-8d61-713637ed4d37 (art. 313/9 with art. 313/7).",
+          "resolutionEvidence": [
+            "p-a0b24d106a67b034a1497a69",
+            "p-3fb2ecc1ba9bc2c8668025ea",
+            "p-1f89dbf80282c9c129e25b0f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The defence letter is sent only after the conciliation phase of art. 313/4 § 2 and before a decision; conditions is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the conciliation-phase precondition.",
+          "resolutionNote": "lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a states as a condition that the resumption letter is sent after the conciliation phase of § 2 and before the decision, quoting the resumption sentence and the 'in all other cases the procedure is resumed' sentence.",
+          "resolutionEvidence": ["p-a0b24d106a67b034a1497a69"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Two independently amendable procedural rights with different triggers and stages are combined: the right to submit defence and ask to be heard within thirty days of the sanctioning official's registered letter (art. 313/4 § 3, before the decision) and the suspensive annulment appeal within thirty days of notification of the fine decision (art. 313/9, after the decision, to a different official, with tacit confirmation after four months plus fifteen days). The service rule of art. 313/7 is a third rule addressed to the authority. Under the LR5 atomicity probe distinct triggers get distinct records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) art. 313/4 § 3 defence/hearing record and (b) art. 313/9 appeal record (with art. 313/7 ten-day service as the trigger context and art. 313/6 sixty-day payment period as related context), with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as review a finding f1; the art. 313/7 ten-day service is the trigger context of the appeal record and the art. 313/6 sixty-day payment period and art. 313/10 enforcement order are quoted as context.",
+          "resolutionEvidence": [
+            "p-1f89dbf80282c9c129e25b0f",
+            "p-3fb2ecc1ba9bc2c8668025ea",
+            "p-554408c1a9d0ec0764ac821e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The sixty-day payment period from service (art. 313/6) and the four-month substitution by the college (art. 313/5 § 2) are not mentioned; the fifteen-day extension when a hearing is requested at the defence stage applies to the art. 313/5 § 2 period, not to the defence period.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add these as limitations in the split records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the last sentence of art. 313/4 extends the art. 313/5 § 2 period (four months, after which the municipal college may take over, p-0f574acc2775ecf08c3faaf9) by fifteen days when a hearing is asked; lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a now attaches the extension to that period, not to the defence period. The sixty-day payment period of art. 313/6 is context in lk-c13240a5-bc6e-4839-8d61-713637ed4d37.",
+          "resolutionEvidence": [
+            "p-a0b24d106a67b034a1497a69",
+            "p-0f574acc2775ecf08c3faaf9",
+            "p-554408c1a9d0ec0764ac821e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51e791495e4e128c2cc00d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b24d106a67b034a1497a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f574acc2775ecf08c3faaf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f4e9587a3dc51739345ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f89dbf80282c9c129e25b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8307bcb9ef6bf88b52705f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-554408c1a9d0ec0764ac821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fb2ecc1ba9bc2c8668025ea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a",
+        "lk-c13240a5-bc6e-4839-8d61-713637ed4d37"
+      ],
+      "unreadSources": [
+        "French-language text of the Brussels Planning Code (CoBAT), equally authentic; only the Dutch Justel consolidation (updated to 27 October 2026) is archived",
+        "Brussels Government decree designating the sanctioning and appeal officials, not archived"
+      ]
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

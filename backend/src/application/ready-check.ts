@@ -12,13 +12,16 @@
  * safety records (BC8, ADR 0039) only the kind and its days, with the planned sites' required
  * kinds; never the issuer, reference or reason for an exemption. An administrator, who reads the
  * whole dossier anyway, also gets an A1 entry's issuing country (BC28, ADR 0048).
+ * Of the work orders planned that day (BC27, ADR 0069) only those marked as mechanical ground
+ * works, in the same scope, with their site's region and whether a plans-received day is
+ * recorded; never the day, the KLIP reference or a finding.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import { isActiveOn, isLocalDate } from '../domain/dates';
 import { diffShifts, type PlannedShift } from '../domain/planning';
 import { hasPermission } from '../domain/roles';
 import type { SitePermit } from '../domain/site-permits';
-import type { Worksite } from '../domain/sites';
+import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { addDays } from '../domain/timesheets';
 import type { DossierStore } from './dossier';
 import type { Actor } from './identity-ports';
@@ -33,12 +36,16 @@ import {
 import { fail, ok, type Result } from './result';
 import type { SitePermitStore } from './site-permits';
 import { today, type SiteDeps } from './sites';
+import type { WelcomeStore } from './welcome';
+import type { WorkOrderStore } from './work-order-ports';
 
 export interface ReadyCheckDeps extends SiteDeps {
   readonly planning: PlanningStore;
   readonly dossier: DossierStore;
   readonly permits: SitePermitStore;
   readonly safety: SafetyStore;
+  readonly welcome: WelcomeStore;
+  readonly workOrders: WorkOrderStore;
 }
 
 /** The dossier kinds the check reads. */
@@ -91,6 +98,51 @@ export interface ReadySafetyRecord {
   readonly validUntil: string | null;
 }
 
+/**
+ * A planned worker's engagement that day with its welcome (BC44, ADR 0065): who organised it,
+ * who accompanied the newcomer and the day. The workstation sheet of an agency engagement goes to
+ * administrators only (`sheet` is absent for a supervisor). Whether a welcome is missing is
+ * worked out in the browser.
+ */
+export interface ReadyWelcome {
+  readonly workerId: string;
+  readonly engagementId: string;
+  readonly startsOn: string;
+  /** The employer is a temporary work agency (ADR 0038). */
+  readonly agency: boolean;
+  readonly record: {
+    readonly id: string;
+    readonly welcomedOn: string;
+    readonly accompaniedById: string | null;
+    readonly accompaniedByName: string;
+    readonly organiserName: string;
+    readonly recordedAt: string;
+    readonly version: number;
+  } | null;
+  readonly sheet?: {
+    readonly sheetNumber: string | null;
+    readonly sheetDate: string | null;
+    readonly healthSurveillance: 'yes' | 'no' | 'unknown';
+    readonly version: number;
+  } | null;
+}
+
+/**
+ * A work order planned that day and marked as mechanical ground works (BC27, ADR 0069), not yet
+ * accepted. Whether the note "no plans recorded as received" applies is worked out in the browser.
+ */
+export interface ReadyGroundWorks {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  /** The site's region; null when nobody recorded it, so the rule stays unknown. */
+  readonly region: SiteRegion | null;
+  /** The site's country (BC28): a site outside Belgium has no region, and KLIP does not apply. */
+  readonly country: string;
+  readonly plansReceived: boolean;
+}
+
 export interface ReadyCheckAnswer {
   readonly date: string;
   /** Which plan was read: the draft (administrators) or the latest published one (supervisors). */
@@ -111,6 +163,10 @@ export interface ReadyCheckAnswer {
     /** The planned workers' first day on a construction site, for the first month. */
     readonly firstSiteDays: readonly FirstSiteDay[];
   };
+  /** The planned workers' engagements that day with their welcome (BC44, ADR 0065). */
+  readonly welcome: readonly ReadyWelcome[];
+  /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
+  readonly groundWorks: readonly ReadyGroundWorks[];
 }
 
 /** The ready-to-start check's reads for one day, today or tomorrow, within the caller's scope. */
@@ -130,6 +186,8 @@ export async function readyCheckInputs(
 
   let shifts: readonly PlannedShift[];
   let unpublished = false;
+  /** A supervisor's own sites that day; null for an administrator, who sees every site. */
+  let scope: ReadonlySet<string> | null = null;
   if (admin) {
     const [draft, [latest], upcoming] = await Promise.all([
       deps.planning.shiftsBetween(date, date),
@@ -144,9 +202,10 @@ export async function readyCheckInputs(
       deps.planning.latestRevisions(1),
       deps.store.worksiteIdsForUser(actor.userId, date, 'supervisor'),
     ]);
-    const scope = new Set(supervised);
+    const own = new Set(supervised);
+    scope = own;
     shifts = (latest?.shifts ?? []).filter(
-      (shift) => shift.date === date && scope.has(shift.worksiteId),
+      (shift) => shift.date === date && own.has(shift.worksiteId),
     );
   }
 
@@ -178,6 +237,36 @@ export async function readyCheckInputs(
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
   const own = new Set(employers.filter((employer) => employer.ownCompany).map((e) => e.id));
+  const agencies = new Set(employers.filter((e) => e.temporaryAgency).map((e) => e.id));
+
+  // BC44, ADR 0065: each planned worker's engagement that day, with its welcome and, for an
+  // administrator, an agency engagement's workstation sheet.
+  const covering = engagements.filter(
+    (engagement) => workerIds.has(engagement.workerId) && isActiveOn(engagement, date),
+  );
+  const coveringIds = covering.map((engagement) => engagement.id);
+  const agencyIds = covering
+    .filter((engagement) => agencies.has(engagement.employerId))
+    .map((engagement) => engagement.id);
+  const [welcomes, sheets, orders] = await Promise.all([
+    deps.welcome.forEngagements(coveringIds),
+    admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
+    deps.workOrders.listPlannedOn(date),
+  ]);
+
+  // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
+  const marked = orders.filter(
+    (order) =>
+      order.groundWorks &&
+      order.state !== 'accepted' &&
+      (scope === null || scope.has(order.worksiteId)),
+  );
+  const siteOf = new Map(worksites.map((site) => [site.id, site]));
+  const unread = [...new Set(marked.map((order) => order.worksiteId))].filter(
+    (id) => !siteOf.has(id),
+  );
+  if (unread.length > 0)
+    for (const site of await deps.store.listWorksites(unread)) siteOf.set(site.id, site);
 
   return ok({
     date,
@@ -234,5 +323,53 @@ export async function readyCheckInputs(
       temporaryMobile: answers.filter((entry) => siteIds.includes(entry.worksiteId)),
       firstSiteDays: firstDayPerWorker(firstSiteDays),
     },
+    welcome: covering.map((engagement) => {
+      const record = welcomes.find((each) => each.engagementId === engagement.id);
+      const agency = agencies.has(engagement.employerId);
+      const sheet = sheets.find((each) => each.engagementId === engagement.id);
+      return {
+        workerId: engagement.workerId,
+        engagementId: engagement.id,
+        startsOn: engagement.startsOn,
+        agency,
+        record:
+          record === undefined
+            ? null
+            : {
+                id: record.id,
+                welcomedOn: record.welcomedOn,
+                accompaniedById: record.accompaniedByWorkerId,
+                accompaniedByName:
+                  record.accompaniedByWorkerId === null
+                    ? ''
+                    : (workerName.get(record.accompaniedByWorkerId) ?? ''),
+                organiserName: record.organiserName,
+                recordedAt: record.recordedAt,
+                version: record.version,
+              },
+        ...(admin && agency
+          ? {
+              sheet:
+                sheet === undefined
+                  ? null
+                  : {
+                      sheetNumber: sheet.sheetNumber,
+                      sheetDate: sheet.sheetDate,
+                      healthSurveillance: sheet.healthSurveillance,
+                      version: sheet.version,
+                    },
+            }
+          : {}),
+      };
+    }),
+    groundWorks: marked.map((order) => ({
+      workOrderId: order.id,
+      title: order.title,
+      worksiteId: order.worksiteId,
+      worksiteLabel: order.worksiteLabel,
+      region: siteOf.get(order.worksiteId)?.region ?? null,
+      country: siteOf.get(order.worksiteId)?.country ?? HOME_COUNTRY,
+      plansReceived: order.groundPlansReceived,
+    })),
   });
 }

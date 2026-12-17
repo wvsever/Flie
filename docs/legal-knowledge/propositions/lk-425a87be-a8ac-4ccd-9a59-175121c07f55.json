@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-425a87be-a8ac-4ccd-9a59-175121c07f55",
   "kind": "obligation",
   "title": "Provisional contractor recognition (royal decree of 26 September 1991, art. 14; Act of 20 March 1991, art. 10): a contractor active for less than five years in a category or subcategory may obtain provisional recognition, valid twenty months and renewable twice for twenty months; class and category are set on equity (and solvency at revision) and the numbers of workers and managerial staff at the time of the examination; no one may be provisionally recognised in more than five categories or subcategories at once; a class increase is possible at the earliest at the first renewal and by one class; renewal requests are due at the latest three months before expiry, and a late request only gives the remaining months",
@@ -130,7 +130,8 @@
     "Source: Act of 20 March 1991 on the recognition of contractors of works, archived Justel consolidated Dutch text (text updated to 6 October 2017; 'Inwerkingtreding : 1 november 1991'). The archived HTML renders legacy-encoded characters (§, °, é) as U+FFFD; quotes avoid them. Amendments after 6 October 2017, regional implementation and current force on 9 December 2026 were not verified.",
     "Quotes 'categorie', 'uiterlijk drie maanden v' and 'slechts maximaal met' are cut at damaged characters (categorieën, vóór, één klasse). Art. 10 of the Act names the Regional Government as the authority granting provisional recognition, the royal decree still 'the Minister'. Apart from revision, class increase and extension, a renewal needs no full file (art. 14 § 6).",
     "For Flie: recognition (erkenning) is a status of the company, not of a worker. At most Flie could store the company's recognition certificate (number, categories, classes, dates) as the administrator's own record and remind the office before a revision; Flie never decides whether a contract needs recognition.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16: split into lk-f9df9274-dd73-4e06-af72-e89c8a573431, lk-6d247d70-5872-4de5-958e-22991fd638b1, lk-472e2697-875e-4015-afe5-a27164a09392, lk-d6b6010a-422d-4f36-955d-f1161b076b32, lk-6a6c85b8-41cf-48d4-a283-3d06b03903f1, lk-836951ed-b931-466f-ad3c-4dbcda8fe48d, lk-cc25c30d-63e1-4b9f-96c1-f931f04d9a3b (grant; validity and renewals; criteria; certificate; five-category cap; class increase; renewal deadline) after two blind Opus initial reviews (run-lr5-opus-w12-5985-a and -b, package lp-59850a9bfec060d375866b53); the successors state provisional recognition as a permission, the three-month term as a procedural time limit with its consequence, the Act art. 3 scope with a negative scenario, and the regional authority as unknown. The original text, which wrongly framed the rule as a duty, is kept for history and must not be used."
   ],
   "secondOpinions": [
     {
@@ -140,14 +141,18 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "9e1ef83fdc218d2e891d04e1c7a5083f22b49005c8d6704df6ba2022639c5a55",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 14 of the royal decree of 26 September 1991 and art. 10 of the Act of 20 March 1991 were read in full; a quote was added for the one-class limit, which had none. It applies to a construction company that has worked for less than five years in a category of public works; the limitations state the consolidation dates of both texts."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining Act art. 10 and seven independently amendable rules of RD art. 14 §§ 1-6 on provisional recognition, typed as an obligation although provisional recognition is a permission ('kan verkregen worden', 'kan ... verlenen'); two blind Opus initial reviews (run-lr5-opus-w12-5985-a and -b, package lp-59850a9bfec060d375866b53) asked for a split and reclassification. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-f9df9274-dd73-4e06-af72-e89c8a573431",
+      "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+      "lk-472e2697-875e-4015-afe5-a27164a09392",
+      "lk-d6b6010a-422d-4f36-955d-f1161b076b32",
+      "lk-6a6c85b8-41cf-48d4-a283-3d06b03903f1",
+      "lk-836951ed-b931-466f-ad3c-4dbcda8fe48d",
+      "lk-cc25c30d-63e1-4b9f-96c1-f931f04d9a3b"
+    ]
+  },
+  "review": null
 }

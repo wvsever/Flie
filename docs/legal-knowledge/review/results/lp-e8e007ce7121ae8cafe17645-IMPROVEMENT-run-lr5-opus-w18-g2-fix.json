@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e8e007ce7121ae8cafe17645",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-g2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9f9f33d2f98d316cfde54cd9603ab7ad6575e347",
+  "startedAt": "2026-12-16T16:59:41Z",
+  "completedAt": "2026-12-16T17:06:16Z",
+  "assigned": [
+    "lk-93fe33b2-6e29-4891-b425-b574fc979746",
+    "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+    "lk-2ce2101e-6e21-45bc-897a-defa342c4b84",
+    "lk-7016b71a-2f4a-42a2-af92-000000000103"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8218 propositions; no warning for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors; no warning for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w18/stage-fix/run-lr5-opus-w18-g2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "items": [
+    {
+      "propositionId": "lk-93fe33b2-6e29-4891-b425-b574fc979746",
+      "inputSha256": "7055c40b3c9443d9040d1532e4cf57c32ddf1c7dbcf8e879f1f4de8aed1b1113",
+      "outputSha256": "a46767b07c41c6a96bcab9fede8f6cc637396c049d28b9ac8fd5513d13b7bbe2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Annex I (version 1356683) heads rubric 30 with 'zie ook rubriek 20.3' and lists rubric 20.3.5: manufacture of ceramic products by heating, expressly including bricks (bakstenen), category A above stated thresholds (installed power above 200/100 kW depending on zone, production above 75 t/day, or kiln above 4 m3 with setting density above 300 kg/m3). A brickworks above those thresholds therefore also matches a category A row (20-year periodic investigation under art. 62). The record states category O with a closed-looking list of exceptions and the limitation 'no second classification follows', which can lead to under-classification. The archived text does not say how a double match is resolved.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add a condition citing the rubric 30 heading and the Annex I row 20.3.5 (version 1356683): a brickworks that also meets the 20.3.5 thresholds is listed there in category A; how a double listing is resolved is not stated in the archived text and stays UNKNOWN. Limit the sentence 'no second classification follows' to rubric 30.2, 1°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the consolidated Annex I 1356683: the rubric 30 heading says 'zie ook rubriek 20.3'; rubric 30.2, 1° excludes the products of 20.3.5 and 30.9 only from 30.2, 1°; row 20.3.5 lists ceramic products made by heating, expressly bricks, in category A above 200/100 kW installed power (industrial area / elsewhere), 75 t/day output, or kiln above 4 m3 with setting density above 300 kg/m3. Added a condition stating the possible double listing with quoted thresholds and the A legend, resolution UNKNOWN (the archived text does not settle it), pointer to lk-7016b71a-2f4a-42a2-af92-000000000154; 'no second classification follows' confined to rubric 30.2, 1°. The heading's cross-reference itself is read against the unarchived 2015 VLAREM I list (footnote (3)); only the archived Annex I row is relied on.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-e4eade3c2e83b957d11b808d",
+            "p-2427ff72d41cb373a2815a98",
+            "p-49187057208961b4566085e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2427ff72d41cb373a2815a98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I (Flemish government decree of 6 February 1991) Annex 1 classification list as in force on 31 May 2015 (imported by VLAREBO Annex I footnotes (3) and (4); not archived)",
+        "DABM art. 5.2.1 column 8 (classification list for risk establishments begun after 31 May 2015) not read"
+      ],
+      "notes": "Reviewer b PASS; reviewer a MAJOR on the missing row 20.3.5 double listing verified and fixed; resolution of the double listing stays UNKNOWN."
+    },
+    {
+      "propositionId": "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+      "inputSha256": "f8beafb75849fd432f757e62f79e7ebd9077e835028bb9f62046d3a12bcbb8f0",
+      "outputSha256": "9debc243d7fcebd6dfeda172a2f1d1a06005dd1a829dfe0998a0148137ff4d00",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f1] The limitation states as fact the content of the VLAREM I rubric 2.1.1 of 31 May 2015 (exclusions for inert construction and demolition waste stored for beneficial use in normal contractor operations, and for storage supporting a permitted project). That list is not archived in legal-sources/; the record's own exception says the footnote (4) exceptions are UNKNOWN. Stating unarchived content as the law contradicts the record and is directly relevant to construction companies, which could rely on it to treat their waste storage as outside rubric 2.1.1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Rephrase as an unverified pointer: an unarchived copy of the VLAREM I list of 31 May 2015 is reported to contain exclusions for certain inert construction and demolition waste storage; this is not verified, is not stated as law, and the exceptions stay UNKNOWN until that list is archived and read. Drop the reliance on the research-results note as authority.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: the VLAREM I list as in force on 31 May 2015 is not in legal-sources, and the record's own footnote (4) exception says its exceptions are UNKNOWN. The limitation now states only the footnote (4) import and that rubric 2.1.1's content, including any construction/demolition waste or permit-linked storage exclusion, is UNKNOWN and may not be assumed; the external copy and research note are no longer relied on.",
+          "resolutionEvidence": ["e13", "p-403138232dbe0e5bd7f90790"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] A limitation states as fact that the 31 May 2015 VLAREM I rubric 2.1.1 excludes specified inert construction/demolition waste storage by contractors and storage under a valid permit, citing printed pages of an external, non-archived copy and a research-results note, while the record's own exception says that list is not archived and its exceptions are UNKNOWN. The VLAREM I list of 31 May 2015 is not in legal-sources, and the limitation itself says formal approval needs registered archive evidence. For a construction company this unverified exclusion could decide whether a yard is risk land.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Either archive the VLAREM I Annex 1 list as in force on 31 May 2015 and cite the rubric 2.1.1 exceptions from it, or reword the limitation to say that rubric-specific exceptions (possibly including construction/demolition waste storage) are imported by footnote (4) but are UNKNOWN until that list is archived, without stating their content.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same defect as reviewer a finding f1; fixed by the second option proposed (content kept UNKNOWN until the 31 May 2015 list is archived).",
+          "resolutionEvidence": ["e13", "p-403138232dbe0e5bd7f90790"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I (Flemish government decree of 6 February 1991) Annex 1 classification list as in force on 31 May 2015 (imported by VLAREBO Annex I footnotes (3) and (4); not archived)",
+        "DABM art. 5.2.1 column 8 (classification list for risk establishments begun after 31 May 2015) not read"
+      ],
+      "notes": "Unarchived VLAREM I rubric 2.1.1 content removed from the limitation; kept UNKNOWN (twin fix of the 31 May 2015 list issue)."
+    },
+    {
+      "propositionId": "lk-2ce2101e-6e21-45bc-897a-defa342c4b84",
+      "inputSha256": "041187f6198d579c38a0348b854efc583b1f118af7c6995a4344401b45878980",
+      "outputSha256": "427d71045ed7d8129fb8d4a71408e39d53bee6bd4d78d95fb749af2f7127b701",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus a f1] This record states the same Annex I footnotes (1) to (4), from the same passage and version 1356683, as lk-7016b71a-2f4a-42a2-af92-000000000103 in this package. That record notes the overlap and asks for a merge. This one is the weaker copy: its actor ('pre-June 2015 installations') rests on no quoted art. 21 or Annex I heading, it does not state that the footnotes govern Annex I only, and it does not distinguish the column 8 list for later establishments. Two live records for one rule give duplicate and inconsistent retrieval.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Merge into lk-7016b71a-2f4a-42a2-af92-000000000103 (MERGED_FROM edge there), carrying nothing over, and retire this record through the formal merge process.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified duplicate: footnotes (1)-(4) quoted here from the consolidated Annex I 1356683 have the same wording as the fragment 1540326 cited in lk-7016b71a-2f4a-42a2-af92-000000000103, which states each footnote separately with the art. 21 scope. Lifecycle MERGED with successor ...103; MERGED_FROM edge added there. Carried over: the four consolidated-version quotations (as e4-e7 there), the only thing correct here and missing there.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-403138232dbe0e5bd7f90790",
+            "p-88fa5f212359d51c074da825"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor limits the reading to pre-June 2015 installations without citing art. 21, first paragraph, 1° or the Annex I heading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Resolved by the merge.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved by the merge; the survivor cites art. 21, first paragraph, 1° and 2°."
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus b f1] Duplicate: lk-7016b71a-2f4a-42a2-af92-000000000103 states the same Annex I footnotes (1)-(4) (identical wording in fragment 1540326 and consolidated 1356683), more completely (each footnote separately, qualifier confined to (2), art. 21 first paragraph 1° and 2° scope). Two records for one rule without a canonical ID or MERGED_FROM edge; protocol routes duplicates to semantic merge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Merge this record into lk-7016b71a-2f4a-42a2-af92-000000000103 (MERGED_FROM edge there, nothing to carry over) and retain this record as historical.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified duplicate: footnotes (1)-(4) quoted here from the consolidated Annex I 1356683 have the same wording as the fragment 1540326 cited in lk-7016b71a-2f4a-42a2-af92-000000000103, which states each footnote separately with the art. 21 scope. Lifecycle MERGED with successor ...103; MERGED_FROM edge added there. Carried over: the four consolidated-version quotations (as e4-e7 there), the only thing correct here and missing there.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-403138232dbe0e5bd7f90790",
+            "p-88fa5f212359d51c074da825"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Does not cite art. 21, first paragraph, 1° and 2° for the limitation of Annex I to establishments begun before 1 June 2015 (only implied by the actor), and 'the listed explanations' does not say they are those of the 31 May 2015 VLAREM I list.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Resolved by the merge.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved by the merge; the survivor cites art. 21, first paragraph, 1° and 2°."
+        }
+      ],
+      "successorIds": ["lk-7016b71a-2f4a-42a2-af92-000000000103"],
+      "passages": [
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I (Flemish government decree of 6 February 1991) Annex 1 classification list as in force on 31 May 2015 (imported by VLAREBO Annex I footnotes (3) and (4); not archived)",
+        "DABM art. 5.2.1 column 8 (classification list for risk establishments begun after 31 May 2015) not read"
+      ],
+      "notes": "Retired as MERGED into lk-7016b71a-2f4a-42a2-af92-000000000103; kept as history."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+      "inputSha256": "043703ebe5317060bdf4eab61d19ab3af0067abc5189533ff6257dd761d48d99",
+      "outputSha256": "83fa3b80bd5b301bbbb4f8606ac821ff00ef29054f327f2e02541b29fb072dda",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus a f1] The overlap with lk-2ce2101e-6e21-45bc-897a-defa342c4b84 is real; that record is in the same package and is the weaker copy.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a MERGED_FROM edge for lk-2ce2101e-6e21-45bc-897a-defa342c4b84 when it is merged.",
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-2ce2101e-6e21-45bc-897a-defa342c4b84 merged into this record; MERGED_FROM edge added; its consolidated-version quotations carried over as e4-e7; overlap limitation updated."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Overlap with lk-2ce2101e-6e21-45bc-897a-defa342c4b84 (same footnotes) is disclosed but unresolved; this record is the more complete and should be the canonical target of a merge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge lk-2ce2101e-6e21-45bc-897a-defa342c4b84 into this record with a MERGED_FROM edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-2ce2101e-6e21-45bc-897a-defa342c4b84 merged into this record; MERGED_FROM edge added; its consolidated-version quotations carried over as e4-e7; overlap limitation updated."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I (Flemish government decree of 6 February 1991) Annex 1 classification list as in force on 31 May 2015 (imported by VLAREBO Annex I footnotes (3) and (4); not archived)",
+        "DABM art. 5.2.1 column 8 (classification list for risk establishments begun after 31 May 2015) not read"
+      ],
+      "notes": "Merge survivor for lk-2ce2101e; content of the 31 May 2015 VLAREM I list stays UNKNOWN."
+    }
+  ]
+}

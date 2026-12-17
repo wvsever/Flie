@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b2150ef6-095a-490c-b026-99323e94eda0",
+  "kind": "obligation",
+  "title": "Energiebesluit art. 3.1.53, first paragraph, second sentence: the distribution network operator makes available on its website a general digital-meter rollout planning for the next five years and a detailed project planning for the next year",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-465c017f19807e1d792be997",
+      "versionId": "1403952",
+      "versionStart": "2020-08-29",
+      "versionEnd": "",
+      "quote": "De distributienetbeheerder stelt een algemene uitrolplanning voor de komende vijf jaar en een gedetailleerde projectplanning voor het komende jaar ter beschikking op zijn website."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-96ce467628c187ad2341cc3e",
+      "versionId": "1545948",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "§ 1. De distributienetbeheerder plaatst vanaf 1 juli 2019 een digitale meter in geval van een actieve kleinverbruiksmeting voor elektriciteit, zodat uiterlijk op 1 juli 2029 alle actieve kleinverbruiksmeetinrichtingen over een digitale meter beschikken."
+    }
+  ],
+  "actor": {
+    "text": "The distribution network operator (distributienetbeheerder).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Make available on its website (1) a general rollout planning covering the next five years and (2) a detailed project planning covering the next year.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Context: the plans concern the digital-meter rollout that art. 3.1.52, § 1 requires to be completed by 1 July 2029 at the latest for active small-consumption electricity metering.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Continuing duty in the current archived version: the sentence sets no deadline, no update frequency and no end date. The five-year and one-year periods are the horizons the plans must cover, not deadlines.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Energiebesluit (Flemish government decree of 19 November 2010) art. 3.1.53, archived Codex version 1403952 (from 29 August 2020, no end or future version in the archive); the digital-meter rollout itself is governed by art. 3.1.52 (archived version 1545948, from 20 July 2026).",
+    "Whether the duty lapses once the rollout under art. 3.1.52 is complete is not stated in the article and stays unknown.",
+    "The minimum content the same website must also state (clearing the meter location, boiler inspection) is a separate rule in the second paragraph, recorded in lk-8f44c72b-17dd-4575-945c-42a44da4e7d6.",
+    "LR5 improvement 2026-12-16: split from lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7 after two blind reviews (package lp-9de90fb9f22b37816cf4abcd); the original wrongly labelled this continuing publication duty as a historical milestone together with the 31 December 2024 installation milestone (now lk-9b1b1971-4719-4f67-be53-4a6bc81729b9).",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the continuing duty to publish the five-year and one-year rollout plans (art. 3.1.53, first paragraph, second sentence)."
+    }
+  ],
+  "lifecycle": {
+    "state": "ACTIVE",
+    "reason": "Atomic successor created in LR5 improvement 2026-12-16"
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-468cec83e5c6f85de114965e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-468c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bfb140eb7164f3cb60fbaa36ce368e35e6d7d4aa",
+  "startedAt": "2026-12-16T20:51:53Z",
+  "completedAt": "2026-12-16T20:58:39Z",
+  "assigned": [
+    "lk-2a32c34a-af64-426e-92af-8ec21311048b",
+    "lk-418079a9-d9db-4ef5-a172-5789419c84a5",
+    "lk-693a8863-ce46-49c4-9dde-6b2e21179182"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2a32c34a-af64-426e-92af-8ec21311048b",
+      "inputSha256": "402d2ac3cd112df9c7c71abb8ad8d7c529db13f9c528e62b70778e7b5b0dd549",
+      "outputSha256": "bfc56e3e2aaf38149e5a1fa5213ea1b58ff211587349bd095ad61f23e6c0e42c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "[Opus a f1] The last condition comes from a recital of the decree's preamble (Commission consensus on art. 16), not from the operative article; although labelled, a recital is not a binding condition of the exemption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e31", "e32", "e33"],
+          "proposedCorrection": "Move the preamble remark from conditions to limitations as interpretive context.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Preamble remark removed from conditions; now in the action, labelled as non-binding context (evidence e31-e33 kept).",
+          "resolutionEvidence": ["e31", "e32", "e33", "p-7d04385822a329cf345d2e5c"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor is stated as every impétrant of a Brussels road-works site, 'including' institutional impétrants. The coordination obligation from which art. 16 exempts is placed by ordinance art. 24 (Book II, Title 4) on institutional verzoekers only ('coördineren de institutionele verzoekers hun bouwplaatsen'); the exemption list is adopted under art. 24, second paragraph. A non-institutional impétrant such as a private contractor acting for itself has no coordination obligation, so title and actor suggest broader scope than the binding text (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26", "e10"],
+          "proposedCorrection": "State the actor as the institutional impétrant (ordinance art. 2, 8°) subject to the coordination obligation of ordinance art. 24, citing art. 24 of the archived ordinance; add a negative scenario: a non-institutional impétrant's own site is outside the coordination obligation and this exemption is irrelevant to it.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: ordinance art. 24 (p-dfab9609212e5c370f79b053) places the coordination duty on institutional verzoekers and lets the Government list exempt sites. Actor narrowed to the institutional impétrant (art. 2, 8°), title updated, negative scenario for non-institutional impétrants added; art. 24 also in the deferred Title 4.",
+          "resolutionEvidence": [
+            "e38",
+            "e39",
+            "e40",
+            "p-dfab9609212e5c370f79b053",
+            "p-1526e6e76a12658c3029cfe5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. 16 lists alternative exemption grounds (§ 1, 1° to 3°, § 2 and § 3 items); the conditions array does not say they are alternatives, while the sub-conditions inside each ground are cumulative.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e17"],
+          "proposedCorrection": "Say that a site is exempt if it falls within any one of the listed grounds and meets all sub-conditions of that ground.",
+          "resolutionNote": "Action now says a site is exempt if it meets any one ground and all sub-conditions of that ground.",
+          "resolutionEvidence": ["e1", "e17", "p-65a64b3f7d1091881cc476e7"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "[Opus b f3] The preamble statement on connections on two roads is placed in the conditions array; a preamble is not an operative condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e31", "e32", "e33"],
+          "proposedCorrection": "Move the preamble remark to limitations as context only.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["e31", "p-7d04385822a329cf345d2e5c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65a64b3f7d1091881cc476e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a533b8fc308af213deb3e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ade4ca35bbc08626fb060eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d04385822a329cf345d2e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18db303edab280e184312711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cabbc3f963cec745660536d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46de569e4661dfbcf3c2a96b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7265e44b71028449fac076cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-693bace06edd06251c7763d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcae022266fdf3608d1215da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c1352c90ec8c84f4514fdfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beafe62fae2db23c669c0630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac85e16fe51a8953d2d5efee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8a11caa21cb9c810b1c6bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db7b08ce9b1db209bda915b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 6 of the decree of 4 April 2019 (images in the Gazette, not read)",
+        "Any Brussels commencement decree for the deferred coordination provisions not linked on Justel"
+      ],
+      "notes": "Actor narrowed to institutional impétrants bound by ordinance art. 24 (also deferred, Book II Title 4); grounds stated as alternatives; preamble remark labelled as context. Art. 16 is still recorded as not in force."
+    },
+    {
+      "propositionId": "lk-418079a9-d9db-4ef5-a172-5789419c84a5",
+      "inputSha256": "546caf9d7b4edf9c841195e2536938d5d8e948d7e90afeadfa656cf6d5e8f7b2",
+      "outputSha256": "07886b0c3b1157f688515a4ed73d8a8d9a5b5bddf57000302cf5eee33d8cdd3d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor is every impétrant of a Brussels road-works site, and the limitation says the programming obligation 'mainly' concerns institutional applicants and that a private contractor's position 'was not examined'. The archived ordinance settles it: art. 22, § 1, puts programming on institutional verzoekers for their sites subject to an authorisation, § 2 excludes their activities in a free-competition sector, and art. 14 of the decree is adopted under art. 22, § 2, second paragraph ('andere bouwplaatsen van institutionele verzoekers'). Title and actor suggest broader scope than the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e1"],
+          "proposedCorrection": "State the actor as the institutional impétrant (ordinance art. 2, 8°) subject to the programming obligation of ordinance art. 22, cite art. 22 and replace the 'mainly ... not examined' limitation; add a negative scenario: a non-institutional contractor's own site is not programmed at all.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: ordinance art. 22, § 1, puts programming on institutional verzoekers for permit-bound sites; § 2 excludes free-competition, defence and internal-security activities and empowers the Government to exempt other sites. Actor narrowed, 'mainly ... not examined' replaced, negative scenario added.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "p-7c0d18ad0b65e06580a93b12"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The three exemption grounds of art. 14 are alternatives; the conditions array does not say so (only 2° a) and b) are cumulative).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that any one of 1°, 2° or 3° suffices.",
+          "resolutionNote": "Action states that any one of 1°, 2° or 3° suffices and that 2° a) and b) are cumulative.",
+          "resolutionEvidence": ["e1", "p-693bace06edd06251c7763d4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-693bace06edd06251c7763d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c0319c9bf4c831c55a17c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-502b4d1bfe0bcab228caae5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ade4ca35bbc08626fb060eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e87a6c4f6812c05fb3f4fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d6ee8f49894fce66e23ebf7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 6 of the decree of 4 April 2019 (images in the Gazette, not read)",
+        "Any Brussels commencement decree for the deferred coordination provisions not linked on Justel"
+      ],
+      "notes": "Actor narrowed to institutional impétrants bound by ordinance art. 22 with its § 2 exclusions; grounds stated as alternatives."
+    },
+    {
+      "propositionId": "lk-693a8863-ce46-49c4-9dde-6b2e21179182",
+      "inputSha256": "6539e770eda3504878f485eb7423a7929baba8f797ba1fb32c12002c6b72cf6e",
+      "outputSha256": "55b3361f2c3b67257e027047af3ae646c84c625f8bd398f6b01e90e59c5c4ff1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The parent ordinance art. 64, § 3 (Book III, in force) lets the burgemeester grant an exception allowing work outside the site hours set under § 2 (which art. 39 executes), with the decision posted on site; the record lists only emergency and the site-execution authorisation as ways out of the hours, so it overstates the restriction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add as an exception, citing ordinance art. 64, § 3 (brussels-public-road-works-ordinance-2018): the mayor may allow work outside the set site hours; the impétrant states the reasons and posts the mayor's decision visibly on site from the first day and for its duration.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified ordinance art. 64, § 3 (p-07b5cb1361b4a5b469b7ede9): mayor's exception, reasons, posting on site. Added as an exception to each successor.",
+          "resolutionEvidence": ["p-07b5cb1361b4a5b469b7ede9"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Ordinance art. 53 provides that, unless stated otherwise, Book III (site execution, which art. 39 implements through ordinance art. 64) does not apply to sites exempt both from the site-execution authorisation and from particular execution conditions (e.g. declared sites exempt under decree art. 24 or art. 10, § 2). The record applies the hours to every impétrant of a Brussels road-works site without that exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in actor/conditions that art. 39 applies to sites within Book III of the ordinance, i.e. not to sites exempt from both the execution authorisation and particular execution conditions (ordinance art. 53), citing the ordinance passage.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified ordinance art. 53 (p-94b97f2d540930087f62017f) and art. 54 (p-f2a90b4dc1681f077459cdb6). Each successor states the Book III scope in the actor and a scope limitation, and the lead impétrant on a coordinated site.",
+          "resolutionEvidence": ["p-94b97f2d540930087f62017f", "p-f2a90b4dc1681f077459cdb6"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] The record merges four paragraphs: general windows (§ 1), tunnel and tram windows (§ 2), the 24-hour derogation (§ 3) and the separate restriction on pile driving, crushing and jackhammers (§ 4). § 4 is an independent restriction most relevant to contractors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Consider keeping § 4 as its own proposition linked to this one.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split; § 4 is its own successor (see b/f1).",
+          "resolutionEvidence": ["p-657425483305795fa8dcb986"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f1] Art. 39, § 4 (pile and sheet-pile driving, crushing debris and jackhammers only 9:00-18:00 on Sunday and 7:00-18:00 on other days, save emergency or wider hours expressly authorised) is an independent restriction with its own trigger (the technique used) and its own exceptions, not an exception to the § 1 hours; filed under 'exceptions' it inverts the Boolean logic (an exception that narrows the rule). The § 2 tunnel and tram regimes are likewise put under conditions although the action says the record covers works other than those of §§ 2 to 4. No reason for the non-split is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14", "e19", "e9", "e10", "e1"],
+          "proposedCorrection": "Split § 4 into its own prohibition record (actor: impétrant on a Brussels road-works site; exceptions: emergency, wider hours expressly in the authorisation within §§ 1 to 3) with a successor edge; keep §§ 1 to 3 here with § 2 stated as a separate regime for tunnel and tram works and § 3 as the derogation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into § 1 with § 3 (lk-f555abba), § 2 tunnel and tram regime with § 3 (lk-027670f8) and § 4 noisy-technique prohibition (lk-383a5e77) with its own exceptions (emergency, express wider hours within §§ 1-3, mayor's exception).",
+          "resolutionEvidence": ["p-657425483305795fa8dcb986"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5808ddedaacb651a390e9227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a96fc111150d2f862d311cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9731d3d25c302b95cf23506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80d4272e852ed84996a179e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 6 of the decree of 4 April 2019 (images in the Gazette, not read)",
+        "Any Brussels commencement decree for the deferred coordination provisions not linked on Justel",
+        "Municipal police and noise regulations (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0, lk-027670f8-8353-4067-81e2-4f9016623cfd, lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2 (§ 1, § 2, § 4; § 3 as exception in the first two). Decree art. 3 checked: it allows derogations for lack of space for road users, not for hours; recorded as a limitation only. Unassigned lk-00ffdbce and lk-cf434c02 mention lk-693a8863 in limitation text only (no relationship).",
+      "successorIds": [
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-imp/run-lr5-opus-w21-468c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file(s), 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

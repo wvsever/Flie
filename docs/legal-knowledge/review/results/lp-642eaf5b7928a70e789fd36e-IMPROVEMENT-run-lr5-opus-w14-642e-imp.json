@@ -1,0 +1,791 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-642eaf5b7928a70e789fd36e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-642e-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86da769f73af76a42867233a7350944efa4dce1d",
+  "startedAt": "2026-12-16T11:09:18Z",
+  "completedAt": "2026-12-16T11:23:08Z",
+  "assigned": [
+    "lk-9bfcb9be-91ba-4dc7-8a5f-1d635ef0a96e",
+    "lk-b03f9c4f-1ac0-4610-bf7a-bb983e8a4191",
+    "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+    "lk-cc65784d-7b19-48dd-9930-6096e4fa28c7",
+    "lk-cfa2967a-2bad-44e0-9f25-93198a7047d2",
+    "lk-d27b431e-b206-4143-ad17-4e28168e7b5e",
+    "lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4",
+    "lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8092 propositions; no error for this package (date-status warnings only for other records)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 8092 records, 1779 edges: 0 errors, 18 warnings (none for this package), 0 cycles; no unassigned record points at the split originals"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-imp/run-lr5-opus-w14-642e-imp",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "exit 0 with this file present"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Six successors created: lk-6c2e91b0 and lk-f573f7e4 (from lk-cc65784d), lk-51173459 and lk-3d28c40c (from lk-d5bf8b16), lk-7d71c726 and lk-baae53e4 (from lk-d27b431e). No unassigned record has DEPENDS_ON/EXCEPTION_TO edges to the split originals. Both reviewers listed the royal decree of 3 May 1999 on equated absences as not archived; it is archived as absences-resumption-royal-decree-1999 and now cited. Follow-up outside this package: open question Q-e694eb3e has no row for leaflet E21's month-end limit on the wage after a missing monthly economic communication (bad-weather twin is row 41); documentation only.",
+  "items": [
+    {
+      "propositionId": "lk-9bfcb9be-91ba-4dc7-8a5f-1d635ef0a96e",
+      "inputSha256": "b0a15e2d3be0ab395146d2b0c27ffa8470689c3e9d6f39bf80e858534abfa168",
+      "outputSha256": "fca3ffcb7bd89e03f9e2805dc54f701b05df57f9c08fe11e104ca659ac862e20",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] The rule is binding law archived in legal-sources/: art. 51, § 2bis, of the Act of 3 July 1978 (inserted by royal decree no. 254 of 31 December 1983) requires the employer, on the same day as the notice under § 1, second paragraph, 1° (sector royal decree) or § 2, second paragraph, to communicate the economic reasons to the works council or, failing one, to the union delegation. The record rests only on leaflet E21 and says the law 'was not re-read'; where the binding text exists it must lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Re-base the record on art. 51, § 2bis, of the Act of 3 July 1978 (employment-contracts-act-1978, passage p-d3080e58279770367262458f) as leading evidence for actor, action, condition and timing; keep E21 as secondary guidance evidence; drop the limitation that the law was not re-read.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 51, § 2bis, of the Act (p-d3080e58279770367262458f, inserted by royal decree no. 254 of 31 December 1983) requires the same-day communication of the economic reasons to the works council or, failing one, the union delegation. Actor, action, condition and timing now rest on it (e3, e4), the PC 124 trigger notice on arts. 1, 2 and 6 of the royal decree of 30 July 2010 (e6, e7, e9); E21 is one labelled guidance claim; the 'not re-read' limitation is removed.",
+          "resolutionEvidence": ["e3", "e4", "e6", "e7", "e9", "p-d3080e58279770367262458f"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The Act and the leaflet address the union delegation (vakbondsafvaardiging), a body, not an individual 'union delegate'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'union delegation' in action and condition.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified: the Act says 'vakbondsafvaardiging'; action and condition now say 'union delegation'.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] Guidance (RVA leaflet E21) leads actor and action although the binding text is archived: art. 51, § 2bis, of the Act of 3 July 1978 (employment-contracts-act-1978, inserted by royal decree no. 254 of 31 December 1983) itself requires the employer, on the same day as the notice under § 1, second paragraph, 1°, or § 2, second paragraph, to communicate the economic reasons to the works council or, failing one, to the union delegation. The record cites only the leaflet and says the law was not re-read.",
+          "resolution": "RESOLVED",
+          "missingSource": "employment-contracts-act-1978 art. 51, § 2bis",
+          "proposedCorrection": "Add art. 51, § 2bis, of the Act as lead evidence for actor, action, condition and timing; restate the action as law (not 'according to the RVA guidance'); keep E21 as secondary explanation; remove the 'not re-read' limitation.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as Opus a f1: art. 51, § 2bis, leads actor, action, condition and timing; E21 secondary and labelled; stale limitation removed.",
+          "resolutionEvidence": ["e3", "e4", "p-d3080e58279770367262458f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b222de464705a7402f77a390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3598becaf51159b90410ff08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: rebuilt on art. 51, § 2bis, of the Act; E21 labelled guidance."
+    },
+    {
+      "propositionId": "lk-b03f9c4f-1ac0-4610-bf7a-bb983e8a4191",
+      "inputSha256": "796a571257e788637ad62851d3eb25f8f7cc58495664fa4ece12b55288ea3f89",
+      "outputSha256": "2b75fb16f6f22dfda1baf74f4a8cc68dae3228a903e9314e0e9b161d69b10bf6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] The mandatory full work week is binding law archived in legal-sources/: arts. 3, second paragraph, and 4, second paragraph, of the PC 124 royal decree of 30 July 2010, and art. 51, § 7, second paragraph, of the Act of 3 July 1978 (normal wage for the period beyond the duration limits). The record rests only on leaflet E21; the binding text must lead. Only the reading of a full work week as 7 uninterrupted calendar days is guidance (art. 51, § 3bis, leaves the definition to the King).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Lead with arts. 3 and 4 of the royal decree of 30 July 2010 and art. 51, § 7, second paragraph, of the Act (or supersede by and link lk-8635ea07-6f3a-409a-822e-9314a02154ac and lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771), keeping the 7-calendar-day reading and the 'wage for missing days' wording explicitly as RVA guidance; note that the royal decree of 3 May 1999 on absences assimilated to the work week, cited by the leaflet, is not archived.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: arts. 3 and 4, second paragraphs, of the royal decree of 30 July 2010 (p-f433197792a43328bd0072b8, p-3d3e89c08df0e2067bb0d40b) set the full-work week; art. 51, § 7, second paragraph (p-d3080e58279770367262458f) sets the normal wage beyond the duration limits; § 3bis leaves the definition to the King. Actor and action now rest on the decree, the wage on § 7; the 7-calendar-day reading and the 'missing days' wage are labelled RVA guidance. Contrary to the reviewer's unread-source note, the royal decree of 3 May 1999 on equated absences is archived (absences-resumption-royal-decree-1999, art. 1, p-135d07756544afe1390a6762) and is now cited, with a limitation that it names the Act's paragraphs and not the PC 124 decree.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-135d07756544afe1390a6762"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] Guidance (RVA leaflet E21) leads actor and action although the binding text is archived: the mandatory full work week after 4 weeks of full suspension or 3 months of partial work is in art. 51, § 2, first paragraph, and § 3, first paragraph, of the Act of 3 July 1978 and arts. 3 and 4 of the PC 124 royal decree of 30 July 2010; the wage for days beyond the limits is in art. 51, § 7, second paragraph, of the Act. The record cites only E21.",
+          "resolution": "RESOLVED",
+          "missingSource": "pc124-economic-unemployment-royal-decree-2010 arts. 3-4; employment-contracts-act-1978 art. 51, § 7, second paragraph",
+          "proposedCorrection": "Lead with arts. 3 and 4 of the royal decree of 30 July 2010 and art. 51, § 7, second paragraph, of the Act; keep the 7-calendar-day reading of 'volledige arbeidsweek' explicitly as RVA guidance (art. 51, § 3bis, leaves its definition to the King; the implementing royal decree of 3 May 1999 on equated absences is not archived).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as Opus a f1. The Act's § 2 and § 3 rules apply only without a sector decree (§ 2: 'Bij ontstentenis van de bij § 1 getroffen regeling'), so the PC 124 decree leads and the Act's wording difference is noted in limitations; the 1999 absences decree is archived and cited.",
+          "resolutionEvidence": ["e5", "e6", "e9", "e10", "e12", "p-00f7f97073566f20f03da580"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-542663dd427f5ca786dac4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dca1d6ef6a9302e068dd84c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135d07756544afe1390a6762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd99af3c2fdd3c3d603b2cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f532638d1855cb4963a51dd4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: rebuilt on arts. 3-4 of the royal decree of 30 July 2010, art. 51, §§ 3bis and 7, and the archived royal decree of 3 May 1999 on equated absences; kept as one record because both articles state the same full-work-week rule."
+    },
+    {
+      "propositionId": "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+      "inputSha256": "e47eb0fca6b021816112acd81c814d9f62ea03f9feb291ab5c442b9e4b0f3b24",
+      "outputSha256": "f87f8d85c75376619aefde69e429c64d1275486bc88b065715b0e90c117dffc1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] The 5-working-day limit is binding: art. 1ter, first paragraph, of the royal decree of 14 November 2011 (as replaced by the royal decree of 3 February 2014, in force 23 March 2014; rva-communications-royal-decree-2011) allows the monthly communication 'op zijn vroegst op de vijfde werkdag' before the first day; the PC 124-specific royal decree of 13 March 2011 was repealed from 1 October 2012 (pc124-notice-repeal-royal-decree-2012-09-20, art. 6-7). The record cites only E21; the binding text must lead. Only the consequence 'premature equals none, no benefits for the month' is RVA practice found in no law text read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Lead with art. 1ter of the royal decree of 14 November 2011 (link lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35) for the earliest sending date and the cancellation window; keep 'treated as no communication / no benefits for the month' as labelled RVA guidance; cross-reference the binding wage consequence of art. 51, § 7, third paragraph.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 1ter, first paragraph, of the royal decree of 14 November 2011 (p-8b3d3ff67afd7f8765687dd0, wording of the royal decree of 3 February 2014, in force 23 March 2014) allows advance sending 'op zijn vroegst op de vijfde werkdag'; the third paragraph allows cancellation. Actor, action, timing and quantity now rest on art. 1ter and art. 51, § 3quater, of the Act; the 'premature counts as none, no benefits' consequence stays labelled RVA guidance (no rule found in the Act, the decree, or a search of the royal decree of 25 November 1991 and the ministerial decree of 26 November 1991); the binding wage consequence is cross-referenced to lk-e252f0ce.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-8b3d3ff67afd7f8765687dd0"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] Guidance (RVA leaflet E21) leads actor and action although the binding text is archived: art. 1ter, first paragraph, of the royal decree of 14 November 2011 (rva-communications-royal-decree-2011, as replaced by the royal decree of 3 February 2014, in force 23 March 2014) allows the monthly first-day communication 'op zijn vroegst op de vijfde werkdag' before the first day; the third paragraph allows cancellation within that window. The record cites only E21 and says the law was not re-read.",
+          "resolution": "RESOLVED",
+          "missingSource": "rva-communications-royal-decree-2011 art. 1ter (as replaced by rva-first-day-notice-royal-decree-2014-02-03)",
+          "proposedCorrection": "Lead with art. 1ter, first paragraph, of the royal decree of 14 November 2011 as amended (earliest the fifth working day before the first actual day); keep 'premature counts as none and no benefits for the month' explicitly as the RVA's consequence (no law text read states the benefit consequence); mention the cancellation option of the third paragraph as context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as Opus a f1; the cancellation window of the third paragraph is a condition.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The sector royal decree of 13 March 2011 (one ordinary activity day ahead) was repealed from 1 October 2012; noting this avoids confusion over the PC 124 timing.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation that the PC 124 decree of 13 March 2011 is repealed and the general decree governs.",
+          "resolutionNote": "Verified: art. 6 of the royal decree of 20 September 2012 repeals the PC 124 decree of 13 March 2011 and art. 7 sets 1 October 2012; added as a timing claim.",
+          "resolutionEvidence": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5a6beed7ad5c0ef5fe03b73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f684ecab8236f9d7563090",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: rebuilt on art. 1ter of the royal decree of 14 November 2011; benefit consequence stays guidance."
+    },
+    {
+      "propositionId": "lk-cc65784d-7b19-48dd-9930-6096e4fa28c7",
+      "inputSha256": "7c2354865f0e384e03e72a7f8fd4d491441bd517eef5a36a022852c1069369d0",
+      "outputSha256": "7c49be7fdd7614a3a4735a5b2b8e358527b9507411f0902b3252920bb1c12956",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] The notice periods are binding law archived in legal-sources/: art. 2, third and fourth paragraphs, of the PC 124 royal decree of 30 July 2010 (full suspension: notice at the latest four working days in advance so that suspension can start on the fifth day; partial work: at least seven days in advance, the day of posting not included). The record cites only E21 and says the decree was not checked; the binding text must lead. Only the counting conventions (Saturday a working day, Sunday not) are RVA guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Lead with art. 2 of the royal decree of 30 July 2010 (or supersede by and link lk-742b6ea0-c85c-451b-a551-3b5b56f56587 and lk-a6280b58-3113-428d-9920-2a4757b43f3b); keep Saturday counting and the examples as labelled RVA guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 2, third and fourth paragraphs, of the royal decree of 30 July 2010 (p-5f875f1ea355f55e1ae571d2) set the two notice periods. Split into lk-6c2e91b0-90c7-43a8-8c11-e9687cdbb643 (full suspension: at the latest four working days ahead, start on the fifth day) and lk-f573f7e4-a290-471b-8fee-6a3f5ed498d2 (partial work: at least seven days ahead, posting day excluded), each led by the decree with its scope (art. 1), entry into force (art. 6), the Act's § 5 renewed-notice rule and § 7, first paragraph, wage consequence; Saturday counting, calendar days and the examples are labelled RVA guidance.",
+          "resolutionEvidence": [
+            "p-5f875f1ea355f55e1ae571d2",
+            "p-9caaef7af09dd9cb99d5bb2b",
+            "p-68f45fba816c17bac0bfe17e",
+            "p-d3080e58279770367262458f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] Full-suspension and partial-work notice periods are separate, independently amendable paragraphs of art. 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Keep together only if justified as one notice rule; otherwise split per regime.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per regime, one successor per paragraph of art. 2.",
+          "resolutionEvidence": ["p-5f875f1ea355f55e1ae571d2"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] Guidance (RVA leaflet E21) leads actor and action although the binding text is archived: art. 2, third and fourth paragraphs, of the PC 124 royal decree of 30 July 2010 (pc124-economic-unemployment-royal-decree-2010, in force 3 September 2010) set the notice periods (full suspension: at the latest four working days ahead so that it can start on the fifth day; partial work: at least seven days ahead, the posting day not included). The record cites only E21 and says the decree was not re-read.",
+          "resolution": "RESOLVED",
+          "missingSource": "pc124-economic-unemployment-royal-decree-2010 art. 2",
+          "proposedCorrection": "Lead with art. 2 of the royal decree of 30 July 2010 for the two notice periods; keep the Saturday-as-working-day convention and the examples as RVA guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["p-5f875f1ea355f55e1ae571d2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9f4cdbf33852efefc37292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-6c2e91b0-90c7-43a8-8c11-e9687cdbb643, lk-f573f7e4-a290-471b-8fee-6a3f5ed498d2.",
+      "successorIds": [
+        "lk-6c2e91b0-90c7-43a8-8c11-e9687cdbb643",
+        "lk-f573f7e4-a290-471b-8fee-6a3f5ed498d2"
+      ]
+    },
+    {
+      "propositionId": "lk-cfa2967a-2bad-44e0-9f25-93198a7047d2",
+      "inputSha256": "cec484333b76d72037f131f7d2ce9338f8b0fab45cee91512a8f31c033f05ac8",
+      "outputSha256": "4e30a75da791072308514a89e806c09ce8591dca3ad279e5c37e7b25b853778a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 3 of the royal decree of 14 November 2011 (cited as e8/e13) is the binding rule, but actor, action and the operative conditions still follow leaflet E21: condition 3 says the technical problem must be 'described', while art. 3, § 1, 3°, requires proof of the technical problem to be added to the registered letter; the law appears only as an extra comparison condition, so the record states two inconsistent requirements with guidance leading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e13"],
+          "proposedCorrection": "Make art. 3, §§ 1-2, of the royal decree of 14 November 2011 the action and conditions (registered letter to the office of the place where the undertaking is established; fax equated; three cases, case 1 disregarding communications outside 24 months and those made under an exemption; proof of the technical problem attached; employer name, address and enterprise number); move the E21/E53 readings (describe the problem, 'operating seat', fax omission in E53) to labelled guidance claims.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified art. 3, §§ 1-2, of the royal decree of 14 November 2011 (p-4898a6b9595ce88a1bdb7642). Actor, action and the three cases now rest on it (case 1 disregards communications outside 24 months and those under an exemption; case 2 the renewable 24-month exemption; case 3 proof of the technical problem attached; employer name, address and enterprise number; fax equated), with the art. 6 transitional rule; E21's 'describe the problem' and 'operating seat' and E53's omission of fax are labelled guidance claims and a limitation states that the decree prevails.",
+          "resolutionEvidence": ["e8", "e13", "e14", "e15", "e16", "e17", "e18", "e19"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 3 applies to all electronic communications under arts. 49, 50, 51 and 77/4 of the Act, not only the construction prior communication; the narrower actor is not wrong but should be stated as a subset.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Note in limitations that the decree's rule is general.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now names all electronic communications of art. 2, first paragraph (arts. 49, 50, 51 and 77/4 of the Act) and a limitation states the rule is general.",
+          "resolutionEvidence": ["e14"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Guidance (RVA leaflet E21) leads actor and action although the binding text is archived: the three cases in which the electronic communication may be replaced by a registered letter, and the equation of fax with a registered letter, are art. 3, §§ 1 and 2, of the royal decree of 14 November 2011, which the record quotes only inside conditions while actor and action cite E21 alone.",
+          "resolution": "RESOLVED",
+          "missingSource": "rva-communications-royal-decree-2011 art. 3, §§ 1-2 (as lead for actor and action)",
+          "proposedCorrection": "Restate actor and action on art. 3, § 1, 1° to 3°, and § 2, of the royal decree of 14 November 2011 (registered letter to the unemployment office of the place where the undertaking is established; fax equated); keep E21's 'exploitatiezetel' reading and E53's omission of fax as guidance notes.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as Opus a f1; an EXCEPTION_TO edge to the same-day communication record lk-7d71c726-d326-44a5-8fad-9d76ac824cdc is added with the decree and the Act's delegation (e14, e20).",
+          "resolutionEvidence": ["e14", "e20"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "[Opus b f2] The fifth condition compares two guidance pages with the decree; it is a note, not a condition of the rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move the E53/E21 comparison to limitations.",
+          "resolutionNote": "The E53/E21 comparison condition moved to limitations; one labelled guidance claim per leaflet remains to carry their evidence.",
+          "resolutionEvidence": ["e9", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf0ce8c0a6c523babea1b035",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd9e315468013acf0b11661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aea03c43ccae46db27f9e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7fb5725e5e834864de5ae18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bfffb7a7b5e088efa6abf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: rebuilt on art. 3 of the royal decree of 14 November 2011; EXCEPTION_TO lk-7d71c726."
+    },
+    {
+      "propositionId": "lk-d27b431e-b206-4143-ad17-4e28168e7b5e",
+      "inputSha256": "157afa77588446a52c179000f5aea0e7a6be7b02ae4c7b0ab91159052f7ef406",
+      "outputSha256": "79d1b8de5bee184b2191bd7146265c88a30058ccd4083b54932e10d8588e56b1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] Art. 51, § 1, third paragraph, of the Act of 3 July 1978 (e7) requires the electronic communication to the RVA on the same day as the posting or individual notice. The record keeps the leaflet's 'same period as the notice to the workers' as its first timing claim and the law only as a second, contradictory claim; actor and action also rest on the leaflet. The binding text must lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Lead with art. 51, § 1, third paragraph (same-day electronic communication) and art. 2 of the royal decree of 14 November 2011 (electronic form); remove or relabel the 'same period' timing as superseded guidance wording; keep 'operating seat, not registered office' and portal access as labelled guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 51, § 1, third paragraph (p-00f7f97073566f20f03da580) requires the electronic communication on the same day. Split: lk-7d71c726-d326-44a5-8fad-9d76ac824cdc leads actor, action and timing with the Act and art. 2 of the royal decree of 14 November 2011 (p-3f6f20f1d4d1cabc6038cdb5); E21's 'same period', operating seat and portal access are labelled guidance.",
+          "resolutionEvidence": ["p-00f7f97073566f20f03da580", "p-3f6f20f1d4d1cabc6038cdb5"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f2] The content claim omits an element required by law: art. 51, § 1, sixth paragraph, 3° (inserted by the Act of 15 January 2018, in force 15 February 2018) requires the RVA communication to contain the employer's commitment to respect art. 30quinquies, second paragraph (no outsourcing of the suspended work). The limitation claims the Act's content items agree with the leaflet, which is not correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add the art. 30quinquies commitment from art. 51, § 1, sixth paragraph, 3°, to the content claim with Act evidence and correct the limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 51, § 1, sixth paragraph, 3° (footnote 6: Act of 15 January 2018, art. 9, in force 15 February 2018, p-1b253d1764db47c90e70bbce) requires the art. 30quinquies commitment. Content successor lk-baae53e4-1eac-4833-81f8-6f51550debff states it with art. 30quinquies, second paragraph (p-3a219d4181e6e7494907924a); the original's limitation that the content items agree is marked incomplete.",
+          "resolutionEvidence": [
+            "p-00f7f97073566f20f03da580",
+            "p-1b253d1764db47c90e70bbce",
+            "p-3a219d4181e6e7494907924a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f3] Timing/channel and the content requirements are independently amendable provisions (art. 51, § 1, third and sixth paragraphs).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Consider splitting the content requirements into their own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: same-day communication and content are separate successors.",
+          "resolutionEvidence": ["p-00f7f97073566f20f03da580"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Guidance (RVA leaflet E21) leads actor and action although the binding text is archived: art. 51, § 1, third to fifth paragraphs, of the Act of 3 July 1978 (applied in PC 124 through the royal decree of 30 July 2010) requires the electronic communication on the same day as the posting or notice and sets its content; the record leads with E21 and keeps the Act only as a secondary timing entry.",
+          "resolution": "RESOLVED",
+          "missingSource": "employment-contracts-act-1978 art. 51, § 1, third to fifth paragraphs (as lead)",
+          "proposedCorrection": "Lead actor, action, timing and content with art. 51, § 1, third to fifth paragraphs, of the Act (and art. 2 of the royal decree of 14 November 2011 for the electronic form); drop the leaflet's 'same period' as the timing and keep it as a guidance note.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["p-00f7f97073566f20f03da580"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] The content claim omits statutory items: the names, first names and social security numbers of the workers or the departments concerned (§ 1, fifth paragraph, 2°) and, since 15 February 2018, the employer's commitment to comply with art. 30quinquies, second paragraph (no outsourcing of the suspended workers' work; § 1, fifth paragraph, 3°, Act of 15 January 2018). This matters for construction employers that subcontract.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add both items from art. 51, § 1, fifth paragraph, 2° and 3°, as content of the communication.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved in lk-baae53e4-1eac-4833-81f8-6f51550debff, which states the names, first names and social security numbers or departments (2°) and the art. 30quinquies commitment (3°). Paragraph numbering checked in the Justel text: these items are in the sixth paragraph of § 1 ('De in het derde lid bedoelde mededeling vermeldt daarenboven'), not the fifth as this finding says; the fifth paragraph holds the dates (also cited as 'vijfde lid' by art. 5 of the royal decree of 30 July 2010).",
+          "resolutionEvidence": ["p-00f7f97073566f20f03da580", "p-7a3402840c7199f4b1e01110"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd185859e15ff5fd58f35303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b2106f0249ce776fcfeae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43b4a38bb3c91f0bcc9c435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3808b176086cf2afdbe78d35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7619c959bde67eeaddd0ebd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-7d71c726-d326-44a5-8fad-9d76ac824cdc, lk-baae53e4-1eac-4833-81f8-6f51550debff.",
+      "successorIds": [
+        "lk-7d71c726-d326-44a5-8fad-9d76ac824cdc",
+        "lk-baae53e4-1eac-4833-81f8-6f51550debff"
+      ]
+    },
+    {
+      "propositionId": "lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4",
+      "inputSha256": "dafe3d0a2cf08cd563bbb76b29fe2df10d3873221f28d91b16a34d0a78341e8c",
+      "outputSha256": "969cfb717b4757cb0ae3db2f4213a48de2b1161f5c95f8f6a8b65f1c1d410751",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f1] The durations are binding law archived in legal-sources/ (arts. 3 and 4 of the PC 124 royal decree of 30 July 2010). The record rests only on E21 and states as a quantity that the 'kleine schorsing' must carry an end date of at most 12 months, whereas art. 4, fourth paragraph, of the decree says no maximum duration applies and the employer freely sets the duration in the notice. Under D-047877e9 the instrument in force is the default and guidance cannot set the value; the 12-month ceiling must not be presented as a limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Lead with arts. 3 and 4 of the royal decree of 30 July 2010 (or supersede by and link lk-8635ea07-6f3a-409a-822e-9314a02154ac and lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771); record the 12-month end-date ceiling only as RVA practice conflicting with art. 4, fourth paragraph (default: no maximum, company decides), and add art. 4, third paragraph (fewer than two working days in the worked week: maximum four weeks).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 3, first paragraph (p-f433197792a43328bd0072b8), and art. 4 (p-3d3e89c08df0e2067bb0d40b) of the royal decree of 30 July 2010. Split into lk-51173459-3ec8-4572-ac17-b547efa129d2 (full suspension at most four weeks) and lk-3d28c40c-fb08-471c-a91c-e85842a4da96 (partial work: three months; four weeks under art. 4, third paragraph, now a quantity; no maximum under art. 4, fourth paragraph). The 12-month end date is only a labelled RVA guidance claim and a limitation records the conflict under D-047877e9 with the law as default (open question Q-e694eb3e row 39).",
+          "resolutionEvidence": ["p-f433197792a43328bd0072b8", "p-3d3e89c08df0e2067bb0d40b"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f2] Full-suspension and partial-work durations are separate articles (3 and 4) and independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split per regime or defer to the existing decree-based records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per article (art. 3 full suspension, art. 4 partial work).",
+          "resolutionEvidence": ["p-f433197792a43328bd0072b8", "p-3d3e89c08df0e2067bb0d40b"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f1] Guidance (RVA leaflet E21) leads actor and action although the binding text is archived: the maximum durations are in arts. 3 and 4 of the PC 124 royal decree of 30 July 2010 (and art. 51, §§ 2 and 3, of the Act). Art. 4, fourth paragraph, says no maximum applies to partial work of at least three days a week or one week in two and the employer freely sets the duration, while the record's quantity states the leaflet's 12-month end-date ceiling as the rule; art. 4, third paragraph (four weeks where the worked week has fewer than two working days) is only in a limitation.",
+          "resolution": "RESOLVED",
+          "missingSource": "pc124-economic-unemployment-royal-decree-2010 arts. 3-4",
+          "proposedCorrection": "Lead with arts. 3 and 4 of the royal decree of 30 July 2010; state 'no maximum duration' for the small suspension as the legal rule and the 12-month end date as RVA practice only (instrument in force is the default, D-047877e9); add the four-week limit of art. 4, third paragraph, as a quantity.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as Opus a f1. Contrary to this finding's unread-source note, the royal decree of 3 May 1999 on equated absences is archived (absences-resumption-royal-decree-1999); it concerns the full-work week, handled in lk-b03f9c4f-1ac0-4610-bf7a-bb983e8a4191.",
+          "resolutionEvidence": ["p-3d3e89c08df0e2067bb0d40b", "p-135d07756544afe1390a6762"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-721501c151b1ae1bc1e0eba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-542663dd427f5ca786dac4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-51173459-3ec8-4572-ac17-b547efa129d2, lk-3d28c40c-fb08-471c-a91c-e85842a4da96.",
+      "successorIds": [
+        "lk-51173459-3ec8-4572-ac17-b547efa129d2",
+        "lk-3d28c40c-fb08-471c-a91c-e85842a4da96"
+      ]
+    },
+    {
+      "propositionId": "lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0",
+      "inputSha256": "4c2ad51696d0c532c1e0623430d08e66cc22d9eb9d462f3d141d7815b5a7ada0",
+      "outputSha256": "d330e47254e6818bbb0d1f713c50d23fdfd36856064278ae86b3b3f114e0d391",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The binding basis (art. 51, § 3quater and § 7, third paragraph, of the Act; art. 1 of the royal decree of 3 May 1999) is cited and agrees with the leaflet's split of seven days' normal wage then capped wage, but it sits in conditions and quantities while the action is the leaflet's wording; 'until the end of the current month' and 'premature equals none' are correctly flagged as guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e11", "e12"],
+          "proposedCorrection": "Restate the action from art. 51, § 7, third paragraph (normal wage for the days actually suspended; on late compliance only for the period before the communication) with the decree's definition, and keep the month limit and premature-communication treatment as labelled guidance.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Action restated from art. 51, § 7, third paragraph (normal wage for the days actually suspended; on late compliance only for the period before the communication), with the King's definition (royal decree of 3 May 1999, art. 1) leading the quantities; the month limit and premature-communication treatment stay labelled guidance.",
+          "resolutionEvidence": ["e6", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Guidance (RVA leaflet E21) leads actor and action although the binding text is archived: the sanction is art. 51, § 7, third paragraph, of the Act of 3 July 1978 with art. 1 of the royal decree of 3 May 1999 (seven days normal wage, then normal wage capped at the unemployment-benefit wage ceiling), both cited only as conditions/quantities while the action cites E21 alone. The Act also limits the wage to the period before a late communication, which the record does not state, and speaks of days actually suspended rather than 'until the end of the current month'.",
+          "resolution": "RESOLVED",
+          "missingSource": "employment-contracts-act-1978 art. 51, § 7, third paragraph, and normal-wage-economic-unemployment-royal-decree-1999-05-03 art. 1 (as lead)",
+          "proposedCorrection": "Lead the action with art. 51, § 7, third paragraph, and art. 1 of the royal decree of 3 May 1999; add the late-compliance limit (wage only for the period before the communication); keep 'until the end of the current month' and 'must cancel' as RVA guidance (art. 1ter, third paragraph, of the royal decree of 14 November 2011 only permits cancellation).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified in p-1b253d1764db47c90e70bbce and p-72bb3360559ae8b088937b7e: actor and action now rest on § 3quater and § 7, third paragraph, including the late-compliance limit; 'until the end of the current month' and 'must cancel' are labelled RVA guidance, and art. 1ter, third paragraph, is cited to show the decree only permits cancellation.",
+          "resolutionEvidence": ["e5", "e6", "e13", "e11", "e12", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: action rebuilt on art. 51, § 7, third paragraph, with the late-compliance limit; month limit stays guidance."
+    }
+  ]
+}

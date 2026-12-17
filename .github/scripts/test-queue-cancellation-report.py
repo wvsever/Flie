@@ -30,6 +30,38 @@ class ReportTest(unittest.TestCase):
 
 
 class PerformanceTest(unittest.TestCase):
+    def test_git_timing_aggregates_only_fixed_operations(self):
+        import queue_performance as perf
+        row = {"calls": 2, "seconds": 3, "maxSeconds": 2, "outcomes": {"success": 1, "failure": 1}}
+        result = perf.worker_timing_totals([{"gitTimings": {"operations": {
+            "command:fetch": row, "combined_tree": row, "command:private": row}}}, {}], "gitTimings")
+        self.assertEqual(result["workerSamples"], 1)
+        self.assertEqual(set(result["families"]), {"command:fetch", "combined_tree"})
+        self.assertEqual(result["families"]["command:fetch"]["meanSeconds"], 1.5)
+        self.assertEqual(result["families"]["combined_tree"]["outcomes"]["failure"], 1)
+
+    def test_worker_timing_aggregation_is_weighted_and_validated(self):
+        import queue_performance as perf
+        first = {"apiTimings": {"GET:pr_detail": {"calls": 2, "seconds": 8, "maxSeconds": 6,
+                                                   "outcomes": {"success": 1, "http_403": 1}},
+                                "GET:unknown-private-path": {"calls": 1, "seconds": 1, "maxSeconds": 1,
+                                                            "outcomes": {"success": 1}}}}
+        second = {"apiTimings": {"GET:pr_detail": {"calls": 1, "seconds": 1, "maxSeconds": 1,
+                                                    "outcomes": {"success": 1}},
+                                 "GET:contents": {"calls": 2, "seconds": 3, "maxSeconds": 2,
+                                                  "outcomes": {"success": 1}}}}
+        result = perf.worker_timing_totals([first, second, {}], "apiTimings")
+        self.assertEqual(result["workerSamples"], 2)
+        self.assertEqual(result["families"], {"GET:pr_detail": {"calls": 3, "seconds": 9,
+            "maxSeconds": 6, "meanSeconds": 3, "outcomes": {"success": 2, "http_403": 1}}})
+        phases = perf.worker_timing_totals([{"reconcilePhases": {
+            "poll_wait": {"calls": 2, "seconds": 40, "maxSeconds": 20},
+            "ordinary_sweep": {"calls": 1, "seconds": 4, "maxSeconds": 4},
+            "arbitrary": {"calls": 1, "seconds": 2, "maxSeconds": 2}}}], "reconcilePhases")
+        self.assertEqual(phases["families"]["poll_wait"]["meanSeconds"], 20)
+        self.assertNotIn("arbitrary", phases["families"])
+        self.assertEqual(perf.worker_timing_totals([{}], "apiTimings"), {"workerSamples": 0, "families": {}})
+
     def test_batch_dedup_and_failed_group(self):
         import hashlib
         import json
@@ -60,6 +92,68 @@ class PerformanceTest(unittest.TestCase):
         self.assertIsNone(result["validationCacheReuseRate"])
         self.assertEqual(result["factorySynchronizationDurationSeconds"]["samples"], 0)
         self.assertIsNone(result["factorySynchronizationDurationSeconds"]["p50"])
+
+    def test_structured_diagnostics_distinguish_miss_and_missing_logs(self):
+        import queue_performance as perf
+        log = 'prefix CI routing v1: {"reason":"FULL_PATHS","mode":"full"}\n'
+        records = perf.diagnostic_records(log, "CI routing v1: ")
+        self.assertEqual(len(records), 1)
+        self.assertEqual(perf.diagnostic_records("bad CI routing v1: {", "CI routing v1: "), [])
+        data = perf.ci_diagnostics([{"routing": records, "reuse": [
+            {"suite": "browser-mobile-chromium-shard-1", "reason": "HIT"},
+            {"suite": "browser-desktop-chromium-shard-2", "reason": "NO_EXACT_KEY"},
+            {"suite": "browser-desktop-chromium-shard-3", "reason": "RECEIPT_READY"},
+            {"suite": "browser-desktop-chromium-shard-3", "reason": "MAIN_FRESH_POLICY"}]}])
+        self.assertEqual(data["routingReasons"], {"FULL_PATHS": 1})
+        self.assertEqual(data["browserReuseRate"], 0.5)
+        self.assertIsNone(perf.ci_diagnostics([])["reuseRate"])
+
+    def test_production_diagnostics_exclude_unit_test_output_and_wrong_suite(self):
+        import queue_performance as perf
+        import json
+        hit = {"suite": "browser-mobile-chromium-shard-1", "reason": "HIT",
+               "testedHead": "a" * 40, "testedTree": "b" * 40, "inputKey": "c" * 64, "sourceRun": 123,
+               "untrusted": "discard me"}
+        route = {"reason": "VERIFIED_LEGAL_TOOLING", "mode": "legal-tooling", "browserShardsSelected": 0}
+        prefix = "CI reuse diagnostic v1: "
+        log = ("##[group]Run python3 .github/scripts/test-ci-validation-reuse.py\n"
+               + prefix + json.dumps(hit) + "\n"
+               + "##[group]Run python3 .github/scripts/ci-scope.py\n"
+               + "CI routing v1: " + json.dumps(route) + "\n")
+        self.assertEqual(perf.production_ci_records(log, "Classify changes and check documentation"), ([route], []))
+        log += ('##[group]Run python3 .github/scripts/ci-validation-reuse.py prepare "$BROWSER_SUITE"\n'
+                + prefix + json.dumps(dict(hit, suite="archive")) + "\n"
+                + prefix + json.dumps(hit) + "\n" + prefix + json.dumps(hit) + "\n"
+                + "##[group]Run npm run e2e\n" + prefix + json.dumps(hit) + "\n")
+        routes, hits = perf.production_ci_records(log, "Browser tests (mobile-chromium, shard 1/3)")
+        self.assertEqual(routes, [])
+        self.assertEqual(len(hits), 1)
+        self.assertNotIn("untrusted", hits[0])
+        self.assertEqual(hits[0]["reason"], "HIT")
+        self.assertEqual(perf.production_ci_records(log, "Browser tests (desktop-chromium, shard 1/3)"), ([], []))
+
+    def test_legal_fixture_and_archive_lookup_are_counted_separately(self):
+        import queue_performance as perf
+        log = ('##[group]Run python3 .github/scripts/ci-validation-reuse.py prepare archive\n'
+               'CI reuse diagnostic v1: {"suite":"archive","reason":"NO_EXACT_KEY"}\n'
+               '##[group]Run python3 .github/scripts/ci-validation-reuse.py prepare legal-fixtures\n'
+               'CI reuse diagnostic v1: {"suite":"legal-fixtures","reason":"NO_EXACT_KEY"}\n'
+               'CI reuse diagnostic v1: {"suite":"archive","reason":"NO_EXACT_KEY"}\n')
+        _, records = perf.production_ci_records(log, "Legal knowledge index")
+        self.assertEqual([x["suite"] for x in records], ["archive", "legal-fixtures"])
+        self.assertEqual(perf.ci_diagnostics([{"reuse": records}])["reuseRate"], 0)
+
+    def test_queue_diagnostics_are_scoped_and_sanitized(self):
+        import queue_performance as perf
+        log = ('##[group]Run python3 .github/scripts/test-merge-queue.py\n'
+               '##[notice]Queue batch diagnostic v1: {"event":"merged","group":99}\n'
+               '##[group]Run python3 .github/scripts/merge-queue.py\n'
+               '##[notice]Queue batch diagnostic v1: {"event":"scan","selected":[1,2],"secret":"discard","path":"discard"}\n'
+               '##[group]Run python3 .github/scripts/merge-queue.py --successor\n'
+               '##[notice]Queue batch diagnostic v1: {"event":"merged","group":98}\n')
+        self.assertEqual(perf.parse_log(log)["batchDiagnostics"], [{"event": "scan", "selected": [1, 2]}])
+        self.assertEqual(perf.api_family_totals([{"apiFamilies": {"GET:pr_detail": 5, "GET:unknown": 3}},
+                                                  {"apiFamilies": {"GET:pr_detail": 2}}]), {"GET:pr_detail": 7})
 
     def test_timeline_and_incomplete_data(self):
         import queue_performance as perf
@@ -131,6 +225,57 @@ class PerformanceTest(unittest.TestCase):
         self.assertEqual(parsed["actualFallbacks"], [1])
         self.assertEqual(len(perf.unique_runs([dict(run(1), run_attempt=1),
                                                dict(run(1), run_attempt=2), dict(run(1), run_attempt=2)])), 2)
+
+
+
+class ActionTimingTest(unittest.TestCase):
+    def test_attempt_binding_missing_skipped_and_aggregate(self):
+        import queue_performance as perf
+        runs = [dict(run(1, conclusion="success"), run_attempt=1),
+                dict(run(1, conclusion="success"), run_attempt=2, run_started_at="2026-12-15T12:03:00Z"),
+                run(2, name="Legal Factory requests"), run(3, name="Other")]
+        job = {"id": 5, "name": "checks", "conclusion": "success",
+               "started_at": "2026-12-15T12:00:00Z", "completed_at": "2026-12-15T12:01:00Z",
+               "steps": [
+                   {"number": 1, "name": "install", "conclusion": "success",
+                    "started_at": "2026-12-15T12:00:00Z", "completed_at": "2026-12-15T12:00:10Z"},
+                   {"number": 2, "name": "skipped", "conclusion": "skipped",
+                    "started_at": "2026-12-15T12:00:10Z", "completed_at": "2026-12-15T12:00:10Z"},
+                   {"number": 3, "name": "unfinished", "conclusion": "cancelled"},
+                   {"number": 4, "name": "reversed", "conclusion": "failure",
+                    "started_at": "2026-12-15T12:00:30Z", "completed_at": "2026-12-15T12:00:20Z"}]}
+        calls = []
+
+        def load(run_id, attempt):
+            calls.append((run_id, attempt))
+            return [job, job] if run_id == 1 else None if run_id == 2 else []
+
+        sample = perf.action_timing_sample(runs + [runs[0]], perf.instant("2026-12-15T00:00:00Z"),
+                                           perf.instant("2026-12-16T00:00:00Z"), load)
+        self.assertEqual(len(set(calls)), 4)
+        self.assertEqual(sample["eligibleObservedAttempts"], 4)
+        self.assertEqual(sample["sampledAttempts"], 3)
+        self.assertEqual(sample["unavailableAttempts"][0]["runId"], 2)
+        by_name = {r["name"]: r for r in sample["aggregates"]}
+        self.assertEqual(by_name["checks"]["totalObservedSeconds"], 120)
+        self.assertEqual(by_name["install"]["duration"]["samples"], 2)
+        self.assertEqual(by_name["install"]["duration"]["p95"], 10)
+        self.assertEqual(by_name["unfinished"]["unknownTimings"], 2)
+        self.assertIsNone(by_name["reversed"]["duration"]["p50"])
+        self.assertNotIn("skipped", by_name)
+        self.assertTrue(any("install" in row for row in perf.action_timing_markdown(sample, sample)))
+
+    def test_round_robin_and_window_limit(self):
+        import queue_performance as perf
+        runs = [run(i, name="CI") for i in range(1, 15)] + [run(15, name="Factory"),
+                run(16, name="Old", created="2026-12-14T12:00:00Z"),
+                dict(run(17, name="Pending"), status="in_progress")]
+        sample = perf.action_timing_sample(runs, perf.instant("2026-12-15T00:00:00Z"),
+                                           perf.instant("2026-12-16T00:00:00Z"), lambda *_: [],
+                                           limit=3, per_workflow=2)
+        self.assertEqual(sample["selectedAttempts"], 3)
+        self.assertEqual(sample["sampledByWorkflow"], {"CI": 2, "Factory": 1})
+        self.assertEqual(sample["eligibleObservedAttempts"], 15)
 
 
 if __name__ == "__main__":

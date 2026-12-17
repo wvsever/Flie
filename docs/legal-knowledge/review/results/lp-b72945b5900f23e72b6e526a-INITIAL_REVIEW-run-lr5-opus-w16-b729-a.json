@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b72945b5900f23e72b6e526a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-b729-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d53cacf2fbde0de775ac92ea3991a8c1c8b3214",
+  "startedAt": "2026-12-16T14:04:41Z",
+  "completedAt": "2026-12-16T14:08:04Z",
+  "assigned": [
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+    "lk-3cafab6c-90ac-4aef-88d0-c70ead473425",
+    "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+    "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+    "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+    "lk-a39656b6-d500-42d6-a17d-cf01b3edb331",
+    "lk-afa05220-3ab1-4013-8382-6fa8b1e06d93",
+    "lk-d3995bd6-89c7-472d-8cc4-736711bbdc88",
+    "lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "1c032fda639979b95314f7db87fc8bbf9954f0fb7f798892fafbb8928080727b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title attaches 'working for a company recognised under VLAREL art. 6, 7°, c)' to every listed activity, including leak checks and gas recovery, and states the trainee exemption without its limitation; in art. 6.8.2.1 the company-recognition paragraph covers only installation, maintenance, repair and decommissioning, and the trainee exemption applies only to equipment with fluorinated greenhouse gases, not to equipment with ozone-depleting substances (halons). The action and exceptions fields are correct, but the title alone suggests a broader duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Retitle: '... may only be done by a technician recognised under VLAREL art. 6, 2°, f); for installation, maintenance, repair and decommissioning the technician's company must also be recognised under VLAREL art. 6, 7°, c); for equipment with fluorinated greenhouse gases only, an enrolled trainee may work under a recognised technician's supervision for at most one year from enrolment.'",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 6.8.2.1 sits in section 6.8.2 'Niet-ingedeelde stationaire brandbeveiligingsapparatuur' of Part 6 (non-classified installations); the actor and title do not say so. The limitation names art. 4.4.8.1 as the classified parallel, so the practical effect is small.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'non-classified' to the actor and title, or state that art. 4.4.8.1 carries the same rule for classified installations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Technician recognition (all activities) and company recognition (installation, maintenance, repair, decommissioning only) are separate paragraphs with distinct actors and could be split; acceptable as one record only if the title is corrected as in f1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Regulation (EU) 2024/573 replaced Regulation (EU) No 517/2014; the leak checks referred to in 2° are now governed by art. 5 of Regulation 2024/573 and ODS leak checks by Regulation (EU) 2024/590. The limitation already flags the stale reference; add the current counterparts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "1c032fda639979b95314f7db87fc8bbf9954f0fb7f798892fafbb8928080727b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "Text verified against the Codex copies of 10 and 13 December 2026 (art. 6.8.2.1 unchanged since 5 September 2016) and VLAREL art. 6, 2°, f) and 7°, c) in its versions to and from 1 January 2027. Title overstates the company requirement and the trainee exemption."
+    },
+    {
+      "propositionId": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+      "inputSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The precautions against escaping refrigerant in § 3, 2° are an obligation of the operator, not a condition of the other duties; move them to the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.8.1.2 (version from 26 November 2022) applies § 3, 1° to 3° also to non-classified stationary refrigeration installations and heat pumps with F-gases or ODS (except hermetic systems of 500 W or less); the limitation should say so instead of only pointing to chapter 6.8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "§ 3, 1°-3° verified word for word in the Codex copy of 13 December 2026 (version from 1 January 2026, still the only version). Compound but one maintenance regime of one operator; non-split accepted."
+    },
+    {
+      "propositionId": "lk-3cafab6c-90ac-4aef-88d0-c70ead473425",
+      "inputSha256": "61812607c602c555b92984d819531a5ccc1cf73c6a6cd66e87b35563cd30e854",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "§ 4 also applies to non-classified installations through art. 6.8.1.2, last paragraph; mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "61812607c602c555b92984d819531a5ccc1cf73c6a6cd66e87b35563cd30e854",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "§ 4 verified in the Codex copy of 13 December 2026; one-month removal and recovery by competent technicians are correctly stated."
+    },
+    {
+      "propositionId": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+      "inputSha256": "6dad3452c64540350d7e24cc385c0e3c2a25183ba4b8fdbb6148398e42a1c898",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.8.1.2, first paragraph, excludes hermetically sealed refrigeration systems with an installed motive power of 500 W or less from all provisions of chapter 6.8, including art. 6.8.1.1; the record omits this exclusion although the passage was in its context.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add exception: 'Chapter 6.8 does not apply to hermetically sealed refrigeration systems with an installed motive power of 500 W or less (art. 6.8.1.2, first paragraph)', citing that passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title attaches 'working for a company recognised as a refrigeration company' to every listed activity, including leak checks and recovery, and states the two-year trainee exemption without limiting it to installations with fluorinated greenhouse gases; in the text the company-recognition paragraph covers only installation, maintenance, repair and decommissioning, and the trainee exemption does not apply to ODS installations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Retitle so that company recognition is limited to installation, maintenance, repair and decommissioning and the trainee exemption to F-gas installations, as the action and exceptions fields already state.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Section 6.8.1 covers non-classified installations; the classified parallel is art. 5.16.3.3, § 1bis. State this in title or actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Implementing Regulation (EU) 2015/2067 was repealed by Implementing Regulation (EU) 2024/2215 (art. 11: references read via its concordance table; art. 10: category I-IV certificates usable only after upgrading to A1, A2, D or E). The 'certificate of the matching category' and the art. 3(3) exception should note this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "6dad3452c64540350d7e24cc385c0e3c2a25183ba4b8fdbb6148398e42a1c898",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 6.8.1.1 (from 26 November 2022) verified in the Codex copy of 13 December 2026; chapter exclusion in art. 6.8.1.2 missing; title overstates scope."
+    },
+    {
+      "propositionId": "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+      "inputSha256": "0716c0041fca43823573cbb7ec887d6083b2b06744b2cf4c8449c50526da5771",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record merges two rules with distinct actors and triggers: art. 5.2.2.5bis.2, first paragraph (the operator of a WEEE storage/treatment installation removes and treats ODS and gases with GWP above 15 adequately) and its third paragraph with exceptions (recovery of F-gases or ODS from stationary refrigeration installations only by a recognised refrigeration technician). The actor names only the recovering person while the action also imposes the facility's removal-and-treatment duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Split into (a) WEEE treatment operator: gases that deplete the ozone layer or have a GWP above 15 are adequately removed and treated (and insulation degassed in a permitted closed system, second paragraph); (b) recovery from stationary refrigeration installations only by a VLAREL-recognised technician with the matching certificate, with its exceptions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The trainee exemption and the art. 3(3) Implementing Regulation 2015/2067 exemption apply, per the fourth and fifth paragraphs, only 'voor stationaire koelinstallaties met gefluoreerde broeikasgassen'; the exceptions and the title state them without that limitation, so they appear to cover recovery of ozone-depleting substances as well.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Limit both exceptions (and the title) to stationary refrigeration installations with fluorinated greenhouse gases.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Regulation (EC) No 1005/2009 was replaced by Regulation (EU) 2024/590 and Implementing Regulation (EU) 2015/2067 by Implementing Regulation (EU) 2024/2215 (art. 11 concordance); note both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Subsection 5.2.2.5bis concerns WEEE storage and treatment installations; relevance for construction companies is low (only where they operate such an installation). The limitation saying chapter 6.8 'was not read' is now stale since 6.8.1.1 is covered by lk-3d7bce21.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1bce604a095c9d9da21b6d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "0716c0041fca43823573cbb7ec887d6083b2b06744b2cf4c8449c50526da5771",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 5.2.2.5bis.2 (from 1 October 2019) verified in the Codex copy of 13 December 2026. Compound record with exceptions stated wider than the text."
+    },
+    {
+      "propositionId": "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+      "inputSha256": "00514b6eab804165a44aaa869ae4c03811645b3846b826be3fc64c94510b181b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The duty to notify the enforcement division within fourteen days when the relative leak loss exceeds 100 % on installations above 30 kg is a separate obligation with its own trigger, but it is listed as a condition of the leak-loss duties, which makes the Boolean structure wrong; the title omits it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move it to a separate proposition (or at least to the action, with its own trigger) and remove it from conditions.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "§ 6 contains independently amendable duties with distinct triggers: the annual 5 % leak-loss limit and its calculation after each refill; leak tracing and sealing within fourteen days with refilling only after repair and a check, and a new check within a month; decommissioning within twelve months and notification within fourteen days after two consecutive years above 10 %, with derogation; notification above 100 % for more than 30 kg.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (a) 5 % annual limit and recording; (b) leak repair within fourteen days and refill/re-check rules; (c) decommissioning and notification after two years above 10 %, with derogation and extension; (d) notification above 100 % for installations above 30 kg. Each keeps the § 5 scope and hermetic exclusion.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The text also lets the decommissioning period be kept as short as possible when replacement within twelve months is technically impossible, with any extension approved by the enforcement division; add it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "00514b6eab804165a44aaa869ae4c03811645b3846b826be3fc64c94510b181b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "§§ 5-6 verified in the Codex copy of 13 December 2026 (version from 1 January 2026). Quantities and deadlines correct; structure compound and >100 % notification mis-placed."
+    },
+    {
+      "propositionId": "lk-a39656b6-d500-42d6-a17d-cf01b3edb331",
+      "inputSha256": "d514c48c92da02fc23b43538fcb1224e4d20cfe1eef9b6e0b5e6e24d70ea3b68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The cited version (3 November to 10 December 2026) is no longer in force; the archived art. 1.1.2 versions from 11 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-11) and from 12 December 2026, open-ended (flemish-vlarem-ii-art-1-1-2-2026-12-12) keep definitions 1° to 6° of this heading word for word. Rebase the evidence on the current version and drop the limitation that the later version was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Six definitions in one record; acceptable as one definitions block of one heading, but 'installatie' is the only one the title spells out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-228c51de6098f1e0fd848cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "d514c48c92da02fc23b43538fcb1224e4d20cfe1eef9b6e0b5e6e24d70ea3b68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "Definitions verified in the archived art. 1.1.2 JSON versions of 11 and 12 December 2026; wording unchanged."
+    },
+    {
+      "propositionId": "lk-afa05220-3ab1-4013-8382-6fa8b1e06d93",
+      "inputSha256": "0d250e53b7de48708eaf0f4295c9248faec8fce738ebc694ac40bbf3f94e3939",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.8.1.2, second paragraph, repeats the CFC and halon ban for non-classified stationary installations (without the 500 W wording, but the chapter excludes hermetic systems of 500 W or less); EU Regulation (EU) 2024/590 also applies. Mention both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d250e53b7de48708eaf0f4295c9248faec8fce738ebc694ac40bbf3f94e3939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "§ 1 verified in the Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-d3995bd6-89c7-472d-8cc4-736711bbdc88",
+      "inputSha256": "e28b93b0722db022988858f36c57518b799a444c1b5935b35965cb686aef6b41",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record merges § 7 (method and logging of periodic leak checks, by the technician) and § 8, 1° (instruction card, by the operator), 2° (installation logbook, by the manager - beheerder) and 3° (invoices and logbook for the supervising official, by the operator): distinct actors and independently amendable paragraphs. The logbook contents are also placed under conditions instead of the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (a) § 7 leak-check method and logbook entry; (b) § 8, 1° instruction card; (c) § 8, 2° logbook kept by the manager, with its contents; (d) § 8, 3° invoices and logbook available to the supervising official. Each keeps the § 5 thresholds and hermetic exclusion.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The detection-equipment requirement of § 7, 1° applies only when the checks give rise to a suspicion of leakage; the title says so but the action does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The instruction card must also state the charge in metric units and in tonnes CO2-equivalent for F-gases, and the use of recycled or reclaimed F-gases must be recorded with the recycler's name and address (§ 8, 1°, a)); not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "e28b93b0722db022988858f36c57518b799a444c1b5935b35965cb686aef6b41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "§§ 7-8 verified in the Codex copy of 13 December 2026; quotes and thresholds correct; record is compound across actors."
+    },
+    {
+      "propositionId": "lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4",
+      "inputSha256": "a3fb91a45053b8f440ff75b50e4d7e438d84a5fec3d81d2dbcf52f0d8a124988",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Section 6.8.3 covers non-classified electrical switchgear; state this (or name the classified parallel in section 4.4.8).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9cfcd2b9dbb68fb6ec57196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarem-ii-1995 consolidated version after 13 December 2026 (later amendments not checked beyond the archived Codex copies of 10 and 13 December 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "a3fb91a45053b8f440ff75b50e4d7e438d84a5fec3d81d2dbcf52f0d8a124988",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREM II binds operators and technicians in the Flemish Region; Belgian construction and HVAC/fire-protection installers working on such equipment in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 6.8.3.1 (from 5 September 2016) verified unchanged in the Codex copy of 13 December 2026; exceptions and historical transition correctly stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

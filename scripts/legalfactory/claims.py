@@ -10,6 +10,7 @@ import pathlib
 import random
 import subprocess
 import time
+import uuid
 
 from . import protocol
 
@@ -33,6 +34,10 @@ ROLE_STATES = {"IMPROVER": {"IMPROVING", "AWAITING_REVIEW"}, "REVIEWER": {"REVIE
 
 class ConflictError(Exception):
     """The ledger changed, or the request conflicts with a live claim."""
+
+
+class ReplayedRequest(Exception):
+    """The request was committed by another worker before this transaction acquired the ledger."""
 
 
 class StaleError(ConflictError):
@@ -125,15 +130,22 @@ class GitBackend:
 
     def fetch(self):
         """(parent commit or None, data). An absent remote branch is an empty ledger."""
-        done = self.git("fetch", "--quiet", "--no-tags", self.remote, f"refs/heads/{self.branch}", check=False)
+        # FETCH_HEAD and remote-tracking refs are shared by concurrent workers in a
+        # clone. Fetch to a private per-read ref and pin that exact commit.
+        private_ref = "refs/legal-factory/ledger/" + uuid.uuid4().hex
+        done = self.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", self.remote,
+                        f"+refs/heads/{self.branch}:{private_ref}", check=False)
         if done.returncode:
             err = done.stderr.decode(errors="replace")
             if "couldn't find remote ref" in err:
                 return None, empty_ledger()
             raise LedgerError(f"git fetch failed: {err.strip()[:300]}")
-        parent = self.git("rev-parse", "FETCH_HEAD").stdout.decode().strip()
-        blob = self.git("show", f"{parent}:{self.FILE}").stdout
-        return parent, json.loads(blob)
+        try:
+            parent = self.git("rev-parse", private_ref).stdout.decode().strip()
+            blob = self.git("show", f"{parent}:{self.FILE}").stdout
+            return parent, json.loads(blob)
+        finally:
+            self.git("update-ref", "-d", private_ref)
 
     def read(self):
         return self.fetch()[1]
@@ -167,6 +179,7 @@ class Ledger:
         self.last_fence = None
         self.last_expired = []
         self.request_id = None  # remote request ID stored in history entries, so a replayed request is recognised
+        self.request_digest = None  # canonical request content binding for new remote history entries
 
     def find_request(self, request_id):
         """(claim, last history entry) of the transitions a remote request made, or (None, None)."""
@@ -184,6 +197,11 @@ class Ledger:
     def _mutate(self, base_revision, change, message="ledger"):
         """Check the revision, apply change(data, now) -> bool (changed) in the backend's transaction. Returns revision."""
         def apply(data):
+            # The executor's preflight replay lookup is not atomic with the
+            # mutation. Recheck under the file lock / Git CAS on every attempt.
+            if self.request_id and any(entry.get("requestId") == self.request_id
+                                       for claim in data["claims"] for entry in claim["history"]):
+                raise ReplayedRequest(self.request_id)
             if base_revision is not None and data["revision"] != base_revision:
                 raise ConflictError(f"ledger revision is {data['revision']}, not {base_revision}")
             failure = None
@@ -202,9 +220,14 @@ class Ledger:
         entry = {"at": _stamp(now), "actor": actor, "from": claim["state"], "to": to,
                  "reason": reason, "baseCommit": commit or claim.get("baseCommit")}
         if self.request_id and actor != "ledger":
-            entry["requestId"] = self.request_id
+            self._bind_request(entry)
         claim["history"].append(entry)
         claim["state"] = to
+
+    def _bind_request(self, entry):
+        entry["requestId"] = self.request_id
+        if self.request_digest is not None:
+            entry["requestDigest"] = self.request_digest
 
     def _reap(self, data, now):
         """Expired leases go back to QUEUED. Runs under the lock, so a heartbeat cannot be missed."""
@@ -252,6 +275,16 @@ class Ledger:
             if any(c["packageId"] == package["packageId"] and c["session"] == session for c in live):
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
             exclusive_recheck = package.get("scope", "").startswith("source-recheck:")
+            exclusive_temporal = package.get("scope", "").startswith("temporal:")
+            if any(c.get("exclusiveTemporal") and ids & {m["id"] for m in c["members"]} for c in live):
+                raise ConflictError("overlapping temporal verification claim is active")
+            if exclusive_temporal:
+                if role != "REVIEWER":
+                    raise ConflictError("temporal verification requires REVIEWER")
+                if any(ids & {m["id"] for m in c["members"]} for c in live):
+                    raise ConflictError("temporal verification overlaps an active claim")
+                if any(c["packageId"] == package["packageId"] and c["state"] == "COMPLETE" for c in data["claims"]):
+                    raise ConflictError("temporal verification package already completed")
             if any(c.get("exclusiveSourceRecheck") and ids & {m["id"] for m in c["members"]} for c in live):
                 raise ConflictError("overlapping source recheck claim is active")
             if exclusive_recheck:
@@ -279,10 +312,17 @@ class Ledger:
                      "baseCommit": base_commit, "history": [], "completion": None, "fence": fence}
             if exclusive_recheck:
                 claim["exclusiveSourceRecheck"] = True
+            if exclusive_temporal:
+                claim["exclusiveTemporal"] = True
+                claim["temporalAssessmentIds"] = package["assessmentIds"]
+            if "findingTargets" in package:
+                if role != "IMPROVER":
+                    raise ConflictError("finding-bound remediation requires IMPROVER")
+                claim["findingTargets"] = package["findingTargets"]
             entry = {"at": _stamp(now), "actor": session, "from": "QUEUED", "to": "CLAIMED",
                      "reason": f"claimed as {role}", "baseCommit": base_commit}
             if self.request_id:
-                entry["requestId"] = self.request_id
+                self._bind_request(entry)
             claim["history"].append(entry)
             data["claims"].append(claim)
             return True
@@ -298,6 +338,10 @@ class Ledger:
             claim = self._find(data, package_id, session, fence)
             claim["heartbeatAt"] = _stamp(now)
             claim["expiresAt"] = _stamp(now + datetime.timedelta(seconds=ttl or claim["ttl"]))
+            if self.request_id:
+                # Renewal changes a lease, not its lifecycle state. Persist an
+                # auditable same-state event so a crash cannot extend it twice.
+                self._step(claim, claim["state"], now, session, "lease renewed")
             return True
 
         return self._mutate(base_revision, change, f"heartbeat {package_id} {session}")
@@ -400,7 +444,11 @@ class Ledger:
         return out
 
     def summary(self):
-        """Counts of claims by state and of members completed or blocked by completed claims."""
+        """Raw attempt totals plus a read-only latest-attempt projection.
+
+        A QUEUED entry is a released/expired attempt, not an independently
+        eligible package. Never use this projection to acquire or release a claim.
+        """
         data = self.load()
         states = {s: 0 for s in STATES}
         completed = blocked = 0
@@ -409,5 +457,30 @@ class Ledger:
             done = c.get("completion") or {}
             completed += len(done.get("completed", []))
             blocked += len(done.get("blocked", []))
+        # A retry appends a new fenced attempt, retaining prior attempts for audit.
+        # Group only identical session/role/package/member-digest bindings; independent
+        # reviewers and new digests must not disappear from the projection.
+        groups = {}
+        for c in data["claims"]:
+            key = (c["packageId"], c["role"], c["session"],
+                   tuple(sorted((m["id"], m["digest"]) for m in c["members"])))
+            groups.setdefault(key, []).append(c)
+        latest_states = {s: 0 for s in STATES}
+        historical_states = {s: 0 for s in STATES}
+        for attempts in groups.values():
+            latest = max(attempts, key=lambda c: c.get("fence", 0))
+            latest_states[latest["state"]] += 1
+            for c in attempts:
+                if c is not latest:
+                    historical_states[c["state"]] += 1
         return {"revision": data["revision"], "states": states, "membersCompleted": completed,
-                "membersBlocked": blocked}
+                "membersBlocked": blocked,
+                "attemptProjection": {
+                    "totalAttempts": len(data["claims"]),
+                    "distinctSessionPackageRoleDigestBindings": len(groups),
+                    "latestAttemptStates": latest_states,
+                    "earlierAttemptStates": historical_states,
+                    "notice": ("Latest attempt states are diagnostic, not eligible work, live leases, "
+                               "unique accepted propositions or legal acceptance. Use claims.status "
+                               "and current-digest planning for operational eligibility.")
+                }}

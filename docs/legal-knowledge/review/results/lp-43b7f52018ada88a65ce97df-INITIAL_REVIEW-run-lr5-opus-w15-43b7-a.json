@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-43b7f52018ada88a65ce97df",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-43b7-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:01Z",
+  "completedAt": "2026-12-16T12:43:48Z",
+  "assigned": ["lk-fd5d33e8-1c43-4fdc-a321-230d7863c8f5"],
+  "items": [
+    {
+      "propositionId": "lk-fd5d33e8-1c43-4fdc-a321-230d7863c8f5",
+      "inputSha256": "deeee814ef6d9b2829762ce67ecf12940b302ebc590eb32e4bc5f957563bd700",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says current applicability was not checked. In the archived consolidation of 22 June 2026 (02006R1907, version 069.002, last amendment M85 = Regulation (EU) 2026/1168), the whole of Annex II, including section 6.3.3, carries only the M51 marker (Regulation (EU) 2020/878). No later amendment touches Annex II, and the 2020/878 transitional period ended on 31 December 2022. The record could say this. Later amendments after 22 June 2026 remain unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'Current applicability ... not independently checked' with: 'Annex II as replaced by Regulation (EU) 2020/878 (marker M51); no later amendment of Annex II in the 22 June 2026 consolidation; amendments after that date not checked. The consolidation is not the authentic OJ text.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ad8524fd6d2f9c172137e73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bd50b8d2ba24ae9a01b9f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-c939ee6f4edc8b3a02b1ec53", "outcome": "CONTEXT_ONLY" }
+      ],
+      "unreadSources": [
+        "Official Journal authentic text of Regulation (EU) 2020/878 (only the EUR-Lex consolidation is archived)",
+        "REACH amendments published after 22 June 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "deeee814ef6d9b2829762ce67ecf12940b302ebc590eb32e4bc5f957563bd700",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex II point 0.1.1 and Art. 31(1) put the SDS duty on the supplier of a substance or mixture, so a construction company is bound only where it acts as a supplier, which the record bounds with PARTIAL status and a negative scenario for a mere recipient.",
+        "blind": true
+      },
+      "notes": "The quote matches Annex II 6.3.3 verbatim (Dutch consolidation 22.06.2026, M51). The actor (supplier, Annex II 0.1.1 and Art. 31(1)) is correct. The record covers one subsection, and the Art. 135 label is correctly flagged as mechanical. Only a MINOR currency note."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 14 }
+}

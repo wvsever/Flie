@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-00ffdbce-0c60-4c7d-9d96-baedf8418f8e",
   "kind": "obligation",
   "title": "Brussels ordinance of 3 May 2018 on works on the public road, art. 64: the applicant must organise the works to limit their duration, using the widest working hours within which it is authorised; the mayor may grant an exception to work outside the working hours set by the Government, and the applicant must then state the reasons and post the mayor's decision visibly on site from the first day and for its whole duration",
@@ -91,6 +91,7 @@
     "Archived Justel text of the Brussels ordinance of 3 May 2018 on works on the public road (SHA-256 4b17bfff…); Justel records no amendments and no text update. The Justel copy replaces accented characters with a placeholder character, which the quotations keep. The entry into force of each provision and the implementing decrees of the Brussels Government (e.g. of 4 April 2019) were not verified here.",
     "The working hours set by the Government under § 2 are in art. 39 of the Brussels government decree of 4 April 2019, which is archived (brussels-road-works-implementing-decree-2019-04-04, French text, passage p-657425483305795fa8dcb986) and covered by lk-693a8863-ce46-49c4-9dde-6b2e21179182; under art. 49, § 2, 1° of that decree, art. 39, § 1, 1° and 2°, a) apply from 1 December 2020 (lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897).",
     "A site record could hold a copy of the mayor's decision and its period, and remind the crew to post it; it does not replace the posted original.",
+    "LR5 improvement 2026-12-16: split into lk-4417537f-e4be-4711-af21-026b962bd593 (art. 64, § 1, duty to limit the duration of the works) and lk-217578b3-e045-48bf-97e7-d291f2fd60dd (art. 64, § 3, mayor's exception and posting duty), after a blind Opus review (run-lr5-opus-w21-03e4-b) found this record compound and its condition too narrow (decree of 4 April 2019, art. 39, §§ 3-4). This record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -101,14 +102,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "d7fff5dc922a83fb06c153803f6d0663d3e44c958f4657c85e99c098ff857f55",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 64 of the Brussels road works ordinance still supports the duty to limit duration, the mayor's exception and the posting duty; main's limitation pointing to art. 39 of the archived 2019 implementing decree for the working hours matches that decree."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: a blind Opus initial review (run-lr5-opus-w21-03e4-b, 16 December 2026) found it joins the art. 64, § 1 duty to limit the duration of the works and the § 3 duty triggered by a mayor's exception, and that it presented the mayor's exception as the only route outside the working hours. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-4417537f-e4be-4711-af21-026b962bd593",
+      "lk-217578b3-e045-48bf-97e7-d291f2fd60dd"
+    ]
   }
 }

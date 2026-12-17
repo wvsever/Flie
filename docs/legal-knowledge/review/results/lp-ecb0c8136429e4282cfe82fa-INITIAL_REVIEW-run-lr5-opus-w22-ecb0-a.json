@@ -1,0 +1,877 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ecb0c8136429e4282cfe82fa",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-ecb0-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:11:57Z",
+  "completedAt": "2026-12-16T23:14:31Z",
+  "assigned": [
+    "lk-105bb45a-d794-40d5-a5e7-11ee37edaa3d",
+    "lk-331b0af5-e153-4feb-981b-27a79009c904",
+    "lk-38d3f58d-f5b8-46bd-8d5a-fdfe3f02dbbd",
+    "lk-52700450-92a7-4988-a02d-52a21845f344",
+    "lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be",
+    "lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6",
+    "lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db",
+    "lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b",
+    "lk-8afd79c2-3721-4722-a196-a724ec9d573d",
+    "lk-8b3dc49e-d8e9-4854-bd0e-5cb076d51b8d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-105bb45a-d794-40d5-a5e7-11ee37edaa3d",
+      "inputSha256": "5f699f4dead04477a9a3be66ed8f1b313c15e652de590271f46ca3974c3f295b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 3.7.1 § 3 is a separate duty with its own trigger (failure of treatment equipment, or exceedance of emission/immission standards for any other reason) that applies without any accidental emission. Modelled as a 'condition' of the § 1 action it reads as a prerequisite of the accidental-emission duty, which inverts the Boolean logic; it is an independently amendable notification duty and needs its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Split § 3 into its own obligation record (operator notifies the competent supervisor without delay when treatment equipment fails or emission/immission standards are exceeded), with a successor edge; keep § 1 with § 2 (the 'bovendien' warning to the treatment-plant manager is an add-on to the same trigger) and drop § 3 from the title and conditions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "§ 2 is an additional duty (warn the treatment-plant manager immediately), not a condition of the § 1 action; it should be stated as part of the action under the trigger 'emission can damage a wastewater treatment plant'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move § 2 into the action text or a clearly labelled additional duty."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bef67f765328ea72deb69094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75bea68e0a08b728192adfdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41354d12aecdcba457e65092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd15651d40ec1c8d66fc3812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a217f717cd38d49ff5e5343e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3bec8c63a8aa104b49e42ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5f699f4dead04477a9a3be66ed8f1b313c15e652de590271f46ca3974c3f295b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Text of art. 3.7.1 (Codex version from 23 February 2017, no end date, Title III chapter VII not replaced on 3 November 2026) is quoted correctly; the record bundles the § 3 failure/exceedance notification duty as a condition."
+    },
+    {
+      "propositionId": "lk-331b0af5-e153-4feb-981b-27a79009c904",
+      "inputSha256": "4ae2681168ed3da5b48835de634cb7e379cb432a24af9e88cc6979e8189832ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The archived art. 2.2.8 version from 11 December 2026 reads only '...', i.e. the article is emptied/repealed; the timing text 'art. 2.2.8 has a new version' and the title 'replacing art. 2.2.8' overstate what the Codex shows. The substance moved to art. 9.2.1 is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State that art. 2.2.8 is emptied ('...') from 11 December 2026 and that art. 9.2.1 governs from that date."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 9.4.1 (from 11 December 2026, passage p-1d7c8baa63ed9f7ada6a20f2) lets natural persons who suffer health damage from a breach of art. 9.2.1 or its implementing decrees claim compensation under extra-contractual liability, with limitation periods not starting before the breach ends. Worth a limitation or linked record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation referring to art. 9.4.1 civil liability for breaches of art. 9.2.1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9095d8253c34e62c4af7afc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec5cdcd0879c053c42d62abb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b57ac1f77ff500201bafa40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a49a2d9e5741f0b96f72a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-962389b581952e79fff3a6cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38040630e4c3320c10889f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fa2d4f2314a2431a290322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ffda9e49109558b53fef89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6829d39e0ca6ea184be2d68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Flemish decree inserting DABM title IX (in force 11 December 2026)",
+        "VLAREM II part 2 implementing scheme for smog alarm-phase measures"
+      ],
+      "attestation": {
+        "propositionSha256": "4ae2681168ed3da5b48835de634cb7e379cb432a24af9e88cc6979e8189832ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.1 (from 11 December 2026, now in force) correctly quoted; actor limited to operators of classified installations per art. 9.1.1 § 2, 6°; measures and 'significant sources' left to the Government scheme."
+    },
+    {
+      "propositionId": "lk-38d3f58d-f5b8-46bd-8d5a-fdfe3f02dbbd",
+      "inputSha256": "9b885fea679e86b974c3f2767261de0c3245b8c78e586eca8e8dfd09fbe3db0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title also gives an appeal right to 'persons who asked for measures' (art. 15.7.1 § 1, first paragraph, against the art. 15.6.3 decision), but actor, action and evidence cover only operators. The title suggests a broader scope than the operative record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'and persons who asked for measures' from the title or cover them in a separate record."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 15.8.3ter (authority must notify the decision with grounds, remedies and time limits) is a duty of the authority, not a prerequisite of the appeal; and the cross-referenced art. 15.2.3 (preventive actions) shows an empty validity date in the archived Codex copy while art. 15.8.4 carries the same powers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move art. 15.8.3ter to limitations and note that the cross-reference to art. 15.2.3 should be read with art. 15.8.4."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0ca81cfe98d959c4a8dcd96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5ef3a4b9c782fd2d1845c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8562037781dd2c7c0c6789e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-922036dfe35f46af8f97bb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4cde6c4c71d83b2fdf9f8e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afc936370779d8f2e209e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8d24b28ebef38c4fcafbc92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43e57d92d9ce74bc4adc3995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21f1457274b3076a7e0e856c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03159f73fc19fc7ee5546173",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9b885fea679e86b974c3f2767261de0c3245b8c78e586eca8e8dfd09fbe3db0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 15.7.1 (version from 30 April 2007, no end date) quoted correctly: 30 days from receipt on pain of inadmissibility, non-suspensive, deemed rejected after 90 days (from admissibility under § 3)."
+    },
+    {
+      "propositionId": "lk-52700450-92a7-4988-a02d-52a21845f344",
+      "inputSha256": "ce1d08b7ab2aeac30b2effb76dbd57d3d901143926ae63b812fc252b62651cac",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record, typed as a definition, combines the definition of temporary installations (art. 5.1.1, 11°), the definition of mobile or movable installations (10°), the Government's designation power (art. 5.1.2 § 2) and the permit/notification requirement for first-, second- and third-class classified installations (art. 5.2.1 § 6). The latter is an independently amendable obligation with its own actor and trigger, and mixing it into a definition record lets the definition be read as part of the permit rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) a definition record for art. 5.1.1, 11° (temporary installations, one year when linked to a construction site, otherwise three months), (b) a definition record for 10° if needed, and (c) an obligation record for art. 5.2.1 § 6 (permit for class 1 and 2, notification for class 3), with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/3",
+          "explanation": "Evidence e4 (designation of temporary, mobile or movable installations in the classification list) is from art. 5.1.2 § 2 (passage p-84e5359dabbc4990780a137a), but the title cites arts. 5.1.1 and 5.2.1 only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite art. 5.1.2 § 2 for that statement."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d60612676836646d7070e158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e5359dabbc4990780a137a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a099354249c1d25f63e3842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726c8a726f96d8ab662d07fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba4554a7fab5e107f0d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-291f56bf02cf85c506305669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abbc33b81a3039a84007e011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d7d2265382e386e5e1f5221",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "VLAREM II annex 1 classification list",
+        "Decree of 25 April 2014 on the environmental permit"
+      ],
+      "attestation": {
+        "propositionSha256": "ce1d08b7ab2aeac30b2effb76dbd57d3d901143926ae63b812fc252b62651cac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Quotations correct and current (art. 5.1.1 from 3 November 2026, art. 5.2.1 from 23 February 2017, no future version); the defect is compounding a definition with the permit obligation."
+    },
+    {
+      "propositionId": "lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be",
+      "inputSha256": "c88dffe7b2b4835cd84b61c68ab6013c2d7c964f36b1a02acaeb17a62c344df1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins three independently amendable articles with different triggers: art. 3.2.1 (appointment, itself with three distinct triggers: first class by law, second class only where the Government designates, others only where the permit authority imposes it, which also sets the required level), art. 3.2.4 (operator must enable the coordinator to perform the task) and art. 3.2.5 (coordinator may suffer no disadvantage).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into an appointment record for art. 3.2.1 (stating that the § 2 and § 3 duties exist only after Government designation or a permit condition) and separate records for art. 3.2.4 and art. 3.2.5, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 3.2.5 is phrased impersonally ('De milieucoördinator mag geen nadeel ondervinden'); it is not limited to the operator as the action text ('does not disadvantage the coordinator') states.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State art. 3.2.5 as a protection of the coordinator without restricting it to the operator."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 3.2.3 § 2 lets the Government adopt transitional measures or derogations for employees already acting as coordinator before the decree of 10 July 2026 entered into force; this transitional point is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 3.2.3 § 2 transitional power to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a702f06902d2b58e7f37fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499ac9397219a75b8466f424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9009d272fb4fd9b48083387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673d574fc6a45ed59149b7e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8396367cbb4965c960513e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f75a1dcf9d75403cb114c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c7498fd8f9f15c46b534e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2aeab44d362956af6b767e0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-723e563840c82edfcbc68c3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56aa42b25869311391ff474b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5660294d95f21fc58fe34cb4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Flemish decree of 10 July 2026 amending the DABM (entry-into-force clause; the archived amendment file was not relied on for the date)",
+        "VLAREM II as replaced on 1 October 2026 (coordinator designation, letters A/B/N)"
+      ],
+      "attestation": {
+        "propositionSha256": "c88dffe7b2b4835cd84b61c68ab6013c2d7c964f36b1a02acaeb17a62c344df1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Text and dates (from 3 November 2026) correct; compound record of three articles and three appointment triggers."
+    },
+    {
+      "propositionId": "lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6",
+      "inputSha256": "af994373c1c8f134104ff9a12f851271dbfef87abdd2b39efa0f11de72ed8095",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three separate offences in three articles (art. 16.6.3ter protected species, art. 16.6.3quater habitats in a special protection area, art. 16.6.3quinquies forest removal), each with an intentional and a negligent variant, are combined; art. 16.6.3quater also has a separate offence for art. 25 § 3, 2° of the Nature Conservation Decree that the record leaves out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e7"],
+          "proposedCorrection": "Split into one record per article (or per offence), each stating its intentional and negligent penalties, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Since 1 April 2026 art. 16.6.5 (passage p-398a6f479c714e7d4c575513, in Afdeling I 'Misdrijven' of chapter VI) provides that the offences in that section, when prosecuted administratively, are sanctioned with an alternative administrative fine of EUR 50 to 2,000,000. The record presents only the criminal ranges as 'penalties', omitting a current sanction route whose maximum is four times the criminal fine.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 16.6.5 alternative administrative fine (EUR 50 to 2,000,000, from 1 April 2026) as a second sanction route, and note that the choice of criminal or administrative prosecution is made under title XVI/Kaderdecreet Vlaamse Handhaving.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-310b6b5506feeefdaa265982",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-102d255d77c45089769cc6e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d059c3ee5c305f964402c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204f9c963b228cb7009ace00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2937b15b29773974deedcfc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023",
+        "Nature Conservation Decree of 21 October 1997 (annexes)",
+        "Forest Decree of 13 June 1990"
+      ],
+      "attestation": {
+        "propositionSha256": "af994373c1c8f134104ff9a12f851271dbfef87abdd2b39efa0f11de72ed8095",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Criminal ranges quoted correctly from versions in force since 12 July 2018; compound record and missing art. 16.6.5 administrative fine."
+    },
+    {
+      "propositionId": "lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db",
+      "inputSha256": "de53129ccdd88bab26dcf1d66b9742821b956796cb663c3613a2fb6ac4d32fc6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines the emission offence (art. 16.6.2), the waste offence (art. 16.6.3) and the court-ordered clean-up and cost repayment for abandoned waste (art. 16.6.4, a different consequence imposed by the criminal court and tied to the Materials Decree). These are independently amendable rules with different triggers and consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into separate records for art. 16.6.2 (with its § 2 municipal-sanction route and EUR 43.75 default), art. 16.6.3 (with § 2) and art. 16.6.4, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Since 1 April 2026 art. 16.6.5 (passage p-398a6f479c714e7d4c575513) provides an alternative administrative fine of EUR 50 to 2,000,000 for the offences of Afdeling I, including arts. 16.6.2 and 16.6.3, when prosecuted administratively. The record's limitation correctly notes that these offences cannot become 'inbreuken' under art. 16.6.6, but the penalty statement omits this current administrative sanction route.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 16.6.5 alternative administrative fine (EUR 50 to 2,000,000, from 1 April 2026) to the sanction statement of each split record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9295eb383e02ba79cbfd7613",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02d59f5e8d7291bcbd58ad9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c0d7744f0220cf24670c7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1c76ea1b0ac74d54af99a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf803f33ae3eb3366939f265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1f5568b52a926ba5233d06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e1c847afb4b2e13937c2aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "de53129ccdd88bab26dcf1d66b9742821b956796cb663c3613a2fb6ac4d32fc6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Quotations and criminal ranges correct; compound record and missing art. 16.6.5 administrative fine."
+    },
+    {
+      "propositionId": "lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b",
+      "inputSha256": "d1be3c81bcb515feaf025111274d97151eb351bb8b623b004d7d81d27bb76be0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Four distinct defences with different proof requirements and scopes (art. 15.5.3 third party, art. 15.5.4 compulsory public order, both covering all measures; art. 15.5.5 permit defence and art. 15.5.6 state-of-knowledge defence, both limited to remedial measures and requiring absence of fault) plus the reimbursement procedure of art. 15.5.1 are combined in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into one exception record per defence (15.5.3, 15.5.4, 15.5.5, 15.5.6) and a procedural deadline record for art. 15.5.1 (§ 1 reasoned claim by registered letter within 90 days on pain of forfeiture; § 2 decision within 60 days), with EXCEPTION_TO/DEPENDS_ON edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 15.5.1 § 4 (operator relying on the third-party defence must first recover costs from the third party) and § 3 (reimbursement only within Minafonds credits) are material conditions of the reimbursement and are only mentioned in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State § 4 as a condition of the third-party defence record and § 3 in the procedural record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4cd6ded2ea994efaff6efb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b8e17f261b2201c1aced839",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fcbfc48407c538132180441",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d1be3c81bcb515feaf025111274d97151eb351bb8b623b004d7d81d27bb76be0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Texts (versions from 30 April 2007) correctly quoted; soil-damage exclusion (art. 15.5.2) correctly scoped to the chapter; record is compound."
+    },
+    {
+      "propositionId": "lk-8afd79c2-3721-4722-a196-a724ec9d573d",
+      "inputSha256": "aced826207d057c0305b7dc51ac0ce0cc1005c6c744e4db5c99757e0d2bfce8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 16.1.4 extends the purposes for which security measures may be imposed; it does not name who imposes them or on whom. The actor 'any person or operator whose activity creates a significant risk' is an inference from the Kaderdecreet, which is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the addressee and the imposing authority follow from the Kaderdecreet Vlaamse Handhaving (not archived)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e741039a1f63c29dcdcc0749",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e5e6dcfd1712c26cac941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa5175b73b6c9213fbba1de6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023 (art. 63 § 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "aced826207d057c0305b7dc51ac0ce0cc1005c6c744e4db5c99757e0d2bfce8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 16.1.4, first paragraph (from 1 April 2026) correctly quoted; single rule."
+    },
+    {
+      "propositionId": "lk-8b3dc49e-d8e9-4854-bd0e-5cb076d51b8d",
+      "inputSha256": "c2fb9f725524414b995651e5aced48332986f0aa58d9000012c9a7b21490d396",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The enforcement claim of art. 6.3.1 (anyone bound may claim enforcement in kind or by equivalent) is a separate consequence with a different actor and is not in the title; art. 6.1.2 (agreement cannot replace or relax legislation) is a limit on agreements rather than an exception to the binding effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move art. 6.3.1 to a limitation or a linked record, and label art. 6.1.2 as a limitation."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The binding effect starts on entry into force of the agreement (tenth day after publication unless stipulated otherwise, art. 6.2.1 § 5) and, for an organisation that joins later, from publication of the accession (art. 6.2.2); the timing entry gives only the 8-year maximum and publication.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add entry-into-force and accession timing."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c8785fde196dba4f47142bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71f7f6df70b2203e6550cf65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ed60f5b80ec685665f1dbf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cadcb4ef24060d0919d3c5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63926f6b8b0224cd970744d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0af5e0be8fdb9e0bc281699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a70f3660003d05e0d625ff5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfaeb37f8537af256ae14861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805b790b2ffef5b48bc3904c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7950317de3b2456da592c15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef0d34c90e1997abca39df62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-944d153f18540b5d0f6089fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826e0833971cdbe1a7bf5392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bf2b35b462e17c915591770",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the DABM amending decrees (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c2fb9f725524414b995651e5aced48332986f0aa58d9000012c9a7b21490d396",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental-policy rule; reaches a Belgian construction company only where it operates a classified installation or activity or performs the regulated act in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Arts. 6.1.1, 6.1.2, 6.1.4 and 6.3.1 (versions from 1 January 2013) correctly quoted; core binding-effect rule is accurate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

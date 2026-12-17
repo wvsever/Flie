@@ -1,0 +1,525 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4b01c8b0248443333ebbec07",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-4b01-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bfb140eb7164f3cb60fbaa36ce368e35e6d7d4aa",
+  "startedAt": "2026-12-16T21:38:11Z",
+  "completedAt": "2026-12-16T21:49:28Z",
+  "assigned": [
+    "lk-0184ac18-5f28-4a62-ba29-c091c6ba3957",
+    "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+    "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+    "lk-dfb25206-479b-457b-a919-033f2ac779a9",
+    "lk-feb5532c-6424-4219-b0a2-1fd10ea8a4d1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0184ac18-5f28-4a62-ba29-c091c6ba3957",
+      "inputSha256": "c2c4d4f89c3ef83da22a1df3b0c5f3ac38635c9309f15192379d9908e1f3206b",
+      "outputSha256": "59469e8fa0090fad52fb314a169353887e070cdee48e752e2adac760c989c426",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-9e83eb20-f9b3-4f85-9beb-99658593e0e0",
+        "lk-e0a7f45e-d539-41e1-9e9b-1129ffc02e79",
+        "lk-2edc1442-057c-4a3e-9eeb-53c21fac4781",
+        "lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles at least five independently amendable rules with different actors and triggers: GRD ownership up to and including the meter (IV.a), the GRD/mandated-contractor monopoly on maintenance and placing, modifying, moving or removing its part (IV.b), the GRD monopoly on interventions and manoeuvres (IV.d and R.T. Gaz art. 55, par. 1), the URD's right to operate the valve downstream of the meter (IV.d last paragraph, R.T. Gaz art. 55, par. 3), the URD/landowner duty to keep the works usable and not damage them (IV.b) and the charging of manoeuvres to the URD (IV.d). The latter two are not conditions of the prohibition but separate obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into separate records: (a) R.T. Gaz art. 55, par. 1 and 3 (only the GRD intervenes on or operates the connection; URD valve exception; contract may derogate), with the CWaPE regulation IV.d as operator conditions; (b) ownership (IV.a, R.T. Gaz arts. 54, par. 2 and 137, par. 2); (c) works on the GRD-owned part only by the GRD or its mandated contractor (IV.b); (d) the URD/landowner duty not to damage or obstruct the connection (IV.b); (e) cost of manoeuvres at the URD's request (IV.d, R.T. Gaz art. 55, par. 2).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors, one rule each: lk-9e83eb20 (interventions, manoeuvres and works on the connection reserved to the GRD, R.T. Gaz art. 55, §§ 1 and 3, with art. 137, § 1, and regulation IV.b/IV.d), lk-e0a7f45e (ownership, R.T. Gaz arts. 54, § 2, and 137, § 2, regulation IV.a), lk-2edc1442 (URD or land owner duty not to damage or obstruct the connection, IV.b) and lk-4e8201fb (cost of manoeuvres, R.T. Gaz art. 55, § 2, regulation IV.d). Each has a SPLIT_FROM edge; the original is SPLIT with a dated line.",
+          "resolutionEvidence": [
+            "p-37703ac9ca0e77655c627255",
+            "p-9974e3e7ecefdd9e15fe4f86",
+            "p-b68bffc063dd15afea1d45d4",
+            "p-2afc87f1e8032e8b89f5f487",
+            "p-30c3cd3de582fa029e81e9ce",
+            "p-5acc87c3e9270ea1aad17669",
+            "p-8b9cb10c362bbe7458cebd37"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f2] The action and title are drawn from the CWaPE-approved connection regulation of the GRDs (e1-e3), which by its own section II governs the relations between GRD and URD, is 'intégralement soumis au R.T. Gaz' and yields to it in case of contradiction; its binding force depends on the Walloon gas decree of 19 December 2002, which is not archived. The binding Government decree (R.T. Gaz of 12 July 2007, Wallex text in force from 21/08/2007) appears only as a 'condition' and an 'exception'. The binding text must lead; the regulation's legal force must stay UNKNOWN beyond what R.T. Gaz itself says.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e10", "e13", "e14"],
+          "proposedCorrection": "Lead the prohibition with R.T. Gaz art. 55, par. 1 (and par. 3 for the URD valve exception and contractual derogation); cite the CWaPE regulation as approved operator conditions between GRD and URD whose force under the gas decree of 19 December 2002 was not verified (source not archived).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Every successor that states the reserved works or the cost rule now leads with the binding R.T. Gaz (Wallex text, in force from 21/08/2007); the CWaPE regulation is stated as operator conditions binding the URD, subject to the R.T. Gaz (section II, quoted), applying through the connection contract (R.T. Gaz arts. 2, 14°, 89, 90, § 1). Its force under the unarchived gas decree of 19 December 2002 is recorded as not verified. The IV.b duty record (lk-2edc1442) has no R.T. Gaz counterpart and is labelled as operator conditions, not legislation.",
+          "resolutionEvidence": [
+            "p-37703ac9ca0e77655c627255",
+            "p-4dc92e217a8be2b61324c1d9",
+            "p-eb910e8f94306d29c5629057",
+            "p-9b68db606f337ddac5db0f80",
+            "p-9e31c018fb14c88bfad39f71"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f3] The actor 'anyone other than the network operator ..., including the grid user and contractors working on the site' overgeneralises the CWaPE regulation: its section II says the URD is the only party bound by and entitled to the obligations and rights of the regulation. A third-party contractor is reached only through R.T. Gaz art. 55, par. 1 (general wording) and art. 57, par. 2 (the URD or owner must inform contractors working near the connection and impose its own obligations on them), which the record does not cite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e10"],
+          "proposedCorrection": "Limit the actor of the regulation-based rules to the URD (and the owner where the text names it); for contractors rely on R.T. Gaz art. 55, par. 1 and cite art. 57 (prior consultation with the GRD and information of contractors for works near the connection) as context or a separate record.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor of lk-9e83eb20 rests on R.T. Gaz art. 55, § 1 (no addressee); the regulation binds only the URD (section II quoted), and contractors are reached through art. 55, § 1, and the URD's or owner's duty under art. 57, § 2 (quoted; the consultation duty itself stays in lk-f04effd2). The IV.b duty record names only the URD or land owner.",
+          "resolutionEvidence": [
+            "p-37703ac9ca0e77655c627255",
+            "p-eb910e8f94306d29c5629057",
+            "p-c7b48c9b59ea4edd87bccd7a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f4] R.T. Gaz art. 55, par. 4 (after an incident, emergency or safety-device action only the GRD may restore the supply) is in the same article and not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add art. 55, par. 4 as context in the manoeuvres record.",
+          "resolutionNote": "R.T. Gaz art. 55, § 4 (only the GRD restores supply after an incident, emergency or safety-device action) is already stated in lk-2333cbeb, which cites p-fe3b92f504ac68991c54cb1c; lk-9e83eb20 points to it instead of duplicating it.",
+          "resolutionEvidence": ["p-fe3b92f504ac68991c54cb1c"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record bundles independently amendable rules with different actors and consequences: the GRD's ownership of the connection and of the pressure-reduction/metering installation (IV.a), the prohibition on anyone else placing, modifying, moving or removing the GRD-owned part (IV.b) and operating it (IV.d), the grid user's or land owner's separate duty to keep the connection works usable and not damage them or hinder access (IV.b, e6), the charging of operator manoeuvres to the grid user (IV.d, e5), and the R.T. Gaz arts. 54, 55 and 137 rules. The duty in e6 and the cost rule in e5 are recorded as 'conditions' of the prohibition although they are distinct obligations on the URD/land owner.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e9"],
+          "proposedCorrection": "Split into: (a) prohibition: only the GRD (or a contractor it mandates) may intervene on, operate, place, modify, move or remove the GRD-owned connection, led by R.T. Gaz art. 55, § 1 with the CWaPE regulation IV.b/IV.d as the approved connection conditions, exception art. 55, § 3 / IV.d grid-user valve; (b) URD/land-owner duty to keep the connection works usable and not damage or obstruct them (IV.b); (c) cost allocation of manoeuvres at the URD's request or after an incident in its installation (IV.d, R.T. Gaz art. 55, § 2). Keep the ownership rules (IV.a, R.T. Gaz arts. 54, § 2 and 137, § 2) as context or a separate record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1: the duty in IV.b (e6) and the cost rule in IV.d (e5) are now their own records (lk-2edc1442, lk-4e8201fb); ownership is lk-e0a7f45e; the prohibition with the art. 55, § 3 / IV.d valve exception is lk-9e83eb20.",
+          "resolutionEvidence": [
+            "p-2afc87f1e8032e8b89f5f487",
+            "p-5acc87c3e9270ea1aad17669",
+            "p-b68bffc063dd15afea1d45d4",
+            "p-9974e3e7ecefdd9e15fe4f86"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title and action lead with the CWaPE-approved operator connection regulation, which binds as general connection conditions / connection contract under R.T. Gaz arts. 87-90 (connection contract always applies at 250 m³(n)/h or more, art. 90, § 1), while the regulatory rule 'only the GRD may intervene on or operate the connection' is R.T. Gaz art. 55, § 1. The Walloon gas decree of 19 December 2002, which empowers both, is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e10", "e14"],
+          "proposedCorrection": "In the successor records lead with R.T. Gaz art. 55 and cite the CWaPE regulation as the approved connection conditions applying through the connection contract; state that the gas decree basis was not read.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Successor titles lead with R.T. Gaz arts. 55, 54, 137 where a binding article exists; the regulation is cited as approved connection conditions applying through the connection contract (art. 90, § 1) and the gas decree basis is stated as not read.",
+          "resolutionEvidence": ["p-37703ac9ca0e77655c627255", "p-9b68db606f337ddac5db0f80"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b68bffc063dd15afea1d45d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2afc87f1e8032e8b89f5f487",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30c3cd3de582fa029e81e9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37703ac9ca0e77655c627255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-595e416f9183a80a7919511e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e846265266ea120f5f6d2e20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcf4d3212c37844268b3a48e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c85a77715609cc02910da397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b9cb10c362bbe7458cebd37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3b92f504ac68991c54cb1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-180b7b802484c2023e4944cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e31c018fb14c88bfad39f71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived): basis and force of CWaPE-approved connection regulations",
+        "ORES (4 September 2025) and RESA (25 November 2021) approved connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "notes": "Split into four records on the binding R.T. Gaz where it exists; the original keeps its claims with lifecycle SPLIT and a dated limitation line (digest changed by that line only)."
+    },
+    {
+      "propositionId": "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+      "inputSha256": "4c42814229e82773c9c2e57e8e2247f70381698f2b06a774869a155a7894c3d8",
+      "outputSha256": "d5ee7867f6295fc8bb8c69f5288ac79263cc6aa0921aac7b0f45a48760f6960f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 3, second paragraph, of the same decree lets the administrators, in the site execution authorisation, grant derogations from the decree's requirements where road or site characteristics leave too little space for all user types, giving priority in the order active users, public transport, emergency and household-waste vehicles, other motor vehicles (Justel text of brussels-road-works-implementing-decree-2019-04-04, art. 3; Gazette passage p-beb6e2c8a3e25ba1809cd722). For a site under authorisation the corridor or diversion requirement of art. 38, par. 1 can thus be derogated from in the permit; the record states it without this exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception: in a site execution authorisation the administrator may derogate from art. 38 under art. 3 when space is lacking, giving priority first to active users; sites exempt from authorisation (art. 10) have no such route.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception quoting art. 3, second paragraph, of the decree (Gazette p-beb6e2c8a3e25ba1809cd722, same wording in Justel art. 3): the administrators may derogate from the decree's requirements in the site execution authorisation where space is lacking, active users first. Stated that the route exists only in an authorisation and that sites exempt under art. 10 must meet art. 38 as a condition of that exemption.",
+          "resolutionEvidence": [
+            "p-beb6e2c8a3e25ba1809cd722",
+            "p-e2746c2e2a7e55c2f84510f8",
+            "p-baf1bb067ede9ae91a286b66"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Annex 4, title III is said to be unreadable, but an OCR transcription of annexes 1 to 6 is archived (source brussels-roadworks-decree-2019-annexes-ocr) and was not used.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Read annex 4, title III in brussels-roadworks-decree-2019-annexes-ocr (not proofread) and record the corridor requirements as context or a linked record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Replaced the 'unreadable' remark with a pointer to annex 4, title III in brussels-roadworks-decree-2019-annexes-ocr (not proofread, not quoted), summarising III.A general requirements and III.B minimum dimensions as context to check against the PDF.",
+          "resolutionEvidence": []
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The limitation says annex 4, title III was unreadable, but an OCR transcription of annexes 1 to 6 is now archived (brussels-roadworks-decree-2019-annexes-ocr, section III 'Couloirs de contournement'), so the corridor requirements can be cited or at least pointed to.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the 'unreadable' remark with a pointer to brussels-roadworks-decree-2019-annexes-ocr, annex 4, title III (OCR, not proofread).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same correction as Opus a f2.",
+          "resolutionEvidence": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ba0fad098a0c94bdefe2224",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Also recorded the scope of ordinance arts. 53-54 (Book III not applicable to sites exempt from both permit and particular conditions; lead applicant on coordinated sites, whose coordination titles are not in force under decree art. 49) without overstating their reach to decree art. 38."
+    },
+    {
+      "propositionId": "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+      "inputSha256": "07e1412940c32111ae2eb985cdd53db3df8b2ca0ed082c3ec46bc884add36802",
+      "outputSha256": "a91e5487ac08c058e0f9d39ccaf1dc12f22dd71786d736b6ba135d54c1d042d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 3, second paragraph, of the same decree lets the administrators, in the site execution authorisation, grant derogations from the decree's requirements where road or site characteristics leave too little space for all user types, giving priority in the order active users, public transport, emergency and household-waste vehicles, other motor vehicles (Justel text of brussels-road-works-implementing-decree-2019-04-04, art. 3; Gazette passage p-beb6e2c8a3e25ba1809cd722). The administrator can therefore, in the permit, derogate from the art. 36 prohibition, with public transport second in priority; the record presents the opinion procedure as the only exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 3 derogation as an exception for authorised sites, citing art. 3, and note that sites without authorisation have only the opinion procedure.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception quoting decree art. 3, second paragraph (Gazette p-beb6e2c8a3e25ba1809cd722): derogation in the site execution authorisation where space is lacking, with public transport second and household-waste vehicles third in priority; sites not subject to authorisation have only the art. 36 opinion procedure.",
+          "resolutionEvidence": ["p-beb6e2c8a3e25ba1809cd722", "p-e2746c2e2a7e55c2f84510f8"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] 'cette exigence est levée' is read as lifting only the requirement to attach the opinion; the text does not expressly say whether it lifts the attachment requirement or the opinion requirement as a whole, and it does not expressly authorise the disruption once an opinion is obtained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Say that after ten working days without an opinion the requirement to obtain and attach it lapses, and that the article does not itself state that the disruption is then permitted; the permit or declaration regime decides.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Timing line rewritten: after ten working days without an opinion 'cette exigence' / 'deze eis' is lifted; the French wording (prescription vs exigence) points to the opinion duty, the Dutch uses 'eis' for both, so the scope of the lapse is recorded as unsettled and the article is stated not to authorise the disruption. Reviewer a read it as limited to the opinion; the Dutch text does not settle that.",
+          "resolutionEvidence": ["p-558dac9ec1ffc68b3dac5726", "p-681c50a4a9f7b687ecc81a1b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-681c50a4a9f7b687ecc81a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-558dac9ec1ffc68b3dac5726",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Scope line on ordinance arts. 53-54 and decree art. 10, par. 1, 4°, added as context."
+    },
+    {
+      "propositionId": "lk-dfb25206-479b-457b-a919-033f2ac779a9",
+      "inputSha256": "de53bcfb6d6000745f8f0c985149968c2931f34e49a2003a751267b8498eba82",
+      "outputSha256": "3d94d2212c784add296c41b4925dbd55d3ff9950fcaabd7150e58ab2d48efc43",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-563b351c-d424-4763-a09e-62d26fbff660",
+        "lk-1c1d93ea-c524-418f-8664-ef77fb2fe0cd",
+        "lk-03299e16-693b-4822-8084-078519e5c0f0"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 43, §§ 1-3 set three independently amendable deadlines for three different actors with different triggers: the Commission chair appoints three assessors within 7 working days of the conciliation request (§ 1); the conciliation committee gives access to the record of agreement within 20 working days of the meeting, only when it recognises the end of the impetrant's default or grants or changes the permit or special conditions (§ 2); the permanent secretariat uploads the minutes within 5 working days of the meeting (§ 3). One record with a combined actor and a combined timing claim cannot be amended or relied on per deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e9"],
+          "proposedCorrection": "Split into three deadline records (chair/§ 1, committee/§ 2 with its two alternative conditions, secretariat/§ 3), each linked to ordinance arts. 72-76 (conciliation committee, request within ten working days, art. 76 record of agreement).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagreed (a PASS, b SPLIT). Art. 43, §§ 1-3 set three deadlines for three different actors with different triggers (chair, conciliation committee only for two kinds of record of agreement, permanent secretariat); split into lk-563b351c (§ 1, with the replacement of an absent chair), lk-1c1d93ea (§ 2) and lk-03299e16 (§ 3), each linked by SPLIT_FROM and pointing to ordinance arts. 72-76 and lk-5c340243 (arts. 74-75). Book V of the ordinance is not deferred by decree art. 49.",
+          "resolutionEvidence": [
+            "p-b40b529d52c61423ea5cf4d3",
+            "p-00dbddcfad715157446d01e6",
+            "p-b59cc1fb7c862513a3d485c3",
+            "p-988baf230717a5e0f97d9c78",
+            "p-511d2c62939cf881e0e15ee7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b40b529d52c61423ea5cf4d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00dbddcfad715157446d01e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b59cc1fb7c862513a3d485c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988baf230717a5e0f97d9c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-511d2c62939cf881e0e15ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1a1697d7a5b6db1171db5f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Original kept as history with lifecycle SPLIT and a dated limitation line."
+    },
+    {
+      "propositionId": "lk-feb5532c-6424-4219-b0a2-1fd10ea8a4d1",
+      "inputSha256": "1575619d670b1f66f929b6c48c16ae88e6b3e103f9333fff311ad2d8f1feac26",
+      "outputSha256": "8b509a1eea27397feb81872910858506d3076e58f714950c964d023f79e4aee0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-1a2fe61d-a2a0-4838-bffe-1439139ebcde",
+        "lk-53adc056-bb38-41ee-86c1-a222d40f61fc"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 10, par. 2 is a separate exemption with different beneficiaries (Brussels Mobility road department, equivalent municipal and STIB services, counting elements) and different conditions (outside peak hours, lanes kept, traffic not interrupted); it is not an exception to the nine cumulative conditions of par. 1 but an independently amendable rule, and after the merge of lk-a9dccba6 it has no record of its own.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e19", "e20", "e21", "e22", "e24", "e25"],
+          "proposedCorrection": "Move par. 2 to its own record (with its open question on the counting-elements item and on private contractors acting for those services) and keep this record to art. 10, par. 1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-1a2fe61d (art. 10, § 1, nine cumulative conditions) and lk-53adc056 (art. 10, § 2, occasional interventions of Brussels Mobility's road department and equivalent municipal and STIB services, and counting elements, with the open questions on the counting-elements item and on private contractors). Both add the legal basis, ordinance art. 11, § 2, 2° (quoted), and the declaration duty of ordinance art. 47 as context.",
+          "resolutionEvidence": [
+            "p-baf1bb067ede9ae91a286b66",
+            "p-85751883cfbf07f6cb100a2b",
+            "p-a3a85acc87b83899076c7ec9",
+            "p-59b681e32a6dfee04542af2d",
+            "p-9cfa586425a28e3be644e667"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. 10, § 2 is a separate, alternative exemption from the authorisation with a different actor (Brussels Mobility's road department and equivalent municipal and STIB services, plus the counting-elements item), different cumulative conditions (outside peak hours, lanes kept, traffic not interrupted) and different limits. It is recorded under 'exceptions' to the § 1 exemption, which in the schema reads as a case where the § 1 exemption does not apply; it is neither an exception to § 1 nor conditioned by it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e19", "e20", "e21", "e22", "e24", "e25"],
+          "proposedCorrection": "Keep this record for art. 10, § 1 (nine cumulative conditions) and move § 2 into its own exemption record (actor: the named public services; conditions: off-peak, lanes kept, no interruption; items a-c and the counting-elements item with the unresolved scope question), linked as a sibling exemption under ordinance art. 11, § 2, 2°.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1; § 2 is now a sibling exemption under ordinance art. 11, § 2, 2°, not an 'exception' to § 1.",
+          "resolutionEvidence": [
+            "p-baf1bb067ede9ae91a286b66",
+            "p-a3a85acc87b83899076c7ec9",
+            "p-59b681e32a6dfee04542af2d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85751883cfbf07f6cb100a2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60be872c9e76563170ff6942",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3a85acc87b83899076c7ec9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfa586425a28e3be644e667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Original kept as history with lifecycle SPLIT and a dated limitation line."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  }
+}

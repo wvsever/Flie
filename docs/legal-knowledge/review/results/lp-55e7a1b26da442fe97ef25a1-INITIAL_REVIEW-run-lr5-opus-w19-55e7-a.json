@@ -1,0 +1,544 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-55e7a1b26da442fe97ef25a1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-55e7-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8",
+  "startedAt": "2026-12-16T17:41:51Z",
+  "completedAt": "2026-12-16T17:45:35Z",
+  "assigned": [
+    "lk-15e067d6-aac1-4b3b-8033-62330dffb7f4",
+    "lk-1d08c8ca-793d-4a58-ade5-2218425828df",
+    "lk-82d346f3-b9c5-4a1d-b6e0-7c0231991d3b",
+    "lk-90369a01-246c-4c8d-93a1-5c5252ba4b03",
+    "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+    "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+    "lk-f6833558-a77e-4aa5-9831-5d8fafef075c",
+    "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
+    "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+    "lk-ff308850-23bc-4b9e-999d-6bcc9922027f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15e067d6-aac1-4b3b-8033-62330dffb7f4",
+      "inputSha256": "2563d067b9cd9f3577903e4199b66a8b61e613d98f85765f8d336df25e499d48",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record joins three independently amendable laboratory duties: the art. 49 duty to mark reports with the recognition logo and the recognised/non-recognised scope, the art. 49 duty to keep reports for at least five years, and the separate art. 50, § 1 duty (different article, wording from 5 September 2016) to keep the underlying sampling and analysis data, in a checkable form, for at least three years. The retention duties are separate obligations with their own object and period but are placed under /timing of the marking duty, as if they were deadlines of that action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 49 marking of reports (logo, recognised versus non-recognised scope); (b) art. 49 retention of reports and other documents for at least five years, available to the competent division and the reference laboratory; (c) art. 50, § 1 keeping of all useful sampling, measurement, test and analysis data so that process and results can be checked, for at least three years. Link them with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 50, § 2 (minimum content of each report, including the subcontracting rule for labs under art. 6, 5°, e) and f)) sits next to the cited text and is the provision a construction company most directly sees in a report; the record does not point to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mention art. 50, § 2 in limitations or a sibling record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9721f385ca54db1d26de835a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1af57f3051fc717d3181d90c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREL and amending decrees after the Codex archive of 9 December 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "2563d067b9cd9f3577903e4199b66a8b61e613d98f85765f8d336df25e499d48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duties bind recognised laboratories; a Flemish construction company only receives such reports, as the record's Part B limitation states.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 49 (from 2021-07-10) and art. 50, § 1 (from 2016-09-05); both are the only archived wordings, so current. Content correct, but compound."
+    },
+    {
+      "propositionId": "lk-1d08c8ca-793d-4a58-ade5-2218425828df",
+      "inputSha256": "1e06d1a918ced9fe02b710371b44ee6da763495ff1c976192bb6fca81f1ffa8a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Besides the signing rule of art. 53/4, § 1 (with the grant of authority in § 2 as its condition), the record carries the art. 53/4, § 3 sanction mechanism, which has a different actor (the head of OVAM's soil management division), a different trigger (a serious error or repeated errors) and a different consequence (an obligation to sit the module exam within one year, failing which the signing authority lapses by law), and the art. 53/3, § 1, 10° recognition-use requirement that the expert has at least one such signer (a separate article, wording from 23 January 2025). These are independently amendable rules; the § 3 sanction is moreover placed under /timing as if it were a deadline of the signing duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Keep this record for art. 53/4, §§ 1-2 (reports of a type 1 / type 2 expert are signed by at least one person holding module 1 / module 2 signing authority granted on request by the head of the soil management division). Move art. 53/4, § 3 (exam order within one year after a serious or repeated error, lapse by law, notification via the expert's address) and art. 53/3, § 1, 10° (the expert must have at least one such signer) to their own records, linked by successor or DEPENDS_ON edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "VLAREL art. 53/4 rights acquired under former VLAREBO art. 36, 6° were transitional only until 31 December 2017 (transitional provisions in VLAREL); the record is silent on this expired transition. Not material today but worth a note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a limitation that the transitional signing authority by law expired on 31 December 2017."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bba54f7b5435db6a4d364188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f921c29a4d0cd91561fbcd8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f058103c3f2bbe9f2f64e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14491bafda3391d2d3bff9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fc569c64ec3090ecc83d8da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6108a3b54a9478f672146a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ac68192c4242feb91982df",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREL and amending decrees after the Codex archive of 9 December 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "1e06d1a918ced9fe02b710371b44ee6da763495ff1c976192bb6fca81f1ffa8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on recognised soil remediation experts and their signers; a construction company only receives their reports (Part B reading).",
+        "blind": true
+      },
+      "notes": "Quotes match art. 53/4 (single wording from 2019-04-01) and art. 53/3 (from 2025-01-23); art. 4, § 1, 31° unchanged in the 2027 version. Content correct, but compound."
+    },
+    {
+      "propositionId": "lk-82d346f3-b9c5-4a1d-b6e0-7c0231991d3b",
+      "inputSha256": "5091bd26ce987b34b9900d46ca21255c80407ae3de0b0bd605867782029cbd13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 6, 5°, a) also lets the minister fix the subdomains per package ('De minister kan de deeldomeinen voor een pakket vastleggen'); the record omits it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the minister's power to fix subdomains per package as a condition or limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-841d56a1f20c4cf7b72c1a7b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREL and amending decrees after the Codex archive of 9 December 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "5091bd26ce987b34b9900d46ca21255c80407ae3de0b0bd605867782029cbd13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical definition of laboratory categories (1 January to 10 December 2026); construction companies hire such laboratories but hold no duty under it.",
+        "blind": true
+      },
+      "notes": "Checked the art. 6 versions from 2026-01-01 to 2026-12-10, 2026-12-11 to 2026-12-31 and from 2027-01-01: only point b) changes on 11 December 2026, as the record says; the end date and the successor record are correct. Art. 5 (reference laboratory deemed recognised) is in force from 2013-05-03."
+    },
+    {
+      "propositionId": "lk-90369a01-246c-4c8d-93a1-5c5252ba4b03",
+      "inputSha256": "8e047b38ea55f68db7c825cf9b72e831da05ccd9e10f4d1d7b590863b7895f8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "As in the predecessor, the minister's power to fix subdomains per package (art. 6, 5°, a), last sentence) is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add it as a condition or limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-841d56a1f20c4cf7b72c1a7b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREL and amending decrees after the Codex archive of 9 December 2026",
+        "DABM title IX (not needed for the quoted wording)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e047b38ea55f68db7c825cf9b72e831da05ccd9e10f4d1d7b590863b7895f8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Definition of laboratory categories in force from 11 December 2026; construction companies hire such laboratories but hold no duty under it.",
+        "blind": true
+      },
+      "notes": "Verified that point b) refers to DABM title V, chapter 6 and title IX in the versions from 2026-12-11 and 2027-01-01, and that a), e) and f) are unchanged. The 2027 version is a future version (today 2026-12-16) and the record states it only as a repeat of the wording."
+    },
+    {
+      "propositionId": "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+      "inputSha256": "c7789d36b72e2f78d2f3457e1551d4a03b77ef1b87c2fdba4c0bd46a66000727",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states that an installation matching this historical Annex I rubric, operated since before 1 June 2015, is a category B risk installation with an exploratory soil investigation duty at transfer, closure, bankruptcy and every ten years, and leaves /exceptions empty. VLAREBO art. 21, second paragraph (wording in force from 12 February 2024), which sets the list that Annex I implements, excludes from the notion of risk installation for the Soil Decree and VLAREBO: installations closed before 11 February 1946, temporary installations and activities (DABM art. 5.1.1, 11°), mobile or movable installations or activities (DABM art. 5.1.1, 10°), the use of waste for a functional paving on existing soil, and installations covered by a remediation project conformity certificate. The temporary and mobile exclusions are directly relevant to installations on construction sites. Annex I footnote (4) also makes the explanations, remarks and exceptions of the VLAREM I classification list as in force on 31 May 2015 apply to each rubric; that list is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the VLAREBO art. 21, second paragraph exclusions as exceptions (citing that article), state that the rubric exceptions of the VLAREM I list as in force on 31 May 2015 apply under footnote (4) and are not archived (UNKNOWN), and give art. 21, first paragraph, 1° as the legal basis of the pre-1 June 2015 condition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing comes only from the Annex I legend. The operative periodic schedule for category B is VLAREBO art. 61 (first investigation by fixed dates or within six or ten years after operation starts, then every ten years), and art. 64 sets transfer cases where no new investigation is needed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Reference art. 61 for the periodic schedule and art. 64 for transfer exemptions, or link the records that cover them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREBO and its amending decrees (only the Codex JSON consolidation was read)",
+        "VLAREM I classification list (Annex 1) as in force on 31 May 2015, to which Annex I footnotes (1)-(4) refer"
+      ],
+      "attestation": {
+        "propositionSha256": "c7789d36b72e2f78d2f3457e1551d4a03b77ef1b87c2fdba4c0bd46a66000727",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I applies to the operator or transferor of land with this installation; petroleum refining is rarely relevant to a construction company, but it can affect land it buys or transfers.",
+        "blind": true
+      },
+      "notes": "Rubric text and category B match Annex I (Codex version 1356683, from 2019-04-01, the only version). Art. 21 (from 2024-02-12) and art. 61 checked; future VLAREBO versions from 2026-12-06 (art. 62 and others) do not affect category B."
+    },
+    {
+      "propositionId": "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+      "inputSha256": "b6ab26ff4dfcfd25b1ed5d05bc260c70f7eb9aef203fb1338d909491a3ec7549",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states that an installation matching this historical Annex I rubric, operated since before 1 June 2015, is a category B risk installation with an exploratory soil investigation duty at transfer, closure, bankruptcy and every ten years, and leaves /exceptions empty. VLAREBO art. 21, second paragraph (wording in force from 12 February 2024), which sets the list that Annex I implements, excludes from the notion of risk installation for the Soil Decree and VLAREBO: installations closed before 11 February 1946, temporary installations and activities (DABM art. 5.1.1, 11°), mobile or movable installations or activities (DABM art. 5.1.1, 10°), the use of waste for a functional paving on existing soil, and installations covered by a remediation project conformity certificate. The temporary and mobile exclusions are directly relevant to installations on construction sites. Annex I footnote (4) also makes the explanations, remarks and exceptions of the VLAREM I classification list as in force on 31 May 2015 apply to each rubric; that list is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the VLAREBO art. 21, second paragraph exclusions as exceptions (citing that article), state that the rubric exceptions of the VLAREM I list as in force on 31 May 2015 apply under footnote (4) and are not archived (UNKNOWN), and give art. 21, first paragraph, 1° as the legal basis of the pre-1 June 2015 condition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing comes only from the Annex I legend. The operative periodic schedule for category B is VLAREBO art. 61 (first investigation by fixed dates or within six or ten years after operation starts, then every ten years), and art. 64 sets transfer cases where no new investigation is needed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Reference art. 61 for the periodic schedule and art. 64 for transfer exemptions, or link the records that cover them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREBO and its amending decrees (only the Codex JSON consolidation was read)",
+        "VLAREM I classification list (Annex 1) as in force on 31 May 2015, to which Annex I footnotes (1)-(4) refer"
+      ],
+      "attestation": {
+        "propositionSha256": "b6ab26ff4dfcfd25b1ed5d05bc260c70f7eb9aef203fb1338d909491a3ec7549",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary storage of hazardous waste over 50 t can occur at a construction company's yard; the temporary-installation exclusion of art. 21 is then decisive.",
+        "blind": true
+      },
+      "notes": "Rubric text (including the exclusion of temporary storage at the place of production) and category B match Annex I (Codex version 1356683). Art. 21 and art. 61 checked."
+    },
+    {
+      "propositionId": "lk-f6833558-a77e-4aa5-9831-5d8fafef075c",
+      "inputSha256": "e79d25ccf0a3e586d212ea5655465867dbc25989cf31963c6ada41df613208a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The cumulative conditions of art. 54/3, first paragraph, are written into /action while /conditions is empty. Linked limits in the same section are not mentioned: art. 54/1 (grant at the OVAM administrator-general's discretion within budget, de minimis Regulation 2023/2831), art. 54/4 (only works after 31 December 2015, invoices under two years old, and for mixed contamination only the part dating from before 29 October 1995), and art. 54/7 and 54/14 (300,000 euro caps).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Move 1°-3° to /conditions as cumulative (AND) conditions and add a limitation pointing to arts. 54/1, 54/2, 54/4, 54/7 and 54/14."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-482caa96ceb70fe7742c87a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREBO and its amending decrees (only the Codex JSON consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e79d25ccf0a3e586d212ea5655465867dbc25989cf31963c6ada41df613208a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns contaminated land may be an eligible owner under art. 54/2; the record is limited to the works conditions of art. 54/3.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 54/3 (Codex version 1520628, from 2025-01-23, the only version); no future version."
+    },
+    {
+      "propositionId": "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
+      "inputSha256": "dff7723a1a86fda607313cc8033a34608e45604ff5d1027f593adb53ab53a0a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 48 makes the four elements 1°-4° mandatory ('al de volgende elementen'), but the sub-items under 1°-3° are examples ('zoals'). The action ('take into account all the specified ... criteria') can be read as making every sub-item mandatory and the list exhaustive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e10"],
+          "proposedCorrection": "State that the four categories are mandatory and that the sub-criteria are non-exhaustive examples."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is vague. Art. 48 implements Soil Decree art. 10, § 6 (the government may say which elements count; selection is independent of the financial capacity of the person who must remediate) and is applied in remediation projects (VLAREBO art. 78, 6°, a), 4)) by the soil remediation expert and assessed by OVAM; VLAREBO art. 49 leaves the detailed weighting to the standard procedure (guidance).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the soil remediation expert drafting the (limited) remediation project and OVAM as assessor; add the Soil Decree basis and the independence from financial capacity."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db81d485ae02e4900589b970",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREBO and its amending decrees (only the Codex JSON consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "dff7723a1a86fda607313cc8033a34608e45604ff5d1027f593adb53ab53a0a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction companies only as remediation contractors or land owners; the evaluation is done by the soil remediation expert.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 48 (Codex version 1356476, from 2018-04-01, the only version)."
+    },
+    {
+      "propositionId": "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+      "inputSha256": "83ac42f9eb32e3d57bc3f96a89b50272e82e73cb12d6c2271013df794b8a8a30",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 82 (in force from 1 June 2008, unchanged) states that the art. 81 notification duty does not apply to owners and users whose dated and signed consent, or dated and signed objections or comments, are included in the remediation project. The record lists only the co-ownership derogation, so it overstates who OVAM must notify and who gets the 30-day objection window. Owners or users who signed consent, for example a contractor that is a user of the land, get no notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add as an exception (VLAREBO art. 82): no notification to owners and users whose dated and signed consent or objections/comments are included in the remediation project.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The parallel public-inquiry and advice route of arts. 83-86 (permit-requiring installations or works, project-MER or safety report, 30-day posting by the mayor, versions from 2025-12-01 for arts. 85-86) is not mentioned. The 30-day comment period runs from receipt of the notification, not from the notification itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say 'within 30 days of receipt of the notification' and point to arts. 83-86 in limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ca687835df7a3441098758f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREBO and its amending decrees (only the Codex JSON consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "83ac42f9eb32e3d57bc3f96a89b50272e82e73cb12d6c2271013df794b8a8a30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be an owner or user of land where remediation works are needed, and so a person OVAM must notify.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 81 (Codex version 1520651, from 2025-01-23, the only version)."
+    },
+    {
+      "propositionId": "lk-ff308850-23bc-4b9e-999d-6bcc9922027f",
+      "inputSha256": "bb55fae5068e77e236aaa30a35e6e259904a992b1179bc88ae61ab64df668f65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Person assessing chromium in soil' is vague. The footnote qualifies the chromium soil remediation norms of Annex IV, which VLAREBO art. 47 sets as the norms of Soil Decree art. 9, § 1; who makes the separate risk evaluation and by which procedure is not stated in the footnote.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the context (testing against the Annex IV soil remediation norms in soil investigations, typically by the soil remediation expert) and cite art. 47 as the basis."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c5868c4e981ff95882954dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREBO and its amending decrees (only the Codex JSON consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "bb55fae5068e77e236aaa30a35e6e259904a992b1179bc88ae61ab64df668f65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction companies through the soil investigations and reports they receive; the assessment itself is for the soil remediation expert.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex IV footnote (2) (Codex version 1356702, from 2019-04-01, the only version)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

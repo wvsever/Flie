@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-0f15d332-a4b9-4cac-93f6-5e8a15938f94",
   "kind": "obligation",
-  "title": "Brussels road works ordinance art. 90: before filing the site start notice or the site execution declaration, the applicant uploads to the IT system photos that make it possible to establish and locate any damage that could affect the site area and its immediate surroundings; without them the site area and surroundings are presumed to be in good condition when the site starts",
+  "title": "Brussels road works ordinance art. 90: before filing the site start notice or the site execution declaration, the verzoeker (art. 2, 6°: any person who intends to carry out, carries out or has carried out the site, or for whose account it is carried out) that files it uploads to the IT system photos that make it possible to establish and locate any damage that could affect the site area and its immediate surroundings; without them the site area and surroundings are presumed to be in good condition when the site starts",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -25,11 +25,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Indien deze gegevens ontbreken, worden het terrein en de onmiddellijke omgeving verondersteld in goede staat te verkeren wanneer de bouwplaats wordt opgestart."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-1526e6e76a12658c3029cfe5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "6� Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd ;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-731f741450df289ed4ed7933",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verzoeker of zijn afgevaardigde die de uitvoeringsvergunning heeft gekregen dient ten laatste vijf werkdagen v��r de start van de bouwplaats het volgende document in :"
     }
   ],
   "actor": {
-    "text": "Applicant (verzoeker) for a road works site in the Brussels-Capital Region.",
-    "evidenceIds": ["e1"]
+    "text": "The verzoeker (French 'impétrant') of a road works site in the Brussels-Capital Region, defined in art. 2, 6° of the ordinance as any person who intends to carry out, carries out or has carried out a worksite, or for whose account a worksite is to be, is or was carried out ('elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd'; French 'impétrant'). Because the photos must be entered before the start notice or the execution declaration is filed, the duty by its nature falls on the verzoeker that files that notice or declaration (for the start notice, art. 56, § 1 names the verzoeker or its delegate that obtained the execution permit); that may be the contractor carrying out the works or the person for whose account they are carried out. Art. 90 stands in Book IX, so the Book III rules on the lead verzoeker (art. 54) and joint liability (art. 55) do not by their terms apply to it.",
+    "evidenceIds": ["e1", "e3", "e4"]
   },
   "action": {
     "text": "Enter in the IT system photographs that make it possible to establish and locate any existing damage to the site area and its immediate surroundings (initial condition survey).",
@@ -58,6 +78,7 @@
     "Archived Justel consolidation (Dutch text) of the Brussels ordinance of 3 May 2018 on road works sites (bouwplaatsen op de openbare weg; SHA-256 4b17bfff…). The archive shows general entry into force on 1 October 2019 with listed exceptions; amendments after the archive date and the text in force on 9 December 2026 were not verified.",
     "The IT system is the regional platform for road works (Osiris at the time of the ordinance); its current name and the technical upload requirements were not verified. The presumption's effect on later liability disputes is an inference from the wording.",
     "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the French text.",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w21-fy1-fix): the blind Opus final review run-lr5-opus-w21-r1-fa (package lp-557c805789d562900b8780ec) found on the twin records lk-4417537f and lk-217578b3 that rendering 'verzoeker' as 'applicant' hides that the duty also binds the person who carries out the worksite (for example the contractor) and the person for whose account it is carried out; the definition in art. 2, 6° was re-read in the archived Dutch text (p-1526e6e76a12658c3029cfe5) and the title and actor now state the actor under that definition, limited to the verzoeker that files the start notice or execution declaration (art. 56, § 1 quoted for the start notice); no other change. The formal review no longer binds the new digest and is reset.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -68,14 +89,5 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "e57877215937faa1441ad43828d9d589578206692df2cd6197aae1052a5458cd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 90 of the Brussels road works ordinance; the photo upload before the start notice or declaration and the presumption of good condition are quoted as written, and the liability effect is marked as an inference. It applies to a company that carries out or orders works on a Brussels public road."
-  }
+  "review": null
 }

@@ -1433,6 +1433,395 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /invoices:
+    get:
+      operationId: listInvoices
+      summary: Every invoice and credit note, the company's tax codes and the seller details (B3, ADR 0068).
+      description: >-
+        Administrators only; anyone else gets 404. Drafts carry no totals: the browser computes them with the
+        documented rounding rule, and the server recomputes them when the invoice is issued.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invoices, taxCodes, settings]
+                properties:
+                  invoices:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Invoice'
+                        - type: object
+                          required: [projectLabel, creditsInvoiceNumber, lineCount]
+                          properties:
+                            projectLabel: { type: string }
+                            creditsInvoiceNumber: { type: [string, 'null'] }
+                            lineCount: { type: integer }
+                  taxCodes: { type: array, items: { $ref: '#/components/schemas/InvoiceTaxCode' } }
+                  settings:
+                    oneOf:
+                      - $ref: '#/components/schemas/InvoiceSettings'
+                      - type: 'null'
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createInvoice
+      summary: Starts a draft invoice for a project, or a draft credit note for an issued invoice (B3, ADR 0068).
+      description: >-
+        Administrators only; anyone else gets 404, as does an unknown project or invoice. A credit note takes the
+        credited invoice's project and customer (409 not-issued, not-an-invoice). The id is chosen by the client:
+        the same request again answers 200, another body 409 mutation-reused. Nothing is sent to anyone.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { type: string, enum: [invoice, credit-note] }
+                projectId: { type: string, format: uuid }
+                creditsInvoiceId: { type: string, format: uuid }
+                billToName: { type: string, minLength: 1, maxLength: 120 }
+                billToAddress: { type: string, maxLength: 300 }
+                billToVatNumber: { type: [string, 'null'], maxLength: 30 }
+                customerReference: { type: [string, 'null'], maxLength: 80 }
+                note: { type: [string, 'null'], maxLength: 1000 }
+                paymentTermDays: { type: [integer, 'null'], minimum: 0, maximum: 365 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invoice, replayed]
+                properties:
+                  invoice: { $ref: '#/components/schemas/Invoice' }
+                  replayed: { type: boolean }
+        '201':
+          description: Created as a draft.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invoice, replayed]
+                properties:
+                  invoice: { $ref: '#/components/schemas/Invoice' }
+                  replayed: { type: boolean }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getInvoice
+      summary: One invoice with its lines, project, credited invoice and credit notes (B3, ADR 0068).
+      description: >-
+        Administrators only. previousProgressCents is the progress claimed on the project's other issued invoices
+        that no credit note released, issued before this one.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceDetail' }
+        '404': { $ref: '#/components/responses/Problem' }
+    patch:
+      operationId: updateInvoice
+      summary: Changes a draft's customer, reference, note or payment term (B3, ADR 0068).
+      description: >-
+        Against the version read (409 stale-version); the same request again answers 200; 409 issued once issued.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+                billToName: { type: string, minLength: 1, maxLength: 120 }
+                billToAddress: { type: string, maxLength: 300 }
+                billToVatNumber: { type: [string, 'null'], maxLength: 30 }
+                customerReference: { type: [string, 'null'], maxLength: 80 }
+                note: { type: [string, 'null'], maxLength: 1000 }
+                paymentTermDays: { type: [integer, 'null'], minimum: 0, maximum: 365 }
+      responses:
+        '200':
+          description: The draft as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Invoice' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/discard:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: discardInvoice
+      summary: Deletes a draft and its lines, which frees what they billed (B3, ADR 0068).
+      description: >-
+        Against the version read (409 stale-version); 409 issued for an issued invoice, which Flie never deletes.
+        The same request again, after the draft went, answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Discarded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [discarded]
+                properties:
+                  discarded: { type: boolean, enum: [true] }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/issue:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: issueInvoice
+      summary: Numbers and freezes a draft (B3, ADR 0068).
+      description: >-
+        Against the version read (409 stale-version). The server recomputes every total, dates the invoice today in
+        the company's time zone, copies the seller details (409 seller-missing) and gives it the next number of its
+        series and year in one batch, so no number is used twice or skipped. 409 no-lines for an empty draft. A
+        repeated or concurrent request for the same version answers 200 with the invoice as issued and uses no second
+        number. A credit note's issue releases the lines it corrects. Issuing sends nothing to anyone and says
+        nothing about legal validity.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Issued.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceDetail' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/lines:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addInvoiceLine
+      summary: Adds a line to a draft (B3, ADR 0068).
+      description: >-
+        Against the draft's version (409 stale-version). The server works out quantity, unit and net from the
+        record billed: labour from an approved week (409 week-not-approved; the minutes may be split over lines up
+        to the approved minutes, 409 over-cap), material from a booking not reversed (409 reversed), fixed from an
+        accepted work order (409 order-not-accepted) or typed, progress as basisPoints or amountCents of the
+        project's contract value (409 no-contract-value, over-cap), other as typed (a negative price allowed). A
+        booking or order is billed on one line not credited (409 already-billed). A credit note takes only credit
+        lines, each copying one line of the credited invoice negated, once (409 already-credited). The id is
+        chosen by the client: the same request again answers 200, another body 409 mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, version, kind]
+              properties:
+                id: { type: string, format: uuid }
+                version: { type: integer, minimum: 1 }
+                kind: { type: string, enum: [labour, material, fixed, progress, other, credit] }
+                description: { type: string, minLength: 1, maxLength: 200 }
+                taxCodeId: { type: string, format: uuid }
+                unitPriceCents: { type: integer }
+                quantityThousandths: { type: integer, minimum: 1 }
+                unit: { type: string, minLength: 1, maxLength: 20 }
+                workerId: { type: string, format: uuid }
+                week: { $ref: '#/components/schemas/LocalDate' }
+                minutes: { type: integer, minimum: 1 }
+                bookingId: { type: string, format: uuid }
+                workOrderId: { type: [string, 'null'], format: uuid }
+                basisPoints: { type: integer, minimum: 1, maximum: 10000 }
+                amountCents: { type: integer, minimum: 1 }
+                creditsLineId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceLineAdded' }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceLineAdded' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/lines/{lineId}/remove:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - { name: lineId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: removeInvoiceLine
+      summary: Removes a line from a draft (B3, ADR 0068).
+      description: >-
+        Against the draft's version (409 stale-version); the same request again, once the line is gone, answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The draft as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Invoice' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/billable:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getBillable
+      summary: What a project offers to bill (B3, ADR 0068).
+      description: >-
+        Administrators only. Approved weeks of workers with time at the project's sites and the minutes already
+        billed, material bookings with their reversal and the invoice that bills them, accepted work orders with
+        the version the customer signed, the contract value and the progress claimed on lines not credited.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '404': { $ref: '#/components/responses/Problem' }
+  /invoice-tax-codes:
+    post:
+      operationId: addInvoiceTaxCode
+      summary: Adds one of the company's own tax codes (B3, ADR 0068).
+      description: >-
+        Administrators only. A label, a rate in hundredths of a percent and an optional statement to print; Flie
+        ships no rate and no statement. The same request again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, label, rateBasisPoints]
+              properties:
+                id: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 40 }
+                rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
+                invoiceNote: { type: [string, 'null'], maxLength: 300 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [taxCode, replayed]
+                properties:
+                  taxCode: { $ref: '#/components/schemas/InvoiceTaxCode' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [taxCode, replayed]
+                properties:
+                  taxCode: { $ref: '#/components/schemas/InvoiceTaxCode' }
+                  replayed: { type: boolean }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoice-tax-codes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: changeInvoiceTaxCode
+      summary: Changes or switches off a tax code (B3, ADR 0068).
+      description: >-
+        Against the version read (409 stale-version). Lines already added keep the label and rate they were added
+        with.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+                label: { type: string, minLength: 1, maxLength: 40 }
+                rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
+                invoiceNote: { type: [string, 'null'], maxLength: 300 }
+                active: { type: boolean }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceTaxCode' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoice-settings:
+    put:
+      operationId: saveInvoiceSettings
+      summary: The seller details printed on invoices issued from now on (B3, ADR 0068).
+      description: >-
+        Administrators only, against the version read (null before the first save; 409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, sellerName]
+              properties:
+                version: { type: [integer, 'null'], minimum: 1 }
+                sellerName: { type: string, minLength: 1, maxLength: 120 }
+                sellerAddress: { type: string, maxLength: 300 }
+                sellerVatNumber: { type: [string, 'null'], maxLength: 30 }
+                sellerBankAccount: { type: [string, 'null'], maxLength: 40 }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSettings' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /safety:
     get:
       operationId: getSafety
@@ -1572,6 +1961,267 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /engagements/{id}/worker-category:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setEngagementWorkerCategory
+      summary: Records whether the engagement's worker is a manual worker (BC29, ADR 0050 amendment).
+      description: >-
+        Administrators only, against the version read (409 stale-version); a repeat of the same request answers the
+        stored engagement. Audited as engagement.worker-category.set, without the value. Words the PC 124 notes in the
+        browser; nothing reads it to refuse anything, and it is never shown on a worker's own screens.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, workerCategory]
+              properties:
+                version: { type: integer, minimum: 1 }
+                workerCategory: { $ref: '#/components/schemas/WorkerCategory' }
+      responses:
+        '200':
+          description: The engagement as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Engagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worker-categories:
+    get:
+      operationId: listWorkerCategories
+      summary: Manual or not per engagement, and the company's committee for manual workers (BC29).
+      description: >-
+        Administrators read every engagement; a supervisor reads those of the workers with an assignment at a site they
+        supervise today; workers get 403. For wording the PC 124 notes in the browser only.
+      responses:
+        '200':
+          description: The engagements' categories and the company's dated values for its manual workers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [engagements, manualCommittee]
+                properties:
+                  engagements:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, startsOn, endsOn, workerCategory]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        startsOn: { $ref: '#/components/schemas/LocalDate' }
+                        endsOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                        workerCategory: { $ref: '#/components/schemas/WorkerCategory' }
+                  manualCommittee:
+                    type: array
+                    items:
+                      type: object
+                      required: [committee, startsOn]
+                      properties:
+                        committee: { type: [string, 'null'] }
+                        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment:
+    get:
+      operationId: readEconomicUnemployment
+      summary: Economic-unemployment days and notices, with what the counts and the RVA checklist read (BC42 Part B).
+      description: >-
+        Administrators read everything in the range; a supervisor reads the workers with an assignment at a site they
+        supervise today, their days on which such an assignment covers the day, and the notices whose site and workers
+        are all theirs; workers get 403. At most 500 days (422 otherwise). The counts, the limits and the RVA checklist
+        are worked out in the browser; the INSZ is never part of this answer.
+      parameters:
+        - {
+            name: from,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: The range's days, notices, workers, engagements, assignments and site addresses.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, workers, engagements, assignments, worksites, days, notices]
+                properties:
+                  from: { $ref: '#/components/schemas/LocalDate' }
+                  to: { $ref: '#/components/schemas/LocalDate' }
+                  workers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, displayName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+                  engagements:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, employerId, employerName, startsOn, endsOn]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        employerId: { type: string, format: uuid }
+                        employerName: { type: string }
+                        startsOn: { $ref: '#/components/schemas/LocalDate' }
+                        endsOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                  assignments:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, worksiteId, startsOn, endsOn]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        worksiteId: { type: string, format: uuid }
+                        startsOn: { $ref: '#/components/schemas/LocalDate' }
+                        endsOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                  worksites:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, label, address]
+                      properties:
+                        id: { type: string, format: uuid }
+                        label: { type: string }
+                        address: { type: string }
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, workerId, date, startsAt, endsAt, reason]
+                      properties:
+                        id: { type: string, format: uuid }
+                        workerId: { type: string, format: uuid }
+                        date: { $ref: '#/components/schemas/LocalDate' }
+                        startsAt: { type: string }
+                        endsAt: { type: string }
+                        reason: { type: string }
+                  notices: { type: array, items: { $ref: '#/components/schemas/EconomicNotice' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/days:
+    post:
+      operationId: addEconomicDay
+      summary: Plans a whole day of "no work, economic reasons" for a worker (BC42 Part B).
+      description: >-
+        Administrators for anyone; a supervisor for a worker with an assignment covering that day at a site they
+        supervise today (another worker is 422 unknown); workers 403. Stored as a planned absence of kind
+        economic-unemployment from 00:00 to 23:59 with an audit event. A repeat with the same fields answers 200 with
+        the stored day; the same id with other fields is 409 mutation-reused; a planned shift that day is 409
+        overlapping-shift. The worker's own screens do not change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, date]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                date: { $ref: '#/components/schemas/LocalDate' }
+                reason: { type: string, maxLength: 200 }
+      responses:
+        '200': { description: A replay; the stored day. }
+        '201': { description: Planned. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/days/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeEconomicDay
+      summary: Removes a day of economic unemployment (BC42 Part B).
+      description: >-
+        Any other absence, or a day of a worker outside a supervisor's sites, is 404. Audited as absence.delete.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/notices:
+    post:
+      operationId: createEconomicNotice
+      summary: Records an economic-unemployment notice as the office states it (BC42 Part B).
+      description: >-
+        Administrators only. The browser chooses the id: a repeat answers 200 with the stored notice; the same id with
+        other fields is 409 mutation-reused. Unknown or erased workers and unknown sites are 422. The audit event
+        economic-notice.create is written in the same batch and names the kind, period, form and how many workers.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/EconomicNoticeInput'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay; the stored notice. }
+        '201': { description: Recorded. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: correctEconomicNotice
+      summary: Corrects a notice against the version read (BC42 Part B).
+      description: >-
+        Administrators only; 409 stale-version when it changed meanwhile, and a repeat of the same correction answers
+        the stored notice. Audited as economic-notice.correct.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/EconomicNoticeInput'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The notice as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EconomicNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeEconomicNotice
+      summary: Removes a notice, with the audit event economic-notice.remove written first (BC42 Part B).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/visits:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -2435,6 +3085,224 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/SnagPhotoOutcome' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/ground-works:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getGroundWorks
+      summary: A work order's ground-works record and findings of unexpected cables or pipes (BC27, ADR 0066).
+      description: >-
+        Records only: no rule is applied and nothing is blocked; Flie calls no KLIP or operator service. Administrators,
+        the site's supervisor today and the order's assignee see it; anyone else gets 404. canEdit is true for
+        administrators, who type the record; canReport for administrators and the site's supervisor, who record whom
+        the office told.
+      responses:
+        '200':
+          description: The page.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workOrder, record, findings, canEdit, canReport]
+                properties:
+                  workOrder:
+                    type: object
+                    required: [id, title, worksiteId, worksiteLabel, plannedOn, state]
+                    properties:
+                      id: { type: string, format: uuid }
+                      title: { type: string }
+                      worksiteId: { type: string, format: uuid }
+                      worksiteLabel: { type: string }
+                      plannedOn: { type: string, format: date }
+                      state: { type: string }
+                      region:
+                        type: [string, 'null']
+                        enum: [flanders, brussels, wallonia, null]
+                        description: >-
+                          The site's region, to administrators and the site's supervisor only (ADR 0069); absent for the
+                          assigned worker. Null when not recorded.
+                  record:
+                    oneOf:
+                      - $ref: '#/components/schemas/GroundWorks'
+                      - type: 'null'
+                  findings: { type: array, items: { $ref: '#/components/schemas/GroundFinding' } }
+                  canEdit: { type: boolean }
+                  canReport: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveGroundWorks
+      summary: Save the office's "mechanical ground works" mark, KLIP request reference and days. Administrators only.
+      description: >-
+        version is the record's version the administrator saw, 0 when there is none; an older one is 409 stale-version,
+        and the same values sent again return the record unchanged. Days are local dates no later than today; the plans
+        cannot be received before the request (422 future or before-request). The reference is kept as typed, at most
+        40 characters; its format is not validated. The audit event says which fields are set, never their values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version, flagged]
+              properties:
+                version: { type: integer, minimum: 0 }
+                flagged: { type: boolean }
+                klipReference: { type: [string, 'null'], maxLength: 40 }
+                requestedOn: { type: [string, 'null'], format: date }
+                plansReceivedOn: { type: [string, 'null'], format: date }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GroundWorks' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/ground-findings:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: recordGroundFinding
+      summary: Record a cable or pipe the plans did not show, or not where they showed it; sent from the phone's outbox.
+      description: >-
+        Anyone who sees the work order records one (an assignee whose worker record is inactive gets 404). The id is
+        chosen by the browser and is the mutation id: the same finding again answers 200, different content under the
+        same id 409 mutation-reused. The time recorded is when the server received it; no location is kept beyond the
+        order's site. offsetCm applies only to situation elsewhere (422 not-elsewhere). 409 too-many-findings (50 per
+        order).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, installation, situation]
+              properties:
+                id: { type: string, format: uuid }
+                installation:
+                  { type: string, enum: [electricity, gas, water, sewer, telecom, other, unknown] }
+                situation: { type: string, enum: [not-on-plan, elsewhere] }
+                offsetCm: { type: [integer, 'null'], minimum: 0, maximum: 10000 }
+                damaged: { type: boolean }
+                note: { type: [string, 'null'], maxLength: 1000 }
+      responses:
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GroundFinding' }
+        '200':
+          description: A replay of the same finding.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GroundFinding' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /ground-findings/{id}/report:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: reportGroundFinding
+      summary: Record which organisation the office told about a finding, and when. Administrators and the site's supervisor.
+      description: >-
+        toldWhom names an organisation or service, never a person (at most 200 characters); toldAt is an instant no
+        later than a few minutes from now (422 future). A later report corrects an earlier one. A repeated mutationId
+        returns the finding as it is; the id used by someone else or for something else is 409 mutation-reused; an
+        older version is 409 stale-version. The assignee gets 403; anyone who does not see the order 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [mutationId, version, toldWhom, toldAt]
+              properties:
+                mutationId: { type: string, format: uuid }
+                version: { type: integer, minimum: 1 }
+                toldWhom: { type: string, minLength: 1, maxLength: 200 }
+                toldAt: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Recorded, or a replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GroundFinding' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /ground-findings/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getGroundFindingPhoto
+      summary: A finding photo's bytes, with the access of its work order.
+      description: Served with Cache-Control private, no-store and nosniff. Anyone who may not see the order gets 404.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putGroundFindingPhoto
+      summary: Upload a photo of a finding under the work-order photo rules (ADR 0010).
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header (422 otherwise; 413
+        when the declared length is too large). A repeat returns 200 with replayed true; the same id with other bytes is
+        409 mutation-reused. Other 409 reasons are too-many-photos (6 per finding) and storage-budget, shared with the
+        other photos. A demo installation answers 403 demo-disabled; one without photo storage 503.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [photo, replayed]
+                properties:
+                  photo:
+                    type: object
+                    required: [id, findingId, contentType, sizeBytes, createdAt]
+                    properties:
+                      id: { type: string, format: uuid }
+                      findingId: { type: string, format: uuid }
+                      contentType: { type: string }
+                      sizeBytes: { type: integer }
+                      createdAt: { type: string, format: date-time }
+                  replayed: { type: boolean }
+        '200':
+          description: A replay of the same upload.
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -4538,6 +5406,8 @@ paths:
                 catchUpRest:
                   type: boolean
                   description: Marks the absence as a catch-up rest day for the working-time ledger (BC22, ADR 0044); it changes no payroll kind. Part of the replay comparison.
+                kind:
+                  $ref: '#/components/schemas/AbsenceKind'
       responses:
         '201': { description: Recorded, or a replay. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -4699,6 +5569,58 @@ paths:
     delete:
       operationId: removeWorkingTimeArrangement
       summary: Remove a working-time arrangement (administrators, BC22).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /working-time/work-rules:
+    get:
+      operationId: listWorkRulesHours
+      summary: The hours the company's work rules state, from a date (administrators and supervisors, BC41).
+      description: >-
+        A company setting: the days, the daily window and the daily and weekly hours the work rules
+        state (Work Rules Act, art. 6, § 1, 1°). Each value runs from its date until the next one;
+        hours null records that no hours are stated from that date. The browser checks planned
+        shifts against them and shows notes; nothing reads them to refuse a shift, a publication
+        or a time record. Workers read none.
+      responses:
+        '200':
+          description: The values, by start date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workRules]
+                properties:
+                  workRules:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkRulesHours' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkRulesHours
+      summary: Record the work rules' hours from a date (administrators, BC41).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. One value per start date (409 date-taken). Days are
+        ISO weekdays (1 Monday to 7 Sunday), ascending; the window end is after its start; a
+        maximum is not below its minimum or normal value.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkRulesHours' }
+      responses:
+        '200': { description: A replay of the same value. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /working-time/work-rules/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeWorkRulesHours
+      summary: Remove a dated value of the work rules' hours (administrators, BC41).
       responses:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -5442,7 +6364,8 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for each worker-screen choice (workerExpenseReceipts and the five after it).
+        holds for each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
         content:
@@ -5471,6 +6394,12 @@ paths:
                 workerTrips: { type: boolean }
                 workerMaterials: { type: boolean }
                 workerSignature: { type: boolean }
+                economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
+                economicNoticeAdvice:
+                  {
+                    type: [string, 'null'],
+                    enum: [social-secretariat, accountant, lawyer, other, null],
+                  }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -5811,6 +6740,265 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /tax-codes:
+    get:
+      operationId: listTaxCodes
+      summary: The company's own tax codes for quotation lines (B1, ADR 0067; administrators).
+      description: >-
+        Labels with the rate an administrator typed, in hundredths of a percent. Flie ships no rate. Supervisors and
+        workers get 403.
+      responses:
+        '200':
+          description: The codes, active ones first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [taxCodes]
+                properties:
+                  taxCodes: { type: array, items: { $ref: '#/components/schemas/TaxCode' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addTaxCode
+      summary: Record a tax code (administrators).
+      description: >-
+        The browser chooses the id; the same id with the same label and rate answers 200 with the stored code, and an
+        id reused for another code is 409 mutation-reused. The label and rate never change afterwards.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, label, rateBasisPoints]
+              properties:
+                id: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 40 }
+                rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaxCodeAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaxCodeAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /tax-codes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateTaxCode
+      summary: Archive or restore a tax code against its version (administrators).
+      description: >-
+        Only `archived` changes; a different label or rate is 422 not-allowed (another rate is another code). An
+        archived code stays on the lines that already name it but cannot be chosen for a new or changed line.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, archived]
+              properties:
+                version: { type: integer }
+                archived: { type: boolean }
+      responses:
+        '200':
+          description: The code as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaxCode' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /quotations:
+    get:
+      operationId: listQuotations
+      summary: Every quotation with its versions and stored totals, without lines (B1, ADR 0067; administrators).
+      description: >-
+        Supervisors and workers get 403: quotations hold the company's cost rates and margins. `budgetRevisionId` is
+        the accepted version with the highest number, the quotation's part of the project budget.
+      responses:
+        '200':
+          description: The quotations.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [quotations]
+                properties:
+                  quotations:
+                    { type: array, items: { $ref: '#/components/schemas/QuotationSummary' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addQuotation
+      summary: Start a quotation for a project with an empty first draft (administrators).
+      description: >-
+        The browser chooses both ids; the same request again answers 200 with the stored quotation, and an id reused
+        for another quotation is 409 mutation-reused. An unknown project is 404, an archived one 409 project-archived,
+        and more than 50 quotations for one project 409 too-many-quotations.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, revisionId, projectId, title]
+              properties:
+                id: { type: string, format: uuid }
+                revisionId: { type: string, format: uuid }
+                projectId: { type: string, format: uuid }
+                title: { type: string, minLength: 1, maxLength: 120 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationAnswer' }
+        '201':
+          description: Started.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getQuotation
+      summary: One quotation with every version, its lines and recomputed totals (administrators).
+      responses:
+        '200':
+          description: The quotation.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [quotation, budgetRevisionId, revisions]
+                properties:
+                  quotation: { $ref: '#/components/schemas/Quotation' }
+                  budgetRevisionId: { type: [string, 'null'], format: uuid }
+                  revisions:
+                    { type: array, items: { $ref: '#/components/schemas/QuotationRevisionView' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}/revisions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: amendQuotation
+      summary: Amend a quotation into a new draft (administrators).
+      description: >-
+        Copies the lines of `basedOnId` into a new draft with the next number; each copy names the line it came from in
+        `sourceLineId`. The version it is based on is never changed. 409 version-open while a draft or a sent version
+        exists, 409 too-many-versions after 50. The same id and base again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, basedOnId]
+              properties:
+                id: { type: string, format: uuid }
+                basedOnId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationRevisionAnswer' }
+        '201':
+          description: The new draft.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationRevisionAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /quotation-revisions/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveQuotationDraft
+      summary: Save a draft's title and all its lines against its version (administrators).
+      description: >-
+        Replaces every line. The server copies each line's tax code label and rate and recomputes each amount and the
+        totals; amounts or tax fields sent by the browser are ignored. A line id that belongs to another version is
+        409 mutation-reused, a version no longer a draft 409 not-a-draft, a stale version 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, lines]
+              properties:
+                version: { type: integer }
+                title: { type: string, minLength: 1, maxLength: 120 }
+                lines:
+                  type: array
+                  maxItems: 200
+                  items: { $ref: '#/components/schemas/QuotationLineInput' }
+      responses:
+        '200':
+          description: The draft as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationRevisionView' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /quotation-revisions/{id}/state:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: moveQuotationRevision
+      summary: Send a draft for review, or record that the customer accepted or refused it (administrators).
+      description: >-
+        draft → in-review stores the recomputed totals (409 no-lines for an empty draft); in-review → accepted freezes
+        the version as the quotation's part of the project budget; in-review → rejected. Any other move is 409
+        invalid-transition. The same move against the same version again answers 200 with `replayed: true`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, state]
+              properties:
+                version: { type: integer }
+                state: { type: string, enum: [in-review, accepted, rejected] }
+      responses:
+        '200':
+          description: The version as stored.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/QuotationRevisionView'
+                  - type: object
+                    required: [replayed]
+                    properties:
+                      replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /lending-notes:
     get:
       operationId: listLendingNotes
@@ -6126,7 +7314,19 @@ paths:
               schema:
                 type: object
                 required:
-                  [date, plan, unpublished, shifts, workers, documents, worksites, permits, safety]
+                  [
+                    date,
+                    plan,
+                    unpublished,
+                    shifts,
+                    workers,
+                    documents,
+                    worksites,
+                    permits,
+                    safety,
+                    welcome,
+                    groundWorks,
+                  ]
                 properties:
                   date: { type: string, format: date }
                   plan: { type: string, enum: [draft, published] }
@@ -6216,8 +7416,186 @@ paths:
                             kinds:
                               { type: array, items: { $ref: '#/components/schemas/SafetyKind' } }
                             version: { type: integer }
+                  welcome:
+                    type: array
+                    description: >-
+                      Each planned worker's engagement that day with its welcome (BC44, ADR 0065): who organised it, who
+                      accompanied the newcomer and the day. sheet is an agency engagement's workstation sheet, to
+                      administrators only (absent for a supervisor and for other engagements). Whether a welcome is
+                      missing is worked out in the browser, as advice.
+                    items:
+                      type: object
+                      required: [workerId, engagementId, startsOn, agency, record]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        engagementId: { type: string, format: uuid }
+                        startsOn: { type: string, format: date }
+                        agency: { type: boolean }
+                        record:
+                          oneOf:
+                            - type: 'null'
+                            - type: object
+                              required:
+                                [
+                                  id,
+                                  welcomedOn,
+                                  accompaniedById,
+                                  accompaniedByName,
+                                  organiserName,
+                                  recordedAt,
+                                  version,
+                                ]
+                              properties:
+                                id: { type: string, format: uuid }
+                                welcomedOn: { type: string, format: date }
+                                accompaniedById: { type: [string, 'null'], format: uuid }
+                                accompaniedByName: { type: string }
+                                organiserName: { type: string }
+                                recordedAt: { type: string, format: date-time }
+                                version: { type: integer }
+                        sheet:
+                          oneOf:
+                            - type: 'null'
+                            - $ref: '#/components/schemas/WorkstationSheet'
+                  groundWorks:
+                    type: array
+                    description: >-
+                      The work orders planned that day, in the caller's scope, marked as mechanical ground works and not
+                      accepted (BC27, ADR 0069), with the site's region (null when not recorded) and whether a
+                      plans-received day is recorded; never the day, the KLIP reference or a finding. The note "ground
+                      works planned, no plans recorded as received" is worked out in the browser, as advice.
+                    items:
+                      type: object
+                      required:
+                        [
+                          workOrderId,
+                          title,
+                          worksiteId,
+                          worksiteLabel,
+                          region,
+                          country,
+                          plansReceived,
+                        ]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        region:
+                          { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+                        country:
+                          { type: string, description: ISO code of the site's country (BC28). }
+                        plansReceived: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /welcome-records:
+    post:
+      operationId: recordWelcome
+      summary: Record a new worker's welcome (BC44, ADR 0065; administrators and the site's supervisors).
+      description: >-
+        The experienced colleague who accompanies the newcomer and the day the information and instructions were given,
+        under the signed-in member's name as organiser. informationGiven must be true. The day is not after today and at
+        most 31 days before it. A supervisor may record it only for a worker planned today or tomorrow in the published
+        plan at a site they supervise, with a colleague planned there too; any other engagement is 404. The browser
+        chooses the id; the same request again answers 200 with the stored record, an id reused for another welcome is
+        409 mutation-reused, and a second welcome for one engagement 409 welcome-exists. An erased newcomer is 409
+        worker-erased, an inactive or erased colleague 409 colleague-inactive. Workers get 403. Audited without the
+        colleague or the day. Nothing is held because a welcome is missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, engagementId, accompaniedByWorkerId, welcomedOn, informationGiven]
+              properties:
+                id: { type: string, format: uuid }
+                engagementId: { type: string, format: uuid }
+                accompaniedByWorkerId: { type: string, format: uuid }
+                welcomedOn: { type: string, format: date }
+                informationGiven: { type: boolean, enum: [true] }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WelcomeAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WelcomeAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /welcome-records/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: withdrawWelcome
+      summary: Withdraw a welcome recorded by mistake, against its version (same scope as recording).
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Withdrawn. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /workstation-sheets/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveWorkstationSheet
+      summary: Record an agency engagement's workstation sheet (BC44, ADR 0065; administrators).
+      description: >-
+        The id is the engagement's. The sheet's identification number and optional date, never its content, and whether
+        health surveillance applies as yes, no or unknown (the default), never a health fact. version is the one read,
+        0 when none is recorded; the same request again answers 200 with the stored sheet, an older version is 409
+        stale-version. An engagement with an employer that is not a temporary work agency is 409 not-an-agency.
+        Supervisors and workers get 403. Audited without the number, date or answer.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 0 }
+                sheetNumber:
+                  {
+                    type: [string, 'null'],
+                    minLength: 1,
+                    maxLength: 40,
+                    description: Optional since migration 0097; a sheet is due only on a post with compulsory health surveillance.,
+                  }
+                sheetDate: { type: [string, 'null'], format: date }
+                healthSurveillance: { type: string, enum: [yes, no, unknown] }
+      responses:
+        '200':
+          description: The sheet as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkstationSheet' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkstationSheet
+      summary: Remove a workstation sheet recorded on the wrong engagement, against its version (administrators).
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /withholding-checks:
     get:
@@ -6534,6 +7912,119 @@ components:
           description: Never true for the company itself (409 own-company).
           type: boolean
         version: { type: integer }
+    Invoice:
+      type: object
+      description: An invoice or credit note (B3, ADR 0068). Amounts in cents; number, dates and totals only once issued.
+      required:
+        [id, kind, projectId, creditsInvoiceId, billToName, billToAddress, state, number, version]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [invoice, credit-note] }
+        projectId: { type: string, format: uuid }
+        creditsInvoiceId: { type: [string, 'null'], format: uuid }
+        billToName: { type: string }
+        billToAddress: { type: string }
+        billToVatNumber: { type: [string, 'null'] }
+        customerReference: { type: [string, 'null'] }
+        note: { type: [string, 'null'] }
+        paymentTermDays: { type: [integer, 'null'] }
+        state: { type: string, enum: [draft, issued] }
+        number: { type: [string, 'null'] }
+        issuedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        dueOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        issuedAt: { type: [string, 'null'], format: date-time }
+        netCents: { type: [integer, 'null'] }
+        taxCents: { type: [integer, 'null'] }
+        grossCents: { type: [integer, 'null'] }
+        sellerName: { type: [string, 'null'] }
+        sellerAddress: { type: [string, 'null'] }
+        sellerVatNumber: { type: [string, 'null'] }
+        sellerBankAccount: { type: [string, 'null'] }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    InvoiceLine:
+      type: object
+      description: >-
+        One line (B3, ADR 0068). Quantity in thousandths, prices in cents, net recomputed by the server. sourceKind
+        and sourceKey name what the line bills (approved-week, material-booking, work-order, progress), so it is
+        billed once; a later kind (an accepted quotation line, B1) is added without changing this shape.
+      required:
+        [
+          id,
+          invoiceId,
+          position,
+          kind,
+          description,
+          quantityThousandths,
+          unit,
+          unitPriceCents,
+          netCents,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        position: { type: integer }
+        kind: { type: string, enum: [labour, material, fixed, progress, other, credit] }
+        description: { type: string }
+        quantityThousandths: { type: integer }
+        unit: { type: string }
+        unitPriceCents: { type: integer }
+        netCents: { type: integer }
+        taxCodeId: { type: [string, 'null'] }
+        taxLabel: { type: string }
+        taxRateBasisPoints: { type: integer }
+        taxNote: { type: [string, 'null'] }
+        sourceKind: { type: [string, 'null'] }
+        sourceId: { type: [string, 'null'] }
+        sourceKey: { type: [string, 'null'] }
+        sourceQuantity: { type: [integer, 'null'] }
+        sourceRevision: { type: [integer, 'null'] }
+        creditsLineId: { type: [string, 'null'] }
+        releasedByLineId: { type: [string, 'null'] }
+        creditedBy: { type: [object, 'null'] }
+    InvoiceLineAdded:
+      type: object
+      required: [line, invoice, replayed]
+      properties:
+        line: { $ref: '#/components/schemas/InvoiceLine' }
+        invoice: { $ref: '#/components/schemas/Invoice' }
+        replayed: { type: boolean }
+    InvoiceDetail:
+      type: object
+      required: [invoice, lines, project, credited, creditNotes]
+      properties:
+        invoice: { $ref: '#/components/schemas/Invoice' }
+        lines: { type: array, items: { $ref: '#/components/schemas/InvoiceLine' } }
+        project:
+          type: object
+          required: [id, label, contractValueCents, previousProgressCents]
+          properties:
+            id: { type: string, format: uuid }
+            label: { type: string }
+            contractValueCents: { type: [integer, 'null'] }
+            previousProgressCents: { type: integer }
+        credited: { type: [object, 'null'] }
+        creditNotes: { type: array, items: { type: object } }
+    InvoiceTaxCode:
+      type: object
+      required: [id, label, rateBasisPoints, invoiceNote, active, version]
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string }
+        rateBasisPoints: { type: integer }
+        invoiceNote: { type: [string, 'null'] }
+        active: { type: boolean }
+        version: { type: integer }
+    InvoiceSettings:
+      type: object
+      required: [sellerName, sellerAddress, sellerVatNumber, sellerBankAccount, version]
+      properties:
+        sellerName: { type: string }
+        sellerAddress: { type: string }
+        sellerVatNumber: { type: [string, 'null'] }
+        sellerBankAccount: { type: [string, 'null'] }
+        version: { type: integer }
     AgencyInvoiceLine:
       type: object
       required:
@@ -6631,7 +8122,15 @@ components:
         postingNote:
           description: Why the engagement is exempt, according to the adviser; null otherwise.
           type: [string, 'null']
+        workerCategory: { $ref: '#/components/schemas/WorkerCategory' }
         version: { type: integer }
+    WorkerCategory:
+      description: >-
+        Whether the worker mainly does manual work (BC29, ADR 0050 amendment accepted on 16 December 2026), as an
+        administrator recorded it; unknown until then. Personal data: in the person's export, deleted with the
+        engagement and set back to unknown on erasure.
+      type: string
+      enum: [manual, other, unknown]
     EngagementCreate:
       type: object
       required: [employerId, startsOn]
@@ -7048,6 +8547,87 @@ components:
         version: { type: integer, minimum: 1 }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
+        groundWorks:
+          type: boolean
+          description: Marked as mechanical ground works by the office (BC27, ADR 0066).
+        groundFindingsOpen:
+          type: integer
+          minimum: 0
+          description: Findings of unexpected cables or pipes on this order with nobody recorded as told yet.
+        groundPlansReceived:
+          type: boolean
+          description: >-
+            Marked as mechanical ground works with a plans-received day recorded (BC27, ADR 0069); never the day itself.
+    GroundWorks:
+      type: object
+      description: The office's ground-works record of a work order, typed by hand (BC27, ADR 0066). Not checked against KLIP.
+      required:
+        [
+          workOrderId,
+          flagged,
+          klipReference,
+          requestedOn,
+          plansReceivedOn,
+          version,
+          updatedByName,
+          updatedAt,
+        ]
+      properties:
+        workOrderId: { type: string, format: uuid }
+        flagged: { type: boolean }
+        klipReference: { type: [string, 'null'], maxLength: 40 }
+        requestedOn: { type: [string, 'null'], format: date }
+        plansReceivedOn: { type: [string, 'null'], format: date }
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string }
+        updatedAt: { type: string, format: date-time }
+    GroundFinding:
+      type: object
+      description: A cable or pipe found on site that the plans did not show, or not where they showed it (BC27, ADR 0066).
+      required:
+        [
+          id,
+          workOrderId,
+          worksiteId,
+          installation,
+          situation,
+          offsetCm,
+          damaged,
+          note,
+          recordedBy,
+          recordedByName,
+          recordedAt,
+          toldWhom,
+          toldAt,
+          toldByName,
+          version,
+          photos,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workOrderId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        installation:
+          { type: string, enum: [electricity, gas, water, sewer, telecom, other, unknown] }
+        situation: { type: string, enum: [not-on-plan, elsewhere] }
+        offsetCm: { type: [integer, 'null'], minimum: 0, maximum: 10000 }
+        damaged: { type: boolean }
+        note: { type: [string, 'null'], maxLength: 1000 }
+        recordedBy: { type: string, format: uuid }
+        recordedByName: { type: string }
+        recordedAt: { type: string, format: date-time }
+        toldWhom: { type: [string, 'null'], maxLength: 200 }
+        toldAt: { type: [string, 'null'], format: date-time }
+        toldByName: { type: [string, 'null'] }
+        version: { type: integer, minimum: 1 }
+        photos:
+          type: array
+          items:
+            type: object
+            required: [id, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              createdAt: { type: string, format: date-time }
     Dashboard:
       type: object
       required: [asOf, workingNow, pendingSites, awaitingApproval, awaitingAcceptance]
@@ -7673,6 +9253,8 @@ components:
           workerTrips,
           workerMaterials,
           workerSignature,
+          economicNoticeCount,
+          economicNoticeAdvice,
           changes,
           version,
         ]
@@ -7707,6 +9289,18 @@ components:
         workerTrips: { type: boolean, description: Drivers record trips on the phone. }
         workerMaterials: { type: boolean, description: Workers book material on work orders. }
         workerSignature: { type: boolean, description: The customer signs on the worker's phone. }
+        economicNoticeCount:
+          type: [string, 'null']
+          enum: [rva-e21, weekdays, null]
+          description: >-
+            Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
+            suspension in PC 124 (ADR 0064 amendment): Monday to Saturday as the RVA's leaflet E21 counts, or Monday to
+            Friday. Null (the default) is unknown: no legal instrument defines the working day, so the page shows both
+            counts. The company's own, unvalidated value; it changes advice only.
+        economicNoticeAdvice:
+          type: [string, 'null']
+          enum: [social-secretariat, accountant, lawyer, other, null]
+          description: On whose advice the count was chosen, as a kind of adviser; null when not given or no count.
         changes:
           type: object
           required:
@@ -7717,6 +9311,7 @@ components:
               invoiceArchive,
               workerInvoiceFields,
               workerScreens,
+              economicNotice,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -7725,6 +9320,7 @@ components:
             invoiceArchive: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            economicNotice: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object
@@ -7945,6 +9541,34 @@ components:
         reference:
           type: [string, 'null']
           description: Where the signed document or the work rules are kept.
+    WorkRulesHours:
+      type: object
+      required: [id, startsOn, hours, reference]
+      properties:
+        id: { type: string, format: uuid }
+        startsOn: { type: string, format: date }
+        hours:
+          description: The framework the work rules state; null when no hours are stated from this date.
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [days, windowStart, windowEnd]
+              properties:
+                days:
+                  type: array
+                  minItems: 1
+                  maxItems: 7
+                  items: { type: integer, minimum: 1, maximum: 7 }
+                windowStart: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+                windowEnd: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+                minDailyMinutes: { type: [integer, 'null'], minimum: 1, maximum: 1440 }
+                maxDailyMinutes: { type: [integer, 'null'], minimum: 1, maximum: 1440 }
+                normalWeeklyMinutes: { type: [integer, 'null'], minimum: 1, maximum: 10080 }
+                maxWeeklyMinutes: { type: [integer, 'null'], minimum: 1, maximum: 10080 }
+        reference:
+          type: [string, 'null']
+          maxLength: 160
+          description: Where the work rules are kept.
     Absence:
       type: object
       required: [id, workerId, date, startsAt, endsAt, reason]
@@ -7965,6 +9589,61 @@ components:
         catchUpRest:
           type: boolean
           description: Marked by an administrator as a catch-up rest day (BC22, ADR 0044); false for days of a request.
+        kind:
+          $ref: '#/components/schemas/AbsenceKind'
+    AbsenceKind:
+      type: string
+      description: >-
+        economic-unemployment is a day of "no work, economic reasons" (BC42 Part B, ADR 0064); other is any other planned
+        absence. Defaults to other. Part of the replay comparison; cannot be combined with catchUpRest.
+      enum: [other, economic-unemployment]
+    EconomicNotice:
+      type: object
+      description: >-
+        An economic-unemployment notice as the office states it (BC42 Part B, ADR 0064). Flie never claims a notice was
+        given or an RVA message received; the RVA number is typed by the office and never checked.
+      required:
+        [
+          id,
+          kind,
+          firstDay,
+          lastDay,
+          form,
+          worksiteId,
+          workerIds,
+          noticeDate,
+          rvaNumber,
+          rvaDate,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [full, partial] }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
+        lastDay: { $ref: '#/components/schemas/LocalDate' }
+        form: { type: string, enum: [posting-site, posting-company, letter] }
+        worksiteId:
+          { type: [string, 'null'], format: uuid, description: Only for a posting at a site. }
+        workerIds:
+          { type: array, minItems: 1, maxItems: 200, items: { type: string, format: uuid } }
+        noticeDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        rvaNumber: { type: [string, 'null'], maxLength: 40 }
+        rvaDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    EconomicNoticeInput:
+      type: object
+      required: [kind, firstDay, lastDay, form, workerIds]
+      properties:
+        kind: { type: string, enum: [full, partial] }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
+        lastDay: { $ref: '#/components/schemas/LocalDate' }
+        form: { type: string, enum: [posting-site, posting-company, letter] }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        workerIds:
+          { type: array, minItems: 1, maxItems: 200, items: { type: string, format: uuid } }
+        noticeDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        rvaNumber: { type: [string, 'null'], maxLength: 40 }
+        rvaDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     AbsenceCategory:
       type: string
       description: A fixed list with no free text. Sickness is not a category (ADR 0024).
@@ -9204,6 +10883,164 @@ components:
       type: [string, 'null']
       enum: [permission, notice, null]
       description: The official's prior permission, or the user's notice (Act of 24 July 1987, art. 32, § 1).
+    TaxCode:
+      type: object
+      required: [id, label, rateBasisPoints, archived, version]
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string, description: The company's own label. }
+        rateBasisPoints:
+          { type: integer, minimum: 0, maximum: 10000, description: Hundredths of a percent. }
+        archived: { type: boolean }
+        version: { type: integer }
+    TaxCodeAnswer:
+      type: object
+      required: [taxCode, replayed]
+      properties:
+        taxCode: { $ref: '#/components/schemas/TaxCode' }
+        replayed: { type: boolean }
+    Quotation:
+      type: object
+      required: [id, projectId, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+    QuotationStoredTotals:
+      type: [object, 'null']
+      description: Totals stored when the version was sent; null on a draft. Euro cents.
+      required: [netCents, taxCents, grossCents, costCents]
+      properties:
+        netCents: { type: integer }
+        taxCents: { type: integer }
+        grossCents: { type: integer }
+        costCents: { type: [integer, 'null'] }
+    QuotationRevision:
+      type: object
+      required:
+        [
+          id,
+          quotationId,
+          number,
+          basedOnId,
+          title,
+          state,
+          version,
+          createdBy,
+          createdAt,
+          sentAt,
+          decidedAt,
+          decidedBy,
+          totals,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        quotationId: { type: string, format: uuid }
+        number: { type: integer, minimum: 1, maximum: 50 }
+        basedOnId: { type: [string, 'null'], format: uuid }
+        title: { type: string }
+        state: { type: string, enum: [draft, in-review, accepted, rejected] }
+        version: { type: integer }
+        createdBy: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+        sentAt: { type: [string, 'null'], format: date-time }
+        decidedAt: { type: [string, 'null'], format: date-time }
+        decidedBy: { type: [string, 'null'], format: uuid }
+        totals: { $ref: '#/components/schemas/QuotationStoredTotals' }
+    QuotationSummary:
+      allOf:
+        - $ref: '#/components/schemas/Quotation'
+        - type: object
+          required: [revisions, budgetRevisionId]
+          properties:
+            revisions: { type: array, items: { $ref: '#/components/schemas/QuotationRevision' } }
+            budgetRevisionId: { type: [string, 'null'], format: uuid }
+    QuotationAnswer:
+      type: object
+      required: [quotation, replayed]
+      properties:
+        quotation: { $ref: '#/components/schemas/QuotationSummary' }
+        replayed: { type: boolean }
+    QuotationLineInput:
+      type: object
+      required: [id, kind, description, quantityThousandths, unit, unitPriceCents, taxCodeId]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [labour, material, machine, other] }
+        description: { type: string, minLength: 1, maxLength: 200 }
+        quantityThousandths: { type: integer, minimum: 1, maximum: 1000000000 }
+        unit:
+          type: string
+          enum:
+            [
+              piece,
+              metre,
+              square-metre,
+              cubic-metre,
+              kilogram,
+              tonne,
+              litre,
+              bag,
+              roll,
+              box,
+              pack,
+              hour,
+              day,
+              lump-sum,
+            ]
+        unitPriceCents: { type: integer, minimum: 0, maximum: 1000000000 }
+        unitCostCents: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        taxCodeId: { type: string, format: uuid }
+    QuotationLine:
+      description: >-
+        One line of one version; B3 links invoice lines to an accepted version's lines by id. netCents is quantity ×
+        unit price ÷ 1000 rounded half up.
+      allOf:
+        - $ref: '#/components/schemas/QuotationLineInput'
+        - type: object
+          required: [revisionId, position, sourceLineId, taxLabel, taxRateBasisPoints, netCents]
+          properties:
+            revisionId: { type: string, format: uuid }
+            position: { type: integer, minimum: 1, maximum: 200 }
+            sourceLineId: { type: [string, 'null'], format: uuid }
+            taxLabel: { type: string }
+            taxRateBasisPoints: { type: integer }
+            netCents: { type: integer }
+    QuotationTotals:
+      type: object
+      description: Rounded lines added up; tax rounded half up once per tax code; gross = net + tax. Euro cents.
+      required: [netCents, taxCents, grossCents, costCents, marginCents, byTaxCode]
+      properties:
+        netCents: { type: integer }
+        taxCents: { type: integer }
+        grossCents: { type: integer }
+        costCents: { type: [integer, 'null'] }
+        marginCents: { type: [integer, 'null'] }
+        byTaxCode:
+          type: array
+          items:
+            type: object
+            required: [taxCodeId, label, rateBasisPoints, baseCents, taxCents]
+            properties:
+              taxCodeId: { type: string, format: uuid }
+              label: { type: string }
+              rateBasisPoints: { type: integer }
+              baseCents: { type: integer }
+              taxCents: { type: integer }
+    QuotationRevisionView:
+      allOf:
+        - $ref: '#/components/schemas/QuotationRevision'
+        - type: object
+          required: [lines, computed]
+          properties:
+            lines: { type: array, items: { $ref: '#/components/schemas/QuotationLine' } }
+            computed: { $ref: '#/components/schemas/QuotationTotals' }
+    QuotationRevisionAnswer:
+      type: object
+      required: [revision, replayed]
+      properties:
+        revision: { $ref: '#/components/schemas/QuotationRevisionView' }
+        replayed: { type: boolean }
     LendingNote:
       type: object
       required:
@@ -9236,6 +11073,37 @@ components:
       required: [note]
       properties:
         note: { $ref: '#/components/schemas/LendingNote' }
+    WelcomeRecord:
+      description: A new worker's welcome (BC44, ADR 0065). No free text, no copy of what was said.
+      type: object
+      required:
+        [id, engagementId, accompaniedByWorkerId, welcomedOn, organiserUserId, version, recordedAt]
+      properties:
+        id: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        accompaniedByWorkerId: { type: [string, 'null'], format: uuid }
+        welcomedOn: { type: string, format: date }
+        organiserUserId: { type: string, format: uuid }
+        version: { type: integer }
+        recordedAt: { type: string, format: date-time }
+    WelcomeAnswer:
+      type: object
+      required: [welcome]
+      properties:
+        welcome: { $ref: '#/components/schemas/WelcomeRecord' }
+        replayed: { type: boolean }
+    WorkstationSheet:
+      description: >-
+        An agency engagement's workstation sheet (BC44, ADR 0065): its number and date, never its content, and whether
+        health surveillance applies as yes, no or unknown, never a health fact.
+      type: object
+      required: [sheetNumber, sheetDate, healthSurveillance, version]
+      properties:
+        engagementId: { type: string, format: uuid }
+        sheetNumber: { type: [string, 'null'], minLength: 1, maxLength: 40 }
+        sheetDate: { type: [string, 'null'], format: date }
+        healthSurveillance: { type: string, enum: [yes, no, unknown] }
+        version: { type: integer }
     VehiclePaperKind:
       type: string
       enum: [inspection-certificate, exceptional-transport]

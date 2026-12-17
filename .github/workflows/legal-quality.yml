@@ -5,16 +5,30 @@
 #
 # Every output is computed once and handed to the steps that use it. Change-aware routing
 # (.github/scripts/legal-change-scope.py) skips only work whose inputs did not change: compatibility tests and
-# determinism repeats run when the factory's code or contracts change, on main and on manual runs; a proposition
-# correction, new research or review results run the full-corpus pipeline once; Markdown-only changes run nothing.
+# determinism repeats run when the factory's code or contracts change, on manual and nightly runs, or when
+# the comparison cannot be verified. Data-only PRs, verified main pushes and exact integration-group dispatches
+# run the full-corpus pipeline once; Markdown-only PRs run nothing.
 # The protocol, guard and factory tests are not repeated here: required CI (ci.yml, legal_index) runs them.
 name: LR7 legal quality pipeline
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run comprehensive LR7 checks and determinism repeats
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 3 * * *'
   pull_request:
     paths:
       - 'scripts/legalfactory/**'
       - 'scripts/legal-factory.py'
+      - 'scripts/legal-review.py'
+      - 'scripts/legal-index.py'
+      - 'docs/legal-knowledge/proposition.schema.json'
+      - '.github/scripts/run-parallel.sh'
+      - '.github/scripts/apt-install.sh'
+      - '.nvmrc'
       - 'scripts/legal-lr7-*.py'
       - 'scripts/test-legal-lr7-*.py'
       - 'scripts/test-legal-quality.py'
@@ -34,6 +48,12 @@ on:
     paths:
       - 'scripts/legalfactory/**'
       - 'scripts/legal-factory.py'
+      - 'scripts/legal-review.py'
+      - 'scripts/legal-index.py'
+      - 'docs/legal-knowledge/proposition.schema.json'
+      - '.github/scripts/run-parallel.sh'
+      - '.github/scripts/apt-install.sh'
+      - '.nvmrc'
       - 'scripts/legal-lr7-*.py'
       - 'scripts/test-legal-lr7-*.py'
       - 'scripts/test-legal-quality.py'
@@ -61,6 +81,8 @@ jobs:
     timeout-minutes: 25
     env:
       BASELINE: 1010f6d86f5121ce6b42cfc43b64b69c545d7df8 # LR7-D baseline cohort commit
+      # Emit LR7-E counts from the freshly computed LR7-D projection, not an external report.
+      LR7_CI_RETRIEVAL_COUNTS: 'true'
     steps:
       # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
       # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
@@ -77,6 +99,8 @@ jobs:
 
       - name: Classify changes
         id: scope
+        env:
+          LR7_FULL: ${{ inputs.full }}
         run: |
           python3 .github/scripts/test-legal-change-scope.py
           python3 .github/scripts/legal-change-scope.py
@@ -119,61 +143,43 @@ jobs:
             lr7-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl', 'scripts/legal-review.py', 'scripts/legal-index.py') }}-
             lr7-${{ steps.pdftotext.outputs.version }}-
 
-      - name: LR7-A rejection inventory
+      - name: Generate independent LR7 inventory and quality projections in parallel
         if: steps.scope.outputs.reconcile == 'true'
         env:
           REPEAT: ${{ steps.scope.outputs.repeat }}
         run: |
-          python3 scripts/legal-factory.py rejection-inventory --output "$RUNNER_TEMP/lr7-a"
-          if [ "$REPEAT" = true ]; then
-            python3 scripts/legal-factory.py rejection-inventory --output "$RUNNER_TEMP/lr7-a-repeat"
-            diff -r "$RUNNER_TEMP/lr7-a" "$RUNNER_TEMP/lr7-a-repeat"
-          fi
-          sed '/^## Every rejected ID/,$d' "$RUNNER_TEMP/lr7-a/rejection-inventory.md" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: LR7-B quality projection
-        if: steps.scope.outputs.reconcile == 'true'
-        env:
-          REPEAT: ${{ steps.scope.outputs.repeat }}
-        run: |
-          asof=$(git log -1 --format=%cs)
-          python3 scripts/legal-factory.py quality-assessment --as-of "$asof" --output "$RUNNER_TEMP/lr7-b"
-          if [ "$REPEAT" = true ]; then
-            python3 scripts/legal-factory.py quality-assessment --as-of "$asof" --output "$RUNNER_TEMP/lr7-b-repeat"
-            diff -r "$RUNNER_TEMP/lr7-b" "$RUNNER_TEMP/lr7-b-repeat"
-          fi
-          cat "$RUNNER_TEMP/lr7-b/quality-baseline.md" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: LR7-C reconciliation of the baseline cohort
-        if: steps.scope.outputs.reconcile == 'true'
-        env:
-          REPEAT: ${{ steps.scope.outputs.repeat }}
-        run: |
-          for target in lr7-c $([ "$REPEAT" = true ] && echo lr7-c-repeat); do
-            python3 scripts/legal-lr7-c.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-b/quality-projection.json" --cohort docs/legal-knowledge/review/lr7-c-cohort.json --output "$RUNNER_TEMP/$target"
-          done
-          if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-c" "$RUNNER_TEMP/lr7-c-repeat"; fi
-          cat "$RUNNER_TEMP/lr7-c/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: LR7-D evidence-validated projection and remediation routing
-        if: steps.scope.outputs.reconcile == 'true'
-        env:
-          REPEAT: ${{ steps.scope.outputs.repeat }}
-        run: |
-          git fetch --no-tags --depth=1 origin "$BASELINE"
-          mkdir -p "$RUNNER_TEMP/lr7-d-baseline" "$RUNNER_TEMP/lr7-d-quality" "$RUNNER_TEMP/lr7-evidence-cache"
-          git archive "$BASELINE" docs/legal-knowledge/propositions | tar -x -C "$RUNNER_TEMP/lr7-d-baseline"
+          set -euo pipefail
+          export ASOF="$(git log -1 --format=%cs)"
+          mkdir -p "$RUNNER_TEMP/lr7-d-quality" "$RUNNER_TEMP/lr7-evidence-cache"
           cache="$RUNNER_TEMP/lr7-evidence-cache/evidence-cache.json"
           if [ -f "$cache" ]; then cp "$cache" "$RUNNER_TEMP/lr7-d-quality/evidence-cache.json"; fi
-          asof=$(git log -1 --format=%cs)
-          python3 scripts/legal-factory.py quality-assessment --as-of "$asof" --validate-evidence --output "$RUNNER_TEMP/lr7-d-quality"
+          # Each command reads the same immutable checkout and writes its own output directory.
+          # Only the evidence-validated projection writes the evidence/extraction caches.
+          bash .github/scripts/run-parallel.sh \
+            'LR7-A rejection inventory::set -euo pipefail; python3 scripts/legal-factory.py rejection-inventory --output "$RUNNER_TEMP/lr7-a"; if [ "$REPEAT" = true ]; then python3 scripts/legal-factory.py rejection-inventory --output "$RUNNER_TEMP/lr7-a-repeat"; diff -r "$RUNNER_TEMP/lr7-a" "$RUNNER_TEMP/lr7-a-repeat"; fi' \
+            'LR7-B quality projection::set -euo pipefail; python3 scripts/legal-factory.py quality-assessment --as-of "$ASOF" --output "$RUNNER_TEMP/lr7-b"; if [ "$REPEAT" = true ]; then python3 scripts/legal-factory.py quality-assessment --as-of "$ASOF" --output "$RUNNER_TEMP/lr7-b-repeat"; diff -r "$RUNNER_TEMP/lr7-b" "$RUNNER_TEMP/lr7-b-repeat"; fi' \
+            'LR7-D evidence-validated projection::set -euo pipefail; python3 scripts/legal-factory.py quality-assessment --as-of "$ASOF" --validate-evidence --output "$RUNNER_TEMP/lr7-d-quality"'
           cp "$RUNNER_TEMP/lr7-d-quality/evidence-cache.json" "$cache"
-          for target in lr7-d $([ "$REPEAT" = true ] && echo lr7-d-repeat); do
-            python3 scripts/legal-lr7-d.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --baseline-dir "$RUNNER_TEMP/lr7-d-baseline/docs/legal-knowledge/propositions" --baseline-commit "$BASELINE" --output "$RUNNER_TEMP/$target"
-          done
-          if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi
           git diff --exit-code
+          sed '/^## Every rejected ID/,$d' "$RUNNER_TEMP/lr7-a/rejection-inventory.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/lr7-b/quality-baseline.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Reconcile LR7-C and route LR7-D in parallel
+        if: steps.scope.outputs.reconcile == 'true'
+        env:
+          REPEAT: ${{ steps.scope.outputs.repeat }}
+        run: |
+          set -euo pipefail
+          # Both commands consume immutable completed projections and write disjoint output
+          # directories. LR7-D alone fetches and extracts its pinned historical baseline.
+          # Keep each determinism repeat, and fail the job if either lane fails.
+          bash .github/scripts/run-parallel.sh \
+            'LR7-C reconciliation::set -euo pipefail; for target in lr7-c $([ "$REPEAT" = true ] && echo lr7-c-repeat); do python3 scripts/legal-lr7-c.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-b/quality-projection.json" --cohort docs/legal-knowledge/review/lr7-c-cohort.json --output "$RUNNER_TEMP/$target"; done; if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-c" "$RUNNER_TEMP/lr7-c-repeat"; fi' \
+            'LR7-D remediation routing::set -euo pipefail; git fetch --no-tags --depth=1 origin "$BASELINE"; mkdir -p "$RUNNER_TEMP/lr7-d-baseline"; git archive "$BASELINE" docs/legal-knowledge/propositions | tar -x -C "$RUNNER_TEMP/lr7-d-baseline"; for target in lr7-d $([ "$REPEAT" = true ] && echo lr7-d-repeat); do python3 scripts/legal-lr7-d.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --baseline-dir "$RUNNER_TEMP/lr7-d-baseline/docs/legal-knowledge/propositions" --baseline-commit "$BASELINE" --output "$RUNNER_TEMP/$target"; done; if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi'
+          git diff --exit-code
+          cat "$RUNNER_TEMP/lr7-c/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/lr7-d/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
+          python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))["summary"], sort_keys=True))' "$RUNNER_TEMP/lr7-d/reconciliation.json"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: steps.scope.outputs.reconcile == 'true'
@@ -197,20 +203,37 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+      - name: LR7 source-triggered reassessment discovery
+        if: steps.scope.outputs.reconcile == 'true'
+        run: |
+          python3 scripts/legal-factory.py source-rechecks --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --output "$RUNNER_TEMP/lr7-source-rechecks" >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.scope.outputs.reconcile == 'true'
+        with:
+          name: lr7-source-rechecks
+          path: ${{ runner.temp }}/lr7-source-rechecks/source-rechecks.json
+          retention-days: 30
+          if-no-files-found: error
+
       - name: LR7-E retrieval modes at the commit date
         if: steps.scope.outputs.reconcile == 'true'
         env:
           REPEAT: ${{ steps.scope.outputs.repeat }}
         run: |
-          # Reuses the evidence cache LR7-D just filled; nothing is written to the repository.
-          mkdir -p .cache/legal-quality
-          cp "$RUNNER_TEMP/lr7-evidence-cache/evidence-cache.json" .cache/legal-quality/evidence-cache.json
-          asof=$(git log -1 --format=%cs)
-          python3 scripts/legal-factory.py retrieve --as-of "$asof" --counts > "$RUNNER_TEMP/lr7-e-counts.json"
+          # The validated projection generated these counts in the same process, using the same as-of date.
+          cp "$RUNNER_TEMP/lr7-d-quality/retrieval-counts.json" "$RUNNER_TEMP/lr7-e-counts.json"
           if [ "$REPEAT" = true ]; then
+            # On comprehensive runs independently rebuild and compare with the normal retrieval command.
+            mkdir -p .cache/legal-quality
+            cp "$RUNNER_TEMP/lr7-evidence-cache/evidence-cache.json" .cache/legal-quality/evidence-cache.json
+            asof=$(git log -1 --format=%cs)
             python3 scripts/legal-factory.py retrieve --as-of "$asof" --counts | diff "$RUNNER_TEMP/lr7-e-counts.json" -
           fi
           git diff --exit-code
+          cp "$RUNNER_TEMP/lr7-e-counts.json" "$RUNNER_TEMP/lr7-d/retrieval-counts.json"
+          cat "$RUNNER_TEMP/lr7-e-counts.json"
           { echo '### LR7-E retrieval modes'; echo '```json'; cat "$RUNNER_TEMP/lr7-e-counts.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep

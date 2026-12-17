@@ -10,6 +10,9 @@ import sys
 spec = importlib.util.spec_from_file_location("backlog", pathlib.Path(__file__).with_name("legal-acquisition-backlog.py"))
 b = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b)
+review_spec = importlib.util.spec_from_file_location("review_queue", pathlib.Path(__file__).with_name("legal-acquisition-review-queue.py"))
+review_queue = importlib.util.module_from_spec(review_spec)
+review_spec.loader.exec_module(review_queue)
 
 
 class BacklogTests(unittest.TestCase):
@@ -112,6 +115,9 @@ class BacklogTests(unittest.TestCase):
             candidate = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=eng")
             rows, batch = b.build(root, [archived], [candidate], {}, set(), {}, set(), {}, "2026-12-16", 10)
             self.assertEqual(rows[0]["status"], "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW")
+            self.assertEqual(rows[0]["otherManifestations"][0]["sha256"], archived["sha256"])
+            self.assertEqual(rows[0]["otherManifestations"][0]["url"], archived["url"])
+            self.assertNotEqual(rows[0]["otherManifestations"][0]["identity"], rows[0]["identity"])
             self.assertFalse(batch)
 
     def test_attempts_distinguish_temporary_transport_and_manual_failures(self):
@@ -188,6 +194,128 @@ class BacklogTests(unittest.TestCase):
                             str(previous),str(batch),str(report),str(output)],check=True)
             self.assertEqual(json.loads(output.read_text()), original)
 
+    def test_candidate_review_handoff_persists_until_archive(self):
+        row = {"key":"k","identity":["EU"],"sourceIds":["test"],"status":"CANDIDATE_AWAITING_REVIEW",
+               "constructionFindingCount":2,"propositionIds":["p1","p2"]}
+        artifact = {"sourceId":"test","sha256":"a"*64,"runId":"123","expectedExpiryDay":"2026-12-22"}
+        state = {"k":{"outcome":"DOWNLOADED_UNREVIEWED","sha256":"a"*64,"candidateArtifact":artifact,
+                      "nextAttempt":"2026-12-22"}}
+        self.assertEqual(b.failure_state(state,"k","2026-12-16"),"CANDIDATE_AWAITING_REVIEW")
+        result = review_queue.project({"rows":[row]}, state, "2026-12-16")
+        self.assertEqual(result["items"][0]["status"],"AWAITING_INDEPENDENT_SOURCE_REVIEW")
+        self.assertEqual(result["items"][0]["legalForce"],"UNVERIFIED")
+        self.assertEqual(review_queue.project({"rows":[row]},state,"2026-12-22")["items"][0]["status"],
+                         "REVIEW_ARTIFACT_EXPECTED_EXPIRED")
+        row["status"] = "SOURCE_NOT_INDEXED"
+        self.assertFalse(review_queue.project({"rows":[row]},state,"2026-12-16")["items"])
+
+    def test_handoff_routes_archived_alternative_and_preserves_historical_leads(self):
+        digest = "a" * 64
+        url = "https://example.org/candidate"
+        candidate = {"id": "test", "url": url, "title": "Synthetic", "authority": "LEGISLATION"}
+        row = {"key": "k", "identity": ["EU"], "sourceIds": ["test"],
+               "status": "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW",
+               "otherManifestations": [{"id": "test", "state": "SOURCE_NOT_REVIEWED", "sha256": "b" * 64}],
+               "candidates": [candidate], "constructionFindingCount": 0, "propositionIds": [],
+               "historicalAffectedPropositionIds": ["p1"], "historicalP0P1ConstructionLeadIds": ["p1"]}
+        state = {"k": {"outcome": "DOWNLOADED_UNREVIEWED", "sha256": digest, "url": url,
+                       "candidateArtifact": {"sourceId": "test", "sha256": digest, "runId": "123",
+                                             "expectedExpiryDay": "2026-12-23"}}}
+        result = review_queue.project({"rows": [row]}, state, "2026-12-16")
+        item = result["items"][0]
+        self.assertEqual(result["counts"], {"ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW": 1})
+        self.assertEqual(result["artifactCounts"], {"AWAITING_INDEPENDENT_SOURCE_REVIEW": 1})
+        self.assertEqual(item["candidate"], candidate)
+        self.assertEqual(item["archiveAlternatives"], row["otherManifestations"])
+        self.assertEqual(item["historicalAffectedPropositionIds"], ["p1"])
+        self.assertFalse(item["archiveApprovalGranted"])
+        self.assertEqual(item["legalForce"], "UNVERIFIED")
+        row["status"] = "CANDIDATE_AWAITING_REVIEW"
+        row["otherManifestations"] = []
+        self.assertEqual(review_queue.project({"rows": [row]}, state, "2026-12-16")["counts"],
+                         {"AWAITING_INDEPENDENT_SOURCE_REVIEW": 1})
+
+    def test_published_review_routes_exact_bytes_to_import_preflight(self):
+        import copy
+        digest = "a" * 64
+        url = "https://example.invalid/act"
+        candidate = {"id":"test","title":"Synthetic act","url":url,"authority":"LEGISLATION"}
+        row = {"key":"k","identity":["EU"],"sourceIds":["test"],"status":"CANDIDATE_AWAITING_REVIEW",
+               "candidates":[candidate],"constructionFindingCount":0,"propositionIds":[]}
+        artifact = {"sourceId":"test","sha256":digest,"bytes":100,"runId":"123","artifactId":"456",
+                    "artifactName":"legal-source-candidates","expectedExpiryDay":"2026-12-22"}
+        state = {"k":{"outcome":"DOWNLOADED_UNREVIEWED","sha256":digest,"url":url,"candidateArtifact":artifact}}
+        source = dict(candidate, rawSha256=digest, rawBytes=100, status="VERIFIED", format="html",
+                      language="nl", version="original", legalForce="UNVERIFIED",
+                      review={"reviewer":"synthetic-test","decision":"APPROVE_ARCHIVE",
+                              "notes":"Synthetic fixture only.","reviewedSha256":digest,
+                              "checks":{k:"PASS" for k in ("identity","version","language","completeness",
+                                                         "provenance","copyright","privacy","archiveSafety")}})
+        manifest = {"schemaVersion":"1.0.0","runId":"123","artifactId":"456",
+                    "artifactName":"legal-source-candidates","sources":[source]}
+        def item(day="2026-12-17", m=manifest):
+            return review_queue.project({"rows":[row]}, state, day, [("reviewed.json",m)])["items"][0]
+        routed = item()
+        self.assertEqual(routed["status"], "REVIEWED_IMPORT_PENDING_VALIDATION")
+        self.assertEqual(routed["publishedReviewManifests"][0]["sha256"], digest)
+        self.assertFalse(routed["archiveApprovalGranted"])
+        self.assertEqual(routed["legalForce"], "UNVERIFIED")
+        for field, value in (("rawSha256","b"*64),("rawBytes",101),("url",url+"-other"),
+                             ("legalForce","IN_FORCE"),("authority","CAO")):
+            mismatch = copy.deepcopy(manifest)
+            mismatch["sources"][0][field] = value
+            self.assertEqual(item(m=mismatch)["status"], "AWAITING_INDEPENDENT_SOURCE_REVIEW")
+        mismatch = copy.deepcopy(manifest)
+        mismatch["runId"] = "999"
+        self.assertFalse(item(m=mismatch)["publishedReviewManifests"])
+        mismatch = copy.deepcopy(manifest)
+        mismatch["artifactId"] = "999"
+        self.assertFalse(item(m=mismatch)["publishedReviewManifests"])
+        mismatch = copy.deepcopy(manifest)
+        mismatch["sources"][0]["review"]["checks"]["privacy"] = "UNKNOWN"
+        self.assertFalse(item(m=mismatch)["publishedReviewManifests"])
+        self.assertEqual(item("2026-12-22")["status"], "REVIEW_ARTIFACT_EXPECTED_EXPIRED")
+        row["status"] = "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW"
+        self.assertEqual(item()["status"], "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW")
+        row["status"] = "REGISTRY_WAIT_OR_RESTRICTED"
+        self.assertNotEqual(item()["status"], "REVIEWED_IMPORT_PENDING_VALIDATION")
+        row["status"] = "SOURCE_NOT_INDEXED"
+        self.assertFalse(review_queue.project({"rows":[row]}, state, "2026-12-17",
+                                              [("reviewed.json",manifest)])["items"])
+
+    def test_review_manifest_discovery_ignores_legacy_and_reports_invalid(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "legal-acquisition-reviewed-2026-12-07.json").write_text(json.dumps({"sources":[]}))
+            (docs / "legal-acquisition-reviewed-2026-12-16.json").write_text(json.dumps({"schemaVersion":"1.0.0","sources":[]}))
+            (docs / "legal-acquisition-reviewed-invalid.json").write_text("{")
+            records, diagnostics = review_queue.reviewed_manifests(root)
+            self.assertEqual([name for name, _ in records], ["legal-acquisition-reviewed-2026-12-16.json"])
+            self.assertEqual({r["status"] for r in diagnostics},
+                             {"LEGACY_OR_UNSUPPORTED_REVIEW_SCHEMA","INVALID_REVIEW_MANIFEST"})
+
+    def test_candidate_digest_checked_before_recording_artifact(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            script = pathlib.Path(__file__).with_name("legal-acquisition-attempts.py")
+            batch, report, output = root/"batch.json",root/"report.json",root/"attempts.json"
+            batch.write_text(json.dumps({"sources":[{"id":"test","backlogKey":"k","url":"https://example.org/a"}]}))
+            raw = b"candidate"
+            (root/"test.html").write_bytes(raw)
+            result = {"id":"test","outcome":"DOWNLOADED_UNREVIEWED","file":"test.html","bytes":len(raw),
+                      "sha256":hashlib.sha256(raw).hexdigest()}
+            report.write_text(json.dumps({"results":[result]}))
+            command = [sys.executable,str(script),str(root/"previous.json"),str(batch),str(report),str(output)]
+            subprocess.run(command,check=True)
+            data = json.loads(output.read_text())
+            self.assertEqual(data["k"]["candidateArtifact"]["sha256"],result["sha256"])
+            self.assertEqual(data["k"]["candidateArtifact"]["validation"],"TRANSPORT_ONLY_UNREVIEWED")
+            (root/"test.html").write_bytes(b"corrupted")
+            self.assertNotEqual(subprocess.run(command,capture_output=True).returncode,0)
+
 
 if __name__ == "__main__":
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("test-legal-acquisition-review-recovery.py"))], check=True)
     unittest.main()

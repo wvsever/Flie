@@ -147,6 +147,38 @@ def dependency_order(rows):
     return ordered, set()
 
 
+
+def profiled_answer(ex, raw, name, session, commit, problem, lane):
+    """Observe the complete answer attempt, including durable storage, without changing its outcome."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return ex.answer(raw, name, session, commit, problem, lane="all")
+    started = time.monotonic()
+    response = None
+    outcome = "interrupted"
+    try:
+        response = ex.answer(raw, name, session, commit, problem, lane="all")
+        outcome = "answered" if response is not None else "already_answered_or_skipped"
+        return response
+    finally:
+        op = response.get("operation") if isinstance(response, dict) else None
+        status = response.get("status") if isinstance(response, dict) else None
+        row = {"operation": op if isinstance(op, str) and op in remote.OPERATIONS else "unknown",
+               "lane": lane if lane in remote.LANES else "unknown",
+               "outcome": outcome,
+               "status": status if status in ("OK", "INVALID", "NOT_FOUND", "CONFLICT", "STALE",
+                                              "FAILED", "ERROR") else None,
+               "wallSeconds": round(max(0, time.monotonic() - started), 3)}
+        if isinstance(response, dict):
+            execution = response.get("execution") or {}
+            start, end = timestamp(execution.get("startedAt")), timestamp(execution.get("completedAt"))
+            row["executorSeconds"] = round(end - start, 3) if start is not None and end is not None and end >= start else None
+        # Diagnostic output must never turn a durable response into a failed request.
+        try:
+            print("Factory answer timing v1: " + json.dumps(row, sort_keys=True), flush=True)
+        except OSError:
+            pass
+
+
 def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None,
                    pending_rows=None, known_pending=None, global_cycles=None, deferred=None):
     if not branch.startswith(remote.REQUEST_PREFIX):
@@ -189,7 +221,7 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 if deferred is not None:
                     deferred.add(branch)
                 continue
-        response = ex.answer(raw, name, session, commit, problem, lane="all")
+        response = profiled_answer(ex, raw, name, session, commit, problem, lane)
         if response is None:
             continue
         count += 1
@@ -409,10 +441,39 @@ def timestamp(value):
 def percentiles(values):
     """Nearest-rank quantiles; None rather than a fictitious zero for an empty sample."""
     if not values:
-        return {"samples": 0, "p50": None, "p95": None, "max": None}
+        return {"samples": 0, "min": None, "mean": None, "p50": None, "p90": None, "p95": None, "max": None}
     values = sorted(values)
-    return {"samples": len(values), "p50": round(values[(len(values) * 50 + 99) // 100 - 1], 2),
+    return {"samples": len(values), "min": round(values[0], 2), "mean": round(sum(values) / len(values), 2),
+            "p50": round(values[(len(values) * 50 + 99) // 100 - 1], 2),
+            "p90": round(values[(len(values) * 90 + 99) // 100 - 1], 2),
             "p95": round(values[(len(values) * 95 + 99) // 100 - 1], 2), "max": round(values[-1], 2)}
+
+
+def response_windows(log, answered, now, hours, statuses):
+    """Partition durable response IDs into adjacent (start, end] UTC windows.
+
+    Repeated response observations within the scan belong to their earliest observed commit;
+    Git commit time is not an independent legal outcome or proof of agent execution time.
+    """
+    boundary = now - hours * 3600
+    start = boundary - hours * 3600
+    observed = {}
+    duplicates = 0
+    for line in log.splitlines():
+        published, sep, subject = line.partition("\t")
+        words = subject.split()
+        if not (sep and published.isdigit() and start < int(published) <= now and len(words) == 3
+                and words[0] == "respond" and words[1] in answered and words[2] in statuses):
+            continue
+        candidate = (int(published), words[2])
+        if words[1] in observed:
+            duplicates += 1
+            observed[words[1]] = min(observed[words[1]], candidate)
+        else:
+            observed[words[1]] = candidate
+    current = {key: value for key, value in observed.items() if value[0] > boundary}
+    previous = {key: value for key, value in observed.items() if value[0] <= boundary}
+    return current, previous, duplicates
 
 
 def health_report(args, now=None):
@@ -446,20 +507,17 @@ def health_report(args, now=None):
                   key=lambda row: (-row["ageSeconds"], row["requestId"]))
     # The response branch is append-only. Every executor response commit has the subject
     # "respond <requestId> <status>". Count unique response IDs in the window from git metadata.
-    responses = {}
     since = now - args.hours * 3600
+    previous_start = since - args.hours * 3600
     statuses = {"OK", "INVALID", "NOT_FOUND", "CONFLICT", "STALE", "FAILED", "ERROR"}
-    if store.tip:
-        log = git("log", f"--since-as-filter=@{int(since)}", "--format=%ct%x09%s", store.tip)
-        for line in log.splitlines():
-            published, sep, subject = line.partition("\t")
-            words = subject.split()
-            if (sep and published.isdigit() and since <= int(published) <= now and len(words) == 3
-                    and words[0] == "respond" and words[1] in answered and words[2] in statuses):
-                responses.setdefault(words[1], (int(published), words[2]))
+    log = git("log", f"--since-as-filter=@{int(previous_start)}", "--format=%ct%x09%s", store.tip) if store.tip else ""
+    responses, previous, duplicate_observations = response_windows(log, answered, now, args.hours, statuses)
+    previous_outcomes = collections.Counter(status for _, status in previous.values())
     outcomes = collections.Counter(status for _, status in responses.values())
     durations, delays, queue_delays = [], [], []
     by_operation = collections.defaultdict(list)
+    queue_by_operation = collections.defaultdict(list)
+    persistence_by_operation = collections.defaultdict(list)
     unavailable = 0
     mismatches = 0
     sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
@@ -496,9 +554,32 @@ def health_report(args, now=None):
                 continue
             delays.append(published - created)
             queue_delays.append(started - created)
+            operation = response.get("operation")
+            operation = operation if isinstance(operation, str) and operation in remote.OPERATIONS else "unknown"
+            queue_by_operation[operation].append(started - created)
+            if completed is not None and started <= completed <= published:
+                persistence_by_operation[operation].append(published - completed)
         except (ValueError, TypeError, KeyError, AttributeError):
             unavailable += 1
-    return {"snapshotAt": datetime.datetime.fromtimestamp(now, datetime.timezone.utc).isoformat(),
+    def utc(epoch):
+        return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
+
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.2.0",
+            "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
+            "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
+                               "recentResponses": len(previous) if store.tip else None,
+                               "responsesPerHour": round(len(previous) / args.hours, 2) if store.tip else None,
+                               "responseStatuses": {status: previous_outcomes[status] for status in sorted(statuses)}
+                               if store.tip else None},
+            "responseCountDelta": len(responses) - len(previous) if store.tip else None,
+            "duplicateResponseObservationsInWindows": duplicate_observations,
+            "provenance": {"responseCommit": store.tip, "requestBranchCount": len(heads),
+                           "repositoryCommit": git("rev-parse", "HEAD").strip(),
+                           "timestampSource": "response Git committer timestamp", "nonAtomicSnapshot": True,
+                           "latencyTimestampSource": "executor timestamps and digest-bound agent createdAt",
+                           "coverage": "retained durable response history; request latency is a bounded current-window sample"},
+            "verifiedMaterialFindingClosure": {"count": None, "perHour": None,
+                                               "reason": "NOT_MEASURED_BY_EXECUTOR_REPORT"},
             "windowHours": args.hours, "requestBranches": len(heads), "currentRequestIds": len(occurrences),
             "currentAnsweredIds": len(set(occurrences) & answered), "currentUnansweredIds": len(unanswered),
             "duplicateRequestIds": sorted(key for key, count in occurrences.items() if count > 1),
@@ -510,6 +591,8 @@ def health_report(args, now=None):
             "responsesPerHour": round(len(responses) / args.hours, 2),
             "responsesPerMinute": round(len(responses) / (args.hours * 60), 3),
             "executionSecondsByOperation": {op: percentiles(times) for op, times in sorted(by_operation.items())},
+            "queueDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(queue_by_operation.items())},
+            "responsePersistenceDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(persistence_by_operation.items())},
             "responseStatuses": {status: outcomes[status] for status in sorted(statuses)},
             "executorErrorRate": round(outcomes["ERROR"] / len(responses), 6) if responses else None,
             "nonOkResponseRate": round((len(responses) - outcomes["OK"]) / len(responses), 6) if responses else None,

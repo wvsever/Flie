@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-780484206e126f8302d89d40",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-7804-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "92064923ba1cfd0f4478f3f9bff242902a060848",
+  "startedAt": "2026-12-17T00:23:24Z",
+  "completedAt": "2026-12-17T00:26:54Z",
+  "assigned": [
+    "lk-89b6c972-59ea-4061-b6e9-07c0fcfc398e",
+    "lk-8ad10d4e-eb25-4348-9d18-4e581ba43f43",
+    "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+    "lk-8dd7889d-af6a-4fb1-a544-18723cc51335",
+    "lk-8f4c20e9-9d37-4f15-a0e6-5a32c7b9d814",
+    "lk-92db15a6-c9e6-4ad2-8b10-a3f976e41d25",
+    "lk-945cff76-ad4f-4420-ac16-2a2dd4e5f6a7",
+    "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+    "lk-979efdf8-ebc0-419e-a15b-d0f7d4e5f6a7",
+    "lk-98b4b963-e73a-4fdb-a07f-3194d4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-89b6c972-59ea-4061-b6e9-07c0fcfc398e",
+      "inputSha256": "40aefddf204c904d325a65f2a19c1c29faaf42e601eed9d48fa77a00e52d325b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 7.13.1 (version 1527313, from 19 June 2025, no end or future version) sits in Title VII, chapter XIII, which covers deduction of production from offtake and the minimum return-supply compensation for decentralised production installations of at most 10 kVA; it reaches other schemes only where they refer to it (arts. 6.4.2, 7.16.1 and 7.16.2 refer to its first paragraph). The title 'Commissioning date baseline for decentralised production' and the actor text read as a general definition for all decentralised production, while other chapters use their own commissioning date (e.g. art. 7.11.4 uses the date of the admissible notification).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name chapter XIII (installations of at most 10 kVA) and the cross-referring arts. 6.4.2, 7.16.1 and 7.16.2 in the title or conditions, and state that other chapters may define commissioning differently.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty and the action only says 'subject to the special cases in the article'. The same article (passage p-f95007a6ebb61a4c924a33ae) sets two derogations from the first paragraph: for plug-in solar panels without an AREI inspection the commissioning is deemed to occur at first detection by the distribution operator via the digital meter or, failing detection, at notification by the grid user; and where the network operator objectively establishes energy fraud (Energy Decree art. 1.1.3, 40°/1, c)) it sets the commissioning date itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both derogations as exceptions with quotes from the second and third paragraphs of art. 7.13.1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor text names a date, not a party; for a definition record state who applies it (distribution network operator, supplier, VEKA when calculating premiums).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6335e5fb2627cd1a69946534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95007a6ebb61a4c924a33ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ca85720a8684931892f30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "40aefddf204c904d325a65f2a19c1c29faaf42e601eed9d48fa77a00e52d325b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company that owns or installs small (max 10 kVA) decentralised production such as rooftop PV meets this commissioning-date rule; Flanders only.",
+        "blind": true
+      },
+      "notes": "Text verified against archived version 1527313 of art. 7.13.1; no future version in the archive and not amended by the decree of 29 May 2026. No duplicate: lk-0de749f3 only uses the definition inside an art. 7.13.2, § 5 rule."
+    },
+    {
+      "propositionId": "lk-8ad10d4e-eb25-4348-9d18-4e581ba43f43",
+      "inputSha256": "6c612f68ec23acc48d15fc1c2a18ced80bfd94184b5041c9846ef85df4fc1e9d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Actor 'Selected beneficiary' and the title do not say which scheme applies. The rule is art. 7.11.3, § 4 (version 1526516, from 20 May 2025, no end or future version) in Title VII, chapter XI: investment support allocated by call for new solar installations with inverter AC power above 25 kW and onshore wind turbines above 10 kWe up to 300 kWe (art. 7.11.1, § 1). The call system remains in force (art. 7.11.1, § 2: a call at least every 18 months); individual ministerial calls are not archived. Read alone, the record could be applied to any selected support project.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the chapter XI call (art. 7.11.1, § 1 installation scope) in the title, actor and conditions, as the sibling record lk-39c9e953 does, and state that individual calls and their dates are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The same sentence group sets the consequence of a late security: the applicant is excluded from the chapter XI call for one year from service of the decision. Sibling lk-39c9e953 states in its limitations that this exclusion is covered by this record, but this record does not state it. Add it as a consequence here or as its own record and correct the sibling note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecf43a8fbdd277a399c90840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b719c1c8ac02a8a777a3f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-334463479cb2deee4dc8f1bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Ministerial calls under Energiebesluit art. 7.11.1, § 2 (not archived)"],
+      "attestation": {
+        "propositionSha256": "6c612f68ec23acc48d15fc1c2a18ced80bfd94184b5041c9846ef85df4fc1e9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company selected in a chapter XI call for a solar installation above 25 kW AC on its own premises would carry this 60-day security duty; Flanders only.",
+        "blind": true
+      },
+      "notes": "Quote verified against art. 7.11.3, § 4, version 1526516. lk-39c9e953 covers the amount (7.5%, at least EUR 2,000) of the same paragraph: different rule, not a duplicate."
+    },
+    {
+      "propositionId": "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+      "inputSha256": "7db13f3e332e7b247a0b6bbf893a80994bcfa8f6901ed4d4eb2d5e00ca6680a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/unresolvedReferences",
+          "explanation": "The DEPENDS_ON reference to ministerial decision art. 88 is left unresolved although lk-bca99eb1-7d65-4721-a8f6-6828c5dbf14a already states the art. 88 upload rule; link it instead of restating art. 88 in the condition, and note that art. 88 is the ministerial decree of 28 December 2018 whose archive date is not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Add that the EPB chapter applies only to buildings where energy is used to reach a specific indoor temperature and that need an urban-planning permit or notification (Energiebesluit art. 9.1.1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ec5adbee88f494fa282b8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-178946586d0394fad5f95734",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7908203bfcd3cc5d4df1de",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fc8e9fed9e8fa6e8294d4a28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f169496f18afcd46bead69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d360b2ccccb92167894800c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7db13f3e332e7b247a0b6bbf893a80994bcfa8f6901ed4d4eb2d5e00ca6680a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule empowers the Flemish minister; a construction company is affected only indirectly through the EPB reporter's supporting documents for EPB works in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.32, § 2 verified in version 1454279 (from 10 September 2022, no future version; not amended by the decree of 29 May 2026). Art. 88 of the ministerial decree verified in its version from 19 December 2022. Not a duplicate of lk-d3b6a51c (art. 9.1.32/1)."
+    },
+    {
+      "propositionId": "lk-8dd7889d-af6a-4fb1-a544-18723cc51335",
+      "inputSha256": "7b9842612cbc6873c3507a0e33019aeafa9e77f7f14a291ad3d2ca7a40edf368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 66 of the decree of 29 May 2026 is quoted correctly, but it concerns applications under art. 6.4.1/5/2, §§ 1, 2 and 4, whereas this rule concerns premiums under arts. 6.4.1/1/1 and 6.4.1/5/1; the ten-year sentence is word-for-word the same in version 1545978 (from 1 January 2027; art. 18 of that decree only changes § 5). Say that the transition does not change the content of this rule. The underlying premiums of 6.4.1/1/1 and 6.4.1/5/1 remain open for applications (e.g. heat pump rows up to 31 December 2027).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7b9842612cbc6873c3507a0e33019aeafa9e77f7f14a291ad3d2ca7a40edf368",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or holds a real right in a non-residential own-use building in Flanders can be an investor under art. 6.4.1/5/1 and so meet this ten-year bar.",
+        "blind": true
+      },
+      "notes": "Twin lk-bff6e9cc (version from 2027) checked: same wording, correct versioning, not a duplicate. Five-year rule lk-9f291f8a is a separate sentence. Version 1527401 verified, end 31 December 2026."
+    },
+    {
+      "propositionId": "lk-8f4c20e9-9d37-4f15-a0e6-5a32c7b9d814",
+      "inputSha256": "54c353177783daac29bcf346564696daca86d500b7dc04f06b36702c3d4905e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The text sets eligibility conditions for recognition ('om ... erkend te kunnen worden ... voldoet'), not a free-standing obligation; kind 'obligation' could be read as a duty. Consider an eligibility/condition kind. Linked rules: art. 8.1.2/1 (every person who inspects on site meets art. 8.1.1) and art. 8.3.1 (exam pass marks); future art. 8.1.2/2 (from 1 January 2030) adds incompatibility with acting as contractor for the same building.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bba8ab5eababfd8a5afd3766",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2b42cae62140f68cc8e49dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76ef5d20c98565943a15292d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "54c353177783daac29bcf346564696daca86d500b7dc04f06b36702c3d4905e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Recognition conditions for energy experts type A or D bind candidate experts, not a construction company as such; Flanders only.",
+        "blind": true
+      },
+      "notes": "Art. 8.1.1 version 1431002 (from 1 January 2025, no future version) verified; the three conditions are cumulative and the training certificate applies to type A only, as stated."
+    },
+    {
+      "propositionId": "lk-92db15a6-c9e6-4ad2-8b10-a3f976e41d25",
+      "inputSha256": "a2561bd2de69cb5c3aefa35cb510a17313a118ec966f41fce83bcb7089c7391c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "'heeft alleen toegang' limits a database access right; it is a restriction on access scope rather than a duty to act. Kind 'obligation' and action 'Access only ...' could be phrased as an access restriction. Further ministerial access rules (art. 9.2.2, § 1, last sentence) are not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-931d380e7e54a100c7b454ad",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-87a2253a8cda9ee0c41eafd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a8057ae51bfcd332c3f31e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a2561bd2de69cb5c3aefa35cb510a17313a118ec966f41fce83bcb7089c7391c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule limits EPC database access for type A energy experts and does not apply to a construction company as such.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.2, § 1, version 1431009 (from 20 August 2021, no future version) verified; art. 9.2.5/1 (common-parts EPC) exists in the current version."
+    },
+    {
+      "propositionId": "lk-945cff76-ad4f-4420-ac16-2a2dd4e5f6a7",
+      "inputSha256": "fcee1b080393bd8747ce31664af0c95673661ccc5979a329e42c875a92918e03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The agreement must set out ten items (1° to 10° of art. 3.1.60, first paragraph); the record quotes only 1° and 2°. List the other eight required contents (type of data, categories of data subjects, art. 32 GDPR measures, written instructions, confidentiality, sub-processor consent, assistance, erasure or return) or say the list is partial. The reference to the 'Energiedecreet van 8 mei 2006' is a source error for 2009, already noted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec83b66394d2917601d52ce8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-945cff76ad4f34204c162a2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459e3f7fe231ba0cdc2621a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fcee1b080393bd8747ce31664af0c95673661ccc5979a329e42c875a92918e03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds Flemish electricity and gas network operators that use processors; a construction company is not the actor.",
+        "blind": true
+      },
+      "notes": "Art. 3.1.60 version 1377048 (from 21 June 2019, no future version) verified. Sub-processor rules in later paragraphs are separate rules."
+    },
+    {
+      "propositionId": "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+      "inputSha256": "6953c6a9145010e8f3fe08fc6dc0f93d44168d05a1b34f9308c853d46f81ba2f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins rules with different actors in art. 3.1.61, § 3: (a) the network operator keeps meter data in a separate, unlinked database (e1); (b) only parties listed in Energy Decree art. 4.1.22/5 may access it (e2); and (c) the parties with access process the data only for the tasks of arts. 4.1.22/6 to 4.1.22/12 or another legal duty and do not combine it with other data (e3). Rule (c) binds the accessing parties, not the network operator named as actor, so the actor is wrong for e3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (1) network operator: separate unlinked database, with the necessity exception, plus the access limit to art. 4.1.22/5 parties; and (2) parties with access: purpose limitation and no combination except where required for those tasks or another legal duty. Keep this record as SPLIT with successor links.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The same paragraph also requires the operator to publish a list of cases where combining databases is legally allowed, and requires security measures and pseudonymisation and encryption where possible; state them as not covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8ba08e59d2efc77a0b27b9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bb1ee39739d8713b1f0210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964ecd31950fe025a6d8b53e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6953c6a9145010e8f3fe08fc6dc0f93d44168d05a1b34f9308c853d46f81ba2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duties bind network operators and the parties with access under Energy Decree art. 4.1.22/5; a construction company is not the actor.",
+        "blind": true
+      },
+      "notes": "Art. 3.1.61 version 1377049 (from 21 June 2019, no future version) verified."
+    },
+    {
+      "propositionId": "lk-979efdf8-ebc0-419e-a15b-d0f7d4e5f6a7",
+      "inputSha256": "57e75f9abab7446fb7daa39774934b0c8c4fc5ae93dda5127fca1d85cc0b6aae",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 6.2.3 holds three independent rules: (1) CHP certificates are granted only for CHP savings from an installation in Flanders meeting the annex I quality conditions (eligibility); (2) installations above 1 MW nominal electrical or mechanical power keep receiving certificates only after a new inspection report every two years (holder's continuing condition); (3) VEKA may check a qualitative CHP installation at any time (an authority power, actor VEKA). The actor 'CHP installation seeking certificates' is an installation, not a party, and does not fit rule 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into an eligibility record (annex I, Flemish location), a biennial inspection-report record for installations above 1 MW (actor: certificate holder, certificaatgerechtigde) and a VEKA inspection-power record; keep this one as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.2.3/1 removes certificates for periods of negative day-ahead prices (at least 6 consecutive hours until 31 December 2026; at least a quarter of an hour from 1 January 2027, version 1551288), except for installations below 500 kW. Mention it as a linked limitation in the eligibility successor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a4b09e2bd864e8c79ed5b02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit annex I and ministerial reference efficiencies (not read in full)"
+      ],
+      "attestation": {
+        "propositionSha256": "57e75f9abab7446fb7daa39774934b0c8c4fc5ae93dda5127fca1d85cc0b6aae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "CHP certificates concern operators of qualitative cogeneration installations in Flanders; an ordinary construction company is not normally the certificate holder.",
+        "blind": true
+      },
+      "notes": "Art. 6.2.3 version 1414449 (from 1 January 2021, no future version) verified. lk-53257efd (notification of changes) refers to art. 6.2.3 but states a different rule."
+    },
+    {
+      "propositionId": "lk-98b4b963-e73a-4fdb-a07f-3194d4e5f6a7",
+      "inputSha256": "0c08c6cc103b35731fd4d8d767fb5a8a9932a47c54d1a88e4fddefb014e06b50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Name the scheme in the actor or a condition: support for sector federation agreements under Title VII, chapter XVIII (art. 7.18.1, within available budget; subsidy at most EUR 100,000 a year per agreement, art. 7.18.2). The application must use VEKA's documents (third paragraph). Ministerial calls in the Belgian Official Gazette are not archived, so whether a call is open stays unknown, as the record says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-842b7e7a3df3776c9e4b351b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98b4b963e73aafdb607f3194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26a90008bcfcdb4e9469ff67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial calls for sector federation agreements published in the Belgian Official Gazette (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0c08c6cc103b35731fd4d8d767fb5a8a9932a47c54d1a88e4fddefb014e06b50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Only non-commercial institutions such as sector federations can apply; a construction company is at most a member that benefits indirectly.",
+        "blind": true
+      },
+      "notes": "Art. 7.18.3, § 1, version 1454270 (from 10 September 2022, no future version) verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

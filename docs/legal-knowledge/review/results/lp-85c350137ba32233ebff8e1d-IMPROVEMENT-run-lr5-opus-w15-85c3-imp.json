@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-85c350137ba32233ebff8e1d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-85c3-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d6664b6438934b362009fedb64820a128727c32",
+  "startedAt": "2026-12-16T12:51:19Z",
+  "completedAt": "2026-12-16T13:01:27Z",
+  "assigned": [
+    "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+    "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+    "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+    "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+      "inputSha256": "b451fa92f7aa2682aed7115908870a13a100840500cd5ea99c3f46a5e5f8b4e7",
+      "outputSha256": "f8b6924882d8e2ccd3d24cf07ad15ecf0fa6129c959ea1c6d62ce59325240041",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The operative action states the E21 paper control card C3.2A-bouw duties as current worker obligations without a validity end. Under RD 9 July 2024 arts. 2, 6 and 7 (in force 1 Jan 2025) temporarily unemployed workers must meet art. 71 duties electronically; the paper-card regime survived only under the art. 7 §§2-3 transition until 30 June 2025 (at the latest 31 Dec 2025), and only PC 327 is excluded. On 16 Dec 2026 these paper-card duties do not apply to a construction employer; the correction sits only in an exception and limitations.",
+          "evidenceIds": ["e1", "e2", "e3", "e9", "e10", "e11", "e13", "e14"],
+          "proposedCorrection": "Bound the action, condition and exception on paper cards to the period before 1 January 2025 (or the end of the art. 7 transition for those who used it) in the title, action and versionEnd, state the current rule as art. 71ter §4 (electronic application, see lk-d5c114f0-b082-438b-b34c-d15747e36503), or supersede this record by that one.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: RD 9 July 2024 art. 2 replaced art. 71ter § 4 (electronic application compulsory) and art. 7 § 1 sets 1 January 2025; art. 7 §§ 2-4 keep the old wording only on request/notice until 30 June 2025, movable to no later than 31 December 2025; art. 6 excludes only the sheltered/social/custom workshops committee; art. 71 (marker 4, RD 9 July 2024 art. 1, in force 1 January 2025) disapplies 1° and 5° to electronic users. Title, action and timing now bound the paper-card duties to temporary unemployment before 1 January 2025 or the transition, and point to lk-d5c114f0 for the current rule.",
+          "resolutionEvidence": [
+            "p-a207500da48dcebe32b0579d",
+            "p-ce4dbde25e4ffa6388fe6d64",
+            "p-65314ef2051f38a3b72de3a2",
+            "p-87c7db0c17cf41ba5492a5b3",
+            "p-812fe9f7a409deebd81e398c",
+            "p-0e36fd19f5dd32cc86834555"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The historical paper-card duties had a binding basis in RD art. 71 first paragraph (possession, indelible entries before activity, presentation, transmission), which is archived; the record cites only guidance for them.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite RD art. 71 first paragraph as the historical legal basis and keep E21 as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 71, first paragraph, 1° and 3° to 6° (no amendment marker after 2005) is now cited (e17-e21) as the historical legal basis and leads the action; E21 kept as guidance.",
+          "resolutionEvidence": ["p-87c7db0c17cf41ba5492a5b3"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action states the paper control card C3.2A-bouw duties (carry the card, record work before starting, hand it to the payment institution) as an obligation without any validity end. The binding RD of 9 July 2024 (arts. 1, 2, 7) replaced art. 71ter §4 RD 1991 from 1 January 2025 and kept the paper-card regime only under art. 7 §§2-3 conditions until 30 June 2025 (movable by the Minister to 31 December 2025 at the latest); MD 9 July 2024 repealed MD arts. 83-86bis. Only the art. 6 sheltered/social/custom workshops committee is excluded. For PC 124 these duties are therefore historical, and the binding text exists in the archive and must lead; the record leaves guidance leading and puts the legislation in 'exceptions'.",
+          "evidenceIds": ["e9", "e10", "e11", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Restate as a historical guidance record: valid for construction only until the art. 7 transition ended (30 June 2025, or a later ministerial date no later than 31 December 2025, which is UNKNOWN), with the RD/MD of 9 July 2024 leading; move the electronic-card rule to lk-d5c114f0 and mark the current paper-card obligation as not applicable to PC 124 after the transition.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as review a f1: the record is restated as historical, the binding RD/MD of 9 July 2024 and art. 71 lead, the ministerial end-date extension is recorded as unknown (no ministerial decision archived), and the electronic rule is left to lk-d5c114f0.",
+          "resolutionEvidence": [
+            "p-a207500da48dcebe32b0579d",
+            "p-65314ef2051f38a3b72de3a2",
+            "p-ce4dbde25e4ffa6388fe6d64",
+            "p-87c7db0c17cf41ba5492a5b3",
+            "p-812fe9f7a409deebd81e398c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] 'The employer may not issue a new card because the worker made crossings-out' is a guidance statement on a repealed paper procedure; it is not a condition of the worker's duty.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move to a historical note or drop.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The crossings-out statement moved from conditions to an exception labelled guidance only, historical paper procedure, not a provision of the decree.",
+          "resolutionEvidence": ["p-317e39eb9ea6fd7012be9267"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f19f75b0b9a7b0f32915d0ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: restated as a historical record (paper card before 1 January 2025 or the RD 9 July 2024 art. 7 transition, at the latest 31 December 2025); art. 71 first and fifth paragraphs lead; E21 kept as guidance; formal review cleared."
+    },
+    {
+      "propositionId": "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+      "inputSha256": "6f561213ff471ec703de1dd1fd37113b5139b1a06b5dbf1798a5bb9b59949dd8",
+      "outputSha256": "89ef48384ec2630b0a7769076973b19227512b16d67c675b6d4f7439c84af428",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The record cites RD art. 118 §3 as the legal basis for revising the calculation base when an art. 133 §1 4° application is required, but omits its third paragraph: the revision does not apply where, cumulatively, the worker resumed work after 30 June 2000 aged at least 45, the earlier base is higher than the last wage, and the application does not follow a voluntary reduction of weekly working time. The T66 guidance also mentions the 45+ choice. The review triggers are therefore stated too broadly.",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Add the art. 118 §3 third-paragraph exception (quote from the archived RD) to exceptions, and note the T66 45+ choice as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 118 § 3, third paragraph (KB 24 September 2006): the revision does not apply where cumulatively the worker resumed work after 30 June 2000 aged at least 45, the earlier basis is higher than the last wage, and the application does not follow a voluntary reduction of weekly working time. Added as an exception with quotes e21-e24 and the T66 45+ choice (e25) as guidance.",
+          "resolutionEvidence": ["p-812e7d89a3f267fa8b08755e", "p-96f2fd1f660ca49c6a139648"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] The record says the Dutch T66 says 'the same in clear words' as art. 133 §1 4° a). The statute uses an interruption of at least 36 calendar months in benefit receipt; T66 uses more than 36 months without temporary unemployment. The binding text controls; the guidance is not identical.",
+          "evidenceIds": ["e15", "e19"],
+          "proposedCorrection": "Say the guidance paraphrase differs (more than 36 months / no temporary unemployment) and that art. 133 §1 4° a) governs.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The 'says the same in clear words' claim is withdrawn; the condition and limitation now say T66 ('more than 36 months without temporary unemployment') differs from art. 133 § 1 4° a) ('at least 36 calendar months' interruption in receipt of benefits) and the decree governs.",
+          "resolutionEvidence": ["p-4119770423d9dea987d8737e", "p-96f2fd1f660ca49c6a139648"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f3] Wage basis, monthly ceiling, review triggers, apprentice flat rate and the daily min/max table from another RVA page are combined.",
+          "evidenceIds": ["e17", "e18"],
+          "proposedCorrection": "Move the daily min/max amounts to a separate record or limitation.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Justified non-split recorded in a dated limitation: the daily amounts table is kept as labelled context illustrating the cap, the binding rates and minimums are referenced in lk-f51fb8cb; the apprentice item is now art. 114 § 7.",
+          "resolutionEvidence": ["p-00019d76a3ae26aff251f2b4", "p-03dbadce8be447883e897db5"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record cites RD art. 118 §3 for the revision rule but omits its third paragraph in the same paragraph: the revision does not apply when, cumulatively, the worker resumed work after 30 June 2000 aged at least 45, the earlier wage basis is higher than the last wage, and the application does not follow a voluntary reduction of weekly working time. T66 also mentions the 45+ choice. The revision rule is stated as unconditional.",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Add the art. 118 §3 third-paragraph exception (binding) and the T66 45+ choice (guidance) as exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As review a f1: art. 118 § 3 third-paragraph exception added from the archived text; T66 45+ choice recorded as guidance.",
+          "resolutionEvidence": ["p-812e7d89a3f267fa8b08755e", "p-96f2fd1f660ca49c6a139648"]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The first condition states the guidance boundary ('more than 36 months without temporary unemployment') and the second condition asserts the Dutch T66 'says the same in clear words' as the binding art. 133 §1 4° a). It does not: the decree uses an interruption of receipt of temporary-unemployment benefits of at least 36 calendar months (inclusive), T66 uses more than 36 months without temporary unemployment (exclusive, different object). The binding text must lead and the difference be recorded, not declared identical.",
+          "evidenceIds": ["e5", "e15", "e19"],
+          "proposedCorrection": "State the trigger in the words of art. 133 §1 4° a) (at least 36 calendar months without receiving temporary-unemployment benefits) and record the T66 wording as differing guidance (documentation-only conflict under D-047877e9, since Flie calculates nothing).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The trigger is now stated in the words of art. 133 § 1 4° a) to d), with ex officio filing for b)/d)-only cases; the T66 wording is recorded as differing guidance, documentation only because Flie calculates nothing.",
+          "resolutionEvidence": ["p-4119770423d9dea987d8737e", "p-812e7d89a3f267fa8b08755e"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus b f3] Art. 114 RD was replaced in full by the Act of 18 July 2025 art. 169 from 1 March 2026 (and amended by the Act of 22 March 2026 art. 9); the record cites §6 without that version date. Art. 111 A1/A2 were also replaced from 1 March 2026; ceiling C is unchanged.",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add the version-in-force date (1 March 2026) for art. 114 §6.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Version date added: art. 114 § 6 wording in force from 1 March 2026 (Act of 18 July 2025 art. 169, Justel footnote, e30).",
+          "resolutionEvidence": ["p-a6693f2deeef8759c1b2279f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812e7d89a3f267fa8b08755e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: art. 118 § 3 leads; art. 118 § 3 third-paragraph exception and art. 114 § 7 apprentice amount added; art. 133 § 1 4° a)-d) stated; T66 36-month wording recorded as differing guidance; 1 March 2026 version date for art. 114 § 6. Overlaps binding record lk-f51fb8cb, now cross-referenced."
+    },
+    {
+      "propositionId": "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+      "inputSha256": "6ce3fdbf4470ac1d47620f87c43190099989fad713be87bd4e0493090344c321",
+      "outputSha256": "58ed0cd7e765fcd5d26810b03a6ccab554be07cb5871a61da5c1975725f02ad5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action still leads with E21's 'from the first unemployment day', which art. 71 fifth paragraph displaces for PC 124 workers (duties apply always); the correction appears only in a condition.",
+          "evidenceIds": ["e1", "e10", "e11"],
+          "proposedCorrection": "Lead the action with art. 71ter §4 and art. 71 fifth paragraph; keep E21's start wording as guidance context only.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now leads with art. 71ter § 4 and art. 71 fifth paragraph; E21 'from the first unemployment day' is kept only as guidance with the difference recorded in a condition.",
+          "resolutionEvidence": ["p-23a1eafc9d2c02dcd0e8482a", "p-87c7db0c17cf41ba5492a5b3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f2] Art. 71ter §2 third paragraph (applied by §4) lets the worker confirm electronically at the earliest on the penultimate working day of the month, with exceptions; art. 71ter §3 (notice when electronic entry is impossible) also applies and the §2 second-paragraph personnel-register exemption does not apply to temporarily unemployed workers.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the statutory confirmation timing and the §3 fallback notice, and note that the personnel-register exemption is excluded by §4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 71ter §§ 2-4: confirmation at the earliest on the penultimate working day with the two earlier-confirmation cases and the working-day definition, the § 3 notice where electronic entry is impossible, and the exclusion of the § 2 second-paragraph personnel-register exemption by § 4 second paragraph are now stated with quotes e23-e30.",
+          "resolutionEvidence": ["p-23a1eafc9d2c02dcd0e8482a"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action leads with E21 guidance that the worker completes the eC3.2 'from the first unemployment day' and that the employer 'may no longer' hand out paper cards. For the record's own scope (construction) the binding RD art. 71 fifth paragraph requires a PC 124 worker to meet the art. 71 duties always, whether or not the contract is actually suspended, and RD 9 July 2024 art. 7 §3 words the employer side as no longer being bound to deliver paper cards, not a prohibition. The record itself says the guidance start rule does not describe the construction worker's duty, so the operative action contradicts its own condition; archived binding text must lead.",
+          "evidenceIds": ["e1", "e2", "e5", "e10", "e11", "e18"],
+          "proposedCorrection": "Rewrite the action: under RD art. 71ter §4 (in force 1 January 2025) a temporarily unemployed worker claiming under arts. 106-108 meets the art. 71 duties through the electronic application; under art. 71 fifth paragraph a worker of a PC 124 employer meets them always, irrespective of actual suspension. Keep E21's 'first unemployment day' and 'may no longer hand out' only as guidance wording in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action rewritten as proposed: binding art. 71ter § 4 (in force 1 January 2025) and art. 71 fifth paragraph lead; the employer wording is recorded as 'no longer bound' (art. 7 § 3) against the guidance's 'may no longer'; art. 71 exemption from 1° and 5° for electronic users added.",
+          "resolutionEvidence": [
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-87c7db0c17cf41ba5492a5b3",
+            "p-65314ef2051f38a3b72de3a2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69425b5636551174b110db5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: binding art. 71ter § 4 and art. 71 fifth paragraph lead; art. 71ter §§ 2-3 timing, notice and personnel-register exclusion added; art. 71 1°/5° exemption added; E21 wording guidance only; formal review cleared."
+    },
+    {
+      "propositionId": "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d",
+      "inputSha256": "afa57caeffc090c5c363ecb6b94d077be584a81925b6c42ee6b615117e7aab63",
+      "outputSha256": "2b7cc381e0721af1feaa7af5fd4cbc68392d5e84ec063470b1445205affc4c93",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record states 60%/65% for every temporarily unemployed worker and that art. 114 §6 makes no distinction, but omits the statutory exceptions in the same article: art. 114 §6 third paragraph (worker receiving the income-guarantee allowance: reference allowance divided by 26) and art. 114 §7 (apprentice whose apprenticeship contract is suspended: the flat amount of art. 124 first paragraph for under-18s; art. 115 not applicable). Apprentices are an E21 category in construction, so the percentages give a wrong amount for them.",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add exceptions quoting art. 114 §6 third paragraph and art. 114 §7 of the archived RD (wording in force from 1 March 2026 under Programme Act 18 July 2025 art. 169), and limit the action to workers other than these.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 114 § 6 third paragraph and § 7 (wording from 1 March 2026). Stated as exceptions in successor lk-08b87e97 (split); the original keeps its historical wording with a limitation naming the omission.",
+          "resolutionEvidence": ["p-03dbadce8be447883e897db5", "p-a6693f2deeef8759c1b2279f"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f2] Art. 114 as now worded was replaced by Programme Act 18 July 2025 art. 169 with effect from 1 March 2026; the 1 January 2024 start comes from guidance only.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the current statutory wording's commencement (1 March 2026) and keep 1 January 2024 as guidance-sourced.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Successor lk-08b87e97 dates art. 114 from 1 March 2026 (Act of 18 July 2025 art. 169) and keeps 1 January 2024 as guidance only, with the earlier legal basis unknown.",
+          "resolutionEvidence": ["p-a6693f2deeef8759c1b2279f", "p-77a5d4c15cc277916d26ea88"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The record combines the benefit rate rule (RD 25 November 1991 art. 114 §6, actor: RVA/payment institution, beneficiary worker) with the 26.75% withholding-tax rule (annex III to the RD implementing the Income Tax Code 1992, nr. 79.2.2, actor: debtor of the income, also covering extra-statutory supplements). These are independently amendable rules in different instruments with different actors; the annex is replaced each income year.",
+          "evidenceIds": ["e6", "e10", "e11"],
+          "proposedCorrection": "Split the withholding-tax rule (annex III nr. 79.2.2, income from 1 January 2026) into its own record; keep this record on the art. 114 §6 rates.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split: withholding rule (annex III no. 79.2.2, income from 1 January 2026, derogation from the 10.09% rate of no. 79.1) is successor lk-be3ba36f; benefit rule is successor lk-08b87e97. The rates themselves are already in active binding record lk-f51fb8cb, so lk-08b87e97 states only the absence of family/duration grading and the §§ 6-7 exceptions and DEPENDS_ON lk-f51fb8cb.",
+          "resolutionEvidence": [
+            "p-52df1ab2bf9c1103f723d2b2",
+            "p-1efa27f5553709151be543d1",
+            "p-020b15d50a6e5b8424336348",
+            "p-03dbadce8be447883e897db5"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action says 60%/65% applies to 'all forms' of temporary unemployment 'whatever the family situation', omitting exceptions in the same article: art. 114 §6 third paragraph (worker receiving the income-guarantee allowance: daily amount equals the reference allowance divided by 26, also mentioned in the cited T66 passage) and §7 (apprentice: amount of art. 124 first paragraph). Construction uses alternating-training apprentices.",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add the §6 third-paragraph and §7 exceptions with the binding text leading.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As review a f1: § 6 third paragraph and § 7 exceptions stated in successor lk-08b87e97 with the binding text leading.",
+          "resolutionEvidence": ["p-03dbadce8be447883e897db5"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f3] 'From 1 January 2024' comes only from guidance; the binding art. 114 was replaced in full by the Act of 18 July 2025 art. 169 from 1 March 2026. The current statutory text should carry that version date; the earlier date stays guidance/unknown.",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add the 1 March 2026 version date for art. 114 §6 and label 1 January 2024 as guidance.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As review a f2: 1 March 2026 version date in successor lk-08b87e97; 1 January 2024 labelled guidance.",
+          "resolutionEvidence": ["p-a6693f2deeef8759c1b2279f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecf16a498c0cdbb2d4e503f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52df1ab2bf9c1103f723d2b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1efa27f5553709151be543d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-020b15d50a6e5b8424336348",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: SPLIT into lk-08b87e97-1139-4707-9ede-712c2b710ef2 (benefit percentages not graded by family or duration, with art. 114 § 6 third paragraph and § 7 exceptions, DEPENDS_ON lk-f51fb8cb which states the rates) and lk-be3ba36f-dcb8-43ab-b2a8-a08c344dcea6 (26.75% withholding, annex III no. 79.2.2). Original migrated to schema 1.2.0, lifecycle SPLIT, limitation added; formal review cleared. No other record has a typed edge to the original.",
+      "successorIds": [
+        "lk-08b87e97-1139-4707-9ede-712c2b710ef2",
+        "lk-be3ba36f-dcb8-43ab-b2a8-a08c344dcea6"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8147 propositions; no warning for the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8147 records, 1863 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-imp/run-lr5-opus-w15-85c3-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

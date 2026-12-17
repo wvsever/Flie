@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1351. Passage ranges: 165552.
+Sources: 1353. Passage ranges: 165587.
 
 ## Extraction status
 
-- EXTRACTED: 1321
+- EXTRACTED: 1323
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -624,6 +624,8 @@ Sources: 1351. Passage ranges: 165552.
 | [Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024](sources/eu-f-gas-regulation-2024-573.md) | VERIFIED | EXTRACTED | 354 |
 | [Commission Implementing Regulation (EU) 2015/2067 establishing minimum requirements and the conditions for mutual recognition for the certification of natural persons and companies working on stationary refrigeration, air conditioning and heat pump equipment and refrigeration units of refrigerated trucks and trailers containing fluorinated greenhouse gases, as published in the Official Journal (Dutch)](sources/eu-fgas-certification-implementing-regulation-2015-2067.md) | SUPERSEDED | EXTRACTED | 36 |
 | [Commission Implementing Regulation (EU) 2024/2215 establishing, pursuant to Regulation (EU) 2024/573, minimum requirements for certification of natural persons and undertakings for stationary refrigeration, air conditioning and heat pump equipment and other equipment containing fluorinated greenhouse gases or their alternatives, and repealing Implementing Regulation (EU) 2015/2067, as published in the Official Journal (Dutch)](sources/eu-fgas-certification-implementing-regulation-2024-2215.md) | VERIFIED | EXTRACTED | 25 |
+| [Commission Implementing Regulation (EU) 2024/2174, Dutch Official Journal original](sources/eu-fgas-implementing-regulation-2024-2174.md) | VERIFIED | EXTRACTED | 31 |
+| [Commission Implementing Regulation (EU) 2025/1870, Dutch Official Journal original, Polish-language correction](sources/eu-fgas-label-format-polish-correction-2025-1870.md) | VERIFIED | EXTRACTED | 4 |
 | [Regulation (EU) 2024/1309 of the European Parliament and of the Council of 29 April 2024 on measures to reduce the cost of deploying gigabit electronic communications networks (Gigabit Infrastructure Act), as published in the Official Journal (Dutch)](sources/eu-gigabit-infrastructure-act-2024-1309.md) | VERIFIED | EXTRACTED | 84 |
 | [Regulation (EU) 2023/988 on general product safety (GPSR), Dutch text as published; applies from 13 December 2024 and repeals Directive 2001/95/EC](sources/eu-gpsr-regulation-2023-988.md) | VERIFIED | EXTRACTED | 176 |
 | [Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026](sources/eu-machinery-directive-2006-42.md) | VERIFIED | EXTRACTED | 223 |

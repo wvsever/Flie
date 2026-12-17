@@ -24,20 +24,174 @@ def visible(history, as_of):
 
 
 def correction_candidates(pid, origin, history):
+    """Trace published corrections; explicit mappings take precedence over text leads."""
     matches = []
+    original = origin["finding"]
     for h in history:
         i = h.get("item", {})
         if (h["phase"] != "IMPROVEMENT" or i.get("inputSha256") != origin["inputDigest"]
                 or i.get("outputSha256") == i.get("inputSha256") or not i.get("outputSha256")
-                or protocol._instant(h["completedAt"]) < protocol._instant(origin["completedAt"])):
+                or protocol._instant(h["completedAt"]) <= protocol._instant(origin["completedAt"])):
             continue
+        mappings = i.get("findingMappings", [])
         for f in i.get("findings", []):
-            if (signature(pid, f) == origin["semanticMatchCandidate"] and f["resolution"] == "RESOLVED"
-                    and f.get("resolutionEvidence") and f.get("resolutionNote")):
-                matches.append({"resultReference":h["reference"],"findingId":f["id"],
-                                "outputDigest":i["outputSha256"],"resolutionEvidence":f["resolutionEvidence"],
-                                "resolutionNote":f["resolutionNote"],"improverSession":h["actor"]["sessionId"]})
-    return sorted(matches, key=lambda x:(x["resultReference"], x["findingId"]))
+            mapping = {
+                "observationId": origin["observationId"],
+                "originResultReference": origin["resultReference"],
+                "originResultSha256": origin.get("resultSha256"),
+                "originFindingId": original["id"],
+                "originFindingSha256": queue.sha(original),
+                "improvementFindingId": f["id"],
+            }
+            if mappings:
+                explicit = (mapping in mappings and bool(origin.get("resultSha256"))
+                            and bool(h.get("resultSha256"))
+                            and h["actor"]["role"] == "IMPROVER"
+                            and i.get("changeKind") == "SUBSTANTIVE"
+                            and i.get("disposition") == "CORRECT" and not i.get("successorIds")
+                            and f["code"] == original["code"] and f["path"] == original["path"]
+                            and f["severity"] in protocol.BLOCKING
+                            and (original["severity"] != "CRITICAL" or f["severity"] == "CRITICAL"))
+                if not explicit or f["resolution"] not in ("RESOLVED", "BOUNDED", "OPEN"):
+                    continue
+                basis = "EXPLICIT_IMPROVEMENT_MAPPING"
+            elif (signature(pid, f) == origin["semanticMatchCandidate"]
+                  and f["resolution"] == "RESOLVED"):
+                basis = "LEGACY_MATCH_CANDIDATE"
+            else:
+                continue
+            if f["resolution"] != "OPEN" and (not f.get("resolutionEvidence")
+                                               or not f.get("resolutionNote", "").strip()):
+                continue
+            matches.append({"resultReference": h["reference"], "resultSha256": h.get("resultSha256"),
+                            "findingId": f["id"], "findingSha256": queue.sha(f),
+                            "outputDigest": i["outputSha256"],
+                            "currentDigestMatches": i["outputSha256"] == origin["currentDigest"],
+                            "mappingBasis": basis, "proposedResolution": f["resolution"],
+                            "resolutionEvidence": f.get("resolutionEvidence", []),
+                            "resolutionNote": f.get("resolutionNote", ""),
+                            "improverSession": h["actor"]["sessionId"]})
+    return sorted(matches, key=lambda x: (x["resultReference"], x["findingId"]))
+
+
+def validate_resolution_links(a, result, item, indexed):
+    """Check explicit independent same-proposition correction attestations."""
+    refs, origins, final_ids = set(), set(), set()
+    for link in a.get("findingResolutions", []):
+        def require(ok, message):
+            if not ok:
+                raise ValueError("finding resolution: " + message)
+
+        pid, digest = a["propositionId"], a["propositionDigest"]
+        origin_ref, improvement_ref = link["originResultReference"], link["improvementResultReference"]
+        origin_key = (origin_ref, link["originFindingId"])
+        require(origin_key not in origins and link["finalFindingId"] not in final_ids,
+                "duplicate origin or final finding mapping")
+        origins.add(origin_key)
+        final_ids.add(link["finalFindingId"])
+        require(origin_ref in indexed and improvement_ref in indexed, "unknown published result")
+        origin, improvement = indexed[origin_ref], indexed[improvement_ref]
+        require(queue.sha(origin) == link["originResultSha256"] and
+                queue.sha(improvement) == link["improvementResultSha256"], "result digest mismatch")
+        require(origin["phase"] != "IMPROVEMENT" and origin["actor"]["role"] == "REVIEWER" and
+                improvement["phase"] == "IMPROVEMENT" and improvement["actor"]["role"] == "IMPROVER" and
+                result["phase"] == "FINAL_REVIEW" and result["actor"]["role"] == "REVIEWER",
+                "expected review, improvement and independent final review")
+        require(result["actor"]["sessionId"] != improvement["actor"]["sessionId"],
+                "self-review of correction")
+        require(protocol._instant(origin["completedAt"]) < protocol._instant(improvement["completedAt"]) <
+                protocol._instant(result["completedAt"]), "invalid result chronology")
+        old_items = [i for i in origin["items"] if i["propositionId"] == pid]
+        edits = [i for i in improvement["items"] if i["propositionId"] == pid]
+        require(len(old_items) == len(edits) == 1, "missing or ambiguous same-proposition chain")
+        old, edit = old_items[0], edits[0]
+        require(old["inputSha256"] == edit["inputSha256"] and
+                edit["outputSha256"] == item["inputSha256"] == digest and
+                edit["inputSha256"] != digest and edit.get("changeKind") == "SUBSTANTIVE" and
+                edit["disposition"] == "CORRECT" and not edit.get("successorIds"),
+                "not an exact substantive correction of the original digest")
+        def finding(i, fid):
+            matches = [f for f in i["findings"] if f["id"] == fid]
+            require(len(matches) == 1, "unknown or ambiguous finding ID")
+            return matches[0]
+        f = finding(old, link["originFindingId"])
+        g = finding(edit, link["improvementFindingId"])
+        h = finding(item, link["finalFindingId"])
+        if edit.get("findingMappings"):
+            require({
+                "observationId": "lf-" + queue.sha([origin_ref, pid, f["id"]]),
+                "originResultReference": origin_ref, "originResultSha256": queue.sha(origin),
+                "originFindingId": f["id"], "originFindingSha256": queue.sha(f),
+                "improvementFindingId": g["id"],
+            } in edit["findingMappings"], "resolution must match the published explicit improvement mapping")
+        require(f["resolution"] == "OPEN" and f["severity"] in protocol.BLOCKING,
+                "origin is not an open material finding")
+        require(all(x["code"] == f["code"] and x["path"] == f["path"] and
+                    x["severity"] in protocol.BLOCKING and
+                    (f["severity"] != "CRITICAL" or x["severity"] == "CRITICAL")
+                    for x in (g, h)), "material finding code/path/severity mismatch")
+        require(g["resolution"] in ("RESOLVED", "BOUNDED") and
+                g.get("resolutionEvidence") and g.get("resolutionNote", "").strip(),
+                "improvement must explicitly address the finding")
+        require(h["resolution"] in ("RESOLVED", "BOUNDED", "OPEN") and
+                h.get("resolutionNote", "").strip() and h.get("resolutionEvidence"),
+                "independent finding-specific rationale and evidence required")
+        read = {p["passageId"] for p in item["passages"] if p["outcome"] != "BLOCKED"}
+        evidence = set(h["resolutionEvidence"])
+        require(evidence <= read, "resolution must cite passages read by final reviewer")
+        refs.update(evidence)
+        if h["resolution"] == "RESOLVED":
+            require(item["disposition"] == "PASS" and not item.get("unreadSources") and
+                    item.get("attestation", {}).get("evidenceRead") is True and
+                    item.get("attestation", {}).get("contextRead") is True,
+                    "negative or incomplete final review cannot verify closure")
+    return refs
+
+
+def resolution_history(obs, q, history, as_of):
+    """Project validated sidecar attestations; stale or disputed evidence never closes."""
+    records = []
+    by_ref = {h["reference"]: h for h in history}
+    for a in q.get("assessments", []):
+        if a["asOf"] > as_of:
+            continue
+        for link in a.get("findingResolutions", []):
+            if (link["originResultReference"], link["originFindingId"]) != (
+                    obs["resultReference"], obs["finding"]["id"]):
+                continue
+            final = by_ref.get(a["resultReference"])
+            if final is None or final["phase"] != "FINAL_REVIEW":
+                continue
+            f = next((f for f in final["item"]["findings"] if f["id"] == link["finalFindingId"]), None)
+            if f is None:
+                continue
+            output = final["item"]["inputSha256"]
+            fresh = (not a["staleReasons"] and
+                     a.get("temporalValidity", {}).get("status") == "VALID" and
+                     a["temporalValidity"].get("evaluatedAsOf") == as_of and
+                     output == q["propositionDigest"] and
+                     q.get("evidenceValidation") == q.get("graphValidation") == "PASS")
+            later_dispute = any(
+                h["phase"] != "IMPROVEMENT" and
+                h.get("item", {}).get("inputSha256") == output and
+                protocol._instant(h["completedAt"]) >= protocol._instant(final["completedAt"]) and
+                h["reference"] != final["reference"] and
+                (h["item"]["disposition"] in ("CONFLICT", "REJECT", "NEEDS_HUMAN") or
+                 any(x["severity"] in protocol.BLOCKING and x["resolution"] in ("OPEN", "BOUNDED") and
+                     x["code"] == f["code"] and x["path"] == f["path"] for x in h["item"]["findings"]))
+                for h in history)
+            records.append({
+                **link, "resolutionId": "lfr-" + queue.sha([a["id"], link]),
+                "assessmentId": a["id"], "finalResultReference": final["reference"],
+                "finalResultSha256": a["resultSha256"], "currentDigestReviewed": output,
+                "reviewer": final["actor"], "completedAt": final["completedAt"],
+                "outcome": f["resolution"], "rationale": f["resolutionNote"],
+                "evidenceRefs": f["resolutionEvidence"], "sourceDigests": a["sourceDigests"],
+                "dependencyDigests": a["dependencyDigests"], "policyVersion": a["policyVersion"],
+                "temporalValidity": a.get("temporalValidity"), "staleReasons": a["staleReasons"],
+                "currentEvidenceValid": fresh, "disputed": bool(q.get("conflicts")) or later_dispute,
+            })
+    return sorted(records, key=lambda x: (x["completedAt"], x["resolutionId"]))
 
 
 def source_key(text):
@@ -107,6 +261,46 @@ def source_candidates(rows, ledger, history, as_of, registry, checklist):
     return sorted(gaps.values(), key=lambda g:(-g["materialFindingImpact"], -len(g["propositionIds"]), g["candidateId"]))
 
 
+def scope_metrics(ledger, gaps, rows):
+    """Distinguish corpus-wide historical observations from the LR7 reconciliation population."""
+    cohort = set(rows)
+    rejected = {pid for pid, row in rows.items() if row.get("currentlyRejected") is True}
+
+    def aggregate(observations):
+        return {
+            "materialObservations": len(observations),
+            "affectedPropositions": len({o["propositionId"] for o in observations}),
+            "validatedAssessmentLinkedObservations": sum(
+                o["provenance"] == "VALIDATED_ASSESSMENT_LINK" for o in observations),
+            "currentDigestObservations": sum(o["currentDigestMatches"] for o in observations),
+            "currentlyVerifiedClosureObservations": sum(o["closureVerified"] for o in observations),
+            "historicalExplicitResolutionObservations": sum(bool(o["resolutionHistory"]) for o in observations),
+            "states": dict(sorted(collections.Counter(o["state"] for o in observations).items())),
+            "byPriority": dict(sorted(collections.Counter(o["priority"] for o in observations).items())),
+            "bySeverity": dict(sorted(collections.Counter(o["finding"]["severity"] for o in observations).items())),
+        }
+
+    within = [o for o in ledger if o["propositionId"] in cohort]
+    outside = [o for o in ledger if o["propositionId"] not in cohort]
+    source_scopes = collections.Counter()
+    for gap in gaps:
+        ids = set(gap["propositionIds"])
+        scope = ("SHARED" if ids & cohort and ids - cohort else
+                 "COHORT_ONLY" if ids & cohort else "OUTSIDE_COHORT_ONLY")
+        source_scopes[scope] += 1
+    return {
+        "corpus": aggregate(ledger),
+        "reconciliationCohort": dict(aggregate(within), population=len(cohort)),
+        "currentlyRejected": dict(aggregate([o for o in within if o["propositionId"] in rejected]),
+                                  population=len(rejected)),
+        "outsideReconciliationCohort": aggregate(outside),
+        "sourceCandidatesByScope": {s: source_scopes[s] for s in
+                                    ("COHORT_ONLY", "SHARED", "OUTSIDE_COHORT_ONLY")},
+        "notice": ("Counts are historical observations, not distinct defects, confirmed "
+                   "current blockers or authorized remediation candidates.")
+    }
+
+
 def build(projection, report_rows, history, registry=None, checklist=""):
     """Use the existing result index and projection; no additional corpus or source parsing."""
     as_of = projection["asOf"]
@@ -136,7 +330,8 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                        "overlapCandidate":queue.sha([pid,f["code"],f["path"]]),
                        "propositionId":pid,"priority":q["priority"],"inputDigest":i["inputSha256"],
                        "currentDigest":q["propositionDigest"],"currentDigestMatches":current,
-                       "resultReference":h["reference"],"completedAt":h["completedAt"],
+                       "resultReference":h["reference"],"resultSha256":h.get("resultSha256"),
+                       "completedAt":h["completedAt"],
                        "reviewer":h["actor"],"finding":f,
                        "validatedAssessmentIds":sorted(a["id"] for a in linked),
                        "currentlyValidAssessmentIds":sorted(valid),
@@ -145,8 +340,10 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                 obs["correctionCandidates"] = correction_candidates(pid, obs, observations)
                 if i["disposition"] == "CONFLICT" or q.get("conflicts"):
                     obs["state"] = "DISPUTED"
-                elif obs["correctionCandidates"]:
+                elif any(c["proposedResolution"] == "RESOLVED" for c in obs["correctionCandidates"]):
                     obs["state"] = "CORRECTED_UNVERIFIED_CANDIDATE"
+                elif any(c["proposedResolution"] == "BOUNDED" for c in obs["correctionCandidates"]):
+                    obs["state"] = "BOUNDED_CORRECTION_UNVERIFIED"
                 elif not current or not valid:
                     obs["state"] = "REASSESS_REQUIRED"
                 elif f.get("missingSource") or row.get("route") in ("ACQUIRE_OR_VERIFY_SOURCE","RESOLVE_DEPENDENCIES"):
@@ -155,8 +352,23 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                     obs["state"] = "REMEDIATION_CANDIDATE"
                 else:
                     obs["state"] = "UNRESOLVED"
-                # A new digest, later PASS or similar finding is not closure.
-                obs["closureVerified"] = False
+                # Explicit independently authored sidecars only; a bare PASS is not closure.
+                obs["resolutionHistory"] = resolution_history(obs, q, observations, as_of)
+                current = [r for r in obs["resolutionHistory"] if r["currentEvidenceValid"]]
+                closed = (bool(current) and all(r["outcome"] == "RESOLVED" and not r["disputed"]
+                                                for r in current))
+                obs["closureVerified"] = closed
+                if closed:
+                    obs["state"] = "INDEPENDENTLY_VERIFIED_RESOLUTION"
+                elif current and (any(r["disputed"] for r in current) or
+                                  len({r["outcome"] for r in current}) > 1):
+                    obs["state"] = "DISPUTED_RESOLUTION"
+                elif current and any(r["outcome"] == "BOUNDED" for r in current):
+                    obs["state"] = "PARTIALLY_RESOLVED"
+                elif current:
+                    obs["state"] = "RESOLUTION_REJECTED"
+                elif any(r["outcome"] == "RESOLVED" for r in obs["resolutionHistory"]):
+                    obs["state"] = "RESOLUTION_REVERIFICATION_REQUIRED"
                 ledger.append(obs)
     ledger.sort(key=lambda f:f["observationId"])
     grouped, overlaps = collections.defaultdict(list), collections.defaultdict(set)
@@ -169,7 +381,13 @@ def build(projection, report_rows, history, registry=None, checklist=""):
             "summary":{"materialObservations":len(ledger),"validatedAssessmentLinkedObservations":len(validated),
                        "validatedOpenObservationsBySeverity":dict(collections.Counter(f["finding"]["severity"] for f in validated)),
                        "states":dict(collections.Counter(f["state"] for f in ledger)),
-                       "verifiedClosures":0,"sourceCandidates":len(gaps),
+                       "verifiedClosures":sum(f["closureVerified"] for f in ledger),
+                       "closureVerificationStatus":"EXPLICIT_SAME_PROPOSITION_ATTESTATIONS_ONLY",
+                       "distinctUnderlyingDefectCount":None,
+                       "historicalExplicitResolutionObservations":sum(bool(f["resolutionHistory"]) for f in ledger),
+                       "scopeMetrics":scope_metrics(ledger, gaps, rows),
+                       "sourceCandidates":len(gaps),
+                       "constructionBlockingClassification":"CONSERVATIVE_CANDIDATE_NOT_VERIFIED",
                        "constructionBlockingSourceCandidates":sum(g["constructionBlocking"] for g in gaps),
                        "indexedAwaitingIndependentReview":sum(g["acquisitionState"]=="INDEXED_NEEDS_INDEPENDENT_REVIEW" for g in gaps)},
             "observations":ledger,
@@ -190,5 +408,20 @@ def markdown(report):
              f"- Indexed but not independently reviewed: {s['indexedAwaitingIndependentReview']}","",
              "| Observation state | Count |","|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in sorted(s["states"].items())]
-    lines += ["","See finding-ledger.json for observation IDs, reviewer/digest provenance, candidate correction links and ranked source gaps.",""]
+    scope = s.get("scopeMetrics")
+    if scope:
+        lines += ["", "## Population scope (historical observations)", "",
+                  "| Scope | Observations | Affected propositions | Assessment-linked observations |",
+                  "|---|---:|---:|---:|"]
+        for key in ("corpus", "reconciliationCohort", "currentlyRejected", "outsideReconciliationCohort"):
+            m = scope[key]
+            lines.append(f"| {key} | {m['materialObservations']} | {m['affectedPropositions']} | {m['validatedAssessmentLinkedObservations']} |")
+        lines += ["", "Source candidate scopes: " + ", ".join(
+            f"{k}={v}" for k, v in scope["sourceCandidatesByScope"].items()),
+            "", scope["notice"]]
+    lines += ["", f"Currently verified closure observations: {s['verifiedClosures']}",
+              f"Observations with explicit resolution attestations: {s['historicalExplicitResolutionObservations']}",
+              "Closure scope: explicit same-proposition CORRECT chains only. Distinct defect count is unknown.",
+              "Construction-blocking source flags are conservative candidates, not independently verified relevance.",
+              "", "See finding-ledger.json for observation IDs, reviewer/digest provenance, candidate correction links and ranked source gaps.", ""]
     return "\n".join(lines)

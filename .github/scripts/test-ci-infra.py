@@ -2,6 +2,9 @@
 import contextlib
 import importlib.util
 import io
+import json
+import re
+import subprocess
 import pathlib
 import tempfile
 import unittest
@@ -95,6 +98,39 @@ class Retry(unittest.TestCase):
             self.assertEqual(retry.main(["--bogus", "--", "true"]), 2)
 
 
+class ResourceDiagnostics(unittest.TestCase):
+    def test_numeric_metrics_and_cache_states(self):
+        resource = load("ci_resource", "ci-resource.py")
+        self.assertEqual(resource.parse_metrics("Command exited with non-zero status 7\n1.2 0.3 4096 8 16\n"),
+                         {"userSeconds": 1.2, "systemSeconds": 0.3, "peakRssKiB": 4096,
+                          "fsInputBlocks": 8, "fsOutputBlocks": 16})
+        self.assertIsNone(resource.parse_metrics("not measured"))
+        self.assertEqual(resource.cache_state("true", "true"), "exact")
+        self.assertEqual(resource.cache_state("false", "true"), "partial")
+        self.assertEqual(resource.cache_state("false", "false"), "miss")
+        self.assertEqual(resource.cache_state("", ""), "unknown")
+
+    def test_profile_preserves_failure_and_redacts_command(self):
+        import sys
+        resource = load("ci_resource", "ci-resource.py")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = resource.profile("unit-test", [sys.executable, "-c", "raise SystemExit(7)"])
+        self.assertEqual(code, 7)
+        row = json.loads(out.getvalue().split(": ", 1)[1])
+        self.assertEqual(row["label"], "unit-test")
+        self.assertEqual(row["exitCode"], 7)
+        self.assertGreaterEqual(row["wallSeconds"], 0)
+        self.assertNotIn("SystemExit", out.getvalue())
+
+    def test_parallel_runner_still_fails_if_a_command_fails(self):
+        result = subprocess.run(["bash", str(HERE / "run-parallel.sh"),
+                                 "passing::true", "failing::exit 7"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("CI resource timing v1:", result.stdout)
+        self.assertIn("failing failed (exit 7)", result.stdout)
+
+
 class AptSources(unittest.TestCase):
     def test_ubuntu_only(self):
         self.assertTrue(apt.ubuntu_only("deb mirror+file:/etc/apt/apt-mirrors.txt noble main"))
@@ -134,6 +170,38 @@ class AptSources(unittest.TestCase):
             self.assertNotIn("AllowInsecure", conf)
             # Idempotent.
             self.assertEqual(apt.restrict(root), [])
+
+
+class DeploymentGate(unittest.TestCase):
+    def test_workflows_require_full_ci_from_one_trusted_suite(self):
+        # Exercise the actual jq expressions, not a separately implemented predicate.
+        predicates = []
+        for filename in ("demo-refresh.yml", "deploy.yml"):
+            workflow = (HERE.parent / "workflows" / filename).read_text()
+            predicates.extend(re.findall(r"--jq '([^'\n]*group_by\(\.check_suite\.id\)[^'\n]*)'", workflow))
+        self.assertEqual(len(predicates), 3)
+        self.assertEqual(len(set(predicates)), 1)
+        names = ("Lint, test, build, smoke and browser tests",
+                 "Static and repository checks", "Build, smoke and operational rehearsals")
+
+        def check(name, suite=1, app=15368, conclusion="success"):
+            return {"name": name, "app": {"id": app}, "conclusion": conclusion,
+                    "check_suite": {"id": suite}}
+
+        good = [check(name) for name in names]
+        cases = [
+            (good, "success"),
+            (good[:2] + [check(names[2], conclusion="skipped")], "missing"),
+            (good[:2] + [check(names[2], suite=2)], "missing"),
+            (good[:2] + [check(names[2], app=999)], "missing"),
+            (good[:2] + [check(names[2], conclusion="failure")], "missing"),
+            ([], "missing"),
+        ]
+        for predicate in predicates:
+            for checks, expected in cases:
+                actual = subprocess.check_output(
+                    ["jq", "-r", predicate], input=json.dumps({"check_runs": checks}), text=True).strip()
+                self.assertEqual(actual, expected)
 
 
 if __name__ == "__main__":

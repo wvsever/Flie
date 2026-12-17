@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d8b15f629a0b9addb245ffd3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-g2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "463869db5aa3869a67d18cf72baff7d08b21e833",
+  "startedAt": "2026-12-16T14:33:41Z",
+  "completedAt": "2026-12-16T14:37:04Z",
+  "assigned": ["lk-4842f531-8386-4146-a8c2-76902ec7fce5"],
+  "items": [
+    {
+      "propositionId": "lk-4842f531-8386-4146-a8c2-76902ec7fce5",
+      "inputSha256": "f97b886a175e3741eedac851d4ebc74cfdc2705934deb38fc23a3ac0fb330e28",
+      "outputSha256": "3e4ae13cf98f66a305d0ff15f486fa5020e0fdf32d9a19fce549947f5613b8a9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] The limitation says the paragraph does not state over which period the 100 % relative leak loss is measured and leaves the period open. The binding definition in VLAREM II art. 1.1.2 ('relatief lekverlies': the fraction of the nominal charge lost through emissions over a calendar year, L = (B/N) x 100 %, B = sum of all refills during a calendar year, N = nominal charge) settles it: the 100 % threshold is a calendar-year figure computed from refills. Leaving the trigger quantity of this notification duty undetermined when the same instrument defines it is missing context on the rule's boundary.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace the limitation with the art. 1.1.2 definition (quote it from flemish-vlarem-ii-1995, art. 1.1.2, as evidence): relative leak loss is measured per calendar year as the sum of refills in that year divided by the nominal charge, times 100 %; state the trigger as 'relative leak loss above 100 % in a calendar year (B/N x 100 %)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: VLAREM II art. 1.1.2 (archived flemish-vlarem-ii-art-1-1-2-2026-12-12, version from 12 December 2026, p-4ca230b1b45025fe312cb2ee) defines relative leak loss as the fraction of the nominal charge lost over a calendar year, calculated from refills: L = (B/N) x 100 %, B = sum of all refills during a calendar year. Added as e7-e9; the trigger condition, quantity and title now state the calendar-year figure, and the limitation that left the period open was replaced (only the moment of the finding within the year stays open).",
+          "resolutionEvidence": ["p-4ca230b1b45025fe312cb2ee", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] The limitation says the period over which the 100 % is measured is not stated. VLAREM II art. 1.1.2 (archived flemish-vlarem-ii-art-1-1-2-2026-12-12, version from 12 December 2026) defines 'relatief lekverlies' as the fraction of the nominal charge lost through emissions over a calendar year, L = (B/N) x 100 % with B the sum of all refills during a calendar year. The period therefore follows from the definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace the limitation with a reference to the art. 1.1.2 definition (calendar year, L = B/N x 100 %), citing the archived art. 1.1.2 text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: VLAREM II art. 1.1.2 (archived flemish-vlarem-ii-art-1-1-2-2026-12-12, version from 12 December 2026, p-4ca230b1b45025fe312cb2ee) defines relative leak loss as the fraction of the nominal charge lost over a calendar year, calculated from refills: L = (B/N) x 100 %, B = sum of all refills during a calendar year. Added as e7-e9; the trigger condition, quantity and title now state the calendar-year figure, and the limitation that left the period open was replaced (only the moment of the finding within the year stays open).",
+          "resolutionEvidence": ["p-4ca230b1b45025fe312cb2ee", "e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca230b1b45025fe312cb2ee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: relative leak loss tied to the VLAREM II art. 1.1.2 calendar-year definition (L = B/N x 100 %) with three quotations from the archived art. 1.1.2 version from 12 December 2026; title, condition, quantity and limitation updated; no split."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w16/stage-fix/run-lr5-opus-w16-g2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

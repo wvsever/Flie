@@ -1,6 +1,7 @@
 """LR7-C diagnostic reconciliation: never creates semantic assessments or edits corpus."""
 import argparse
 import collections
+import functools
 import json
 import pathlib
 
@@ -49,6 +50,13 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
         raise ValueError("cohort or current rejection absent from projection")
     domains = sorted(projection["domains"])
     required = list(DIMENSIONS) + ["productRelevance/" + d for d in domains]
+    # Results are immutable inputs to this reconciliation, often shared by a batch.
+    # Bound memory and never reuse a result across reconciliation invocations.
+    @functools.lru_cache(maxsize=32)
+    def load_result(ref):
+        result = read_record(ref)
+        return result, queue.sha(result)
+
     rows = []
     for pid in sorted(current | set(original)):
         q = projected[pid]
@@ -69,12 +77,12 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
             item, sidecar = None, None
             if read_record is not None:
                 sidecar = read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json")
-                result = read_record(a["resultReference"])
+                result, result_sha = load_result(a["resultReference"])
                 if (quality.assessment_id(sidecar) != a["id"] or
                     sidecar["propositionDigest"] != q["propositionDigest"] or
                     sidecar["propositionId"] != pid or
                     sidecar["resultReference"] != a["resultReference"] or
-                    queue.sha(result) != sidecar["resultSha256"]):
+                    result_sha != sidecar["resultSha256"]):
                     raise ValueError("assessment/result binding mismatch: " + pid)
                 item = next(i for i in result["items"] if i["propositionId"] == pid)
                 if item["inputSha256"] != q["propositionDigest"]:

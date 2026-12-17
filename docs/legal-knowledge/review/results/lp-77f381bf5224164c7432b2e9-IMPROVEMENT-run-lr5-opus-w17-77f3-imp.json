@@ -1,0 +1,725 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-77f381bf5224164c7432b2e9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-77f3-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cdaf6891690dbf770c0ec8f67f8b2e3d97243a24",
+  "startedAt": "2026-12-16T15:30:29Z",
+  "completedAt": "2026-12-16T15:44:27Z",
+  "assigned": [
+    "lk-216b9f11-c8db-4eb8-912f-dafcb32d8c64",
+    "lk-2343e65a-b31d-4681-ba68-d53355eeef30",
+    "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+    "lk-2cae53a1-2916-4255-b7c3-27f0249fe348",
+    "lk-34370481-46ae-4766-975a-19b841a024ea",
+    "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+    "lk-491cdf93-6aa7-4198-9c01-4098d06cd9b5",
+    "lk-5a99b7e9-c525-4708-b4c2-5822e50b35c8",
+    "lk-5b6da384-b538-41f2-9d98-b40f09410854"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-216b9f11-c8db-4eb8-912f-dafcb32d8c64",
+      "inputSha256": "32ddcedf410229aabbdf2066ab0738cc5382395ed923fb722c2c0f17f73aaf15",
+      "outputSha256": "df72f616a42ee7d8be813d708254af817b3f3dc9a5460bb8b55e4d925225c2b4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f1] Art. 97 §1 first paragraph also provides that the obligation returns to the person when the agreement ends; the action omits this reversion, and the voluntary-remediator variant (second paragraph) and the optional government deadline (third paragraph) are not covered.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or condition: the transferred duty reverts on termination of the agreement; the art. 92 voluntary remediator transfer and any government deadline are separate claims.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 97, § 1 (version 1329965): the record now states that the duty covers the contamination set out in the agreement and returns on termination (exception), records the Government's power to set a term (timing), and names the art. 92 voluntary-remediator transfer, § 2 programme and § 3 derogations as separate claims not asserted.",
+          "resolutionEvidence": [
+            "p-b7dee78342a150a7d160f838",
+            "p-53e6c903270f6ba36db6b2ec",
+            "p-39b0036224c24fe3e46cd17d"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Art. 97 §1 transfers only the descriptive investigation/remediation duty for contamination covered by the agreement and expressly provides that the duty returns when the agreement terminates. The current action omits both effects and can be read as a permanent general transfer.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State scope of covered contamination, actual transfer of duty and return on termination. Retain the activity-specific recognized art. 95 organization and government agreement conditions. Distinguish voluntary art. 92 engagement and §2 approved annual programme; do not infer transfer of all civil liability or costs.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 97, § 1 and art. 95, §§ 1-2 (version 1329963): conditions now require liability under art. 11 or 22 for contamination from an activity with a recognised organisation and an agreement on the Government's conditions; the scope 'as set out in the agreement' and the return of the duty on termination are stated; the art. 92 engagement and § 2 programme are distinguished; a limitation states that no transfer of liability or costs is asserted and that an ordinary contractor is not a recognised organisation.",
+          "resolutionEvidence": [
+            "p-b7dee78342a150a7d160f838",
+            "p-80638c0ad6d665e656ee5b73",
+            "p-2a297a3e25d6df069cf4b0f6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b0036224c24fe3e46cd17d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80638c0ad6d665e656ee5b73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a297a3e25d6df069cf4b0f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREBO arts. 127 and 132 (agreement conditions, model agreement): located, not reviewed for this record",
+        "Recognition decisions of soil remediation organisations (not archived)"
+      ],
+      "notes": "Rebuilt on the whole of art. 97, § 1 first paragraph and art. 95; no future version of art. 97 archived."
+    },
+    {
+      "propositionId": "lk-2343e65a-b31d-4681-ba68-d53355eeef30",
+      "inputSha256": "1f5444d5f89c0cd60d48300049e72c4ee0cd7a4245b41f08c76dfbde496f27c1",
+      "outputSha256": "33be68f57c2bdb0fcdf33ef83bfa7f77f49d0c70ea93496f66333c526c5c7d6f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f1] The record joins the expert's allocation duty and OVAM's decision (art. 27 §1 first and second sentence) with a distinct right of appeal of all interested persons to the Flemish Government under arts. 153-155; the appeal has a different actor and is independently amendable: the archived future version 1429113 of art. 27 (start placeholder 3000-01-01, date to be set by the Flemish Government) drops the appeal sentence while keeping the allocation rule.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) the expert's allocation in the investigation report and OVAM's decision on it, and (b) the interested persons' right of appeal under arts. 153-155, with (b) noting that a future version whose commencement is unknown removes it.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 27, § 1 (version 1248593) joins the expert's split and OVAM's decision with the appeal of all interested parties, and the archived future version 1429113 keeps the first two sentences word for word while dropping the appeal. Split into lk-3822e406 (split and OVAM decision) and lk-71fc7c4a (appeal under arts. 153-155, with the future removal stated as not in force, commencement unknown).",
+          "resolutionEvidence": [
+            "p-9d20fa8782c8bd5c6a173584",
+            "p-45d84bf551180738cd79fd31",
+            "p-79fe547ed71c75817acf51e2",
+            "p-e354834b6aef262b42c395a0"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f2] The current version 1248593 carries an end date of 2999-12-31 because a future version 1429113 exists with commencement to be set by the Flemish Government; the record does not mention it. It is not in force and must stay unknown, but the limitation should name it.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: archived future version 1429113 (commencement unknown, placeholder 3000-01-01) removes the appeal sentence; not in force.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors record the future version 1429113 (publisher start 3000-01-01, date to be set by the Flemish Government) as not in force with unknown commencement.",
+          "resolutionEvidence": ["p-45d84bf551180738cd79fd31"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f3] The consequence of the allocation (art. 27 §2: majority or equal share before 29 October 1995 means historical rules only; majority after 28 October 1995 means new-contamination rules only) is not referenced.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reference art. 27 §2 as the linked consequence (separate record).",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-3822e406 now references art. 27, § 2 as the consequence of the split, stated in the existing record lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502.",
+          "resolutionEvidence": ["p-bcb362d4612071d6ae150623"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f1] The record combines three rules with different actors: the soil-remediation expert's allocation duty, OVAM's decision on the allocation, and the right of every interested party to appeal to the Flemish Government under arts. 153-155. The appeal right is independently amendable: the archived future version of art. 27 (1429113, commencement to be set by the Flemish Government, placeholder 3000-01-01) deletes it while keeping the allocation rule. The actor field (expert and OVAM) also does not cover the appellants.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep this record for the expert allocation and OVAM decision (art. 27 §1, first two sentences). Move the appeal right to its own record with actor \"all interested parties\", linked to arts. 153-155 (versions 1124492 and 1548629/1548630 in force), and note that a future version with unknown commencement deletes the appeal sentence; do not state that deletion as in force.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f1: split into lk-3822e406 (expert and OVAM, art. 27, § 1 first two sentences) and lk-71fc7c4a (actor any interested party, arts. 153, 154, § 1 and 155 current versions 1124492/1548629/1548630; future removal not stated as in force).",
+          "resolutionEvidence": [
+            "p-9d20fa8782c8bd5c6a173584",
+            "p-45d84bf551180738cd79fd31",
+            "p-79fe547ed71c75817acf51e2",
+            "p-e354834b6aef262b42c395a0"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f2] Current version 1248593 carries the publisher end date 2999-12-31 because a future version (1429113) with unknown commencement exists. The limitation should say so explicitly so the appeal sentence is not later treated as repealed or as permanent.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: future version 1429113 (date to be determined by the Flemish Government) removes the appeal sentence; until commencement the current text applies.",
+          "rootCause": "STALE_VERSION",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation added in both successors: until the future version commences the current text, including the appeal, applies.",
+          "resolutionEvidence": ["p-45d84bf551180738cd79fd31"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The current allocation and interested-person appeal claim is accurate, but archived future art. 27 version 1429113 removes the explicit appeal sentence and future arts. 153–155 are repealed, with commencement determined by Government. Current art. 153 specifies non-suspensive appeal.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Record current and future texts separately, add current art. 153–155 reference and unknown commencement. Do not present future repeal as in force or infer no alternative review exists.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Current and future texts are recorded separately; lk-71fc7c4a cites the current arts. 153 (non-suspensive) to 155, notes the future versions of arts. 153-155 ('...') with unknown commencement, and states that a replacement review route is unknown rather than absent.",
+          "resolutionEvidence": [
+            "p-79fe547ed71c75817acf51e2",
+            "p-53dd62b63b61ec9bcb5c5ac7",
+            "p-45d84bf551180738cd79fd31"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45d84bf551180738cd79fd31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into two atomic successors; original kept as history with lifecycle SPLIT.",
+      "successorIds": [
+        "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+        "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06"
+      ]
+    },
+    {
+      "propositionId": "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+      "inputSha256": "a19369bd6a4d52954bb4b52736d0d823418a5dfe5b9098055cc191987098c4a3",
+      "outputSha256": "3356702ada234ae5ce75395ba3a91527ac952745d72c7a50c6df62117faf662e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f1] Art. 140 §2 second paragraph also lets the Flemish Government declare art. 141 (site investigation by OVAM) inapplicable when it derogates from the art. 138 regime; the action mentions only the derogation and omits the optional potential post-destination.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that, when derogating, the Flemish Government may disapply art. 141 for the site, and that a potential post-destination may be attached.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action now includes the optional potential after-use and the Government's power, in a derogating designation, to determine that art. 141 does not apply.",
+          "resolutionEvidence": ["p-ea7c1ab433fc8f6b0b2ad8c5"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f1] The action mentions the derogation from the art. 138 regime (use of soil materials) but omits the second sentence of e2: the Flemish Government may then determine that art. 141 (site investigation by OVAM) does not apply to the site.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add: in that case the Flemish Government may determine that art. 141 does not apply to the site.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as Opus a f1, quoted from art. 140, § 2, second paragraph.",
+          "resolutionEvidence": ["p-ea7c1ab433fc8f6b0b2ad8c5"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Art. 140 §2 e2 expressly allows Government to determine that art. 141 does not apply when derogating from the art. 138 implementing regime. The action omits this consequence and optional prospective after-use from e1. Art. 141 otherwise triggers a site investigation by OVAM.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add conditional art. 141 disapplication as an additional discretionary decision, not an automatic result of designation or derogation. Distinguish OVAM designation §1, Government §2 and optional after-use. Cite art. 141 default and site-decision deadline.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in arts. 140-141 (versions 1248666-1248667): the art. 141 disapplication is stated as a discretionary express determination only within a § 2 derogating designation; art. 141's default site investigation by operation of law and OVAM's § 1 designation are distinguished with evidence; the potential after-use is included. The site-decision term of art. 141 is in a limitation.",
+          "resolutionEvidence": [
+            "p-ea7c1ab433fc8f6b0b2ad8c5",
+            "p-e534a73a551ea978e1634366",
+            "p-826913472e6f9978d714cb7c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea7c1ab433fc8f6b0b2ad8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e534a73a551ea978e1634366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826913472e6f9978d714cb7c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 141 disapplication and potential after-use added as discretionary Government decisions."
+    },
+    {
+      "propositionId": "lk-2cae53a1-2916-4255-b7c3-27f0249fe348",
+      "inputSha256": "7ddc46b61f8ec35ee17eadddd69ea9a78000e223299b0d8ff9e91eebc0be3c2f",
+      "outputSha256": "2dad98ed0e8fe2de5e17f1e9af4e938770550c9b57d6adf37e5a887f1518041c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f1] The special procedure and the disapplication of art. 9 §§2-4 and art. 19 apply only to contamination for which the Fund (recognised under art. 14 of the cooperation agreement of 25 July 2018) has declared an application for intervention admissible and complete (art. 82ter), and only if the arts. 82quinquies-82decies procedure is followed. Conditions are empty and the title 'Heating oil tank contamination special procedure' suggests all heating-oil tank contamination escapes arts. 9 and 19, which fails the SELF_CONTAINED probe.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: (1) the Fund has declared the art. 82ter application admissible and complete; (2) the procedure of arts. 82quinquies-82decies is followed. Retitle e.g. 'Fund-admitted heating-oil tank contamination: special procedure displaces art. 9 §§2-4 and art. 19'. Add art. 82ter (p-4178dc85b1f1addb25eeefc2) as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 82ter (version 1368942): condition added that the Fund has declared the title III application admissible and complete, plus the condition that the procedure is followed; retitled; art. 82ter and art. 82bis, 1°-2° added as evidence.",
+          "resolutionEvidence": [
+            "p-4178dc85b1f1addb25eeefc2",
+            "p-db7e0e4a2354de8ca182a79a",
+            "p-b2a64a2f990014f0aa8d22d6"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f2] Art. 82quater is passive and names no actor; the closest defined actor is the 'aanvrager' (art. 82bis 1°: current or former owner, user, operator or their mandatary who applies to the Fund).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use the art. 82bis 1° applicant as actor, or state that the provision is procedural with no single addressee.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor now states that the provision is impersonal and names the art. 82bis, 1° applicant and the procedure's actors.",
+          "resolutionEvidence": ["p-b2a64a2f990014f0aa8d22d6"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f3] Art. 82decies, part of the referenced procedure, has an archived future version (1429126, commencement to be set) removing its appeal sentence; not in force, should be noted as unknown.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the future version of art. 82decies as not in force with unknown commencement.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation records the future art. 82decies version 1429126 (drops the appeal sentence) as not in force, commencement unknown.",
+          "resolutionEvidence": ["p-aa985eaedf7e95944c0241cd", "p-8881315440d742f4bfe95c7a"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f1] Title \"Heating oil tank contamination special procedure\" and the invented actor \"Person handling contamination\" suggest the special procedure and the disapplication of art. 9 §§2-4 and art. 19 cover all heating-oil tank contamination. Under art. 82ter (p-4178dc85b1f1addb25eeefc2) the section applies only to contamination for which the Fund declared an application for intervention under Title III of the cooperation agreement of 25 July 2018 admissible and complete. The provision is impersonal; no person is the addressee. Conditions are empty.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle to \"Fund-admitted heating oil tank contamination: special procedure\"; add condition \"the Fund has declared an application for intervention under Title III of the cooperation agreement of 25 July 2018 admissible and complete (art. 82ter)\" with evidence p-4178dc85b1f1addb25eeefc2; replace the actor with the contamination concerned/the applicant and OVAM as handled by arts. 82quinquies-82decies; note the cooperation agreement is not archived and its application window is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f1; invented actor replaced; the cooperation agreement of 25 July 2018 is recorded as not archived.",
+          "resolutionEvidence": ["p-4178dc85b1f1addb25eeefc2", "p-b2a64a2f990014f0aa8d22d6"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Art. 82quater's cross-reference to art. 82ter is the decisive eligibility condition: the recognized Fund must have declared a title III cooperation-agreement intervention application admissible and complete. Without explicit context, a tank leak alone may be taken to exempt ordinary remediation duties.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add arts. 82bis–ter evidence and explicit acceptance gate. Preserve exact exclusions of art. 9 §§2–4 and art. 19 only when special procedure is followed. Note art. 82quinquies distinguishes permit-requiring decisions by OVAM from other decisions by Fund; do not infer blanket permit exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 82ter gate added as condition; the disapplication is tied to following the procedure; an exception and limitation record that art. 82quinquies, § 2 still uses the art. 9, § 3 / art. 19, § 2 criterion and splits decisions between OVAM (permit-requiring measures) and the Fund, with no permit exemption inferred.",
+          "resolutionEvidence": [
+            "p-4178dc85b1f1addb25eeefc2",
+            "p-dd846d57ea767fb982582574",
+            "p-db7e0e4a2354de8ca182a79a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4178dc85b1f1addb25eeefc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7e0e4a2354de8ca182a79a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a64a2f990014f0aa8d22d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa985eaedf7e95944c0241cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8881315440d742f4bfe95c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd846d57ea767fb982582574",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Cooperation agreement of 25 July 2018 on remediation of petrol stations and heating-oil tanks (not archived)"
+      ],
+      "notes": "Scoped to Fund-admitted contamination (art. 82ter); cooperation agreement not archived."
+    },
+    {
+      "propositionId": "lk-34370481-46ae-4766-975a-19b841a024ea",
+      "inputSha256": "a6ff79e655b428b18966e7bc508113305d4ef8a9fe6d8908ede26d2cc9b5cd34",
+      "outputSha256": "ae52d8d402f78ab1b5950860012b0516104860c8bf38e48636f614a656c90a93",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f1] Art. 148 belongs to the appeal regime of arts. 146-152, which covers only appeals against OVAM's conformity declaration of a (limited) soil remediation project and its setting of conditions and term for remediation works (art. 146). Other OVAM decisions follow arts. 153-155, where art. 154 §1 requires only a copy of the decision. Title 'Soil appeal mandatory attachments' and actor 'Appellant under the relevant appeal regime' suggest all soil appeals (SELF_CONTAINED probe).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: interested person appealing to the Flemish Government under art. 146 against OVAM's conformity declaration of a soil remediation project or limited project, or its conditions and term for works. Retitle accordingly and state that arts. 153-155 appeals are a separate regime.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 148 sits in the art. 146-152 regime, art. 146 (version 1248673) lists the two decisions; actor, title and condition now scope the record to art. 146 appeals, and the arts. 153-155 regime for other decisions is an exception with art. 153 as evidence.",
+          "resolutionEvidence": [
+            "p-8e87edcaca29d0bd705325a2",
+            "p-cf2f5cc5dee46a43a8444b11",
+            "p-79fe547ed71c75817acf51e2"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f2] The quote is only the lead-in; the action relies on items 1° and 2° and the last paragraph, which are in the same passage but not quoted.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote items 1°, 2° and the government power for further documents.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Items 1°, 2° and the Government's power are now quoted as separate evidence.",
+          "resolutionEvidence": ["p-cf2f5cc5dee46a43a8444b11"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f1] Art. 148 sits in Title III Chapter XV Section I \"Beroep tegen beslissingen over het bodemsaneringsproject of het beperkt bodemsaneringsproject\" and applies only to appeals under art. 146 (conformity of a (limited) soil remediation project; conditions and term of remediation works). The title \"Soil appeal mandatory attachments\" and actor \"Appellant under the relevant appeal regime\" present it as the general soil-appeal rule. Other OVAM decisions are appealed under arts. 153-155, where art. 154 §1 (version 1548629, from 2026-08-20) requires only a copy of the contested decision plus documents the Government may add; the mayor's posting certificate is specific to art. 146 appeals.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle to \"Attachments to an appeal against a soil remediation project decision (art. 146)\"; actor \"Interested party appealing under art. 146\"; add condition that the appeal is against an OVAM decision listed in art. 146; note that admissibility requirements for other appeals are in art. 154.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as Opus a f1; the record points to art. 154 for the admissibility rules of other appeals.",
+          "resolutionEvidence": ["p-8e87edcaca29d0bd705325a2", "p-79fe547ed71c75817acf51e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2f5cc5dee46a43a8444b11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Scoped to art. 146 appeals; other appeals under arts. 153-155."
+    },
+    {
+      "propositionId": "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+      "inputSha256": "6648cc03446ceee75698909946daf95864d044c48f2928ef1ad3b5825ac02ede",
+      "outputSha256": "54e57c1f4dbaa33b97b55c9fa70552432a703a93fadb2d7bbd35614a2b17a7ab",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f1] Art. 105 §2 is a counter-exception that applies notwithstanding §1: the transferor stays obliged if OVAM shows a legal predecessor caused the contamination or it arose while a predecessor operated, used or owned the land. The action mentions it only as 'predecessor exceptions require separate assessment'; it belongs in exceptions.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exception citing p-60b98cefc002b168be51130b (art. 105 §2 1° and 2°). Also note the exemption operates within the risk-land transfer regime of art. 104 (new contamination).",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 105, § 2 counter-exception added as an exception with its items 1° and 2° quoted; the art. 104 new-contamination transfer scope is anchored in a condition with art. 104, § 1 as evidence.",
+          "resolutionEvidence": ["p-60b98cefc002b168be51130b", "p-2d8c64e199667b75fc2b93c9"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f1] Art. 105 §2 (p-60b98cefc002b168be51130b), in derogation from the whole of §1, keeps the transferor obliged to carry out the descriptive investigation or comply with art. 104 §2 if OVAM shows that a legal predecessor caused the contamination or that it arose while a legal predecessor operated, used or owned the land. This counter-exception from the same article is left out of the exceptions array and only alluded to as needing \"separate assessment\".",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception with evidence from p-60b98cefc002b168be51130b: the exemption does not apply if OVAM demonstrates that a legal predecessor of the transferor caused the contamination or that it arose while a legal predecessor had the land in operation, use or ownership.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 105, § 2 (version 1511877): exception added that the transferor remains obliged if OVAM shows a legal predecessor caused the contamination or that it arose during a predecessor's operation, use or ownership.",
+          "resolutionEvidence": ["p-60b98cefc002b168be51130b"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f2] \"New soil transfer\" is ambiguous; art. 105 is in Chapter VIII Section II Subsection II \"Nieuwe bodemverontreiniging\" (transfer of risk land with new contamination).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle to \"Transfer of risk land with new contamination: exemption where contamination did not arise on the land\".",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Retitled to the transfer of risk land with new contamination, Chapter VIII, Section II, Subsection II.",
+          "resolutionEvidence": ["p-653956a194dfd0d17bd96fe9", "p-2d8c64e199667b75fc2b93c9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60b98cefc002b168be51130b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d8c64e199667b75fc2b93c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 105, § 2 counter-exception added; §§ 1, 2°-3° and § 3 named as separate."
+    },
+    {
+      "propositionId": "lk-491cdf93-6aa7-4198-9c01-4098d06cd9b5",
+      "inputSha256": "d15e2244afb47c0621f7488e46979ebe0499a65f874774207c8f89fedd6012b4",
+      "outputSha256": "e831adf039f7f8a7f1d1e413add0fee51eef628c16ffe5664c8e91a90794cc1a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f1] 'Overdracht van gronden' and 'overeenkomsten betreffende de overdracht van gronden' are defined terms (art. 2, 18° and 19°, version 1505113 from 2024-06-22) that reach well beyond sale: creation or ending of usufruct, emphyteusis and building rights (opstal), concessions, mergers and splits, contributions of a business branch, basic deeds of co-ownership. Art. 2, 18° second paragraph excludes contributions to a marital community, acts concerning utility lines and their appurtenances without a risk installation, rights solely for a structure not considered land, and expropriation. The condition uses the plain phrase 'transfer of land' without these, so building-right or utility-line scenarios directly relevant to construction would be misclassified.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: an agreement concerning a transfer of land within art. 2, 18° and 19° Soil Decree is to be concluded; add the art. 2, 18° second-paragraph exclusions (utility lines, marital community, opstal-only structures, expropriation) as exceptions with evidence from art. 2; add a negative scenario (e.g. granting a right solely for a utility line without risk installation).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 2, 18° and 19° (version 1505113): the condition now uses the defined terms with the main 18° items quoted, the four 18° second-paragraph exclusions are an exception with evidence, and a negative scenario (utility-line right) and the art. 116, § 1 nullity link are added.",
+          "resolutionEvidence": [
+            "p-738557e9295bff3d017b7c6b",
+            "p-03bcf20b7265bf527b3f20c2",
+            "p-44c6d0b87008da8ff5fb36d6"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f1] \"Agreement concerning the transfer of land\" is a defined term (art. 2, 18° and 19°); art. 2, 18° second paragraph excludes e.g. contribution to marital property, utility-line transactions, certain superstructure rights and expropriation. The record should point to the definition rather than leave the exclusions implicit.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a dependency or limitation pointing to art. 2, 18° and 19° (definitions and exclusions of transfer of land).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as Opus a f1.",
+          "resolutionEvidence": ["p-738557e9295bff3d017b7c6b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03bcf20b7265bf527b3f20c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44c6d0b87008da8ff5fb36d6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Defined terms and exclusions of art. 2, 18°-19° added."
+    },
+    {
+      "propositionId": "lk-5a99b7e9-c525-4708-b4c2-5822e50b35c8",
+      "inputSha256": "c30ed29b9d3e74803308b888b726c26d603d970ea0a8c61d05f021dd8fbe27db",
+      "outputSha256": "9ae6d4352c06021b6edbfe98c56e94313b0450e40981c2387eb215aa6f308986",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-a f1] Art. 33 is an enabling power of the Flemish Government, not itself an obligation on operators; kind 'obligation' with operators as actor overstates, although the action text correctly says the government 'may require'. The implementing VLAREBO rules were not part of the evidence.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind 'reference' or 'power' with the Flemish Government as actor, and link the VLAREBO implementing provision in a separate record.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Kind changed to reference with the Flemish Government as actor; the operative VLAREBO duties are pointed to in existing records.",
+          "resolutionEvidence": ["p-3cf7ce39bb70aa31e11f6bfd"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f1] Art. 33 is an enabling provision: its actor is the Flemish Government, which may by general rule require operators of certain risk-installation categories to carry out initial and periodic exploratory soil investigations. The record has kind \"obligation\" with actor \"Operators of designated risk-installation categories\", so it reads as an operator obligation without the category list, schedule or periodicity. The operative obligation is in the implementing VLAREBO (flemish-vlarebo-2007, e.g. arts. 61 and 62), which the record neither cites nor links.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change kind to a power/reference record with actor \"Flemish Government\"; keep operators as the eventual addressees in a limitation; link the VLAREBO implementing articles (arts. 61 ff., checked in their version in force, note art. 62 version ended 2026-12-05) as separate records rather than stating the obligation here.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 33 (version 1329950) is an enabling power. Kind reference, actor Flemish Government; a limitation points to the existing VLAREBO records lk-a2badaac (art. 61, category B), lk-7f3e39cc (art. 62 from 6 December 2026, category A) and lk-c00bdeb2 (art. 62 version ended 5 December 2026), which carry the categories and periodicity; the operative duty is not restated here.",
+          "resolutionEvidence": [
+            "p-3cf7ce39bb70aa31e11f6bfd",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-5c3e48a5bca3b385c4cebe29"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3cf7ce39bb70aa31e11f6bfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Reference to the enabling power; operative VLAREBO duties are in existing records."
+    },
+    {
+      "propositionId": "lk-5b6da384-b538-41f2-9d98-b40f09410854",
+      "inputSha256": "492fcc19ff37041ebd8adb5417ba28667eb925877cf0be9e0fe803c1870d067e",
+      "outputSha256": "64f1b52be23b9924169b453e1ce0de7cf53a2bbcd3a9d3dc3a15f7670db6f5f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w17-77f3-b f1] The record joins two duties of different actors: the municipality must maintain an inventory of risk land in its territory (art. 7 §1 first sentence) and the provincial deputation must supply, on first request, the data municipalities need (second sentence). Distinct actor and trigger require separate records under the LR5 atomicity probe.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep the municipal inventory duty here (actor municipality); create a separate record for the provincial deputation duty to provide data on first request (e2).",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 7, § 1 (version 1256764): two duties with different actors (municipality; provincial deputation on first request). Split into lk-1c1ed843 (municipal inventory) and lk-559556db (provincial data supply). Opus reviewer a passed the record as ancillary; the binding text gives the deputation its own duty and trigger, so the split is applied.",
+          "resolutionEvidence": ["p-f9de2e42bd7975cfad06ed3b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9de2e42bd7975cfad06ed3b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into two atomic successors; reviewers disagreed, decided on the text (different actor and trigger).",
+      "successorIds": [
+        "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+        "lk-559556db-805e-4e65-980d-3c3041ca8258"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w17/stage-imp/run-lr5-opus-w17-77f3-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

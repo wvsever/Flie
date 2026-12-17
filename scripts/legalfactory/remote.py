@@ -19,7 +19,7 @@ import sys
 import tempfile
 import time
 
-from . import claims, guard, improvement, pilot, protocol, queue, results as results_mod
+from . import claims, contextview, guard, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -78,6 +78,17 @@ def stamp(moment):
 
 def response_path(request_id):
     return f"responses/{request_id}.json"
+
+
+def stored_response_files(response):
+    """Canonical response plus optional bounded navigation sidecar, stored atomically."""
+    request_id = response["requestId"]
+    canonical = dumps(response)
+    files = {response_path(request_id): canonical}
+    summary = contextview.response_summary(response, canonical)
+    if summary is not None:
+        files[contextview.response_summary_path(request_id)] = summary
+    return files
 
 
 def response_file(request_id, name):
@@ -347,7 +358,12 @@ class Executor:
             request = validate_request(raw, file_name, branch_session)
             response["operation"] = request["operation"]
             handler, _ = OPERATIONS[request["operation"]]
-            result, out_files = handler(self, request, request["parameters"])
+            try:
+                result, out_files = handler(self, request, request["parameters"])
+            except claims.ReplayedRequest:
+                # The durable ledger won a same-request race after preflight.
+                # Re-enter the handler's replay path; never repeat the mutation.
+                result, out_files = handler(self, request, request["parameters"])
             response["result"] = result
             # a name starting with "/" is a store path of its own (staged submissions); others go under the response
             files = {(name[1:] if name.startswith("/") else response_file(request_id, name)): data
@@ -357,7 +373,11 @@ class Executor:
             response["errors"].append({"code": refusal.code, "message": refusal.message})
             if refusal.result:
                 response["result"] = refusal.result
-        except claims.ConflictError as error:  # also StaleError and PushRejected after retries
+        except (claims.PushRejected, claims.ReplayedRequest) as error:
+            # Exhausted CAS contention is retryable infrastructure, not an
+            # immutable semantic refusal. Leave the original request unanswered.
+            raise claims.LedgerError(str(error)) from error
+        except claims.ConflictError as error:  # includes StaleError
             response["status"] = "STALE" if isinstance(error, claims.StaleError) else "CONFLICT"
             response["errors"].append({"code": type(error).__name__, "message": str(error)})
         except subprocess.TimeoutExpired as error:  # answered, so a slow request never blocks its branch for good
@@ -384,7 +404,7 @@ class Executor:
         if self.store.exists(response_path(request_id)):
             return None
         response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
-        files[response_path(request_id)] = dumps(response)
+        files.update(stored_response_files(response))
         try:
             if self.pending_publication and response["status"] == "OK":
                 branch, commit, base, expected_head = self.pending_publication
@@ -408,7 +428,7 @@ class Executor:
                                                                         "nothing was stored for this request"}]
             response["files"] = []
             try:
-                self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+                self.store.write(stored_response_files(response), f"respond {request_id} CONFLICT")
             except AlreadyExists:
                 self.store.refresh()
                 if self.store.exists(response_path(request_id)):
@@ -420,6 +440,7 @@ class Executor:
     def ledger(self, request):
         led = self.ledger_factory()
         led.request_id = request["requestId"]
+        led.request_digest = sha256(dumps(request))
         return led
 
     def current_digests(self):
@@ -473,11 +494,20 @@ class Executor:
                 return claim
         raise Refusal("CONFLICT", "NO_LIVE_CLAIM", f"{request['sessionId']} holds no live claim on {package_id}")
 
-    def claim_view(self, led, package_id, session):
+    def claim_view(self, led, package_id, session, fence):
+        # A successful mutation can be followed by expiry/reacquisition before
+        # this read. Never disclose a successor attempt as the original claim.
+        now = self.now()
         for claim in led.load()["claims"]:
-            if claim["packageId"] == package_id and claim["session"] == session and claim["state"] in claims.ACTIVE:
-                return {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
+            if (claim["packageId"] == package_id and claim["session"] == session
+                    and claim.get("fence") == fence and claim["state"] in claims.ACTIVE
+                    and claims._parse(claim["expiresAt"]) > now):
+                view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
                                                   "attempt", "members")}
+                if "findingTargets" in claim:
+                    view["findingTargets"] = claim["findingTargets"]
+                    view["findingTargetsSha256"] = queue.sha(claim["findingTargets"])
+                return view
         return None
 
     def staged_results(self):
@@ -554,12 +584,25 @@ def open_findings(snap):
     return out
 
 
+def final_review_work(ex, request, wanted, ledger):
+    now = ex.now()
+    current = ex.current_digests()
+    occupied = {m["id"] for c in ledger["claims"] for m in c["members"]
+                if (c["state"] in claims.ACTIVE and protocol._instant(c["expiresAt"]) > now)
+                or (c["state"] == "BLOCKED" and current.get(m["id"]) == m["digest"])}
+    try:
+        return queue.final_review_work(ex.snapshot(True), wanted, request["sessionId"], occupied)
+    except ValueError as error:
+        raise Refusal("FAILED", "FINAL_REVIEW_DISCOVERY_REFUSED", str(error)) from None
+
+
 def op_packages_find(ex, request, given):
     p = params(given, optional={"queueRequestId": REQUEST_REF, "propositionIds": PROP_IDS_50,
                                 "registerIds": REGISTER_IDS, "priorities": id_list(re.compile(r"P[0-3]|UNKNOWN"),
                                                                                   "priorities", high=5),
                                 "researchBatch": pattern(BATCH, "a research batch such as p1-002"),
-                                "withOpenFindings": boolean, "limit": integer(1, 200)})
+                                "withOpenFindings": boolean, "pendingFinalReview": boolean,
+                                "adversarialCandidates": boolean, "limit": integer(1, 200)})
     snap = ex.snapshot(True)
     records = snap["records"]
     wanted = set(records)
@@ -574,6 +617,35 @@ def op_packages_find(ex, request, given):
     findings = open_findings(snap)
     if p.get("withOpenFindings"):
         wanted &= set(findings)
+    if p.get("adversarialCandidates"):
+        if p.get("pendingFinalReview") or "queueRequestId" in p:
+            raise invalid("adversarialCandidates discovers current work; omit pendingFinalReview and queueRequestId")
+        from . import quality
+        now = ex.now()
+        report = quality.build(ex.root, now.date().isoformat(), ex.ledger(request).load(), now.isoformat(),
+                               evidence_cache=_quality_cache(ex))
+        if report["invalidAssessments"] or report["invalidResults"]:
+            raise Refusal("FAILED", "ADVERSARIAL_DISCOVERY_REFUSED", "invalid published assessments or results")
+        rows = [row for row in report["adversarialDiscovery"] if row["propositionId"] in wanted]
+        limit = p.get("limit", 50)
+        return ({"baseCommit": report["baseCommit"], "asOf": report["asOf"],
+                 "matchedPropositions": len(rows),
+                 "eligible": sum(row["eligibleForTargetedDiscovery"] for row in rows),
+                 "items": rows[:limit], "itemsTruncated": len(rows) > limit,
+                 "hint": "diagnostic only; not a claimable package or blind reviewer bundle"},
+                {"adversarial-candidates.json": dumps({"baseCommit": report["baseCommit"],
+                                                       "asOf": report["asOf"], "items": rows})})
+    if p.get("pendingFinalReview"):
+        if "queueRequestId" in p:
+            raise invalid("pendingFinalReview discovers current work; omit queueRequestId")
+        data = final_review_work(ex, request, wanted, ex.ledger(request).load())
+        limit = p.get("limit", 50)
+        packages = data["packages"]
+        return ({"matchedPropositions": len(data["items"]), "packages": packages[:limit],
+                "packagesTruncated": len(packages) > limit, "items": data["items"][:limit],
+                "itemsTruncated": len(data["items"]) > limit,
+                "hint": "use claims.claim with REVIEWER and this response as queueRequestId; discovery is not approval"},
+               {"queue.json": dumps(data)})
     if "queueRequestId" in p:
         data = ex.stored_json(p["queueRequestId"], "queue.json")
         if data is None:
@@ -605,8 +677,9 @@ def replayed(ex, led, request):
     claim, entry = led.find_request(request["requestId"])
     if claim is None:
         return None
-    if entry.get("actor") != request["sessionId"]:
-        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another session; use a new UUID")
+    if (entry.get("actor") != request["sessionId"] or
+            ("requestDigest" in entry and entry["requestDigest"] != sha256(dumps(request)))):
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another request; use a new UUID")
     if entry.get("to") == "STALE":
         raise Refusal("STALE", "STALE", "the claim was marked STALE by this request",
                       {"replayed": True, "packageId": claim["packageId"], "state": claim["state"]})
@@ -627,6 +700,20 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if package.get("scope", "").startswith("temporal:"):
+        if p["role"] != "REVIEWER":
+            raise invalid("temporal packages require an independent REVIEWER claim")
+        checked, _ = op_temporal_define(ex, request, {"assessmentIds": package["assessmentIds"]},
+                                        prepare_evidence=False)
+        if checked["package"]["packageId"] != package["packageId"]:
+            raise Refusal("STALE", "TEMPORAL_PACKAGE_CHANGED", "redefine the temporal package against current main")
+    if package.get("scope", "").startswith("final-review:"):
+        if p["role"] != "REVIEWER":
+            raise invalid("final review packages require an independent REVIEWER claim")
+        work = final_review_work(ex, request, {m["id"] for m in package["members"]}, led.load())
+        if not any(k["packageId"] == package["packageId"] for k in work["packages"]):
+            raise Refusal("CONFLICT", "FINAL_REVIEW_CHANGED", "rediscover independent final review work",
+                          {"items": work["items"]})
     if package.get("scope", "").startswith("source-recheck:"):
         if p["role"] != "REVIEWER":
             raise invalid("source recheck packages require an independent REVIEWER claim")
@@ -649,12 +736,13 @@ def op_claim(ex, request, given):
                                                 claim_now.date().isoformat(), led.load(), claim_now)
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
-        if recheck["counts"]["RECHECK"]:
-            raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records",
+        if (recheck["counts"]["RECHECK"] or
+                package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
+            raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
     base = ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
-    view = ex.claim_view(led, package["packageId"], request["sessionId"])
+    view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     return {"revision": revision, "fence": led.last_fence, "claim": view, "replayed": False}, {}
 
 
@@ -665,7 +753,7 @@ def op_renew(ex, request, given):
     if again:
         return again, {}
     revision = led.retrying(lambda: led.heartbeat(p["packageId"], request["sessionId"], p.get("ttl"), None, p["fence"]))
-    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"])}, {}
+    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"], p["fence"])}, {}
 
 
 def op_release(ex, request, given):
@@ -757,10 +845,20 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         if pid not in records:
             raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
-        args = ["--proposition", pid] + (["--budget", str(p["budget"])] if "budget" in p else [])
-        out = tool_output(ex.tools.run("legal-context.py", *args), f"legal-context.py for {pid}")
+    budget = ["--budget", str(p.get("budget", 24000))]
+    if len(ids) == 1:
+        pid = ids[0]
+        out = tool_output(ex.tools.run("legal-context.py", "--proposition", pid, *budget), f"legal-context.py for {pid}")
         files[f"context/{pid}.md"] = out.encode()
-        index.append({"id": pid, "digest": records[pid]["digest"], "file": f"context/{pid}.md", "bytes": len(out)})
+    elif ids:
+        with tempfile.TemporaryDirectory() as temp:
+            tool_output(ex.tools.run("legal-context.py", "--propositions", *ids, "--output-dir", temp, *budget),
+                        "legal-context.py for batch")
+            for pid in ids:
+                files[f"context/{pid}.md"] = (pathlib.Path(temp) / (pid + ".md")).read_bytes()
+    for pid in ids:
+        path = f"context/{pid}.md"
+        index.append({"id": pid, "digest": records[pid]["digest"], "file": path, "bytes": len(files[path])})
     return {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
                                       "section never proves that no exception, amendment or derogation exists"}, files
 
@@ -773,7 +871,7 @@ def op_bundle_review(ex, request, given):
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
         args = ["--ids", *ids, "--output", str(out)]
-        if p.get("lean"):
+        if p.get("lean", True):
             args.append("--lean")
         if "withFindingsFrom" in p:
             paths = []
@@ -899,8 +997,8 @@ def op_remediation_plan(ex, request, given):
 
 
 def op_remediation_discover(ex, request, given):
-    """Find source-bound rechecks after acquisition/indexing, without making claims."""
-    p = params(given, required={"asOf": date, "sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
+    """Find source-bound rechecks and current material correction candidates without making claims."""
+    p = params(given, required={"asOf": date}, optional={"sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
     if p["asOf"] > ex.now().date().isoformat():
         raise invalid("asOf cannot lie in the future")
     snap = ex.snapshot(True)
@@ -908,13 +1006,18 @@ def op_remediation_discover(ex, request, given):
         plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now())
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
-    ids = set(p["sourceIds"])
-    items = [i for i in plan["items"] if any(s["sourceId"] in ids for t in i["recheckTargets"] for s in t["sources"])]
-    affected = {i["id"] for i in items}
-    packages = [k for k in plan["recheckPackages"] if any(m["id"] in affected for m in k["members"])]
-    data = {"baseCommit": snap["baseCommit"], "asOf": p["asOf"], "sourceIds": sorted(ids),
-            "items": items, "packages": [], "recheckPackages": packages}
-    return {"affectedPropositions": len(items), "recheckPackages": packages, "sourceIds": sorted(ids)}, {"plan.json": dumps(data)}
+    data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
+    # An explicit source filter retains its original source-only contract.
+    extra = {}
+    if "sourceIds" not in p:
+        data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
+        extra["remediationCandidateCount"] = len(data["remediationCandidates"])
+    return {**extra, "affectedPropositions": len(data["items"]),
+            "dispatchablePropositions": len(data["dispatchablePropositionIds"]),
+            "nonDispatchablePropositions": len(data["nonDispatchablePropositionIds"]),
+            "recheckPackages": data["recheckPackages"],
+            "sourceIds": data["sourceIds"], "matchedSourceIds": data["matchedSourceIds"],
+            "allIndexedSources": data["allIndexedSources"]}, {"plan.json": dumps(data)}
 
 
 # ---- operations: validation and checks ----------------------------------------------------------------------------
@@ -1369,6 +1472,8 @@ def op_submit_result(ex, request, given):
     phase = result["phase"]
     role = "IMPROVER" if phase == "IMPROVEMENT" else "REVIEWER"
     claim = ex.require_live_claim(request, result["packageId"], p["fence"], role)
+    if claim.get("exclusiveTemporal"):
+        raise invalid("temporal claims submit only temporal attestations, never semantic review results")
     members = {m["id"]: m["digest"] for m in claim["members"]}
     if sorted(result["assigned"]) != sorted(members):
         raise Refusal("INVALID", "ASSIGNMENT_MISMATCH", "assigned must list exactly the claimed package's members")
@@ -1409,6 +1514,10 @@ def op_submit_result(ex, request, given):
     elif p.get("assessments"):
         raise invalid("assessments describe a review; an IMPROVEMENT result carries none")
     if phase not in REVIEW_PHASES:
+        try:
+            improvement.validate_claim_mapping(result, claim)
+        except ValueError as error:
+            raise Refusal("INVALID", "FINDING_MAPPING_INVALID", str(error)) from None
         corrections = p.get("propositions") or {}
         changed = {i["propositionId"]: i["outputSha256"] for i in result["items"]
                    if i["outputSha256"] != i["inputSha256"]}
@@ -1487,6 +1596,184 @@ def check_assessments(ex, snap, result, name, known, assessments):
         seen.add(qa_id)
         out.append((qa_id, a))
     return out
+
+
+TEMPORAL_ASSESSMENT_IDS = id_list(re.compile(r"qa-[a-f0-9]{64}\Z"), "quality assessment IDs", high=10)
+TEMPORAL_ID = re.compile(r"ta-[a-f0-9]{64}\Z")
+
+
+def temporal_context(root, snap, attestations=()):
+    from . import policy, quality
+    registry = queue.read_sources(root)
+    snapshots = {}
+    for att in attestations:
+        epochs = att.get("epochs")
+        if isinstance(epochs, dict):
+            for group in epochs.values():
+                if isinstance(group, list):
+                    for epoch in group:
+                        if isinstance(epoch, dict) and isinstance(epoch.get("evidence"), list):
+                            for binding in epoch["evidence"]:
+                                if isinstance(binding, dict) and isinstance(binding.get("passageId"), str):
+                                    snapshots[binding["passageId"]] = None
+    passages = quality.index_passages(root, snapshots)
+    schema, domains = quality.load_contract(root)
+    indexed = {f"{queue.RESULTS}/{name}": result for name, result in snap["results"]}
+    policies = policy.load(root / quality.REVIEW / "policy")
+    digests = {pid: rec["digest"] for pid, rec in snap["records"].items()}
+    return schema, domains, indexed, registry, snapshots, policies, digests, passages
+
+
+def temporal_original(root, snap, ident, context):
+    from . import quality
+    schema, domains, indexed, registry, _, policies, digests, passages = context
+    try:
+        path = root / quality.ASSESSMENTS / f"{ident}.json"
+        a = json.loads(path.read_bytes())
+        quality.require(ident == quality.assessment_id(a), "assessment identity mismatch")
+        stale = quality.validate_assessment(a, schema, domains, snap["raw"], digests, registry, indexed,
+                                            policies, passages)
+    except FileNotFoundError:
+        raise Refusal("NOT_FOUND", "ASSESSMENT_NOT_FOUND", ident) from None
+    except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
+        raise Refusal("INVALID", "ASSESSMENT_INVALID", str(error)[:1500]) from None
+    if stale:
+        raise Refusal("STALE", "ASSESSMENT_NOT_FRESH", ", ".join(stale), {"assessmentId": ident, "reasons": stale})
+    return a
+
+
+def op_temporal_define(ex, request, given, *, prepare_evidence=True):
+    """Pin explicit immutable historical assessments, at most one per proposition and ten per package."""
+    p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS})
+    snap = ex.snapshot(False)
+    ctx = temporal_context(ex.root, snap)
+    selected = [temporal_original(ex.root, snap, ident, ctx) for ident in sorted(p["assessmentIds"])]
+    members = sorted(({"id": a["propositionId"], "digest": a["propositionDigest"]} for a in selected),
+                     key=lambda m: m["id"])
+    if len({m["id"] for m in members}) != len(members):
+        raise invalid("select at most one historical assessment per proposition")
+    as_of = ex.now().date().isoformat()
+    if any(a["asOf"] >= as_of for a in selected):
+        raise invalid("select historical assessments from before the requested verification date")
+    if any(a["reviewerSession"] == request["sessionId"] for a in selected):
+        raise Refusal("CONFLICT", "SELF_REVIEW", "temporal reviewer must be distinct from original reviewer")
+    scope = "temporal:" + queue.sha({"assessmentIds": sorted(p["assessmentIds"]), "asOf": as_of})
+    version = protocol.CURRENT_PROTOCOL_VERSION
+    package = {"scope": scope, "packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
+               "protocolVersion": version, "members": members, "size": len(members),
+               "baseCommit": snap["baseCommit"], "assessmentIds": sorted(p["assessmentIds"]), "asOf": as_of}
+    result = {"package": package}
+    artifacts = {"package.json": dumps(package)}
+    if prepare_evidence:
+        manifest = temporal_attestation.prepare_review(ex.root, snap, package, selected, ctx)
+        artifacts["temporal-review.json"] = dumps(manifest)
+        result["temporalReview"] = {"artifact": "temporal-review.json",
+                                    "manifestSha256": manifest["manifestSha256"],
+                                    "assessmentCount": len(manifest["assessments"]),
+                                    "preparationBlockerCount": sum(len(a["preparationBlockers"])
+                                                                   for a in manifest["assessments"]),
+                                    "semanticApproval": False}
+    return result, artifacts
+
+
+def temporal_list(value, name):
+    if not isinstance(value, list) or not 1 <= len(value) <= 10 or not all(isinstance(a, dict) for a in value):
+        raise invalid(f"{name} must list 1 to 10 temporal attestation objects")
+    return value
+
+
+def check_temporal_payloads(root, snap, attestations, now):
+    """Revalidate original semantic freshness and evidence against the exact checked-out snapshot."""
+    from . import quality
+    ctx = temporal_context(root, snap, attestations)
+    _, _, indexed, registry, snapshots, policies, digests, _ = ctx
+    schema = json.loads((root / quality.REVIEW / "temporal-attestation.schema.json").read_bytes())
+    for att in attestations:
+        try:
+            quality.validate_schema(att, schema)
+            a = temporal_original(root, snap, att["assessmentId"], ctx)
+            if quality.day(att["verifiedOn"]) > now.date():
+                raise ValueError("verification date lies in the future")
+            if protocol._instant(indexed[att["verificationResultReference"]]["completedAt"]) > now:
+                raise ValueError("linked review completion lies in the future")
+            reasons = temporal_attestation.validate(att, schema, a, indexed, registry, snapshots, policies,
+                                                    digests, now.date().isoformat())
+        except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
+            raise Refusal("INVALID", "TEMPORAL_ATTESTATION_INVALID", str(error)[:1500]) from None
+        stale = set(reasons) & {"PROPOSITION_DIGEST_CHANGED", "DEPENDENCY_DIGEST_CHANGED_OR_MISSING",
+                                "POLICY_CHANGED", "SOURCE_DIGEST_CHANGED_OR_MISSING", "TEMPORAL_EVIDENCE_UNVERIFIED"}
+        if stale:
+            raise Refusal("STALE", "TEMPORAL_BINDING_CHANGED", ", ".join(sorted(stale)),
+                          {"assessmentId": att["assessmentId"], "reasons": sorted(stale)})
+
+
+def op_submit_temporal(ex, request, given):
+    """Stage exact reviewer-authored temporal payloads; do not create or alter semantic review results."""
+    p = params(given, required={"packageId": PACKAGE, "fence": FENCE, "attestations": temporal_list})
+    claim = ex.require_live_claim(request, p["packageId"], p["fence"], "REVIEWER")
+    if not claim.get("exclusiveTemporal"):
+        raise invalid("submit.temporal requires an exclusive temporal verification claim")
+    attestations = p["attestations"]
+    if sorted(a.get("assessmentId", "") for a in attestations) != claim["temporalAssessmentIds"]:
+        raise invalid("attestations must account for exactly the claimed assessments")
+    members = {m["id"]: m["digest"] for m in claim["members"]}
+    if ({a.get("propositionId"): a.get("propositionDigest") for a in attestations} != members
+            or any(a.get("reviewerSession") != request["sessionId"] for a in attestations)):
+        raise invalid("attestation digests and reviewer must match the exclusive claim")
+    snap = ex.snapshot(False)
+    check_temporal_payloads(ex.root, snap, attestations, ex.now())
+    files, ids = {}, []
+    for att in attestations:
+        ident = temporal_attestation.attestation_id(att)
+        if (ex.root / temporal_attestation.DIRECTORY / f"{ident}.json").exists() or ex.store.exists(f"staged-temporal/{ident}"):
+            raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{ident} is already staged or published")
+        ids.append(ident)
+        files[f"/submissions/{request['requestId']}/temporal/{ident}.json"] = pretty(att)
+        files[f"/staged-temporal/{ident}"] = request["requestId"].encode()
+    # Check the fence again after evidence validation, inside the existing serialized writer lane.
+    ex.require_live_claim(request, p["packageId"], p["fence"], "REVIEWER")
+    return {"packageId": p["packageId"], "fence": p["fence"], "reviewerSession": request["sessionId"],
+            "attestations": sorted(ids), "next": "publish.prepare with submissionRequestIds"}, files
+
+
+def accepted_temporal(ex, rid, ident):
+    """Verify the exact write-once accepted submission, including the response's byte digest."""
+    if not TEMPORAL_ID.fullmatch(ident):
+        raise invalid("bad temporal attestation identifier")
+    response = ex.stored_response(rid)
+    path = f"submissions/{rid}/temporal/{ident}.json"
+    blob = ex.store.read(path)
+    marker = ex.store.read(f"staged-temporal/{ident}")
+    if (response is None or response.get("operation") != "submit.temporal" or response.get("status") != "OK"
+            or ident not in response["result"]["attestations"] or marker != rid.encode() or blob is None
+            or not any(f["path"] == path and f["sha256"] == sha256(blob) for f in response["files"])):
+        raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} has no matching accepted submission")
+    att = json.loads(blob)
+    if (temporal_attestation.attestation_id(att) != ident
+            or att["reviewerSession"] != response["result"]["reviewerSession"]
+            or response["sessionId"] != att["reviewerSession"]):
+        raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} content or reviewer mismatch")
+    return blob
+
+
+def check_temporal_publication(ex, wt, paths, publication_id):
+    """Refuse substituted/hand-added temporal payloads even when structurally valid."""
+    att = []
+    for rel in paths:
+        path = wt / rel
+        ident = path.stem
+        marker = ex.store.read(f"staged-temporal/{ident}")
+        if marker is None or not path.is_file():
+            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", rel)
+        rid = marker.decode()
+        if ex.store.read(f"publications/{rid}") != publication_id.encode():
+            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} belongs to another publication")
+        blob = accepted_temporal(ex, rid, ident)
+        if json.loads(path.read_bytes()) != json.loads(blob):
+            raise Refusal("CONFLICT", "TEMPORAL_SUBMISSION_NOT_BOUND", f"{ident} differs from accepted payload")
+        att.append(json.loads(blob))
+    if att:
+        check_temporal_payloads(wt, queue.snapshot(wt), att, ex.now())
 
 
 # ---- operations: publication --------------------------------------------------------------------------------------
@@ -1594,22 +1881,50 @@ def op_publish_prepare(ex, request, given):
                          "title": text(120)})
     branch = PUBLISH_PREFIX + request["requestId"]
     tip = remote_branch_tip(ex, branch)
-    if tip:  # an interrupted run pushed the branch but stored no response: answer from the branch
+    if tip:  # compatibility with the old non-atomic executor
         ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, tip)
-        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..{tip}"):
-            return {"branch": branch, "commit": tip, "replayed": True, "compareUrl": compare_url(ex, branch)}, \
-                {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
-        raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} already exists")
-    staged, assessments = [], []
+        # Bind recovery to the exact original commit metadata, not an arbitrary
+        # occurrence of the request UUID somewhere in branch history.
+        message = ex.git("show", "-s", "--format=%B", tip).splitlines()
+        marker = f"Published by the remote factory executor for request {request['requestId']}."
+        submissions = f"Submissions: {', '.join(p['submissionRequestIds'])}"
+        parents = ex.git("show", "-s", "--format=%P", tip).split()
+        if len(parents) == 1 and marker in message and submissions in message:
+            foreign = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z",
+                                               parents[0], tip).split("\0") if path and not publishable(path)]
+            if foreign:
+                raise Refusal("CONFLICT", "BRANCH_NOT_PUBLISHABLE", "orphan publication changes forbidden paths")
+            for rid in p["submissionRequestIds"]:
+                response = ex.stored_response(rid)
+                if (response is None or response.get("status") != "OK" or
+                        response.get("operation") not in ("submit.result", "submit.temporal")):
+                    raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted Factory submission")
+                earlier = ex.store.read(f"publications/{rid}")
+                if earlier is not None:
+                    raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} already has a publication marker")
+            title = message[0]
+            body = (f"Recovered legacy Factory publication {request['requestId']} on {parents[0][:12]}.\n\n"
+                    f"Submissions: {', '.join(p['submissionRequestIds'])}\n\n"
+                    "Required CI and independent review gates still apply.")
+            return {"branch": branch, "commit": tip, "baseCommit": parents[0], "replayed": True,
+                    "compareUrl": compare_url(ex, branch), "pullRequest": {
+                        "title": title, "head": branch, "base": ex.main_ref, "body": body}}, {
+                        f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
+        raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} exists without matching publication metadata")
+    staged, assessments, temporal = [], [], []
     for rid in p["submissionRequestIds"]:
         response = ex.stored_response(rid)
-        if response is None or response.get("operation") != "submit.result" or response.get("status") != "OK":
-            raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted submit.result request")
+        if response is None or response.get("operation") not in ("submit.result", "submit.temporal") or response.get("status") != "OK":
+            raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted Factory submission")
         earlier = ex.store.read(f"publications/{rid}")
         if earlier is not None:
             raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} was published by {earlier.decode()}; use "
                                                            f"publish.sync on that publication",
                           {"publicationRequestId": earlier.decode(), "branch": PUBLISH_PREFIX + earlier.decode()})
+        if response["operation"] == "submit.temporal":
+            for ident in response["result"]["attestations"]:
+                temporal.append((rid, ident, accepted_temporal(ex, rid, ident)))
+            continue
         result_raw = ex.store.read(f"submissions/{rid}/result.json")
         props = {}
         for path in ex.store.list(f"submissions/{rid}/propositions"):
@@ -1654,6 +1969,15 @@ def op_publish_prepare(ex, request, given):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(blob)
             written.append(rel)
+        if temporal:
+            check_temporal_payloads(wt, queue.snapshot(wt), [json.loads(blob) for _, _, blob in temporal], ex.now())
+            for _, ident, blob in temporal:
+                path = wt / temporal_attestation.DIRECTORY / f"{ident}.json"
+                if path.exists():
+                    raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{ident} already exists in main")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(blob)
+                written.append(str(path.relative_to(wt)))
         format_files(ex, wt, written)
         steps = []
         if any(props for _, _, _, props in staged):
@@ -1671,8 +1995,9 @@ def op_publish_prepare(ex, request, given):
         if not ok:
             raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "deterministic checks failed; nothing was pushed",
                           summary)
-        sessions = sorted({json.loads(raw)["actor"]["sessionId"] for _, _, raw, _ in staged})
-        title = p.get("title") or f"Legal factory: publish {len(staged)} remote result(s)"
+        sessions = sorted({json.loads(raw)["actor"]["sessionId"] for _, _, raw, _ in staged}
+                          | {json.loads(blob)["reviewerSession"] for _, _, blob in temporal})
+        title = p.get("title") or f"Legal factory: publish {len(staged)} result(s) and {len(temporal)} temporal attestation(s)"
         message = (f"{title}\n\nPublished by the remote factory executor for request {request['requestId']}.\n"
                    f"Submissions: {', '.join(p['submissionRequestIds'])}\nSessions: {', '.join(sessions)}\n")
         # Validation is bound to the exact main tree. Retry the original request rather than
@@ -1683,6 +2008,7 @@ def op_publish_prepare(ex, request, given):
         ex.pending_publication = (branch, commit, main_commit, "")
     body = (f"Remote factory publication {request['requestId']} on main {main_commit[:12]}.\n\n"
             + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
+            + "\n" + "\n".join(f"- `{ident}` (temporal submission {rid})" for rid, ident, _ in temporal)
             + "\n\nDeterministic checks run by the executor: "
             + ", ".join(f"{c['name']} exit {c['exitCode']}" for c in checks)
             + ".\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.")
@@ -1703,6 +2029,10 @@ PUBLISHABLE = ("docs/legal-knowledge/propositions/", "docs/legal-knowledge/revie
 def publishable(path):
     """A path a publication branch may change. Anything else (scripts, policy, workflows) is refused before any of
     the branch's files is run, so a pushed publication branch cannot bring its own code into the executor."""
+    if path.startswith(temporal_attestation.DIRECTORY + "/"):
+        candidate = pathlib.PurePosixPath(path)
+        return (str(candidate.parent) == temporal_attestation.DIRECTORY and candidate.suffix == ".json"
+                and bool(TEMPORAL_ID.fullmatch(candidate.stem)))
     return path.startswith(PUBLISHABLE) or generated_index(path)
 
 
@@ -1751,6 +2081,10 @@ def op_publish_sync(ex, request, given):
             raise Refusal("CONFLICT", "BRANCH_NOT_PUBLISHABLE", f"{branch} changes {len(foreign)} file(s) a publication "
                                                                 f"may not change (first: {foreign[0]}); nothing was run",
                           {"paths": foreign[:50]})
+        temporal_paths = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
+                                                   cwd=wt).split("\0")
+                          if path.startswith(temporal_attestation.DIRECTORY + "/")]
+        check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
         steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
         regenerated = status_paths(ex, wt)
         checks = ex.publish_checks(wt, base_ref)
@@ -1761,13 +2095,17 @@ def op_publish_sync(ex, request, given):
             ex.git("add", "--", *regenerated, cwd=wt)
             ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)
         after = ex.git("rev-parse", "HEAD", cwd=wt)
-        if after != before:
-            if bound and remote_branch_tip(ex, ex.main_ref) != p["expectedBase"]:
+        # A no-op is still a validation of exact refs. Do not report a stale
+        # head/base as successfully synchronized merely because nothing changed.
+        if remote_branch_tip(ex, ex.main_ref) != actual_base:
+            if bound:
                 raise Refusal("STALE", "SYNC_BASE_CHANGED", "main advanced during batch sync; nothing was pushed")
-            if bound and remote_branch_tip(ex, branch) != p["expectedHead"]:
+            raise claims.LedgerError("main advanced during publication sync; retry the same request")
+        if remote_branch_tip(ex, branch) != before:
+            if bound:
                 raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication advanced during batch sync; nothing was pushed")
-            if not bound and remote_branch_tip(ex, ex.main_ref) != actual_base:
-                raise claims.LedgerError("main advanced during publication sync; retry the same request")
+            raise claims.LedgerError("publication advanced during sync; retry the same request")
+        if after != before:
             # Commit the validated fast-forward and its immutable response together.
             # A crash before answer() cannot leave a moved head with no response.
             ex.pending_publication = (branch, after, actual_base, before)
@@ -1908,6 +2246,8 @@ OPERATIONS = {
     "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
     "remediation.discover": (op_remediation_discover, "source-specific LR7-D reassessment discovery"),
     "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
+    "temporal.define": (op_temporal_define, "pin up to ten historical assessments for exclusive temporal verification"),
+    "submit.temporal": (op_submit_temporal, "validate and stage exact independent temporal attestation payloads"),
     "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
     "validate.digests": (op_validate_digests, "current proposition digests"),
     "validate.results": (op_validate_results, "validate committed review results"),
@@ -1935,7 +2275,7 @@ OPERATIONS = {
 # Never run an all-lane worker concurrently with these two writer groups.
 PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
 SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claims.complete", "claims.expire",
-                        "submit.result"})
+                        "submit.result", "submit.temporal"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 

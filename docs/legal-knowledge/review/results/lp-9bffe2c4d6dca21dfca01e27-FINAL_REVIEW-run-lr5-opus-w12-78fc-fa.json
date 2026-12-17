@@ -1,0 +1,595 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9bffe2c4d6dca21dfca01e27",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-78fc-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "963384f322ef052c0b8872c9173ffa41a8906323",
+  "startedAt": "2026-12-16T07:30:24Z",
+  "completedAt": "2026-12-16T07:34:37Z",
+  "assigned": [
+    "lk-334d47ca-8d4b-4470-9c86-048071a41a6a",
+    "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+    "lk-5549988b-fb42-4db1-8934-4b460a0652b0",
+    "lk-8de24940-1a82-4ebe-a9ae-99d63303431a",
+    "lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515",
+    "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02",
+    "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+    "lk-179c31cc-632e-4450-b034-90f2ee0ca8ba",
+    "lk-439671e0-d0e5-4b78-9545-22cec7548306",
+    "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+    "lk-674bdbbf-d294-497f-ad2c-d9bd0db1e300",
+    "lk-d503fbef-5ad6-4c33-9ad7-39c73ec1d823"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-334d47ca-8d4b-4470-9c86-048071a41a6a",
+      "inputSha256": "01c45275c13dd27ecdf41298bc4a0a273b6d245c7acd1eb17c801ba102d82af7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b70c63f626fb5743a6c2a04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01b786b1c69432d4d73ed5ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e0a93c2735a945a8df770a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b43b63788e420f6c6a4a32e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33a20ccffeca2ab946a4ff73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13461db86d1b0f1c0c8a5cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce913fdb589965d704d949f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eba38c3e8d5524148ea23f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17a6adfa887a3bc73625a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21961193017d453e27abae81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 20 March 2007 after 10 November 2022 (Belgian Official Gazette)"
+      ],
+      "attestation": {
+        "propositionSha256": "01c45275c13dd27ecdf41298bc4a0a273b6d245c7acd1eb17c801ba102d82af7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference record for the Limosa decree that construction clients and foreign contractors must apply.",
+        "blind": true
+      },
+      "notes": "Action checked article by article against the consolidated decree (arts. 1-10, 12; text to 10 November 2022): exclusions, art. 3 risk sectors (cumulative VAT/joint-committee test), art. 4 §§ 1-2, art. 5 (not construction or agency work), art. 6 duty to cancel, arts. 7-10 match; Programme Act art. 137, 8° links risk sectors to posted self-employed. Report to the King kept as context."
+    },
+    {
+      "propositionId": "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+      "inputSha256": "05307e9b4f74c7207f193310a35a72cba87c90828726afc136747efabebdf37e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2 of the royal decree of 16 December 1981 (passage p-5e7e9c625e2bc683e8b5e800, replaced by the same royal decree of 3 May 1999 from 1 October 1999) covers the same situation (worker fit on arrival who cannot continue the work because of bad weather) and lets the employer, by derogation from art. 27 of the Employment Contracts Act, pay the normal wage for the unworked hours only by half where the Fonds voor Bestaanszekerheid van de Werklieden uit het Bouwbedrijf pays the complement. The record leaves exceptions empty and its actor names the employer as the party owing the full day wage, so a reader would compute the employer's payment wrongly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e12"],
+          "proposedCorrection": "Add an exception citing art. 2 (p-5e7e9c625e2bc683e8b5e800): for the hours not worked the employer may pay half the normal wage if the Fund pays the complement; reword the actor so that the employer owes the wage subject to that derogation; add a relationship to lk-c22ab872-6239-4cd7-83e4-885f6a4e9a1d (half-payment record).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 3 of the same decree gives the employer or its delegate the decision whether the bad weather suspends the work (and the resumption, availability and alternative tasks), and art. 4 releases the employer where the worker does not follow those instructions (stated for art. 2). These bear on when the bad weather 'prevents continuing the work'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Mention in a condition or limitation that the employer or its delegate decides on the suspension (art. 3; see lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd and lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c628d2f28c09adff6fb20e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef5d5705207b3c51cbb08ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4af0e179f7cfc5ed5c35569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c5be75bc9e4e7e002a5a28d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Amendments to the royal decree of 16 December 1981 after 23 June 1999"],
+      "attestation": {
+        "propositionSha256": "05307e9b4f74c7207f193310a35a72cba87c90828726afc136747efabebdf37e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 manual workers of construction undertakings with a listed activity.",
+        "blind": true
+      },
+      "notes": "Arts. 1 and 1bis and Posting Act art. 5 quoted correctly; guidance properly labelled. But art. 2 of the same decree (employer may pay half for the unworked hours when the Fund pays the complement) is a derogation on who pays and is omitted, while the actor names the employer as the party owing the full wage."
+    },
+    {
+      "propositionId": "lk-5549988b-fb42-4db1-8934-4b460a0652b0",
+      "inputSha256": "10a65f9e7159abdd767edf29961ff6b007ec28589b7224eeb01e12b7023d69d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8eb8be606bb02e9eebcf1fe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ed7be3a3860dcebda7d59bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc57121916cdee3dbf00e5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e0a93c2735a945a8df770a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21961193017d453e27abae81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Regional legislation on recognition of temporary-work agencies"],
+      "attestation": {
+        "propositionSha256": "10a65f9e7159abdd767edf29961ff6b007ec28589b7224eeb01e12b7023d69d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign employers posting to Belgian construction sites and Belgian users checking the L1 receipt.",
+        "blind": true
+      },
+      "notes": "Art. 4, § 1, 1°-10° verified against the consolidated decree, incl. 6° 'when this recognition is prescribed' and 7° benefits comparable to the 2013 PC 124 agreement; actor matches Programme Act art. 139; portal and FPS sheet labelled guidance; timing footnotes (3) 1 October 2017 and (4) 10 November 2022 correct."
+    },
+    {
+      "propositionId": "lk-8de24940-1a82-4ebe-a9ae-99d63303431a",
+      "inputSha256": "df4341f67252d37d53f9c2e6efac333ad9bb61176294ec62ec405d2295e99c0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "From 1 September 2026 art. 1 of the Act of 5 March 1952 on surcharges, as amended by the Act of 16 March 2026 art. 2 (criminal-surcharges-act-1952-03-05; social-criminal-law-amendment-act-2026-03-16), sets the surcharge at 2.5 opdecimes and adds that for special laws and regulations that set no penalty level art. 78, § 1, second paragraph applies. This archived text supports the x8 reading but is not cited, and whether the 2.5 surcharge also applies on top of the converted amount is not addressed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Cite the amended art. 1 of the Act of 5 March 1952 for facts from 1 September 2026 and state that whether 2.5 opdecimes are added to the x8 amount is not settled by the archived texts (unknown).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e275a8584fc15f557e39f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Flemish decrees amending art. 12/2 after 9 July 2026"],
+      "attestation": {
+        "propositionSha256": "df4341f67252d37d53f9c2e6efac333ad9bb61176294ec62ec405d2295e99c0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employers in the Flemish Region employing third-country nationals, incl. construction companies.",
+        "blind": true
+      },
+      "notes": "Flemish art. 12/2 (1°, 2°, forged-document knowledge, multiplication, 100x cap, arts. 12/5-12/6) and Flemish art. 16 verified; Book I art. 78 § 1, 7° gives level 2 and second paragraph x8 for facts from 1 September 2026; § 6 cap correctly stated; open points (cap interaction, art. 78 link) left unknown."
+    },
+    {
+      "propositionId": "lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515",
+      "inputSha256": "2d630f64c142140fea9b9c86d901651ae74bf0d4c654799829ae0fbe53ba6c5c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b8d1870136e01df6490dcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ebd6ae9f0cab141cfb0f6ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Act of 9 May 2018 art. 11 (repeal note) and its regional effect"],
+      "attestation": {
+        "propositionSha256": "2d630f64c142140fea9b9c86d901651ae74bf0d4c654799829ae0fbe53ba6c5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any Belgian construction employer (outside Brussels) employing third-country nationals.",
+        "blind": true
+      },
+      "notes": "Art. 4/1 1°-3° and insertion date 4 March 2013 verified; Brussels repeal from 1 October 2024 correctly a condition; the 2018 'au pair' repeal note is flagged as unverified; declaration under 3° not over-specified."
+    },
+    {
+      "propositionId": "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02",
+      "inputSha256": "476baa265453467071b05cc77156bd10faed03604ce0d4ec279d4552a02de1c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decrees of 27 June 2025 and 19 June 2026 (Belgian Official Gazette text)"
+      ],
+      "attestation": {
+        "propositionSha256": "476baa265453467071b05cc77156bd10faed03604ce0d4ec279d4552a02de1c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Principals and contractors on Flemish construction sites.",
+        "blind": true
+      },
+      "notes": "Compared the Flemish art. 12/4 'toekomstig recht' version with the earlier version: principal added in §§ 1-2, cumulative written statement and risk-sector due diligence, reporting sentence still naming only contractor and intermediate contractor, prior-knowledge rule, private natural-person principal moved to § 3; footnotes (4) 1 January 2026 and (5) 19 July 2026 correct."
+    },
+    {
+      "propositionId": "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+      "inputSha256": "913bddb8bef3eee1dcd925b308c47e551e0c12b2cd0644f17567c2dcf2813fc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95bd1ddaefa0ebb428c49dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3a4c5eb5badcd45fcf4789a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13db2417f640c3b6fba77605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-634a153e1d0b03d9ec88ec35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fbcd76e7e7ca52d4a9e20e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f712f823b504f7509df339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bf9b0d4b847b8a67d89ca2b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Act of 27 June 1969 art. 30bis §§ 7 and 9 and implementing decrees"],
+      "attestation": {
+        "propositionSha256": "913bddb8bef3eee1dcd925b308c47e551e0c12b2cd0644f17567c2dcf2813fc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works of art. 30bis § 1, 1° are a risk sector in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Act art. 12/4 § 1 and decree arts. 79/1, 79/2 and 79/3 (version after the decree of 4 September 2026) checked; data lists, receipt rule, private-principal exclusion and prior-knowledge rule match; Vlaanderen.be page kept as guidance; art. 30bis § 9 thresholds left unread and stated so."
+    },
+    {
+      "propositionId": "lk-179c31cc-632e-4450-b034-90f2ee0ca8ba",
+      "inputSha256": "6f968c634997901ca9c4911a7f5713443cd3e1e3e77d248dcf541f641f3461a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-85ea68078574425bbafe21d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e944906e54cb2543939638b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335e54240ac92ba2409639a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bb3664b2bfbfea8c5a2a3b6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Ministerial specification of the categories and subcategories"],
+      "attestation": {
+        "propositionSha256": "6f968c634997901ca9c4911a7f5713443cd3e1e3e77d248dcf541f641f3461a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor recognition categories for public works; relevant to construction companies bidding for public works.",
+        "blind": true
+      },
+      "notes": "Art. 4 list checked in full (A to V); quoted examples exact; ministerial specification flagged as unread. Recognition itself is granted by the Regional Government (Act of 20 March 1991 art. 1, 3° and art. 8) but the classification is federal decree text."
+    },
+    {
+      "propositionId": "lk-439671e0-d0e5-4b78-9545-22cec7548306",
+      "inputSha256": "23993dea682a73d99cba71104e12b966a6ea8539e9a94163047e7fadf891e343",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "23993dea682a73d99cba71104e12b966a6ea8539e9a94163047e7fadf891e343",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts of recognised contractors.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 6 verified verbatim: 'Behoudens andersluidende bepaling in het bestek'; complementary works of another (sub)category allowed for a given contract."
+    },
+    {
+      "propositionId": "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+      "inputSha256": "823123ca8ba7068752459088f03f65dc203f6a3562f7c86c407a5590d98f358c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-676dfe51b2609f38befaa07f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9abec6e7bd7703c160a6a06b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5553230904e7b504df9150b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-549a2613ae7da64a34c653d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c9a25ec4cbe51e9849058ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-252edc0d5b1e411233d2ca45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b63506483f286fafb0aa698d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae00c84c9661a6b2ccdc6f3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["EUR-Lex consolidation of the TCA after 4 January 2025"],
+      "attestation": {
+        "propositionSha256": "823123ca8ba7068752459088f03f65dc203f6a3562f7c86c407a5590d98f358c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Posting between Belgium and the United Kingdom on construction sites.",
+        "blind": true
+      },
+      "notes": "Art. SSC.11(1)-(9), Annex SSC-8 (Belgium listed), TCA arts. 489(1) and 490 and Withdrawal Agreement arts. 30-31 verified; 24-month limits correctly distinguished (actual duration for employees, anticipated for self-employed); informative consolidation and later consolidation flagged."
+    },
+    {
+      "propositionId": "lk-674bdbbf-d294-497f-ad2c-d9bd0db1e300",
+      "inputSha256": "a95423d7c69a71a4dc04225fa837c4f2e05fd871e08db9fb9a617700e7f122fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a95423d7c69a71a4dc04225fa837c4f2e05fd871e08db9fb9a617700e7f122fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts classification.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 7 verified: largest share of the contract price; equal-importance option; bidder recognised in only one; passive actor correctly flagged as inferred."
+    },
+    {
+      "propositionId": "lk-d503fbef-5ad6-4c33-9ad7-39c73ec1d823",
+      "inputSha256": "894215746357ac0a26a9f3927dde14f4b4855effd3f135dd37e2773179db392a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "894215746357ac0a26a9f3927dde14f4b4855effd3f135dd37e2773179db392a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognised construction contractors bidding for public works.",
+        "blind": true
+      },
+      "notes": "Art. 5 §§ 1-5 verified: every inclusion and class reduction listed matches the text (C 5 three classes lower, P 1/P 2 two classes lower, § 4 three classes lower, E 1 includes C 1 without stated reduction); § 5 excludes provisional recognitions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.2,
+      "detail": "run once by the orchestrator at 963384f322ef052c0b8872c9173ffa41a8906323 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 963384f322ef052c0b8872c9173ffa41a8906323 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb",
   "kind": "prohibition",
   "title": "DABM art. 16.6.1 (version from 1 April 2026) with arts. 16.6.5 and 16.6.6: any intentional or negligent breach of the environmental rules enforced by title XVI is a criminal offence punishable by one month to two years' imprisonment and a fine of EUR 100 to 250,000 or one of those; an offence prosecuted administratively carries an alternative administrative fine of EUR 50 to 2,000,000; conduct the Government lists as an infringement (no emissions, no waste offence, no health damage, no missing permit or recognition, no missing safety or environmental impact report) carries an administrative fine of EUR 50 to 400,000 instead",
@@ -179,6 +179,7 @@
     "Art. 16.6.1 § 2 punishes failure to carry out earlier administrative, judicial or security measures, but its text still contains the placeholder 'decreet van [...]'; the exact amending decree could not be identified from this copy.",
     "Art. 16.6.5 sets its own range for the alternative administrative fine (EUR 50 to 2,000,000); how it relates to the default rule of art. 28 of the Kaderdecreet Vlaamse Handhaving (half, or three quarters, of the criminal fine range; lk-c4d3f2fb, lk-75196dff) was not analysed.",
     "The list of infringements set by the Government was not archived; whether a given breach (for example a missing register entry) is an infringement or an offence cannot be decided from the DABM alone.",
+    "LR5 improvement 2026-12-16: split into lk-1015fa80-5443-4439-a623-b19af3b2eef6 (art. 16.6.1, § 1 general offence, with the heavier special ranges of arts. 16.6.2, 16.6.3 and 16.6.3ter-16.6.3quinquies, the exclusions and art. 16.1.3, § 4) and lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e (art. 16.6.5 alternative administrative fine). The infringement regime of art. 16.6.6 (conditions and EUR 50 to 400,000 fine) is already recorded in lk-b35272e3-2f28-42e6-9992-e1d41796d4b3. The statement above that 'any' breach carries one month to two years and EUR 100 to 250,000 is too broad. This record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -195,14 +196,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "bd90b3ee3a26861ef98c48629276e9d20727f846723fafffdc1ebac56a328efa",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: DABM arts. 16.6.1, 16.6.5 and 16.6.6 were read in the versions from 1 April 2026, the only versions of these articles in the saved copy; the penalty ranges, the exclusions and the five conditions for a listed infringement are as quoted (points 2° and 4° of art. 16.6.1 § 1 are repealed). It applies to any breach of Flemish environmental rules on a contractor's site or yard."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: two blind Opus initial reviews (run-lr5-opus-w22-044c-a and -b, 16 December 2026) found it presents the general range of art. 16.6.1, § 1 as the range for every breach although arts. 16.6.2, 16.6.3 and 16.6.3ter-16.6.3quinquies set heavier ranges, and that it joins the criminal offence, the alternative administrative fine of art. 16.6.5 and the infringement regime of art. 16.6.6. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-1015fa80-5443-4439-a623-b19af3b2eef6",
+      "lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e"
+    ]
   }
 }

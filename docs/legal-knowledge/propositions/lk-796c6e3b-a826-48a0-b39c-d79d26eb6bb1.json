@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-796c6e3b-a826-48a0-b39c-d79d26eb6bb1",
   "kind": "threshold",
-  "title": "Flemish Energiebesluit: New-build water-based heat delivery design temperature",
+  "title": "Flemish Energiebesluit art. 9.1.12/4, second paragraph: in new EPW and EPN units of a building that falls under the EPB chapter (energy used to reach a specific indoor temperature, art. 9.1.1) and that are notified or applied for (urban planning or environmental permit for urban planning acts) from 1 January 2023, the design supply temperature of water-based heat delivery systems, determined under Annexes V and VI, is at most 45°C; non-compliance tightens the E-level requirement (art. 9.1.11, § 4)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -15,42 +15,313 @@
       "versionStart": "2024-07-05",
       "versionEnd": "",
       "quote": "De ontwerpvertrektemperatuur θsupply, design van warmteafgiftesystemen met water als warmtetransporterend fluïdum in de nieuwbouw van EPW- en EPN-eenheden waarvan de melding gedaan wordt of de stedenbouwkundige vergunning of de omgevingsvergunning voor stedenbouwkundige handelingen aangevraagd wordt vanaf 1 januari 2023, bedraagt maximaal 45°C."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0866e6ca03d8162001af2680",
+      "versionId": "1508359",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "De ontwerpvertrektemperatuur van het warmteafgiftesysteem θsupply, design wordt bepaald conform bijlage V en VI, die bij dit besluit zijn gevoegd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ee9fc4812325e08dc7241f7a",
+      "versionId": "1462758",
+      "versionStart": "2023-04-01",
+      "versionEnd": "",
+      "quote": "§ 1. Als er voor een gebouw EPB-eisen gelden volgens artikel 11.1.1, § 1, is de houder van de omgevingsvergunning voor stedenbouwkundige handelingen of de meldingsplichtige de aangifteplichtige."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk van toepassing op gebouwen waarvoor energie verbruikt wordt om een specifieke binnentemperatuur te bereiken, en waarvoor een aanvraag tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen wordt ingediend."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk is ook van toepassing op de gebouwen waarvoor de verplichting tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen vervangen werd door de melding."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Elk gebouw dat geen industrieel gebouw en geen niet voor bewoning bestemd gebouw in een landbouwbedrijf is, en waarin mensen wonen, werken, logeren, sporten, verzorgd worden, inkopen doen, hun vrije tijd doorbrengen, enzovoort wordt altijd beschouwd als geklimatiseerd."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Als bij de melding of bij de aanvraag van de omgevingsvergunning voor stedenbouwkundige handelingen, nog niet bekend is of het gebouw na ingebruikname zal worden geklimatiseerd, wordt het gebouw beschouwd als een geklimatiseerd gebouw."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Indien gedurende of voor de start van de werken een wijziging van een bestaande omgevingsvergunning voor stedenbouwkundige handelingen wordt gevraagd en het voorwerp van deze aanvraag betreft een uitbreiding van het gebouw met een of meer EPB-eenheden, dan zijn op die een of meer EPB-eenheden de EPB-eisen van toepassing die gelden op het moment van de aanvraag tot het verkrijgen van de wijzigende omgevingsvergunning voor stedenbouwkundige handelingen. Indien echter voor het hele gebouw, inclusief de aangevraagde wijzigingen, een volledig nieuwe omgevingsvergunning voor stedenbouwkundige handelingen wordt verleend, dan zijn de EPB-eisen die gelden op het moment van deze laatste aanvraag van toepassing."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "In afwijking van het tweede lid gelden de EPB-eisen die van toepassing waren op het moment van de oorspronkelijke aanvraag tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen indien de aangevraagde wijziging van de bestaande omgevingsvergunning voor stedenbouwkundige handelingen geen uitbreiding van het gebouw met een of meer EPB-eenheden bevat."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-16488804c1df152158ee3dab",
+      "versionId": "1285873",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste lid, het tweede en het derde lid, worden gebouwen waarvoor de aanvraag tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen een regularisatie van een bouwmisdrijf betreft, onderworpen aan de EPB-eisen die van toepassing waren op het moment dat de werken, die het voorwerp uitmaken van de aanvraag, gestart werden."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-ff24193cf788fabd82865975",
+      "versionId": "1308746",
+      "versionStart": "2017-03-01",
+      "versionEnd": "",
+      "quote": "§ 1. Bestaande gebouwen en nieuwe gebouwen die om technische, functionele of economische redenen de EPB-eisen niet kunnen behalen, kunnen vrijgesteld worden van een of meer van de EPB-eisen, vermeld in dit hoofdstuk."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-ff24193cf788fabd82865975",
+      "versionId": "1308746",
+      "versionStart": "2017-03-01",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste lid kunnen nieuw op te richten gebouwen en gebouwen die ingrijpend energetisch worden gerenoveerd, niet worden vrijgesteld van de E-peileisen, vermeld in dit hoofdstuk."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-5a74dbea2a485eff94d32ab1",
+      "versionId": "1308750",
+      "versionStart": "2017-03-01",
+      "versionEnd": "",
+      "quote": "§ 1. Voor bestaande gebouwen en nieuwe gebouwen die om technische, functionele of economische redenen de EPB-eisen niet kunnen behalen, kan een afwijking aangevraagd worden voor bepaalde onderdelen van het gebouw."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+      "versionId": "1545997",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "De EPB-eisen zijn niet van toepassing op alleenstaande gebouwen met een totale bruikbare vloeroppervlakte van minder dan 50 m2."
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2a1fd55609c7df725d968b04",
+      "versionId": "1545996",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "Als bij de indiening van de aanvraag tot het verkrijgen van een stedenbouwkundige vergunning of omgevingsvergunning voor stedenbouwkundige handelingen voor een gebouw met beschermd volume kleiner dan 3 000 m3 de tussenkomst van een architect niet vereist is, zijn de EPB-eisen van dit hoofdstuk niet van toepassing."
+    },
+    {
+      "id": "e16",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+      "versionId": "1285886",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De EPB-eisen zijn niet van toepassing voor gebouwen waarvoor een omgevingsvergunning voor stedenbouwkundige handelingen voor bepaalde duur, met toepassing van artikel 68, tweede lid, van het decreet van 25 april 2014 betreffende de omgevingsvergunning verleend wordt en voor zover de totale duur van die omgevingsvergunning van bepaalde duur twee jaar niet overschrijdt."
+    },
+    {
+      "id": "e17",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-4d2b8480199f8060be72c62f",
+      "versionId": "1546001",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "§ 2. Individuele vrijstellingen als vermeld in artikel 9.1.26 en artikel 9.1.27, en individuele afwijkingen als vermeld in artikel 9.1.23, tweede lid en artikel 9.1.28, worden door de aangifteplichtige bij het VEKA aangevraagd voor de start van de werken en uiterlijk negen maanden nadat de omgevingsvergunning voor stedenbouwkundige handelingen is verleend of de melding is neergelegd."
+    },
+    {
+      "id": "e18",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-219aadcb147b3ad7a79603f3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 68. Artikels 33, 34, 36, 37, 38, 39 en 54 zijn uitsluitend van toepassing op dossiers waarvoor de melding wordt gedaan, of de aanvraag van een omgevingsvergunning voor stedenbouwkundige handelingen wordt ingediend vanaf 1 januari 2027."
+    },
+    {
+      "id": "e19",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-50f1d13f5c564a434a8186e8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 36. In artikel 9.1.20 van hetzelfde besluit, gewijzigd bij de besluiten van de Vlaamse Regering van 27 november 2015 en 10 december 2021, wordt het tweede lid opgeheven."
+    },
+    {
+      "id": "e20",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 37. In artikel 9.1.22, eerste lid, van hetzelfde besluit, gewijzigd bij de besluiten van de Vlaamse Regering van 4 april 2014 en 10 december 2021, wordt de zinsnede \", tenzij het gebouw een zorgwoning bevat\" opgeheven."
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-b86ba39bec7667f1b17f483d",
+      "versionId": "1465049",
+      "versionStart": "2023-02-06",
+      "versionEnd": "",
+      "quote": "2° het E-peil, vermeld in paragraaf 1 en paragraaf 2/1, wordt verstrengd met 15% als niet wordt voldaan aan de verplichting, vermeld in artikel 9.1.12/4, tweede lid;"
+    },
+    {
+      "id": "e22",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-b86ba39bec7667f1b17f483d",
+      "versionId": "1465049",
+      "versionStart": "2023-02-06",
+      "versionEnd": "",
+      "quote": "3° het E-peil, vermeld in paragraaf 1 en paragraaf 2/1, wordt verstrengd met 30% als de voorwaarden vermeld in artikel 9.1.12/2 en 9.1.12/3 niet zijn vervuld en de verplichting, vermeld in artikel 9.1.12/4, tweede lid, niet is nageleefd."
+    },
+    {
+      "id": "e23",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-cf2765246bd3fb9c534af65d",
+      "versionId": "1162354",
+      "versionStart": "2011-01-01",
+      "versionEnd": "",
+      "quote": "Gebouwen die worden gebruikt voor erediensten en religieuze activiteiten en die niet vallen onder de toepassing van artikel 9.1.23, kunnen vrijgesteld worden van een of meer van de EPB-eisen, vermeld in artikel dit hoofdstuk."
+    },
+    {
+      "id": "e24",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+      "versionId": "1545997",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "De EPB-eisen zijn niet van toepassing voor EPN-eenheden met een totale bruikbare vloeroppervlakte van minder dan 50 m² die gelegen zijn in een industrieel gebouw waarin geen energie verbruikt wordt om een specifieke binnentemperatuur te bereiken of in een niet voor bewoning bestemd gebouw in een landbouwbedrijf."
     }
   ],
   "actor": {
-    "text": "Water-based heat delivery systems in new EPW and EPN units",
-    "evidenceIds": ["e1"]
+    "text": "The paragraph is impersonal: its object is the design supply temperature of water-based heat delivery systems in new EPW and EPN units. Under Energy Decree art. 11.1.9, § 1 the EPB declarant (aangifteplichtige) for a building subject to EPB requirements is the holder of the environmental permit for urban planning acts or the person who made the notification (with exceptions in § 2 for a promotor-bouwheer). A heating designer or installer (often the contractor) puts the requirement into practice, but neither article names the contractor as addressee.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Observe a maximum design supply temperature of 45°C in the stated notification or permit cohort",
-    "evidenceIds": ["e1"]
+    "text": "Design the water-based heat delivery system with a design supply temperature θsupply,design of at most 45°C, determined in accordance with Annexes V and VI to the Energiebesluit (a design value, not a measured operating temperature).",
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
-      "text": "Notification or relevant permit application from 1 January 2023",
+      "text": "Chapter scope (art. 9.1.1, first paragraph): title IX, chapter I, which contains art. 9.1.12/4, applies to buildings in which energy is used to reach a specific indoor temperature and for which an environmental permit for urban planning acts is applied for, or for which that permit obligation was replaced by a notification. A building, other than an industrial building or a non-residential farm building, in which people live, work, stay, do sport, receive care, shop or spend their free time is always deemed climatised; if at the notification or permit application it is not yet known whether the building will be climatised, it is deemed climatised (art. 9.1.1, fifth and sixth paragraphs).",
+      "evidenceIds": ["e4", "e5", "e6", "e7"]
+    },
+    {
+      "text": "New construction (nieuwbouw) of an EPW or EPN unit; the system concerned is a heat delivery system with water as heat-transfer fluid.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The notification was made, or the urban planning permit or environmental permit for urban planning acts was applied for, on or after 1 January 2023; the trigger is the notification or application date, not the permit grant.",
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "EPB requirements of the chapter do not apply where, for a building with a protected volume under 3,000 m3, the involvement of an architect is not required at the permit application (art. 9.1.20, first paragraph, archived version from 20 July 2026). Under art. 68 of the Flemish government decree of 29 May 2026, art. 36 of that decree, which repealed the second paragraph of art. 9.1.20, applies only to files notified or applied for from 1 January 2027; for earlier files that second paragraph still applies, and its wording is not archived and stays unknown.",
+      "evidenceIds": ["e15", "e18", "e19"]
+    },
+    {
+      "text": "EPB requirements do not apply to buildings with a fixed-term environmental permit for urban planning acts under art. 68, second paragraph of the permit decree of 25 April 2014 whose total duration does not exceed two years (art. 9.1.21).",
+      "evidenceIds": ["e16"]
+    },
+    {
+      "text": "EPB requirements do not apply to stand-alone buildings with a total useful floor area under 50 m2 (art. 9.1.22, first paragraph, archived version from 20 July 2026), nor to EPN units under 50 m² located in an industrial building in which no energy is used to reach a specific indoor temperature or in a non-residential farm building (art. 9.1.22, second paragraph). Under art. 68 of the decree of 29 May 2026, art. 37 of that decree, which removed the phrase ', tenzij het gebouw een zorgwoning bevat' from the first paragraph, applies only to files notified or applied for from 1 January 2027; for earlier files the first paragraph still carries that care-home proviso.",
+      "evidenceIds": ["e14", "e24", "e18", "e20"]
+    },
+    {
+      "text": "On request, buildings used for worship and religious activities that do not fall under art. 9.1.23 may be exempted from one or more EPB requirements (art. 9.1.26), and buildings that for technical, functional or economic reasons cannot meet the EPB requirements may be exempted from one or more of them (art. 9.1.27, § 1; new buildings cannot be exempted from the E-level requirements) or obtain a derogation for certain building parts (art. 9.1.28, § 1). These are decisions, not automatic: under art. 9.1.30, § 2, first paragraph (version from 20 July 2026), the EPB declarant applies to VEKA before the works start and no later than nine months after the permit is granted or the notification is filed.",
+      "evidenceIds": ["e23", "e11", "e12", "e13", "e17"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Permit modification (art. 9.1.1, second and third paragraphs): if, during or before the start of the works, a modification of an existing environmental permit for urban planning acts is requested that extends the building with one or more EPB units, those units are subject to the EPB requirements in force at the date of the modifying application; if a completely new permit is granted for the whole building including the changes, the requirements in force at that last application apply; if the requested modification adds no EPB unit, the requirements in force at the original application apply.",
+      "evidenceIds": ["e8", "e9"]
+    },
+    {
+      "text": "Regularisation (art. 9.1.1, fourth paragraph): where the permit application concerns the regularisation of a building offence, the building is subject to the EPB requirements that applied when the works covered by the application started.",
+      "evidenceIds": ["e10"]
+    }
+  ],
   "quantities": [
     {
-      "text": "Maximum 45°C",
-      "evidenceIds": ["e1"]
+      "text": "Design supply temperature θsupply,design: maximum 45°C, determined under Annexes V and VI.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Consequence of non-compliance (art. 9.1.11, § 4, fourth paragraph, version from 6 February 2023), for new EPW or EPN units notified or applied for from 1 January 2023: the E-level requirement of art. 9.1.11, § 1 (EPW) or § 2/1 (EPN) is tightened by 15% if the obligation of art. 9.1.12/4, second paragraph, is not met, and by 30% if in addition the conditions of arts. 9.1.12/2 and 9.1.12/3 are not met; the resulting E-level is rounded up to the unit. Not meeting the 45°C maximum therefore results in a stricter E-level requirement for the unit.",
+      "evidenceIds": ["e21", "e22"]
     }
   ],
   "limitations": [
     "Archived article 9.1.12/4., publisher version 1508359, recorded start 2024-07-05T00:00:00, recorded end unknown; these are metadata, not verified legal applicability.",
+    "Meeting this paragraph is also a condition of the alternative route of art. 9.1.12/5, second paragraph, 2° (version from 20 July 2026): for EPW units in new residential buildings with an S-level of S29, S30 or S31 notified or applied for from 1 January 2023, the S-level requirement is also met with an E-level of at most E20 only if the conditions of art. 9.1.12/4, second paragraph, are also met (art. 9.1.12/5, third paragraph). Art. 34 of the decree of 29 May 2026 repeals 'het tweede lid' of art. 9.1.12/5 and renumbers an 'existing fourth paragraph', and under its art. 68 applies only to files notified or applied for from 1 January 2027; because that paragraph numbering does not match the three paragraphs of the archived Codex version, whether the E20 route still exists for files from 2027 is UNKNOWN here.",
+    "Annexes V and VI (the calculation method for θsupply,design) are not extracted or verified in this record. Arts. 9.1.22/1, 9.1.23, 9.1.24, 9.1.29 and 9.1.29/1 and general ministerial exemptions or derogations under art. 9.1.30, § 4 were not restated; whether they reach this paragraph was not checked. Whether every exemption listed applies to this paragraph depends on reading 'EPB-eisen' in arts. 9.1.20 to 9.1.28 as including art. 9.1.12/4; that reading is taken from the chapter structure, not from an express statement. The decree of 29 May 2026 does not amend art. 9.1.12/4 or art. 9.1.11.",
+    "Twin records: the first paragraph of art. 9.1.12/4 (Annex XII installations in new industrial buildings) is lk-492b7768-e98f-4664-9e95-bc29906b500c; the E-level tightening of art. 9.1.11, § 4 is also stated in lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6. The third paragraph of art. 9.1.12/4 (minimum 130% installation efficiency from 2025) is a separate rule and not covered here. Enforcement (EPB declaration, fines) under the Energy Decree is not restated.",
+    "LR5 improvement 2026-12-17: after two blind reviews (package lp-f65c673498c75165d3e5b062) and an earlier GPT-6.2 review (package lp-964ff8e97a0121028c5fba6f), the actor was corrected from the heating system to an impersonal rule with the EPB declarant identified under Energy Decree art. 11.1.9, § 1; the Annex V/VI design method, the chapter scope of art. 9.1.1, the new-build and application-date conditions, the chapter exemptions and derogations (arts. 9.1.20 to 9.1.22, 9.1.26 to 9.1.28, 9.1.30), the art. 9.1.1 rules for permit modifications and regularisations, the E-level tightening consequence of art. 9.1.11, § 4 and the link with the S-level alternative of art. 9.1.12/5 were added, with the art. 68 transitional rule of the decree of 29 May 2026. The earlier review record no longer binds this digest.",
     "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "992d21b441df074f3e242320dbcbcf6f729ddc819d2e0d7ec536ea6a4fd5f1e9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Energiebesluit art. 9.1.12/4 (version from 5 July 2024, the only one in the copy) was read in full; the 45°C maximum design supply temperature for new EPW and EPN units notified or applied for from 1 January 2023 is as stated. It is an EPB requirement on heating systems that a builder or installer designs and fits."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f4973d45-4205-449f-89b7-24f68ba81717",
+      "evidenceIds": ["e3"],
+      "note": "The EPB declarant who answers for EPB compliance of the building is identified by Energy Decree art. 11.1.9, § 1, stated in the target."
+    }
+  ]
 }

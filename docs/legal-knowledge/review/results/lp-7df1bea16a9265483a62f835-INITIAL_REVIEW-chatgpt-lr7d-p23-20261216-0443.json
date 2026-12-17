@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7df1bea16a9265483a62f835",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-p23-20261216-0443"
+  },
+  "baseCommit": "bc9ae3a881eb8531fa4f82c1549f57612bca6d51",
+  "startedAt": "2026-12-16T06:17:48Z",
+  "completedAt": "2026-12-16T06:30:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+    "lk-0fa615ac-b931-41b9-b05d-739c8d964992",
+    "lk-14ea229e-f46e-4fc5-8ece-59fbf8d93da6",
+    "lk-67828a13-eab7-4b39-b465-256614a2f86c",
+    "lk-6d7a8b33-640b-4b31-bcc4-da16813df858",
+    "lk-72d84f2d-b507-409a-8ee5-9ab447146a3e",
+    "lk-9571d95b-ee77-4973-8263-6fa991debb8e",
+    "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+    "lk-e4be0f47-21c4-4290-917b-600f45b00a71",
+    "lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+      "inputSha256": "8eb3a16538195212f2f653ffe655f76d9fea27179e4baa2e5c87bb7784ea20f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The budget cap is accurate but the grant is not available for any new demolition project: paragraph 2 restricts the permit grant to 31 December 2025, including timely refusals later reversed on appeal; other eligibility predicates apply. The generic award wording and empty conditions do not identify the eligible cohort.",
+          "proposedCorrection": "Explicitly qualify the budget constraint as applying only to the eligible article 7.12.1 cohort, link existing eligibility/deadline propositions and preserve the appeal route.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 7.12.1 and scope; archived source flemish-energy-decree-2010."
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for article 7.12.1 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "VEKA grants to natural persons; construction customers and demolition/rebuilding contractors have indirect project-financing relevance, not an obligation to pay the premium. Original scope-only rejection justified for contractor obligations, but not a reason to discard contextual eligibility information. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-0fa615ac-b931-41b9-b05d-739c8d964992",
+      "inputSha256": "1cdc795063e73966f6f8725d297dd45247672574b74e198743dfe0a197d782b1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e12647bdc7177f90a6d9ee10",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 7.9.2/0/16 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "The borrower and energy house use a 36-month drawdown deadline counted from signing; separate invoice or co-ownership disbursement predicates are not a change to that deadline. Original rejection correctly distinguishes the borrower from the contractor; invoice scheduling can affect the latter indirectly. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-14ea229e-f46e-4fc5-8ece-59fbf8d93da6",
+      "inputSha256": "19e4d31160e4ec909bab2fcb66c92359c9af839e6177ec6df3b7aec914e9a2e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The later-of date is supported, but the referenced duty is not defined: article 8.1.1/3 requires periodic success in the central examination to retain recognition; ministerial derogation for qualifying illness or maternity leave and the legal-person rules require consideration. Merely naming the article is insufficient for a usable standalone deadline.",
+          "proposedCorrection": "Bind the duty to article 8.1.1/3 and document the applicable recognition/derogation conditions; retain the transition cohort and later-of formula.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6464a968e1d11ec1cb144d6f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 12.3.37 and scope; archived source flemish-energy-decree-2010."
+        },
+        {
+          "passageId": "p-86e567ee23a95a60f58f1305",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for article 12.3.37 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Type A experts recognised before 1 January 2025, including relevant personnel of recognised legal persons; qualification is conditional on acting as an energy expert, not being a general contractor. Rejection is reasonable for ordinary contractors, but not for construction businesses providing regulated EPC services. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-67828a13-eab7-4b39-b465-256614a2f86c",
+      "inputSha256": "70324b1621edb5ed46e12aab2534741c01f9882552bfa8e189787c0ddb869f84",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The 300-month ceiling is a general maximum, not a universal available duration. Article 7.9.2/0/14 limits the restricted post-July-2032 route to 120 months. The proposition omits the narrower route and its dependency, which materially affects customer-financing guidance.",
+          "proposedCorrection": "Keep the 300-month baseline and explicitly link the 120-month restricted route after 31 July 2032; distinguish eligibility from entitlement.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 7.9.2/0/12 and scope; archived source flemish-energy-decree-2010."
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for article 7.9.2/0/12 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Eligible renovation loan customers and the energy house; duration may affect planning of works but does not bind the contractor as lender. Scope-only rejection valid for contractor duties; financing context remains useful. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-6d7a8b33-640b-4b31-bcc4-da16813df858",
+      "inputSha256": "e3c296ce87ed73277fc68c96ed1404bd6472dac7acaae56278ef9ba7817ee526",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The meter-reading rule appears in the chapter on other social public-service obligations; the associated on-site access provision concerns household thermal customers or owners and requires adequate identification. The unqualified formulation could be misapplied to industrial or non-household meters without checking the chapter's scope.",
+          "proposedCorrection": "Explicitly bound the assessed meter-reading duty to the social public-service context; verify the precise non-household reach separately and distinguish operator obligations from access duties.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-beaff46fb0b47f01eb5207c2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 5/1.5.2 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Heat/cold network operators in the social public-service context; a contractor or maintenance provider may perform readings as an appointed delegate, but the operator remains the named actor. The original rejection is too categorical for businesses acting as operators or their delegates, though not a generic contractor duty. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-72d84f2d-b507-409a-8ee5-9ab447146a3e",
+      "inputSha256": "3f9a5ca7989a94645a43fbc4728b6c751d43398816faa5d6fbff9e2b3a3fd4a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Section 1 confines this examination to type A and type D candidates/suspended experts and imposes eligibility conditions for type A. The actor label omits those types and could be applied to different examinations, including the distinct renewal examination in article 8.3.2.",
+          "proposedCorrection": "Specify the type A/D candidate or suspended expert and the article 8.3.1 examination, retaining the two conjunctive score thresholds; link eligibility conditions rather than treating scores as admission or recognition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2457e84f5e27b1c705fd324d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 8.3.1 and scope; archived source flemish-energy-decree-2010."
+        },
+        {
+          "passageId": "p-c343fe159d70166217e5de36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for article 8.3.1 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Type A/D candidate or suspended energy expert taking the article 8.3.1 examination; not all technical professions or general construction workers. The rejection is valid for general contractor duties but too broad for EPC-service businesses. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-9571d95b-ee77-4973-8263-6fa991debb8e",
+      "inputSha256": "09de050eccf19c4e469b831e7c4a1511f6f5919ddbd5218da15188fc0a2c5272",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The action and limitation acknowledge a later restricted route but the structured conditions/exceptions do not identify eligible groups, 120-month duration, monetary limits, or the distinct association-of-coowners cap per building. The general deadline cannot be interpreted as a complete eligibility rule.",
+          "proposedCorrection": "Record or link the post-31-July-2032 exception with the four applicant groups and applicable amount/duration conditions, including the per-building co-ownership cap. Preserve the baseline deadline.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 7.9.2/0/14 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Applicants for renovation financing, including specified private individuals, noncommercial entities, cooperative companies and associations of coowners in the later restricted route. Original relevance rejection is justified as to direct contractor obligations, not as to client-financing context. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+      "inputSha256": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The third paragraph expressly permits a valid EPC at construction covering the whole building or unit to satisfy the first and second paragraphs. The unconditional non-residential EPC requirement omits this legally material substitute.",
+          "proposedCorrection": "Record the third-paragraph alternative and the whole-building/unit coverage and validity predicates; distinguish the separate owner/right-holder duty to provide a copy and verify the statutory public-building definition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 9.2.10/2 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "User of a public building meeting the usable-area threshold; separate owner or rights-holder copy duty. Relevant to construction handover and facility management when the business has the named role. The original rejection correctly identifies the public-building actors but does not exclude conditional relevance to building operators or maintenance services. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-e4be0f47-21c4-4290-917b-600f45b00a71",
+      "inputSha256": "5a75d367403acc4499179e06f872f065cbc18fe0fe79f87252f37bbb9c963c26",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The abstract start-date cap is correct, but it does not identify certificate-support installations or technology/category-dependent maximum and zero-cap cases. In particular installations used to meet the specified mandatory renewable-energy obligation may have a zero cap. No actual support amount or entitlement follows from the abstract cap.",
+          "proposedCorrection": "Bind the cap to green-power/cogeneration certificate projects and the applicable category/start-date rules; link existing verified zero-cap and support-period propositions where available instead of duplicating them.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93ba974136420328e8e43373",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 6.2/1.1 and scope; archived source flemish-energy-decree-2010."
+        },
+        {
+          "passageId": "p-14c7e39d7b73a372cd0044b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read for article 6.2/1.1 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Certificate-support calculation for eligible power/cogeneration production installations; a construction firm may be installer or project owner but the rule is not a general contractor duty. The original rejection is appropriate for general field service but not categorical for construction energy projects. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    },
+    {
+      "propositionId": "lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd",
+      "inputSha256": "90897c02a233418100622a666386978516e433e4c91933a2e97aa7013b92d8e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The baseline interest reduction is supported but the article gives additional one- or two-percentage-point reductions for specified applicants and explicitly floors the result at zero. Subject to derogations in the action does not represent their logic; a negative rate is impossible.",
+          "proposedCorrection": "Encode or link the applicant/income-specific reductions and zero floor, and preserve the second-working-day trigger without claiming a particular current statutory interest rate.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read for article 7.9.2/0/11 and scope; archived source flemish-energy-decree-2010."
+        }
+      ],
+      "unreadSources": [
+        "Authoritative promulgation, commencement and subsequent amendment/derogation chain for the assessed article and its applicable dependencies not fully independently verified; complete source and cross-date coverage remains unestablished."
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "New renovation loan applications through the energy house; the contractor is not the lender, but the rule affects financing of eligible renovation projects. Scope-only rejection reasonable for direct construction compliance, but customer financing is contextual knowledge. Consolidated Flemish Codex (https://codex.vlaanderen.be/portals/codex/documenten/1019755.html) checked on 2026-12-16; article wording matches archive. No independent complete amendment-chain, global duplicate or future-domain verification. Narrow claim checked before historical rejection was read; no PASS or approval. Keep legacy rejection and restricted retrieval."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bc9ae3a881eb8531fa4f82c1549f57612bca6d51",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bc9ae3a881eb8531fa4f82c1549f57612bca6d51",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.8
+    }
+  ],
+  "notes": "Targeted supplemental LR7-D review. Initial blind reading followed by reconciliation of original relevance-only rejections. Official consolidated text matches the archived target provisions; publisher version dates do not alone establish legal force or open-ended validity. No claim of exhaustive source/context review, no new propositions, no readiness promotion. Findings are proposed correction routes, not verified legal corrections."
+}

@@ -1,0 +1,771 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-072a40396e615f0ccda199b4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-fxa-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "20a2278c0f0c7dac8e85f8dc570e918e75cdb304",
+  "startedAt": "2026-12-16T19:58:48Z",
+  "completedAt": "2026-12-16T20:10:17Z",
+  "assigned": [
+    "lk-2e0c5b14-7e27-4ddb-b7bc-9d3fe54e6812",
+    "lk-44f7eea4-9446-47ac-965e-ff0c649c167f",
+    "lk-66f2b626-aca2-4e60-99c5-172a4d20524f",
+    "lk-f26b4dcb-9598-47bb-a8b0-241cb20da15a",
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-f05a9841-9a3f-4582-b02b-e2929113c545"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-2e0c5b14-7e27-4ddb-b7bc-9d3fe54e6812",
+      "inputSha256": "d5b837828824e7f452552d3b3b7fb2696e1f6866d70ee718f24d131a4007685a",
+      "outputSha256": "ce36fb72cc2ed146f7965e097e8a8b58ca223d3b91b1d66f444a6fa7bb388277",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins the written-form rule for all notifications (art. 1.17 § 1, first subparagraph, with the oral emergency exception of § 2) with separate DSO-side elements of the same article: the duty that the DSO's correspondence names a contact person (with the bulk-mailing derogation and the no-proof-of-sending rule) and the DSO's permission to use social networks (§ 3). These have a different actor and could be amended independently. The text is quoted correctly and nothing is misstated, so this does not block. The actor text also adds 'contractors acting for them', which art. 1.17 does not mention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e7"],
+          "proposedCorrection": "Optionally keep the written-form rule (§ 1 first subparagraph, § 2) as the claim and move the DSO contact-person, bulk-mailing and social-network elements to limitations or to a separate DSO-duty record; drop 'contractors' from the actor or mark it as inference.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the split described in the MAJOR finding: the contact-person, bulk-mailing and social-network elements are separate successors.",
+          "resolutionEvidence": ["p-fa10a080e7f5a3bfb1d07360", "p-2eac95436d7235e2c1de9e82"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins at least three independently amendable rules of art. 1.17 with different actors and modalities: (a) the general written-form rule for every notification under the regulation (§ 1 al. 1, with the format power of § 1 al. 4 and the oral-emergency confirmation of § 2); (b) the DSO's own duty to name a contact person in its correspondence, with the >100-recipient derogation and the dispensation from keeping individual proof of sending (§ 1 al. 2-3); (c) the DSO's permission to exchange information via social networks and electronic applications (§ 3). These are new in 2027 and have no counterpart in 2018 art. 10, so they do not belong to the successor of the written-form rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e7"],
+          "proposedCorrection": "Keep this record for § 1 al. 1 and 4 and § 2 (written form, format, oral emergency confirmation) and create separate future-version records for the DSO contact-person duty with its >100-recipient derogation (§ 1 al. 2-3) and for the DSO social-network permission (§ 3), each marked not in force before 1 January 2027.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in decision 414 art. 1.17 (p-fa10a080e7f5a3bfb1d07360, p-6d4a6c00e207d43e7d380e73, p-2eac95436d7235e2c1de9e82): § 1, first subparagraph (written form under the ordinance of 13 February 2014), the fourth subparagraph (format after informing Brugel) and § 2 (oral emergency exchange confirmed in writing) bind every party; § 1, second and third subparagraphs bind only the operator (contact person in its correspondence; bulk correspondence to more than one hundred recipients may give only the unit's details, without individual proof of sending, Sibelga bearing the responsibility); § 3 is an operator permission (social networks and electronic applications, subject to data protection). 2018 gas art. 10 has none of the operator-side elements. Split into lk-cb00c762-325e-4dbb-835b-06b44acfd8ac (§ 1 first and fourth subparagraphs, § 2, plus the art. 1.50 § 2 derogation, p-ca24e1742525d8d6177afe3f), lk-d058bb10-a560-41e7-adb8-98ce5dd0eded (§ 1 second and third subparagraphs, with the proof-of-sending sentences added) and lk-37ad41d8-312b-4da7-a32c-c6a1f626e064 (§ 3), each from 1 January 2027 and titled 'not yet in force'. No ACTIVE record of art. 1.17 existed besides this one. The original keeps its text with a SPLIT lifecycle.",
+          "resolutionEvidence": [
+            "p-fa10a080e7f5a3bfb1d07360",
+            "p-6d4a6c00e207d43e7d380e73",
+            "p-2eac95436d7235e2c1de9e82",
+            "p-ca24e1742525d8d6177afe3f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] 'or contractors acting for them' is not in the text; the rule binds whoever makes a notification under the regulation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Drop the contractor gloss or mark it as inference.",
+          "resolutionNote": "Art. 1.17 § 1 names no contractors; the written-form successor lk-cb00c762-325e-4dbb-835b-06b44acfd8ac names the operator, network users, access holders and any other party making a notification under the regulation.",
+          "resolutionEvidence": ["p-fa10a080e7f5a3bfb1d07360"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5598eee04a8e914ce1c9277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa10a080e7f5a3bfb1d07360",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d4a6c00e207d43e7d380e73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eac95436d7235e2c1de9e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1f25042bf08c5fc98c04ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687ec1d0700f5d32d27f4f73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebcff402a6d76d87e13a15d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-975cb36fced49943e2ffcad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca24e1742525d8d6177afe3f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-cb00c762-325e-4dbb-835b-06b44acfd8ac",
+        "lk-d058bb10-a560-41e7-adb8-98ce5dd0eded",
+        "lk-37ad41d8-312b-4da7-a32c-c6a1f626e064"
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the technical regulation, art. 9; not archived)",
+        "Brussels ordinance of 13 February 2014 on electronic communication with public authorities (not archived)",
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only pages 1-2 viewed as images)",
+        "Sibelga proposal approved by Brugel decision 136 of 17 June 2020 (amending article text not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-44f7eea4-9446-47ac-965e-ff0c649c167f",
+      "inputSha256": "9a2a798b02ea02c737d15d3d372f4a551b3816ecbe44b7369741cb94fd143557",
+      "outputSha256": "af11e4164eae712626eb271b08dfecdd226d92ce3a263126760bf71b9e962baf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 117, fifth subparagraph (cost of renewing a private-land network portion longer than 10 m charged to the user or owner under the tariffs) is a separate rule with a different trigger (renewal), actor (user/owner as payer) and consequence (cost allocation), in a different article (and in 2027 a different article again, 3.71 vs 3.17). It is stated as a 'condition' of the art. 77 design limit, which it is not; the 10 m limit applies whether or not any renewal occurs. lk-2aa02e2f states art. 117 al. 1-4 only, so al. 5 needs its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Keep this record for art. 77 (10 m limit, express DSO agreement, DSO installation as accessory construction) and move art. 117 al. 5 into a separate financial record bounded to 31 December 2026 (continued as art. 3.71 al. 5 from 1 January 2027), linked to this record by DEPENDS_ON.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in decision 80 annex B: art. 77 (p-f39117fe1d40da2c3079d769) sets the 10 m private-land limit unless the operator expressly agrees; art. 117, fifth subparagraph (p-0f161380b8c7c17b5065e7d4) separately charges the extra cost of renewing a private-land portion longer than 10 m to the user or owner 'sans préjudice de l’article 77' under the tariffs; from 1 January 2027 they are arts. 3.17 (p-eaaeb6919192fe2aeba16e75) and 3.71, fifth subparagraph (p-928e91a0b4b8bf6027666aa3), same substance. Split into lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760 (art. 77, threshold) and lk-00647ba3-5785-48c0-afeb-d8597356d843 (art. 117, fifth subparagraph, financial, DEPENDS_ON lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760), both bounded to 1 January 2027 (exclusive) with the 2027 article named; the art. 117 quotation now includes 'Sans préjudice de l’article 77'. lk-2aa02e2f covers art. 117, first to fourth subparagraphs only, so no duplicate. Reviewer a's PASS accepted the joint record; the split follows reviewer b because the trigger, payer and article differ.",
+          "resolutionEvidence": [
+            "p-f39117fe1d40da2c3079d769",
+            "p-0f161380b8c7c17b5065e7d4",
+            "p-eaaeb6919192fe2aeba16e75",
+            "p-928e91a0b4b8bf6027666aa3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-306276c928a9adb7a9121529",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39117fe1d40da2c3079d769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fe480e095c1659e1ca8b014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ec4e7b7900f8db2ef547205",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f161380b8c7c17b5065e7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-696b78b9d74aaf44b9016d21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ed61e92951f69fc9b83fc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaaeb6919192fe2aeba16e75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87aca831ab13174b12bee955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-928e91a0b4b8bf6027666aa3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760",
+        "lk-00647ba3-5785-48c0-afeb-d8597356d843"
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the technical regulation, art. 9; not archived)",
+        "Regional Urban Planning Regulation (RRU) of 21 November 2006, Title I art. 11 (not archived)",
+        "Brugel decision 136 of 17 June 2020 amending text (article list not in the archived decision)",
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only pages 1-2 viewed as images)",
+        "Sibelga proposal approved by Brugel decision 136 of 17 June 2020 (amending article text not archived)",
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Regional Urban Planning Regulation (RRU) of 21 November 2006, Title I art. 11 (not read)"
+      ]
+    },
+    {
+      "propositionId": "lk-66f2b626-aca2-4e60-99c5-172a4d20524f",
+      "inputSha256": "c54d682142f97d41271ef55f84affdca61ea141c3baa9e00211a1574fb3a1348",
+      "outputSha256": "3f1fe024bdd03cf13af8ec4b259bb851123a8a28a4528de2aca078f5dc28b2b5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 21 § 1 (anyone's access to installations or property of the DSO follows the DSO's access procedures and safety rules and needs its prior agreement) is a separate rule with a different actor (any person, e.g. a contractor) and trigger from § 2 (the network user, owner or occupant gives the DSO free permanent or immediate access and the user keeps the surroundings clear). The record places § 1 in conditions of the § 2 duty, which reads as a prerequisite of the duty to give the DSO access; it is not one. The title states both rules, the actor field covers only § 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split: keep this record for art. 21 § 2 (with § 3 first paragraph, § 5 and the domicile exception) and create a successor record for art. 21 § 1 (any person accessing DSO installations or property needs the DSO's prior agreement and follows its access and safety rules), both bounded to 31 December 2026 with art. 1.42 named for 2027.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in decision 80 annex B art. 21 (p-a6d0293a6e653b9893fa075b, p-c3ea0de435621a8e20b51ac2, p-efe18ce8f79708cebc6a4ccf, p-0f3f3680c05dfcb3724bc34b): § 1 governs anyone's access to the operator's installations or property (its procedures, safety rules and prior agreement); § 2 is the duty of the network user, owner or occupant to give the operator access and keep the surroundings clear. Split into lk-58fc2411-5c06-495a-9a09-bbb4d6ffea3c (§ 1) and lk-5e97a53b-e13b-43a2-bff3-a7d30430ae42 (§§ 2, 3 and 5 with the domicile exception), both bounded to 1 January 2027 (exclusive) with art. 1.42 named. While checking art. 1.42 (p-a428924e5a1e310644003a74, p-613fba6fef09b576db162367, p-7efc4e2e9767e4d5b730672d) the inherited statement that it is worded as in 2018 apart from 'utilisateur du réseau' proved incomplete: § 5 adds a power for the operator to cut supply where access is refused and the installation is a risk; lk-5e97a53b-e13b-43a2-bff3-a7d30430ae42 now names that 2027 change. No ACTIVE record of gas art. 21 § 1 or art. 1.42 existed.",
+          "resolutionEvidence": [
+            "p-a6d0293a6e653b9893fa075b",
+            "p-c3ea0de435621a8e20b51ac2",
+            "p-a428924e5a1e310644003a74",
+            "p-7efc4e2e9767e4d5b730672d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83a0923a3723a0266a21b361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d0293a6e653b9893fa075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3ea0de435621a8e20b51ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe18ce8f79708cebc6a4ccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a80865a85f04afea3e8f7fc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3f3680c05dfcb3724bc34b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb4f1560095004ae2be14f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cf01602c347f52b7a567874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e41d2123685706e855e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb623ba115e2aa79d20845c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a428924e5a1e310644003a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613fba6fef09b576db162367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03af2cf57081762741419e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-560a860d2b460ef4658ad2bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e0f9a0b9c9b75931c3c4814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0464f7277110740d272a31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39d1ec8899415f5e62dff075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b18d41fa872752c4a0c288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20798d362a7c0c8e2cc9c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7efc4e2e9767e4d5b730672d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-58fc2411-5c06-495a-9a09-bbb4d6ffea3c",
+        "lk-5e97a53b-e13b-43a2-bff3-a7d30430ae42"
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (legal basis, art. 9; not archived)",
+        "Approved 2024 gas regulation text in the Gazette of 18 March 2024 (brugel-decision-260-2024-gas-technical-regulation-gazette: no usable text layer)",
+        "Amending article text approved by Brugel decision 136 of 17 June 2020 (not archived)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)"
+      ]
+    },
+    {
+      "propositionId": "lk-f26b4dcb-9598-47bb-a8b0-241cb20da15a",
+      "inputSha256": "47bd615f47d5f02a9cabb45e5605f0728bb48227b4cb7d5eb3bab0955bae18c2",
+      "outputSha256": "c04283f8d6e9c3730cfa9a138df67d815c5b78ae9e5150e2b26a6348a5d20ca3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 3.14 second subparagraph of the 2027 regulation (decision 414 annex, p-c69ec8c12fff49af9ef9a280) is new compared with 2018 art. 64: for reasons of safety, reliability, efficiency or technical network-management constraints, or where the site configuration justifies it, the DSO may derogate from the connection modes of art. 3.13, impose another connection mode than the one requested, or modify the existing connection, and must notify the owner or its mandatary of its reasons. This directly qualifies when a request meeting the art. 3.13 criteria follows the standard track with no prior study and the twenty-day period; the record states the standard procedure without it, and no other ACTIVE record holds art. 3.14.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 3.14 second and third subparagraphs (p-c69ec8c12fff49af9ef9a280) and add an exception: from 1 January 2027 the DSO may, on safety, reliability, efficiency, technical network-management or site-configuration grounds, derogate from the art. 3.13 connection modes or impose another mode, giving reasons to the owner or its mandatary; whether the standard procedure and period then still apply is not stated. Note that the applicant cannot demand a non-standard mode (art. 3.14 first subparagraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in decision 414 annex art. 3.14 (p-c69ec8c12fff49af9ef9a280): for safety, reliability, efficiency or technical network-management reasons, or where the site configuration justifies it, the operator may derogate from the art. 3.13 connection modes, impose another mode or modify the existing connection, and notifies its reasons to the owner or its mandatary; the first subparagraph denies the applicant a right to demand a non-standard mode. 2018 art. 64 has neither. Added as an exception (e13, e14) and a condition (e15), with the open point that the text does not say whether the no-study rule and twenty-day period still apply after a derogation. No ACTIVE record holds art. 3.14.",
+          "resolutionEvidence": ["p-c69ec8c12fff49af9ef9a280"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The title says 'applicable from 1 January 2027' but not that the rule is not yet in force on 16 December 2026; the limitations say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Begin the title with 'From 1 January 2027 (not yet in force):', as in lk-b4a4c90e.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title now begins 'From 1 January 2027 (not yet in force):' as proposed.",
+          "resolutionEvidence": ["p-6acbe183a7517c0dae80a5be"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] As in the 2018 counterpart, art. 3.33 (no prior study) and art. 3.38 (twenty days) are two rules joined with the art. 3.13 definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Optional: split art. 3.33 into its own record in parallel with the 2018 record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: reviewer b judged the joint no-study rule and execution period non-blocking, and the 2018 counterpart lk-580b96fb (unassigned) is joined the same way; a split should be made for both records together."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] As in the 2018 counterpart, the no-study rule (art. 3.33) and the execution deadline (art. 3.38) are two separately amendable rules joined in one record; they belong to the same standard-connection procedure and share the art. 3.13 definition, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Optionally split the no-study rule from the deadline, together with lk-580b96fb.",
+          "resolutionNote": "Same optional split as the previous finding; left for a coordinated split with lk-580b96fb."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ea309734ad4880ea0af6de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c387036270a832dc66ed5ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a07f05d9db303ca787e9af8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a11182030f716c5d317f30bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a41d93f6d195cd27a55d2147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc6e03cc571559cb736e248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4563bce2dc70528f4d77b14a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c69ec8c12fff49af9ef9a280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e0970653cde46c743cf2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518e5ca9994185872629f5c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8e7beedc5b6b1d737335f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e7d0c1821b8986607e1b92b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2dddfbedbc8ca7e21febc71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69e3ab0de399bd414c0b298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72cb45c4f16ab80a0412bf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e126b5f18e3da13373d136c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78b50792867ade3c948bcbef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392ec214ce068a4e48249440",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)",
+        "Gazette publication of Brugel decision 414 (not archived)",
+        "Annex II of the gas regulation (not read)"
+      ]
+    },
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "d3b18368b82258b3f70af1c5e6be33dd75938b5af16ba236e906c29fae92f3bc",
+      "outputSha256": "2eea09506d32c8ebdaa25b74d0fdbe54bede37edfc8c9e4e47ac028695cad731",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record lists the suspensions of the art. 178 period (arts. 177/1 § 2 and 191 § 1) but omits art. 194/1 (ORD 2017-11-30/19, art. 170, in force 1 September 2019, passage p-ec2415b4a7d8b6a93bd51b3d): § 1 suspends the examination and the periods of arts. 156, 178 and 178/2 from notification of the acknowledgement of a complete protection proposal or request concerning the property until notification of the Government's decision whether to start the protection procedure (or nullity under art. 222 § 5), with a copy sent to the applicant; § 2 allows suspension on the applicant's request or the authority's initiative where a separate administrative act must be taken into account. A deemed refusal under art. 178/1 computed without these suspensions can be wrong, so the omitted exception changes the legal status the record derives.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Add an exception citing art. 194/1 §§ 1-2 (passage p-ec2415b4a7d8b6a93bd51b3d) with a quote: mandatory suspension during a pending protection proposal or request for the property, and optional suspension on request or initiative pending a separate administrative act (from acceptance or decision until that act is definitively approved); keep the title's deemed-refusal statement subject to these suspensions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Justel consolidation, art. 194/1 (p-ec2415b4a7d8b6a93bd51b3d; ORD 2017-11-30/19, art. 170, in force 1 September 2019): § 1 suspends ('opgeheven') the examination and the periods of arts. 156, 178 and 178/2 from notification of the acknowledgement of a complete protection proposal or request concerning the property until notification of the Government's decision whether to start the protection procedure, or nullity under art. 222 § 5, with copies sent to the applicant; § 2 allows suspension at the applicant's request or on the authority's initiative pending a separate administrative act, from acceptance or decision until that act is definitively approved. Added as two exceptions quoting §§ 1-2 and the Justel note, and the default-consequence timing entry now states that the art. 178 periods are subject to these suspensions. No record of art. 194/1 existed.",
+          "resolutionEvidence": ["p-ec2415b4a7d8b6a93bd51b3d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1803b404342554f5dca1dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cb84e9f8b71a217e1d0c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdea5eb878234b0df0848f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d104489524d86b4b55016bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86fd3ca07e2e09a6d84c60e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6aa20389d21f82259bf1f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a39c1b441aac0c0e1a3172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0334328ee154136d52199e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Government decree on summer holiday dates (art. 12/1; not archived)",
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+      "inputSha256": "d8c3bdedd7027d861b0747dffd5ebc074b1128c0dc44513e573d4bf6e0d55841",
+      "outputSha256": "fcc94002077888ced93da5bdffa10ddb7ccda87a83e9cde9c0c08589b06d21e9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record lists the suspensions of the art. 156 period (arts. 126/1 § 2 and 191 § 1) but omits art. 194/1 (passage p-ec2415b4a7d8b6a93bd51b3d): § 1 suspends the examination and the periods of arts. 156, 178 and 178/2 while a complete protection proposal or request concerning the property is pending until the Government decides whether to start the protection procedure, and § 2 allows suspension on request or initiative pending a separate administrative act. Without it the record can wrongly derive the automatic referral to the delegated official under art. 156/1 and the art. 178/2 period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add an exception citing art. 194/1 §§ 1-2 (passage p-ec2415b4a7d8b6a93bd51b3d) with a quote, covering both the art. 156 period and the art. 178/2 period after automatic referral.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Justel consolidation, art. 194/1 (p-ec2415b4a7d8b6a93bd51b3d; ORD 2017-11-30/19, art. 170, in force 1 September 2019): § 1 suspends ('opgeheven') the examination and the periods of arts. 156, 178 and 178/2 from notification of the acknowledgement of a complete protection proposal or request concerning the property until notification of the Government's decision whether to start the protection procedure, or nullity under art. 222 § 5, with copies sent to the applicant; § 2 allows suspension at the applicant's request or on the authority's initiative pending a separate administrative act, from acceptance or decision until that act is definitively approved. Added as two exceptions quoting §§ 1-2 and the Justel note, and the default-consequence timing entry now states that the arts. 156 and 178/2 periods are subject to these suspensions. No record of art. 194/1 existed.",
+          "resolutionEvidence": ["p-ec2415b4a7d8b6a93bd51b3d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e500eb781bcbfc6bcb6d858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631deef28d2a6a11b6eff2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f056e690b5dcfbff3294f9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f56ab4d5968f6a3704ce2eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf354e476ddf0c2840794885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5b73f56a8c63e5f248beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Government decree on summer holiday dates (art. 12/1; not archived)",
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8344 propositions; no error; all quotations of the assigned records and their 7 new successors found in their passages"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "8344 records, 0 errors, 17 warnings, none for the assigned records or their successors; no DEPENDS_ON or EXCEPTION_TO edge of an unassigned record points at a split original"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w20/stage-fix/run-lr5-opus-w20-fxa-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

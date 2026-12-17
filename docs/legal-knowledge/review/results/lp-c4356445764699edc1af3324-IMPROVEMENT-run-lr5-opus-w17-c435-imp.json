@@ -1,0 +1,1025 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4356445764699edc1af3324",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-c435-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cdaf6891690dbf770c0ec8f67f8b2e3d97243a24",
+  "startedAt": "2026-12-16T15:30:29Z",
+  "completedAt": "2026-12-16T15:40:21Z",
+  "assigned": [
+    "lk-0b160003-b110-4e16-8016-000000004dbe",
+    "lk-0b160003-b110-4e16-8016-000000004eea",
+    "lk-0b160003-b110-4e16-8016-000000004f51",
+    "lk-0b160003-b110-4e16-8016-00000000526f",
+    "lk-0b160003-b110-4e16-8016-00000000529d",
+    "lk-0b160003-b110-4e16-8016-0000000052ea",
+    "lk-0b160003-b110-4e16-8016-000000005346",
+    "lk-0caf2eab-46d3-4e71-bff6-b34cd0dce7bb",
+    "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+    "lk-101b714a-cc72-4ae3-836a-5bd982212da1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004dbe",
+      "inputSha256": "ce9406b1ffec3430476c01e159f9330855769e40d12031d1d1d9c7b2e86f34c1",
+      "outputSha256": "f49fbf1af993f628bdda9c97b55aaece0cad9cc44ecc2638cfb37dbc535beba1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f1] The action combines an optional procedural right (the person undertaking remediation may ask OVAM for advice on the required content before notifying the project, with OVAM consulting designated bodies and remaining free to ask for more information) with a separate mandatory content rule (the project must in any case contain the data of DABM art. 4.4.5, §2). These are distinct modalities and independently amendable requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) an entitlement record for the optional pre-notification advice request (art. 47ter, §2, first subparagraph) and (b) an obligation record that a soil remediation project requiring a project-MER contains at least the data of DABM art. 4.4.5, §2 (second subparagraph).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 47ter (version 1514081): § 2 joins an optional request ('kan ... verzoeken') with a mandatory content sentence ('In ieder geval worden ... opgenomen'). Split into lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f (advice request) and lk-5c36ca44-d80c-413f-8f4a-8fd254859768 (content rule); the original is marked SPLIT.",
+          "resolutionEvidence": ["p-69ce5045289f876e7699f356"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f2] Art. 47ter, §2 applies only 'in het geval, vermeld in paragraaf 1': when the soil remediation project includes activities for which a project-MER must be drawn up under the DABM decree of 5 April 1995 or under OVAM's decision of art. 47bis, §3. The conditions array is empty and the action reads as applying to every soil remediation project; only the title hints at a MER.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the condition: the soil remediation project includes activities requiring a project-MER under the DABM decree or OVAM's art. 47bis, §3 screening decision (cite p-9ac023e6425904203235d8f3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: § 2 opens 'In het geval, vermeld in paragraaf 1'; § 1 applies where a project-MER is required under the DABM or OVAM's art. 47bis, § 3 decision. Both successors carry this condition with the § 1 and art. 47bis, § 3 quotations; successor lk-5c36ca44-d80c-413f-8f4a-8fd254859768 states that a screening decision that no project-MER is needed does not trigger the rule.",
+          "resolutionEvidence": ["p-9ac023e6425904203235d8f3", "p-f94e5b10442cf446831f0690"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f1] Art. 47ter §2 (version 1514081, from 2025-12-01) applies only 'in het geval, vermeld in paragraaf 1', i.e. where the remediation project includes activities for which a project-MER must be drawn up under the DABM or an OVAM decision under art. 47bis §3. The conditions array is empty and the action states the advice option and the art. 4.4.5 §2 DABM content requirement for every remediation project, which overgeneralises both rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the condition: the remediation project includes activities requiring a project-MER under the DABM of 5 April 1995 or an OVAM decision under art. 47bis §3; state both the advice option and the content requirement as limited to that case.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: § 2 opens 'In het geval, vermeld in paragraaf 1'; § 1 applies where a project-MER is required under the DABM or OVAM's art. 47bis, § 3 decision. Both successors carry this condition with the § 1 and art. 47bis, § 3 quotations; successor lk-5c36ca44-d80c-413f-8f4a-8fd254859768 states that a screening decision that no project-MER is needed does not trigger the rule.",
+          "resolutionEvidence": ["p-9ac023e6425904203235d8f3", "p-f94e5b10442cf446831f0690"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f2] The record joins two different rules: an optional procedure (the person undertaking remediation may ask OVAM for scoping advice before notifying the project; OVAM consults and may later ask for more information) and a mandatory content requirement (the project must contain the data of DABM art. 4.4.5 §2: project description, motivated scoping, significant effects, mitigation, reasonable alternatives, non-technical summary, Annex II information).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) an optional advice-request procedure record (e1) and (b) an obligation record that, in the art. 47ter §1 case, the remediation project includes at least the DABM art. 4.4.5 §2 data (e2), each carrying the §1 condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 47ter (version 1514081): § 2 joins an optional request ('kan ... verzoeken') with a mandatory content sentence ('In ieder geval worden ... opgenomen'). Split into lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f (advice request) and lk-5c36ca44-d80c-413f-8f4a-8fd254859768 (content rule); the original is marked SPLIT.",
+          "resolutionEvidence": ["p-69ce5045289f876e7699f356"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Art. 47ter §2 applies only where §1 activities require a project-MER by DABM or OVAM decision under art. 47bis §3; missing trigger risks imposing full MER data on all projects.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite §1 and distinguish mandatory full MER from screening. Retain optional prior advice, mandatory consultation when advice is issued, and further information power.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: § 2 opens 'In het geval, vermeld in paragraaf 1'; § 1 applies where a project-MER is required under the DABM or OVAM's art. 47bis, § 3 decision. Both successors carry this condition with the § 1 and art. 47bis, § 3 quotations; successor lk-5c36ca44-d80c-413f-8f4a-8fd254859768 states that a screening decision that no project-MER is needed does not trigger the rule.",
+          "resolutionEvidence": ["p-9ac023e6425904203235d8f3", "p-f94e5b10442cf446831f0690"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f2] DABM art. 4.4.5 §2 data are not represented or linked: project description, reasoned scoping, potential significant impacts, avoidance/prevention/mitigation and where possible compensation, reasonable alternatives/reasons, nontechnical summary, relevant annex II data.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add exact cross-source evidence or verified dependent record covering seven categories, relevant annex II, existing knowledge/methods and project detail. Distinguish optional advice and mandatory dossier content and actor duties.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against DABM art. 4.4.5, § 2 (heading 'vanaf 2025-12-01'): successor lk-5c36ca44-d80c-413f-8f4a-8fd254859768 quotes and lists items 1° to 7° and the second paragraph (information reasonably required; existing knowledge and assessment methods; content and level of detail), and separates the optional advice (successor lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f) from the mandatory content. DABM annex II and the Government's further content rules were not read and are stated as unknown.",
+          "resolutionEvidence": ["p-7fdb0fe928b1eb219d2a4d52", "p-69ce5045289f876e7699f356"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69ce5045289f876e7699f356",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac023e6425904203235d8f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80d129330c5a1eba447b446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671db25c4b4906867304aacf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94e5b10442cf446831f0690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7c4c3dcc0729c9dc3e2e0d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-158ffac758f2021ea0457270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fdb0fe928b1eb219d2a4d52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full authentic Belgian Official Gazette amendment chains not independently inspected. Archived target provisions and current official Codex consolidation checked; review limited to narrow propositions and cited context, not a specific factual case."
+      ],
+      "notes": "LR5 improvement 2026-12-16: Split into lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f and lk-5c36ca44-d80c-413f-8f4a-8fd254859768; original marked SPLIT with a dated limitation.",
+      "successorIds": [
+        "lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f",
+        "lk-5c36ca44-d80c-413f-8f4a-8fd254859768"
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004eea",
+      "inputSha256": "0be99edf1a1e2400af5829b3c37c27e5b3eb452759e4982b6f470c484905f0e2",
+      "outputSha256": "f6248a48cf7b7eec44cfed61e105e8a015197a6c051b942b2e82275c6e169255",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f1] 'Richtwaarden' (art. 3, §2) are rendered as 'target values'; the decree separately defines 'streefwaarden' (art. 3, §3, background values), which is the usual meaning of target values. The translation risks conflating the two concepts; richtwaarden also set the free-use values for soil materials (art. 138).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'reference (guide) values for soil quality (richtwaarden)' in title and action, distinct from streefwaarden.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified: art. 3, § 2 speaks of 'richtwaarden voor bodemkwaliteit' and § 3 separately of 'streefwaarden' (normal background values); art. 138, § 1 ties free-use values to the richtwaarden. Title and action now say 'reference values (richtwaarden)'; a limitation distinguishes them from the streefwaarden, the art. 9 remediation standards and the art. 10 and 21 remediation goals.",
+          "resolutionEvidence": [
+            "p-f432ce9c7e03aed3e51b577d",
+            "p-fa7ae2b45e6e0cc3b482b6af",
+            "p-78c424dada467c41a117b496"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f1] Art. 3 §2 concerns the 'richtwaarden voor bodemkwaliteit' (values at which soil can fulfil all functions without restriction). The title calls them 'target values' and the action 'remediation target values'. In the same article §3 defines the distinct 'streefwaarden voor bodemkwaliteit' (normal background values), which are the decree's target values; and art. 9 sets the separate 'bodemsaneringsnormen' (remediation standards). The rendering conflates three legally distinct value types, and art. 138 §1 ties free-use values for soil materials to the richtwaarden, so the label can drive a wrong mapping.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rename to 'soil quality reference values (richtwaarden)' throughout; state that the soil remediation policy aims to achieve them as far as possible, that the Flemish Government sets them, and that they are distinct from the target values (streefwaarden, art. 3 §3) and the remediation standards (bodemsaneringsnormen, art. 9 §1).",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified: art. 3, § 2 speaks of 'richtwaarden voor bodemkwaliteit' and § 3 separately of 'streefwaarden' (normal background values); art. 138, § 1 ties free-use values to the richtwaarden. Title and action now say 'reference values (richtwaarden)'; a limitation distinguishes them from the streefwaarden, the art. 9 remediation standards and the art. 10 and 21 remediation goals.",
+          "resolutionEvidence": [
+            "p-f432ce9c7e03aed3e51b577d",
+            "p-fa7ae2b45e6e0cc3b482b6af",
+            "p-78c424dada467c41a117b496"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f2] The first sentence of §2 is a policy objective ('is er op gericht ... zoveel mogelijk'), not a duty to achieve the values; only setting the values is mandatory for the Flemish Government, and the approximate values are an option ('kan').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say: soil remediation policy aims to achieve the reference values as far as possible; the Flemish Government sets them and may set approximating values where full multifunctional quality is not feasible for scientific-technical or socio-economic reasons.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: 'is er op gericht ... zoveel mogelijk' is a policy aim and 'kan de Vlaamse Regering' an option. The action now states the aim as an objective, not a duty on a company, and the approximating values as an option.",
+          "resolutionEvidence": ["p-f432ce9c7e03aed3e51b577d"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Policy and discretion accurately summarized, but the draft does not distinguish richtwaarden under art. 3 §2 and VLAREBO art. 2/annex II from art. 3 §3 background/streefwaarden, art. 9 trigger norms and different remediation targets under arts. 10 and 21.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add scope limitation and link existing arts. 9, 10 and 21 records; indicate VLAREBO art. 2/annex II. Do not translate target values into universal enforceable numerical thresholds.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation added distinguishing art. 3, § 2 reference values from the art. 3, § 3 streefwaarden, the art. 9 trigger standards and the art. 10 and 21 remediation goals, stating that exceeding a reference value does not by itself trigger art. 9 and that the numerical VLAREBO values were not read.",
+          "resolutionEvidence": ["p-f432ce9c7e03aed3e51b577d", "p-fa7ae2b45e6e0cc3b482b6af"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f432ce9c7e03aed3e51b577d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c755b3cabfb0f7fb15bca131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa7ae2b45e6e0cc3b482b6af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfc966c107c479403edefab8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52ebd4676ffa99bbb35f11c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3cfa16dedc9829cc8fc3012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f8093801139fcdb6c77ed66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f247e1779c97bf6574f7acfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6901bd5a748ba38dd8bdf1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13cf3f95145c7bf374d93c6a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full authentic Belgian Official Gazette amendment chains not independently inspected. Archived target provisions and current official Codex consolidation checked; review limited to narrow propositions and cited context, not a specific factual case."
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004f51",
+      "inputSha256": "2fcfed5d6913d6d0854b1d5a7c38a8fe9cd39d9a27fc754ab517030747ec29ef",
+      "outputSha256": "38ac39774a7886655406d02691ee6812a2ebafd7862df6bc2d3e07020f27808b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f1] The title ('exclusion from ordinary contamination provisions') and empty conditions overstate the exception. Art. 9, §5 disapplies only art. 9, §2 (immediate descriptive investigation) and §4 (saneringscriterium where norms cannot be applied) of the new-contamination regime, not §3 or other provisions; and it covers only schadegevallen handled under arts. 74-82, which art. 74 limits to incidents reported to the competent authority within thirty days that are effectively treated within at most one hundred and eighty days. A spill that misses these conditions stays under art. 9, §2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle to 'Art. 9, §2 and §4 do not apply to soil damage incidents handled under arts. 74-82'; add conditions citing art. 74 (report within 30 days, effective treatment at most 180 days) and the definition of schadegeval (art. 2, 26°: unforeseen event causing soil contamination); state that art. 9, §3 is not excluded.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 9, § 5 disapplies only §§ 2 and 4. Title and action now name only those paragraphs and state that § 5 does not disapply the others (such as § 3); conditions add the schadegeval definition (art. 2, 26°) and the art. 74 limits (reported within thirty days, effective treatment at most one hundred and eighty days).",
+          "resolutionEvidence": [
+            "p-c131c6ea2ae4af0d11c30f14",
+            "p-6948cb17a7411ef3dba1ca7b",
+            "p-e287476522d8097d5552494e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f1] The title says damage incidents are excluded from 'ordinary contamination provisions'; art. 9 §5 only disapplies §2 (descriptive soil investigation without delay) and §4 (remediation criterion) for incidents handled under arts. 74 to 82; §1 and §3 are not excluded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: 'Art. 9 §2 and §4 do not apply to soil damage incidents handled under arts. 74-82'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 9, § 5 disapplies only §§ 2 and 4. Title and action now name only those paragraphs and state that § 5 does not disapply the others (such as § 3); conditions add the schadegeval definition (art. 2, 26°) and the art. 74 limits (reported within thirty days, effective treatment at most one hundred and eighty days).",
+          "resolutionEvidence": ["p-c131c6ea2ae4af0d11c30f14"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Art. 9 §5 applies to incidents actually handled under arts. 74–82. Art. 74 requires reporting within 30 days of occurrence AND effective treatment duration at most 180 days; arts. 75–76 identify authority and procedure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 74; distinguish immediate notification duty art. 76 §1 from 30-day outer eligibility period and 180-day treatment eligibility from separate 180-day order deadline. Link art. 76 §2 and actor hierarchy art. 80. Preserve exception to art. 9 §§2 and 4 only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 74 (version 1329960): the section applies only to incidents reported within thirty days with effective treatment of at most one hundred and eighty days. Added as a condition; a limitation states the thirty days is an eligibility condition, not permission to delay notification, and points to arts. 75 to 82 (lk-95361508) for the notification, treatment and order rules.",
+          "resolutionEvidence": ["p-6948cb17a7411ef3dba1ca7b", "p-c131c6ea2ae4af0d11c30f14"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f2] Existing incident treatment deadline record lk-95361508-c4d5-4fef-b39f-4655f36c9f81 is visible in context; exception should be navigable to exact overlapping obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Check current target revision and appropriate edge; link if justified. Do not duplicate separate heating-oil exception art. 82quater.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-95361508 (treatment of soil damage incidents) linked by DEPENDS_ON; EXCEPTION_TO edges added to the art. 11, first paragraph, 1° to 3° records that carry out art. 9, § 2 (lk-8f01eff1, lk-da6c82f9, lk-638cdfd5). The heating-oil-tank regime is noted as not covered.",
+          "resolutionEvidence": ["p-c131c6ea2ae4af0d11c30f14", "p-6948cb17a7411ef3dba1ca7b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6948cb17a7411ef3dba1ca7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be7f725ed00e69461b7791f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e95a4a25319ada1890b16299",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a77223d209270043cc2432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc73c9266de8d92c73dd1553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7e0e4a2354de8ca182a79a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full authentic Belgian Official Gazette amendment chains not independently inspected. Archived target provisions and current official Codex consolidation checked; review limited to narrow propositions and cited context, not a specific factual case."
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-00000000526f",
+      "inputSha256": "b91fdf65fec55d6504aea87463e9818471148b32af1e03e65c617d9b61de3d2b",
+      "outputSha256": "7607c0722be8ea7b11eacc2d077e4d2d28381f16dd57cdfb0b43b8aa5fd60faf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f1] The action says 'subject to stated exceptions' but the exceptions array is empty. Art. 174bis, §2 reserves art. 174ter (municipalities) and 174quater (soil remediation experts) and anything expressly provided elsewhere (e.g. arts. 174quinquies-174septies), and the Flemish Government sentence is itself the carve-out from OVAM's default role.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "List the carve-outs in exceptions: second subparagraph (Flemish Government for administrative appeals and arts. 95, 98, 139, 164, 165), art. 174ter, art. 174quater and other express provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 174bis, § 2 and arts. 174ter, 174quater, 174quinquies and 174septies (§ 1 of each): the exceptions array now lists the second paragraph (Flemish Government), art. 174ter (municipalities for the municipal inventory and the mayor in damage incidents), art. 174quater (soil remediation expert) and the open clause for other express provisions, with arts. 174quinquies and 174septies as examples, each with a quotation.",
+          "resolutionEvidence": [
+            "p-486b62f5fbd3a4617881197f",
+            "p-86b8a28778da001d4911a19b",
+            "p-951d4e895821464fccfa67ab"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f1] The action says 'subject to stated exceptions' but leaves the exceptions array empty; the reservation names art. 174ter (municipalities for the municipal inventory and mayor in damage cases) and art. 174quater (soil remediation experts), the Government's own role, and 'unless expressly provided elsewhere' (e.g. art. 174quinquies for soil management organisations).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the reserved cases in exceptions: art. 174ter, art. 174quater, the second paragraph of §2, and other express provisions such as art. 174quinquies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 174bis, § 2 and arts. 174ter, 174quater, 174quinquies and 174septies (§ 1 of each): the exceptions array now lists the second paragraph (Flemish Government), art. 174ter (municipalities for the municipal inventory and the mayor in damage incidents), art. 174quater (soil remediation expert) and the open clause for other express provisions, with arts. 174quinquies and 174septies as examples, each with a quotation.",
+          "resolutionEvidence": ["p-486b62f5fbd3a4617881197f", "p-65932e48a1ab600a0e08cd65"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The claim says 'stated exceptions' and 'cited articles' without stating them. Art. 174bis §2 reserves second paragraph, arts. 174ter/quater and express other statutory allocation; Government controller for administrative appeals and arts. 95, 98, 139, 164, 165. Arts. 174quinquies, sexies and new septies allocate distinct controllers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Enumerate the two roles, exceptions and articles or link reviewed records. Add evidence for municipalities, soil experts, soil management organisations, art. 82bis fund and art. 95 recognised organisations. Preserve express-other-allocation clause rather than closed list.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 174bis, § 2 and arts. 174ter, 174quater, 174quinquies and 174septies (§ 1 of each): the exceptions array now lists the second paragraph (Flemish Government), art. 174ter (municipalities for the municipal inventory and the mayor in damage incidents), art. 174quater (soil remediation expert) and the open clause for other express provisions, with arts. 174quinquies and 174septies as examples, each with a quotation. The open clause is kept as an open clause; the fund of art. 82bis and other allocations were not exhausted, as a limitation says. A limitation states that the allocation does not decide every data-sharing purpose or an ordinary contractor's GDPR role.",
+          "resolutionEvidence": [
+            "p-486b62f5fbd3a4617881197f",
+            "p-86b8a28778da001d4911a19b",
+            "p-951d4e895821464fccfa67ab",
+            "p-65932e48a1ab600a0e08cd65",
+            "p-a193f828e9cfdf7050d7f61b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-486b62f5fbd3a4617881197f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41d3e33e8faad16a3d971093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e356c581d8b16eb736c282",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b8a28778da001d4911a19b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-951d4e895821464fccfa67ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65932e48a1ab600a0e08cd65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30cc16c83841819c2ed605a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a193f828e9cfdf7050d7f61b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Full authentic Belgian Official Gazette amendment chains not independently inspected. Archived target provisions and current official Codex consolidation checked; review limited to narrow propositions and cited context, not a specific factual case."
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-00000000529d",
+      "inputSha256": "16c6ae944306b53b6a64f29411b4e3cfd8e69a2740d008b7e639df8459c4ab8d",
+      "outputSha256": "f8bf47eb7a2fc27518a1759dcf803546f1b8cc8d2ee64326f4688d1662ee2d2d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f1] The land-information-register derogation ('In afwijking van het eerste lid') is stated in the action rather than in exceptions, and the actor is inferred from §2 rather than stated in §7.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the art. 5, §1 register derogation to exceptions and note that the actor derives from art. 174bis, §2.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. 5, § 1 register derogation moved from the action to the exceptions; the actor is derived from art. 174bis, § 1 (processing by the controllers of § 2), with a quotation.",
+          "resolutionEvidence": [
+            "p-c8be7638ee59ce44ecbdb628",
+            "p-41d3e33e8faad16a3d971093",
+            "p-9c870695c216e9a8f05b3be6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Art. 174bis §7 sets the maximum from dossier closure, not processing or handling generally. Its register exception refers specifically to the art. 5 §1 register maintained by OVAM, not every soil-data file held by the Flemish Government.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Say dossier closure; preserve both ceilings and scope the exception to the art. 5 §1 register for the duration of its statutory task. Cite art. 5 §1 and distinguish purpose-specific controller roles and GDPR storage limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now runs the ten-year ceiling from the closure of the dossier ('afhandeling van het dossier') and states both periods as ceilings; the exception is limited to OVAM's land information register of art. 5, § 1 (quoted) for the duration of the statutory task; a limitation names the other controllers' own retention rules and says case-specific limitation periods and GDPR storage limitation are not settled.",
+          "resolutionEvidence": ["p-c8be7638ee59ce44ecbdb628", "p-9c870695c216e9a8f05b3be6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8be7638ee59ce44ecbdb628",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82808c1b0ccd3fe2dce39cff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-951d4e895821464fccfa67ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41d3e33e8faad16a3d971093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486b62f5fbd3a4617881197f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e356c581d8b16eb736c282",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c870695c216e9a8f05b3be6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-0000000052ea",
+      "inputSha256": "4c20dde3e92250c76844cfc31d060cf558ac03573decaadbc1e976fb8f6b8992",
+      "outputSha256": "c9badf0608c872595c852f7440379195b2b5b669ea5302013c380da9462c7d13",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The period is correct but 'paragraph 2 work' is not anchored to an article or explained. Art. 174quater §§1–2 cover the expert as controller for five specified functions, not all of the expert's business records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Anchor the trigger in art. 174quater §2 and specify the five purposes (investigations/reports, remediation projects, follow-up, soil measures, material use/traceability). Preserve maximum rather than minimum retention and GDPR necessity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 174quater, §§ 1 and 2 quoted: conditions now state the § 1 scope (processing under the Soil Decree and DABM title V, chapter 6) and the five § 2 purposes; the action keeps the 'kunnen ... tot maximaal' ceiling, and a limitation says the rule does not govern the expert's other records and that the period runs from the end of the statutory work.",
+          "resolutionEvidence": [
+            "p-c0f48091c372d35699b337af",
+            "p-951d4e895821464fccfa67ab",
+            "p-c0fb903629bfe6b446f64a6e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0f48091c372d35699b337af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b93c3cc6b6d29eba36901813",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65932e48a1ab600a0e08cd65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-951d4e895821464fccfa67ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0fb903629bfe6b446f64a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2132b40a68232cb568bd73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89e170dd8bbc5379583d31c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000005346",
+      "inputSha256": "e952c4f8cc409c649d8a5fea1abb3eadbb4c8f5efe7494478dc44650d382c941",
+      "outputSha256": "6afba444fefef3b7194af7bc10c9390cf4bb511af6a1f30e48039160ddcca2ff",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Title 'recognized soil organization' can conflate title III chapter XIII section II organizations with recognized remediation organizations under art. 95, which now have their own controller rule in art. 174septies. The action does not identify the processing purposes under art. 174quinquies §2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Identify the chapter XIII section II organizations by art. 139 categories and the §2 material-use and traceability/art. 138 §1 purposes. Distinguish art. 95 bodies and their separate statutory regime; preserve both maximum periods.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 174quinquies refers to the organisations of title III, chapter XIII, section II, which art. 138, § 1 names (soil management organisation, temporary storage facility, soil remediation centre, installation for storage and treatment of dredging and clearing spoil, 'als vermeld in artikel 139'). Title, actor and a condition (the § 2 purposes) now identify them; a limitation distinguishes the art. 95 organisations (art. 174septies) and notes that in the Codex structure recognition sits in section III.",
+          "resolutionEvidence": [
+            "p-99e259364e287a571dcfece9",
+            "p-65932e48a1ab600a0e08cd65",
+            "p-d6c60fe1277c1710464181b3",
+            "p-78c424dada467c41a117b496",
+            "p-a193f828e9cfdf7050d7f61b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99e259364e287a571dcfece9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ed922426d4d04a81d6debc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a193f828e9cfdf7050d7f61b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65932e48a1ab600a0e08cd65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6c60fe1277c1710464181b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea1a58badfaa4f98e8fc4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a385de98be01e3602c599bc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    },
+    {
+      "propositionId": "lk-0caf2eab-46d3-4e71-bff6-b34cd0dce7bb",
+      "inputSha256": "19247e89011cff1e673123dbb9566aae75fb3731ac9281bca35160cc48f36920",
+      "outputSha256": "07518789de861d6efcc05afdd00b8a95d71ccda0cbfb89034f7a42291e5c97b0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f1] The action's claim that 'another person may also undertake investigation' comes from art. 124, §2 (context passage p-22d069a8d846f4560aca6038), which is not cited as evidence; the only quote (e1) is §1. It is also a separate permissive rule for a different actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the §2 claim from this obligation record (or record it separately with its own evidence).",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified: the clause comes from art. 124, § 2, which e1 (§ 1) does not support and which is a separate permissive rule. It was removed from the obligation; a limitation names § 2 as not stated here and leaves open whether such an investigation discharges the manager's duty.",
+          "resolutionEvidence": ["p-e4ae794f5db6c5d9d931cb9b", "p-22d069a8d846f4560aca6038"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f2] 'Waterbed manager' is a defined term (art. 2, 40°) that cascades from the surface-water manager to rights holders and finally the owner; the obligation also depends on a Flemish Government designation and period that are not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reference art. 2, 40° and state that the designation and its period are implementing measures not archived (unknown).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now defined from art. 2, 40° (surface-water manager, then holder of a real or personal right other than the owner, then the owner), with quotations; the designation and the period are stated as a condition and timing whose content is not archived and stays unknown.",
+          "resolutionEvidence": ["p-e4ae794f5db6c5d9d931cb9b", "p-5c46604dca28804611dffb53"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f1] The clause 'another person may also undertake investigation' comes from art. 124 §2, which is not quoted in the evidence; it is also a separate permissive rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either drop the clause or add an evidence quote from §2 (p-22d069a8d846f4560aca6038).",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified: the clause comes from art. 124, § 2, which e1 (§ 1) does not support and which is a separate permissive rule. It was removed from the obligation; a limitation names § 2 as not stated here and leaves open whether such an investigation discharges the manager's duty.",
+          "resolutionEvidence": ["p-e4ae794f5db6c5d9d931cb9b", "p-22d069a8d846f4560aca6038"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The additional claim that another person may undertake the investigation is unsupported by e1 (art. 124 §1 only). It is legally supported by §2 but the record conflates the manager's obligation with the other person's permission.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exact art. 124 §2 quotation and distinguish permitted other investigator from the designated manager's duty; link art. 125 §3 expert supervision and separate VLAREBO art. 153 report submission requirement if covering the process. Do not infer every waterbed is designated or that voluntary third-party action transfers all obligations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the clause comes from art. 124, § 2, which e1 (§ 1) does not support and which is a separate permissive rule. It was removed from the obligation; a limitation names § 2 as not stated here and leaves open whether such an investigation discharges the manager's duty. VLAREBO art. 153 (report within thirty days) and the expert supervision of art. 125 are named as not restated; the record does not infer that every water bed is designated.",
+          "resolutionEvidence": ["p-e4ae794f5db6c5d9d931cb9b", "p-22d069a8d846f4560aca6038"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4ae794f5db6c5d9d931cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d069a8d846f4560aca6038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c7daf7a5710d6d64bb7bd2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e1596746b4161642e8d251c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9df840ba966de46fe96af0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-472561104d8a5a07286a7248",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated.",
+        "Flemish Government designation of waterbeds under art. 124, §1 (implementing decision, not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    },
+    {
+      "propositionId": "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+      "inputSha256": "87f27da1b895fa452da23cd7067854ceedccef69ca87cb6e9040d40178db38bc",
+      "outputSha256": "66dc01e7532726e6e291b400206a6a38b0698b582440c9f8e33a9964b370eaf6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f1] Art. 27, §2 is a two-branch allocation, and e2 quotes the second branch, but the action states only the historical branch and defers the other to 'check full article'. The rule that a mixed contamination mostly created after 28 October 1995 is governed exclusively by the new-contamination provisions is missing, and the action omits the 29 October 1995 boundary and that the split is OVAM's decision on the expert's proposal (§1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State both branches: on OVAM's split decision (art. 27, §1), if the part created before 29 October 1995 is larger or equal, only the historical-contamination provisions apply; if the part created after 28 October 1995 is larger, only the new-contamination provisions apply.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified art. 27, § 2: two exhaustive branches. The action now states both, with the 29 October 1995 boundary and equality going to the historical regime; conditions add the mixed-contamination definition (art. 2, 8°) and OVAM's split decision on the expert's reasoned proposal (§ 1), linked by DEPENDS_ON to lk-2343e65a.",
+          "resolutionEvidence": [
+            "p-bcb362d4612071d6ae150623",
+            "p-9d20fa8782c8bd5c6a173584",
+            "p-91b257234afbfd0f06fd8b1a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f2] An archived future version of art. 27 (commencement to be set by the Flemish Government, placeholder start 3000-01-01) removes the appeal sentence from §1 but leaves §2 unchanged. The record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note that §2 is unchanged in the pending future version, whose commencement is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: future version 1429113 (placeholder start 3000-01-01) drops the appeal sentence from § 1 and leaves § 2 identical. A limitation records this with unknown commencement and keeps the current version as the default.",
+          "resolutionEvidence": ["p-45d84bf551180738cd79fd31", "p-cb3c1c12e35610a65e787d5c"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f1] The action states only the historical branch and says 'check full article for other allocation', although e2 quotes the other branch: if the larger part arose after 28 October 1995, only the provisions for new contamination apply. The OVAM decision on the split (art. 27 §1, on the expert's motivated proposal, appealable under arts. 153-155) is also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Action: on the basis of the split OVAM decides, if the part from before 29 October 1995 is larger or equal, only the provisions for historical contamination apply; if the part after 28 October 1995 is larger, only those for new contamination apply. Add a limitation that the archived future version of art. 27 (start placeholder 3000-01-01, commencement unknown) removes the appeal sentence from §1 and leaves §2 unchanged.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 27, § 2: two exhaustive branches. The action now states both, with the 29 October 1995 boundary and equality going to the historical regime; conditions add the mixed-contamination definition (art. 2, 8°) and OVAM's split decision on the expert's reasoned proposal (§ 1), linked by DEPENDS_ON to lk-2343e65a. The appeal sentence and the future version are recorded in the limitations.",
+          "resolutionEvidence": [
+            "p-bcb362d4612071d6ae150623",
+            "p-9d20fa8782c8bd5c6a173584",
+            "p-45d84bf551180738cd79fd31"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The title promises the governing regime and e2 expressly supports the inverse branch, but the action says to check the full article instead. It omits the exclusive new-contamination regime when the post-28 October 1995 portion predominates and omits the OVAM allocation determination context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Represent both exhaustive branches under art. 27 §2 and the dates, including equality governed exclusively by historical rules. Cite/link the §1 expert allocation and OVAM decision. Distinguish gemengde from vermengde contamination under arts. 27bis–ter.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 27, § 2: two exhaustive branches. The action now states both, with the 29 October 1995 boundary and equality going to the historical regime; conditions add the mixed-contamination definition (art. 2, 8°) and OVAM's split decision on the expert's reasoned proposal (§ 1), linked by DEPENDS_ON to lk-2343e65a. A limitation distinguishes gemengde from vermengde contamination (arts. 27bis and following).",
+          "resolutionEvidence": [
+            "p-bcb362d4612071d6ae150623",
+            "p-9d20fa8782c8bd5c6a173584",
+            "p-91b257234afbfd0f06fd8b1a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bacf8683910d5749eca62bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16cb955802ca20b7ae2d7d5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    },
+    {
+      "propositionId": "lk-101b714a-cc72-4ae3-836a-5bd982212da1",
+      "inputSha256": "fcfe873d99c9a220a117f17b5ebe640dbd817f4a2021d4e657d3318a44a1412d",
+      "outputSha256": "462ec2c20a0b63c7a7d2422e28e69deecc75c3c2c7a938a9c6976685a26faa66",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f1] The rule sets the Flemish Government's scope of review; the appellant is not the addressee.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: Flemish Government deciding an administrative appeal under art. 153.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor changed to the Flemish Government deciding an appeal under art. 153; the appellant is not the addressee.",
+          "resolutionEvidence": ["p-ee692fe745af6021a41f48ef"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w17-c435-a f2] Archived future versions of arts. 153 and 155 (commencement to be set by the Flemish Government, placeholder start 3000-01-01) repeal them. The current text remains in force; the pending repeal should be recorded as having unknown commencement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation noting the pending repeal with unknown commencement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: future versions of arts. 153 to 155 (1429133 to 1429135, placeholder start 3000-01-01) show only '...'. A limitation records the pending repeal or replacement with unknown commencement and keeps the current versions as the default.",
+          "resolutionEvidence": ["p-3847c27972f799ab846e156d", "p-53dd62b63b61ec9bcb5c5ac7"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f1] The archive holds a future version of art. 155 (id 1429135, placeholder start 3000-01-01) whose text is '...', i.e. the article is to be replaced or repealed at an unknown date (as are arts. 153 and 154). The record does not say so; the current version remains the default.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: a future version of arts. 153-155 with unknown commencement is archived; until it commences, the version in force from 2026-08-20 applies.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: future versions of arts. 153 to 155 (1429133 to 1429135, placeholder start 3000-01-01) show only '...'. A limitation records the pending repeal or replacement with unknown commencement and keeps the current versions as the default.",
+          "resolutionEvidence": ["p-3847c27972f799ab846e156d", "p-53dd62b63b61ec9bcb5c5ac7"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w17-c435-b f2] The marginal-review branch ('In de andere gevallen ... manifeste onredelijkheid') is stated in the action but not quoted in e1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the second paragraph of §1 as an evidence quote.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The second paragraph of § 1 (marginal review for manifest unreasonableness) is now quoted as e2 and cited by the action.",
+          "resolutionEvidence": ["p-ee692fe745af6021a41f48ef"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The marginal-review statement is supported by art. 155 §1 second paragraph but not by e1's quoted first paragraph. 'OVAM expert decisions' is broader than the statutory exception for the parts of designation/exemption decisions in which OVAM acted as soil expert. The appellate actor deciding is the Flemish Government, not the appellant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exact second paragraph evidence; identify Government as decision-maker, marginal review of other decisions or relevant parts, and the limited full-review rule. Link art. 153 appeal scope and non-suspensive character, record future repeal with commencement unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Second paragraph of § 1 quoted (e2); actor is the Flemish Government; the full-review exception is limited to the parts of designation or exemption decisions in which OVAM ruled as soil remediation expert; art. 153 (non-suspensive appeal by any interested party, except arts. 146 to 152) quoted as the condition; the pending repeal is recorded with unknown commencement; related appeal records are linked in a limitation.",
+          "resolutionEvidence": [
+            "p-ee692fe745af6021a41f48ef",
+            "p-79fe547ed71c75817acf51e2",
+            "p-3847c27972f799ab846e156d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "LR5 improvement 2026-12-16: all open findings resolved against the archived Soil Decree text (current versions; no later or future version changes the cited paragraphs except where a limitation says so); stale formal review null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 after edits; 8204 propositions; warnings only, none for the edited or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8204 records, 1976 edges, 0 errors, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

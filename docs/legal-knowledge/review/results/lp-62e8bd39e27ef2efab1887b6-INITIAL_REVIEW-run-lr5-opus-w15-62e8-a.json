@@ -1,0 +1,698 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-62e8bd39e27ef2efab1887b6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-62e8-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:00Z",
+  "completedAt": "2026-12-16T12:46:18Z",
+  "assigned": [
+    "lk-8ad73718-709b-419a-9d63-ccd02e910c52",
+    "lk-914e81db-7aee-4955-b564-b46b9425c11c",
+    "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+    "lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c",
+    "lk-c30bb3f4-64df-438b-89f8-b4f3e1f73c5b",
+    "lk-d314cbe7-8df9-4606-bcd1-ac80bf777835",
+    "lk-dd6ff8da-5af0-4b61-9ba5-da6c7370e6cf",
+    "lk-e24d6632-194c-424b-be32-4824ecd43e66",
+    "lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2",
+    "lk-f5ba7c1a-048e-4168-8beb-e26e3fb1b73e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8ad73718-709b-419a-9d63-ccd02e910c52",
+      "inputSha256": "49c6e22fabf299b47b4adb7363ecd6277d5907afa960749c65f231f5db27be96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "Cross-check verified against royal-decree-38-1967 (Justel copy dated 9 June 2026) art. 17bis §§ 1ter, 1quater, 2 and 2/1: EUR 500-4,000 per infringement, joint liability of directors for the company fine, EUR 1,000-8,000 on repetition within a year of notification, reduction to 40% only with mitigating circumstances. The generated passage index labels these passages Art. 20/23bis (extraction artefact); the record names the article correctly.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5120472ffe190183744f2aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097f9b453c80f48f32e947f4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "49c6e22fabf299b47b4adb7363ecd6277d5907afa960749c65f231f5db27be96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference record on the parliamentary report behind the register of working partners in construction and cleaning; it is kept as preparatory work, not law.",
+        "blind": true
+      },
+      "notes": "Reference record correctly labelled as preparatory work; quotes match the report; minister vs member statements correctly attributed (e10 in the minister presentation, e9 a member statement). Fine amounts in the limitation checked against RD 38 art. 17bis."
+    },
+    {
+      "propositionId": "lk-914e81db-7aee-4955-b564-b46b9425c11c",
+      "inputSha256": "a5e4e60ab1ac7b907dd7d4be530cc070588ecafa1db8eac3fb4c7e0d83f4af25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The copy duty (immediately give the insured worker an understandable copy) is a separate obligation with its own timing, recorded as a condition of the transmission duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the copy duty to the action or a separate claim, or state it as a second limb of the obligation.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing omits footnote 3 (RD 2 May 2019, in force 1 May 2018) that inserted the wage-book exception 4°, and the RD 9 July 2024 art. 7 transitional regime (old wording kept until 30 June 2025, extendable to 31 December 2025 at most) that has since lapsed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the 2018 insertion of 4° and note the lapsed transitional regime."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329d1fba27b19a8ac985b972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3347caa917c69a32aec35fb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b8497af63e60caaa96ba540",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a5e4e60ab1ac7b907dd7d4be530cc070588ecafa1db8eac3fb4c7e0d83f4af25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Art. 138bis § 1 text, exceptions 2°-4° and the repealed 1° are correctly stated; guidance is labelled as such."
+    },
+    {
+      "propositionId": "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+      "inputSha256": "37fb39f70d99c49acbab0ff4021d654e7c5fe74bc9aa681333767fc63e1622f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The record is titled and framed as art. 55, 1° (customary non-working days) but lists as an exception that the bar of 5° (reduction of work by half to raise a child) does not apply to temporary unemployment. That exception belongs to a different bar; attached here it suggests that temporary unemployment escapes the 1° bar, which the text does not say (1° applies while the worker remains bound by a contract, including during temporary unemployment).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove the 5° exception (and record it, if needed, in a separate proposition on art. 55, 5°).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 55, 7° (Saturdays or half Saturdays the Minister assimilates to non-compensable days) is a separate bar, not a condition of 1°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove the 7° condition or record it as its own proposition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The PC 124 agreement of 10 February 2022 (made binding by RD 8 January 2023) runs until 31 December 2026 (art. 15); its 2026 dates were replaced by the agreement of 28 October 2025 (RD 5 March 2026). From 1 November 2026 the agreement of 2 July 2026 (rest days 2027-2028, art. 9 § 1 same suspension and flat-rate allowance) applies; not yet shown as made generally binding in the saved texts.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note the expiry on 31 December 2026 and the successor agreement of 2 July 2026 with its binding status.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The construction rest-days paragraph and the E14 Q/S comparison are context, not conditions of art. 55, 1°.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24a64b2365912b40aca3efb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01a6df808098f09f4262bf61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d781c37cbb6ac87f6a2e5aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5fe6eb4244821b0ae9f4aa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "37fb39f70d99c49acbab0ff4021d654e7c5fe74bc9aa681333767fc63e1622f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Core statement of art. 55, 1° (customary non-working days, 30-day rule, income-guarantee exception) is correct; the record also carries the 7° bar and the 5° exception, which belong to other limbs of art. 55."
+    },
+    {
+      "propositionId": "lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c",
+      "inputSha256": "60b5d345dd147e45047882aa17d1bc0deaad8f740621d2c174590ac564807abe",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles four distinct employer duties of art. 137 with different triggers, beneficiaries and timing: the unemployment certificate at the end of the contract (§ 1, 1°, at the latest on the last working day), the monthly temporary-unemployment certificate (§ 1, 2°, b), after the month), the second copy for benefit applications (§ 1, 2°, c), in the cases of art. 133 § 1, 4°, a)-c)) and the work certificate on request (§ 2, 2°). The exception (successive part-time contracts) applies only to the first. Separate records already exist for 2° b) and 2° c) (lk-c4d671b9, lk-fc475247, lk-7185aca2), so this record overlaps them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record for the end-of-contract unemployment certificate (§ 1, 1° with its successive part-time exception and § 2, 2°bis), one for the work certificate on request (§ 2, 2°), and rely on or merge with the existing records for § 1, 2°, b) and c).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§ 1, 1° excludes the contract referred to in art. 79 § 4 (local employment agency work) and § 1, 2° also covers suspension under art. 5 of the Act of 19 March 1991; neither is mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both limits for completeness."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Several RVA guidance passages (E14, E21, strike page) are placed in conditions; they are labelled as guidance but belong in limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move guidance to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef2d303c2986f3b6d8a3df4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dea0bc11fc58c6f5e9777fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffdb6549bd3248df172005d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-150d33eee4dc47899d586650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48e087104c006af6c1cbcf52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf9050e53d9e29c369e75b08",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "60b5d345dd147e45047882aa17d1bc0deaad8f740621d2c174590ac564807abe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Text of art. 137 and the 2025 repeals by RD 9 July 2024 art. 3 are correctly reported; the defect is the compound structure."
+    },
+    {
+      "propositionId": "lk-c30bb3f4-64df-438b-89f8-b4f3e1f73c5b",
+      "inputSha256": "fc5f31611474004712ad32d5569cb9425b3217b6b1a6a0646ed3c841c1709a29",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three distinct rules with different actors are combined: art. 43 (admission of foreign or stateless workers and counting only lawful work, with the § 2 re-admission rule), art. 69 (foreign unemployed lose benefits 90 days after the work permit expires) and art. 66 (every unemployed person must have main residence and actually stay in Belgium, with the ministerial exceptions of art. 39 MD and the EU art. 65 coordination). The residence rule applies to all claimants, Belgian or not, and its frontier-worker exception does not relate to the foreign-worker rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) art. 43 admission/lawful work for foreign or stateless workers, (b) art. 69 loss of benefits after permit expiry, (c) art. 66 residence condition with the MD art. 39 cases (including 3° frontier worker on temporary unemployment) and Regulation 883/2004 art. 65.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd5ec00b109c5b20e81f3af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fca3a89962f381bf747ad5e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c380a56c74e81815ad672869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian legislation on foreigners and on the employment of foreign workers referred to by arts. 43 and 69 (not checked here)"
+      ],
+      "attestation": {
+        "propositionSha256": "fc5f31611474004712ad32d5569cb9425b3217b6b1a6a0646ed3c841c1709a29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Individual statements match the texts (90-day periods from 1 March 2026; exceptions for refugees and workers whose permit may not be refused; MD art. 39, 3°). The EU coordination reading is properly marked as not stated in the text."
+    },
+    {
+      "propositionId": "lk-d314cbe7-8df9-4606-bcd1-ac80bf777835",
+      "inputSha256": "bae37ac736c244c41ff6d6930ed86ec32d4ce90ed79937c04f2ef1aba8e06218",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 71ter § 4, second paragraph applies §§ 2 and 3 to temporarily unemployed workers except § 2, second paragraph: an employer entry in the personnel register does not exempt a temporarily unemployed worker from recording work before starting it (71, first paragraph, 4°). Not stated; relevant for construction.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the personnel-register exemption does not apply to temporarily unemployed workers.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 71 is a condition for receiving benefits (\"om uitkeringen te kunnen genieten\"); the actor wording \"any worker of an employer under the joint committee for construction\" reads as a freestanding duty of every construction worker.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the PC 124 \"always\" rule applies to construction workers as a condition for benefits."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c080ddadf45495fa2db3c1dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e48db583d18f83720dde6e1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bae37ac736c244c41ff6d6930ed86ec32d4ce90ed79937c04f2ef1aba8e06218",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Art. 71 duties, the 2025 electronic-card amendments, the PC 124 always rule (from 1 July 2009), the apprentice extension and the lapsed transitional paper-card regime are correctly stated; guidance kept apart."
+    },
+    {
+      "propositionId": "lk-dd6ff8da-5af0-4b61-9ba5-da6c7370e6cf",
+      "inputSha256": "7e8e81a135d4312057c1e39b194f78cb7236feeaee797cd7aeeb225961f47a7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 38 § 1 lists ten categories of assimilated days (including paid holidays, paid public holidays, guaranteed-wage sickness days, strike/lock-out days); only compensatory rest and art. 27, 2°, a) temporary-unemployment days are named. \"Include\" keeps it accurate but construction-relevant items such as holiday and public-holiday days are missing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "List the other art. 38 § 1 categories or point to them explicitly."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 37 § 2 requires that the worker completed at least three months of Belgian salaried work after the work abroad; \"after\" is implied but not explicit. Art. 30 also excludes art. 38 § 1, 6° days from extending the reference period (not this record).",
+          "resolution": "OPEN",
+          "proposedCorrection": "State \"after the work abroad\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-630609f8f0500581af69a94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91ca336f898d1309dc37b3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a48d7b463b579f023ff88acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3fd2bdf70af1226cbb3f35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da09357910d233b4492d5997",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e8e81a135d4312057c1e39b194f78cb7236feeaee797cd7aeeb225961f47a7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Arts. 37, 38 (from 1 March 2026) and 41 and MD art. 7 conversion rules correctly reported."
+    },
+    {
+      "propositionId": "lk-e24d6632-194c-424b-be32-4824ecd43e66",
+      "inputSha256": "aac9f1b65e53524203d20b63d774f580e367d34858bc0dcffe6a403315633470",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§ 6, 2° identifies the worker as one who asked for a \"controleformulier\" under § 2, 3°; § 2, 3°, a) was repealed from 1 January 2025 by RD 9 July 2024 (paper control card). The record repeats the wording without noting that the reference may now be stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note that the reference in § 6, 2° to a control form requested under § 2, 3° has not been adapted since the repeal of § 2, 3°, a).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4802f96af797152fe5174f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b60fa64225da59b4314b0ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc2acd90e88095f27b27231",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aac9f1b65e53524203d20b63d774f580e367d34858bc0dcffe6a403315633470",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Content items, electronic channel, registered-letter cases and absence of a deadline correctly reported; MD art. 92 § 2 six-month dossier deadline correctly kept as context."
+    },
+    {
+      "propositionId": "lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2",
+      "inputSha256": "dd4190a1dda6cd2bb8637f427ed2247235cd617129a2f4958801c00def78ff04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The art. 118 § 3 rule on keeping and revising the calculation basis is a separate rule from the rate and minimum; acceptable in a financial record of the benefit amount but could stand alone.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally split art. 118 § 3 into its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-338b1c5e102fd08ea4b1ea9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812e7d89a3f267fa8b08755e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d91d213d99ae2c6d64ed6fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-245f33a0fb74531f9c007ba6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f30736457c4763b6ec06b2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dd4190a1dda6cd2bb8637f427ed2247235cd617129a2f4958801c00def78ff04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Art. 114 § 6 rates (65 % force majeure under art. 26, 60 % other, so bad weather 60 %), limit C 75.8270 base, art. 115 § 4 minimums 38.72/35.74 base, art. 113 indexation, art. 118 § 3 and its exception checked; guidance figures are labelled and not chosen."
+    },
+    {
+      "propositionId": "lk-f5ba7c1a-048e-4168-8beb-e26e3fb1b73e",
+      "inputSha256": "638b8702d6414e78330e1c8326530bc7cf307cf113c0f472d14656a5209843ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The transitional art. 212 of the Programme Act of 18 July 2025 and Constitutional Court judgment 96/2026 concern the duration of rights of fully unemployed workers admitted before 1 March 2026, not the admission threshold of arts. 30/33 or the 42bis exemption; they lengthen the record without bearing on its rule. The sentence that the 312-day condition \"stands\" is an inference from the rejection of the other pleas.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move to limitations or a separate transitional record."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 30: days under art. 38 § 1, 6° (maternity, paternity) do not extend the reference period, and the extension for a non-insured occupation needs at least three months and is capped at fifteen years. Omitted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both limits."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b00c3cf5b71c9cf9f27a4af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c734ecdb86d005566dd7348b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbdcf88602cf0cecf45196f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c5cee74ff3fcd54e58f86b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0248fbfe8e85f927a8679e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26440d515adca4511ed4ce74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61983bbc908d0494764a38ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "638b8702d6414e78330e1c8326530bc7cf307cf113c0f472d14656a5209843ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers and their workers fall within the unemployment royal decree of 25 November 1991 (temporary unemployment, certificates, admission and benefit rules).",
+        "blind": true
+      },
+      "notes": "Art. 30 (312 days in 36 months), art. 33 and art. 42bis exemption for temporarily unemployed workers correctly stated with the 1 March 2026 entry into force."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

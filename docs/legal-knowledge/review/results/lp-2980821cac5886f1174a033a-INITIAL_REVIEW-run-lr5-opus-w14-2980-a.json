@@ -1,0 +1,670 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2980821cac5886f1174a033a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-2980-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:25Z",
+  "completedAt": "2026-12-16T11:02:51Z",
+  "assigned": [
+    "lk-4b347b4e-7760-4daf-8164-6a42cb0ef0c6",
+    "lk-86a0cd96-3bd7-43dc-b47a-7d686bb9c8d5",
+    "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+    "lk-9f43e14c-0c87-4a61-b94c-bbe1cb3eb8c7",
+    "lk-a3d5adf2-e7da-41ae-bc18-5b277cfe6d57",
+    "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+    "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+    "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+    "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180",
+    "lk-e723b887-29ed-403b-a23e-b5db1349fd5f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4b347b4e-7760-4daf-8164-6a42cb0ef0c6",
+      "inputSha256": "e45f3f42d8174f5054703c8c4f226a8e00aa401a3167beeead04293f0f552931",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Law of 5 December 1968 art. 32 (archived, collective-agreements-act-1968): the royal decree declaring a CAO generally binding takes effect from the CAO's entry into force but can never reach back more than one year before its publication. The royal decree of 22 October 2026 was published in the Official Gazette of 12 November 2026 (Numac 2026202557), so the generally binding effect runs from 12 November 2025, not from 1 October 2025; for 1 October-11 November 2025 only the deposited CAO's own force applies. The limitation says this was not analysed although the binding text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'the date from which the generally binding effect runs was not analysed' with: generally binding effect from 12 November 2025 (Law of 5 December 1968 art. 32; publication 12 November 2026); before that date the CAO binds only as a deposited agreement.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 1 § 2 of the CAO also covers agency workers placed with a PC 124 undertaking and the temporary-work agency; art. 15 § 1 applies 'onverminderd' chapter 6 (art. 12 recovery of the construction allowance), so both recoveries run side by side.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the actor or limitations that agency workers and the agency are within scope (art. 1 § 2) and that the art. 12 recovery (lk-a3d5adf2) applies in addition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-508541dfef0bcab145f74053",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2061dc798424c68dab4aea1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-927acc6d06ba78886a452eaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9c2f6a1c2229f14cca7c263",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6100036b3d0d1d1c13fd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671451bbcf20e727765a0dca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477f740024154757ab82286e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40242da123239211dac8adde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["CAO of 26 June 2023 (181715/CO/124), replaced, not archived"],
+      "attestation": {
+        "propositionSha256": "e45f3f42d8174f5054703c8c4f226a8e00aa401a3167beeead04293f0f552931",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Verified against the deposited CAO and the Gazette annex of the royal decree of 22 October 2026; art. 15 §§ 1-3 and art. 18 reproduced correctly, including the frost exclusion and the § 3 surcharges."
+    },
+    {
+      "propositionId": "lk-86a0cd96-3bd7-43dc-b47a-7d686bb9c8d5",
+      "inputSha256": "1808d92f9157abcdd17f056f5b85d41fb894665352a2d75f96c9be730c764dab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Law of 5 December 1968 art. 32 (archived, collective-agreements-act-1968): the royal decree declaring a CAO generally binding takes effect from the CAO's entry into force but can never reach back more than one year before its publication. The royal decree of 22 October 2026 was published in the Official Gazette of 12 November 2026 (Numac 2026202561), so the generally binding effect runs from 12 November 2025, not from 1 October 2025; for 1 October-11 November 2025 only the deposited CAO's own force applies. The limitation says this was not analysed although the binding text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'the date from which the generally binding effect runs was not analysed' with: generally binding effect from 12 November 2025 (Law of 5 December 1968 art. 32; publication 12 November 2026); before that date the CAO binds only as a deposited agreement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b1428bbf1c69602091b7986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e1db03494adaa063b2dca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a02a4815d61f398db12bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fa60e8017073ad929b1ace2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff743263432eb3e2ae791e43",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 25 January 2024 making the CAO of 26 June 2023 (181716/CO/124) generally binding, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1808d92f9157abcdd17f056f5b85d41fb894665352a2d75f96c9be730c764dab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Arts. 2-4 and 7 match the deposited text and the Gazette annex (EUR 6.00 gross, winters 2024-2025 and 2025-2026, June 2026/2027, EUR 15 minimum); the date anomaly is honestly flagged."
+    },
+    {
+      "propositionId": "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+      "inputSha256": "a4c88106ce9daa8e997406479231057d92a8c66de4d1394b5f8a9961691ef31f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor's parenthetical ('manual workers' contract suspended for lack of work for economic reasons') and the limitation 'what those paragraphs of the Act now say ... was not verified' leave the trigger open although the Act of 3 July 1978 is archived. In the consolidated text, art. 51 § 7, third paragraph, makes the normal wage owed only when the employer does not comply with § 3quater (immediate electronic notice to the RVA of the first day of actual suspension each calendar month), and the fourth paragraph when the employer fails both the notice formalities (first paragraph) and § 3quater; in both cases late compliance limits the obligation to the period before the communication. Read alone, the record suggests the employer owes the normal wage on every economic-unemployment day.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Rewrite the actor as: employer that did not (or only late) make the art. 51 § 3quater monthly first-day communication (third paragraph) or also failed the notice formalities (fourth paragraph, scale of art. 2); add the late-compliance limit (only the period before the communication) as a condition with evidence from employment-contracts-act-1978 art. 51 § 7; state that art. 1 gives the amount for the third paragraph and art. 2 the scale for the fourth; drop the 'not verified' sentence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c6b76ed41ce718d7db95f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad04da36f1ab1ed76026bcbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7efe7040072c97d8690e0a87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f335ebb50353caef4f52e16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Unemployment-benefit wage ceiling (current amount) not archived"],
+      "attestation": {
+        "propositionSha256": "a4c88106ce9daa8e997406479231057d92a8c66de4d1394b5f8a9961691ef31f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Decree text and in-force date verified; the operative trigger in art. 51 § 7 ECA (archived) is missing from the record."
+    },
+    {
+      "propositionId": "lk-9f43e14c-0c87-4a61-b94c-bbe1cb3eb8c7",
+      "inputSha256": "e6e294660a1911e294162c79cadff5eccad4cc83cba12827729e9dddfaaa920a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says art. 51 § 8 of the Act of 3 July 1978 was not read; it is archived and consistent with the record: the employer pays a supplement of at least EUR 2 per non-worked day, also for arts. 49 and 50, unless a generally binding CAO charges it to the Fund for Subsistence Security (the double-amount sentence on training is marked 'onbepaald').",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the limitation with a short statement of art. 51 § 8 (employer pays unless a generally binding CAO charges the fund; minimum EUR 2; also for arts. 49 and 50), citing employment-contracts-act-1978.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Law of 5 December 1968 art. 32 (archived, collective-agreements-act-1968): the royal decree declaring a CAO generally binding takes effect from the CAO's entry into force but can never reach back more than one year before its publication. The royal decree of 22 October 2026 was published in the Official Gazette of 12 November 2026 (Numac 2026202557), so the generally binding effect runs from 12 November 2025, not from 1 October 2025; for 1 October-11 November 2025 only the deposited CAO's own force applies. The limitation says this was not analysed although the binding text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'the date from which the generally binding effect runs was not analysed' with: generally binding effect from 12 November 2025 (Law of 5 December 1968 art. 32; publication 12 November 2026); before that date the CAO binds only as a deposited agreement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-797736335d705e6b4d1521e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05d5d9a728afb4c1fb637acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c33c3569ca843015e7de4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9746cc2ea87a082b13778d73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-508541dfef0bcab145f74053",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2061dc798424c68dab4aea1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477f740024154757ab82286e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40242da123239211dac8adde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["CAO of 26 June 2023 (181715/CO/124), replaced, not archived"],
+      "attestation": {
+        "propositionSha256": "e6e294660a1911e294162c79cadff5eccad4cc83cba12827729e9dddfaaa920a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Art. 14 c reproduced correctly against the deposited text and Gazette annex."
+    },
+    {
+      "propositionId": "lk-a3d5adf2-e7da-41ae-bc18-5b277cfe6d57",
+      "inputSha256": "736981fddf2dffc326f9b0307f5a3921e6e645299f58526b63e9d90fc6c12d49",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Law of 5 December 1968 art. 32 (archived, collective-agreements-act-1968): the royal decree declaring a CAO generally binding takes effect from the CAO's entry into force but can never reach back more than one year before its publication. The royal decree of 22 October 2026 was published in the Official Gazette of 12 November 2026 (Numac 2026202557), so the generally binding effect runs from 12 November 2025, not from 1 October 2025; for 1 October-11 November 2025 only the deposited CAO's own force applies. The limitation says this was not analysed although the binding text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'the date from which the generally binding effect runs was not analysed' with: generally binding effect from 12 November 2025 (Law of 5 December 1968 art. 32; publication 12 November 2026); before that date the CAO binds only as a deposited agreement.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 5 § 2: construction allowances paid during programmed winter training do not reduce the 60 credit days; the condition on 60 credit days omits this derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 5 § 2 (winter-training days not deducted from credit days) to the condition or exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2948dc404ba31f41886950e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5453c2c5112bc2f5c7b45822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ea898163a1e40d7fa3afd09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d16a56faadbf462865fda424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e6e0c103d353545e4f57ec3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e67d877084703633e9a4f6b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff1364b00a66687dc78d3fbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6d6708cf524a0cd8bde090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e74cbfa4c9ad384e4bfda26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-797736335d705e6b4d1521e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05d5d9a728afb4c1fb637acb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477f740024154757ab82286e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40242da123239211dac8adde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["CAO of 26 June 2023 (181715/CO/124), replaced, not archived"],
+      "attestation": {
+        "propositionSha256": "736981fddf2dffc326f9b0307f5a3921e6e645299f58526b63e9d90fc6c12d49",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Art. 12 §§ 1-3 verified against the Gazette annex (60th day and surcharge brackets confirmed)."
+    },
+    {
+      "propositionId": "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+      "inputSha256": "f4ba292db707805d0cabd5f99c5d0870259fec5700461674b3377ec84ce29795",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record leaves the trigger as 'read in the register ... not verified' although the Act of 3 July 1978 is archived. Art. 50, last paragraph, in force: the employer that does not comply with the third paragraph (immediate electronic communication to the RVA of the first day of actual suspension for bad weather in each calendar month) must pay the normal wage for the days actually suspended; if it complies late, only for the period before the communication. Without this the title and actor ('contract suspended for bad weather') suggest the normal wage is owed on every bad-weather day, which would misstate employer cost.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add as conditions, with evidence from employment-contracts-act-1978 art. 50: the normal wage is owed only where the monthly first-day communication of art. 50, third paragraph, was not made, and only for the period before a late communication; replace the 'not verified' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58d48e9283405b15862a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7bf94eeb64e80ef78a8dd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24ed7b704ece09c4bf9986e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Unemployment-benefit wage ceiling (current amount) not archived"],
+      "attestation": {
+        "propositionSha256": "f4ba292db707805d0cabd5f99c5d0870259fec5700461674b3377ec84ce29795",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Decree text and retroactive entry into force (1 January 1999) verified; the operative trigger in art. 50 ECA (archived) is missing."
+    },
+    {
+      "propositionId": "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+      "inputSha256": "1c141e5cc36d3f8aabedbd19e875612b79f2c787b7c216960fac79c86d204d9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The title ('with training-plan indication') and the only condition state the duty to indicate whether the employer has an art. 77/8 training plan as part of the rule, but the consolidated text marks that sentence (Act of 27 December 2012, art. 49) 'Inwerkingtreding: onbepaald': it is not in force. A provision not in force must not be presented as a current requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Remove the training-plan indication from the title and conditions; keep it only in limitations as inserted by the Act of 27 December 2012 art. 49 with entry into force undetermined (not in force in the archived consolidated text).",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The consequence of non-compliance (art. 77/4 § 6, third and fourth paragraphs: normal wage, limited to the period before a late communication) is in lk-e723b887; no link is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a relationship or limitation pointing to lk-e723b887 for the sanction."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree implementing art. 51 § 3quater (electronic communication channel) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "1c141e5cc36d3f8aabedbd19e875612b79f2c787b7c216960fac79c86d204d9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Art. 77/4 § 1/1 verified; in force since 1 October 2012."
+    },
+    {
+      "propositionId": "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+      "inputSha256": "ad5cbf2363fc343860369822fe8ba1b38c9f547cf79c9567f9ee8f5ff7875b40",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Title, actor ('employer applying economic suspension or partial work to white-collar employees') and conditions ('lack of work for economic causes') suggest any employer may suspend white-collar contracts by giving this notice. Under arts. 77/1 § 2 and 77/2 (archived) the regime is limited to undertakings in difficulty (art. 77/1 § 4) bound by a sector or company CAO or an approved company plan, and art. 77/3 requires a registered notice to the RVA at least fourteen days before art. 77/4 can be applied.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add conditions with evidence: the employer meets art. 77/1 § 4 and is bound by a CAO or approved company plan under art. 77/1 § 2 (art. 77/2), and made the art. 77/3 notice at least 14 days earlier (link lk-e0ee7ef8); add a negative scenario (employer not in difficulty or without CAO/plan cannot use art. 77/4).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The same-day communication of the economic causes to the works council or union delegation (art. 77/4 § 2) is a distinct obligation to a different recipient, bundled with the posting and RVA communication without a stated reason.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Split § 2 into its own record or explain why it is kept together."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ad5cbf2363fc343860369822fe8ba1b38c9f547cf79c9567f9ee8f5ff7875b40",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Art. 77/4 §§ 1, 2 and 4 verified in the consolidated text, including the art. 30quinquies commitment (in force 15 February 2018)."
+    },
+    {
+      "propositionId": "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180",
+      "inputSha256": "84023200e531010ec93ef69c3075c0df93b806a871d65742e6c4ec45e82acd69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial model form and current RVA channel for the art. 77/3 notice not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "84023200e531010ec93ef69c3075c0df93b806a871d65742e6c4ec45e82acd69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Art. 77/3 verified (in force 1 January 2012, no later amendment in the consolidated text); actor limited to employers intending to apply art. 77/4."
+    },
+    {
+      "propositionId": "lk-e723b887-29ed-403b-a23e-b5db1349fd5f",
+      "inputSha256": "9e0165bc76645580e9ef106e5ef7dae378c10f20be4c79e668494689cf6da23c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The fourth paragraph of § 6 (failure of both the § 1 notice formalities and § 1/1) also limits the obligation to the period before a late communication; the combined-failure condition omits this. The limitation says the King's definition of normal wage is in a decree not read here, but that decree (royal decree of 3 May 1999, art. 51 § 7 third paragraph) is archived and covered by lk-9e084cd6.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the late-compliance limit to the combined condition and replace the limitation with a reference to normal-wage-economic-unemployment-royal-decree-1999-05-03 (lk-9e084cd6).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Four distinct triggers of the same sanction type are kept in one record without a stated reason.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State why the § 6 sanctions are kept together (one sanction, cumulative scale) or split them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9e0165bc76645580e9ef106e5ef7dae378c10f20be4c79e668494689cf6da23c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers (PC 124 manual workers or white-collar staff of construction companies) under binding Belgian law or a generally binding PC 124 CAO.",
+        "blind": true
+      },
+      "notes": "Art. 77/4 § 6 verified in the consolidated text (in force 1 October 2012)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

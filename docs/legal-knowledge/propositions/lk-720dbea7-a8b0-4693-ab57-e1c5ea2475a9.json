@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-720dbea7-a8b0-4693-ab57-e1c5ea2475a9",
   "kind": "obligation",
   "title": "VLAREM II art. 5.61.2 §§ 1-2 (rubric 61 installations for excavated soil): excavated soil may only be accepted when its origin and provenance are known and its composition is established under the VLAREBO decree of 14 December 2007, and, unless the environmental permit or VLAREM II provides otherwise, a calibrated weighbridge with automatic registration is mandatory and supplying lorries may only enter over the working weighbridge",
@@ -93,6 +93,7 @@
     "Archived VLAREM II plain-text consolidation only (archived SHA-256 1acee144…); the article carries the version marker '(vanaf 2019-10-01)' and the archive mixes historical versions. Whether this wording is still in force on 9 December 2026, and any later amendment, was not verified against the authentic Belgian Official Gazette publication or the current Navigator consolidation.",
     "Applies only to installations classified under rubric 61 of the classification list (art. 5.61.1 § 1); which rubric 61 sub-rubric and capacity a given company's site or yard falls under, and the conditions of its own environmental permit, were not determined. Each provision yields to a different rule in the environmental permit.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions. Flie must not claim compliance from it.",
+    "LR5 improvement 2026-12-16: split into lk-a0912737-19f2-454d-9213-804b6849cc55 (§ 1, acceptance, no permit reservation) and lk-0742d036-58cb-4021-b4e6-16883d5e5601 (§ 2, weighbridge, permit or VLAREM II reservation); the statement that each provision yields to the permit was wrong for § 1. Art. 5.61.2 (from 1 October 2019) is unchanged in the Codex copies of 10 and 13 December 2026. This record is kept as history and is no longer active.",
     "Art. 5.61.2 § 1 (acceptance conditions) and art. 5.61.1 § 1 (scope) are neighbouring passages read as context; the VLAREBO acceptance rules of title III, chapter XIII, section IV were not read for this proposition. For a construction company this matters when it delivers excavated soil to such an installation (the installation will ask for the soil's origin and composition documents) or operates one itself."
   ],
   "secondOpinions": [
@@ -103,14 +104,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1cc2f949-a294-424f-92f2-1da01744e317",
-    "propositionSha256": "739f7e9feb2bc59431f0f1dbe3f69514dd1ab5a46938deae89303137faf34fa7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.61.1 and 5.61.2 §§ 1 and 2 (versions from 1 April and 1 October 2019, the only ones listed) were read; the acceptance and weighbridge rules and the permit exception are quoted exactly. It bears on a company that runs an intermediate soil depot or delivers excavated soil to one."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The blind Opus initial reviews of package lp-532444defb52af1c39d4d0dc (sessions run-lr5-opus-w19-5324-a and run-lr5-opus-w19-5324-b, 16 December 2026) found a compound record joining the acceptance condition of VLAREM II art. 5.61.2, § 1 (no permit reservation) and the weighbridge duty of § 2 (permit or VLAREM II may provide otherwise), with a limitation wrongly saying each provision yields to the permit. Original text kept.",
+    "successorIds": [
+      "lk-a0912737-19f2-454d-9213-804b6849cc55",
+      "lk-0742d036-58cb-4021-b4e6-16883d5e5601"
+    ]
   }
 }
