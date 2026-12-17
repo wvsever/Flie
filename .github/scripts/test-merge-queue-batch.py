@@ -350,6 +350,22 @@ class BatchTests(unittest.TestCase):
         # The contract is classified as legal tooling for CI, not as batch-safe content.
         self.assertFalse(batch.supported_paths(["docs/legal-knowledge/review/temporal-attestation.schema.json"]))
 
+    @patch.object(batch, "eligible", return_value=True)
+    def test_immutable_unsupported_changes_skip_mutable_gate_reads(self, eligible):
+        for fields in ({"status": "removed"}, {"status": "renamed", "previous_filename": "docs/old.md"},
+                       {"status": "modified", "old_mode": "100644", "mode": "100755"},
+                       {"status": "modified", "old_mode": "120000", "mode": "100644"},
+                       {"status": "added", "old_mode": "000000", "old_sha": A, "mode": "100644"}):
+            for preparing in (False, True):
+                with self.subTest(fields=fields, preparing=preparing):
+                    q, pr = self.fixture()
+                    q.api.return_value["files"][0].update(fields)
+                    with self.assertRaisesRegex(batch.Ineligible, "rename, removal or unusual change"):
+                        batch.member_changes(q, pr, "owner", BASE, {}, preparing=preparing)
+                    q.ci_runs.assert_not_called()
+                    q.unresolved_threads.assert_not_called()
+                    q.pages.assert_not_called()
+
     def test_commit_must_preserve_exact_tree_and_all_parents(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
         q = SimpleNamespace(api=Mock(return_value={"parents": [{"sha": s} for s in (BASE, A, B)],
