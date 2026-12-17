@@ -80,8 +80,15 @@ def _passage_window(review, archive, orders, prop, context, any_cited=False):
     out, seen = [], set()
     for ev in prop.get("evidence", []):
         sid, cited = ev["sourceId"], ev["passageId"]
-        order = orders.setdefault(sid, passage_order(sid))
-        at = order.index(cited) if cited in order else -1
+        # setdefault eagerly evaluates its default, even on a cache hit.
+        if sid not in orders:
+            order = passage_order(sid)
+            positions = {}
+            for at, passage_id in enumerate(order):
+                positions.setdefault(passage_id, at)
+            orders[sid] = (order, positions)
+        order, positions = orders[sid]
+        at = positions.get(cited, -1)
         window = order[max(0, at - context):at + context + 1] if at >= 0 else [cited]
         for pas in window:
             if (sid, pas) not in seen:
