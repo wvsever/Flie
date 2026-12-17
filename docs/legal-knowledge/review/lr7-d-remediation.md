@@ -75,6 +75,18 @@ through the existing claim-time revalidation. Changed or blocked candidates
 must be re-planned. The report never authorizes retrieval promotion or
 independent finding closure.
 
+Unfiltered discovery additionally emits `planningPackages`: priority-ordered
+input pins of up to ten members, bound to the assessment date, exact member
+digests and per-member finding target hashes. Use a fresh live discovery
+response ID as `queueRequestId` and an input pin's `packageId` with
+`remediation.plan`, explicitly selecting members and the pinned `asOf`.
+This replaces the separate `packages.define` request, not the planning or
+claim gate. Changed eligibility or finding targets refuse the handoff; discover
+again. Input pins are never visible to ordinary package lookup or claim
+acquisition. Only the resulting explicit remediation plan can supply an
+IMPROVER package, subject to the existing claim-time revalidation. CI pins
+remain advisory, not live response IDs.
+
 ### Scoped source blockers in remediation.plan
 
 The planner now exposes `sourceBlockers` and per-linked-finding `remediationEligible` / `blockingReasons`. Only explicitly future-domain relevance gaps, not also referenced by core dimensions, construction relevance, unread sources or open findings, can be nonblocking for an otherwise independently authorized construction correction. Unclassified gaps remain blocking. No inference of finding-level independence from free text is allowed. All unresolved references, structural/graph checks, review conflicts, digest checks and exclusive claims remain mandatory. A correction does not change readiness or rejected retrieval restrictions; the unresolved future-domain source still requires independent review. Claim acquisition re-evaluates the authoritative projection for the actual claim date, not the date originally pinned by the package.
@@ -205,3 +217,16 @@ explicit mapping is not silently replaced by a heuristic. OPEN and BOUNDED
 mapped corrections remain visible as unresolved or unverified. Only the
 existing independently validated resolution sidecar can establish closure.
 This is reporting only, not a new claim, approval or retrieval gate.
+
+## Correction-chain follow-up diagnostics
+
+Each finding observation now includes `correctionFollowups`: per-candidate
+references to subsequent independent exact-output final reviews, clean and
+adverse reviews, explicit resolution attestation IDs and an advisory next
+action. A clean PASS without a finding-specific link is distinguished from
+a verified resolution. Stale linked evidence requires reverification;
+changed output digests require reassessment. Self-reviews are excluded,
+and later adverse reviews remain visible. The Markdown and JSON summaries
+count correction chains, not distinct defects or claimable packages.
+These diagnostics do not dispatch work, create new review packages, grant
+claims or change existing closure, acceptance or retrieval requirements.
