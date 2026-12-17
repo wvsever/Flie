@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-922b8e479e465071db25d02f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-registration-recheck-20261217"
+  },
+  "baseCommit": "9069609c705faf58035d45d029b7eb8615e238c2",
+  "startedAt": "2026-12-17T10:50:23Z",
+  "completedAt": "2026-12-17T10:53:22.432Z",
+  "assigned": ["lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb"],
+  "items": [
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 6(2) in the Dutch and French first-publication text links heirs or successors to the direct line; the existing English wording separates an unqualified heir from a direct-line successor and risks overextension. Cessation and actual continuation, not death alone, trigger the historical notification duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Preserve spouse or qualifying direct-line heirs/successibles and the cessation/continuation predicates.",
+          "evidenceIds": ["e1", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The notice is deemed an Article 3 application. Temporary validity pending the decision is not unconditional permanent transfer of registration categories or acquired rights. The official administrative decision 31 of 25 November 2010 distinguishes a new application from administrative updates; complete archived procedural and transitional context is still missing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Retain the Article 3 link, separate interim effect from the new decision, and verify historical transition and source binding.",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "missingSource": "Complete authenticated historical version chain and applicability of Article 3 and Articles 32-33, including central commission establishment and actual platform activation."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The newly indexed 3 August 2012 repeal decree Articles 1-2 independently confirms repeal of Articles 1-18 on 1 September 2012. The historical-only restriction is justified. The proposition still lacks fully verified structured temporal coverage and must not supply a current compliance duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind the repeal evidence and historical interval through the supported temporal or remediation lifecycle; preserve restriction pending verification.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the bilingual first-publication Article 6(2), including trigger, notice and interim effect."
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the indexed direct repeal of Articles 1-18."
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the commencement of the repeal on 1 September 2012."
+        }
+      ],
+      "unreadSources": [
+        "Complete authenticated historical version chain and applicability of Article 3 and Articles 32-33, including central commission establishment and actual platform activation.",
+        "Belgian Gazette binding unanimous decision 31, NUMAC 2010022423, read on the official website; exact archived/indexed source binding not established.",
+        "Corpus-wide semantic duplicate and overlap review; sector-specific scope for future domains."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted independent non-blind reassessment. Prior source-blocked results were read and their material observations retained. Historical repeal source availability is verified; remaining source/semantic blockers are not cleared. No complete sourceRechecks link, whole-interval attestation, PASS or retrieval change asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9069609c705faf58035d45d029b7eb8615e238c2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9069609c705faf58035d45d029b7eb8615e238c2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.9
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "sourceSha256": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    }
+  ],
+  "notes": "Cross-checked original official Gazette NUMAC 2007003609, Articles 3, 6, 32-33 and 43, and official historical administrative decision NUMAC 2010022423 (https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2010022423&pub_date=10-11-25). Article 43 gives the general commencement of 1 January 2008 but distinct central-commission application predicates. A predicted platform date in the report to the King is not proof of actual activation. These external checks do not constitute new archive acquisition or indexing. No proposition edits or formal rejection changes."
+}
