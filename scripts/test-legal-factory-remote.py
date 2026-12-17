@@ -74,6 +74,11 @@ class FakeTools:
         self.calls.append((script,) + args)
         if script in self.fail:
             return {"exitCode": 1, "stdout": "", "stderr": f"{script} failed", "seconds": 0.0}
+        if script == "legal-context.py" and "--propositions" in args:
+            end = args.index("--output-dir")
+            out = pathlib.Path(args[end + 1])
+            for pid in args[args.index("--propositions") + 1:end]:
+                (out / (pid + ".md")).write_text(f"# Legal context: {pid}\n", encoding="utf-8")
         if script == "legal-review-package.py":
             out = pathlib.Path(args[args.index("--output") + 1])
             out.write_text("# bundle\n" + " ".join(args[args.index("--ids") + 1:args.index("--output")]) + "\n")
@@ -1410,6 +1415,19 @@ class ReadOperationsTest(Fixture):
         self.assertEqual(found["result"]["passages"], ["passages/p-" + "1" * 24 + ".txt"])
         for call in self.tools.calls:
             self.assertTrue(all(isinstance(a, str) for a in call))
+
+    def test_context_batch_uses_one_tool_call_and_keeps_individual_files(self):
+        ex = self.runner()
+        result = self.ok(ex, "bundle.context", {"propositionIds": [pid(1), pid(2)], "budget": 1000})
+        calls = [call for call in self.tools.calls if call[0] == "legal-context.py"]
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][:4], ("legal-context.py", "--propositions", pid(1), pid(2)))
+        self.assertEqual(calls[0][-2:], ("--budget", "1000"))
+        for bundle in result["result"]["bundles"]:
+            raw = ex.store.read(remote.response_file(result["requestId"], bundle["file"]))
+            self.assertEqual(raw, f"# Legal context: {bundle['id']}\n".encode())
+            self.assertEqual(bundle["bytes"], len(raw))
+            self.assertEqual(bundle["digest"], ex.snapshot(False)["records"][bundle["id"]]["digest"])
 
     def test_remediation_discover_recovers_without_source_ids(self):
         ex = self.runner()
