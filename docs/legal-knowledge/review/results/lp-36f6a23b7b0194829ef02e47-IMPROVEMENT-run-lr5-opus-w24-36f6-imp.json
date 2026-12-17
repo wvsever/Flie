@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-36f6a23b7b0194829ef02e47",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-36f6-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "67a116223ce9c1db867c080584f29c305a84545b",
+  "startedAt": "2026-12-17T01:27:14Z",
+  "completedAt": "2026-12-17T01:37:48Z",
+  "assigned": [
+    "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
+    "lk-b7de45d7-d612-4009-83f2-b0aff18de0cd",
+    "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+    "lk-d59ca806-784f-4312-a1fe-bf89256118b7",
+    "lk-f95167f1-f79e-4de7-a345-614f90e0836c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
+      "inputSha256": "f059172688224a8ab40b50f6727517146acdd07140edb8413845bf587370eb5f",
+      "outputSha256": "6cea75a0914e5b6366eb60b11487184c64ac08b90a7ab1397857c16f84582fc6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. 9/3 holds two independently amendable duties with different actors and triggers: the municipality (or its designee) enters the hindrance of a planned occupation in GIPOD (first and second paragraphs), and the initiator (or its designee) applies for the signalisation permit with the data of arts. 8, § 5 and 9, § 3 (fourth paragraph). The record joins them under one title, actor and action without explaining the non-split; the initiator part is the one that concerns a contractor, and its substance largely overlaps lk-72c24059 (arts. 8, § 5 and 9, § 3, version from 23 July 2026).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Retain this record as SPLIT and create (a) a municipality-only record for the hindrance entry of art. 9/3, first to third paragraphs, with the five triggering situations and the hinderzone definition, and (b) either a separate initiator record for art. 9/3, fourth paragraph, or a relationship to lk-72c24059 noting that art. 9/3 repeats the signalisation-permit application duty for occupations that cause hindrance.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 9/3 (version 1440060): the first paragraph makes the municipality or its designee enter the hindrance, the fourth paragraph makes the initiator or its designee apply for the signalisation permit. Split into lk-c71b1526 (municipality, first to third paragraphs, with the five situations and the hinderzone definition) and lk-e73145bd (initiator, fourth paragraph, DEPENDS_ON lk-72c24059 for arts. 8, § 5 and 9, § 3).",
+          "resolutionEvidence": ["p-1f5ea6647be7806e4b7bd2a9", "p-1c8c431b2d38c28b946ed7bd"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The limitation says later amendments were not checked, but the archived Codex JSON already contains the versions from 23 July 2026 of arts. 2, 3, 8, 9 and 11; art. 9/3 has no later version than 1 January 2022 and no future version is listed, so the 2022 text is current at the archive date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 9/3 version 1440060 (from 1 January 2022) is the current version in the archived consolidated text, which includes the 23 July 2026 amendments of other articles.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Both successors state that version 1440060 (from 1 January 2022) is the latest version of art. 9/3 in the archived consolidated text, which holds 23 July 2026 versions of other articles.",
+          "resolutionEvidence": ["p-1f5ea6647be7806e4b7bd2a9", "p-99f3481021252dffe47169d6"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record joins two independent duties of different actors: the municipality (or its designee) enters hindrance in GIPOD (art. 9/3, first to third paragraphs), and the initiator applies for a signalisation permit (art. 9/3, fourth paragraph). They have different triggers and can be amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep this record for the municipality's hindrance entry only (first to third paragraphs, with the hinderzone definition). Move the initiator's signalisation-permit application to its own record, or rely on the existing lk-72c24059 (arts. 8 § 5 and 9 § 3, same duty of the initiator) and link it, so the duty is not stated twice.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into lk-c71b1526 (municipality) and lk-e73145bd (initiator), the latter linked to lk-72c24059 by DEPENDS_ON so the filing route is not stated twice.",
+          "resolutionEvidence": ["p-1f5ea6647be7806e4b7bd2a9", "p-1c8c431b2d38c28b946ed7bd"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The condition (a planned occupation leading to one of the five hindrance situations) applies only to the municipality's hindrance entry in the first paragraph. The fourth paragraph on the initiator's signalisation-permit application is not subject to it; the record presents the condition as covering both duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Attach the five-situation condition only to the municipality's hindrance entry; state the initiator's application without that condition, with reference to arts. 8 § 5 and 9 § 3.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The five hindrance situations are written as the condition of the first paragraph only ('als een geplande inname leidt tot'); lk-c71b1526 carries them, lk-e73145bd states the fourth paragraph without them and says so.",
+          "resolutionEvidence": ["p-1f5ea6647be7806e4b7bd2a9"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f3] The limitation says later amendments after the archive date were not checked, but the archived Codex JSON holds versions up to 23 July 2026, and art. 9/3 has no later version there. The product limitation also refers to 'GIPOD and permit deadlines', although the record states no deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the archived consolidated text (with 23 July 2026 versions of other articles) still shows the 1 January 2022 version of art. 9/3; remove the reference to deadlines or name where they are set (implementing decree).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Successors state the current-version position and drop the deadline wording; any period of the 2016 implementing decree is stated as not read.",
+          "resolutionEvidence": ["p-1f5ea6647be7806e4b7bd2a9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b6a6fbde827c082f9551d25",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "GIPOD implementing decree of 9 December 2016 (periods for the hindrance entry; not read for this record)"
+      ],
+      "notes": "LR5 improvement 2026-12-17: retained as SPLIT into lk-c71b1526 (municipality hindrance entry, art. 9/3 first to third paragraphs) and lk-e73145bd (initiator signalisation-permit application, fourth paragraph, DEPENDS_ON lk-72c24059); stale formal review null.",
+      "successorIds": [
+        "lk-c71b1526-db98-4da5-8584-916ec62a9a33",
+        "lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2"
+      ]
+    },
+    {
+      "propositionId": "lk-b7de45d7-d612-4009-83f2-b0aff18de0cd",
+      "inputSha256": "1a882c489f7c6d8ee144e9307a33e0b56430fc21ab2146513d349f7bb016c66c",
+      "outputSha256": "3515faca10a98fdb619f8ec8694e751371456c949d5ceddd5ca433a93795dcd9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] VLAREM II art. 6.5.1.1 (version from 1 January 2025, archived) limits chapter 6.5 to private storage installations with a heating-oil tank below 5,000 kg serving the heating of a building used mainly as a dwelling. The record says the scope was not re-read and states that the rows are relevant 'to companies with their own heating-oil tank', which overstates applicability: a company tank heating offices, a depot or a workshop is not a chapter 6.5 installation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the chapter 6.5 scope from VLAREM II art. 6.5.1.1 (private installations below 5,000 kg for heating a building used mainly as a dwelling) and limit relevance to heating installers and recognised technicians working on such domestic installations; remove the claim about companies' own tanks.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "VLAREM II art. 6.5.1.1 (version from 1 January 2025) read: chapter 6.5 covers private installations with a heating-oil tank below 5,000 kg serving the heating of an immovable property used mainly as a dwelling. Both successors state this scope as a condition and say a company tank for offices, depot or workshop is outside chapter 6.5 unless the building is mainly a dwelling.",
+          "resolutionEvidence": ["p-1d33015d5fba66adff4d74f8"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The record joins duties of two different actors with different triggers: the installer/recognised technician (supervised placement, attest before use, green marking plate within a month) and the owner (ensure the operator has a copy of the installation attest, art. 6.5.4.4, second sentence). The owner duty is independently amendable and is not a construction-company duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split the owner duty (annex row 6.5.4.4, second sentence) into its own record or drop it; keep the installer duties together, and consider adding the installer's handover row 6.5.4.4, first sentence, and the component row 6.5.4.2, which are also listed in annex 1, art. 12.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-7360369d (installer rows 6.5.4.1 and 6.5.4.3) and lk-3d414f18 (owner row 6.5.4.4, second sentence). Rows 6.5.4.4, first sentence, 6.5.4.2, 6.5.3.1, § 1, 5° and 6.5.5.2, § 2 are named in a limitation as not covered.",
+          "resolutionEvidence": ["p-3ccc12d753f14c7c432aef10", "p-d2132f91af6c92ba6929d75f"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f3] The annex row quotes 'certificaat', while VLAREM II arts. 6.5.4.1 and 6.5.4.4 in force since 1 January 2025 speak of an 'attest'; the record does not note the wording difference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a limitation that the annex row reproduces pre-2025 wording ('certificaat') of a duty that VLAREM II now words as 'attest'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors quote VLAREM II's current 'attest' wording (arts. 6.5.4.1 and 6.5.4.4, from 1 January 2025) and note that the annex row keeps 'certificaat'.",
+          "resolutionEvidence": ["p-b87a5ce52dd043dde5aac9e7", "p-d2132f91af6c92ba6929d75f"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] VLAREM II art. 6.5.1.1 (version from 1 January 2025) limits chapter 6.5 to private storage installations with a heating-oil tank below 5,000 kg serving the heating of a building mainly used as a dwelling. The record says the rows are relevant to 'companies with their own heating-oil tank', which is wider than the scope: a company tank for offices, yards or workshops is not covered by chapter 6.5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the scope from art. 6.5.1.1 (private installation, below 5,000 kg, heating a building mainly used as a dwelling); limit relevance to installers working on such installations and to owners of such dwellings; remove the general reference to companies with their own tank.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "As a/f1; owners of such dwellings are covered in lk-3d414f18, installers in lk-7360369d.",
+          "resolutionEvidence": ["p-1d33015d5fba66adff4d74f8"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Four annex rows with different actors and triggers are combined: the installer's duties (supervised placement, certificate before use, marking plate within a month; 6.5.4.1 and 6.5.4.3) and the owner's duty to give the operator a copy of the certificate (6.5.4.4, second sentence).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into one record for the recognised technician or expert (placement, attest, marking plate, with timing) and one for the owner (copy of the attest to the operator). Mention in a limitation the other listed rows of the same chapter that are left out (6.5.3.1 § 1, 5°; 6.5.4.2; 6.5.4.4, first sentence).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As a/f2; the omitted chapter 6.5 rows are listed in a limitation of lk-7360369d.",
+          "resolutionEvidence": ["p-3ccc12d753f14c7c432aef10"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "[Opus b f3] The annex row still says 'certificaat', but VLAREM II arts. 6.5.4.1 and 6.5.4.4 (versions from 1 January 2025) now say 'attest'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a limitation that the underlying VLAREM II text now uses 'attest' and that the annex row repeats the older wording.",
+          "resolutionNote": "As a/f3.",
+          "resolutionEvidence": ["p-b87a5ce52dd043dde5aac9e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ccc12d753f14c7c432aef10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d33015d5fba66adff4d74f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b87a5ce52dd043dde5aac9e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2132f91af6c92ba6929d75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a05291c78f7f8bdf8d798c9d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREL recognition rules for heating-oil technicians and experts"],
+      "notes": "LR5 improvement 2026-12-17: split into lk-7360369d (installer rows 6.5.4.1 and 6.5.4.3) and lk-3d414f18 (owner row 6.5.4.4, second sentence), with the chapter 6.5 scope of VLAREM II art. 6.5.1.1 and the 'attest' wording; stale formal review null.",
+      "successorIds": [
+        "lk-7360369d-e9bb-44a6-8e29-e6e1e40ba802",
+        "lk-3d414f18-c477-4d5e-8c25-f8d0b7d52f2a"
+      ]
+    },
+    {
+      "propositionId": "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+      "inputSha256": "f0b08e2cae11f8c6eef6a022a978a7541eba0b40f867685c5b8df384357d0a28",
+      "outputSha256": "3b583ef24c1d30e19082a1e0049761812cb3d66a0327f7d9b24e9252d06669e9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 21 of the same decree (from 1 April 2026) provides that, as long as the Flemish restoration council has not been composed under art. 16, § 4, its powers are exercised by the High Council for Enforcement (art. 6.3.7 VCRO as in force on 31 March 2026), whose members' mandate runs at most until 1 April 2027, with the old procedural rules. Ratification of spatial-planning settlements under art. 12, second paragraph, 1° is therefore currently done by that interim body unless the council has been composed; the record states the restoration council as the ratifying body without this transitional rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an exception or timing entry citing art. 21: until the Flemish restoration council is composed (at the latest 1 April 2027 for the interim mandates), the High Council for Enforcement exercises its powers, including ratification under art. 12, second paragraph, 1°; whether the council has been composed is UNKNOWN from the archive.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21 (from 1 April 2026) read: until the restoration council is composed under art. 16, § 4, its powers are exercised by the High Council for Enforcement of art. 6.3.7 VCRO as in force on 31 March 2026, mandates extended at most until 1 April 2027. Added as an exception and timing entry with quotes; whether the council has been composed is UNKNOWN.",
+          "resolutionEvidence": ["p-37c8f90a224038a9194cf02e"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f2] Art. 12 is a competence and procedure rule (local authorities may conclude settlements; designated bodies ratify), not an obligation of a regulated party; kind 'obligation' overstates it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Use a procedural or definition-type kind, or state in the action that it is a permission and competence rule.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The schema has no kind for a power; the action now states that art. 12 is a power and competence rule, not a duty of the offender, and a limitation explains why the kind stays.",
+          "resolutionEvidence": ["p-6f8087d30fe7dc6f055357d0"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus b f1] Art. 12 grants a power ('kunnen ... herstelschikkingen sluiten') and sets ratifying bodies; the kind 'obligation' does not fit well. The ratification rules of the second and third paragraphs also apply to settlements of Flemish restoration authorities, not only to local ones as the actor text suggests.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Use a kind for a power or procedure, and say that the ratification rules cover all restoration settlements, including those of Flemish restoration authorities.",
+          "resolutionNote": "Action reworded as a power and competence rule; the actor now says the ratification rules of the second and third paragraphs also cover settlements of Flemish restoration authorities (second paragraph, 2°). Kaderdecreet art. 62, § 1 (applied correspondingly) read and added.",
+          "resolutionEvidence": ["p-6f8087d30fe7dc6f055357d0", "p-ebb9373f791752ee191b1ecd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f8087d30fe7dc6f055357d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37c8f90a224038a9194cf02e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb9373f791752ee191b1ecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af43e2efc8e3cf33a0983372",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Whether the Flemish restoration council has been composed under art. 16, § 4 (not in the archive)"
+      ],
+      "notes": "LR5 improvement 2026-12-17: added art. 21 transitional exercise by the High Council for Enforcement (at most until 1 April 2027), Kaderdecreet art. 62, § 1 (ratification and notarial deed), the scope of the ratification rules and the power character; stale formal review null."
+    },
+    {
+      "propositionId": "lk-d59ca806-784f-4312-a1fe-bf89256118b7",
+      "inputSha256": "442c14c9bfb78e59401fb7f692f8b969ceef61356282a1fbb98ce329fd6f369a",
+      "outputSha256": "8e72ed790f78d4dd3da1634765153d66aa59cae4ec6171beafa2e7047a3739e5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record joins three independently amendable infringement rows with different triggers and scopes: retention of imposed measuring and registration data (VLAREM II 4.1.4.2, every operator with such duties), making documents sent to the authority available to the works council and prevention committee (4.1.5.2), and the annual environmental report duties (4.1.8.x, only for installations listed in art. 4.1.8.1). No justification for the non-split is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Retain as SPLIT and create one record per row group: 4.1.4.2 retention; 4.1.5.2 availability to workers' representatives; 4.1.8.2-4.1.8.3 annual report (filing and five-year retention).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-34fa5e30 (4.1.4.2), lk-bc5fbe30 (4.1.5.2), lk-407f4a14 (4.1.8.2, § 1 and § 3) and lk-2d58cbf8 (4.1.8.3, § 4), each with the VLAREM II text and section scope.",
+          "resolutionEvidence": [
+            "p-ebe74952adfbc4561d38629c",
+            "p-95fefa9c510d4813c689ae78",
+            "p-5e216a211e06bbeec41ad33e",
+            "p-c15f36278a8fb1388637ea12",
+            "p-af3ded1c6d79502c12d8cca3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The title cites 'the annual environmental report duties of arts. 4.1.8.2-4.1.8.3', but the action only states the five-year retention (4.1.8.3, § 4) and omits the listed filing duty (4.1.8.2, § 1); the 4.1.5.2 row also includes the fallback to the trade-union delegation when there is no works council or committee, which is omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "In the successors, state the listed filing duty of 4.1.8.2, § 1 and the trade-union-delegation fallback of 4.1.5.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-407f4a14 states the filing row 4.1.8.2, § 1; lk-bc5fbe30 states the trade-union-delegation fallback of 4.1.5.2.",
+          "resolutionEvidence": ["p-ebe74952adfbc4561d38629c", "p-5e216a211e06bbeec41ad33e"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The condition on a new installation's first annual report quotes the annex row '4.1.8.2, § 3'. In the archived VLAREM II (Codex 13 December 2026), art. 4.1.8.2 was replaced from 3 November 2026: there is no paragraph 3, and paragraph 2 now has installations under art. 4.1.8.1 § 1, 1° file in the first year after start-up, while others file in the year after the first full calendar year. The record states the old rule as current and does not say that the annex row cites a paragraph that has been removed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the condition with the current art. 4.1.8.2 § 2 (version 3 November 2026) from flemish-vlarem-ii-1995-codex-2026-12-13. Add a limitation that annex 1, art. 12 still names '4.1.8.2, § 3', so whether that listed infringement still has a basis is unresolved (UNKNOWN; NEEDS_HUMAN if relied on).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: VLAREM II art. 4.1.8.2 (version from 3 November 2026) has only §§ 1 and 2; § 2 sets the first report in the first year after start-up for art. 4.1.8.1, § 1, 1° installations and otherwise in the year after the first full calendar year. lk-407f4a14 states the current rule and that whether the annex row '4.1.8.2, § 3' still lists an infringement is UNKNOWN (NEEDS_HUMAN before product use).",
+          "resolutionEvidence": [
+            "p-d01f3fc3b9c979e02e62834b",
+            "p-c15f36278a8fb1388637ea12",
+            "p-ebe74952adfbc4561d38629c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The record joins separately listed infringements with different triggers: keeping measuring and registration data for five years (4.1.4.2), making documents sent to the authority available to employee representatives (4.1.5.2), and the annual-report duties. The title also claims 'the annual environmental report duties of arts. 4.1.8.2-4.1.8.3', but the action only covers keeping the report for five years (4.1.8.3 § 4), and the annual filing duty (4.1.8.2 § 1) is left out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) five-year retention of measuring and registration data and of the annual report (4.1.4.2, 4.1.8.3 § 4), (b) making documents available to the works council and committee (4.1.5.2, perhaps with 4.1.9.5.1), and (c) the annual-report filing rows (4.1.8.1 §§ 4-5, 4.1.8.2, 4.1.8.3 §§ 1-2) checked against the current VLAREM II. Match the title to the action.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as a/f1, with titles matching actions; the report-content rows (4.1.8.1, §§ 4-5; 4.1.8.3, §§ 1-2) are named in a limitation of lk-407f4a14 as not covered.",
+          "resolutionEvidence": ["p-ebe74952adfbc4561d38629c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95fefa9c510d4813c689ae78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e216a211e06bbeec41ad33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c15f36278a8fb1388637ea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d01f3fc3b9c979e02e62834b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd6fe57fa4ea42bdfb66c07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3ded1c6d79502c12d8cca3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-17: split into lk-34fa5e30 (4.1.4.2), lk-bc5fbe30 (4.1.5.2), lk-407f4a14 (4.1.8.2 filing rows; '§ 3' listing UNKNOWN) and lk-2d58cbf8 (4.1.8.3, § 4).",
+      "successorIds": [
+        "lk-34fa5e30-792c-40ea-8348-20e0c932bec5",
+        "lk-bc5fbe30-0ea5-483e-bcfe-f805f7e7ee78",
+        "lk-407f4a14-0554-4a70-b9b0-403b0bfdfbce",
+        "lk-2d58cbf8-9b80-4c95-9e6e-c9e14110c1a5"
+      ]
+    },
+    {
+      "propositionId": "lk-f95167f1-f79e-4de7-a345-614f90e0836c",
+      "inputSha256": "218feea63a3b5a937f67e0490a96cada6272170e34c0f7492ad93c4535a9bf6a",
+      "outputSha256": "375de90a025b02dd7d2b42f0c8e54543f91ef043dcc1f20f652acd2ac2f546bc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] VLAREM II art. 5.53.4.6 sits in section 5.53.4, which art. 5.53.4.1, § 1 (version from 8 April 2025) limits to first-class activities of rubrics 53.5.2°c), 53.6, 53.7, 53.8 and 53.12 (extractions with a permitted volume above 30,000 m³ a year). The register duty of 5.53.4.6, § 2 therefore does not apply to construction dewatering of subrubric 53.2, which has its own section 5.53.6; the title ('including construction dewatering where VLAREM II rubric 53 applies') and the conditions (which tie only 5.53.4.7 and 5.53.4.8 to the 30,000 m³ threshold) present it as general.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Limit the 5.53.4.6, § 2 row to activities within art. 5.53.4.1, § 1; state that construction dewatering (53.2) is outside section 5.53.4; drop the unlisted-scope rows 5.53.4.7 and 5.53.4.8 from conditions or move them to the record for that section.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: VLAREM II art. 5.53.4.1, § 1 (from 8 April 2025) limits section 5.53.4 to first-class activities of rubrics 53.5.2°, c), 53.6, 53.7, 53.8 and 53.12; dewatering of 53.2 has its own subsection 5.53.6.1 (art. 5.53.6.1.1). lk-76ebf818 carries that scope and excludes 53.2. Reviewer b's statement that 5.53.4.6, § 2 applies 'whatever the volume' is not followed because the scope article contradicts it.",
+          "resolutionEvidence": ["p-4363197fbc389ea06e96e54b", "p-ef5c9085d6c0f7b828af3185"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence/1",
+          "explanation": "[Opus a f2] The annex row cites VLAREM II art. 5.53.3.3, § 9, but in the current VLAREM II text (art. 5.53.3.3, version from 6 October 2024) the flow-meter reading register duty is in § 8 and § 9 is shown as repealed ('...'). The record states without qualification that the § 9 duty is a listed infringement and quotes the article only from the annex row, without noting that the listed paragraph no longer exists under that number.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Note that the duty now sits in art. 5.53.3.3, § 8 and that the annex still refers to § 9; whether the listing reaches the renumbered duty is UNKNOWN and not to be assumed.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: art. 5.53.3.3 (version from 6 October 2024) has the reading duty in § 8 and § 9 shown as '...'. lk-637270e7 cites § 8 and states that whether the annex row '§ 9' lists a breach of § 8 is UNKNOWN (NEEDS_HUMAN).",
+          "resolutionEvidence": ["p-0416e6e585eed5be65bf5f4a", "p-573759960c04880514585015"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] Three independently amendable listed duties with different triggers and scopes are joined (decommissioning report under 4.1.5.4 for every class; flow-meter register under 5.53.3.3; extraction-data register under 5.53.4.6 for large extractions only), which is what produced the scope error.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record per row (4.1.5.4; 5.53.3.3; 5.53.4.6, § 2) with the scope of each underlying VLAREM II section.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-d448c407 (4.1.5.4), lk-637270e7 (5.53.3.3) and lk-76ebf818 (5.53.4.6, § 2).",
+          "resolutionEvidence": ["p-ebe74952adfbc4561d38629c", "p-ffbbea7a86eed6579fcb7ceb"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record states that breaching 'art. 5.53.3.3 § 9' is an infringement. In the archived VLAREM II (Codex 13 December 2026), art. 5.53.3.3 (version from 6 October 2024) has § 9 blank ('...'), and the year-end and removal reading of the flow meter is now in § 8. Annex 1, art. 12 (version 3 November 2026) still names § 9. Whether a breach of the current § 8 is a listed infringement is therefore a legal question the record does not raise.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite the current VLAREM II art. 5.53.3.3 § 8 for the underlying duty. State that the annex row still refers to § 9, which is now blank, so whether it is a listed infringement is unresolved (UNKNOWN; NEEDS_HUMAN before any product use). Do not state it as a settled infringement.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "As a/f2.",
+          "resolutionEvidence": ["p-0416e6e585eed5be65bf5f4a", "p-573759960c04880514585015"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The title targets construction dewatering, but the dewatering rule of VLAREM II art. 5.53.6.1.2 § 3 (version from 8 April 2025) is missing. For dewatering, the meter reading is recorded in the first five working days after start and then weekly, keeping the year-end rule of art. 5.53.3.3 § 8. By way of derogation, no year-end reading is needed if the dewatering has already stopped and the reading was passed on through the Databank Ondergrond Vlaanderen web application (§ 2). § 2 and the first paragraph of § 3 do not apply to activities permitted or notified before 1 July 2025 and started by 31 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the derogation in art. 5.53.6.1.2 § 3, second paragraph, and its transitional scope, citing flemish-vlarem-ii-1995-codex-2026-12-13. Say that the weekly-reading duty itself is not on the annex 1 list unless a row shows it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.53.6.1.2, §§ 2 and 3 (from 8 April 2025) read: lk-637270e7 adds the year-end derogation of § 3, second paragraph, the weekly-reading duty of § 3, first paragraph, and the transitional exclusions for activities permitted or notified before 1 July 2025 and started by 31 December 2026, and says the weekly duty is not shown as an annex row there.",
+          "resolutionEvidence": ["p-cdece7791f73cc3c95db1206", "p-d40e970d104932976fd7d49b"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] The conditions, timing and quantities describe other annex rows (5.53.4.7 yearly reporting and 5.53.4.8 data delivery for extractions above 30,000 m³/year) that are not part of the action. The 30,000 m³ threshold therefore reads as a condition of the three listed infringements, which it is not: 4.1.5.4, 5.53.3.3 and 5.53.4.6 § 2 apply whatever the volume.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Remove 5.53.4.7 and 5.53.4.8, with the 30,000 m³ threshold and the ninety-day timing, from conditions, timing and quantities, or move them to a separate record. Leave the three listed rows with no volume condition. Remove evidence e4 and e5 if they are no longer used.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "No successor carries the 30,000 m³ threshold or the ninety-day timing as a condition of the three rows; rows 5.53.4.7 and 5.53.4.8 are named as separate rows in a limitation of lk-76ebf818. Their threshold matters only as the heading of section 5.53.4, whose scope article now leads.",
+          "resolutionEvidence": ["p-ffbbea7a86eed6579fcb7ceb", "p-4363197fbc389ea06e96e54b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbbea7a86eed6579fcb7ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-355f159f070db00f7637412d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0416e6e585eed5be65bf5f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-573759960c04880514585015",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4363197fbc389ea06e96e54b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdece7791f73cc3c95db1206",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d40e970d104932976fd7d49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef5c9085d6c0f7b828af3185",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-17: split into lk-d448c407 (4.1.5.4; recipient discrepancy unresolved), lk-637270e7 (5.53.3.3, § 9 / § 8; listing UNKNOWN; dewatering derogation) and lk-76ebf818 (5.53.4.6, § 2 within section 5.53.4, not 53.2).",
+      "successorIds": [
+        "lk-d448c407-33f4-4cd0-8038-87201b353d7e",
+        "lk-637270e7-3798-476b-819d-65487a6c0339",
+        "lk-76ebf818-ecf4-4f93-9c70-5e6c2cb8de8a"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12,
+      "detail": "exit 0; 8513 propositions valid; corpus-wide version warnings only, none on the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8513 records, 2416 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w24/stage-imp/run-lr5-opus-w24-36f6-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 72
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-5bd187c3-d457-493c-9284-b54608f4481e",
+  "kind": "exception",
+  "title": "Omgevingshandhavingsbesluit art. 14 § 1, second paragraph: an appeal to the Flemish minister against an administrative restoration decision suspends that decision, except the restricting measures imposed in it and decisions of administrative coercion outside the context of an administrative restoration order (Kaderdecreet art. 52, second paragraph)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+      "passageId": "p-c761ede7bd4616f2e73087bc",
+      "versionId": "",
+      "versionStart": "2026-04-01",
+      "versionEnd": "",
+      "quote": "De overtreder kan tegen een bestuurlijke herstelbeslissing waarin een publieke herstelmaatregel of inperkende maatregel wordt opgelegd, beroep aantekenen bij de Vlaamse minister, bevoegd voor omgeving, conform artikel 98 van het Kaderdecreet Vlaamse Handhaving van 14 juli 2023."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+      "passageId": "p-c761ede7bd4616f2e73087bc",
+      "versionId": "",
+      "versionStart": "2026-04-01",
+      "versionEnd": "",
+      "quote": "Het beroep schorst de bestuurlijke herstelbeslissingen met uitzondering van de daarin opgelegde inperkende maatregelen en met uitzondering van de beslissingen van bestuursdwang buiten de context van een bestuurlijk herstelbevel zoals vermeld in artikel 52, tweede lid van het KVH."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "versionId": "",
+      "versionStart": "2026-04-01",
+      "versionEnd": "",
+      "quote": "3° dit besluit, met uitzondering van artikel 18, dat in werking treedt op de dag die volgt op de bekendmaking ervan in het Belgisch Staatsblad."
+    }
+  ],
+  "actor": {
+    "text": "The offender who lodged an appeal under art. 14, § 1, and the restoration authority whose decision is contested.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The appeal suspends the administrative restoration decision.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The suspension does not extend to the restricting measures (inperkende maatregelen) imposed in the decision.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The suspension does not extend to decisions of administrative coercion (bestuursdwang) outside the context of an administrative restoration order as referred to in Kaderdecreet art. 52, second paragraph.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "From the lodging of the appeal; the decree applies from 1 April 2026 (art. 25, 3°).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Successor of lk-58110c8a-7e2a-4691-9e5c-4619a233c91c (split in LR5 improvement 2026-12-17): covers only the suspensive effect of the appeal (art. 14, § 1, second paragraph).. Lodging the appeal: lk-5dd835c7-3e5f-4fd6-a91f-efce9d8f9d7a; decision term and lapse: lk-c4234dd9-f4ea-4016-b0cd-da46ead3c490.",
+    "Restricting measures and administrative coercion are defined in the Kaderdecreet; those definitions and art. 52 were not restated here. Whether an appeal to the Handhavingscollege under Kaderdecreet art. 102/2 has suspensive effect was not analysed.",
+    "Source: Flemish Government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Belgian Official Gazette 28 July 2025, numac 2025005435) as archived from Codex Vlaanderen open data, consolidated plain text without version IDs (SHA-256 243711fd…78a87b). This record cites articles of the decree itself, which have one version each in the archive. The authentic Gazette text, corrections and amendments after the archive date were not verified.",
+    "LR5 improvement 2026-12-17: created as an atomic successor of lk-58110c8a-7e2a-4691-9e5c-4619a233c91c: blind Opus initial review run-lr5-opus-w24-85c2-b found the original compound (offender appeal, suspensive effect, departmental admissibility notice and ministerial decision term have different actors and consequences); review -a asked for corrections that are applied here. ",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-58110c8a-7e2a-4691-9e5c-4619a233c91c",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: art. 14, § 1, second paragraph suspensive effect and its exceptions."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-5dd835c7-3e5f-4fd6-a91f-efce9d8f9d7a",
+      "evidenceIds": ["e1", "e2"],
+      "note": "'Het beroep' is the appeal of art. 14, § 1, first paragraph, stated in that record."
+    }
+  ],
+  "review": null
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-32b7c52c-c59e-4f59-8800-471756cac39b",
   "kind": "obligation",
   "title": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
@@ -84,7 +84,8 @@
     "Which registrations VLAREMA arts. 6.1.2 and 6.1.3 cover (collectors, dealers, brokers; transporters of waste) was inferred from the VLAREMA structure and not re-read; whether a construction company carrying its own waste must register was not checked.",
     "The VLAREMA duties a construction company meets most often, such as the waste register of the producer, selective sorting of construction and demolition waste and the demolition follow-up plan, do not appear on the annex 1, art. 24 list as archived; their sanction route (offence under title XVI DABM or otherwise) was not researched and must not be inferred from their absence here.",
     "Source: Flemish Government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Belgian Official Gazette 28 July 2025, numac 2025005435) as archived from Codex Vlaanderen open data, consolidated plain text without version IDs (SHA-256 243711fd…78a87b). The archived text holds several versions of the annexes side by side (unheaded, '(vanaf )', '(vanaf 2026-04-01)', '(vanaf 2026-07-23)', '(vanaf 2026-11-03)', '(vanaf 2026-12-11)'); this proposition cites annex 1, art. 24, in the version headed '(vanaf 2026-07-23)', which the archived table of contents shows as current. The authentic Gazette text, corrections and amendments after the archive date were not verified.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-17: split into lk-2bc9e849-2d4b-4925-ba68-f8aaf4a91d4c, lk-feffdfbb-7ec8-4a0a-9106-19cd653c4d56, lk-0b6b381a-d7d0-4f1b-99f1-1fb2aabe2be9, covering the annex 1, art. 24 rows for VLAREMA art. 7.1.3, art. 7.3.1.2, § 1, and arts. 6.1.2.4 and 6.1.3.4 (twin rows). This record is kept unchanged as history; use the successors."
   ],
   "secondOpinions": [
     {
@@ -94,14 +95,14 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "9503f43cd9dbcc9b756cb0e0cfd1ed4678fab545b9bb63399959918a573fb14e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: annex 1, art. 24 of the environmental enforcement decree (version from 23 July 2026) was read with art. 5 and DABM art. 16.6.6; the three VLAREMA reporting duties listed as administrative infringements match the quotes. It bears on a construction company as producer of business waste."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three separately listed and amendable annex 1, art. 24 rows with different actors (VLAREMA arts. 7.1.3, 7.3.1.2, § 1 and 6.1.2.4/6.1.3.4); two blind Opus initial reviews (run-lr5-opus-w24-85c2-a and -b) asked for a split.",
+    "successorIds": [
+      "lk-2bc9e849-2d4b-4925-ba68-f8aaf4a91d4c",
+      "lk-feffdfbb-7ec8-4a0a-9106-19cd653c4d56",
+      "lk-0b6b381a-d7d0-4f1b-99f1-1fb2aabe2be9"
+    ]
+  },
+  "review": null
 }

@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f212e2986609529bfd705505",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-f212-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "67a116223ce9c1db867c080584f29c305a84545b",
+  "startedAt": "2026-12-17T01:27:13Z",
+  "completedAt": "2026-12-17T01:36:23Z",
+  "assigned": [
+    "lk-2f992102-61ba-4266-8bfb-bc40efab7a5d",
+    "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+    "lk-71fb303c-ed3c-44b4-9396-f747b9547572",
+    "lk-7f7d77c8-fafa-42d2-b597-47032ead75c3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2f992102-61ba-4266-8bfb-bc40efab7a5d",
+      "inputSha256": "a5861a7a78d1784fb455f726d42d2452cdfd195fd509bb833a7ac71c67c29eeb",
+      "outputSha256": "2445597de52223df16401d8db383ff0b755dc1ee7c1c8d5b48e9c016a4ac44c5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 6 of the notification decree (cited passage p-faca9d0c88ea1099bd6b3730) excludes from chapter 2, besides acts contrary to planning rules or express permit conditions, also acts on parcels with provisionally or definitively protected monuments and in protected cultural-historical landscapes, townscapes or archaeological sites (second subparagraph), acts in a delimited riverbank zone or in the 5 m strip from the top of the bank of classified watercourses (third) and acts in front of the building line or in a setback strip (fourth). The record lists only the first exclusion, so a placement on a heritage parcel, along a watercourse or in a setback strip would wrongly appear notification-eligible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the three further exclusions of art. 6, second to fourth subparagraphs, as exceptions with evidence quotes from p-faca9d0c88ea1099bd6b3730.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 6, second to fourth subparagraphs (protected heritage; delimited riverbank zone and 5 m strip along classified watercourses; in front of the building line or in a setback strip) added as exceptions with quotes from the archived Justel art. 6; title updated.",
+          "resolutionEvidence": ["e10", "e11", "e12", "p-faca9d0c88ea1099bd6b3730"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The decree of 6 February 2026 (in force 1 March 2026) repealed arts. 2 to 5 and most definitions of art. 1 but left arts. 5/2 and 6 unchanged; the limitations should say this was checked, since chapter 2 now holds only arts. 5/1 and 5/2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation that the 6 February 2026 amending decree was read and does not amend art. 5/2 or art. 6.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Timing now states the version (amendment of 18 July 2025, from 28 July 2025) and that the decree of 6 February 2026 (in force 1 March 2026) repealed arts. 2 to 5 but not arts. 5/2 or 6.",
+          "resolutionEvidence": ["e13", "e14", "e15"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Only the first subparagraph of art. 6 is recorded. Art. 6 (same chapter 2, which contains art. 5/2) also excludes, in its second to fourth subparagraphs, acts on parcels with provisionally or definitively protected monuments, in protected cultural-historical landscapes, townscapes or archaeological sites; acts in a demarcated riverbank zone or in the 5 m strip from the top of the embankment of classified watercourses; and acts in front of the building line or in a setback zone. A placement in any of those situations does not fall under the notification route, so the record overstates when notification suffices. In addition, VCRO art. 4.2.2, § 1 (version from 1 March 2026) bars any notification duty in spatially vulnerable areas except park areas; this statutory limit is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add exceptions from art. 6, second to fourth subparagraphs (protected heritage, riverbank zone and 5 m strip along classified watercourses, in front of the building line or in a setback zone), citing p-faca9d0c88ea1099bd6b3730, and a limitation or exception citing VCRO art. 4.2.2, § 1, second subparagraph (no notification in spatially vulnerable areas except park areas).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same art. 6 exclusions added as in a/f1. The VCRO art. 4.2.2, § 1, second subparagraph limit (no notification duty in spatially vulnerable areas except park areas, version from 1 March 2026) is an enabling-decree limit that art. 5/2 does not repeat; it is recorded as an unresolved limitation, not as an exception, since its effect on a placement was not determined.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "p-faca9d0c88ea1099bd6b3730",
+            "p-746cd607c17cbc81827eb641"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/6",
+          "explanation": "[Opus b f2] Quote e7 is cut off mid-word ('na de be') because of the U+FFFD in 'beëindiging'; it does not on its own support the six-month period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Extend e7 to the full clause of point 2°, a) (as far as the extraction allows) or explain the cut in the limitations.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Quote e7 extended to the full clause of point 2°, a), including the replacement character of the extraction.",
+          "resolutionEvidence": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48df904ca5306819c68352e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746cd607c17cbc81827eb641",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 6 second to fourth subparagraphs added as exceptions; version and 6 February 2026 repeal of arts. 2 to 5 stated; e7 extended; VCRO art. 4.2.2, § 1 limit recorded as an unresolved limitation."
+    },
+    {
+      "propositionId": "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+      "inputSha256": "120148349e11234c3a94b80abc68c7b5d6dd1a6c98b7c0cb7215b8a0d5eddfb4",
+      "outputSha256": "1ce15bf6c29ebcc6938544ede33f448744216f7913279b0fc2fb765d67020f78",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines two rules with different actors and triggers: the maximum duration of the environmental permit procedure for heat pumps (first subparagraph, addressed to the permit authority) and the two-week grid-connection permit for small heat pumps after notification to the grid entity (second subparagraph, addressed to the 'betrokken entiteit', with its own exceptions and kW thresholds).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) the one-month/three-month maximum duration of the permit procedure and (b) the two-week grid-connection permit for heat pumps of at most 12 kW or 50 kW (self-consumers, 60 % rule) with its three exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-99f038de-6c72-4ff2-b31d-facb06fa1bef (first subparagraph: procedure maximum) and lk-a77584f8-57a0-4a66-a2f4-bf87364d78f5 (second subparagraph: two-week grid-connection permit, its thresholds and three exceptions).",
+          "resolutionEvidence": ["e1", "e2", "p-40ba467316b91f1ae3f55dfa"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Chapter 10/1 scope and framing are missing: art. 114/1 limits the chapter to applications in first administrative instance unless stated otherwise; art. 114/3, § 1, second subparagraph, counts the procedure from acknowledgement of completeness to notification of the final decision and § 8 excludes appeal and construction time; and the article applies 'met behoud van de toepassing van artikel 32 en 46', whose ordinary 105/120- and 60-day decision periods and deemed refusal on expiry remain. Without this a reader could take the one-month maximum as a stand-alone deadline with an implied consequence, also in appeal.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions/limitations: first administrative instance only (art. 114/1); duration counted per art. 114/3, §§ 1 and 8; arts. 32 and 46 (decision periods, deemed refusal) continue to apply and the decree states no consequence for exceeding the maximum.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-99f038de-6c72-4ff2-b31d-facb06fa1bef states the first-instance scope (art. 114/1), the counting rule of art. 114/3, § 1, second subparagraph, the § 8 exclusions, and that arts. 32 and 46 (decision periods, deemed refusal) continue to apply with no consequence attached to exceeding the maximum.",
+          "resolutionEvidence": [
+            "p-f5656373a62074b2f8703cc1",
+            "p-ccab26c9ca572f8c5311eddd",
+            "p-27fc0ecc82713012e4bff282",
+            "p-1dd1060a16d434ee26a4d8d2",
+            "p-9856e452169670efc4733eea",
+            "p-f9274dbbcf961708418b994e",
+            "p-8c9c0d4eed013ddfb5ec081b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins two independently amendable rules with different actors and triggers: (1) art. 114/8, first subparagraph: the maximum duration of the environmental permit procedure for heat pumps (competent permit authority; one month, three months for ground-source heat pumps); (2) art. 114/8, second subparagraph: a connection permit to the transmission or distribution grid is granted within two weeks of notification to the entity concerned for heat pumps up to 12 kW, or 50 kW for qualifying renewable self-consumers, unless one of three grounds applies (grid entity). The grounds, thresholds and actor of the second rule do not apply to the first.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) art. 114/8, first subparagraph: permit-procedure maximum for heat pumps, actor applicant/competent authority; (b) art. 114/8, second subparagraph: two-week grid-connection permit for heat pumps of at most 12 kW or 50 kW (self-consumers, at least 60 %), actor the grid entity notified, with the three exception grounds.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1.",
+          "resolutionEvidence": ["e1", "e2", "p-40ba467316b91f1ae3f55dfa"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The procedure duration is measured under art. 114/3, § 1, second subparagraph, from the recognition of completeness to notification of the final decision, and § 8 excludes appeal time and other listed periods; 'met behoud van de toepassing van artikel 32 en 46' keeps the ordinary decision periods and their tacit-refusal rule. No deemed grant is attached to the one-month maximum. None of this is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the procedure record, add that the period runs from the confirmation of completeness (art. 114/3, § 1, second subparagraph, and § 2), that art. 114/3, § 8 excludes listed periods, and that arts. 32 and 46 continue to apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f2, in the procedure successor.",
+          "resolutionEvidence": [
+            "p-ccab26c9ca572f8c5311eddd",
+            "p-27fc0ecc82713012e4bff282",
+            "p-1dd1060a16d434ee26a4d8d2",
+            "p-f9274dbbcf961708418b994e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ba467316b91f1ae3f55dfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5656373a62074b2f8703cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccab26c9ca572f8c5311eddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27fc0ecc82713012e4bff282",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dd1060a16d434ee26a4d8d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9856e452169670efc4733eea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9274dbbcf961708418b994e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9c0d4eed013ddfb5ec081b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822449350991fb81115fc68c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Grid operators' connection rules"],
+      "notes": "Marked SPLIT into the procedure maximum and the grid-connection permit; no unassigned record has a typed edge to it.",
+      "successorIds": [
+        "lk-99f038de-6c72-4ff2-b31d-facb06fa1bef",
+        "lk-a77584f8-57a0-4a66-a2f4-bf87364d78f5"
+      ]
+    },
+    {
+      "propositionId": "lk-71fb303c-ed3c-44b4-9396-f747b9547572",
+      "inputSha256": "4f5e7dc98d5b3036653d6bd22da2fdf83d382b8ee13b2855473d042b60ca35f1",
+      "outputSha256": "3561cae18b9aeab70d68718bea2ae7d9c69475f7c5836339e70cf8647e9ac8c4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 114/7, § 2, is a separate rule with its own trigger and consequence: any solar-energy installation of 100 kW or less (not only on artificial structures, and not subject to the § 1 heritage exclusion, which covers only § 1, first subparagraph) gets a one-month maximum and a deemed grant if the grid-connection capacity is not exceeded. The action ('solar equipment on artificial structures ... one month for 100 kW or less') wrongly presents § 2 as a subset of § 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) § 1: three-month maximum and exemption from a specific environmental assessment for solar and co-located storage on artificial structures, not for protected heritage; (b) § 2: one-month maximum and deemed grant for solar installations of 100 kW or less, whatever the location, subject to the grid-connection capacity.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-b11c33d8-a109-44a1-92b9-a13388f5dd28 (§ 1, three-month maximum, heritage exclusion), lk-7a293408-6bd0-4dc6-bf05-75a39110e72b (§ 1, exemption from a specific environmental assessment, heritage exclusion) and lk-0c7c36be-5f45-43c2-b06c-8447be9b49dd (§ 2, one-month maximum and deemed grant for 100 kW or less, not limited to artificial structures, no heritage exclusion, grid-capacity condition).",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "p-7453253ee3de7e8fc781b5f9",
+            "p-9a61cda6f0618bc8960c4ad2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Chapter 10/1 scope and framing are missing: art. 114/1 limits the chapter to applications in first administrative instance unless stated otherwise; the § 1 duration is that of the procedure 'vermeld in artikel 114/3, § 1', which runs from acknowledgement of completeness to notification of the decision (114/3, § 1, second subparagraph; § 8 exclusions), and both paragraphs apply 'met behoud van' arts. 32 and 46 (ordinary decision periods; deemed refusal for § 1 cases). The limitation 'the scope of art. 114/3, § 1, was not read' leaves this open although the text is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the first-instance scope (art. 114/1), the art. 114/3 counting rules and the reservation of arts. 32 and 46; note that only § 2 provides a deemed grant.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "First-instance scope (art. 114/1) added to all successors; the art. 114/3 counting rule, § 8 exclusions and reservation of arts. 32 and 46 added to the § 1 duration successor. Partly not followed: the reservation of arts. 32 and 46 appears only in § 1 ('§1. Met behoud van de toepassing van artikel 32 en 46'), not in § 2, so the § 2 successor states that § 2 does not repeat it and leaves the relation between its deemed grant and the deemed refusal of arts. 32, § 4 and 46, § 2 unknown.",
+          "resolutionEvidence": [
+            "p-f5656373a62074b2f8703cc1",
+            "p-ccab26c9ca572f8c5311eddd",
+            "p-27fc0ecc82713012e4bff282",
+            "p-7453253ee3de7e8fc781b5f9",
+            "p-9a61cda6f0618bc8960c4ad2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins independent rules of art. 114/7 with different scopes and effects: § 1, first subparagraph: three-month maximum and exemption from a specific environmental assessment for solar equipment and co-located storage on artificial structures whose primary purpose is not solar production or storage (not for protected heritage, second subparagraph); § 2: one-month maximum for any solar equipment of 100 kW or less, with a deemed grant if no decision follows in time, provided the capacity does not exceed the existing distribution-grid connection capacity. § 2 is not limited to artificial structures and is not subject to the heritage exception, yet the combined conditions list reads as if the artificial-structure condition applies to the whole record. The deemed grant is a distinct legal effect that needs its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 114/7, § 1: three-month maximum and assessment exemption for solar on artificial structures, with the heritage exception; (b) art. 114/7, § 2: one-month maximum and deemed grant for solar equipment of 100 kW or less, conditional on not exceeding the existing grid-connection capacity. Optionally keep the assessment exemption as a separate record from the duration.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1, including the optional separation of the assessment exemption.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The start of the three-month period (art. 114/3, § 1, second subparagraph: from recognition of completeness) and the § 8 exclusions are not given; 'met behoud van artikel 32 en 46' keeps the ordinary decision periods.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the start point and the art. 114/3, § 8 exclusions to the § 1 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Start point (art. 114/3, § 1, second subparagraph) and § 8 exclusions added to the § 1 duration successor.",
+          "resolutionEvidence": ["p-ccab26c9ca572f8c5311eddd", "p-27fc0ecc82713012e4bff282"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7453253ee3de7e8fc781b5f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a61cda6f0618bc8960c4ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbfdbcff359e4f139602a49d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5656373a62074b2f8703cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccab26c9ca572f8c5311eddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27fc0ecc82713012e4bff282",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dd1060a16d434ee26a4d8d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9856e452169670efc4733eea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9274dbbcf961708418b994e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9c0d4eed013ddfb5ec081b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81fff0a512f804e72425250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dc461836d9b17c8be2029a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "DABM art. 4.3.3 and annex 2 to the EIA decree of 24 October 2025",
+        "Heritage legislation (definition of protected heritage)"
+      ],
+      "notes": "Marked SPLIT into the § 1 duration, the § 1 assessment exemption and the § 2 one-month/deemed-grant rule; no unassigned record has a typed edge to it.",
+      "successorIds": [
+        "lk-b11c33d8-a109-44a1-92b9-a13388f5dd28",
+        "lk-7a293408-6bd0-4dc6-bf05-75a39110e72b",
+        "lk-0c7c36be-5f45-43c2-b06c-8447be9b49dd"
+      ]
+    },
+    {
+      "propositionId": "lk-7f7d77c8-fafa-42d2-b597-47032ead75c3",
+      "inputSha256": "dda8e7ee718a61beb9fd650607a99bea1f645345c1251bff13f4eb17a648ca6b",
+      "outputSha256": "9a1f2946cce9f482a65ecd52ea97fb541e2c95141d12d2ae7238e9c312a55af7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Except for art. 6, first subparagraph (and only its closing words 'met behoud van de toepassing van de andere regelgeving'), the normative content (list of sectoral regimes, 'may still need their own authorisation', 'the client must check that notified works comply') comes from the 2010 report to the Flemish Government. That report is explanatory, discusses the 2010 versions of the notification decree and the permit-free acts decree (its 'Artikel 6' comments the original art. 6 that was replaced from 23 February 2017) and refers to repealed laws such as the 1985 environmental permit decree. The title and action present this as rules of art. 6, and extend them to exemptions from the permit, which art. 6 ('dit hoofdstuk') does not govern.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Limit the normative claim to art. 6 as in force: chapter 2 (notification-bound acts, now only arts. 5/1 and 5/2 after the decree of 6 February 2026) does not apply to acts contrary to planning rules or express permit conditions, without prejudice to other regulations; label the report passages as explanatory context, drop the duty attributed to the client as law, and leave exemptions to the permit-free acts decree.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Record limited to the binding art. 6; the 2010 report passages (old e2 to e8), the sectoral list, the client's checking duty and the reference to permit exemptions were removed; a limitation explains they are non-binding 2010 explanation and that only the preservation of other applicable regulations is binding.",
+          "resolutionEvidence": ["e1", "p-faca9d0c88ea1099bd6b3730"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 6, second to fourth subparagraphs (cited passage), make chapter 2 inapplicable on protected heritage parcels and sites, in riverbank zones and the 5 m strip along classified watercourses and in front of the building line or in a setback strip. The record (exceptions empty, timing 'art. 6, first subparagraph') omits these operative exclusions and instead lists heritage and watercourse strips from the report as matters needing separate authorisation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the three operative exclusions of art. 6, second to fourth subparagraphs, or state that this record covers only the first subparagraph and link a record that covers them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The second to fourth subparagraphs of art. 6 are added as exceptions; kind changed to exception.",
+          "resolutionEvidence": ["e10", "e11", "e12"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] The decree of 6 February 2026 (in force 1 March 2026; art. 3 transitional rule for earlier notifications) repealed arts. 2 to 5, so chapter 2 now holds only arts. 5/1 and 5/2; the record does not mention this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the 6 February 2026 amendment and its transitional rule to the limitations.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Condition and timing now state that the decree of 6 February 2026 repealed arts. 2 to 5 from 1 March 2026 (chapter 2 now arts. 5/1 and 5/2) with its transitional rule for earlier notifications.",
+          "resolutionEvidence": ["e15", "e16", "e17"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Except for e1 and e9 (art. 6), every quoted passage is the 2010 report to the Flemish Government (explanatory, not binding); e8 is the report's commentary on art. 1.2 of the separate permit-free acts decree. The title and action nevertheless state as law that the listed sectoral duties (aviation easements, building lines, water test, environmental permits, strips along watercourses, railways and gas pipes, pedestrian-road rules, fire prevention, heritage, nature permits, Civil Code) remain and that 'the client must check that notified works comply with the planning rules'. The binding text (art. 6, first subparagraph) says only that chapter 2 does not apply to acts conflicting with planning rules, subdivision permits or express permit conditions, without prejudice to other applicable regulations. The report's list was written for the 2010 regime and refers to repealed law (1985 environmental permit decree).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Base the action on art. 6, first subparagraph only: notification under chapter 2 is not available for acts contrary to urban-development regulations, spatial implementation plans, plans of aanleg (plannen van aanleg), subdivision permits or express permit conditions, and other applicable regulations continue to apply. Move the report's list and the client's checking duty to limitations as non-binding 2010 explanation, and drop e8 (it concerns the permit-free acts decree).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "As a/f1: action based on art. 6 only; report passages, including e8 on the permit-free acts decree, removed.",
+          "resolutionEvidence": ["e1", "p-faca9d0c88ea1099bd6b3730"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title speaks of 'an exemption from the planning permit or its replacement by a notification' and 'notified works' in general. Art. 6 applies only to chapter 2 of the notification decree; permit exemptions are governed by the separate permit-free acts decree. Since 1 March 2026 the decree of 6 February 2026 has repealed arts. 2 to 5, so chapter 2 now contains only arts. 5/1 and 5/2 (dwelling splitting and temporary movable housing placed for the government). VCRO art. 4.2.2, § 1 (version from 1 March 2026) limits notification to temporary acts. The record does not mention this narrowed scope and its broad framing overgeneralises. The record also leaves out art. 6, second to fourth subparagraphs (heritage, riverbank zones, building line and setback zone), although its title presents art. 6 as the operative basis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Limit the title to art. 6, first subparagraph of the notification decree as it applies to arts. 5/1 and 5/2 after 1 March 2026 (cite the amendment decree of 6 February 2026, arts. 1 to 3, including the transitional rule for acts notified before that date), remove the reference to permit exemptions, and either add the second to fourth subparagraphs or state that they are covered elsewhere.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title limited to art. 6 and chapter 2; permit-exemption framing dropped; chapter scope (table of contents: arts. 2-5, 5/1, 5/2, 6; arts. 2 to 5 repealed from 1 March 2026, transitional rule) and the second to fourth subparagraphs added. VCRO art. 4.2.2 is not restated here (recorded in the art. 5/2 record's limitations).",
+          "resolutionEvidence": ["e13", "e14", "e15", "e16", "e17", "e10", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b89f04b6eee1ffd0056a26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b952af8c5d0b1d0a3afcee09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97c9a9449c0a1db93654e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d6dcff8396e224d3ce527a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41300dd33b0b66c37da2988f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812251d85485fa8123cca19a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23984652745fb2d09e8027ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Rewritten as the art. 6 scope exclusion of chapter 2 (all four subparagraphs); 2010 report quotes and the duties drawn from them removed; chapter scope after the 6 February 2026 decree and its transitional rule added; kind reference -> exception."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned or successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w24/stage-imp/run-lr5-opus-w24-f212-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

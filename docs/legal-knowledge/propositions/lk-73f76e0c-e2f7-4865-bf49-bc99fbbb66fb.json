@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-73f76e0c-e2f7-4865-bf49-bc99fbbb66fb",
   "kind": "obligation",
   "title": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
@@ -161,7 +161,8 @@
     "For a construction company the relevance is indirect: a neighbour's request can lead to restoration or security measures (including a stop) against a site; the company is not a party to the request procedure in this article, and its rights in the subsequent procedure follow the Kaderdecreet (see lk-ad211fc2).",
     "Art. 96 of the Kaderdecreet (admissibility conditions on harm and prior requests) is quoted only for the actor; its full conditions were not restated.",
     "Source: Flemish Government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Belgian Official Gazette 28 July 2025, numac 2025005435) as archived from Codex Vlaanderen open data, consolidated plain text without version IDs (SHA-256 243711fd…78a87b). The archived text holds several versions of the annexes side by side (unheaded, '(vanaf )', '(vanaf 2026-04-01)', '(vanaf 2026-07-23)', '(vanaf 2026-11-03)', '(vanaf 2026-12-11)'); this proposition cites articles of the decree itself, which have one version each in the archive. The authentic Gazette text, corrections and amendments after the archive date were not verified.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-17: split into lk-63258010-eeaf-4ad4-961d-89f952893fcc, lk-ce384bfd-a23c-411b-abf6-99608121e878, covering art. 13, §§ 1-2 and § 3, second paragraph with Kaderdecreet art. 96 (filing and admissibility) and art. 13, § 3, first paragraph (sixty-day decision notice). This record is kept unchanged as history; use the successors."
   ],
   "secondOpinions": [
     {
@@ -171,14 +172,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "104ceaf943caf435131a3d3b65bd71b1e487544eb8d5d58937877bbda8e9183e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 13 §§ 1 to 3 and art. 25 of the Omgevingshandhavingsbesluit (from 1 April 2026) and art. 96 of the Kaderdecreet were read; quotes for the secured dispatch, the signature and the request by an authority or environmental legal person were added and the actor was worded as the text says. It bears on a contractor as the party a neighbour's request targets, or as the harmed third party."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the requester's filing and admissibility rules with the authority's sixty-day decision duty; blind Opus initial review run-lr5-opus-w24-85c2-b asked for a split.",
+    "successorIds": [
+      "lk-63258010-eeaf-4ad4-961d-89f952893fcc",
+      "lk-ce384bfd-a23c-411b-abf6-99608121e878"
+    ]
+  },
+  "review": null
 }

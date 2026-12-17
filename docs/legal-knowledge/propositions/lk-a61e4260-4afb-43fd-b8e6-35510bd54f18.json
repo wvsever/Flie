@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a61e4260-4afb-43fd-b8e6-35510bd54f18",
   "kind": "financial",
   "title": "Besluit Vlaamse Codex Wonen van 2021, arts. 5.84 and 5.87 (subsidy for caravan sites, woonwagenterreinen, version from 1 January 2021): the subsidy depends on compliance with the minister's norms for minimum individual and collective utilities, road, sewer and environment works, service buildings, pitches and management, and for utilities, service buildings and road, sewer and environment works is at most €55,000 per pitch, linked to the ABEX index and adjusted each January from the ABEX index of 1 January 2016",
@@ -58,7 +58,8 @@
     "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…3d1d32f); arts. 5.84 and 5.87 are shown in versions from 1 January 2021 with no end date. Whether they apply unchanged on 9 December 2026 was not verified; the indexed amount for 2026 is not in the text.",
     "The ministerial norms are not in the saved sources and were not read. Who may be an initiator (art. 5.81, 1°, which refers to art. 5.55 of the Flemish Housing Code 2021) and the application procedure were not checked; the subsidy concerns the site's initiator, not the contractor directly.",
     "Context read but not quoted: in the versions from 10 October 2026, art. 5.82 grants the subsidy to initiators that renovate caravan sites, art. 5.85 sets it at most at 90% of the renovation cost, art. 5.86, § 2 lists the eligible costs of a renovation and applies the maximum of art. 5.87, and art. 5.83, § 3, 6° requires pro rata repayment if the art. 5.84 norms are not met. Since that date the per-pitch cap is therefore read within a renovation subsidy; earlier versions of those articles are not in the copy.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-17: split into lk-b8372c45-d2b6-41d1-b2fd-fca9b1e34dd9 (art. 5.84 grant condition) and lk-66458dde-64af-424d-8b22-716d008454a0 (art. 5.87 per-pitch maximum), each stating that since 10 October 2026 the subsidy is for renovating caravan sites (arts. 5.81 and 5.82), after blind Opus initial reviews (run-lr5-opus-w24-3c30-a and -b, package lp-3c30c6b96a821c9dae9529c5) found the two articles bundled and the renovation scope only in a limitation. This record keeps its text and history and should not be used on its own."
   ],
   "secondOpinions": [
     {
@@ -68,5 +69,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 5.84 grant condition and the art. 5.87 per-pitch maximum, and presenting a general caravan-site subsidy although since 10 October 2026 art. 5.82 limits it to renovation; a blind Opus initial review (run-lr5-opus-w24-3c30-a, 17 December 2026) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-b8372c45-d2b6-41d1-b2fd-fca9b1e34dd9",
+      "lk-66458dde-64af-424d-8b22-716d008454a0"
+    ]
+  }
 }
