@@ -32684,8 +32684,17 @@
    "attempt": 1,
    "baseCommit": "34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
    "claimedAt": "2026-12-17T20:04:19Z",
-   "completion": null,
-   "expiresAt": "2026-12-18T00:04:19Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-0da39f7d-3653-4ba7-959d-b8ce663aee40",
+     "lk-22b72f6b-d3b8-4efb-925a-1e4dc1a9908f",
+     "lk-421c4dd9-e356-4351-afcc-8560d20d658a",
+     "lk-b11cb4b6-6b59-43dc-adea-20e73493e039",
+     "lk-be7dc6d8-cabf-4eb6-8ca6-74a69a21df6e"
+    ]
+   },
+   "expiresAt": null,
    "fence": 426,
    "heartbeatAt": "2026-12-17T20:04:19Z",
    "history": [
@@ -32698,6 +32707,36 @@
      "requestDigest": "a6903e19a1c3e3357ea7de4bd808aeb8385fa65ad695cd0ae802e0c7f635b233",
      "requestId": "fr-0f943ab2-53a1-4d93-b3f0-5514dfb63503",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt62-energy-20261217-a4",
+     "at": "2026-12-17T20:14:40Z",
+     "baseCommit": "34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "13e551c4ce88824f6a4965d3f65db94db87463f9030d9408268e0c06e3390c14",
+     "requestId": "fr-f97e66a0-81d2-4c45-8db9-736f84a4b102",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "gpt62-energy-20261217-a4",
+     "at": "2026-12-17T20:14:40Z",
+     "baseCommit": "34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "13e551c4ce88824f6a4965d3f65db94db87463f9030d9408268e0c06e3390c14",
+     "requestId": "fr-f97e66a0-81d2-4c45-8db9-736f84a4b102",
+     "to": "READY"
+    },
+    {
+     "actor": "gpt62-energy-20261217-a4",
+     "at": "2026-12-17T20:14:40Z",
+     "baseCommit": "34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "13e551c4ce88824f6a4965d3f65db94db87463f9030d9408268e0c06e3390c14",
+     "requestId": "fr-f97e66a0-81d2-4c45-8db9-736f84a4b102",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -32725,7 +32764,7 @@
    "packageId": "lp-1a4248d47f1fd0775b71113d",
    "role": "REVIEWER",
    "session": "gpt62-energy-20261217-a4",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -33258,5 +33297,5 @@
  },
  "fence": 431,
  "ledgerVersion": "1.0.0",
- "revision": 605
+ "revision": 606
 }
