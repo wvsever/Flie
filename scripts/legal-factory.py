@@ -461,11 +461,13 @@ def main(argv=None):
         data["advisoryOnly"] = True
         data["claimLedgerProvided"] = False
         data["candidatePackages"] = data.pop("recheckPackages")
+        data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
         output.mkdir(parents=True, exist_ok=True)
         (output / "source-rechecks.json").write_bytes(queue.dump(data))
         print(f"Source rechecks (advisory): {len(data['items'])} affected records, "
               f"{len(data['candidatePackages'])} candidate packages; "
-              "refresh remediation.discover against the live ledger before claiming.")
+              f"{len(data['remediationCandidates'])} material correction candidates; "
+              "refresh remediation.discover against the live ledger before planning or claiming.")
         return 0
 
     s = add("source-rechecks", cmd_source_rechecks, help="Advisory LR7 source-triggered reassessment discovery")
