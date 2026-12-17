@@ -420,6 +420,59 @@ def api_family_totals(workers):
     return dict(sorted(families.items()))
 
 
+
+def worker_timing_totals(workers, field):
+    """Only retain known bounded numeric counters; old logs remain unmeasured."""
+    allowed_phases = {"recovery_cleanup", "policy_reload", "batch_reconcile", "poll_wait",
+                      "ordinary_sweep", "speculative_sync", "reserved_head_poll"}
+    allowed_families = {"merge", "update_branch", "reviews", "pr_files", "pr_detail", "pr_listing",
+                        "workflow_runs", "actions_other", "comparison", "refs", "git_objects", "contents",
+                        "required_checks", "label_writes", "issues", "graphql", "other"}
+    totals = {}
+    samples = 0
+    for worker in workers:
+        data = worker.get(field)
+        if not isinstance(data, dict):
+            continue
+        samples += 1
+        for key, row in data.items():
+            method, _, family = key.partition(":")
+            if field == "apiTimings":
+                if method not in {"GET", "POST", "PUT", "PATCH", "DELETE"} or family not in allowed_families:
+                    continue
+            elif key not in allowed_phases:
+                continue
+            if not isinstance(row, dict):
+                continue
+            n, elapsed, maximum = (row.get(k) for k in ("calls", "seconds", "maxSeconds"))
+            if type(n) is not int or not 1 <= n <= 10**9:
+                continue
+            if any(type(x) not in (int, float) or not 0 <= x <= 10**9 for x in (elapsed, maximum)):
+                continue
+            if maximum > elapsed:
+                continue
+            outcomes = row.get("outcomes")
+            if field == "apiTimings":
+                if not isinstance(outcomes, dict) or any(
+                        not re.fullmatch(r"success|transport_error|response_error|http_(?:[1-5]\d\d|other)", k)
+                        or type(v) is not int or not 0 <= v <= n for k, v in outcomes.items()):
+                    continue
+                if sum(outcomes.values()) != n:
+                    continue
+            total = totals.setdefault(key, {"calls": 0, "seconds": 0.0, "maxSeconds": 0.0,
+                                            "outcomes": collections.Counter()})
+            total["calls"] += n
+            total["seconds"] += elapsed
+            total["maxSeconds"] = max(total["maxSeconds"], maximum)
+            if field == "apiTimings":
+                total["outcomes"].update(outcomes)
+    for row in totals.values():
+        row["meanSeconds"] = round(row["seconds"] / row["calls"], 3)
+        row["seconds"] = round(row["seconds"], 3)
+        row["outcomes"] = dict(sorted(row["outcomes"].items()))
+    return {"workerSamples": samples, "families": dict(sorted(totals.items()))}
+
+
 def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
               verified_groups=None, factory_records=None, worker_jobs=None):
     """Project successful source integrations once, independently of Actions attempts."""
@@ -573,6 +626,8 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
         "workerCounterSamples": len(workers),
         "queueWorkerApiFamilySamples": sum(isinstance(w.get("apiFamilies"), dict) for w in workers),
         "queueWorkerApiFamilies": api_family_totals(workers),
+        "queueWorkerApiTimings": worker_timing_totals(workers, "apiTimings"),
+        "queueWorkerPhaseTimings": worker_timing_totals(workers, "reconcilePhases"),
         "speculativeValidationSuccessRate": None, "speculativeValidationInvalidationRate": None,
         "validationCacheReuseRate": None,
         "dominantMeasuredPhase": dominant, "phaseComparison": phases,
@@ -873,6 +928,19 @@ def markdown(report):
             x = window["cancellations"][field]
             return len(x) if isinstance(x, list) else x
         lines.append(f"| {title} | {fmt(value(a))} | {fmt(value(b))} |")
+    for field, title in (("queueWorkerApiTimings", "Queue API attempt timing"),
+                         ("queueWorkerPhaseTimings", "Reconciliation phase timing")):
+        lines += ["", "### " + title, "", "Sampled worker summaries only; unknown is not zero. "
+                  "API time overlaps reconciliation phase time; do not add them together.", "",
+                  "| Window | Family / phase | Calls | Total (s) | Mean (s) | Max (s) | Non-success attempts |",
+                  "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
+        for label, window in (("Current", a), ("Previous", b)):
+            sample = window.get(field, {})
+            for name, row in sorted(sample.get("families", {}).items(), key=lambda item: (-item[1]["seconds"], item[0])):
+                failures = row["calls"] - row["outcomes"].get("success", 0) if field == "queueWorkerApiTimings" else "—"
+                lines.append(f"| {label} | {name} | {row['calls']} | {row['seconds']} | "
+                             f"{row['meanSeconds']} | {row['maxSeconds']} | {failures} |")
+            lines.append(f"| {label}: {sample.get('workerSamples', 0)} worker summaries | — | — | — | — | — | — |")
     lines += ["", "### Admission rejection observations", "", "| Reason | Current | Previous |", "| --- | ---: | ---: |"]
     for reason in sorted(set(a["admissionRejectionObservations"]) | set(b["admissionRejectionObservations"])):
         lines.append(f"| {reason} | {a['admissionRejectionObservations'].get(reason, 0)} | {b['admissionRejectionObservations'].get(reason, 0)} |")
