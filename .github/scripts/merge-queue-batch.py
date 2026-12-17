@@ -119,18 +119,21 @@ def remember_ci_duration(q, runs, head):
 
 
 def preparation_budget(q, cap):
-    """Freeze a bounded preparation allowance from observed successful source CI.
+    """Bound preparation by source CI AND the exact cohort's sync workload.
 
-    A conservative 180-second cold start avoids abandoning ordinary legal CI
-    before it can finish. Use the upper quartile of recent distinct exact-head
-    observations plus polling/dispatch grace, not pending-run age or retries.
-    An explicit operator cap (including zero) always wins.
+    The stale count is observed before requesting fenced sync, not inferred
+    from queue depth. Budget for the serial fallback even if independent
+    Factory requests execute concurrently. A frozen operator cap always wins.
     """
     if cap <= 0:
         return 0
     samples = sorted(getattr(q, "_batch_ci_samples", {}).values())
     typical = samples[(3 * len(samples) - 1) // 4] if samples else 180
-    return min(cap, max(120, typical + 40))
+    stale = getattr(q, "_batch_preparation_stale_count", 0)
+    # Measured 17 Dec: ~74s startup/checkout and ~39s per sequential sync.
+    # Include admission/filing overhead, runner startup, sync and fresh CI.
+    sync_seconds = 135 + 45 * stale if stale else 0
+    return min(cap, max(120, typical + 40 + sync_seconds))
 
 
 def workload_profile(pr, changes, runs=()):
@@ -961,9 +964,11 @@ def group_pr(pr, q):
             and (pr.get("user") or {}).get("login") == BOT)
 
 
-def close(q, pr, why):
+def close(q, pr, why, infrastructure=None):
     q.notice(f"Merge group #{pr['number']} abandoned: {why}; source PRs stay queued")
-    batch_diagnostic(q, "abandoned", group=pr["number"], reason=admission_reason(Ineligible(why)))
+    details = ({"reason": infrastructure.reason, "stage": infrastructure.stage}
+               if infrastructure is not None else {"reason": admission_reason(Ineligible(why))})
+    batch_diagnostic(q, "abandoned", group=pr["number"], **details)
     q.api("PATCH", f"/pulls/{pr['number']}", {"state": "closed"})
     return "fallback"
 
@@ -1019,7 +1024,8 @@ def remember_structural(q, base, pr, error):
             cache.popitem(last=False)
 
 
-def scan_once(q, listed, owner, base, size, preparing=False, required_first=None, skip_anchor=None):
+def scan_once(q, listed, owner, base, size, preparing=False, required_first=None, skip_anchor=None,
+              ordering=None):
     """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
     cache, selected, changes, skipped = {}, [], [], []
@@ -1034,7 +1040,15 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
             batch_diagnostic(q, "structural_shortfall", base=base, candidates=len(queued),
                              cachedRejected=sum(structural_key(base, p) in rejected for p in queued))
         return [], []
-    ordered = q.in_flight_first(queued)
+    # The alternate cohort uses the same listing and base; ranking is only
+    # a hint. Reuse it for that immediate alternate scan, never the fresh
+    # member, review or exact CI checks and never across separate polls.
+    if ordering is not None and "ordered" in ordering:
+        ordered = ordering["ordered"]
+    else:
+        ordered = q.in_flight_first(queued)
+        if ordering is not None:
+            ordering["ordered"] = ordered
     if required_first is not None:
         number, head = required_first
         reserved = [p for p in ordered if p["number"] == number and p["head"]["sha"] == head]
@@ -1119,7 +1133,8 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
 
 
 def scan(q, listed, owner, base, size, preparing=False, required_first=None):
-    selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first)
+    ordering = {}
+    selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first, ordering=ordering)
     # A greedy singleton may have the wrong workload class or overlap with
     # every other candidate. Try at most one alternate cohort, only if the
     # singleton can be deferred and there are at least two other candidates.
@@ -1131,7 +1146,7 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
     if len(queued) < 3 or "queue:priority" in q.labels(anchor) or not may_defer(q, anchor, []):
         return selected, skipped
     alternate, deferred = scan_once(q, listed, owner, base, size, preparing,
-                                    skip_anchor=(anchor["number"], anchor["head"]["sha"]))
+                                    skip_anchor=(anchor["number"], anchor["head"]["sha"]), ordering=ordering)
     if len(alternate) >= 2 and any(p["number"] == anchor["number"] for p in deferred):
         batch_diagnostic(q, "alternate_cohort", base=base, preparing=preparing,
                          anchor=anchor["number"], selected=[p["number"] for p in alternate],
@@ -1234,7 +1249,42 @@ def start(q, data, owner):
     return "busy"
 
 
-def group_ci(q, pr, workflow):
+# An optional source preflight must not sleep for 30 seconds per missing run.
+# Keep bounded exact-head dispatch receipts in the worker, never as validation.
+SOURCE_DISPATCH_VISIBILITY_SECONDS = 30
+SOURCE_DISPATCH_LIMIT = 128
+ORIGINAL_RUN_VISIBILITY_SECONDS = 120
+
+
+def original_run_propagating(q, pr, workflow, nonblocking):
+    """Bounded visibility grace, never approval or a substitute green run.
+
+    Integration PRs use their durable creation timestamp, so restarting a
+    worker cannot extend the window. Newly synchronized source heads may be
+    older PRs; optional preparation uses a bounded exact-head observation.
+    """
+    if pr["head"]["ref"].startswith(PREFIX):
+        try:
+            created = datetime.datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00"))
+            age = (q.now() - created).total_seconds()
+            return 0 <= age < ORIGINAL_RUN_VISIBILITY_SECONDS
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return False
+    if not nonblocking:
+        return False
+    receipts = getattr(q, "_batch_original_visibility", None)
+    if receipts is None:
+        receipts = q._batch_original_visibility = OrderedDict()
+    key = (pr["number"], pr["head"]["sha"], workflow)
+    if key not in receipts:
+        if len(receipts) >= SOURCE_DISPATCH_LIMIT:
+            return False
+        receipts[key] = q.now()
+    age = (q.now() - receipts[key]).total_seconds()
+    return 0 <= age < ORIGINAL_RUN_VISIBILITY_SECONDS
+
+
+def group_ci(q, pr, workflow, nonblocking=False):
     head, ref = pr["head"]["sha"], pr["head"]["ref"]
     runs = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")["workflow_runs"]
     state, runs, hidden = q.ci_approval_state(pr, pr["base"]["sha"], runs, workflow)
@@ -1243,12 +1293,40 @@ def group_ci(q, pr, workflow):
     batch_diagnostic(q, "validation", pr=pr["number"], head=head, workflow=workflow, state=state)
     if state == "hidden":
         batch_diagnostic(q, "hidden_approval", pr=pr["number"], head=head, workflow=workflow, suites=hidden)
+        if original_run_propagating(q, pr, workflow, nonblocking):
+            batch_diagnostic(q, "visibility_wait", pr=pr["number"], head=head, workflow=workflow,
+                             reason="ORIGINAL_PR_RUN_NOT_LISTED")
+            return "busy"  # never dispatch while an original suite is unresolved
         raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
     if state == "held":
         if not q.approve_held_ci(pr, runs):
+            if original_run_propagating(q, pr, workflow, nonblocking):
+                return "busy"
             raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
         return "busy"
     if state == "missing":
+        if ref.startswith(PREFIX) and original_run_propagating(q, pr, workflow, False):
+            batch_diagnostic(q, "visibility_wait", pr=pr["number"], head=head, workflow=workflow,
+                             reason="ORIGINAL_PR_RUN_PROPAGATING")
+            return "busy"
+        if nonblocking or ref.startswith(PREFIX):
+            receipts = getattr(q, "_batch_source_dispatches", None)
+            if receipts is None:
+                receipts = q._batch_source_dispatches = OrderedDict()
+            key = (workflow, ref, head)
+            if key in receipts:
+                age = (q.now() - receipts[key]).total_seconds()
+                if age >= SOURCE_DISPATCH_VISIBILITY_SECONDS:
+                    raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
+                return "busy"
+            if len(receipts) >= SOURCE_DISPATCH_LIMIT:
+                # Do not evict an exact-head dispatch fence to start more runs.
+                raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_BUDGET_EXHAUSTED")
+            # Record before the POST: a lost response must not cause another
+            # dispatch in the same worker. A future sweep still reads live CI.
+            receipts[key] = q.now()
+            q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
+            return "busy"
         q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
         # The Actions listing can lag a dispatch. Do not start another run in
         # the next poll if this dispatch is not yet visible.
@@ -1423,7 +1501,7 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
                          members=[n for n, _ in data["members"]])
         return "merged"
     except _recovery.InfrastructureFailure as error:
-        return close(q, pr, f"infrastructure: {error}")
+        return close(q, pr, f"infrastructure: {error}", infrastructure=error)
     except Ineligible as error:
         return close(q, pr, str(error))
     except urllib.error.HTTPError as error:
@@ -1523,6 +1601,7 @@ def prepare_syncs(q, stale, base):
 
 def prepare(q, listed, owner, base, size):
     """Hold main while compatible members prepare; only Factory members need fenced sync."""
+    q._batch_preparation_stale_count = 0
     selected = prepare_candidates(q, listed, owner, base, size)
     if not selected or q.main_sha() != base:
         return "fallback"
@@ -1537,11 +1616,15 @@ def prepare(q, listed, owner, base, size):
         (stale if comparison["behind_by"] and q.publication_id(fresh["head"]["ref"]) else current).append(fresh)
     if q.main_sha() != base:
         return "fallback"
+    q._batch_preparation_stale_count = len(stale)
+    batch_diagnostic(q, "preparation_progress", base=base, members=len(selected),
+                     staleMembers=len(stale), currentMembers=len(current),
+                     estimatedReservationSeconds=preparation_budget(q, 600))
     # Start/approve checks on all current members, not just the first one.
-    # A red or unavailable source check abandons preparation; normal queue handles recovery.
+    # Unlisted original runs now get bounded grace while other members start CI.
     waiting = False
     for pr in current:
-        state = group_ci(q, pr, "ci.yml")
+        state = group_ci(q, pr, "ci.yml", nonblocking=True)
         if state not in ("busy", "success"):
             return "fallback"
         waiting |= state == "busy"
@@ -1829,7 +1912,11 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                 return "fallback"  # do not delay ordinary work for optional source preparation
             try:
                 preparation = prepare(q, listed, owner, base, size)
-            except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):
+            except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+                details = ({"stage": error.stage, "reason": error.reason}
+                           if isinstance(error, _recovery.InfrastructureFailure)
+                           else {"stage": "PREPARE", "reason": _recovery.classify(error)[0]})
+                batch_diagnostic(q, "preparation_fallback", base=base, **details)
                 q.notice("Group preparation infrastructure unavailable; ordinary queue continues")
                 return "fallback"
             if preparation != "ready":
