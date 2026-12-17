@@ -174,7 +174,9 @@ SYNC_CI_GRACE_SECONDS = 180
 SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
 BATCH_SIZE = setting("BATCH_SIZE", 1, 1, 8)
 # Optional preparation is not an admitted integration. Do not reserve main indefinitely for it.
-BATCH_PREPARE_RESERVATION_SECONDS = setting("BATCH_PREPARE_RESERVATION_SECONDS", 60, 0, 600)
+# Operator cap; zero disables preparation. The batch module chooses a bounded
+# allowance from exact-head CI timings and freezes it for each reservation.
+BATCH_PREPARE_RESERVATION_SECONDS = setting("BATCH_PREPARE_RESERVATION_SECONDS", 600, 0, 600)
 # Match the batch preparation request's durable expiration; waiting is non-exclusive.
 BATCH_SYNC_WAIT_MINUTES = 10
 RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
@@ -1681,7 +1683,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     cleanup_state = {}
     failures = 0
     verified_policy = {}
-    preparation_started = None
+    preparation_deadline = None
     ci_lookahead_attempted = set()
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
@@ -1699,9 +1701,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
             return failures
         if batch is not None:
             try:
+                attempt_started = monotonic()
                 allow_prepare = (BATCH_PREPARE_RESERVATION_SECONDS > 0 and
-                                 (preparation_started is None or
-                                  monotonic() - preparation_started < BATCH_PREPARE_RESERVATION_SECONDS))
+                                 (preparation_deadline is None or attempt_started < preparation_deadline))
                 result = phase_call("batch_reconcile", batch.step, sys.modules[__name__], owner, owner_token,
                                     BATCH_SIZE, allow_prepare=allow_prepare)
             except Exception as error:  # noqa: BLE001 - never merge past an uncertain active group
@@ -1710,12 +1712,16 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 return 1
             if result == "merged":
                 cleanup_state.clear()  # integration members may have closed with labels
-                preparation_started = None
+                preparation_deadline = None
                 continue
             if result == "preparing":
-                if preparation_started is None:
-                    preparation_started = monotonic()
-                remaining = BATCH_PREPARE_RESERVATION_SECONDS - (monotonic() - preparation_started)
+                if preparation_deadline is None:
+                    allowance = batch.preparation_budget(sys.modules[__name__], BATCH_PREPARE_RESERVATION_SECONDS)
+                    # Include preparation API time; repeated polls must not extend
+                    # the reservation, even if the cohort or timing sample changes.
+                    preparation_deadline = attempt_started + allowance
+                    notice(f"Adaptive batch preparation reservation: {allowance}s (cap {BATCH_PREPARE_RESERVATION_SECONDS}s)")
+                remaining = preparation_deadline - monotonic()
                 if remaining > 0:
                     phase_call("poll_wait", sleep, min(POLL_SECONDS, remaining, max(0, deadline - monotonic())))
                     continue
@@ -1729,7 +1735,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         if progress.get("merged"):
             if batch is not None and result == "fallback" and progress.get("mergedNumber"):
                 notice(f"Batch fallback merged #{progress['mergedNumber']}")
-            preparation_started = None
+            preparation_deadline = None
             continue  # main changed: recompute queue order immediately
         number = progress.get("busy")
         if not number and not progress.get("retry"):
@@ -1792,7 +1798,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 outcome = phase_call("reserved_head_poll", consider, fresh, owner, owner_token, True, None,
                                      prefiles, sync_blocked, try_batch=try_batch, observed_base=observed_base)
                 if outcome == "merged":
-                    preparation_started = None
+                    preparation_deadline = None
                 if outcome == "merged" and batch is not None and result == "fallback":
                     notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":
