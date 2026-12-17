@@ -462,6 +462,7 @@ def main(argv=None):
         data["claimLedgerProvided"] = False
         data["candidatePackages"] = data.pop("recheckPackages")
         data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
+        data["planningPackages"] = improvement.discovery_planning_packages(data["remediationCandidates"], plan["asOf"])
         output.mkdir(parents=True, exist_ok=True)
         (output / "source-rechecks.json").write_bytes(queue.dump(data))
         print(f"Source rechecks (advisory): {len(data['items'])} affected records, "

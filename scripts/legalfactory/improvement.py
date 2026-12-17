@@ -153,6 +153,22 @@ def remediation_candidates(plan, records):
     return sorted(candidates, key=lambda c: (c["priority"], c["propositionId"]))
 
 
+def discovery_planning_packages(candidates, as_of):
+    """Priority-ordered, bounded input pins; never claimable remediation packages."""
+    ordered = sorted(candidates, key=lambda c: (c["priority"], c["propositionId"]))
+    packages = []
+    version = protocol.CURRENT_PROTOCOL_VERSION
+    for start in range(0, len(ordered), 10):
+        batch = ordered[start:start + 10]
+        members = [{"id": c["propositionId"], "digest": c["propositionDigest"]} for c in batch]
+        targets = {c["propositionId"]: c["findingTargetsSha256"] for c in batch}
+        scope = "remediation-discovery-input:" + as_of + ":" + queue.sha(targets)
+        packages.append({"packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
+                         "scope": scope, "protocolVersion": version, "members": members,
+                         "assessmentAsOf": as_of, "findingTargetHashes": targets})
+    return packages
+
+
 def validate_claim_mapping(result, claim):
     """Account for every authorized observation; a proposed disposition is not closure."""
     if "findingTargets" not in claim:

@@ -955,7 +955,8 @@ def op_bundle_review(ex, request, given):
     ids = package_ids(ex, request, p)
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
-        args = ["--ids", *ids, "--output", str(out)]
+        index = pathlib.Path(temp) / "bundle-index.json"
+        args = ["--ids", *ids, "--output", str(out), "--index-output", str(index)]
         if p.get("lean", True):
             args.append("--lean")
         if "withFindingsFrom" in p:
@@ -973,11 +974,12 @@ def op_bundle_review(ex, request, given):
             args += ["--checks", str(pathlib.Path(temp) / "checks.json")]
         tool_output(ex.tools.run("legal-review-package.py", *args), "legal-review-package.py")
         data = out.read_bytes()
+        index_data = index.read_bytes()
     records = ex.snapshot(False)["records"]
     return {"members": [{"id": i, "digest": records[i]["digest"]} for i in ids if i in records],
             "checks": checks, "blind": "withFindingsFrom" not in p,
             "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"}, \
-        {"review-bundle.md": data}
+        {"review-bundle.md": data, "review-bundle-index.json": index_data}
 
 
 PASSAGES = "docs/legal-knowledge/generated/passages"
@@ -1071,13 +1073,32 @@ def op_remediation_plan(ex, request, given):
                                "asOf": date}, optional={"queueRequestId": REQUEST_REF})
     if p["asOf"] > ex.now().date().isoformat():
         raise invalid("asOf cannot lie in the future")
-    package = ex.find_package(request, p)
+    # Discovery input pins are deliberately not visible to find_package or claims.claim.
+    package = None
+    if "queueRequestId" in p:
+        previous = ex.stored_response(p["queueRequestId"])
+        if previous and previous["status"] == "OK" and previous["operation"] == "remediation.discover":
+            data = ex.stored_json(p["queueRequestId"], "plan.json") or {}
+            package = next((k for k in data.get("planningPackages", [])
+                            if k["packageId"] == p["packageId"]), None)
+    if package is not None:
+        if p["asOf"] != package["assessmentAsOf"] or not set(p["selectedIds"]) <= package["findingTargetHashes"].keys():
+            raise invalid("discovery planning requires the pinned assessment date and selected member IDs")
+    else:
+        package = ex.find_package(request, p)
     try:
         plan = improvement.plan_rejected(ex.root, ex.snapshot(True), package, p["selectedIds"],
                                          p["asOf"], ex.ledger(request).load(), ex.now(),
                                          run_reports=ex._remediation_reports)
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+    if "findingTargetHashes" in package:
+        changed = sorted(i["id"] for i in plan["items"]
+                         if i["route"] != "IMPROVE" or queue.sha(improvement.finding_targets([i])) !=
+                         package["findingTargetHashes"][i["id"]])
+        if changed:
+            raise Refusal("CONFLICT", "REMEDIATION_DISCOVERY_CHANGED",
+                          "rediscover candidates before planning changed findings or eligibility", {"changed": changed})
     return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"],
             "recheckPackages": plan["recheckPackages"]}, {"plan.json": dumps(plan)}
 
@@ -1099,6 +1120,8 @@ def op_remediation_discover(ex, request, given):
     if "sourceIds" not in p:
         data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
         extra["remediationCandidateCount"] = len(data["remediationCandidates"])
+        data["planningPackages"] = improvement.discovery_planning_packages(data["remediationCandidates"], p["asOf"])
+        extra["planningPackageCount"] = len(data["planningPackages"])
     return {**extra, "affectedPropositions": len(data["items"]),
             "dispatchablePropositions": len(data["dispatchablePropositionIds"]),
             "nonDispatchablePropositions": len(data["nonDispatchablePropositionIds"]),
@@ -1748,7 +1771,8 @@ def temporal_original(root, snap, ident, context):
 
 def op_temporal_define(ex, request, given, *, prepare_evidence=True):
     """Pin explicit immutable historical assessments, at most one per proposition and ten per package."""
-    p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS})
+    p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS},
+               optional={"sourceLeadLimit": integer(1, 10)})
     snap = ex.snapshot(False)
     ctx = temporal_context(ex.root, snap)
     selected = [temporal_original(ex.root, snap, ident, ctx) for ident in sorted(p["assessmentIds"])]
@@ -1777,6 +1801,16 @@ def op_temporal_define(ex, request, given, *, prepare_evidence=True):
                                     "preparationBlockerCount": sum(len(a["preparationBlockers"])
                                                                    for a in manifest["assessments"]),
                                     "semanticApproval": False}
+        if "sourceLeadLimit" in p:
+            leads = temporal_attestation.prepare_source_leads(ex.root, manifest, p["sourceLeadLimit"])
+            artifacts["temporal-source-leads.json"] = dumps(leads)
+            result["temporalSourceLeads"] = {
+                "artifact": "temporal-source-leads.json",
+                "leadSha256": leads["leadSha256"],
+                "scannedSourceCount": len(leads["scannedSourceIds"]),
+                "skippedSourceCount": len(leads["skippedSources"]),
+                "semanticApproval": False,
+            }
     return result, artifacts
 
 

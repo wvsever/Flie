@@ -309,3 +309,68 @@ def prepare_review(root, snap, package, selected, context):
         "passages": {pid: rows.get(pid) for pid in sorted(wanted)},
     }
     return {**payload, "manifestSha256": queue.sha(payload)}
+
+
+TEMPORAL_LEAD_KINDS = frozenset({
+    "AMENDS", "REPLACES", "REPEALS", "IMPLEMENTS", "COMMENCEMENT", "APPLICATION",
+    "TRANSITIONAL", "DELEGATED_ACT", "IMPLEMENTING_ACT", "EXCEPTION",
+})
+
+
+def prepare_source_leads(root, manifest, limit=10):
+    """Bounded, opt-in extraction from already registered sources, never a validity verdict."""
+    from . import source_dependencies
+
+    if type(limit) is not int or not 1 <= limit <= 10:
+        raise ValueError("source lead limit must be 1 through 10")
+    eligible = []
+    skipped = []
+    for sid, source in sorted(manifest["sources"].items()):
+        if not source or not source.get("sha256"):
+            skipped.append({"sourceId": sid, "reason": "SOURCE_DIGEST_MISSING"})
+        elif source.get("authority") not in source_dependencies.AUTHORITIES:
+            skipped.append({"sourceId": sid, "reason": "SOURCE_AUTHORITY_OUTSIDE_SCANNER_SCOPE"})
+        elif source.get("status") != "VERIFIED":
+            skipped.append({"sourceId": sid, "reason": "SOURCE_NOT_VERIFIED"})
+        else:
+            eligible.append(sid)
+    selected, deferred = eligible[:limit], eligible[limit:]
+    skipped.extend({"sourceId": sid, "reason": "SOURCE_SCAN_LIMIT"} for sid in deferred)
+    proposition_ids = sorted({pid for a in manifest["assessments"]
+                              for pid, row in a["records"].items() if row["recordPresent"]})
+    report = None
+    if selected:
+        report = source_dependencies.discover(root, selected, proposition_ids)
+        # Cache hit counters depend on execution history, not evidence.
+        report = {k: v for k, v in report.items() if k != "processing"}
+        # Reject inconsistent origin snapshots; target resolution is still just a lead.
+        for edge in report["edges"]:
+            origin = edge["from"]
+            sid = origin["sourceId"]
+            if sid not in selected or origin["sourceSha256"] != manifest["sources"][sid]["sha256"]:
+                raise ValueError("source lead origin differs from the prepared source binding")
+        kept = [edge for edge in report["edges"] if edge["relationship"] in TEMPORAL_LEAD_KINDS]
+        ids = {edge["id"] for edge in kept}
+        report["edges"] = kept
+        report["propositions"] = [
+            {**p, "candidates": [c for c in p["candidates"] if c["edgeId"] in ids]}
+            for p in report["propositions"]
+        ]
+        report["diagnostics"] = [d for d in report["diagnostics"]
+                                 if "edgeId" not in d or d["edgeId"] in ids]
+    payload = {
+        "schemaVersion": "1.0.0",
+        "manifestSha256": manifest["manifestSha256"],
+        "packageId": manifest["packageId"],
+        "baseCommit": manifest["baseCommit"],
+        "requestedAsOf": manifest["requestedAsOf"],
+        "purpose": "TEMPORAL_SOURCE_LEADS_ONLY",
+        "semanticApproval": False,
+        "scope": "BOUND_SOURCES_ONLY",
+        "inboundAmendmentCoverage": "NOT_ESTABLISHED",
+        "scannedSourceIds": selected,
+        "skippedSources": skipped,
+        "sourceDigests": {sid: manifest["sources"][sid]["sha256"] for sid in selected},
+        "report": report,
+    }
+    return {**payload, "leadSha256": queue.sha(payload)}
