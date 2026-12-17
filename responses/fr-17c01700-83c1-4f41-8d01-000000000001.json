@@ -1,0 +1,119 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T10:06:34Z",
+  "executorCommit": "3d44331333af95adee9772cd51efbaa1a9c7f81f",
+  "requestCommit": "d7f60ebdf7539f213a07f490fc3b05f452342d1c",
+  "runAttempt": "1",
+  "runId": "50027498187",
+  "startedAt": "2026-12-17T10:06:33Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-17c01700-83c1-4f41-8d01-000000000001",
+ "requestSha256": "a8c7fbec51b327574124dfc477dd0bbcf788ec648764e8f1fe5ee719642f9f16",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-17T10:15:18Z",
+     "fence": 315,
+     "packageId": "lp-2a78422b0cc089448cea3fe2",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7-final-20261217-a9c2",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-17T10:15:26Z",
+     "fence": 316,
+     "packageId": "lp-f5c68728dc19ce69a89b79ce",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7-final-20261217-a9c2",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-17T10:20:09Z",
+     "fence": 317,
+     "packageId": "lp-f3e1e015ed0c4549252e071d",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7d-p0-20261217-a",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-17T10:20:30Z",
+     "fence": 318,
+     "packageId": "lp-6526906ea7e0700aed4e3280",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7d-p0-20261217-a",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-17T10:24:07Z",
+     "fence": 319,
+     "packageId": "lp-36e323a520a1281d510ebb6a",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261217-dependency-a",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-17T10:24:12Z",
+     "fence": 320,
+     "packageId": "lp-c53d4857b56a886ce9ad0d63",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7c-p1-20261216-0644",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 228,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 92,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 6,
+     "COMPLETE": 55,
+     "IMPROVING": 0,
+     "QUEUED": 166,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 320
+   },
+   "membersBlocked": 13,
+   "membersCompleted": 386,
+   "revision": 418,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 6,
+    "COMPLETE": 55,
+    "IMPROVING": 0,
+    "QUEUED": 258,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7-critical-20261217",
+ "status": "OK"
+}
