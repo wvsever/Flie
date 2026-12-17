@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a84b2fcca0f13496538c53fb",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-vlarem-agent6-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T15:48:00Z",
+  "completedAt": "2026-12-17T15:57:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-19502389-9964-4096-aa79-87a759e5f83c",
+    "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+      "inputSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The §6 exception omits the mandatory category 3 fitting-out and closure floor and acceptance criteria; non-asbestos-cement materials require the point A assessment procedure. The archived full paragraph expressly differentiates these from asbestos cement.",
+          "evidenceIds": ["e6", "e7"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Waste admission, permit relaxation, operational coverage and post-closure restrictions are separable obligations and permissions.",
+          "evidenceIds": ["e4", "e5", "e6", "e9"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "Archive version metadata does not establish legal force on the assessment date.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51a84a939bb93ef0be6dd53e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e2f212336cc5af7e07b22e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d19519476fa43ea7b7859d92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f68a05ebbfc4eda9101c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3242571d3cdc4d56eee8bb10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e69e5ce90cac69c18c5c68d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6443a96caf29a84e5a5ab3f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+        "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "LR7 classification only. Bounded archived-text comparison, not approval; full temporal and external instrument context not verified."
+    },
+    {
+      "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+      "inputSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines separately testable storage, treatment and fibre-prevention duties with a distinct mini-park collection prohibition.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The mini-park collection ban is a distinct prohibition applying to a different facility subtype, rather than a permission exception to sorting.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The archived version marker alone does not establish current legal force.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b196ea6621681caaf187ca23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-370c3425fda3b2439ee83657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3de5d26e0f3ee3198002b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e135b5e4943923446384af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7999b777417aa49f2cd29ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0f382fe074ab1453d8aeb7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1197ef25655f8e47f7c9317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be1234e9a5ebb748a76f1e2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c429cb0dc53b5e68d82258",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+        "Current classification list rubric 2.2.1.b and applicable permit terms"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "LR7 classification only. Bounded archived-text comparison, not approval; full temporal and external instrument context not verified."
+    },
+    {
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "inputSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The passage includes the end of an unrelated shooting-noise article and then the explicit Annex 2.5.1 heading. Verify and bind the actual annex independently instead of treating the mixed article locator as legal context.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The paragraph after the equivalent-method allowance requires conversion of guide and limit values where appropriate for the measurement and analysis method used; the record does not encode it.",
+          "evidenceIds": ["e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The claimed continuation of Annex 2.5.1 after the air-quality amendment is not independently established by this archived passage.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19ef6e162d7045f536785570",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ddf005a2d77a379d1bc69f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dae815db509f94546f92b967",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+        "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "LR7 classification only. Bounded archived-text comparison, not approval; full temporal and external instrument context not verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "Independent LR7 assessment of rejected propositions; no remediation or acceptance. Current legal force remains unknown where evidence is incomplete."
+}

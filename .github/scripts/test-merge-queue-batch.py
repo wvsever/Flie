@@ -420,6 +420,21 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(len(writes), 1)
         self.assertEqual(q.sleep.call_count, 6)
 
+    def test_optional_source_dispatch_is_nonblocking_and_exact_head_deduplicated(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("missing", [], [])),
+                            sleep=Mock(), notice=Mock(), now=lambda: clock)
+        for pr in (source(1, A), source(2, B, "research/b"), source(1, A)):
+            self.assertEqual(batch.group_ci(q, pr, "ci.yml", nonblocking=True), "busy")
+        self.assertEqual(sum(call.args[0] == "POST" for call in q.api.call_args_list), 2)
+        q.sleep.assert_not_called()
+        clock += datetime.timedelta(seconds=batch.SOURCE_DISPATCH_VISIBILITY_SECONDS)
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "DISPATCH_NOT_VISIBLE"):
+            batch.group_ci(q, source(1, A), "ci.yml", nonblocking=True)
+        self.assertEqual(sum(call.args[0] == "POST" for call in q.api.call_args_list), 2)
+        q.sleep.assert_not_called()
+
     def test_batch_runner_wait_reservation_is_bounded_without_shortening_active_ci(self):
         now = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
         run = {"created_at": (now - datetime.timedelta(minutes=11)).isoformat(), "status": "queued"}
