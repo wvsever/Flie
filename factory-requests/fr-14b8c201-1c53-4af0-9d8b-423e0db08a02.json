@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-14b8c201-1c53-4af0-9d8b-423e0db08a02",
+  "sessionId": "chatgpt-lr7-final-20261217-a9c2",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 316,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-f5c68728dc19ce69a89b79ce",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7-final-20261217-a9c2"
+      },
+      "baseCommit": "2a8359fc0f3f13e73a78a376bf0b4323b331d507",
+      "startedAt": "2026-12-17T09:15:30Z",
+      "completedAt": "2026-12-17T14:13:45Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "fire-safety-royal-decree-1994",
+          "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+        }
+      ],
+      "assigned": [
+        "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+          "inputSha256": "2147cc1b07acae78ce68518544177db1353dad71744fab0444730f5fe5462d2e",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Original scope finding is partly addressed by explicit Annex 5/1 and Article 1 conditions, but the permit regime is only an instruction to establish applicability. Article 1 excludes existing buildings as defined by application-date cutoffs and limits extensions to the extension portion. Article 2 also deems later corresponding specifications for the same building category sufficient. A generic reservation is not a verified applicability determination; do not infer Annex 5/1 applies to an older building or every refurbishment.",
+              "proposedCorrection": "Bind the actual Annex 2/1, 3/1 or 4/1 applicability and permit-date provisions, Article 1 exclusions and extension-only scope, and Article 2 equivalence as evidence-backed conditions/limitations or linked prerequisites. Distinguish ordinary Annex 5/1 applicability from later-standard equivalence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The cited text regulates surface performance, not a statutory duty or entitlement assigned specifically to a building finish designer. The designer label is an inferred implementation role; Annex 5/1 point 2 identifies building owner/operator for occupancy classification but does not assign this particular requirement to the designer.",
+              "proposedCorrection": "Describe the regulated building/surface and distinguish a practical designer role from statutory responsibility unless separately evidenced.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Point 4.3: B-s1,d0; E30 partition exception requires each projection to fit in a square of side at most 10m, not merely area <=100m2."
+            },
+            {
+              "passageId": "p-6db266901b33ad7e4380dbc3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex 5/1 points 1 and 2, building categories and occupancy classification."
+            },
+            {
+              "passageId": "p-cf0feb19503e93013f112731",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 1 including excluded existing buildings and limited extension scope."
+            },
+            {
+              "passageId": "p-82402def7f88840bbc03af64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 2 later-standard equivalence within same category."
+            },
+            {
+              "passageId": "p-a1371e72711b3bb31589b2f5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex 5/1 inserted with effect 1 December 2012; amendment metadata does not prove complete project applicability."
+            },
+            {
+              "passageId": "p-69606f0b265720f085b50f59",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Tables III/IV and fire detection context; table alignment not certified."
+            },
+            {
+              "passageId": "p-0d947975155735b1b0def7a2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Distinct facade requirements."
+            },
+            {
+              "passageId": "p-89afcca1f93051bc633dba18",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Table I context; not certifying table alignment."
+            }
+          ],
+          "unreadSources": [
+            "Authentic complete Annexes 2/1, 3/1 and 4/1 and applicable permit-specific derogations; archive omits images and context article is truncated. Full current amendment verification not completed."
+          ],
+          "dependencyDigests": {},
+          "registerLinks": [
+            "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+          ],
+          "notes": "Independent non-blind review: prior finding visible in discovery. Exact proposition unchanged on current main fd52121f07b1bb31a70e141203d2f728c24c1833. Core technical wording supported; original material scope finding remains partially addressed, not verified closed. No PASS, legal force attestation or retrieval release."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 2a8359fc0f3f13e73a78a376bf0b4323b331d507",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 9.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 2a8359fc0f3f13e73a78a376bf0b4323b331d507",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.6
+        }
+      ]
+    }
+  },
+  "baseCommit": "fd52121f07b1bb31a70e141203d2f728c24c1833",
+  "createdAt": "2026-12-17T14:13:45Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
