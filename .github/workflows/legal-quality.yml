@@ -164,31 +164,20 @@ jobs:
           sed '/^## Every rejected ID/,$d' "$RUNNER_TEMP/lr7-a/rejection-inventory.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/lr7-b/quality-baseline.md" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: LR7-C reconciliation of the baseline cohort
-        if: steps.scope.outputs.reconcile == 'true'
-        env:
-          REPEAT: ${{ steps.scope.outputs.repeat }}
-        run: |
-          for target in lr7-c $([ "$REPEAT" = true ] && echo lr7-c-repeat); do
-            python3 scripts/legal-lr7-c.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-b/quality-projection.json" --cohort docs/legal-knowledge/review/lr7-c-cohort.json --output "$RUNNER_TEMP/$target"
-          done
-          if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-c" "$RUNNER_TEMP/lr7-c-repeat"; fi
-          cat "$RUNNER_TEMP/lr7-c/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: LR7-D remediation routing
+      - name: Reconcile LR7-C and route LR7-D in parallel
         if: steps.scope.outputs.reconcile == 'true'
         env:
           REPEAT: ${{ steps.scope.outputs.repeat }}
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin "$BASELINE"
-          mkdir -p "$RUNNER_TEMP/lr7-d-baseline"
-          git archive "$BASELINE" docs/legal-knowledge/propositions | tar -x -C "$RUNNER_TEMP/lr7-d-baseline"
-          for target in lr7-d $([ "$REPEAT" = true ] && echo lr7-d-repeat); do
-            python3 scripts/legal-lr7-d.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --baseline-dir "$RUNNER_TEMP/lr7-d-baseline/docs/legal-knowledge/propositions" --baseline-commit "$BASELINE" --output "$RUNNER_TEMP/$target"
-          done
-          if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi
+          # Both commands consume immutable completed projections and write disjoint output
+          # directories. LR7-D alone fetches and extracts its pinned historical baseline.
+          # Keep each determinism repeat, and fail the job if either lane fails.
+          bash .github/scripts/run-parallel.sh \
+            'LR7-C reconciliation::set -euo pipefail; for target in lr7-c $([ "$REPEAT" = true ] && echo lr7-c-repeat); do python3 scripts/legal-lr7-c.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-b/quality-projection.json" --cohort docs/legal-knowledge/review/lr7-c-cohort.json --output "$RUNNER_TEMP/$target"; done; if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-c" "$RUNNER_TEMP/lr7-c-repeat"; fi' \
+            'LR7-D remediation routing::set -euo pipefail; git fetch --no-tags --depth=1 origin "$BASELINE"; mkdir -p "$RUNNER_TEMP/lr7-d-baseline"; git archive "$BASELINE" docs/legal-knowledge/propositions | tar -x -C "$RUNNER_TEMP/lr7-d-baseline"; for target in lr7-d $([ "$REPEAT" = true ] && echo lr7-d-repeat); do python3 scripts/legal-lr7-d.py --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --baseline-dir "$RUNNER_TEMP/lr7-d-baseline/docs/legal-knowledge/propositions" --baseline-commit "$BASELINE" --output "$RUNNER_TEMP/$target"; done; if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi'
           git diff --exit-code
+          cat "$RUNNER_TEMP/lr7-c/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/lr7-d/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
           python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))["summary"], sort_keys=True))' "$RUNNER_TEMP/lr7-d/reconciliation.json"
 

@@ -494,9 +494,14 @@ class Executor:
                 return claim
         raise Refusal("CONFLICT", "NO_LIVE_CLAIM", f"{request['sessionId']} holds no live claim on {package_id}")
 
-    def claim_view(self, led, package_id, session):
+    def claim_view(self, led, package_id, session, fence):
+        # A successful mutation can be followed by expiry/reacquisition before
+        # this read. Never disclose a successor attempt as the original claim.
+        now = self.now()
         for claim in led.load()["claims"]:
-            if claim["packageId"] == package_id and claim["session"] == session and claim["state"] in claims.ACTIVE:
+            if (claim["packageId"] == package_id and claim["session"] == session
+                    and claim.get("fence") == fence and claim["state"] in claims.ACTIVE
+                    and claims._parse(claim["expiresAt"]) > now):
                 view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
                                                   "attempt", "members")}
                 if "findingTargets" in claim:
@@ -737,7 +742,7 @@ def op_claim(ex, request, given):
                           {"items": recheck["items"]})
     base = ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
-    view = ex.claim_view(led, package["packageId"], request["sessionId"])
+    view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     return {"revision": revision, "fence": led.last_fence, "claim": view, "replayed": False}, {}
 
 
@@ -748,7 +753,7 @@ def op_renew(ex, request, given):
     if again:
         return again, {}
     revision = led.retrying(lambda: led.heartbeat(p["packageId"], request["sessionId"], p.get("ttl"), None, p["fence"]))
-    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"])}, {}
+    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"], p["fence"])}, {}
 
 
 def op_release(ex, request, given):

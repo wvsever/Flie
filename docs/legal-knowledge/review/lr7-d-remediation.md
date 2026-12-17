@@ -177,3 +177,14 @@ remain separate outstanding work.
 ## Deterministic acceptance checklist
 
 The unified LR7-D artifact includes `acceptance-checklist.json` for current changed revisions in the reconciled population. It joins the existing evidence-validated projection, published improvement and review history, and material finding observation ledger at the same commit/date. It distinguishes a subsequent independent final review, a clean final PASS, a current assessment linked to that PASS, and explicit verified finding closure. Missing checks, formal rejection, source gaps, dependency gaps, incomplete core/construction dimensions and the existing review gate remain visible with stable blocker codes and exact references. Historical unresolved material observations are conservatively retained, including findings on previous digests; future-sector UNKNOWN dimensions alone do not add a core/construction completeness blocker. The checklist is not a new acceptance gate: even `NO_RECORDED_CHECKLIST_BLOCKERS` is not formal acceptance, a retrieval decision, or permission to edit. It does not evaluate live claims or establish that a contextual or historical record should become actionable. Successor-only changes and split/merge/supersede closure chains require separate reconciliation; the existing finding ledger limitations remain. No independent review is replaced.
+
+## Explicit correction tracking in the finding ledger
+
+The ledger projects published finding mappings even when correction wording
+changes. Each candidate retains origin/result and correction finding digests,
+current-output-digest matching, proposed disposition and mapping basis.
+Explicit mappings take precedence over legacy text matching; a mismatched
+explicit mapping is not silently replaced by a heuristic. OPEN and BOUNDED
+mapped corrections remain visible as unresolved or unverified. Only the
+existing independently validated resolution sidecar can establish closure.
+This is reporting only, not a new claim, approval or retrieval gate.

@@ -705,6 +705,41 @@ class ClaimTest(Fixture):
         renewed = self.send(ex, self.request("claims.renew", {"packageId": package["packageId"], "fence": fence}))
         self.assertEqual(renewed["status"], "CONFLICT")
 
+    def test_claim_view_never_returns_a_successor_or_expired_attempt(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        package_id = package["packageId"]
+        led = ex.ledger_factory()
+        self.assertEqual(ex.claim_view(led, package_id, SESSION_A, fence)["fence"], fence)
+        self.clock.advance(61)
+        self.assertIsNone(ex.claim_view(led, package_id, SESSION_A, fence))
+        _, successor = self.claim(ex, [1])
+        self.assertGreater(successor, fence)
+        self.assertIsNone(ex.claim_view(led, package_id, SESSION_A, fence))
+        self.assertEqual(ex.claim_view(led, package_id, SESSION_A, successor)["fence"], successor)
+
+    def test_renew_response_does_not_expose_reacquired_claim(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        package_id = package["packageId"]
+        original_view = ex.claim_view
+
+        def replaced_before_read(led, ident, session, expected_fence):
+            self.clock.advance(121)
+            _, successor = self.claim(self.runner(), [1])
+            self.assertGreater(successor, fence)
+            self.assertEqual(expected_fence, fence)
+            return original_view(led, ident, session, expected_fence)
+
+        body = self.request("claims.renew", {"packageId": package_id, "fence": fence, "ttl": 120})
+        with mock.patch.object(ex, "claim_view", side_effect=replaced_before_read):
+            response = self.send(ex, body)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        self.assertIsNone(response["result"]["claim"])
+        live = ex.ledger_factory().live()
+        self.assertEqual(len(live), 1)
+        self.assertGreater(live[0]["fence"], fence)
+
     def test_interrupted_run_is_replayed_without_a_second_claim(self):
         ex = self.runner()
         qid, package = self.define(ex, [1])
