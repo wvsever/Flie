@@ -761,19 +761,32 @@ def search(root, query, source_id, limit):
         print("No matching extracted ranges; inspect original or broaden query.", file=sys.stderr)
 
 
-def show_passage(root, source_id, passage_id):
+def render_passages(root, source_id, passage_ids):
+    """Extract a source once, preserving the exact single-passage text and provenance."""
+    wanted = set(passage_ids)
+    if not wanted or len(wanted) != len(passage_ids) or len(wanted) > 50 or any(
+            not re.fullmatch(r"p-[a-f0-9]{24}", pid) for pid in wanted):
+        raise ValueError("expected 1 to 50 distinct passage IDs")
     for source in manifest(root):
         if source["id"] != source_id:
             continue
         blocks, _, _ = load_source(root, source)
+        found = {}
         for row in passages(source, blocks):
-            if row["id"] == passage_id:
-                print(jsonline(row))
-                for block in blocks[row["firstBlock"] - 1:row["lastBlock"]]:
-                    print(f"{block.where}: {block.text}")
-                return 0
-        raise ValueError("passage not found for this source version; regenerate the index")
+            if row["id"] in wanted:
+                lines = [jsonline(row)]
+                lines.extend(f"{block.where}: {block.text}"
+                             for block in blocks[row["firstBlock"] - 1:row["lastBlock"]])
+                found[row["id"]] = "\n".join(lines) + "\n"
+        if wanted != found.keys():
+            raise ValueError("passage not found for this source version; regenerate the index")
+        return found
     raise ValueError("unknown source ID")
+
+
+def show_passage(root, source_id, passage_id):
+    sys.stdout.write(render_passages(root, source_id, [passage_id])[passage_id])
+    return 0
 
 
 def main():
@@ -783,11 +796,22 @@ def main():
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--search")
     modes.add_argument("--passage")
+    modes.add_argument("--passages", nargs="+", help="retrieve up to 50 ranges from one source")
     modes.add_argument("--prune-extractions", action="store_true",
                        help="delete cached extractions made by other extraction code")
     parser.add_argument("--source")
+    parser.add_argument("--output-dir", type=pathlib.Path, help="existing output directory for --passages")
     parser.add_argument("--limit", type=int, default=30)
     args = parser.parse_args()
+    if args.passages is not None:
+        if not args.source or args.output_dir is None or not args.output_dir.is_dir():
+            parser.error("--passages requires --source and an existing --output-dir")
+        # Validate all requested ranges before emitting any files.
+        for pid, text in render_passages(ROOT, args.source, args.passages).items():
+            (args.output_dir / (pid + ".txt")).write_bytes(text.encode("utf-8"))
+        return 0
+    if args.output_dir is not None:
+        parser.error("--output-dir requires --passages")
     if args.prune_extractions:
         print(f"removed {prune_extractions()} cached extraction(s) of other extraction code")
         return 0

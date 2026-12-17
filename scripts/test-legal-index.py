@@ -20,6 +20,22 @@ class LegalIndexTests(unittest.TestCase):
         return dict(id="synthetic", title="Example", authority="LEGISLATION",
                     status="VERIFIED", sha256="a" * 64, **fields)
 
+    def test_batch_passage_rendering_extracts_once_and_matches_single(self):
+        source = self.source()
+        blocks = index.html_blocks("<p>Art. 1. First.</p><p>Art. 2. Second.</p>")
+        ids = [row["id"] for row in index.passages(source, blocks)]
+        self.assertEqual(len(ids), 2)
+        with patch.object(index, "manifest", return_value=[source]), \
+                patch.object(index, "load_source", return_value=(blocks, None, None)) as load:
+            batch = index.render_passages(None, source["id"], ids)
+            self.assertEqual(load.call_count, 1)
+            for pid in ids:
+                self.assertEqual(batch[pid], index.render_passages(None, source["id"], [pid])[pid])
+            with self.assertRaisesRegex(ValueError, "passage not found"):
+                index.render_passages(None, source["id"], [ids[0], "p-" + "0" * 24])
+            with self.assertRaises(ValueError):
+                index.render_passages(None, source["id"], [ids[0], ids[0]])
+
     def test_topics_use_exact_source_tokens(self):
         with tempfile.TemporaryDirectory() as temp:
             root = pathlib.Path(temp)
