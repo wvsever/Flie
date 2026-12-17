@@ -56,3 +56,29 @@ remains unchanged. The manifest is a response artifact, not a published corpus
 record; identical inputs produce the same canonical manifest digest. Hosted
 regression checks cover deterministic preparation and missing passage
 diagnostics alongside the existing fenced submission and publication test.
+
+
+### Optional archived temporal source leads
+
+Supply `sourceLeadLimit` (1–10) to `temporal.define` to additionally generate
+`temporal-source-leads.json`. This is opt-in to avoid making routine package
+preparation and exclusive claim revalidation expensive. The existing source
+dependency scanner verifies archive bytes and reuses digest-bound extraction
+caches. It scans at most the specified number of verified, bound legislative
+or collective-agreement sources in stable source-ID order, including leads
+associated with the selected propositions and their bound dependencies.
+
+The artifact is tied to the exact review manifest digest, base commit,
+assessment date and scanned source digests. It retains literal evidence,
+source/passage identities, unresolved target diagnostics and temporal or
+applicability cues, including commencement, application, amendments, repeal,
+replacement, transitional provisions and implementing instruments. Dates
+mentioned in clauses are candidate dates only. Cache counters are excluded
+from the canonical lead digest. Sources outside scanner scope, unavailable,
+unverified or deferred by the limit are explicitly listed.
+
+The scan covers only sources already bound to the review package. It does
+not establish coverage of incoming amendments from other instruments or
+unarchived legislation; the reviewer must investigate these independently.
+No absence of a cue establishes legal continuity. No claims, attestations,
+semantic approvals or validity projection changes are made.
