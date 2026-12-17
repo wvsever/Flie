@@ -155,6 +155,29 @@ class Queries(unittest.TestCase):
         self.assertEqual(retrieval.counts(rows, AS_OF)["modes"],
                          {"ACTIONABLE": 1, "CONTEXTUAL": 1, "HISTORICAL": 0, "RESTRICTED": 1, "EXCLUDED": 0})
 
+    def test_restriction_diagnostics_retains_overlapping_conditions(self):
+        rows = [
+            row(A, lifecycle="SUPERSEDED", formalStatus="REJECTED", factoryReady=False,
+                reviewStatus="FAILED", legalValidity={}, evidenceValidation="FAIL", priority="P0"),
+            row(B, legalValidity={}, priority="P1"),
+            row(C, productRelevance={"construction": "UNKNOWN"}, priority="P2"),
+        ]
+        counts = retrieval.counts(rows, AS_OF)
+        d = counts["restrictionDiagnostics"]
+        self.assertEqual(counts["modes"]["RESTRICTED"], 2)
+        self.assertEqual(counts["restrictedFirstReason"]["lifecycle SUPERSEDED"], 1)
+        self.assertEqual(d["restrictedObservedConditions"]["FORMAL_REJECTION"], 1)
+        self.assertEqual(d["restrictedObservedConditions"]["LEGAL_FORCE_UNKNOWN"], 2)
+        self.assertEqual(d["restrictedObservedConditions"]["EVIDENCE_NOT_PASS"], 1)
+        self.assertEqual(d["restrictedObservedConditionsByPriority"]["P0"]["REVIEW_FAILED"], 1)
+        self.assertEqual(d["restrictedFormalRejections"], 1)
+        self.assertEqual(d["restrictedGateReadyWithUnknownLegalForce"], 1)
+        self.assertEqual(d["existingGateReadyByMode"]["RESTRICTED"], 1)
+        self.assertEqual(d["actionableUnknownDimensions"]["domainRelevance"], 1)
+        self.assertEqual(d["actionableUnknownDimensions"]["applicability"], 1)
+        self.assertEqual(d["modesByPriority"]["P2"]["ACTIONABLE"], 1)
+        self.assertEqual(retrieval.dumps(counts), retrieval.dumps(retrieval.counts(list(reversed(rows)), AS_OF)))
+
     def test_navigation_and_compact_rows(self):
         n = retrieval.neighbours(self.rows(), B)
         self.assertEqual(n["incoming"], [{"type": "DEPENDS_ON", "from": {"id": A, "title": row()["title"],
@@ -165,6 +188,52 @@ class Queries(unittest.TestCase):
         self.assertEqual(c["productRelevance"], {"construction": "DIRECT"})
         self.assertEqual(c["dimensions"], {})  # unknown dimensions are omitted, never shown as a value
         self.assertNotIn("evidence", c)
+
+
+class FreshProjectionCounts(unittest.TestCase):
+    def setUp(self):
+        self.report = {"schemaVersion": "1.0.0", "baseCommit": "a" * 40, "asOf": AS_OF,
+                       "policyVersion": "1.0.0", "corpusDigest": "b" * 64,
+                       "sourceRegistryDigest": "c" * 64, "evidenceValidationPerformed": True,
+                       "domains": {"construction": "CURRENT", "cleaning": "CANDIDATE"},
+                       "invalidAssessments": [], "invalidResults": [], "temporalAttestations": {"invalid": []}}
+        self.rows = Queries().rows()
+
+    def test_combined_counts_equal_normal_retrieval_without_second_build(self):
+        with tempfile.TemporaryDirectory() as temp, \
+                mock.patch.object(quality, "build", return_value=self.report) as build, \
+                mock.patch.object(retrieval, "rows_from", return_value=self.rows), \
+                mock.patch.object(retrieval.queue, "read_sources", return_value={}):
+            meta, rows = retrieval.build(temp, AS_OF, evidence_cache=pathlib.Path(temp) / "cache.json")
+            normal = retrieval.dumps(dict(meta, **retrieval.counts(rows, AS_OF, "construction",
+                                                                  tuple(meta["committedDomains"]))))
+            self.assertEqual(normal, retrieval.counts_from_fresh_report(temp, self.report))
+            self.assertEqual(build.call_count, 1)
+            with self.assertRaises(ValueError):
+                retrieval.counts_from_fresh_report(temp, dict(self.report, evidenceValidationPerformed=False))
+
+    def test_quality_run_emits_counts_only_when_requested_and_valid(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp) / "repo"
+            root.mkdir()
+            out = pathlib.Path(temp) / "report"
+            with mock.patch.object(quality, "build", return_value=self.report) as build, \
+                    mock.patch.object(quality, "markdown", return_value="# report"), \
+                    mock.patch.object(retrieval, "counts_from_fresh_report", return_value=b"{}\\n") as counts:
+                self.assertEqual(quality.run(root, out, AS_OF, validate_evidence=True), 0)
+                self.assertFalse((out / "retrieval-counts.json").exists())
+                counts.assert_not_called()
+                self.assertEqual(quality.run(root, out, AS_OF, validate_evidence=True, retrieval_counts=True), 0)
+                self.assertEqual((out / "retrieval-counts.json").read_bytes(), b"{}\\n")
+                counts.assert_called_once_with(root, self.report)
+                self.assertEqual(build.call_count, 2)
+                with self.assertRaises(ValueError):
+                    quality.run(root, out, AS_OF, retrieval_counts=True)
+                with self.assertRaises(ValueError):
+                    quality.run(root, out, AS_OF, ledger="ledger.json", validate_evidence=True, retrieval_counts=True)
+                build.return_value = dict(self.report, invalidAssessments=[{"error": "invalid"}])
+                self.assertEqual(quality.run(root, out, AS_OF, validate_evidence=True, retrieval_counts=True), 1)
+                self.assertFalse((out / "retrieval-counts.json").exists())
 
 
 class Remote(unittest.TestCase):

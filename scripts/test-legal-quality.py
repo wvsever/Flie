@@ -59,6 +59,37 @@ class QualityTests(unittest.TestCase):
                  "missingSources":[], "findingIds":[]}
         return {k:copy.deepcopy(check) for k in ["statutoryContext","definitionsActorsResponsibilities","conditionsExceptionsExclusions","thresholdsQuantitiesUnitsDeadlines","crossReferencesDependencies","jurisdictionSectorApplicability","hierarchyForceAmendmentsTransitions","logicalCompletenessAtomicityContradictions"]}
 
+    def test_adversarial_discovery_is_deterministic_and_fail_closed(self):
+        def row(pid, priority="P0", **kw):
+            return dict({"propositionId":pid, "propositionDigest":SHA, "priority":priority,
+                         "lifecycle":"ACTIVE", "formalStatus":"RESEARCH_REVIEWED", "existingFactoryReady":True,
+                         "productRelevance":{"construction":"DIRECT"}, "assessments":[]}, **kw)
+        raw = {PID:{"kind":"obligation","conditions":["synthetic"],"exceptions":["synthetic"]}, DEP:{}}
+        rows = [row(DEP), row(PID)]
+        result = q.adversarial_candidates(rows, raw, ledger_provided=True)
+        self.assertEqual([x["propositionId"] for x in result], [PID, DEP])
+        self.assertEqual(result, q.adversarial_candidates(list(reversed(rows)), raw, ledger_provided=True))
+        self.assertTrue(all(x["eligibleForTargetedDiscovery"] for x in result))
+        self.assertTrue(all(x["legalRisk"] == "UNKNOWN" for x in result))
+        busy = q.adversarial_candidates(rows, raw, live=[PID], ledger_provided=True)
+        self.assertEqual(busy[0]["propositionId"], DEP)
+        self.assertIn("LIVE_OR_BLOCKED_CLAIM", busy[1]["reasons"])
+        self.assertFalse(any(x["eligibleForTargetedDiscovery"] for x in q.adversarial_candidates(rows, raw)))
+        unknown = row(PID, productRelevance={"construction":"UNKNOWN"}, existingFactoryReady=None)
+        reasons = q.adversarial_candidates([unknown], raw, ledger_provided=True)[0]["reasons"]
+        self.assertIn("CONSTRUCTION_SCOPE_UNKNOWN", reasons)
+        self.assertIn("READINESS_NOT_VERIFIED", reasons)
+        self.assertEqual(q.adversarial_candidates([row(PID, formalStatus="REJECTED")], raw), [])
+        current = {"adversarialReview":{"statutoryContext":"SURVIVED"}, "staleReasons":[],
+                   "temporalValidity":{"status":"VALID"}}
+        covered = q.adversarial_candidates([row(PID, assessments=[current])], raw, ledger_provided=True)[0]
+        self.assertIn("CURRENT_ADVERSARIAL_COVERAGE", covered["reasons"])
+        stale = dict(current, staleReasons=["TEMPORAL_VERIFICATION_UNKNOWN"])
+        old = q.adversarial_candidates([row(PID, assessments=[stale])], raw, ledger_provided=True)[0]
+        self.assertTrue(old["eligibleForTargetedDiscovery"])
+        self.assertEqual(old["historicalAdversarialAssessments"], 1)
+        self.assertEqual(old["currentAdversarialAssessments"], 0)
+
     def test_adversarial_checklist_is_complete_and_evidence_bound(self):
         self.a["adversarialReview"] = self.adversarial_fixture()
         self.assertEqual(self.validate(), [])
@@ -107,6 +138,58 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(p["dimensions"]["correctness"],"CORRECT")
         self.assertEqual(p["productRelevance"]["construction"],"IRRELEVANT")
         self.assertEqual(p["productRelevance"]["cleaning"],"UNKNOWN")
+
+    def test_independent_temporal_attestation_contract_does_not_authorize_reuse(self):
+        from legalfactory import temporal_attestation as t
+
+        schema = json.loads((ROOT / q.REVIEW / "temporal-attestation.schema.json").read_bytes())
+        temporal_ref = REF.replace("example", "temporal")
+        review = copy.deepcopy(self.result)
+        review["actor"]["sessionId"] = "reviewer-2"
+        review["completedAt"] = "2026-12-14T10:00:00Z"
+        passage = "p-" + "0" * 24
+        review["items"][0]["passages"] = [{"passageId": passage, "outcome": "CONTEXT_ONLY"}]
+        review["sourceSnapshot"] = [{"sourceId": "s", "sourceSha256": SHA}]
+        self.registry["s"].update({"authority": "LEGISLATION", "status": "VERIFIED"})
+        snapshots = {passage: {"id": passage, "source": "s", "sourceSha256": SHA,
+                               "versionId": "", "status": "VERIFIED", "authority": "LEGISLATION"}}
+        epoch = {"from": "2026-01-01", "until": None, "legalForce": "IN_FORCE",
+                 "application": "APPLICABLE", "condition": None, "boundaryKind": "APPLICATION",
+                 "rationale": "Synthetic fixture only", "evidence": [{"sourceId": "s", "sourceSha256": SHA,
+                 "versionId": "", "passageId": passage, "provision": "synthetic article"}]}
+        att = {"schemaVersion": "1.0.0", "assessmentId": q.assessment_id(self.a),
+               "assessmentSha256": queue.sha(self.a), "propositionId": PID, "propositionDigest": SHA,
+               "digestVersion": "2", "dependencyDigests": {DEP: OTHER},
+               "originalResultReference": REF, "originalResultSha256": self.a["resultSha256"],
+               "verificationResultReference": temporal_ref, "verificationResultSha256": queue.sha(review),
+               "reviewerSession": "reviewer-2", "policyVersion": "2.1.0", "verifiedOn": "2026-12-14",
+               "verifiedThrough": "2026-12-14", "dimensionDigests": {"correctness": queue.sha(self.a["dimensions"]["correctness"])},
+               "jurisdiction": "BE", "applicabilityScope": "Synthetic fixture",
+               "intervalBoundarySemantics": "HALF_OPEN", "epochs": {PID: [epoch], DEP: [copy.deepcopy(epoch)]},
+               "continuity": "CONFIRMED", "methodology": "Synthetic only", "rationale": "Synthetic only", "blockers": []}
+        indexed = {REF: self.result, temporal_ref: review}
+
+        def check(date="2026-12-14"):
+            return t.validate(att, schema, self.a, indexed, self.registry, snapshots, self.policies, self.digests, date)
+
+        self.assertEqual(check(), ["TEMPORAL_ATTESTATION_PUBLICATION_PROTOCOL_REQUIRED"])
+        self.assertIn("TEMPORAL_ATTESTATION_EXPIRED", check("2026-12-15"))
+        snapshots[passage]["versionId"] = "changed"
+        self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED", check())
+        snapshots[passage]["versionId"] = ""
+        att["dimensionDigests"]["correctness"] = OTHER
+        with self.assertRaisesRegex(ValueError, "dimension binding mismatch"):
+            check()
+        att["dimensionDigests"]["correctness"] = queue.sha(self.a["dimensions"]["correctness"])
+        att["verifiedThrough"] = "2026-12-15"
+        with self.assertRaisesRegex(ValueError, "verification freshness"):
+            check()
+        att["verifiedThrough"] = "2026-12-14"
+        review["actor"]["sessionId"] = self.a["reviewerSession"]
+        att["reviewerSession"] = self.a["reviewerSession"]
+        att["verificationResultSha256"] = queue.sha(review)
+        with self.assertRaisesRegex(ValueError, "not independent"):
+            check()
 
     def test_no_assessment_is_unknown(self):
         p=self.project()

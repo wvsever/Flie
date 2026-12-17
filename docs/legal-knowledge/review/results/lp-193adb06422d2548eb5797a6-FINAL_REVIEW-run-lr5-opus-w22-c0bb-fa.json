@@ -1,0 +1,552 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-193adb06422d2548eb5797a6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-c0bb-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4d795388e20117b06ffa16db3c106aaeda53d12",
+  "startedAt": "2026-12-16T23:54:28Z",
+  "completedAt": "2026-12-16T23:57:33Z",
+  "assigned": [
+    "lk-0809b33c-c952-469c-958f-92657e5e4d86",
+    "lk-0de749f3-3d6a-4f5a-95e2-9edf51a3a2dd",
+    "lk-103c20a0-fd83-490d-8e83-aa6ea61fa68d",
+    "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+    "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+    "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+    "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+    "lk-2304299d-d8d3-4d72-84bc-181d532a0d58",
+    "lk-91d2e16d-fe3d-4eea-891a-aad66cc9c8a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0809b33c-c952-469c-958f-92657e5e4d86",
+      "inputSha256": "eafdf73ee6b771380c16667c47abf2f2053ada5cb57911c680274af409502ac8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The second timing item (final installation data within nine months after the definitive application, failing which the provisional banding factor, the validated methodology and the definitive application lapse) is a separate, independently amendable obligation in art. 6.2/1.7, § 2, third paragraph; it is accurate but is not the one-month rule stated in the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the nine-month data rule to limitations as a related rule (or a separate record) and keep timing to the one-month term after the last permit.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c618555dacf9fc1322c65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ee3c456c1540db4c9b53bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf6b9374ad551213d821e3ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9308ba908fd21305a20a4a3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4bc4bb137cf2ddbb61f370",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eafdf73ee6b771380c16667c47abf2f2053ada5cb57911c680274af409502ac8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it owns (or is designated for) a production installation in a project-specific banding-factor category of art. 6.2/1.7, § 1 and used the provisional banding-factor route; the record is bounded to that role.",
+        "blind": true
+      },
+      "notes": "Verified against archived art. 6.2/1.7 version 1526507 (from 2025-05-20, no end, only version in the codex JSON): § 2 second paragraph (one month after the last permit) and third paragraph (lapse) quoted correctly; § 1 categories, principe-aanvraag actor and direct-final-application route correct; the publisher comment on art. 16 BVR 2 May 2025 concerns only § 1 first paragraph. The amending decree of 29 May 2026 does not touch art. 6.2/1.7. No ACTIVE duplicate (lk-3fb0bfc9 covers VEKA's six-week decision)."
+    },
+    {
+      "propositionId": "lk-0de749f3-3d6a-4f5a-95e2-9edf51a3a2dd",
+      "inputSha256": "a090f48b4a57caa57d636c56aee48960fd32b6365a11462eb031d5318b36590e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-120db8b54ecaf2ef5a856099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e292356f132d50af76ff95a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3290f2dde8ba55b87631cd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f18a5f04bde9dc7f91172d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7c4f9d54c0aa79aa1381bb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6335e5fb2627cd1a69946534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95007a6ebb61a4c924a33ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ca85720a8684931892f30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-89b6c972-59ea-4061-b6e9-07c0fcfc398e": "40aefddf204c904d325a65f2a19c1c29faaf42e601eed9d48fa77a00e52d325b"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a090f48b4a57caa57d636c56aee48960fd32b6365a11462eb031d5318b36590e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is a network user with a pre-2021 decentralised production installation (for example rooftop PV at its premises) without a digital meter is within the excluded group; § 4 still applies to installations up to 10 kVA AC.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.13.2 version 1527314 and art. 7.13.1 version 1527313 (both from 2025-06-19, no end, only versions archived). § 5 excludes §§ 1-3 only; the two conditions are cumulative; the commissioning date and fraud rule of art. 7.13.1 are correctly bound. The 29 May 2026 amending decree does not amend arts. 7.13.1-7.13.2; art. 3.2.18 (version from 2026-07-20) refers only to § 2. Dependency lk-89b6c972 digest recomputed and matches. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-103c20a0-fd83-490d-8e83-aa6ea61fa68d",
+      "inputSha256": "cf5c64a189d4b87184c4540144e5b62aa7581008ece6087cb1789d051f36a174",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc9eb74291e939f5a293bc2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea9bafb0106b803be1ddab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ffea5390e2e603f823a234",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf5c64a189d4b87184c4540144e5b62aa7581008ece6087cb1789d051f36a174",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company only as applicant for CHP certificates for a cogeneration installation it operates; the duty itself rests on VEKA.",
+        "blind": true
+      },
+      "notes": "Verified against art. 6.2.2 version 1482778 (from 2023-09-07, no end). § 1 incompleteness notice, content, lapse sanction and extension up to three years quoted correctly; § 2 merits-decision term correctly distinguished. lk-e6cdcb22 records the dossier submission (different actor and act), not a duplicate. Not amended by the 29 May 2026 decree."
+    },
+    {
+      "propositionId": "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+      "inputSha256": "0706f0e94817875bf79f01e095832d7473711823d73026d354113788b2da5200",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ab20cb64e178140d6501f0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe5d4c2cb27a1f6bc739f5f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a0eebbad5680fa5ac7dd23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df53b8c1acd97f139a5681ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03ce4666a49d29792e47c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a54e24c1be932952c65ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c1fb54c628cdb674adb4f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-759878b865dc8db7c23eb41e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0706f0e94817875bf79f01e095832d7473711823d73026d354113788b2da5200",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it applied in a VEKA biomethane investment-support call and holds a principebeslissing; the record is bounded to that role.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.6.3 version 1430278 and art. 7.6.4 version 1430279 (from 2021-08-13, no end) and art. 7.6.1 version 1404125. § 5 trigger, electronic form and the five minimum items are complete and correct; actor tied to the principebeslissing (§ 3). Whether calls are still opened is not stated in the record as current; limitations keep applicability unverified. Not amended by the 29 May 2026 decree. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+      "inputSha256": "a2e081bf42009c25f6119ae7c389639d100a34337976b376a180387b2c9502a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f58d99488ea22445a4a8892",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fb75b52b7f3dde23e7a335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd971abcbf9d72aeda474bfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-457de11212980c75a50da413",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06f4d578e3d588ce1f8c0c03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0216af6eade6e8acd5e9762e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d56a9e74dfedfb440b981c21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89cc54a119fd4c59eeeedd30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd036a002dc25f85d10f86db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2264b0a8f9bcc7887243e3cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540e0d6393a737e5f0f406c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60": "be5dddf9f6721c90f040fcea7f18cefe062629e6bcaf36d2c306e9dc5546c343"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a2e081bf42009c25f6119ae7c389639d100a34337976b376a180387b2c9502a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as a producer of renewable heat or cold (300 kW thermal or more) seeking guarantees of origin with a non-independent network operator.",
+        "blind": true
+      },
+      "notes": "Verified against art. 6.2/3.16 version 1424855, art. 6.2/3.1 version 1424853 and art. 6.2/3.3 version 1381621. § 3 derogation, § 1 300 kW threshold (inclusive), VEKA as production registrar (art. 6.2/3.1, § 2, 1°, b)) and § 1 valid-report condition correct; reading the derogation as replacing the more-than-1 MW condition is supported by the unconditional 'tweejaarlijks'. EXCEPTION_TO target lk-19bc6de3 digest recomputed and matches. Not a duplicate of lk-19bc6de3 (that record states the general rule and refers to this one)."
+    },
+    {
+      "propositionId": "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+      "inputSha256": "7efbcb2a90d4da2ca96471e185f7c3fdc4cc4abcd670882897eea329772ec820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The last sentence of art. 10.1.3 ('De minister bepaalt de technische kenmerken van de installaties waarover gegevens verstrekt moeten worden') can also be read as letting the minister delimit, by technical characteristics, the installations about which data must be provided, not only which characteristics are reported. The actor text 'sets no capacity threshold' is literally true of the article but may suggest that every CHP installation is covered whatever the unarchived ministerial rules say.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to actor or limitations: the minister determines the technical characteristics of the installations about which data must be given; the implementing ministerial decree is not archived, so whether it narrows the installations covered is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-170fe3156cddfcfb9cc5177b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e6d23f4e92e95f6eab8467f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80ccc87e7e40d5bfe47131c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-999927bcc6a1f7ec77eedff8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3305feeb50e6518f6056a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2f1aff97edf899da074a0bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb76970b21dc5f7671a448be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f2d555721668d4f415991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d05b9d7a99bdce567b4a4f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial implementing rules under Energiebesluit arts. 10.1.3 and 10.1.7-10.1.9 (not identified in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "7efbcb2a90d4da2ca96471e185f7c3fdc4cc4abcd670882897eea329772ec820",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates a CHP installation in Flanders; the record is bounded to the operator.",
+        "blind": true
+      },
+      "notes": "Verified against art. 10.1.3 version 1414535 (from 2021-01-01, no end) and arts. 10.1.7 (1162386), 10.1.8 (1162387), 10.1.9 (1414539). Deadline 'voor 1 april', previous-year activity data and 31 December snapshot correct. The 29 May 2026 decree cites art. 10.1.3 of the Energy Decree 2009 only as legal basis and does not amend Energiebesluit art. 10.1.3. Neighbouring arts. 10.1.4 and 10.1.5 are parallel duties for other installations, not duplicates."
+    },
+    {
+      "propositionId": "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+      "inputSha256": "be5dddf9f6721c90f040fcea7f18cefe062629e6bcaf36d2c306e9dc5546c343",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89cc54a119fd4c59eeeedd30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28ef6e411f6d3d5f86a1011c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17a0aaa924e6e52834c1a1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61d314a00b05ae6397e26031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd036a002dc25f85d10f86db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2264b0a8f9bcc7887243e3cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0216af6eade6e8acd5e9762e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d56a9e74dfedfb440b981c21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-531ed98f84bd8b2c6500ced2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af7ed2d2b5fb3775fd67531b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6f9918e7ab17442f3eaa9f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f58d99488ea22445a4a8892",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fb75b52b7f3dde23e7a335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd971abcbf9d72aeda474bfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9939da64e95115f261b736",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "be5dddf9f6721c90f040fcea7f18cefe062629e6bcaf36d2c306e9dc5546c343",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as applicant for guarantees of origin for an installation with more than 1 MW of renewable capacity.",
+        "blind": true
+      },
+      "notes": "Verified against art. 6.2/3.3 version 1381621 (from 2019-08-17, no end), art. 6.2/3.14 version 1381632, art. 6.2/3.16 version 1424855 and art. 6.2/3.1 version 1424853. § 3 first and second paragraph, the exclusive 'meer dan 1 MW' boundary, the § 1 baseline and the gas (yearly) and heat/cold (biennial) derogations are correct; § 6 five-year rule correctly referenced. Not amended by the 29 May 2026 decree. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-2304299d-d8d3-4d72-84bc-181d532a0d58",
+      "inputSha256": "72abcd580e620cbaeca159b1ca1c4176b75c9d5861de81b0399bc58f37f2f81d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3342228a84fffcffffd85784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a917db3e2b4207e53e6fafd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfe83fcb3d24f4aba5100b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e4b11f079c961864f058007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4ce7163bef03e76fe7f2ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4262eecbafdc42486b36f221",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518de460682002824554ad79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "72abcd580e620cbaeca159b1ca1c4176b75c9d5861de81b0399bc58f37f2f81d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical premium for natural persons, non-profit associations, taxi-licence holders and car-sharing providers; a construction company as such was not an eligible recipient and the application window closed by 1 June 2021 at the latest.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.8.1 version 1414502 (from 2021-01-01, no end, only version). § 5 first paragraph trigger, three-year and two-year terms correct; the record correctly leaves the repaying party unstated and bounds the historical period (§ 4: 1 March 2021, extendable three times by a month). Successor of SPLIT lk-1a917db3; no other ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-91d2e16d-fe3d-4eea-891a-aad66cc9c8a7",
+      "inputSha256": "434a29a04739c3d81e2ac507e4576931662719c9eecda33ad673b504461ccfc1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3342228a84fffcffffd85784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a917db3e2b4207e53e6fafd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfe83fcb3d24f4aba5100b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518de460682002824554ad79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2304299d-d8d3-4d72-84bc-181d532a0d58": "72abcd580e620cbaeca159b1ca1c4176b75c9d5861de81b0399bc58f37f2f81d"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "434a29a04739c3d81e2ac507e4576931662719c9eecda33ad673b504461ccfc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical premium scheme closed for applications by 1 June 2021 at the latest; a construction company could be concerned only as a leasing company or owner of a vehicle for which the premium was granted, which the scheme's recipient list makes exceptional.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.8.1 version 1414502, § 5 second paragraph: owner, lessee and leasing company notify VEKA of the endings described in the first paragraph; no term or form set, as the record states. DEPENDS_ON target lk-2304299d digest recomputed and matches. Successor of SPLIT lk-1a917db3; no other ACTIVE duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1dd8c1c79be42f953ecd2401",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-1dd8-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:46:29Z",
+  "completedAt": "2026-12-16T20:48:59Z",
+  "assigned": [
+    "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+    "lk-96cad648-d312-42fc-9c10-cb34fcfe4935",
+    "lk-9a681e76-15af-468c-adfd-c95a13b17563",
+    "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
+    "lk-abdc3c2d-b5f6-4435-a46c-6ceb5490cf18",
+    "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+    "lk-c7aee0b2-97d1-49fe-92e6-287a802de3d3",
+    "lk-cf434c02-6499-45eb-a250-046101bf72c4",
+    "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded",
+    "lk-f456eb77-f2b9-4ad8-b89c-4bac2252d513"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+      "inputSha256": "d0f23ab7d6b7e405b7b8b4e6bdbef082ceb4e54db819bb5558d0f56ee8a70b22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 2, 14° a), third indent, covers only the continuity of public services that hold a right to use the public road under art. 89 or another legal provision; the title says 'public or emergency services' without that limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Say 'continuity of a public service with a statutory right to use the public road (art. 89 or another legal provision) or of the emergency services'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d0f23ab7d6b7e405b7b8b4e6bdbef082ceb4e54db819bb5558d0f56ee8a70b22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out urgent works on the Brussels public road relies on this definition to start without an execution permit.",
+        "blind": true
+      },
+      "notes": "Definition matches art. 2, 14° (risk under a) AND need under b)); art. 51 summary in limitations verified against the text. Arts. 2 and 11 in force since 1 October 2019; no amendments in the archived Justel text. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-96cad648-d312-42fc-9c10-cb34fcfe4935",
+      "inputSha256": "d23460b24c062c5a8935a1d9fbb2d84c51ede7f54e499549fc2120de46ef162c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 81 § 3, 3° concerns a permit holder who 'afziet van de uitvoering' (gives up the worksite) without filing the 'bericht van afzien' of art. 56; 'abandons' suggests walking off a site already started.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Use 'gives up (does not proceed with) a permitted worksite without filing the notice of renunciation of art. 56'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d23460b24c062c5a8935a1d9fbb2d84c51ede7f54e499549fc2120de46ef162c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors acting as applicant or its delegate on Brussels road worksites must file start notices and inform users and residents, sanctioned by this paragraph.",
+        "blind": true
+      },
+      "notes": "Range 100-12,500 euro and the five offences match art. 81 § 3. Non-split justified: one penalty paragraph with one range and one sanctioning procedure. Indexation by decree art. 44 verified; amounts are base amounts. Administrative fines follow the ordinance, not Criminal Code art. 78. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-9a681e76-15af-468c-adfd-c95a13b17563",
+      "inputSha256": "96ad40f8276b6bc64e1d1f1bc205e74a312692dbf23207602825e34edf94995b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the applicant's duty to file an execution declaration and its art. 49 deadlines with a separate rule for another actor: the road manager's discretionary power to impose special execution conditions limited to road usability (art. 48 § 1). It also lists as a 'condition' the art. 52 rule that a worksite exempt from special conditions needs no intervention of the road manager and must be completed on the day it starts; that is an independent obligation, not a condition of the declaration duty, so the Boolean structure misleads.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Keep this record for arts. 47 and 49 (applicant files the declaration with each competent road manager; content; three deadlines). Move art. 48 § 1 (road manager may impose special execution conditions, only on road usability) and art. 52 (simplified procedure: no manager intervention, worksite finished the same day it starts) into separate records linked by DEPENDS_ON, and keep art. 48 § 2 only as context for the 'starting day' deadline.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Government used art. 48 § 2: art. 24 of the implementing decree of 4 April 2019 exempts from special execution conditions worksites wholly outside carriageway and cycle path, max 50 m² work zone, completed within 24 hours, repaved within five working days (max three declarations per applicant, place and quarter), and the art. 10 § 2 one-off interventions. The record does not say which worksites fall under the 'starting day' deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation citing decree art. 24 as the exemption that triggers art. 49, 2°.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f63ca7606c62303063df7d6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfa586425a28e3be644e667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5c928854f6467cff483cde3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4f3c2973f443fad94c2528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403b7522f838e92730c09802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a607ef15341492e5f56abca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "96ad40f8276b6bc64e1d1f1bc205e74a312692dbf23207602825e34edf94995b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors doing minor or urgent Brussels road works exempt from a permit must file the declaration within these deadlines.",
+        "blind": true
+      },
+      "notes": "Deadlines and content verified against arts. 47-49 and decree art. 23; arts. 47-52 in force since 1 October 2019. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
+      "inputSha256": "99dd4dfab7fada1c330bab70666cd7b640ceba1b38c5bcaa45385c124fc4a189",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines independently amendable rules with different actors and consequences: repeat-offence doubling/tripling and caps (art. 81 § 7, offender), indexation of the amounts (art. 81 § 8 and decree art. 44, Government formula) and joint and several liability of all applicants on one site for paying the fines (art. 81 § 9, every verzoeker including persons who did not commit the infringement). Joint liability is a distinct consequence for a distinct actor and matters on its own to a contractor who is co-applicant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5", "e6", "e7"],
+          "proposedCorrection": "Split: (a) art. 81 § 7 repeat offences and the 100,000/150,000 euro caps; (b) art. 81 § 9 joint liability of all applicants on the same worksite for the fines; keep the indexation (§ 8, decree art. 44) as a limitation or separate financial record. Also move indexation out of 'exceptions': it is not an exception to the repeat-offence rule.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-858044432f0a2192f1583ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20593c0c10ea16f25e8dde37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "99dd4dfab7fada1c330bab70666cd7b640ceba1b38c5bcaa45385c124fc4a189",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor that is applicant on a Brussels road worksite can be fined repeatedly and be jointly liable for co-applicants' fines.",
+        "blind": true
+      },
+      "notes": "Text of §§ 7-9 and the decree art. 44 formula (index of month of imposition / index of month of publication) are quoted correctly; only the composition blocks. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-abdc3c2d-b5f6-4435-a46c-6ceb5490cf18",
+      "inputSha256": "1923e34c822426426c8d9d4749194cb04eaaaa58bcc33f99c8bd514ef5ac66c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0a770dad99dbe6ea0b1fd62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ae44d83f23de9e416a052e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e0ef82e3371720371ebc00d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e640d8bea41d7ef94d883a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government decree of 14 February 2019 (arts. 84-86 commencement and compensation rules) and the decree of 18 June 2025 listed by Justel for arts. 84-86: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1923e34c822426426c8d9d4749194cb04eaaaa58bcc33f99c8bd514ef5ac66c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirectly relevant: the level classification of a contractor's coordinated worksite phase in the execution permit can trigger compensation claims by neighbouring shops; the contractor does not pay.",
+        "blind": true
+      },
+      "notes": "Arts. 84 and 85 verified (fewer than ten FTE, 2 million euro, 29 consecutive calendar days, 180 days). Entry into force 25 March 2019 per art. 95 note. Limitation on the coordination title not being in force is correctly flagged. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+      "inputSha256": "b37d7a95d0ca39c1fc61edf17783612ecc23e3996727a83d6e74906eee15896f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89a4bc14346b7003d5f60f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-462c06bc4713b48df00691f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad3dd55470d3617b6beeb521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37448996c33a756b842bd569",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b37d7a95d0ca39c1fc61edf17783612ecc23e3996727a83d6e74906eee15896f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors acting as applicant on Brussels road worksites receive art. 68 orders and face ex officio substitution.",
+        "blind": true
+      },
+      "notes": "Art. 69 verified, including five working days from entry in the information system and the bar on further intervention; art. 68 trigger and decree art. 42 (30 working days, 15 %) checked. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-c7aee0b2-97d1-49fe-92e6-287a802de3d3",
+      "inputSha256": "15dfc971b8bc8a96276951c0c32bcf2557d57b2517b30d3e5f3f8c4eac0d7aee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 88 § 2 says the official designated by the Government must 'also' endorse and declare enforceable 'het uitgevaardigde bevelschrift'; the record limits this to writs issued by that official, which is a plausible but not certain reading (the French text was not archived for comparison).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that art. 88 § 2 requires the Government-designated official to endorse and declare the writ enforceable, and note that whether this extends to writs of the municipal collector was not established.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2983cd1e722c5b58c0f14ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00febc4a32d4d822fb089790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2248d7132323e57edd320352",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "15dfc971b8bc8a96276951c0c32bcf2557d57b2517b30d3e5f3f8c4eac0d7aee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that leaves fines, file fees or ex officio costs unpaid can be subject to a writ of execution.",
+        "blind": true
+      },
+      "notes": "Art. 88 § 1 grounds and registered service verified; decree art. 47 § 1 links art. 88 to the 2013 recovery-officials decree. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-cf434c02-6499-45eb-a250-046101bf72c4",
+      "inputSha256": "2cac09fbb9aba427f5737e5130034dc1d0dab51d28865c953ea4bbd21e06cfb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2cac09fbb9aba427f5737e5130034dc1d0dab51d28865c953ea4bbd21e06cfb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors starting permit-exempt Brussels road works or breaching permit conditions and site hours face these fines.",
+        "blind": true
+      },
+      "notes": "Range 100-18,750 euro and the five offences match art. 81 § 2. Non-split justified: one penalty paragraph, one range. Decree art. 39 § 1 1° and 2° a) entered into force on 1 December 2020 (decree art. 49 § 2); not material here. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded",
+      "inputSha256": "43022dbf1d0aac4ff4cd743fabb03e23e0dde2d198e58d4ca5b54b58c3effe16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 11 § 2, 2° exempts worksites the Government exempted 'because of their minimal importance or the lack of relevance of the requirement'; 'as minor' omits the second ground. The body states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Title: 'or for worksites the Government exempted for minimal importance or lack of relevance (decree art. 10)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-762ef082c06b8b4163261238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa8870c1067fda7d15ad612",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "43022dbf1d0aac4ff4cd743fabb03e23e0dde2d198e58d4ca5b54b58c3effe16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any contractor carrying out or commissioning works under, on or above the Brussels public road is a verzoeker needing an execution permit.",
+        "blind": true
+      },
+      "notes": "Arts. 2, 11 and 36 verified; decree art. 10 exemptions exist as stated in limitations. Arts. 2 and 11 in force 1 October 2019. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    },
+    {
+      "propositionId": "lk-f456eb77-f2b9-4ad8-b89c-4bac2252d513",
+      "inputSha256": "4c45fe92c28efadc71f557b63d64a1e06c1121803f66a9d521f4ee320d8d7ef4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 56 § 2 (no start while a request to change the start date is pending) is a separate prohibition, kept here as a 'condition'; non-split acceptable because actor, object (the start notice) and article are the same, but it is not a condition of the five-day filing duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move § 2 to a separate prohibition entry or note it as a linked rule rather than a condition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b81b97bd97f2c24d1ca2139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c45fe92c28efadc71f557b63d64a1e06c1121803f66a9d521f4ee320d8d7ef4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The permit holder or its delegate, often the contractor, must file the start notice for Brussels road worksites.",
+        "blind": true
+      },
+      "notes": "Art. 56 §§ 1-3, art. 54 lead-applicant rule and art. 4 time computation verified; art. 56 in force 1 October 2019. brussels-public-road-works-ordinance-2018 (Justel Dutch text, art. 95 entry-into-force notes) and brussels-road-works-implementing-decree-2019-04-04 (French text, arts. 10, 23, 24, 42, 44, 48, 49) read in full context."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

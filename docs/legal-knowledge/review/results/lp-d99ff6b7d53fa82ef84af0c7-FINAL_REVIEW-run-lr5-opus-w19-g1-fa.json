@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d99ff6b7d53fa82ef84af0c7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-g1-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8",
+  "startedAt": "2026-12-16T18:27:57Z",
+  "completedAt": "2026-12-16T18:30:53Z",
+  "assigned": [
+    "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+    "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+    "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+    "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+    "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+    "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+    "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935",
+    "lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f",
+    "lk-a50cfbe9-bb05-44e7-a46c-43dd60c8d645"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+      "inputSha256": "187bbd40e6f5aa2992d53c76b32c5a2bd0339a7ab37895b0384531a698194a1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6f54b4f5555349ba6bdca58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1"
+      ],
+      "attestation": {
+        "propositionSha256": "187bbd40e6f5aa2992d53c76b32c5a2bd0339a7ab37895b0384531a698194a1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62."
+    },
+    {
+      "propositionId": "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+      "inputSha256": "52800673af8cd2b9d2af4d19472459defe3a780d624c637ffc1bb47ed10f31f2",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Another ACTIVE record, lk-7016b71a-2f4a-42a2-af92-000000000139, states the same VLAREBO Annex I row 43.4 (category A, more than 20 MW) from the same instrument (the per-rubric Codex piece of Annex I carries identical row text and category to the consolidated version 1356683 cited here). Two active records for one annex row is a true duplicate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-81b07b52-33ee-41e1-b31c-ad6246415d89 (it carries the art. 21 commencement split and exclusions and the Annex I footnote imports); merge lk-7016b71a-2f4a-42a2-af92-000000000139 into it and retire lk-7016b71a-2f4a-42a2-af92-000000000139 as superseded.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1"
+      ],
+      "attestation": {
+        "propositionSha256": "52800673af8cd2b9d2af4d19472459defe3a780d624c637ffc1bb47ed10f31f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62. MERGE only for the duplicate lk-7016b71a-2f4a-42a2-af92-000000000139; content otherwise correct."
+    },
+    {
+      "propositionId": "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+      "inputSha256": "def30909546652712f80ee392c9fe0fe4ace4eed0b1914f3a2186c90407c3cb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01a9e18589a3176ed5a71227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1"
+      ],
+      "attestation": {
+        "propositionSha256": "def30909546652712f80ee392c9fe0fe4ace4eed0b1914f3a2186c90407c3cb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62."
+    },
+    {
+      "propositionId": "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+      "inputSha256": "c39f88e2d8c8eb76555080ec54b5bf174af4153c744a7668ac17570adfb18da9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75a3705da6fb6336f7edd42d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1"
+      ],
+      "attestation": {
+        "propositionSha256": "c39f88e2d8c8eb76555080ec54b5bf174af4153c744a7668ac17570adfb18da9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62."
+    },
+    {
+      "propositionId": "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+      "inputSha256": "7ef1448971a730dd84e3cc193ee73d509459c3fe85743a41baf8ef72015a8ad8",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Another ACTIVE record, lk-7016b71a-2f4a-42a2-af92-000000000146, states the same VLAREBO Annex I row 4.2 (category B, dip coating) from the same instrument (the per-rubric Codex piece of Annex I carries identical row text and category to the consolidated version 1356683 cited here). Two active records for one annex row is a true duplicate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-88716755-3149-41ac-a093-3d06318d9cfb (it carries the art. 21 commencement split and exclusions and the Annex I footnote imports); merge lk-7016b71a-2f4a-42a2-af92-000000000146 into it and retire lk-7016b71a-2f4a-42a2-af92-000000000146 as superseded.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d94f80cf0710c7d5819ef11b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1"
+      ],
+      "attestation": {
+        "propositionSha256": "7ef1448971a730dd84e3cc193ee73d509459c3fe85743a41baf8ef72015a8ad8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62. MERGE only for the duplicate lk-7016b71a-2f4a-42a2-af92-000000000146; content otherwise correct."
+    },
+    {
+      "propositionId": "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+      "inputSha256": "81875182e5a29ec28d114fa51e24a99f5715a8411fad5a7ef046fcd896fbdf45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitations say the start date of the Article 62 amendment by the decree of 16 October 2026 is not verified, but the archive holds Article 62 version 1553778 starting 6 December 2026 (previous version 1310286 ended 5 December 2026); the change only replaces the reference to the VLAREM I 'VLAREBO' column by column 8 of the DABM classification list and keeps the category A schedule (first investigation, then every twenty years).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that Article 62 version 1553778 applies from 6 December 2026 and that the amendment does not change the category schedule; Article 61 (category B) version 1310285 is unchanged.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition refers to the VLAREM I classification list and VLAREM title I annex 6 (parts 1 and 2, column 2) as in force on 31 May 2015 but, unlike the twin rows, does not say that neither is archived, so the threshold quantities and rubric exceptions are unknown in this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e15"],
+          "proposedCorrection": "Add that the 31 May 2015 VLAREM I classification list and VLAREM title I annex 6 are not archived, so the quantity thresholds and rubric-level exceptions stay UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1",
+        "VLAREM title I annex 6, parts 1 and 2, as in force on 31 May 2015"
+      ],
+      "attestation": {
+        "propositionSha256": "81875182e5a29ec28d114fa51e24a99f5715a8411fad5a7ef046fcd896fbdf45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62."
+    },
+    {
+      "propositionId": "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935",
+      "inputSha256": "012d0a888a532350fdf952c91bb445d2ed0073b5015ea3e65895d0aef63fef23",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Another ACTIVE record, lk-7016b71a-2f4a-42a2-af92-000000000152, states the same VLAREBO Annex I row 4.6 (category B, organic-solvent surface treatment above 150 kg/h or 200 t/year) from the same instrument (the per-rubric Codex piece of Annex I carries identical row text and category to the consolidated version 1356683 cited here). Two active records for one annex row is a true duplicate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-8e6e16e6-d1a0-4b73-834f-d776835a5935 (it carries the art. 21 commencement split and exclusions and the Annex I footnote imports); merge lk-7016b71a-2f4a-42a2-af92-000000000152 into it and retire lk-7016b71a-2f4a-42a2-af92-000000000152 as superseded.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitations say the start date of the Article 62 amendment by the decree of 16 October 2026 is not verified, but the archive holds Article 62 version 1553778 starting 6 December 2026 (previous version 1310286 ended 5 December 2026); the change only replaces the reference to the VLAREM I 'VLAREBO' column by column 8 of the DABM classification list and keeps the category A schedule (first investigation, then every twenty years).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that Article 62 version 1553778 applies from 6 December 2026 and that the amendment does not change the category schedule; Article 61 (category B) version 1310285 is unchanged.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1"
+      ],
+      "attestation": {
+        "propositionSha256": "012d0a888a532350fdf952c91bb445d2ed0073b5015ea3e65895d0aef63fef23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62. MERGE only for the duplicate lk-7016b71a-2f4a-42a2-af92-000000000152; content otherwise correct."
+    },
+    {
+      "propositionId": "lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f",
+      "inputSha256": "ce1daa32b39de0e2a17f56f70096308e81cfca1d12820913fafe86b3c1cf87e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7bc8552186f976ebb4474bf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1"
+      ],
+      "attestation": {
+        "propositionSha256": "ce1daa32b39de0e2a17f56f70096308e81cfca1d12820913fafe86b3c1cf87e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62. DEPENDS_ON lk-5ad870ce digest recomputed with legal-review.py proposition_digest and matches.",
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "15c3de28e0bffd5d7b439cbb59092ec4687362d9b06a4ccb221bc3d93a2c3c83"
+      }
+    },
+    {
+      "propositionId": "lk-a50cfbe9-bb05-44e7-a46c-43dd60c8d645",
+      "inputSha256": "b0dd7fa687fd50560d682131de0d48aa408b819960d6ed349a7e69ac9dded135",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (1)-(4))",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11°, and the column 8 classification list of art. 5.2.1, § 1"
+      ],
+      "attestation": {
+        "propositionSha256": "b0dd7fa687fd50560d682131de0d48aa408b819960d6ed349a7e69ac9dded135",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only as operator, owner or transferor of Flemish land on which an installation of this historical rubric was operated before 1 June 2015; no generic construction-site obligation follows.",
+        "blind": true
+      },
+      "notes": "Row text and category verified in Annex I consolidated version 1356683 (from 1 April 2019) and the matching per-rubric Codex piece; no future Annex I or art. 21 version archived. Art. 21 version 1494946 (from 12 February 2024) commencement split and five exclusions correctly stated; legend timing matches arts. 61/62. DEPENDS_ON lk-5ad870ce digest recomputed with legal-review.py proposition_digest and matches.",
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "15c3de28e0bffd5d7b439cbb59092ec4687362d9b06a4ccb221bc3d93a2c3c83"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8c3fa507-23b0-41b3-be3e-b8ed8fd81cbf",
+  "kind": "deadline",
+  "title": "Brussels road works ordinance art. 82 § 4: an offender who contests the sanctioning official's decision must appeal by petition to the civil court within two months of notification of the decision, on pain of forfeiture; the appeal suspends execution of the decision",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-96d3175ceddcc2a727518b63",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De overtreder die de beslissing van de sanctionerend ambtenaar betwist, moet binnen twee maanden na de kennisgeving van de beslissing bij wijze van verzoek een beroep instellen v��r de burgerlijke rechtbank, op straffe van verval. Dat beroep schort de uitvoering van de beslissing op."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-a0a770dad99dbe6ea0b1fd62",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 83. De administratieve boete dient te worden betaald binnen een termijn van twee maanden, te tellen vanaf de mededeling van de beslissing van de sanctionerend ambtenaar of van de in kracht van gewijsde gegane beslissing van de burgerlijke rechtbank."
+    }
+  ],
+  "actor": {
+    "text": "The offender who contests the decision of the sanctioning official.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Lodge an appeal by petition (verzoekschrift) with the civil court.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The offender contests the decision imposing the fine.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Within two months after notification of the decision, on pain of forfeiture; the appeal suspends execution of the decision.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Where the decision is appealed, the two-month payment period of art. 83 runs from the civil court's decision having the force of res judicata.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation (Dutch text) of the Brussels ordinance of 3 May 2018 on road works sites (bouwplaatsen op de openbare weg; SHA-256 4b17bfff…) and archived French Justel text of the implementing decree of the Brussels Government of 4 April 2019 (SHA-256 a66d566b…). Amendments after the archive date and the text in force on 16 December 2026 were not verified.",
+    "Entry into force: art. 49, § 1 of the archived implementing decree of 4 April 2019 puts the ordinance in force on 1 October 2019 except for listed provisions (Book II title 4 on coordination, the delegation subsection, arts. 45 and 62, Book VI on appeals, art. 80, § 4, second paragraph, and part of art. 91); art. 82 (Book VII, sanctions) is not among them.",
+    "Art. 83 (payment within two months) is stated in lk-387791d4-0916-4e66-b7c5-c75667dfe765. The competent civil court and procedure beyond 'bij wijze van verzoek' were not examined.",
+    "LR5 improvement 2026-12-16: split from lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0, which two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026) found joined independently amendable rules with different actors, triggers or consequences; this record states art. 82, § 4 (offender's appeal to the civil court) only, re-read in the archived text.",
+    "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the other language version.",
+    "Research proposition only, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 82, § 4 (two-month appeal to the civil court on pain of forfeiture, suspensive)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-2bca9bb8-9d62-4799-bf80-dc71f1478ff2",
+      "evidenceIds": ["e1"],
+      "note": "The appeal is against the decision of the sanctioning official taken under art. 82 § 2, stated in the target."
+    }
+  ],
+  "review": null
+}

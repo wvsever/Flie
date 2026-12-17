@@ -1,0 +1,627 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-85c350137ba32233ebff8e1d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-85c3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:02Z",
+  "completedAt": "2026-12-16T12:46:00Z",
+  "assigned": [
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+    "lk-619c8837-a564-4965-909c-52318a047e40",
+    "lk-6da8e97e-1165-4022-873b-e67a73a71ffc",
+    "lk-8659edb3-2f01-4f72-ad55-65078dd96266",
+    "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+    "lk-ab054304-95f8-4a0c-bf06-5ed5f10ee800",
+    "lk-c11ee2b7-9c98-4fec-93d2-335594655ebc",
+    "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+    "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "a4335f55b7af48d0b24df78b887e27d8079c3c2218eb478dc05d1832cfc6ff14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation still says the royal decree of 25 November 1991 'was not re-read for this proposition', while later limitations and the cited evidence (arts. 133, 137, 138bis RD; art. 87 MD) show it was read. Historical note now misleading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e18", "e19"],
+          "proposedCorrection": "Mark the first limitation as superseded by the 14-15 December 2026 reconciliation lines or drop the 'not re-read' clause.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record combines E21 guidance triggers, the art. 137 §1 2° c) certificate duty and the art. 138bis §1 electronic transmission and copy duty. Acceptable as one act (ASR scenario 2 is the electronic form of the art. 137 §1 2° c) certificate), but the art. 138bis copy duty is independently amendable; consider a successor record if it is reused elsewhere.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e18", "e19", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d35ac24e49240a85eda1f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "socialsecurity.be ASR scenario 2 instructions 2026/4 (not archived; cited only as web comparison)"
+      ],
+      "attestation": {
+        "propositionSha256": "a4335f55b7af48d0b24df78b887e27d8079c3c2218eb478dc05d1832cfc6ff14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "E21 concerns economic temporary unemployment of PC 124 construction workers, and RD art. 137 §1 2° covers suspensions under arts. 49-51 and 77/4 of the 1978 Act used in construction.",
+        "blind": true
+      },
+      "notes": "Checked art. 133 §1 4° a)-d), art. 137 §1 2° b)/c) (a) repealed from 1 January 2025), art. 138bis §1 as amended by RD 9 July 2024, MD art. 87 3°. Guidance is labelled as guidance; binding cross-reference correctly limited to a), b), c); d)-only case left UNKNOWN. No blocking defect."
+    },
+    {
+      "propositionId": "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+      "inputSha256": "b451fa92f7aa2682aed7115908870a13a100840500cd5ea99c3f46a5e5f8b4e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action states the paper control card C3.2A-bouw duties (carry the card, record work before starting, hand it to the payment institution) as an obligation without any validity end. The binding RD of 9 July 2024 (arts. 1, 2, 7) replaced art. 71ter §4 RD 1991 from 1 January 2025 and kept the paper-card regime only under art. 7 §§2-3 conditions until 30 June 2025 (movable by the Minister to 31 December 2025 at the latest); MD 9 July 2024 repealed MD arts. 83-86bis. Only the art. 6 sheltered/social/custom workshops committee is excluded. For PC 124 these duties are therefore historical, and the binding text exists in the archive and must lead; the record leaves guidance leading and puts the legislation in 'exceptions'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e11", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Restate as a historical guidance record: valid for construction only until the art. 7 transition ended (30 June 2025, or a later ministerial date no later than 31 December 2025, which is UNKNOWN), with the RD/MD of 9 July 2024 leading; move the electronic-card rule to lk-d5c114f0 and mark the current paper-card obligation as not applicable to PC 124 after the transition.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'The employer may not issue a new card because the worker made crossings-out' is a guidance statement on a repealed paper procedure; it is not a condition of the worker's duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move to a historical note or drop."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f19f75b0b9a7b0f32915d0ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision (if any) moving the 30 June 2025 transition date under RD 9 July 2024 art. 7 §4 (not archived)",
+        "Former wording of MD 26 November 1991 arts. 83-86bis before repeal (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b451fa92f7aa2682aed7115908870a13a100840500cd5ea99c3f46a5e5f8b4e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "E21 describes PC 124 construction workers; the RD of 9 July 2024 applies to construction since it excludes only the sheltered/social/custom workshops committee.",
+        "blind": true
+      },
+      "notes": "Evidence quotes are accurate; the defect is currency/authority: an obsolete guidance duty is presented as an obligation while the archived binding text shows it ended for construction."
+    },
+    {
+      "propositionId": "lk-619c8837-a564-4965-909c-52318a047e40",
+      "inputSha256": "4eef69ac527b7caf893571b2c75097881048fcc6fdce17f7b2ce54f1903435c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The worker-infringement examples are not a condition of the employer examples; they are context. Also the listed worker infringements ('not in possession of the control card') refer to paper-card wording that for construction is now an electronic eC3.2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Move the worker examples to limitations as context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-030838670f60b112233c3da5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4eef69ac527b7caf893571b2c75097881048fcc6fdce17f7b2ce54f1903435c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The SIOD checklist is the construction-sector inspection checklist and concerns employers applying temporary unemployment in construction.",
+        "blind": true
+      },
+      "notes": "Kind 'reference', guidance correctly labelled as non-exhaustive guidance creating no obligation; quotes verified in p-030838670f60b112233c3da5 and p-42a4c22da02b9d712d7d5688."
+    },
+    {
+      "propositionId": "lk-6da8e97e-1165-4022-873b-e67a73a71ffc",
+      "inputSha256": "cbcd27b1d35f0986ea31024c64c91cdbf9c63893eff67bd87fe10f3c9eabb329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. 133 RD was not checked and the hypotheses are unknown; art. 133 §1 4° a)-d) is archived and readable (p-4119770423d9dea987d8737e). The '[5 ...]5' deletion in MD art. 87 3° is not resolved but the 4° hypotheses are.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Resolve the condition by naming art. 133 §1 4° a)-d) and note that b)/d)-only applications are filed ex officio by the payment institution."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "MD art. 87 first paragraph 8° b) and e) also allow the personal declaration C109 when the forms cannot be obtained (in time); not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add as a context exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-912127301f9f5b88179381ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cbcd27b1d35f0986ea31024c64c91cdbf9c63893eff67bd87fe10f3c9eabb329",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment benefit applications concern construction workers placed in temporary unemployment by PC 124 employers.",
+        "blind": true
+      },
+      "notes": "MD art. 87 3° and the electronic-transmission paragraph verified; chapter XVI repeal by MD 9 July 2024 verified. Kind 'definition' is unusual for a procedural rule but not material."
+    },
+    {
+      "propositionId": "lk-8659edb3-2f01-4f72-ad55-65078dd96266",
+      "inputSha256": "df2edc11f06182534c29a4c53ed800e9cccb6b33189c07397d11023962b5eb17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "'Interrupts (stuit)' could be read as a pause; the French text (unemployment-ministerial-decree-1991-11-26-fr art. 34) says two consecutive weeks of full resumption make a new three-month period run.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that the three-month period restarts after two consecutive weeks of full resumption, citing the French version."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88da1d317f85b3d1a10bb0d3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df2edc11f06182534c29a4c53ed800e9cccb6b33189c07397d11023962b5eb17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to workers temporarily unemployed under the 1978 Act, which includes construction workers (bad weather, economic, force majeure).",
+        "blind": true
+      },
+      "notes": "Read Act of 18 July 2025 art. 197 (replaces MD art. 34 first paragraph) and art. 207 (sections 1-3 of the chapter in force 1 March 2026); no transitional rule found for art. 34 in arts. 208-216. RD art. 59 delegates to the Minister."
+    },
+    {
+      "propositionId": "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+      "inputSha256": "6f561213ff471ec703de1dd1fd37113b5139b1a06b5dbf1798a5bb9b59949dd8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record cites RD art. 118 §3 for the revision rule but omits its third paragraph in the same paragraph: the revision does not apply when, cumulatively, the worker resumed work after 30 June 2000 aged at least 45, the earlier wage basis is higher than the last wage, and the application does not follow a voluntary reduction of weekly working time. T66 also mentions the 45+ choice. The revision rule is stated as unconditional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Add the art. 118 §3 third-paragraph exception (binding) and the T66 45+ choice (guidance) as exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The first condition states the guidance boundary ('more than 36 months without temporary unemployment') and the second condition asserts the Dutch T66 'says the same in clear words' as the binding art. 133 §1 4° a). It does not: the decree uses an interruption of receipt of temporary-unemployment benefits of at least 36 calendar months (inclusive), T66 uses more than 36 months without temporary unemployment (exclusive, different object). The binding text must lead and the difference be recorded, not declared identical.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e15", "e19"],
+          "proposedCorrection": "State the trigger in the words of art. 133 §1 4° a) (at least 36 calendar months without receiving temporary-unemployment benefits) and record the T66 wording as differing guidance (documentation-only conflict under D-047877e9, since Flie calculates nothing).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "Art. 114 RD was replaced in full by the Act of 18 July 2025 art. 169 from 1 March 2026 (and amended by the Act of 22 March 2026 art. 9); the record cites §6 without that version date. Art. 111 A1/A2 were also replaced from 1 March 2026; ceiling C is unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add the version-in-force date (1 March 2026) for art. 114 §6."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812e7d89a3f267fa8b08755e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official notice of the pivot-index rank reached (index multiplier 1.8114) - not archived",
+        "RVA infosheet T32 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6f561213ff471ec703de1dd1fd37113b5139b1a06b5dbf1798a5bb9b59949dd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary-unemployment allowances concern construction workers placed in temporary unemployment; Flie only explains them.",
+        "blind": true
+      },
+      "notes": "Ceiling EUR 3,571.18 and daily amounts are correctly labelled guidance; statutory ceiling C 75.8270 at pivot 103.14 verified in art. 111."
+    },
+    {
+      "propositionId": "lk-ab054304-95f8-4a0c-bf06-5ed5f10ee800",
+      "inputSha256": "192627de938e37f71ea57d15ea67ca3e73add5c0e575a82099dcffaf24ff6992",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition restates the operative content of MD arts. 34 and 35, which are separate records (lk-8659edb3, lk-c11ee2b7). As a 'reference' record about the delegation this is tolerable, but the duplicated content should point to those records rather than restate them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Reduce the condition to a pointer to lk-8659edb3 and lk-c11ee2b7."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e0627ebf739fc0a4dc3ffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ec64ecdcf1d9b6961944c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88da1d317f85b3d1a10bb0d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3eec33325796ce02194f1cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55d861bce5b7cd2f26e957c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "192627de938e37f71ea57d15ea67ca3e73add5c0e575a82099dcffaf24ff6992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 57 and 59 RD apply to all temporarily unemployed workers, including construction workers.",
+        "blind": true
+      },
+      "notes": "RD arts. 57, 59 and MD chapter VII arts. 34-36 (NL and FR) verified; art. 34 replacement by Act 18 July 2025 art. 197 in force 1 March 2026 verified in the archived act (art. 207)."
+    },
+    {
+      "propositionId": "lk-c11ee2b7-9c98-4fec-93d2-335594655ebc",
+      "inputSha256": "d2d23db1c2da2d31d63253d444fc98f5b8dddc30d6d67f725953635d831b70e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc3750937ef31ef23af1cefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d2d23db1c2da2d31d63253d444fc98f5b8dddc30d6d67f725953635d831b70e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction workers who must register under MD art. 34 after three months of temporary unemployment.",
+        "blind": true
+      },
+      "notes": "MD art. 35 (in force 1 September 2022, unchanged by the Act of 18 July 2025) verified; condition correctly limited to the art. 34 registration case."
+    },
+    {
+      "propositionId": "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+      "inputSha256": "6ce3fdbf4470ac1d47620f87c43190099989fad713be87bd4e0493090344c321",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action leads with E21 guidance that the worker completes the eC3.2 'from the first unemployment day' and that the employer 'may no longer' hand out paper cards. For the record's own scope (construction) the binding RD art. 71 fifth paragraph requires a PC 124 worker to meet the art. 71 duties always, whether or not the contract is actually suspended, and RD 9 July 2024 art. 7 §3 words the employer side as no longer being bound to deliver paper cards, not a prohibition. The record itself says the guidance start rule does not describe the construction worker's duty, so the operative action contradicts its own condition; archived binding text must lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5", "e10", "e11", "e18"],
+          "proposedCorrection": "Rewrite the action: under RD art. 71ter §4 (in force 1 January 2025) a temporarily unemployed worker claiming under arts. 106-108 meets the art. 71 duties through the electronic application; under art. 71 fifth paragraph a worker of a PC 124 employer meets them always, irrespective of actual suspension. Keep E21's 'first unemployment day' and 'may no longer hand out' only as guidance wording in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69425b5636551174b110db5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision (if any) moving the 30 June 2025 transition date under RD 9 July 2024 art. 7 §4 (not archived)",
+        "RVA worker leaflet T79 (cited only in limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "6ce3fdbf4470ac1d47620f87c43190099989fad713be87bd4e0493090344c321",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 71 fifth paragraph RD expressly concerns workers of employers under the joint committee for construction.",
+        "blind": true
+      },
+      "notes": "Art. 71, 71ter §4, RD and MD of 9 July 2024 arts. 1-7 / 1-2 verified; construction paragraph is now the fifth paragraph after the 2024 insertion."
+    },
+    {
+      "propositionId": "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d",
+      "inputSha256": "afa57caeffc090c5c363ecb6b94d077be584a81925b6c42ee6b615117e7aab63",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record combines the benefit rate rule (RD 25 November 1991 art. 114 §6, actor: RVA/payment institution, beneficiary worker) with the 26.75% withholding-tax rule (annex III to the RD implementing the Income Tax Code 1992, nr. 79.2.2, actor: debtor of the income, also covering extra-statutory supplements). These are independently amendable rules in different instruments with different actors; the annex is replaced each income year.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e10", "e11"],
+          "proposedCorrection": "Split the withholding-tax rule (annex III nr. 79.2.2, income from 1 January 2026) into its own record; keep this record on the art. 114 §6 rates.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action says 60%/65% applies to 'all forms' of temporary unemployment 'whatever the family situation', omitting exceptions in the same article: art. 114 §6 third paragraph (worker receiving the income-guarantee allowance: daily amount equals the reference allowance divided by 26, also mentioned in the cited T66 passage) and §7 (apprentice: amount of art. 124 first paragraph). Construction uses alternating-training apprentices.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add the §6 third-paragraph and §7 exceptions with the binding text leading.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'From 1 January 2024' comes only from guidance; the binding art. 114 was replaced in full by the Act of 18 July 2025 art. 169 from 1 March 2026. The current statutory text should carry that version date; the earlier date stays guidance/unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add the 1 March 2026 version date for art. 114 §6 and label 1 January 2024 as guidance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecf16a498c0cdbb2d4e503f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52df1ab2bf9c1103f723d2b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decree that introduced the 60%/65% rates from 1 January 2024 (not archived)",
+        "Annex III versions for income before 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "afa57caeffc090c5c363ecb6b94d077be584a81925b6c42ee6b615117e7aab63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary-unemployment benefit rates and their withholding affect construction workers and the supplements construction employers and funds pay.",
+        "blind": true
+      },
+      "notes": "Rates verified in art. 114 §6 (current wording from 1 March 2026) and withholding in annex III nr. 79.2.2."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -18,6 +18,8 @@ const DEFAULTS: CompanyChoices = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  economicNoticeCount: null,
+  economicNoticeAdvice: null,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -25,6 +27,7 @@ const DEFAULTS: CompanyChoices = {
     invoiceArchive: null,
     workerInvoiceFields: null,
     workerScreens: null,
+    economicNotice: null,
   },
   version: 0,
 };
@@ -86,6 +89,7 @@ describe('CompanyChoicesPage', () => {
       'Invoices: Flie as the company’s archive',
       'Receipts: supplier and invoice number from workers',
       'What a worker’s phone shows',
+      'Economic unemployment: which days count for the notice',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -161,6 +165,8 @@ describe('CompanyChoicesPage', () => {
       workerTrips: false,
       workerMaterials: false,
       workerSignature: true,
+      economicNoticeCount: null,
+      economicNoticeAdvice: null,
       version: 0,
     });
     request.flush({
@@ -177,6 +183,48 @@ describe('CompanyChoicesPage', () => {
     expect(root.textContent).toContain('Choices saved.');
     expect(root.textContent).toContain('by Alex Admin.');
     expect(root.textContent).toContain('Switching this off later deletes nothing');
+  });
+
+  // ADR 0064 amendment, D-047877e9: no legal instrument says which days count, so the notice
+  // count is unknown until the company records its own, with the kind of adviser where given.
+  it('records the company’s own notice count for economic unemployment, unknown by default', async () => {
+    await render();
+    expect(radio('economicNoticeCount', 'unknown').checked).toBe(true);
+    expect(radio('economicNoticeCount', 'unknown').closest('label')?.textContent).toContain(
+      'default',
+    );
+    expect(root.querySelector('#economic-advice')).toBeNull();
+    expect(root.textContent).toContain('ten laatste vier werkdagen op voorhand');
+    radio('economicNoticeCount', 'weekdays').click();
+    fixture.detectChanges();
+    const advice = root.querySelector<HTMLSelectElement>('#economic-advice');
+    if (advice === null) throw new Error('no adviser');
+    advice.value = 'social-secretariat';
+    advice.dispatchEvent(new Event('change'));
+    expect(root.textContent).toContain('your company’s own value, not validated');
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({
+      economicNoticeCount: 'weekdays',
+      economicNoticeAdvice: 'social-secretariat',
+      version: 0,
+    });
+    request.flush({
+      ...DEFAULTS,
+      economicNoticeCount: 'weekdays',
+      economicNoticeAdvice: 'social-secretariat',
+      changes: {
+        ...DEFAULTS.changes,
+        economicNotice: { at: '2026-12-16T09:00:00Z', byName: 'Alex Admin' },
+      },
+      version: 1,
+    });
+    await settle(fixture);
+    expect(radio('economicNoticeCount', 'weekdays').checked).toBe(true);
+    expect(root.querySelector<HTMLSelectElement>('#economic-advice')?.value).toBe(
+      'social-secretariat',
+    );
   });
 
   it('does not save a period outside 1 to 30 years', async () => {

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
   "kind": "financial",
   "title": "Brussels road works ordinance art. 81 §§ 7-9: for a second identical infringement within one year after a final administrative conviction the minimum and maximum fines of §§ 1-4 are doubled, and for each further infringement within a year of the conviction for the second they are tripled (cumulation caps 100,000 and 150,000 euro); the Government may index the amounts, and art. 44 of the implementing decree of 4 April 2019 indexes them from the month of its publication to the month the fine is imposed; all applicants on the same site are jointly liable for the fines",
@@ -118,6 +118,7 @@
     "Joint liability (solidair) binds persons with the status of applicant on the same site; whether a subcontractor without that status is covered was not established. A contractor's contractual recourse is not addressed.",
     "The indexation formula is quoted from the archived French Justel text of the implementing decree (published 29 April 2019); whether it applies to the cumulation caps as well as to the ranges is not said, and the index figures and the amounts applying on 10 December 2026 were not verified.",
     "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the French text.",
+    "LR5 improvement 2026-12-16: split into lk-e94d35d1-4855-4613-814b-cecb678e494b (§ 7, repeat offences and caps), lk-96e78d38-489d-490d-8199-b74867bd441a (§ 9, joint liability of applicants) and lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e (§ 8 and decree art. 44, indexation); this record is kept as history and should not be used.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -128,14 +129,14 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "99dd4dfab7fada1c330bab70666cd7b640ceba1b38c5bcaa45385c124fc4a189",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 81 §§ 7-9 unchanged; the added art. 44 indexation formula of the 2019 decree is quoted exactly."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the repeat-offence doubling and tripling with caps (art. 81, § 7), the indexation of the amounts (§ 8 and decree art. 44) and the joint liability of all applicants for the fines (§ 9); two blind Opus initial reviews (run-lr5-opus-w21-1dd8-a and -b, 16 December 2026) found them separate rules with different actors. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+      "lk-96e78d38-489d-490d-8199-b74867bd441a",
+      "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e"
+    ]
   }
 }

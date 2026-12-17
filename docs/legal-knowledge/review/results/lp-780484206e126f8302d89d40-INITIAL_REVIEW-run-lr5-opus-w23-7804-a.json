@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-780484206e126f8302d89d40",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-7804-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "92064923ba1cfd0f4478f3f9bff242902a060848",
+  "startedAt": "2026-12-17T00:23:24Z",
+  "completedAt": "2026-12-17T00:26:23Z",
+  "assigned": [
+    "lk-89b6c972-59ea-4061-b6e9-07c0fcfc398e",
+    "lk-8ad10d4e-eb25-4348-9d18-4e581ba43f43",
+    "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+    "lk-8dd7889d-af6a-4fb1-a544-18723cc51335",
+    "lk-8f4c20e9-9d37-4f15-a0e6-5a32c7b9d814",
+    "lk-92db15a6-c9e6-4ad2-8b10-a3f976e41d25",
+    "lk-945cff76-ad4f-4420-ac16-2a2dd4e5f6a7",
+    "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+    "lk-979efdf8-ebc0-419e-a15b-d0f7d4e5f6a7",
+    "lk-98b4b963-e73a-4fdb-a07f-3194d4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-89b6c972-59ea-4061-b6e9-07c0fcfc398e",
+      "inputSha256": "40aefddf204c904d325a65f2a19c1c29faaf42e601eed9d48fa77a00e52d325b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7.13.1 (version 1527313, from 19 June 2025, no end date or future version) has two derogations from the first-paragraph rule that the record leaves out: where coupling plug-in solar panels needs no AREI inspection, commissioning is deemed to be the first detection by the distribution system operator from digital-meter data or, failing detection, the network user's notification; and where the network operator objectively finds energy fraud (Energy Decree art. 1.1.3, 40°/1, c)), the operator sets the commissioning date 'in afwijking van het eerste lid'. The exceptions array is empty and the action only says 'subject to the special cases in the article'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both derogations as exceptions with quotes from p-f95007a6ebb61a4c924a33ae (plug-in panels: deemed dates 1° detection, 2° notification; fraud: network operator determines the date), or state them explicitly as excluded and linked to separate records.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 7.13.1 sits in title VII, chapter XIII, which covers decentralised production installations from renewable sources and CHP with a nominal power of at most 10 kVA (netting and minimum return-supply compensation). The title and actor do not state this limit, and the actor field names a date rather than a party.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name chapter XIII and the 10 kVA scope in title or conditions; replace the actor with 'not applicable (definition)' or the parties that use the date (network user, DSO, supplier).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6335e5fb2627cd1a69946534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95007a6ebb61a4c924a33ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ca85720a8684931892f30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "40aefddf204c904d325a65f2a19c1c29faaf42e601eed9d48fa77a00e52d325b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Quote verified against version 1527313. Chapter XIII heading read in the archive table of contents. Not amended by the decree of 29 May 2026."
+    },
+    {
+      "propositionId": "lk-8ad10d4e-eb25-4348-9d18-4e581ba43f43",
+      "inputSha256": "6c612f68ec23acc48d15fc1c2a18ced80bfd94184b5041c9846ef85df4fc1e9d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The 60-day period of art. 7.11.3, § 4 (version 1526516, from 20 May 2025, no end or future version) applies only to projects selected in a call under title VII, chapter XI: new solar installations in Flanders with inverter AC power above 25 kW, or onshore wind turbines above 10 kWe up to and including 300 kWe (art. 7.11.1, § 1), where no green power certificates are or can be granted. The record (title 'Selected project security filing period', actor 'Selected beneficiary') does not name the scheme or the installation scope, so it reads as a general support rule. Art. 7.11.1, § 2 makes the scheme recurring (calls at least every eighteen months for some categories); individual ministerial calls are not archived, so whether a call is open now is unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the chapter XI call scheme and the art. 7.11.1, § 1 installation scope in title, actor and conditions; add a limitation that the scheme operates through periodic ministerial calls that are not archived, so current call periods are unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The same sentence chain sets the consequence of missing the deadline: the applicant is excluded from the chapter XI call for one year from service of the decision. Sibling lk-39c9e953-6784-4cda-82e2-6f2358b91764 states that this exclusion is recorded here, but it is not. The timing array is also empty although the record is a deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the one-year exclusion as consequence (quote from p-b719c1c8ac02a8a777a3f678) and put the 60-day period in timing, counted from service (betekening) of the decision of § 3, tenth paragraph.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecf43a8fbdd277a399c90840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b719c1c8ac02a8a777a3f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-334463479cb2deee4dc8f1bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial call decisions under Energiebesluit art. 7.11.1, § 2 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6c612f68ec23acc48d15fc1c2a18ced80bfd94184b5041c9846ef85df4fc1e9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Quote verified. The security amount (7.5%, at least EUR 2,000) is in sibling lk-39c9e953 (distinct claim, not a duplicate). Not amended by the decree of 29 May 2026."
+    },
+    {
+      "propositionId": "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+      "inputSha256": "7db13f3e332e7b247a0b6bbf893a80994bcfa8f6901ed4d4eb2d5e00ca6680a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 88 of the ministerial decree of 28 December 2018 (version from 19 December 2022, the only version archived) implements the delegation, but it is not a condition of the minister's power under art. 9.1.32, § 2. Its content is already stated as a separate obligation in lk-bca99eb1-7d65-4721-a8f6-6828c5dbf14a.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the art. 88 text from conditions to limitations or a relationship to lk-bca99eb1-7d65-4721-a8f6-6828c5dbf14a.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ec5adbee88f494fa282b8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-178946586d0394fad5f95734",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7908203bfcd3cc5d4df1de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc8e9fed9e8fa6e8294d4a28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f169496f18afcd46bead69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d360b2ccccb92167894800c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7db13f3e332e7b247a0b6bbf893a80994bcfa8f6901ed4d4eb2d5e00ca6680a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An enabling provision addressed to the Flemish minister; the implementing duty is on the EPB reporter, not on a construction contractor as such.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.32 version 1454279 (from 10 September 2022) checked; no future version and not amended by the decree of 29 May 2026. Within the EPB chapter (title IX, chapter I)."
+    },
+    {
+      "propositionId": "lk-8dd7889d-af6a-4fb1-a544-18723cc51335",
+      "inputSha256": "7b9842612cbc6873c3507a0e33019aeafa9e77f7f14a291ad3d2ca7a40edf368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The art. 66 transitional rule of the decree of 29 May 2026 concerns applications under art. 6.4.1/5/2, §§ 1, 2 and 4. The ten-year bar covers premiums under arts. 6.4.1/1/1 and 6.4.1/5/1, and the fourth paragraph of § 3 is worded the same in version 1545978 (from 1 January 2027). The transitional rule therefore does not change this rule. Successor lk-bff6e9cc-5066-4ff8-b42b-7573220947cd is a correct twin, not a duplicate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the ten-year wording is unchanged from 1 January 2027 and that art. 66 does not affect it.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Several premium categories in arts. 6.4.1/1/1 and 6.4.1/5/1 are limited to applications made before 1 July 2025 or up to 28 February 2026. The record does not say that the bar matters only where a premium category is still open for applications.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the open application periods of the underlying premiums are set per category in arts. 6.4.1/1/1 and 6.4.1/5/1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7b9842612cbc6873c3507a0e33019aeafa9e77f7f14a291ad3d2ca7a40edf368",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the investor in its own non-residential building for premiums under art. 6.4.1/5/1, which this repeat-application bar covers.",
+        "blind": true
+      },
+      "notes": "Quote verified against version 1527401 (2025-07-01 to 2026-12-31). Five-year sibling lk-9f291f8a is a distinct rule."
+    },
+    {
+      "propositionId": "lk-8f4c20e9-9d37-4f15-a0e6-5a32c7b9d814",
+      "inputSha256": "54c353177783daac29bcf346564696daca86d500b7dc04f06b36702c3d4905e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The rules for keeping the recognition are in separate articles and are not referenced: annual training (art. 8.1.1/2) and passing the central exam at least every five years (art. 8.1.1/3, version from 20 July 2026). Recognition of a legal person is in art. 8.1.1/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name arts. 8.1.1/1, 8.1.1/2 and 8.1.1/3 in limitations as separate rules.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bba8ab5eababfd8a5afd3766",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b42cae62140f68cc8e49dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76ef5d20c98565943a15292d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54c353177783daac29bcf346564696daca86d500b7dc04f06b36702c3d4905e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Recognition conditions for EPC energy experts type A/D; this is not a duty of a construction company as employer or contractor.",
+        "blind": true
+      },
+      "notes": "Art. 8.1.1 version 1431002 (from 1 January 2025), no future version; conjunctive conditions 1° (type A only), 2° and 3° correctly stated."
+    },
+    {
+      "propositionId": "lk-92db15a6-c9e6-4ad2-8b10-a3f976e41d25",
+      "inputSha256": "a2561bd2de69cb5c3aefa35cb510a17313a118ec966f41fce83bcb7089c7391c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-931d380e7e54a100c7b454ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a2253a8cda9ee0c41eafd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a8057ae51bfcd332c3f31e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a2561bd2de69cb5c3aefa35cb510a17313a118ec966f41fce83bcb7089c7391c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Access rule for EPC type A energy experts to the certificate database; it does not bind a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.2, § 1 version 1431009 (from 20 August 2021), no future version or amendment by the decree of 29 May 2026; employee and common-parts exceptions correctly stated."
+    },
+    {
+      "propositionId": "lk-945cff76-ad4f-4420-ac16-2a2dd4e5f6a7",
+      "inputSha256": "fcee1b080393bd8747ce31664af0c95673661ccc5979a329e42c875a92918e03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Only items 1° and 2° of the ten mandatory contract contents are quoted. The cross-reference 'Energiedecreet van 8 mei 2006' in the archived text appears to be an error for 2009; the limitation flags this correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Optionally cite items 3° to 10° or state that the list has ten items.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec83b66394d2917601d52ce8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945cff76ad4f34204c162a2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459e3f7fe231ba0cdc2621a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fcee1b080393bd8747ce31664af0c95673661ccc5979a329e42c875a92918e03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty is on the electricity/gas network operator that uses a processor for metering data, not on a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 3.1.60 version 1377048 (from 21 June 2019), no future version. Rules for sub-processors in the same article are separate."
+    },
+    {
+      "propositionId": "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+      "inputSha256": "6953c6a9145010e8f3fe08fc6dc0f93d44168d05a1b34f9308c853d46f81ba2f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 3.1.61, § 3 places separate duties on different actors. Paragraphs 1 and 2 require the network operator to keep the meter data in a separate database that is not linked and is accessible only to the parties of Energy Decree art. 4.1.22/5. Paragraph 3 (quoted as e3) requires the parties with access to process the data only for the tasks of arts. 4.1.22/6 to 4.1.22/12 or another legal obligation, and not to combine them with other data. The record gives one actor (network operator) and merges the operator's linking exception with the parties' combining exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep this record for the network operator's separate-database and access-restriction duty (e1, e2). Split e3 into a new record whose actor is the parties with access under art. 4.1.22/5, stating the purpose limitation and the ban on combining except where needed for those tasks or another legal obligation.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Section 3 also requires the operator to publish a list of the cases where combining is allowed, and requires appropriate security with pseudonymisation and encryption as far as possible. These are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention these duties as uncovered in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8ba08e59d2efc77a0b27b9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bb1ee39739d8713b1f0210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964ecd31950fe025a6d8b53e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6953c6a9145010e8f3fe08fc6dc0f93d44168d05a1b34f9308c853d46f81ba2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duties of network operators and access parties for meter data; they do not bind a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 3.1.61 version 1377049 (from 21 June 2019), no future version. Energy Decree art. 4.1.22/5 is archived (flemish-energy-decree-2009) but was not read for the party list."
+    },
+    {
+      "propositionId": "lk-979efdf8-ebc0-419e-a15b-d0f7d4e5f6a7",
+      "inputSha256": "57e75f9abab7446fb7daa39774934b0c8c4fc5ae93dda5127fca1d85cc0b6aae",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 6.2.3 has three separate rules: (1) CHP certificates are granted only for savings from a qualitative CHP installation in the Flemish Region meeting annex I; (2) installations above 1 MW electrical or mechanical power keep receiving certificates only if a new inspection report is submitted every two years; (3) VEKA may inspect at any time. Rule (2) has its own trigger (>1 MW), recurring timing and consequence, but the record merges it with rule (1) in one action and leaves timing empty. The condition 'meets qualitative CHP conditions' is tied to evidence e2 and e3 that do not support it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the eligibility rule (e1: Flemish location and annex I qualitative CHP; reference efficiencies set by the minister) and (b) the biennial inspection-report condition for installations above 1 MW (e2, timing: every two years). Keep the VEKA inspection power (e3) as context or as a separate authority-power record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6.2.3/1 removes certificates during negative day-ahead prices (at least 6 consecutive hours until 31 December 2026; at least a quarter-hour from 1 January 2027, version 1551288), except for installations below 500 kW. It is not referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation referring to art. 6.2.3/1 and its version change on 1 January 2027.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a4b09e2bd864e8c79ed5b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit annex I (qualitative CHP conditions) and the ministerial reference-efficiency decision (not read/archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "57e75f9abab7446fb7daa39774934b0c8c4fc5ae93dda5127fca1d85cc0b6aae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "CHP certificate support concerns operators of CHP installations, not the ordinary activity of a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 6.2.3 version 1414449 (from 1 January 2021), no future version; not amended by the decree of 29 May 2026."
+    },
+    {
+      "propositionId": "lk-98b4b963-e73a-4fdb-a07f-3194d4e5f6a7",
+      "inputSha256": "0c08c6cc103b35731fd4d8d767fb5a8a9932a47c54d1a88e4fddefb014e06b50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Chapter XVIII (arts. 7.18.1 to 7.18.3, from 10 September 2022) supports sector-federation agreements of non-commercial institutions within budget, through a call system, with at most EUR 100,000 a year per agreement and a term of at most four years. The record does not state that the call must be published in the Belgian Official Gazette by the minister and that its deadline and criteria are set per call. The calls are not archived, so whether a call is open is unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the application uses the VEKA documents and is filed by the deadline set in the call; add a limitation that calls are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-842b7e7a3df3776c9e4b351b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98b4b963e73aafdb607f3194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26a90008bcfcdb4e9469ff67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Ministerial calls under Energiebesluit art. 7.18.3 (not archived)"],
+      "attestation": {
+        "propositionSha256": "0c08c6cc103b35731fd4d8d767fb5a8a9932a47c54d1a88e4fddefb014e06b50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The applicant is a non-commercial institution (sector federation); a construction company can only benefit as a member.",
+        "blind": true
+      },
+      "notes": "Art. 7.18.3 version 1454270, no future version or amendment by the decree of 29 May 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

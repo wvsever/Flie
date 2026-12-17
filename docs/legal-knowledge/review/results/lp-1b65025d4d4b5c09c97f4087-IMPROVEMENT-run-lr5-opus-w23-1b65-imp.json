@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b65025d4d4b5c09c97f4087",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-1b65-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e9b324ab89cad8bcb3559ea23e373fbc723cd4fe",
+  "startedAt": "2026-12-17T00:30:30Z",
+  "completedAt": "2026-12-17T00:36:12Z",
+  "assigned": [
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-a102b195-5775-4d71-a702-e491c3d4e5f6",
+    "lk-a13d95ef-c1ae-4d38-8f07-52d6b1a39e84"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "8fc90e5982ca094486049a990149c32f24d3be907d65324371433b966e187aa7",
+      "outputSha256": "d774e3c28f1e774062450d65d7968826f0e4fe6a894a7b499404119f565c2b5d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The rule concerns premiums under arts. 6.4.1/1 and 6.4.1/5, but those premiums could only be applied for until 28 February 2026 (art. 6.4.1/5, last paragraph: 'kunnen uiterlijk tot 28 februari 2026 worden aangevraagd'; art. 6.4.1/1 sets amounts only for applications filed up to 28 February 2026). The record presents the five-year bar without saying that no new application under these articles is possible, so it reads as a live restriction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: the premiums of arts. 6.4.1/1 and 6.4.1/5 could be applied for only until 28 February 2026, so the five-year bar no longer has practical effect for new applications; it matters only for assessing applications filed on or before that date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added timing: art. 6.4.1/5 premiums can be applied for until 28 February 2026 at the latest (quoted), and art. 6.4.1/1 sets amounts only for applications filed up to 28 February 2026. The reviewers' 'no new application possible' was narrowed, because art. 6.4.1/2, § 2, third paragraph, 1° (version from 1 January 2026) applies the art. 6.4.1/1, § 2 premiums to applications by an association of co-owners for common parts filed from 1 March 2026, with no archived end date; whether the five-year bar reaches those is stated as unknown.",
+          "resolutionEvidence": [
+            "p-d7f10e3f5ed7f7517edec9e2",
+            "p-893a202e173824c08b9cbd68",
+            "p-2a6a4f4d9a382749bbaf7847"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f2] The art. 66 transitional note (decree of 29 May 2026) concerns applications under art. 6.4.1/5/2, which the five-year bar does not cover; the wording of this paragraph is the same in version 1545978 from 1 January 2027, so the transition does not change this rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the paragraph reads the same in the 2027 version and that art. 66 has no effect on this rule; keep the successor link.",
+          "resolutionNote": "Added a limitation: § 3, third paragraph reads identically in version 1545978 from 1 January 2027 (successor lk-8048817a); art. 18 of the decree of 29 May 2026 amends only § 5, first paragraph, so art. 66 does not change this rule's wording. Kept as a limitation rather than as 2027 evidence because the check reported an empty quoted-version interval when the 2027 passage was cited alongside the 2025-2026 one.",
+          "resolutionEvidence": ["p-ca73309b2420e30882c78401"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The record presents the five-year bar as a running restriction (including via the 2027 successor) but does not say that the premiums it refers to are closed to new applications: art. 6.4.1/5 (version from 1 January 2026) states that its premiums can be applied for until 28 February 2026 at the latest, and art. 6.4.1/1 fixes premium amounts only for applications filed up to 28 February 2026. The bar therefore only governs applications made before that date; no new application under these articles is possible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation and timing entry: the premiums of arts. 6.4.1/1 and 6.4.1/5 could be applied for only until 28 February 2026 (art. 6.4.1/5, last paragraph; art. 6.4.1/1 amounts defined only for applications filed up to that date); the five-year bar is relevant only to that historical period and new applications are not possible.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added timing: art. 6.4.1/5 premiums can be applied for until 28 February 2026 at the latest (quoted), and art. 6.4.1/1 sets amounts only for applications filed up to 28 February 2026. The reviewers' 'no new application possible' was narrowed, because art. 6.4.1/2, § 2, third paragraph, 1° (version from 1 January 2026) applies the art. 6.4.1/1, § 2 premiums to applications by an association of co-owners for common parts filed from 1 March 2026, with no archived end date; whether the five-year bar reaches those is stated as unknown.",
+          "resolutionEvidence": [
+            "p-d7f10e3f5ed7f7517edec9e2",
+            "p-893a202e173824c08b9cbd68",
+            "p-2a6a4f4d9a382749bbaf7847"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Art. 18 of the decree of 29 May 2026 amends only art. 6.4.1/6, §5; the §3 wording is identical in the version from 1 January 2027, so the art. 66 split has no effect on this rule's wording. Saying so would avoid suggesting a substantive change.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note that the 2027 version keeps the §3, third paragraph wording unchanged (art. 18 of the decree of 29 May 2026 amends only §5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a limitation: § 3, third paragraph reads identically in version 1545978 from 1 January 2027 (successor lk-8048817a); art. 18 of the decree of 29 May 2026 amends only § 5, first paragraph, so art. 66 does not change this rule's wording. Kept as a limitation rather than as 2027 evidence because the check reported an empty quoted-version interval when the 2027 passage was cited alongside the 2025-2026 one.",
+          "resolutionEvidence": ["p-ca73309b2420e30882c78401"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7a0b9896860f2767e4af8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Single-desk (uniek loket) procedure and network-operator practice for association-of-co-owners applications after 1 March 2026 (not archived)"
+      ],
+      "notes": "Art. 6.4.1/6 read in both versions with arts. 6.4.1/1, 6.4.1/2 and 6.4.1/5 (versions from 1 January 2026) and arts. 18 and 66 of the decree of 29 May 2026; closing dates added, with the co-owners' common-parts route kept open as unknown; review set to null."
+    },
+    {
+      "propositionId": "lk-a102b195-5775-4d71-a702-e491c3d4e5f6",
+      "inputSha256": "fc34787743284905bda6b2df4a34f48dc969e322ddfc9e74044e03f70aefb02b",
+      "outputSha256": "ee8047ddc9b96923ff27ad246ebe0b3408ac4e4ae332cf6f13415594b2749aef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 3/1.5.1, par. 1 limits the whole cost-allocation article to apartment buildings and multifunctional buildings with a central heating, cooling or hot-water source serving several users in one building, or supplied from a heat or cold network or a central source serving several buildings. The record has no condition and its actor is generic, so it reads as a general rule for any heating or cooling cost allocation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies only to apartment buildings and multifunctional buildings with a central source serving several users in the building, or supplied from a heat or cold network or a central source serving several buildings (art. 3/1.5.1, par. 1); cite that passage as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor states the art. 3/1.5.1, § 1 building scope as a condition, quoting § 1, and the impersonal actor with art. 3/1.4.1 as context.",
+          "resolutionEvidence": ["p-c6644f6b45226971b393eb41", "p-020248adadf2388664566010"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The record combines the 40-90% split, the variable-cost key, the fixed-cost key and two fallbacks, and every element binds all five evidence IDs. These are one coherent paragraph but each element should bind its own quote.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind each element to its own evidence ID (e1 split, e2 variable key, e3 fixed key, e4 allocator fallback, e5 cooling fallback).",
+          "resolutionNote": "Split into five successors, each binding only its own § 4 quotation: lk-bf0c2469-e3ed-47f8-8b0f-f49212ba6687, lk-c875d9ce-e42d-4eaf-8675-a7fc297d5937, lk-afed83d9-3278-40ef-8ee9-103813d51abc, lk-f8341874-3137-4373-92da-ac55e889f9dc, lk-f112daa3-6960-4f39-b9fb-e7633de6eef8.",
+          "resolutionEvidence": ["p-a102b19557759d714702e491"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 3/1.5.1, §1 limits the whole cost-allocation article to apartment buildings and multifunctional buildings with a central heating, cooling or hot-water source serving several users in one building, or supplied from a heat or cold network or a central source serving several buildings. The record has no conditions and states the split as a general rule for any 'party responsible for allocating heating or cooling costs'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition from art. 3/1.5.1, §1 (apartment or multifunctional building with a central source or heat/cold network supply serving several users) and cite that paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As f1: § 1 scope added as a condition in every successor.",
+          "resolutionEvidence": ["p-c6644f6b45226971b393eb41"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The record joins five operative rules of §4 under one threshold, each field citing all five quotes: the 40-90% variable share, variable allocation by individual meters, fixed allocation by co-ownership share, the heat cost allocator fallback for heating, and the all-fixed rule for cooling without meters. They have different conditions and can be amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep this record for the 40-90% variable/fixed split (e1) and split out (a) the allocation of variable and fixed shares (e2, e3) and (b) the no-meter fallbacks for heating (e4) and cooling (e5), each with its own evidence IDs.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split one rule per successor (stricter than the proposed three parts, since the variable and fixed allocation keys and the heating and cooling fallbacks have different conditions): 40-90% split lk-bf0c2469-e3ed-47f8-8b0f-f49212ba6687; variable share by meters lk-c875d9ce-e42d-4eaf-8675-a7fc297d5937; fixed share by co-ownership share lk-afed83d9-3278-40ef-8ee9-103813d51abc; heating fallback to heat cost allocators lk-f8341874-3137-4373-92da-ac55e889f9dc; cooling without meters entirely fixed lk-f112daa3-6960-4f39-b9fb-e7633de6eef8.",
+          "resolutionEvidence": ["p-a102b19557759d714702e491"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a102b19557759d714702e491",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6644f6b45226971b393eb41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-020248adadf2388664566010",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577e1d4283865f6b31f4876b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4108ae0f699d92ff5f38e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Civil Code provisions on co-ownership and basic deeds (allocation key for the fixed share; not read)"
+      ],
+      "notes": "Art. 3/1.5.1 (version 1407443, no future version, not amended by the decree of 29 May 2026) re-read whole with arts. 3/1.1.1 and 3/1.4.1; split into five successors; original kept as history with lifecycle SPLIT, schemaVersion 1.2.0 and review null.",
+      "successorIds": [
+        "lk-bf0c2469-e3ed-47f8-8b0f-f49212ba6687",
+        "lk-c875d9ce-e42d-4eaf-8675-a7fc297d5937",
+        "lk-afed83d9-3278-40ef-8ee9-103813d51abc",
+        "lk-f8341874-3137-4373-92da-ac55e889f9dc",
+        "lk-f112daa3-6960-4f39-b9fb-e7633de6eef8"
+      ]
+    },
+    {
+      "propositionId": "lk-a13d95ef-c1ae-4d38-8f07-52d6b1a39e84",
+      "inputSha256": "527b395415106eb80445835003c6abf7de02932f00b8d9d60dba7745b748a92d",
+      "outputSha256": "83f15d8d2434b6d3570bb6101f5befca4cd7a599e8c0e8f85cbdcd52fc4120d0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] The record says 'historical' but gives no period. Art. 6.4.1/1/3 allows activation from 1 January 2017 with a premium application; the underlying network-operator premiums of arts. 6.4.1/1 and 6.4.1/5 could only be applied for until 28 February 2026, so new activations appear no longer possible (inference; the article itself sets no end date).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the period: activation possible from 1 January 2017 together with a premium application; since premiums under arts. 6.4.1/1 and 6.4.1/5 could be applied for only until 28 February 2026, no new activation appears possible; the rule is relevant only to assess existing vouchers.",
+          "resolutionNote": "Period stated from the binding text rather than by inference from the 28 February 2026 premium deadline: activation from 1 January 2017 (art. 6.4.1/1/3) and no new vouchers from 1 January 2021 (art. 6.4.1/1/4, § 4), apart from the 2021 transitional choice; the rule matters only for vouchers already activated.",
+          "resolutionEvidence": ["p-edc49953b2738e6c77ed594b", "p-2f36d55dfde4a6ae2872574a"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The statement that the voucher 'remains attached to the dwelling' is qualified by art. 6.4.1/1/4, §3 (version from 1 January 2026): for an applicant who became the new holder of the real right from 1 January 2021 the right to an activated voucher ends on the date of the transfer of ownership. The record has no exceptions and does not cite this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. 6.4.1/1/4, §3: for a new holder of the real right from 1 January 2021 the activated voucher right ends at the transfer date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the exception quoting art. 6.4.1/1/4, § 3, fourth paragraph (version 1536094): for a new holder of the real right from 1 January 2021 the right to an activated voucher ends on the date of the transfer of ownership.",
+          "resolutionEvidence": ["p-5f0b638e9bafb0b6ca4932b1"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The record calls the scheme historical but does not give the period: art. 6.4.1/1/3 allows activation from 1 January 2017, and art. 6.4.1/1/4, §4 provides that no new vouchers can be activated from 1 January 2021, apart from a one-time choice for first final invoices dated in 2021, ordered before 1 January 2021 and applied for before 1 July 2022. New activations are not possible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: activation possible from 1 January 2017 until 31 December 2020 (transitional choice under art. 6.4.1/1/4, §4, second paragraph); no new activations since then; the one-voucher rule concerns only vouchers activated in that period.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added timing quoting art. 6.4.1/1/3 (activation from 1 January 2017) and art. 6.4.1/1/4, § 4 (no new vouchers from 1 January 2021; transitional choice for first final invoices dated in 2021 with an order or quotation before 2021 and an application before 1 July 2022). Also added the pre-2006 scope condition.",
+          "resolutionEvidence": ["p-edc49953b2738e6c77ed594b", "p-2f36d55dfde4a6ae2872574a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-819da9767a43ca892f0c21b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edc49953b2738e6c77ed594b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f0b638e9bafb0b6ca4932b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier versions of art. 6.4.1/1/4 (only the version from 1 January 2026 is archived in the Codex extract)"
+      ],
+      "notes": "Art. 6.4.1/1/3 re-read whole with art. 6.4.1/1/4 (version from 1 January 2026); neither is amended by the decree of 29 May 2026; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; only warning for the assigned records or successors: lk-9f291f8a ENDS_SOON (quoted version ends 31 December 2026, successor lk-8048817a exists)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors; no warning for the assigned records or successors; no other record has a typed edge to the split original lk-a102b195"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w23/stage-imp/run-lr5-opus-w23-1b65-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-91e24c3e-33c8-4e6c-93f0-c4aff07ea0db",
   "kind": "reference",
   "title": "Brussels electricity and gas distribution technical regulations (Brugel decision 80, 2018), electricity arts. 7 and 8, gas arts. 10 and 11: unless stated otherwise, every notification or communication under the regulation is made in writing under art. 2281 of the Civil Code with clear identification of sender and addressee, in a format the DSO may specify after informing Brugel; in an emergency information may be exchanged orally and is confirmed in writing as quickly as possible; commercial and technical data between market participants go electronically under the MIG protocol, which is not compulsory between the DSO and a network user who prefers and agrees another protocol",
@@ -117,6 +117,7 @@
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex B: gas distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Brugel decision 260 of 21 February 2024 approved a gas technical regulation in force from 1 April 2024 (source brugel-decision-260-2024-gas-technical-regulation-gazette, whose extracted text is largely unreadable), so this 2018 gas wording is probably superseded; it was not compared article by article and is recorded as historical research until the 2024 text is read.",
     "Art. 2281 of the old Civil Code concerns electronic and written form; the reference may have been affected by the new Civil Code book on evidence, which was not checked.",
+    "LR5 improvement 2026-12-16: split into lk-c5468435-f24c-40e4-bd4a-a5d9e2111df7 (electricity arts. 7-8, historical: repealed from 1 April 2024 by Brugel decision 259), lk-c6fc3fd6-bf1d-4de0-87f9-92a1e50a8f41 (gas art. 10, written form and oral emergency exchanges) and lk-01b8228b-841f-4384-867d-a963c8bc0583 (gas art. 11, electronic market exchanges under the MIG), the gas records bounded to 31 December 2026; the 2027 version of gas art. 10 (art. 1.17 of the regulation approved by Brugel decision 414) is recorded in lk-2e0c5b14-7e27-4ddb-b7bc-9d3fe54e6812. The second limitation's statement that the 2018 gas wording is probably superseded by a 2024 gas regulation is wrong: Brugel decision 260 approved only a limited amendment that does not cover arts. 10-11. This compound record is otherwise kept unchanged as the split original.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -127,5 +128,14 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound of two instruments with different fates (electricity arts. 7-8 repealed from 1 April 2024 by Brugel decision 259; gas arts. 10-11 in force until 31 December 2026) and of separate rules (written form, electronic MIG exchanges); split into one record per rule and instrument.",
+    "successorIds": [
+      "lk-c5468435-f24c-40e4-bd4a-a5d9e2111df7",
+      "lk-c6fc3fd6-bf1d-4de0-87f9-92a1e50a8f41",
+      "lk-01b8228b-841f-4384-867d-a963c8bc0583"
+    ]
+  },
   "review": null
 }

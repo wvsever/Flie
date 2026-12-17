@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-780484206e126f8302d89d40",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-7804-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e9b324ab89cad8bcb3559ea23e373fbc723cd4fe",
+  "startedAt": "2026-12-17T00:30:28Z",
+  "completedAt": "2026-12-17T00:39:46Z",
+  "assigned": [
+    "lk-89b6c972-59ea-4061-b6e9-07c0fcfc398e",
+    "lk-8ad10d4e-eb25-4348-9d18-4e581ba43f43",
+    "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+    "lk-979efdf8-ebc0-419e-a15b-d0f7d4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-89b6c972-59ea-4061-b6e9-07c0fcfc398e",
+      "inputSha256": "40aefddf204c904d325a65f2a19c1c29faaf42e601eed9d48fa77a00e52d325b",
+      "outputSha256": "065c8c4fe50d5021e5121474c3c9d70092926374224c58815a49814cbfa99a99",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w23-7804-a f1] Art. 7.13.1 (version 1527313, from 19 June 2025, no end date or future version) has two derogations from the first-paragraph rule that the record leaves out: where coupling plug-in solar panels needs no AREI inspection, commissioning is deemed to be the first detection by the distribution system operator from digital-meter data or, failing detection, the network user's notification; and where the network operator objectively finds energy fraud (Energy Decree art. 1.1.3, 40°/1, c)), the operator sets the commissioning date 'in afwijking van het eerste lid'. The exceptions array is empty and the action only says 'subject to the special cases in the article'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both derogations as exceptions with quotes from p-f95007a6ebb61a4c924a33ae (plug-in panels: deemed dates 1° detection, 2° notification; fraud: network operator determines the date), or state them explicitly as excluded and linked to separate records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 7.13.1 (version 1527313): the second paragraph deems commissioning of plug-in solar panels without AREI inspection to occur at first detection by the distribution system operator from digital-meter data or, failing detection, at the network user's registration; the third paragraph lets the network operator set the date 'in afwijking van het eerste lid' on objectively established energy fraud (Energy Decree art. 1.1.3, 40°/1, c)). Both added as exceptions with quotations e2-e4; the action no longer refers vaguely to special cases.",
+          "resolutionEvidence": ["p-f95007a6ebb61a4c924a33ae", "p-181f45a70d5490624441e137"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w23-7804-a f2] Art. 7.13.1 sits in title VII, chapter XIII, which covers decentralised production installations from renewable sources and CHP with a nominal power of at most 10 kVA (netting and minimum return-supply compensation). The title and actor do not state this limit, and the actor field names a date rather than a party.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name chapter XIII and the 10 kVA scope in title or conditions; replace the actor with 'not applicable (definition)' or the parties that use the date (network user, DSO, supplier).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title names title VII, chapter XIII and the 10 kVA scope (heading read in the archived table of contents); the actor now states that the record is a definition.",
+          "resolutionEvidence": ["p-f95007a6ebb61a4c924a33ae"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f1] Art. 7.13.1 (version 1527313, from 19 June 2025, no end or future version) sits in Title VII, chapter XIII, which covers deduction of production from offtake and the minimum return-supply compensation for decentralised production installations of at most 10 kVA; it reaches other schemes only where they refer to it (arts. 6.4.2, 7.16.1 and 7.16.2 refer to its first paragraph). The title 'Commissioning date baseline for decentralised production' and the actor text read as a general definition for all decentralised production, while other chapters use their own commissioning date (e.g. art. 7.11.4 uses the date of the admissible notification).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name chapter XIII (installations of at most 10 kVA) and the cross-referring arts. 6.4.2, 7.16.1 and 7.16.2 in the title or conditions, and state that other chapters may define commissioning differently.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title names chapter XIII (installations of at most 10 kVA); a limitation names arts. 6.4.2, § 6, 7.16.1, § 4 and 7.16.2, § 4, which calculate premiums 'rekening houdende met artikel 7.13.1, eerste lid', and states that other chapters may set their own commissioning rules and that the record is not a general definition.",
+          "resolutionEvidence": [
+            "p-f95007a6ebb61a4c924a33ae",
+            "p-42232b728cac8a4be0f86d76",
+            "p-126e10928c23e8065fef6e3d",
+            "p-48a0cbc707dd890a35e0b56d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f2] Exceptions are empty and the action only says 'subject to the special cases in the article'. The same article (passage p-f95007a6ebb61a4c924a33ae) sets two derogations from the first paragraph: for plug-in solar panels without an AREI inspection the commissioning is deemed to occur at first detection by the distribution operator via the digital meter or, failing detection, at notification by the grid user; and where the network operator objectively establishes energy fraud (Energy Decree art. 1.1.3, 40°/1, c)) it sets the commissioning date itself.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both derogations as exceptions with quotes from the second and third paragraphs of art. 7.13.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: both derogations of the second and third paragraphs of art. 7.13.1 are stated as exceptions with quotations.",
+          "resolutionEvidence": ["p-f95007a6ebb61a4c924a33ae", "p-181f45a70d5490624441e137"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f3] The actor text names a date, not a party; for a definition record state who applies it (distribution network operator, supplier, VEKA when calculating premiums).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Actor rewritten: not addressed to a party (a definition used in chapter XIII and in provisions referring to the first paragraph); under the third paragraph the network operator sets the date.",
+          "resolutionEvidence": ["p-f95007a6ebb61a4c924a33ae"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f95007a6ebb61a4c924a33ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-181f45a70d5490624441e137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42232b728cac8a4be0f86d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-126e10928c23e8065fef6e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a0cbc707dd890a35e0b56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6335e5fb2627cd1a69946534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-557ca85720a8684931892f30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-17: chapter XIII scope in title, actor as definition, plug-in solar and energy-fraud derogations added as exceptions. lk-0de749f3 has a DEPENDS_ON edge to this record (unassigned, not edited; its note on the plug-in rules remains accurate)."
+    },
+    {
+      "propositionId": "lk-8ad10d4e-eb25-4348-9d18-4e581ba43f43",
+      "inputSha256": "6c612f68ec23acc48d15fc1c2a18ced80bfd94184b5041c9846ef85df4fc1e9d",
+      "outputSha256": "d63e0da864d4aefcc39c3f3237ae3851af50e4b91ec6000fa05f4c2616bcf379",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w23-7804-a f1] The 60-day period of art. 7.11.3, § 4 (version 1526516, from 20 May 2025, no end or future version) applies only to projects selected in a call under title VII, chapter XI: new solar installations in Flanders with inverter AC power above 25 kW, or onshore wind turbines above 10 kWe up to and including 300 kWe (art. 7.11.1, § 1), where no green power certificates are or can be granted. The record (title 'Selected project security filing period', actor 'Selected beneficiary') does not name the scheme or the installation scope, so it reads as a general support rule. Art. 7.11.1, § 2 makes the scheme recurring (calls at least every eighteen months for some categories); individual ministerial calls are not archived, so whether a call is open now is unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the chapter XI call scheme and the art. 7.11.1, § 1 installation scope in title, actor and conditions; add a limitation that the scheme operates through periodic ministerial calls that are not archived, so current call periods are unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 7.11.3, § 4 (version 1526516) concerns projects selected in the chapter XI call that the paragraph names, and art. 7.11.1, § 1 (version 1508327) limits support to new solar installations above 25 kW inverter AC power or onshore wind turbines above 10 kWe up to 300 kWe without green power certificates. Title, actor and a new condition now name the scheme and scope; a limitation states that ministerial calls (art. 7.11.1, § 2) are not archived and whether a call is open is unknown.",
+          "resolutionEvidence": [
+            "p-b719c1c8ac02a8a777a3f678",
+            "p-d8abfdfbab31553d58e7326e",
+            "p-996e059847e692fc60985d4c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w23-7804-a f2] The same sentence chain sets the consequence of missing the deadline: the applicant is excluded from the chapter XI call for one year from service of the decision. Sibling lk-39c9e953-6784-4cda-82e2-6f2358b91764 states that this exclusion is recorded here, but it is not. The timing array is also empty although the record is a deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the one-year exclusion as consequence (quote from p-b719c1c8ac02a8a777a3f678) and put the 60-day period in timing, counted from service (betekening) of the decision of § 3, tenth paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The one-year exclusion from the call, counted from service of the decision, is added to the action with quotation e2, and timing states the sixty-day period from service of the § 3, tenth-paragraph decision, which VEKA serves within two months after the call closes.",
+          "resolutionEvidence": ["p-b719c1c8ac02a8a777a3f678", "p-b5a6e5f8b8c270b8de884234"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f1] Actor 'Selected beneficiary' and the title do not say which scheme applies. The rule is art. 7.11.3, § 4 (version 1526516, from 20 May 2025, no end or future version) in Title VII, chapter XI: investment support allocated by call for new solar installations with inverter AC power above 25 kW and onshore wind turbines above 10 kWe up to 300 kWe (art. 7.11.1, § 1). The call system remains in force (art. 7.11.1, § 2: a call at least every 18 months); individual ministerial calls are not archived. Read alone, the record could be applied to any selected support project.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the chapter XI call (art. 7.11.1, § 1 installation scope) in the title, actor and conditions, as the sibling record lk-39c9e953 does, and state that individual calls and their dates are not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: title, actor and condition name the title VII, chapter XI call and the art. 7.11.1, § 1 scope; calls are stated as not archived.",
+          "resolutionEvidence": [
+            "p-b719c1c8ac02a8a777a3f678",
+            "p-d8abfdfbab31553d58e7326e",
+            "p-996e059847e692fc60985d4c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f2] The same sentence group sets the consequence of a late security: the applicant is excluded from the chapter XI call for one year from service of the decision. Sibling lk-39c9e953 states in its limitations that this exclusion is covered by this record, but this record does not state it. Add it as a consequence here or as its own record and correct the sibling note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "The one-year exclusion is now stated in this record, so the note in sibling lk-39c9e953 that it is covered here is now accurate; no change to the sibling needed.",
+          "resolutionEvidence": ["p-b719c1c8ac02a8a777a3f678"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b719c1c8ac02a8a777a3f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8abfdfbab31553d58e7326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5a6e5f8b8c270b8de884234",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-996e059847e692fc60985d4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial call decisions under Energiebesluit art. 7.11.1, § 2 (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-17: chapter XI call scope, one-year exclusion and sixty-day timing added; amount stays in sibling lk-39c9e953."
+    },
+    {
+      "propositionId": "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+      "inputSha256": "6953c6a9145010e8f3fe08fc6dc0f93d44168d05a1b34f9308c853d46f81ba2f",
+      "outputSha256": "75c5722c7f6ff1b92a1cb5ba9ea2595aaae6b52acd60c217a135e1acb7bc6319",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w23-7804-a f1] Art. 3.1.61, § 3 places separate duties on different actors. Paragraphs 1 and 2 require the network operator to keep the meter data in a separate database that is not linked and is accessible only to the parties of Energy Decree art. 4.1.22/5. Paragraph 3 (quoted as e3) requires the parties with access to process the data only for the tasks of arts. 4.1.22/6 to 4.1.22/12 or another legal obligation, and not to combine them with other data. The record gives one actor (network operator) and merges the operator's linking exception with the parties' combining exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep this record for the network operator's separate-database and access-restriction duty (e1, e2). Split e3 into a new record whose actor is the parties with access under art. 4.1.22/5, stating the purpose limitation and the ban on combining except where needed for those tasks or another legal obligation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 3.1.61, § 3 (version 1377049): the first and second paragraphs bind the network operator, the third paragraph binds the parties with access under Energy Decree art. 4.1.22/5. Split into lk-8f427eb9-57b8-4aa5-ba15-71db5fa8c2fa (network operator: separate unlinked database with the linking exception, access only for art. 4.1.22/5 parties) and lk-af13785c-c028-4896-b307-5bc96185b526 (parties with access: purpose limitation and no combining, with its own exception).",
+          "resolutionEvidence": ["p-96bb1ee39739d8713b1f0210", "p-e96015cebe287db853db2588"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w23-7804-a f2] Section 3 also requires the operator to publish a list of the cases where combining is allowed, and requires appropriate security with pseudonymisation and encryption as far as possible. These are not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention these duties as uncovered in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors state as not covered the operator's duty to publish the list of situations where combining is allowed, the security, pseudonymisation and encryption requirement, and the impact-assessment duties of §§ 1 and 2.",
+          "resolutionEvidence": ["p-96bb1ee39739d8713b1f0210"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f1] The record joins rules with different actors in art. 3.1.61, § 3: (a) the network operator keeps meter data in a separate, unlinked database (e1); (b) only parties listed in Energy Decree art. 4.1.22/5 may access it (e2); and (c) the parties with access process the data only for the tasks of arts. 4.1.22/6 to 4.1.22/12 or another legal duty and do not combine it with other data (e3). Rule (c) binds the accessing parties, not the network operator named as actor, so the actor is wrong for e3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (1) network operator: separate unlinked database, with the necessity exception, plus the access limit to art. 4.1.22/5 parties; and (2) parties with access: purpose limitation and no combination except where required for those tasks or another legal duty. Keep this record as SPLIT with successor links.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as reviewer a f1 into lk-8f427eb9-57b8-4aa5-ba15-71db5fa8c2fa and lk-af13785c-c028-4896-b307-5bc96185b526; the original is marked SPLIT.",
+          "resolutionEvidence": ["p-96bb1ee39739d8713b1f0210", "p-e96015cebe287db853db2588"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f2] The same paragraph also requires the operator to publish a list of cases where combining databases is legally allowed, and requires security measures and pseudonymisation and encryption where possible; state them as not covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Same as reviewer a f2: the uncovered duties of § 3, fourth and fifth paragraphs are named in the successors' limitations.",
+          "resolutionEvidence": ["p-96bb1ee39739d8713b1f0210"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96bb1ee39739d8713b1f0210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e96015cebe287db853db2588",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-17: split by actor into lk-8f427eb9 (network operator) and lk-af13785c (parties with access). No other record has a typed relationship to the original.",
+      "successorIds": [
+        "lk-8f427eb9-57b8-4aa5-ba15-71db5fa8c2fa",
+        "lk-af13785c-c028-4896-b307-5bc96185b526"
+      ]
+    },
+    {
+      "propositionId": "lk-979efdf8-ebc0-419e-a15b-d0f7d4e5f6a7",
+      "inputSha256": "57e75f9abab7446fb7daa39774934b0c8c4fc5ae93dda5127fca1d85cc0b6aae",
+      "outputSha256": "4e366db1008786d6e5b21adbb55c3e7df964534f464e22701c4000ba506e0f48",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w23-7804-a f1] Art. 6.2.3 has three separate rules: (1) CHP certificates are granted only for savings from a qualitative CHP installation in the Flemish Region meeting annex I; (2) installations above 1 MW electrical or mechanical power keep receiving certificates only if a new inspection report is submitted every two years; (3) VEKA may inspect at any time. Rule (2) has its own trigger (>1 MW), recurring timing and consequence, but the record merges it with rule (1) in one action and leaves timing empty. The condition 'meets qualitative CHP conditions' is tied to evidence e2 and e3 that do not support it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the eligibility rule (e1: Flemish location and annex I qualitative CHP; reference efficiencies set by the minister) and (b) the biennial inspection-report condition for installations above 1 MW (e2, timing: every two years). Keep the VEKA inspection power (e3) as context or as a separate authority-power record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 6.2.3 (version 1414449): three independent paragraphs. Split into lk-4acaed40-dd20-4b4e-b353-854d99667f26 (eligibility: Flemish location and annex I qualitative CHP, first paragraph) and lk-6d5535df-a42e-497f-8559-106cac0ef413 (new inspection report every two years for installations above 1 MW, second paragraph, with timing). Following reviewer a, VEKA's inspection power (third paragraph) is kept as context in the successors because it binds no regulated party. Each condition now cites only the paragraph that supports it.",
+          "resolutionEvidence": [
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-1fcb983536f16b0c5bfc1f7d",
+            "p-2babd7d09e8cf263c577e506",
+            "p-a82f8b88fabae42a17aa6d8b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w23-7804-a f2] Art. 6.2.3/1 removes certificates during negative day-ahead prices (at least 6 consecutive hours until 31 December 2026; at least a quarter-hour from 1 January 2027, version 1551288), except for installations below 500 kW. It is not referenced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation referring to art. 6.2.3/1 and its version change on 1 January 2027.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors refer to art. 6.2.3/1 with both versions: until 31 December 2026 (6 consecutive hours, not below 500 kW) and from 1 January 2027, version 1551288 (a quarter-hour, conservative VEKA estimate, not below 400 kW or 200 kW for CHP installations commissioned from 1 January 2026; the reviewers' 500 kW figure is the old version only).",
+          "resolutionEvidence": ["p-891ed3edc4e3fb3cafc42768"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f1] Art. 6.2.3 holds three independent rules: (1) CHP certificates are granted only for CHP savings from an installation in Flanders meeting the annex I quality conditions (eligibility); (2) installations above 1 MW nominal electrical or mechanical power keep receiving certificates only after a new inspection report every two years (holder's continuing condition); (3) VEKA may check a qualitative CHP installation at any time (an authority power, actor VEKA). The actor 'CHP installation seeking certificates' is an installation, not a party, and does not fit rule 3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into an eligibility record (annex I, Flemish location), a biennial inspection-report record for installations above 1 MW (actor: certificate holder, certificaatgerechtigde) and a VEKA inspection-power record; keep this one as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as in reviewer a f1. The biennial-report successor names the certificate holder (certificaatgerechtigde; under Energy Decree art. 7.1.2 the owner or the person the owner designates) as actor and notes that art. 6.2.3 does not name who submits. No third record for VEKA's inspection power: reviewer a's proposal to keep it as context is followed because it is an authority power without a regulated actor; it is stated in the successors' limitations.",
+          "resolutionEvidence": [
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-2babd7d09e8cf263c577e506",
+            "p-a82f8b88fabae42a17aa6d8b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w23-7804-b f2] Art. 6.2.3/1 removes certificates for periods of negative day-ahead prices (at least 6 consecutive hours until 31 December 2026; at least a quarter of an hour from 1 January 2027, version 1551288), except for installations below 500 kW. Mention it as a linked limitation in the eligibility successor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Same as reviewer a f2: art. 6.2.3/1 and its version change on 1 January 2027 are stated as a linked limitation in both successors.",
+          "resolutionEvidence": ["p-891ed3edc4e3fb3cafc42768"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2babd7d09e8cf263c577e506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82f8b88fabae42a17aa6d8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit annex I (qualitative CHP conditions) and the ministerial reference-efficiency decision (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-17: split into lk-4acaed40 (eligibility) and lk-6d5535df (biennial report above 1 MW). No other record has a typed relationship to the original. Unassigned lk-891ed3ed (art. 6.2.3/1) covers only the version ending 31 December 2026 and does not state the version 1551288 from 1 January 2027.",
+      "successorIds": [
+        "lk-4acaed40-dd20-4b4e-b353-854d99667f26",
+        "lk-6d5535df-a42e-497f-8559-106cac0ef413"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only, none for the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8487 records, 2383 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w23/stage-imp/run-lr5-opus-w23-7804-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

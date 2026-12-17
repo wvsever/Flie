@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0a5376fc-9b02-4ee0-884a-451e652c02c2",
   "kind": "definition",
   "title": "Brudalex art. 5.3 replacing rubrics of, and adding rubric 51 to, the Brussels list of risk activities (decree of 17 December 2009, soil ordinance): storage of sludge and/or excavated soil (rubric 22) is a risk activity, except storage and treatment of sludge or excavated soil not exceeding the intervention values; storage of non-hazardous inert waste (rubric 47) is not a risk activity; storage of liquid hazardous waste (45.3) is a risk activity only above 2,000 litres with CLP-classified health or environmental hazards; waste collection installations exclusively for non-hazardous waste, household waste or WEEE (51) are not risk activities",
@@ -109,6 +109,7 @@
     "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (SHA-256 97fb31bc…; text updated to 13 February 2025 per its header), Dutch text with non-ASCII characters (§, °, accented letters, m²) replaced by U+FFFD in the extraction; quotations keep that character. Art. 5.3 is an amending provision of the decree of 17 December 2009 listing risk activities; the list may have been amended or replaced since; the current list on 9 December 2026 was not read.",
     "Reading of the table: § 1 names rubrics 22, 33, 45, 46 and 103 as replaced, yet the replacement table also holds rows for rubrics 41.2 and 47; this proposition records the rubric 47 row as printed. For rubrics 45.1, 47 and 51 the table shows only sub-rubric B (above 5 m², above 2,000 m², above 1,000 up to 100,000 t/year), which suggests that the smaller class 2 stores and collection installations are not on the risk list; the text does not say so in words and this proposition does not decide it. The 'not exceeding the intervention values' wording stands in the row of rubric 22.1 but names storage and treatment, so it is read as covering rubric 22 as a whole.",
     "The consequences of a risk activity under the Brussels soil ordinance of 5 March 2009 (soil investigations at start, end or transfer) were not read here.",
+    "LR5 improvement 2026-12-16: split into lk-31b95933-0720-4fbb-8739-f8a083e9c7a9, lk-8a1e49a3-6c82-440d-b25e-ca329d6056c3, lk-9f6b910c-49be-439a-91a8-ada3ca35be7b, lk-a6b3fb3d-9b51-471c-a643-1ec5dff54b3c (rubrics 22, 45.3, 47 and 51, one row each) after both blind Opus initial reviews of package lp-874112277439f9c54183729c (run-lr5-opus-w20-8741-a and -b) found the record compound (ATOMICITY). Each successor keeps the unread-list currency caveat and the table-reading limitations.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -119,14 +120,15 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a",
-    "propositionSha256": "f4149c0800a344fb5ae41492db96b4c18c9bfaa9a8b3b600ec3abb4bb6411e33",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): Brudalex art. 5.3 still supports the rubric limitations; main's added § 2 quote (e6) shows that rubric 51 is added rather than replaced, and its table-reading limitation matches the printed rows."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record of four rows (rubrics 22, 45.3, 47 and 51) of the risk-activity list as amended by Brudalex art. 5.3; split into one successor per row.",
+    "successorIds": [
+      "lk-31b95933-0720-4fbb-8739-f8a083e9c7a9",
+      "lk-8a1e49a3-6c82-440d-b25e-ca329d6056c3",
+      "lk-9f6b910c-49be-439a-91a8-ada3ca35be7b",
+      "lk-a6b3fb3d-9b51-471c-a643-1ec5dff54b3c"
+    ]
   }
 }

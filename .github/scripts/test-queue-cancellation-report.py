@@ -61,6 +61,68 @@ class PerformanceTest(unittest.TestCase):
         self.assertEqual(result["factorySynchronizationDurationSeconds"]["samples"], 0)
         self.assertIsNone(result["factorySynchronizationDurationSeconds"]["p50"])
 
+    def test_structured_diagnostics_distinguish_miss_and_missing_logs(self):
+        import queue_performance as perf
+        log = 'prefix CI routing v1: {"reason":"FULL_PATHS","mode":"full"}\n'
+        records = perf.diagnostic_records(log, "CI routing v1: ")
+        self.assertEqual(len(records), 1)
+        self.assertEqual(perf.diagnostic_records("bad CI routing v1: {", "CI routing v1: "), [])
+        data = perf.ci_diagnostics([{"routing": records, "reuse": [
+            {"suite": "browser-mobile-chromium-shard-1", "reason": "HIT"},
+            {"suite": "browser-desktop-chromium-shard-2", "reason": "NO_EXACT_KEY"},
+            {"suite": "browser-desktop-chromium-shard-3", "reason": "RECEIPT_READY"},
+            {"suite": "browser-desktop-chromium-shard-3", "reason": "MAIN_FRESH_POLICY"}]}])
+        self.assertEqual(data["routingReasons"], {"FULL_PATHS": 1})
+        self.assertEqual(data["browserReuseRate"], 0.5)
+        self.assertIsNone(perf.ci_diagnostics([])["reuseRate"])
+
+    def test_production_diagnostics_exclude_unit_test_output_and_wrong_suite(self):
+        import queue_performance as perf
+        import json
+        hit = {"suite": "browser-mobile-chromium-shard-1", "reason": "HIT",
+               "testedHead": "a" * 40, "testedTree": "b" * 40, "inputKey": "c" * 64, "sourceRun": 123,
+               "untrusted": "discard me"}
+        route = {"reason": "VERIFIED_LEGAL_TOOLING", "mode": "legal-tooling", "browserShardsSelected": 0}
+        prefix = "CI reuse diagnostic v1: "
+        log = ("##[group]Run python3 .github/scripts/test-ci-validation-reuse.py\n"
+               + prefix + json.dumps(hit) + "\n"
+               + "##[group]Run python3 .github/scripts/ci-scope.py\n"
+               + "CI routing v1: " + json.dumps(route) + "\n")
+        self.assertEqual(perf.production_ci_records(log, "Classify changes and check documentation"), ([route], []))
+        log += ('##[group]Run python3 .github/scripts/ci-validation-reuse.py prepare "$BROWSER_SUITE"\n'
+                + prefix + json.dumps(dict(hit, suite="archive")) + "\n"
+                + prefix + json.dumps(hit) + "\n" + prefix + json.dumps(hit) + "\n"
+                + "##[group]Run npm run e2e\n" + prefix + json.dumps(hit) + "\n")
+        routes, hits = perf.production_ci_records(log, "Browser tests (mobile-chromium, shard 1/3)")
+        self.assertEqual(routes, [])
+        self.assertEqual(len(hits), 1)
+        self.assertNotIn("untrusted", hits[0])
+        self.assertEqual(hits[0]["reason"], "HIT")
+        self.assertEqual(perf.production_ci_records(log, "Browser tests (desktop-chromium, shard 1/3)"), ([], []))
+
+    def test_legal_fixture_and_archive_lookup_are_counted_separately(self):
+        import queue_performance as perf
+        log = ('##[group]Run python3 .github/scripts/ci-validation-reuse.py prepare archive\n'
+               'CI reuse diagnostic v1: {"suite":"archive","reason":"NO_EXACT_KEY"}\n'
+               '##[group]Run python3 .github/scripts/ci-validation-reuse.py prepare legal-fixtures\n'
+               'CI reuse diagnostic v1: {"suite":"legal-fixtures","reason":"NO_EXACT_KEY"}\n'
+               'CI reuse diagnostic v1: {"suite":"archive","reason":"NO_EXACT_KEY"}\n')
+        _, records = perf.production_ci_records(log, "Legal knowledge index")
+        self.assertEqual([x["suite"] for x in records], ["archive", "legal-fixtures"])
+        self.assertEqual(perf.ci_diagnostics([{"reuse": records}])["reuseRate"], 0)
+
+    def test_queue_diagnostics_are_scoped_and_sanitized(self):
+        import queue_performance as perf
+        log = ('##[group]Run python3 .github/scripts/test-merge-queue.py\n'
+               '##[notice]Queue batch diagnostic v1: {"event":"merged","group":99}\n'
+               '##[group]Run python3 .github/scripts/merge-queue.py\n'
+               '##[notice]Queue batch diagnostic v1: {"event":"scan","selected":[1,2],"secret":"discard","path":"discard"}\n'
+               '##[group]Run python3 .github/scripts/merge-queue.py --successor\n'
+               '##[notice]Queue batch diagnostic v1: {"event":"merged","group":98}\n')
+        self.assertEqual(perf.parse_log(log)["batchDiagnostics"], [{"event": "scan", "selected": [1, 2]}])
+        self.assertEqual(perf.api_family_totals([{"apiFamilies": {"GET:pr_detail": 5, "GET:unknown": 3}},
+                                                  {"apiFamilies": {"GET:pr_detail": 2}}]), {"GET:pr_detail": 7})
+
     def test_timeline_and_incomplete_data(self):
         import queue_performance as perf
         at = perf.instant("2026-12-15T12:05:00Z")

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8",
   "kind": "obligation",
   "title": "Filling quarries, pits and excavations (VLAREM II art. 5.60.2, wording from 26 November 2022): excavations may be filled only with non-contaminated soil materials meeting the physical conditions of VLAREBO art. 162 (stab-proof material in dry conditions) and the free-use values of VLAREBO annex V; the permit may allow up to 80% of the remediation standards (types I-III) or type III values (types IV-V) below the top 150 cm (extendable to 2 m); for each filling the builder provides a study by a soil remediation expert showing no negative effect on the water system and no extra exposure risk",
@@ -121,7 +121,8 @@
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…), plain text without version IDs; the article heading gives the start date of the archived wording. Whether this wording is still in force on the date of use, and later amendments, were not verified against the Belgian Official Gazette.",
     "Added in the Fable review of 10 December 2026: the scope sentence of art. 5.60.1 is quoted from a passage for which the saved Codex copy shows no version dates.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked.",
-    "VLAREL art. 6, 6° lists the tasks of a type 1 soil remediation expert (exploratory soil investigation, precautionary measures without groundwater extraction, technical report, study of the receiving soil, evaluation report) and gives a type 2 expert all tasks (lk-c99c7e32-635a-4bdd-a09a-cdbbe7574ec8); the study required here is not named expressly in the type 1 list, so which expert type may draw it up was not verified."
+    "VLAREL art. 6, 6° lists the tasks of a type 1 soil remediation expert (exploratory soil investigation, precautionary measures without groundwater extraction, technical report, study of the receiving soil, evaluation report) and gives a type 2 expert all tasks (lk-c99c7e32-635a-4bdd-a09a-cdbbe7574ec8); the study required here is not named expressly in the type 1 list, so which expert type may draw it up was not verified.",
+    "LR5 improvement 2026-12-16: split into lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385 (operator's filling-material rule with permit deviations, stricter values, the top layer and VLAREBO art. 162 including its rubric 60 stone derogation) and lk-05951928-8912-4e03-9abd-a200d192ebe4 (builder's study), both with the rubric 60 scope and exclusions; both successors also absorb the twin record lk-a1d625f3-79d0-4e34-b239-901e1475357e (MERGED). The limitation that the VLAREBO references may have been renumbered is superseded: art. 162 is archived in its version from 1 April 2019. This record is kept as history and is no longer active."
   ],
   "secondOpinions": [
     {
@@ -137,14 +138,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1cc2f949-a294-424f-92f2-1da01744e317",
-    "propositionSha256": "8c18ea4853c08fd60b465961dc582331139f490374c7288e96d73ad30a7b2ac2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.60.1 and 5.60.2 of VLAREM II (wording from 26 November 2022) were read in full; the soil materials allowed, the free-use values, the permit derogation and the study match the quotes. The rubric 60 scope named in the actor had no quote, so art. 5.60.1 was added. It bears on earthworks contractors filling pits and excavations."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The blind Opus initial reviews of package lp-65ef1edd8fa7c600a0cb3ef8 (sessions run-lr5-opus-w19-65ef-a and run-lr5-opus-w19-65ef-b, 16 December 2026) found a compound record joining the operator's filling-material rule of VLAREM II art. 5.60.2 and the builder's (bouwheer) study duty, two actors with different consequences, and missing the rubric 60 scope and exclusions. Original text kept.",
+    "successorIds": [
+      "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+      "lk-05951928-8912-4e03-9abd-a200d192ebe4"
+    ]
   }
 }

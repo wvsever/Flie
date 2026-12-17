@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e10cce52fe586dc24a1a05c4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-e10c-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f538009c4e301947002cd5370e73286a9f33bfd7",
+  "startedAt": "2026-12-16T06:02:02Z",
+  "completedAt": "2026-12-16T06:04:13Z",
+  "assigned": [
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270002",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270003",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270004",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270005",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270006",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270007",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270008",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270009",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000a",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270002",
+      "inputSha256": "41af4a64aa6458fd8e31981407b0d4961e515a92ffb59cab8103a1d02b743119",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Type solution A allows sealing with mortar OR stone wool (1.6.4), and point 1.6.5 accepts a mortar/stone wool combination where only one of the two materials meets its own conditions. The action states the mortar depth as what an installer applying type solution A must do, so a compliant stone wool or combination seal would be wrongly treated as non-compliant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Scope the action to a seal relying on mortar alone and add 1.6.5 as an exception: where stone wool satisfies 1.6.4 the mortar need not meet 1.6.3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Point 1.5 makes type solutions an optional deemed-to-satisfy route alongside proof under Annex 1 point 2.1; the 50/70 mm depth is a condition of that route, not a free-standing obligation. Conditions are empty although 1.6.1 (element of at least EI 60) and 1.6.2 (Table 7.1 maximum diameters, not reproduced) are cumulative prerequisites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the depth is a condition for relying on type solution A (point 1.5) and add 1.6.1 EI 60 and the Table 7.1 diameter limit (unknown, not archived) as conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Omits the one-sided rule (single-side depth A >= Lm) and that sealing on both sides is only preferred ('bij voorkeur').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the single-sided case."
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 0.1 (low, medium-rise, high and industrial buildings) and chapter 1.1 (penetrations of pipes for fluids, solids, electricity or electromagnetic waves through elements with a required fire resistance; not air ducts, ventilation shafts, flues or fire dampers), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0aaf50936615db468829ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annex 7 Tables 7.1 and 7.2 and plates 7.1-7.4 (not reproduced in the consolidated text; B.St. 21-09-2012)",
+        "fire-safety-royal-decree-1994 Annex 1 terminology incl. point 2.1 and 5.12 (not reproduced in the consolidated text)",
+        "Royal decree of 12 July 2012 transitional provisions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "41af4a64aa6458fd8e31981407b0d4961e515a92ffb59cab8103a1d02b743119",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Depth figures and plaster allowance match 1.6.3 verbatim, but the record omits the stone wool/combination alternative (1.6.5) and the conditions of the optional type solution route."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270003",
+      "inputSha256": "0d6dbc9c57497e93ccb4861cb647ac56f62282221589c21850f202b42b22ee08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The 500 mm fixing distance is a condition of type solution A (1.6.6), an optional deemed-to-satisfy route under 1.5, and it is cumulative with 1.6.1-1.6.5; the actor scopes it correctly but the action reads as a standalone obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Phrase as a condition for relying on type solution A."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Point 1.7.6 (type solution B) refers to 'punt 1.5.6' for support and fixing, apparently meaning 1.6.6; the same distance may therefore apply to sleeves, but the cross-reference is garbled in the archived text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the 1.7.6 cross-reference as unresolved."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 0.1 (low, medium-rise, high and industrial buildings) and chapter 1.1 (penetrations of pipes for fluids, solids, electricity or electromagnetic waves through elements with a required fire resistance; not air ducts, ventilation shafts, flues or fire dampers), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0aaf50936615db468829ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annex 7 Tables 7.1 and 7.2 and plates 7.1-7.4 (not reproduced in the consolidated text; B.St. 21-09-2012)",
+        "fire-safety-royal-decree-1994 Annex 1 terminology incl. point 2.1 and 5.12 (not reproduced in the consolidated text)",
+        "Royal decree of 12 July 2012 transitional provisions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d6dbc9c57497e93ccb4861cb647ac56f62282221589c21850f202b42b22ee08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Quote and figure match 1.6.6; correct as a condition of type solution A."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270004",
+      "inputSha256": "6dcfffa58d754bfd73479b482b38c18aafe81532269831e520d540f82f317c75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Type solution B is only engaged 'wanneer de regels van de goede praktijk het gebruik van een mantelbuis voorschrijven' (1.7) and is an optional route under 1.5; 1.7.1 masonry/concrete, 1.7.2 Table 7.2 (not reproduced), sleeve materials (1.7.3), pipe materials (1.7.4) and clearance (1.7.5) are cumulative conditions only listed in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Move the type B trigger and the cumulative conditions into conditions."
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'langs beide zijden ... met een minimale diepte van 25 mm' does not say whether 25 mm is per side or in total; the record correctly does not resolve this but should flag it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Note the ambiguity."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 0.1 (low, medium-rise, high and industrial buildings) and chapter 1.1 (penetrations of pipes for fluids, solids, electricity or electromagnetic waves through elements with a required fire resistance; not air ducts, ventilation shafts, flues or fire dampers), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c0aaf50936615db468829ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annex 7 Tables 7.1 and 7.2 and plates 7.1-7.4 (not reproduced in the consolidated text; B.St. 21-09-2012)",
+        "fire-safety-royal-decree-1994 Annex 1 terminology incl. point 2.1 and 5.12 (not reproduced in the consolidated text)",
+        "Royal decree of 12 July 2012 transitional provisions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6dcfffa58d754bfd73479b482b38c18aafe81532269831e520d540f82f317c75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Matches 1.7.3 verbatim; sleeve sealing rules form one point and are not split."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270005",
+      "inputSha256": "fa1363de3e9810fb084c5cb68f9e0a5fbacba303a7413a32533a09cde9397e3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Type solution C is one optional route to demonstrate fire resistance under point 1.5; the record's 'does not adversely affect' framing is accurate but the optional character could be explicit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Mention point 1.5."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 0.1 (low, medium-rise, high and industrial buildings) and chapter 1.1 (penetrations of pipes for fluids, solids, electricity or electromagnetic waves through elements with a required fire resistance; not air ducts, ventilation shafts, flues or fire dampers), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annex 7 Tables 7.1 and 7.2 and plates 7.1-7.4 (not reproduced in the consolidated text; B.St. 21-09-2012)",
+        "fire-safety-royal-decree-1994 Annex 1 terminology incl. point 2.1 and 5.12 (not reproduced in the consolidated text)",
+        "Royal decree of 12 July 2012 transitional provisions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fa1363de3e9810fb084c5cb68f9e0a5fbacba303a7413a32533a09cde9397e3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "All four cumulative conditions of 1.8 are reproduced correctly."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270006",
+      "inputSha256": "cf5dc42493599902049193c3a58234310f3b18b6cc0b55c8bb28dc9d568dde01",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Combines two independently amendable rules with different actors and timing: design/execution of active installations so components are compatible and act in synergy (designer/installer, at design and construction), and periodic inspection and maintenance by a competent organisation or person (operator/owner, recurring during use).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) component compatibility and synergy of active fire protection installations in parkings and (b) periodic inspection and maintenance by a competent body or person; keep 'op regelmatige tijdstippen' without inventing an interval.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 3.2 limits chapter 3 to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (the 2022 annexes, whose text is not archived), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annexes 2/1, 3/1 and 4/1 incl. points 5.2.4, 6.5.3 and 6.7.4 (images only in the consolidated text; B.St. 23-06-2022)",
+        "Royal decree of 20 May 2022 transitional provisions (not archived)",
+        "NBN S 21-208-2, NBN EN 12101 series (standards, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "cf5dc42493599902049193c3a58234310f3b18b6cc0b55c8bb28dc9d568dde01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Quotes match 3.3; compound record."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270007",
+      "inputSha256": "582bb5366196ce72a52fca54818af433dd859ea9d1ab54d24895a536f5037f9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Derogates from NBN S 21-208-2 and point 6.5.3 of annexes 2/1, 3/1 and 4/1; the derogated base rule is not archived as text, so no EXCEPTION_TO edge can be bound. Applies to RWA-equipped parking levels by total parking area (<= 2500 m2 inclusive).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record the derogated provision as an unresolved base rule."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 3.2 limits chapter 3 to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (the 2022 annexes, whose text is not archived), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d971c4afcfeeff80f5b67e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429b16e8e197f0f7d9a37c80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annexes 2/1, 3/1 and 4/1 incl. points 5.2.4, 6.5.3 and 6.7.4 (images only in the consolidated text; B.St. 23-06-2022)",
+        "Royal decree of 20 May 2022 transitional provisions (not archived)",
+        "NBN S 21-208-2, NBN EN 12101 series (standards, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "582bb5366196ce72a52fca54818af433dd859ea9d1ab54d24895a536f5037f9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Matches 3.3.3.1.1 verbatim; boundary inclusive."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270008",
+      "inputSha256": "7e8ea99f55dcdd1a114fe54e6bc48a279b6ac230aa39d61787c58cc030a3a51c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Derogates from point 6.7.4 of annexes 2/1, 3/1 and 4/1 (not archived as text); the base damper classification is unknown and no EXCEPTION_TO edge can be bound.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record the derogated provision as an unresolved base rule."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 3.2 limits chapter 3 to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (the 2022 annexes, whose text is not archived), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d971c4afcfeeff80f5b67e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429b16e8e197f0f7d9a37c80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d893a58b89e6a4f1454dbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annexes 2/1, 3/1 and 4/1 incl. points 5.2.4, 6.5.3 and 6.7.4 (images only in the consolidated text; B.St. 23-06-2022)",
+        "Royal decree of 20 May 2022 transitional provisions (not archived)",
+        "NBN S 21-208-2, NBN EN 12101 series (standards, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e8ea99f55dcdd1a114fe54e6bc48a279b6ac230aa39d61787c58cc030a3a51c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Matches 3.3.3.1.2 verbatim; permissive 'mogen' preserved."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270009",
+      "inputSha256": "1e17684a39f680b8c3ec1db4bab6851d6d9dedfd89056cca61ec56c10a649cb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Type 3 is an optional alternative to NBN S 21-208-2 types 1/2 (3.3.3.1) and only for an RWA subcompartment <= 1250 m2 above ground, or <= 1250 m2 with depth <= 7 m, with d >= 0.6 D and total parking area <= 60 000 m2 (3.3.3.3); these are only referenced in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the 3.3.3.3 eligibility conditions in conditions."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 3.2 limits chapter 3 to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (the 2022 annexes, whose text is not archived), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-429b16e8e197f0f7d9a37c80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8d893a58b89e6a4f1454dbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89445d89c39bc4ad17761097",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annexes 2/1, 3/1 and 4/1 incl. points 5.2.4, 6.5.3 and 6.7.4 (images only in the consolidated text; B.St. 23-06-2022)",
+        "Royal decree of 20 May 2022 transitional provisions (not archived)",
+        "NBN S 21-208-2, NBN EN 12101 series (standards, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e17684a39f680b8c3ec1db4bab6851d6d9dedfd89056cca61ec56c10a649cb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Matches 3.3.3.3.1; correctly scoped to the type 3 design."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000a",
+      "inputSha256": "fe78c985fffd3dd3244f8e51086dd9c662086a33f071bbad3df74054e7625611",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Subcompartmentation is required by 3.3.5 except for (a) parkings at or below the 3.3.1 area limit, (b) parkings <= 2500 m2 over at most two levels, (c) 'RWA & Sprinkler' or 'Open' types; the action points to this but conditions are empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'where the parking has subcompartments' and reference the 3.3.5 exemptions."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 3.2 limits chapter 3 to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (the 2022 annexes, whose text is not archived), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89445d89c39bc4ad17761097",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f82148e90e52876bb7df46f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c908d86969acde3ab2424a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annexes 2/1, 3/1 and 4/1 incl. points 5.2.4, 6.5.3 and 6.7.4 (images only in the consolidated text; B.St. 23-06-2022)",
+        "Royal decree of 20 May 2022 transitional provisions (not archived)",
+        "NBN S 21-208-2, NBN EN 12101 series (standards, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fe78c985fffd3dd3244f8e51086dd9c662086a33f071bbad3df74054e7625611",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Matches 3.3.5.2 first sentence; door/opening rules rightly left to other records."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000b",
+      "inputSha256": "d7a71975a3bbdd278ab16ee79af218507098332685f58f1753c04e41133b8a6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty; the chapter scope is only covered by the generic limitation. Scope: Annex 7 point 3.2 limits chapter 3 to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (the 2022 annexes, whose text is not archived), read with arts. 1-2 (new buildings and extensions only; permit-date dependent).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the chapter scope and art. 1 new-building/extension condition to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f82148e90e52876bb7df46f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c908d86969acde3ab2424a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd457bd8be7f722ea44c74fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 Annexes 2/1, 3/1 and 4/1 incl. points 5.2.4, 6.5.3 and 6.7.4 (images only in the consolidated text; B.St. 23-06-2022)",
+        "Royal decree of 20 May 2022 transitional provisions (not archived)",
+        "NBN S 21-208-2, NBN EN 12101 series (standards, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d7a71975a3bbdd278ab16ee79af218507098332685f58f1753c04e41133b8a6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 7 fire-safety rules bind designers and installers of new buildings and extensions, which Belgian construction companies build, subject to the permit-date and annex scope noted.",
+        "blind": true
+      },
+      "notes": "Matches 3.3.5.3 verbatim including the RWA exception."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

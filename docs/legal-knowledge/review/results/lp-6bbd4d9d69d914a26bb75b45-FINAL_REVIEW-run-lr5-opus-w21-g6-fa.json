@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6bbd4d9d69d914a26bb75b45",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-g6-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T21:58:37Z",
+  "completedAt": "2026-12-16T22:02:38Z",
+  "assigned": [
+    "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944",
+    "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+    "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+    "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b",
+    "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+    "lk-96e78d38-489d-490d-8199-b74867bd441a",
+    "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+    "lk-2a32c34a-af64-426e-92af-8ec21311048b",
+    "lk-418079a9-d9db-4ef5-a172-5789419c84a5",
+    "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+    "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+    "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944",
+      "inputSha256": "45d7c849b12151cb17e70ce5b585068becdbbc0ef5b3b28534f25ec460983579",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4e72f7354ff8b3edf0f098b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "45d7c849b12151cb17e70ce5b585068becdbbc0ef5b3b28534f25ec460983579",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out or ordering works on the Brussels public road is a verzoeker (art. 2, 6°) and can receive the road manager's art. 63, § 2 stop order.",
+        "blind": true
+      },
+      "notes": "Art. 63, § 2, art. 53 scope, art. 54 lead applicant and art. 81, § 1, 1°, b) fine verified in the archived Dutch Justel text; art. 63 is not among the provisions deferred by decree art. 49, § 1. Distinct from lk-38a3ecd7 (art. 81, § 1 as a whole) and lk-3008a560 (art. 63, § 1); no duplicate found. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+      "inputSha256": "8b80d04340ac3d5b2a2edba228977c252b096109bb4c3dd3d7e4f28e04d21c34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/3/text",
+          "explanation": "The sentence 'neither art. 47 nor art. 49 is not among the provisions deferred' is a double negative that literally says the opposite of what is meant; the limitations state it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Write: 'neither art. 47 nor art. 49 is among the provisions deferred to a later date.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f63ca7606c62303063df7d6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfa586425a28e3be644e667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5c928854f6467cff483cde3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4f3c2973f443fad94c2528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403b7522f838e92730c09802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95eff0632513e6ed8b22875",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32": "eb1939723b7c47b96eb69b13f0e4743605d8748025e39cef31c27527b6a104f9"
+      },
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8b80d04340ac3d5b2a2edba228977c252b096109bb4c3dd3d7e4f28e04d21c34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out urgent or Government-exempted works on the Brussels public road is the applicant who must file the art. 47 declaration within the art. 49 terms.",
+        "blind": true
+      },
+      "notes": "Arts. 11, § 2, 47 and 49 of the ordinance and decree arts. 10, 23, 24 and 49 verified; the art. 47 'uitvoeringsvergunning' slip is handled in the limitations. Dependency lk-7b86797a digest recomputed and matches the bundle. No duplicate (lk-cf434c02 is the fine). Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+      "inputSha256": "74cddb5e2188c0f6792671e4cf40047ab7ec6fe0045f22a9c1573e5f61c10fad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and timing add the art. 50, § 1 seven-working-day acknowledgement term, a separate duty of the manager with its own consequence (art. 50, § 3). It is stated as timing context for when conditions are communicated, so a split is not required, but the record should say that art. 50 is context only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Mark the art. 50, § 1 term as context (or link a separate art. 50 record) and keep art. 48 as the operative rule.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "Double negative 'neither art. 48 nor art. 50 is not among the provisions deferred' literally inverts the entry-into-force statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write: 'neither art. 48 nor art. 50 is among the provisions deferred to a later date.'",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The art. 48, § 2 exception relies on decree art. 24 (lk-7b86797a) but the record has no DEPENDS_ON or EXCEPTION_TO edge to it, unlike lk-ca781ef3 and lk-ff6b0fe2. Art. 50, § 2 (the Arbitration Committee may also communicate special conditions) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-7b86797a with its digest, and mention art. 50, § 2 in the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cfa586425a28e3be644e667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5c928854f6467cff483cde3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4f3c2973f443fad94c2528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403b7522f838e92730c09802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a607ef15341492e5f56abca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "74cddb5e2188c0f6792671e4cf40047ab7ec6fe0045f22a9c1573e5f61c10fad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor filing an execution declaration for Brussels road works may receive special execution conditions from the road manager.",
+        "blind": true
+      },
+      "notes": "Art. 48 power, the decree art. 24 exemption and the art. 50, § 1 term verified in the archived texts; only MINOR findings. No duplicate art. 48 record found. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b",
+      "inputSha256": "1f14e1e05d8b256f8b69865be11086f1fae0e89e08c4281a5af230bc2e0e558f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a607ef15341492e5f56abca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32": "eb1939723b7c47b96eb69b13f0e4743605d8748025e39cef31c27527b6a104f9"
+      },
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1f14e1e05d8b256f8b69865be11086f1fae0e89e08c4281a5af230bc2e0e558f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out a small declared worksite on the Brussels public road that meets decree art. 24 must complete it on the starting day.",
+        "blind": true
+      },
+      "notes": "Art. 52 and decree art. 24 verified; the same-day versus 24-hour tension is kept as UNKNOWN in the limitations. Dependency lk-7b86797a digest recomputed and matches. No duplicate found. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+      "inputSha256": "07aee67239e52c14d444c7c185129ed7a8c7dedc22eab1a6811b74ecd4b93116",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation describes 'arts. 82 to 86' as the fine procedure; arts. 84 to 86 (Book VIII) concern compensation to shops, and the procedure is art. 82 (with payment in art. 83).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write 'arts. 82 and 83'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "07aee67239e52c14d444c7c185129ed7a8c7dedc22eab1a6811b74ecd4b93116",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that is a verzoeker on Brussels road works faces the art. 81 administrative fines and their repeat-offence increase.",
+        "blind": true
+      },
+      "notes": "Art. 81, § 7 doubling, tripling and the 100,000 and 150,000 euro caps verified; § 6 50,000 euro cap correctly given as context. lk-dec57884 states § 6 and only mentions the § 7 caps in passing: overlap, not a duplicate. Administrative fines follow the ordinance, not Criminal Code art. 78, as the record says. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-96e78d38-489d-490d-8199-b74867bd441a",
+      "inputSha256": "2ee13931875419c315425f24cfb19a28c2219d6ea745e7b257b1650d9c3af8e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2ee13931875419c315425f24cfb19a28c2219d6ea745e7b257b1650d9c3af8e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Client and executing contractor are both verzoeker under art. 2, 6° and so jointly liable for art. 81 fines on the same Brussels road worksite.",
+        "blind": true
+      },
+      "notes": "Art. 81, § 9 and art. 2, 6° verified; art. 55 context correct. No duplicate found. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+      "inputSha256": "7b1fc63b0a9b29b466f3b1a7acc1f1e59fa6b3573833c7f610c923b6f11df6ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-858044432f0a2192f1583ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20593c0c10ea16f25e8dde37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b1fc63b0a9b29b466f3b1a7acc1f1e59fa6b3573833c7f610c923b6f11df6ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The indexed art. 81 amounts determine the fine a Brussels road-works contractor can receive.",
+        "blind": true
+      },
+      "notes": "Art. 81, § 8 and decree art. 44 verified word for word, including the unbalanced bracket; decree art. 44 is not deferred by art. 49, § 2. No duplicate found. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-2a32c34a-af64-426e-92af-8ec21311048b",
+      "inputSha256": "bfc56e3e2aaf38149e5a1fa5213ea1b58ff211587349bd095ad61f23e6c0e42c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ade4ca35bbc08626fb060eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a64b3f7d1091881cc476e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a533b8fc308af213deb3e43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7265e44b71028449fac076cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-693bace06edd06251c7763d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcae022266fdf3608d1215da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d04385822a329cf345d2e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c1352c90ec8c84f4514fdfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beafe62fae2db23c669c0630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18db303edab280e184312711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac85e16fe51a8953d2d5efee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8a11caa21cb9c810b1c6bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cabbc3f963cec745660536d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46de569e4661dfbcf3c2a96b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db7b08ce9b1db209bda915b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706aeb014f2526c3cc2fcee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfab9609212e5c370f79b053",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f407cb04cdc1c49b360fa9ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "bfc56e3e2aaf38149e5a1fa5213ea1b58ff211587349bd095ad61f23e6c0e42c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to contractors working on institutional impétrants' Brussels sites; the record correctly states that decree Book II, Title 4 (art. 16) and the ordinance coordination title are not in force.",
+        "blind": true
+      },
+      "notes": "All art. 16 grounds, sub-conditions and numbers checked against the Justel text; deferral under decree art. 49, § 2, 2°, b) and ordinance art. 49, § 1, 1° confirmed, and no commencement decree is on the archived Justel lists. Only active record for decree art. 16. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-418079a9-d9db-4ef5-a172-5789419c84a5",
+      "inputSha256": "07886b0c3b1157f688515a4ed73d8a8d9a5b5bddf57000302cf5eee33d8cdd3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty. Decree art. 14 (Book II, Title 3) and ordinance art. 22 are not deferred and apply from 1 October 2019. The limitations mention only the deferred coordination title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry: art. 14 applies since 1 October 2019 (decree art. 49, § 2; ordinance art. 22 in force under art. 49, § 1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-502b4d1bfe0bcab228caae5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-693bace06edd06251c7763d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ade4ca35bbc08626fb060eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e87a6c4f6812c05fb3f4fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c0319c9bf4c831c55a17c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d6ee8f49894fce66e23ebf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7df684d26c080f1ea5a4403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c0d18ad0b65e06580a93b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-706aeb014f2526c3cc2fcee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "07886b0c3b1157f688515a4ed73d8a8d9a5b5bddf57000302cf5eee33d8cdd3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to contractors working on institutional impétrants' Brussels sites; the programming duty rests on institutional impétrants only, as the record says.",
+        "blind": true
+      },
+      "notes": "Art. 14 grounds and numbers (300 m² A0, 2,500 m² other classes, 30 working days, mobile sites) verified; ordinance art. 22 actor and exclusions correct. The open question on item 1° while the coordination title is not in force is kept. No duplicate. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+      "inputSha256": "9ccd9336ff3f9c2ad0e0ca6dfe67dbba05a62db8c96f040278e2ba335f4b4c79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a96fc111150d2f862d311cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5808ddedaacb651a390e9227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9731d3d25c302b95cf23506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9ccd9336ff3f9c2ad0e0ca6dfe67dbba05a62db8c96f040278e2ba335f4b4c79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels road-works contractors (verzoeker) must keep the decree art. 39, § 1 site hours on sites that fall under Book III.",
+        "blind": true
+      },
+      "notes": "Art. 39, §§ 1 and 3, the deferred application of § 1, 1° and 2°, a) (1 December 2020), the art. 53 scope and the art. 64, § 3 mayor exception verified. Atomic successor; §§ 2 and 4 are in lk-027670f8 and lk-383a5e77. No duplicate. Cross-reference to lk-217578b3 (art. 64, § 3) could be a relationship edge. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+      "inputSha256": "6fd95b6ff00dd45c82a07a30663a2cba306906e944bf8c7108da30430d4edc2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9731d3d25c302b95cf23506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6fd95b6ff00dd45c82a07a30663a2cba306906e944bf8c7108da30430d4edc2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels road-works contractors on tunnel or tram-line works must keep the decree art. 39, § 2 time slots on sites that fall under Book III.",
+        "blind": true
+      },
+      "notes": "Art. 39, § 2 and the § 3 derogation verified; in force 1 October 2019. No duplicate. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    },
+    {
+      "propositionId": "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+      "inputSha256": "21934b6a33a377177efcea798342c8ae989b010e1f9a611848d60712327af054",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80d4272e852ed84996a179e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 on works on the public road (not archived; only the Dutch Justel text was read)",
+        "Brussels special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "21934b6a33a377177efcea798342c8ae989b010e1f9a611848d60712327af054",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Brussels road-works contractor using pile drivers, crushers or jackhammers must keep the art. 39, § 4 windows unless an emergency or express authorisation applies.",
+        "blind": true
+      },
+      "notes": "Art. 39, § 4 verified in French Justel and the Gazette Dutch column; the reading of the mayor's exception and of 'other days' is labelled as a reading. No duplicate. Entry into force of the ordinance (1 October 2019) and the decree read in decree art. 49; Justel copies and the implementing-decree lists show no amendment; text in force on 16 December 2026 beyond the archive not verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

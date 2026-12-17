@@ -1,0 +1,26 @@
+# LR7 temporal attestation contract — first increment
+
+ADR 0061, #279, #309. This is a staged, fail-closed implementation, not a second legal timeline engine.
+
+The independent semantic assessment and its linked review remain immutable. A temporal sidecar is content-addressed using the existing canonical digest convention: `ta-<sha256>`. It binds the original assessment and result, a distinct qualifying reviewer result, exact proposition/dependency digests, dimension digests, and exact authoritative indexed passages (including empty publisher version IDs). Legal epochs use half-open boundaries; verification freshness is separately bounded by an inclusive verified-through date no later than independent verification. An open legal end is not open-ended verification. Unresolved conditions and conflicts do not grant eligibility. The existing interval projection is reused.
+
+The history guard forbids modification or deletion. The unified quality report validates sidecars and reports explicit per-attestation blockers. No sidecar is yet usable: a linked reviewer result by itself does not prove that the reviewer authored and submitted the exact temporal payload. Only the fenced submission and publication protocol described below may stage real sidecars. Do not treat their presence as projection eligibility. This increment does not change current assessment validity, legal acceptance, finding resolution, readiness, or retrieval.
+
+## Remaining acceptance work
+
+- Extend existing exclusive REVIEWER claims, submission and publication synchronization to stage and bind the actual immutable temporal payload; ensure idempotent retries and no overlap with active reviews.
+- Integrate eligible attestations into the shared predicate and dimension projection only after the actual payload/claim binding is validated; preserve historical projection dates, conflicts, source and dependency checks and legal conditions.
+- Add explicit legal event chains and structured applicability binding; report per-dimension reuse, conflict reconciliation and LR7-C/D impact. Expand regression tests and run a real independent pilot.
+- No corpus verification, legal dates, independent attestations or cross-date restoration are claimed by this increment.
+
+Baseline: quality pipeline 49756122578 at 490691560c26 (7,991 propositions, 1,188 rejected, 178 valid assessments, 10 currently valid, zero cross-date, 168 each coverage/verification unknown). Claims revision 408 inspected; no claims acquired. PR #533 remains independent targeted reassessment work.
+
+## Fenced submission and publication (second increment)
+
+- `temporal.define {assessmentIds}` pins one fresh non-temporal assessment binding per proposition, up to ten, against the current date and repository snapshot. Use `quality.report` to select historical assessments. The original reviewer cannot acquire the package.
+- Use `claims.claim` with that response's package and REVIEWER role. Temporal leases are exclusive against all overlapping live claims. Ordinary semantic submission cannot use a temporal claim.
+- `submit.temporal {packageId, fence, attestations}` validates the complete set of pinned assessments, exact reviewer identity, independent already-published review result, indexed source and dependency bindings, and the live fence before and after validation. The accepted response binds the exact staged sidecar byte digest, session, package and fence. Duplicate payload identity collides in the existing write-once response store.
+- Use normal `publish.prepare` with the accepted submission request ID. The executor revalidates the original semantic bindings and temporal evidence against the latest main and publishes only the staged payloads, with no new semantic review results. `publish.sync` checks that every temporal payload exactly matches its accepted submission and publication marker, and revalidates the current evidence and digests. Normal atomic publication recovery remains in effect.
+- A linked independent reviewer result must already be published by the submitting reviewer; there is no separate temporal-only review result protocol yet. This intentionally does not generate PASS or new semantic review records. Projection use remains fail-closed until publication provenance is consumable from the pinned corpus and selective projection/conflict handling is implemented.
+
+The source registry reader now preserves its actual verification status instead of dropping it; missing status remains missing, never inferred.

@@ -60,6 +60,9 @@ def read_sources(root):
             if line.strip():
                 row = json.loads(line)
                 sources[row["id"]] = {"sha256": row.get("sha256", ""), "authority": row.get("authority", "UNKNOWN")}
+                # Preserve actual indexed verification status; never default missing status to VERIFIED.
+                if "status" in row:
+                    sources[row["id"]]["status"] = row["status"]
     return sources
 
 
@@ -374,6 +377,102 @@ def build_queue(snap, scope="all", size=20, max_size=25, protocol_version=protoc
                                 "invalidResultFiles": len(snap["resultErrors"])}},
         "packages": packages,
     }
+
+
+def final_review_finding_targets(pid, digest, entries, improvements):
+    """Explicit published mapping targets; legacy text matches are advisory only."""
+    from . import finding_ledger
+    indexed = {RESULTS + "/" + name: r for name, r in entries}
+    targets = []
+    for name, result in improvements:
+        ref = RESULTS + "/" + name
+        edit = next(i for i in result["items"] if i["propositionId"] == pid and i.get("outputSha256") == digest)
+        if edit.get("changeKind") != "SUBSTANTIVE" or edit["disposition"] != "CORRECT" or edit.get("successorIds"):
+            continue
+        for origin_ref, origin in sorted(indexed.items()):
+            if origin["phase"] == "IMPROVEMENT" or protocol._instant(origin["completedAt"]) >= protocol._instant(result["completedAt"]):
+                continue
+            for old in origin["items"]:
+                if old["propositionId"] != pid or old["inputSha256"] != edit["inputSha256"]:
+                    continue
+                for f in old["findings"]:
+                    if f["resolution"] != "OPEN" or f["severity"] not in protocol.BLOCKING:
+                        continue
+                    oid = "lf-" + sha([origin_ref, pid, f["id"]])
+                    for g in edit["findings"]:
+                        if (g["resolution"] not in ("RESOLVED", "BOUNDED") or not g.get("resolutionEvidence")
+                                or not g.get("resolutionNote") or f["code"] != g["code"] or f["path"] != g["path"]
+                                or g["severity"] not in protocol.BLOCKING
+                                or f["severity"] == "CRITICAL" and g["severity"] != "CRITICAL"):
+                            continue
+                        mapping = {"observationId": oid, "originResultReference": origin_ref,
+                                   "originResultSha256": sha(origin), "originFindingId": f["id"],
+                                   "originFindingSha256": sha(f), "improvementFindingId": g["id"]}
+                        explicit = mapping in edit.get("findingMappings", [])
+                        if not explicit and (edit.get("findingMappings") or
+                                finding_ledger.signature(pid, f) != finding_ledger.signature(pid, g)):
+                            continue
+                        targets.append({**mapping, "improvementResultReference": ref,
+                                        "improvementResultSha256": sha(result),
+                                        "originInputDigest": old["inputSha256"], "outputDigest": digest,
+                                        "mappingBasis": "EXPLICIT_IMPROVEMENT_MAPPING" if explicit else "LEGACY_MATCH_CANDIDATE",
+                                        "originFinding": f, "improvementFinding": g})
+    return sorted(targets, key=lambda x: (x["observationId"], x["improvementResultReference"], x["improvementFindingId"]))
+
+
+def final_review_work(snap, wanted, session, occupied=()):
+    """Discovery only: a changed, published digest without a subsequent independent final review.
+    A recorded non-PASS is an observation, not acceptance; it belongs to existing remediation routing.
+    One stable package per revision prevents unrelated records from changing its identity.
+    """
+    if snap.get("resultErrors"):
+        raise ValueError("invalid published result files")
+    indexed = collections.defaultdict(list)
+    for name, result in snap["results"]:
+        for pid in {i["propositionId"] for i in result["items"]} | {
+                s for i in result["items"] for s in i.get("successorIds", [])}:
+            indexed[pid].append((name, result))
+    packages, rows = [], []
+    for pid in sorted(wanted, key=lambda i: (ORDER.index(snap["records"][i]["priority"]), i)):
+        record = snap["records"][pid]
+        digest = record["digest"]
+        entries = indexed.get(pid, [])
+        improvements = [(name, r) for name, r in entries if r["phase"] == "IMPROVEMENT"
+                        and any(i["propositionId"] == pid and i.get("outputSha256") == digest
+                                and i["inputSha256"] != digest for i in r["items"])]
+        if not improvements or record["lifecycle"] != "ACTIVE":
+            continue
+        latest = max(protocol._instant(r["completedAt"]) for _, r in improvements)
+        writers = protocol.writers([r for _, r in entries], pid, digest)
+        observations = [name for name, r in entries if r["phase"] == "FINAL_REVIEW"
+                        and r["actor"]["sessionId"] not in writers
+                        and protocol._instant(r["completedAt"]) >= latest
+                        and any(i["propositionId"] == pid and i["inputSha256"] == digest for i in r["items"])]
+        targets = [{"resultReference": RESULTS + "/" + name, "resultSha256": sha(r)}
+                   for name, r in sorted(improvements, key=lambda pair: pair[0])]
+        resolution_targets = final_review_finding_targets(pid, digest, entries, improvements)
+        reasons = []
+        if observations:
+            reasons.append("FINAL_REVIEW_OBSERVED")
+        if session in writers:
+            reasons.append("SELF_REVIEW")
+        if pid in occupied:
+            reasons.append("LIVE_OR_BLOCKED_CLAIM")
+        if record["structural"] != "PASS" or record["graph"] != "PASS" or record["sourceDrift"]:
+            reasons.append("EVIDENCE_GRAPH_OR_SOURCE_CHECK_FAILED")
+        row = {"id": pid, "digest": digest, "priority": record["priority"], "formalStatus": record["status"],
+               "improvements": targets, "finalReviewResults": sorted(observations), "reasons": reasons,
+               "factoryReady": record["ready"], "findingResolutionTargets": resolution_targets}
+        rows.append(row)
+        if reasons:
+            continue
+        scope = "final-review:" + sha([targets, resolution_targets] if resolution_targets else targets)
+        version = protocol.CURRENT_PROTOCOL_VERSION
+        packages.append({"packageId": package_id(scope, [(pid, digest)], version), "scope": scope,
+                         "protocolVersion": version, "priority": record["priority"], "size": 1,
+                         "members": [{"id": pid, "digest": digest}], "improvements": targets,
+                         "findingResolutionTargets": resolution_targets})
+    return {"baseCommit": snap["baseCommit"], "packages": packages, "items": rows}
 
 
 def dump(queue):

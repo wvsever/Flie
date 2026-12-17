@@ -18,13 +18,21 @@ VERSION = 1
 BROWSER_SUITES = tuple(f"browser-{project}-shard-{shard}"
                        for project in ("mobile-chromium", "desktop-chromium")
                        for shard in (1, 2, 3))
-SUITES = ("frontend", "archive", *BROWSER_SUITES)
+SUITES = ("frontend", "archive", "legal-fixtures", *BROWSER_SUITES)
 # Match the browser job's explicit sparse checkout. Unknown paths remain included.
 BROWSER_EXACT_EXCLUDES = {
     ".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
     ".github/scripts/test-merge-queue.py", ".github/scripts/test-merge-queue-batch.py",
     ".github/scripts/queue-cancellation-report.py", ".github/scripts/test-queue-cancellation-report.py",
     "scripts/legal-sources.ts", "scripts/download-vlarem-original.py",
+    ".github/scripts/acquire-legal-sources.py",
+    ".github/scripts/import-reviewed-legal-sources.py",
+    ".github/scripts/legal-acquisition-attempts.py",
+    ".github/scripts/legal-acquisition-backlog.py",
+    ".github/scripts/legal-acquisition-review-queue.py",
+    ".github/scripts/test-acquire-legal-sources-language.py",
+    ".github/scripts/test-legal-acquisition-backlog.py",
+    ".github/scripts/test-import-reviewed-legal-sources.py",
 }
 BROWSER_PREFIX_EXCLUDES = ("legal-sources/", "docs/legal-knowledge/", "scripts/legalfactory/")
 BROWSER_LEGAL_SCRIPT = re.compile(r"scripts/(?:test-)?legal-[^/]+\.py")
@@ -32,9 +40,25 @@ SHA = re.compile(r"[0-9a-f]{40}")
 RECORD = re.compile(
     r"docs/legal-knowledge/(?:propositions/lk-[0-9a-f-]+\.json|"
     r"review/assessments/qa-[0-9a-f]{64}\.json|"
+    r"review/temporal-attestations/ta-[0-9a-f]{64}\.json|"
     r"review/results/[A-Za-z0-9_.-]+\.json|"
     r"review/runs/[A-Za-z0-9_.-]+\.jsonl)"
 )
+# Only authored data known to be absent from the isolated Factory fixture
+# tests. Keep all schemas, policies, reports, source archive, register, code,
+# fixtures and unknown paths in the key. A code/contract change always misses.
+FIXTURE_RECORD = re.compile(
+    r"docs/legal-knowledge/(?:propositions/lk-[0-9a-f]{8}-[0-9a-f]{4}-"
+    r"4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.json|"
+    r"review/assessments/qa-[0-9a-f]{64}\.json|"
+    r"review/temporal-attestations/ta-[0-9a-f]{64}\.json|"
+    r"review/results/lp-[0-9a-f]{24}-[A-Z_]+-[A-Za-z0-9_-]+\.json|"
+    r"review/runs/[A-Za-z0-9_-]+\.jsonl)"
+)
+# The archive navigation and personal-data scans read the registry, archive,
+# regulatory register and generated navigation, not authored research or
+# review Markdown. Preserve every other input, including unknown paths.
+ARCHIVE_REPORT = re.compile(r"docs/legal-knowledge/(?:research|review)/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.md")
 LIMIT = 16384
 
 
@@ -97,6 +121,40 @@ def browser_bundle_digest(root):
     return h.hexdigest()
 
 
+def browser_runtime_inventory():
+    """Observational package/kernel inventory; never substitute for the full receipt identity."""
+    raw = command("dpkg-query", "-W")
+    if len(raw) > 1024 * 1024:
+        raise ValueError("package inventory exceeds diagnostic bound")
+    packages = {}
+    for line in raw.decode("utf-8").splitlines():
+        name, sep, version = line.partition("\t")
+        if (not sep or not re.fullmatch(r"[a-z0-9][a-z0-9+.-]*(?::[a-z0-9-]+)?", name)
+                or not re.fullmatch(r"[A-Za-z0-9.+:~_-]{1,200}", version) or name in packages):
+            raise ValueError("unexpected package inventory format")
+        packages[name] = version
+    if not packages or len(packages) > 10000:
+        raise ValueError("invalid package inventory size")
+    kernel = command("uname", "-sr").decode().strip()
+    if not re.fullmatch(r"Linux [A-Za-z0-9.+_-]{1,120}", kernel):
+        raise ValueError("unexpected kernel version")
+    return {"schemaVersion": 1, "kernel": kernel, "packages": packages,
+            "systemPackagesDigest": hashlib.sha256(raw).hexdigest(),
+            "kernelDigest": hashlib.sha256(canonical(kernel)).hexdigest()}
+
+
+def capture_runtime_inventory(suite):
+    if suite not in BROWSER_SUITES:
+        return
+    try:
+        data = browser_runtime_inventory()
+        path = Path(os.environ["RUNNER_TEMP"]) / f"ci-browser-runtime-{suite}.json"
+        path.write_bytes(canonical(data))
+        output(runtime_inventory=str(path))
+    except ERRORS:
+        print("Browser runtime inventory unavailable; receipt identity unchanged", flush=True)
+
+
 def browser_runtime():
     if os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
         raise ValueError("nonstandard Playwright installation")
@@ -131,7 +189,9 @@ def inventory(raw, suite):
         # All other paths, including new/unknown paths and CI policy, invalidate.
         if suite == "frontend" and path.startswith(("legal-sources/", "docs/legal-knowledge/")):
             continue
-        if suite == "archive" and RECORD.fullmatch(path):
+        if suite == "archive" and (RECORD.fullmatch(path) or ARCHIVE_REPORT.fullmatch(path)):
+            continue
+        if suite == "legal-fixtures" and FIXTURE_RECORD.fullmatch(path):
             continue
         if suite in BROWSER_SUITES and browser_excluded(path):
             continue
@@ -155,8 +215,12 @@ def identity(suite):
         raise ValueError("runner identity unavailable")
     tools = [sys.version, command("git", "--version").decode(), command("node", "--version").decode(),
              command("npm", "--version").decode()]
-    if suite == "archive":
+    if suite in ("archive", "legal-fixtures"):
         tools.append(command("pdftotext", "-v").decode())
+    if suite == "legal-fixtures":
+        # The isolated remote/validation fixtures exercise real Git and use
+        # PyYAML. Bind the actual Python package environment as well.
+        tools.append(command(sys.executable, "-m", "pip", "list", "--format=json").decode())
     manifest = {"version": VERSION, "suite": suite, "env": env, "tools": tools,
                 "date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
                 "inputs": inventory(command("git", "ls-tree", "-r", "-z", "--full-tree", "HEAD"), suite)}
@@ -167,7 +231,14 @@ def identity(suite):
         manifest["browserRuntime"] = browser_runtime()
         # Browser checks use synthetic data and relative/current dates.
         manifest["belgianDate"] = datetime.datetime.now(ZoneInfo("Europe/Brussels")).date().isoformat()
-    return {"head": head, "tree": tree, "key": hashlib.sha256(canonical(manifest)).hexdigest()}
+    # Component digests diagnose invalidation without exposing environment values.
+    components = {name: hashlib.sha256(canonical(value)).hexdigest()
+                  for name, value in manifest.items()}
+    if suite in BROWSER_SUITES:
+        components.update({"browserRuntime." + name: hashlib.sha256(canonical(value)).hexdigest()
+                           for name, value in manifest["browserRuntime"].items()})
+    return {"head": head, "tree": tree, "key": hashlib.sha256(canonical(manifest)).hexdigest(),
+            "components": components}
 
 
 def gh(path, binary=False):
@@ -177,13 +248,17 @@ def gh(path, binary=False):
     return data if binary else json.loads(data)
 
 
-def trusted(run, repo, rid):
+def trusted_producer_identity(run, repo, rid):
     return (run.get("id") == rid and run.get("event") == "push" and run.get("head_branch") == "main"
-            and run.get("status") == "completed" and run.get("conclusion") == "success"
             and run.get("path") in (".github/workflows/ci.yml", ".github/workflows/ci.yml@refs/heads/main")
             and (run.get("head_repository") or {}).get("full_name") == repo
             and (run.get("repository") or {}).get("full_name") == repo
             and isinstance(run.get("head_sha"), str) and SHA.fullmatch(run["head_sha"]))
+
+
+def trusted(run, repo, rid):
+    return (trusted_producer_identity(run, repo, rid) and run.get("status") == "completed"
+            and run.get("conclusion") == "success")
 
 
 def decode(data):
@@ -206,25 +281,66 @@ def valid(receipt, run, suite, key, tree):
             and type(seconds) is int and 0 <= seconds <= 1800)
 
 
+def reuse_diagnostic(suite, reason, current=None, **details):
+    data = dict(suite=suite, reason=reason, **details)
+    if current:
+        data.update(testedHead=current.get("head"), testedTree=current.get("tree"),
+                    inputKey=current.get("key"), components=current.get("components", {}))
+    line = "CI reuse diagnostic v1: " + json.dumps(data, sort_keys=True)
+    print(line, flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        try:
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                summary.write("\n" + line + "\n")
+        except OSError:
+            print("CI reuse summary unavailable; log retained", flush=True)
+
+
 def lookup(suite, current):
     repo = os.environ["GITHUB_REPOSITORY"]
     name = artifact_name(suite, current)
-    for artifact in gh(f"actions/artifacts?name={name}&per_page=10")["artifacts"][:10]:
+    artifacts = gh(f"actions/artifacts?name={name}&per_page=10")["artifacts"][:10]
+    rejected = {"metadata": 0, "producer": 0, "receipt": 0, "unavailable": 0}
+    # Spend at most ten seconds waiting for an already-uploaded exact-key receipt
+    # whose trusted main producer is finishing. Never wait for arbitrary PRs.
+    remaining_polls = 2
+    pending_producers = 0
+    for artifact in artifacts:
         if (artifact.get("name") != name or artifact.get("expired")
                 or not isinstance(artifact.get("size_in_bytes"), int)
                 or not 0 < artifact["size_in_bytes"] <= LIMIT):
+            rejected["metadata"] += 1
             continue
         rid, aid = (artifact.get("workflow_run") or {}).get("id"), artifact.get("id")
         if type(rid) is not int or type(aid) is not int:
+            rejected["metadata"] += 1
             continue
         run = gh(f"actions/runs/{rid}")
+        while (remaining_polls and trusted_producer_identity(run, repo, rid)
+               and run.get("status") in ("queued", "in_progress", "pending")):
+            remaining_polls -= 1
+            time.sleep(5)
+            run = gh(f"actions/runs/{rid}")
         if not trusted(run, repo, rid):
+            if trusted_producer_identity(run, repo, rid) and run.get("status") != "completed":
+                pending_producers += 1
+            rejected["producer"] += 1
             continue
-        receipt = decode(gh(f"actions/artifacts/{aid}/zip", binary=True))
-        commit = gh(f"git/commits/{run['head_sha']}")
-        if commit.get("sha") == run["head_sha"] and valid(
-                receipt, run, suite, current["key"], commit["tree"]["sha"]):
-            return receipt
+        try:
+            receipt = decode(gh(f"actions/artifacts/{aid}/zip", binary=True))
+            commit = gh(f"git/commits/{run['head_sha']}")
+            if commit.get("sha") == run["head_sha"] and valid(
+                    receipt, run, suite, current["key"], commit["tree"]["sha"]):
+                reuse_diagnostic(suite, "HIT", current, sourceRun=rid, candidates=len(artifacts), rejected=rejected)
+                return receipt
+            rejected["receipt"] += 1
+        except ERRORS:
+            # One expired/corrupt artifact must not hide an older valid receipt.
+            # Continue the bounded search; every candidate still requires full trust.
+            rejected["unavailable"] += 1
+    reuse_diagnostic(suite, "NO_EXACT_KEY" if not artifacts else "NO_TRUSTED_RECEIPT", current,
+                     candidates=len(artifacts), rejected=rejected, pendingProducers=pending_producers,
+                     waitSeconds=5 * (2 - remaining_polls))
     return None
 
 
@@ -250,7 +366,7 @@ def metric(suite, current, previous=None, seconds=0, lookup_seconds=0):
     data = dict(suite=suite, testedTree=current.get("tree"), inputKey=current.get("key"),
                 avoidedValidations=int(previous is not None), validationSeconds=seconds,
                 lookupSeconds=lookup_seconds,
-                avoidedChecks=(2 if suite == "archive" else 1) if previous else 0,
+                avoidedChecks=({"archive": 2, "legal-fixtures": 4}.get(suite, 1)) if previous else 0,
                 avoidedWorkflowRuns=0,
                 avoidedBrowserShards=int(previous is not None and suite in BROWSER_SUITES),
                 estimatedAvoidedValidationSeconds=max(0, previous["seconds"] - lookup_seconds) if previous else 0,
@@ -275,17 +391,33 @@ def prepare(suite):
     path.unlink(missing_ok=True)
     receipt_path(suite).unlink(missing_ok=True)
     start = time.monotonic()
+    if suite in BROWSER_SUITES and os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/main":
+        capture_runtime_inventory(suite)
     try:
         current = identity(suite)
     except ERRORS as exc:
+        known = {"explicit full validation": "EXPLICIT_FULL",
+                 "unverified checkout": "UNVERIFIED_CHECKOUT",
+                 "runner identity unavailable": "RUNNER_IDENTITY_UNAVAILABLE",
+                 "browser checkout differs from the event commit": "EVENT_HEAD_MISMATCH",
+                 "browser sparse index differs from dependency closure": "SPARSE_CLOSURE_MISMATCH",
+                 "excluded browser dependency is present in working tree": "SPARSE_FILE_PRESENT",
+                 "incomplete Playwright browser installation": "INCOMPLETE_BROWSER_BUNDLE",
+                 "unsupported browser symlink": "BROWSER_SYMLINK"}
+        reuse_diagnostic(suite, known.get(str(exc), "IDENTITY_ERROR"), errorType=type(exc).__name__)
         print(f"CI reuse disabled: {type(exc).__name__}", flush=True)
         output(hit="false")
         return
     try:
         # Keep main push browser tests fresh for deployment and continuous verification.
         main_push = os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/main"
-        previous = None if suite in BROWSER_SUITES and main_push else lookup(suite, current)
+        if suite in BROWSER_SUITES and main_push:
+            reuse_diagnostic(suite, "MAIN_FRESH_POLICY", current)
+            previous = None
+        else:
+            previous = lookup(suite, current)
     except ERRORS as exc:
+        reuse_diagnostic(suite, "LOOKUP_ERROR", current, errorType=type(exc).__name__)
         print(f"CI reuse lookup unavailable: {type(exc).__name__}", flush=True)
         previous = None
     elapsed = round(time.monotonic() - start)
@@ -306,7 +438,8 @@ def begin(suite):
 
 
 def record(suite):
-    output(publish="false")
+    prefix = "fixtures_" if suite == "legal-fixtures" else ""
+    output(**{prefix + "publish": "false"})
     path = state_path(suite)
     if not path.is_file():
         return
@@ -325,7 +458,8 @@ def record(suite):
                        seconds=seconds, runId=int(os.environ["GITHUB_RUN_ID"]),
                        attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]))
         receipt_path(suite).write_bytes(canonical(receipt))
-        output(publish="true", key=artifact_name(suite, current))
+        output(**{prefix + "publish": "true", prefix + "key": artifact_name(suite, current)})
+        reuse_diagnostic(suite, "RECEIPT_READY", current, sourceRun=int(os.environ["GITHUB_RUN_ID"]))
     except ERRORS:
         print("CI verdict publication unavailable; no result stored", flush=True)
 

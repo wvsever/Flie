@@ -1,0 +1,916 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0825ea633269011024e6549d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-0825-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c9d6ecd569395b2ac4697ad9a3f857b67d3e5915",
+  "startedAt": "2026-12-16T07:10:25Z",
+  "completedAt": "2026-12-16T07:17:32Z",
+  "assigned": [
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a720010"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only, none for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7945 records, 0 errors, 0 cycles; 15 warnings unrelated to the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w12/stage-imp/run-lr5-opus-w12-0825-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "items": [
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+      "inputSha256": "2901eb32c5d9d1541d330f244c1323fc17ff16fa89416900e7cae0721e18cf14",
+      "outputSha256": "fea08f2ab2ecbbd8aff998abdd45a594ef84446405f7214e4ee0a7fe958d7ba5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Annex 7 point 3.2 limits the whole parking chapter (inserted by KB 20 May 2022 art. 51, in force 1 July 2022) to parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1; the record has no conditions and its actor/title read as applying to any parking. Annexes 2/1, 3/1 and 4/1 are archived only as images, so which parkings (and which permit-application dates) fall under point 5.2.4 is unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies only to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (annex 7 point 3.2; content of point 5.2.4 and the applicable permit-application dates unknown because those annexes are archived only as images); chapter 3 of annex 7 in this wording in force from 1 July 2022 (KB 20 May 2022 art. 51).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 7 point 3.2 (chapter 3 only for parkings of point 5.2.4 of annexes 2/1-4/1, archived only as images, so content unknown), art. 1 (new buildings and extension parts) and the KB 20 May 2022 art. 51 footnote (in force 1 July 2022). Added as conditions and timing, with the art. 2 later-standard alternative as exception; the permit-date version question stays unknown.",
+          "resolutionEvidence": [
+            "p-0d598006d532b120476fadf5",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The point 3.3.1 limit is 250 m2 total parking area, raised to 625 m2 for parkings without car lift where no point is more than 45 m from the fire-brigade entrance; the exception only says 'section 3.3.1 threshold'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the limit: total area <= 250 m2, or <= 625 m2 for parkings without car lift where no point is further than 45 m from the fire-brigade entrance (annex 7 point 3.3.1 footnote).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exemption (a) now states the point 3.3.1 limit: total area <= 250 m2, or <= 625 m2 for parkings without car lift where no point is further than 45 m from the fire-service entrance; quoted from point 3.3.1 and its footnote.",
+          "resolutionEvidence": ["p-5058ee12799d18401111187b"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 7 chapter 3 (parkings, inserted by the royal decree of 20 May 2022, in force 1 July 2022) applies under its point 3.2 only to the parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1, whose content is archived only as an image and is unknown; under art. 1 the annexes apply only to new buildings and to the extension part of existing buildings, and which annex version applies depends on the date of the building permit application under transitional rules of the 2022 amending decree, which is not archived. The record states the duty for parking floors without any of these scope limits; the generic limitation 'confirm applicable annex' does not bound it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the rule applies only to parkings within annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1, 3/1, 4/1, content unknown because archived as image), to new buildings or extension parts (art. 1), and that the applicable annex version depends on the permit application date under unarchived transitional rules (state as unknown).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 7 point 3.2 (chapter 3 only for parkings of point 5.2.4 of annexes 2/1-4/1, archived only as images, so content unknown), art. 1 (new buildings and extension parts) and the KB 20 May 2022 art. 51 footnote (in force 1 July 2022). Added as conditions and timing, with the art. 2 later-standard alternative as exception; the permit-date version question stays unknown.",
+          "resolutionEvidence": [
+            "p-0d598006d532b120476fadf5",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The point 3.3.1 limit is stated in text: total area 250 m2, raised to 625 m2 for parkings without car lift where no point is more than 45 m from the fire-brigade entrance. The exception names the threshold only by reference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "State the 250 m2 / 625 m2 limits and the 625 m2 conditions, citing the 3.3.1 text.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Exemption (a) now states the point 3.3.1 limit: total area <= 250 m2, or <= 625 m2 for parkings without car lift where no point is further than 45 m from the fire-service entrance; quoted from point 3.3.1 and its footnote.",
+          "resolutionEvidence": ["p-5058ee12799d18401111187b"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f3] 'Parking floors' is an object, not a duty bearer; the text is impersonal (the floors are equipped).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the actor as the designer/builder of a parking within scope, or state that the text names no duty bearer.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now states that the text is impersonal and names no duty-holder.",
+          "resolutionEvidence": ["p-5058ee12799d18401111187b"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f1] Annex 7 point 3.2 restricts chapter 3 to parking referred to in Annexes 2/1, 3/1 and 4/1 point 5.2.4, subject to Article 1 new-building/extension and Article 2 later-standard equivalence rules. The 2022 amendment took effect 1 July 2022. Generic limitations do not encode this material statutory scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 7 point 3.2 (chapter 3 only for parkings of point 5.2.4 of annexes 2/1-4/1, archived only as images, so content unknown), art. 1 (new buildings and extension parts) and the KB 20 May 2022 art. 51 footnote (in force 1 July 2022). Added as conditions and timing, with the art. 2 later-standard alternative as exception; the permit-date version question stays unknown.",
+          "resolutionEvidence": [
+            "p-0d598006d532b120476fadf5",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-3ef6aee48e5bf3bcc7717fc2"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f2] The two exemptions in 3.3.2 are alternatives. The second requires exclusively qualifying Open/Ventilation opening type, no subcompartments, no other equipment needing detector actuation except fire self-closing doors, and no car lift, all cumulatively. Point 3.3.2.1 also permits sprinkler-based detection only in protected zones and with six specified conditions, not as a general exemption from alarm or monitoring.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Pin dependency on 3.3.1 threshold; maintain the two alternative exemptions and cumulative tests. Add a bounded reference to the sprinkler detection implementation route (quick-response <=68 C, zone and detector requirements, test valves, smoke detectors at specified doors) rather than conflating it with an exemption. Check existing propositions before expanding.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified point 3.3.2: exemptions (a) and (b) are stated as alternatives and the three conditions of (b) as cumulative; exemption (a) states the 3.3.1 limit. Point 3.3.2.1 (sprinkler-based detection with quick-response sprinklers <= 68 C, detection zones, test valves, smoke detectors near self-closing doors) is recorded in a limitation as an execution rule, not an exemption.",
+          "resolutionEvidence": ["p-5058ee12799d18401111187b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994: annex 1 (terminology) and annexes 2/1, 3/1 and 4/1 are not reproduced in the archived consolidation (images; B.St. 26-04-1995 and 23-06-2022)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending the basic standards (own transitional/entry-into-force articles beyond the consolidated footnotes) not archived separately",
+        "NBN EN 12845, NFPA 13 and NBN S 21-100-1 (technical standards, not archived)"
+      ],
+      "notes": "Edited in place, no split; review binding set to null where present. Scope, exclusions, alternatives and dates added from archived binding text; unarchived annex images and standards stay unknown."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+      "inputSha256": "2303a39c4ce8ecd5fed819a5bea8b118e4b727f919c83cfeb80da6c3e094708f",
+      "outputSha256": "04bbb7a8c33585bcb139a2c2e341eb51aa941685efd6e2044beeed25bf9ec1c7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Annex 7 point 3.2 limits the whole parking chapter (inserted by KB 20 May 2022 art. 51, in force 1 July 2022) to parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1; the record has no conditions and its actor/title read as applying to any parking. Annexes 2/1, 3/1 and 4/1 are archived only as images, so which parkings (and which permit-application dates) fall under point 5.2.4 is unknown. The record also omits that 3.3.4.1 concerns parking floors equipped with a sprinkler installation (3.3.4).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: parking within the scope of annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1, 3/1, 4/1; content unknown) and parking floor equipped with a sprinkler installation (point 3.3.4); in force from 1 July 2022.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1-4/1, content unknown), art. 1, art. 2 and the 2022 insertion (in force 1 July 2022); added as conditions, exception and timing, plus the trigger of point 3.3.4 (parking storeys equipped with a sprinkler installation).",
+          "resolutionEvidence": [
+            "p-0d598006d532b120476fadf5",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-3ef6aee48e5bf3bcc7717fc2",
+            "p-89445d89c39bc4ad17761097"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Point 3.3.4.2 (sprinkler installation type 2) grants express deviations from NBN EN 12845 / NFPA 13 (risk class OH1, or LH with at least 4 mm/min, 30-minute water supply) for 'Sprinkler'-type sub-compartments <= 1250 m2 above ground or <= 7 m deep in parkings <= 10 000 m2; the record states the chosen standard must be applied in full with no exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exception: the deviations of annex 7 point 3.3.4.2 apply to qualifying 'Sprinkler' sub-compartments, or link a separate record for 3.3.4.2 as EXCEPTION_TO.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified point 3.3.4.2: for a 'Sprinkler' sub-compartment of at most 1250 m2 above ground or at most 7 m deep, in a parking of at most 10 000 m2, the derogations OH1 (NBN EN 12845), LH with >= 4 mm/min (NFPA 13) and 30-minute water supply are granted. Added as an exception; the action now says 'except for the derogations that point 3.3.4.2 grants'. The 3.3.4.1.1 pump power-source derogation is noted in a limitation as a derogation from annex point 6.5.3, not from the standard.",
+          "resolutionEvidence": ["p-89445d89c39bc4ad17761097", "p-1f82148e90e52876bb7df46f"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Annex 7 point 3.3.4.2 grants derogations from NBN EN 12845 and NFPA 13 (risk class OH1, or LH with at least 4 mm/min, water supply for 30 minutes) for 'Sprinkler' subcompartments of at most 1250 m2 that are above ground or at most 7 m deep, in parkings of at most 10 000 m2. The record says the chosen standard must be applied in full with no exception, which is wrong for those cases.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the point 3.3.4.2 derogations as an exception (or a linked EXCEPTION_TO record) with its cumulative conditions; also mention the 3.3.4.1.1 power-source derogation is against annex point 6.5.3, not the standard.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified point 3.3.4.2: for a 'Sprinkler' sub-compartment of at most 1250 m2 above ground or at most 7 m deep, in a parking of at most 10 000 m2, the derogations OH1 (NBN EN 12845), LH with >= 4 mm/min (NFPA 13) and 30-minute water supply are granted. Added as an exception; the action now says 'except for the derogations that point 3.3.4.2 grants'. The 3.3.4.1.1 pump power-source derogation is noted in a limitation as a derogation from annex point 6.5.3, not from the standard.",
+          "resolutionEvidence": ["p-89445d89c39bc4ad17761097", "p-1f82148e90e52876bb7df46f"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Annex 7 chapter 3 (parkings, inserted by the royal decree of 20 May 2022, in force 1 July 2022) applies under its point 3.2 only to the parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1, whose content is archived only as an image and is unknown; under art. 1 the annexes apply only to new buildings and to the extension part of existing buildings, and which annex version applies depends on the date of the building permit application under transitional rules of the 2022 amending decree, which is not archived. The record states the duty for parking floors without any of these scope limits; the generic limitation 'confirm applicable annex' does not bound it. The rule also applies only to parking floors equipped with a sprinkler installation (point 3.3.4).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the rule applies only to parkings within annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1, 3/1, 4/1, content unknown because archived as image), to new buildings or extension parts (art. 1), and that the applicable annex version depends on the permit application date under unarchived transitional rules (state as unknown). Add the trigger: parking floors equipped with a sprinkler installation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1-4/1, content unknown), art. 1, art. 2 and the 2022 insertion (in force 1 July 2022); added as conditions, exception and timing, plus the trigger of point 3.3.4 (parking storeys equipped with a sprinkler installation).",
+          "resolutionEvidence": [
+            "p-0d598006d532b120476fadf5",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-3ef6aee48e5bf3bcc7717fc2",
+            "p-89445d89c39bc4ad17761097"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f1] Annex 7 point 3.2 restricts chapter 3 to parking referred to in Annexes 2/1, 3/1 and 4/1 point 5.2.4, subject to Article 1 new-building/extension and Article 2 later-standard equivalence rules. The 2022 amendment took effect 1 July 2022. Generic limitations do not encode this material statutory scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1-4/1, content unknown), art. 1, art. 2 and the 2022 insertion (in force 1 July 2022); added as conditions, exception and timing, plus the trigger of point 3.3.4 (parking storeys equipped with a sprinkler installation).",
+          "resolutionEvidence": [
+            "p-0d598006d532b120476fadf5",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-3ef6aee48e5bf3bcc7717fc2",
+            "p-89445d89c39bc4ad17761097"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f2] Full application without mixing specifications is correct for the chosen standard or equivalent good-practice rule. But point 3.3.4.2 explicitly derogates from named standards for qualifying type-2 Sprinkler subcompartments; an absolute paraphrase of full application can conceal that statutory route. Point 3.3.4.1.1 contains distinct pump-power derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retain no mixing of standards while explicitly subjecting it to the statutory type-2 derogation: Sprinkler type, <=1250 m2 and above-ground or depth <=7 m, total parking <=10000 m2; verify standard-specific hazard/density and water supply conditions. Link distinct power derogation where relevant; avoid implying arbitrary mixing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified point 3.3.4.2: for a 'Sprinkler' sub-compartment of at most 1250 m2 above ground or at most 7 m deep, in a parking of at most 10 000 m2, the derogations OH1 (NBN EN 12845), LH with >= 4 mm/min (NFPA 13) and 30-minute water supply are granted. Added as an exception; the action now says 'except for the derogations that point 3.3.4.2 grants'. The 3.3.4.1.1 pump power-source derogation is noted in a limitation as a derogation from annex point 6.5.3, not from the standard.",
+          "resolutionEvidence": ["p-89445d89c39bc4ad17761097", "p-1f82148e90e52876bb7df46f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89445d89c39bc4ad17761097",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f82148e90e52876bb7df46f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994: annex 1 (terminology) and annexes 2/1, 3/1 and 4/1 are not reproduced in the archived consolidation (images; B.St. 26-04-1995 and 23-06-2022)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending the basic standards (own transitional/entry-into-force articles beyond the consolidated footnotes) not archived separately",
+        "NBN EN 12845, NFPA 13 and NBN S 21-100-1 (technical standards, not archived)"
+      ],
+      "notes": "Edited in place, no split; review binding set to null where present. Scope, exclusions, alternatives and dates added from archived binding text; unarchived annex images and standards stay unknown."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+      "inputSha256": "e43153c70c34211ccbf0abea9e0e7830a0a62f6b4df1cfdce0428ad8be563e11",
+      "outputSha256": "2b249474c0ef68716e72e6177ac9fd33276ebd24e67b018e43ee52f5de68d0ec",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Annex 6 applies only to the buildings in its point 1.2.1 (industrial buildings and extensions becoming industrial buildings, with a construction application filed from 15 August 2009, plus qualifying non-industrial rooms) and not to those excluded in 1.2.2 (e.g. single-storey industrial buildings <= 100 m2, installations not in buildings). The record has no conditions or dependency stating this scope, so the actor reads as any industrial building.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (or a DEPENDS_ON link to the annex 6 scope record with its digest): building within annex 6 point 1.2.1 (construction application filed from 15 August 2009) and not excluded by point 1.2.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Point 8.1.1 continues that the number and location of the staging positions are set in agreement with the competent fire service, subject to the listed criteria (limited distance, reachable facades for >= 2 500 m2 / >= 5 000 m2 ground area, vehicle protected).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation pointing to the second paragraph of annex 6 point 8.1.1 (number and location agreed with the fire service).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Second paragraph of point 8.1.1 (number and location agreed with the fire service and its four criteria) added to the action with quotes.",
+          "resolutionEvidence": ["p-27d6753db17f3229c5b9ca96"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 6 applies only to the buildings in its point 1.2.1 (new industrial buildings and extensions that become industrial buildings, plus certain non-industrial rooms under cumulative conditions, for which the building application is filed from 15 August 2009) and excludes those in point 1.2.2 (e.g. single-storey industrial buildings of at most 100 m2, installations outside buildings); art. 1 excludes existing buildings and limits extensions to the extended part. Points 1.2 to 8.3 were replaced by the royal decree of 7 December 2016 (in force 1 April 2017), whose transitional rules are not archived, so the version applying to a given permit date is unknown. The record states the duty for any 'industrial building' without this scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add conditions: building within annex 6 point 1.2.1 (application for construction filed from 15 August 2009; new industrial building or extension that becomes one) and not excluded by point 1.2.2; new buildings or extension part only (art. 1); state that the version applicable to applications between 15 August 2009 and 1 April 2017 is unknown because the 2016 amending decree's transitional rules are not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Point 8.1.1 second paragraph fixes the number and location of the staging positions in agreement with the competent fire service, with reachability rules for buildings with ground area of at least 2 500 m2 and 5 000 m2 (amended 1 July 2022).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note in a limitation or linked record that number and location are set in agreement with the fire service under the 8.1.1 criteria.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Second paragraph of point 8.1.1 (number and location agreed with the fire service and its four criteria) added to the action with quotes.",
+          "resolutionEvidence": ["p-27d6753db17f3229c5b9ca96"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f1] Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f2] The staging-position rule is supported, but point 8.1.1 further requires agreement with the competent fire brigade on count/location, limited distance from the building fire-service entrance, vehicle safety, accessibility of at least half the exterior walls at ground area >=2500 m2 and all exterior walls plus non-dead-end access roads at >=5000 m2. The ground-area denominator is not total floor area.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Preserve one or more positions, all-times accessibility, brigade agreement and conditional criteria, with evidence; distinguish the enhanced accessibility option under 8.1.2. Check for overlapping existing records before splitting.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified the second paragraph of point 8.1.1: number and location set in agreement with the competent fire service so that the distance is limited, at least half of the external walls are reachable at ground area >= 2 500 m2, all external walls with non-dead-end access roads at >= 5 000 m2, and the vehicle cannot be damaged. Added to the action with quotes; 'grondoppervlakte' (ground area, not total floor area) dated to KB 20 May 2022 art. 48, in force 1 July 2022; point 8.1.2 kept apart in a limitation.",
+          "resolutionEvidence": ["p-27d6753db17f3229c5b9ca96", "p-e99e147582f9239107ca3408"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994: annex 1 (terminology) and annexes 2/1, 3/1 and 4/1 are not reproduced in the archived consolidation (images; B.St. 26-04-1995 and 23-06-2022)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending the basic standards (own transitional/entry-into-force articles beyond the consolidated footnotes) not archived separately"
+      ],
+      "notes": "Edited in place, no split; review binding set to null where present. Scope, exclusions, alternatives and dates added from archived binding text; unarchived annex images and standards stay unknown."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+      "inputSha256": "d2945e487b34bd20e752e954d68afbb7231f251e0813b0f3c012f631f3ad7f36",
+      "outputSha256": "2c7f301e4cb41860b1129d699c82b75ed535e30d6a10a71ceb3ccaa0876a1d4b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Annex 6 applies only to the buildings in its point 1.2.1 (industrial buildings and extensions becoming industrial buildings, with a construction application filed from 15 August 2009, plus qualifying non-industrial rooms) and not to those excluded in 1.2.2 (e.g. single-storey industrial buildings <= 100 m2, installations not in buildings). The record has no conditions or dependency stating this scope, so the actor reads as any industrial building.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (or a DEPENDS_ON link to the annex 6 scope record with its digest): building within annex 6 point 1.2.1 (construction application filed from 15 August 2009) and not excluded by point 1.2.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 6 applies only to the buildings in its point 1.2.1 (new industrial buildings and extensions that become industrial buildings, plus certain non-industrial rooms under cumulative conditions, for which the building application is filed from 15 August 2009) and excludes those in point 1.2.2 (e.g. single-storey industrial buildings of at most 100 m2, installations outside buildings); art. 1 excludes existing buildings and limits extensions to the extended part. Points 1.2 to 8.3 were replaced by the royal decree of 7 December 2016 (in force 1 April 2017), whose transitional rules are not archived, so the version applying to a given permit date is unknown. The record states the duty for any 'industrial building' without this scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: building within annex 6 point 1.2.1 (application for construction filed from 15 August 2009; new industrial building or extension that becomes one) and not excluded by point 1.2.2; new buildings or extension part only (art. 1); state that the version applicable to applications between 15 August 2009 and 1 April 2017 is unknown because the 2016 amending decree's transitional rules are not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f1] Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f2] Point 7.4 supports floor numbering on landings and in evacuation routes at stairs and lifts. The actor is phrased as building components rather than the responsible party and the action should explicitly cover each floor, not merely any indicated floor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the narrow obligation and exact locations, specify each floor; clarify project/operational responsibility without inventing a statutory actor. No need to add unrelated signage requirements already separately recorded.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now states the text is impersonal and names no duty-holder; the action covers the number of each storey ('elke bouwlaag').",
+          "resolutionEvidence": ["p-27d6753db17f3229c5b9ca96"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994: annex 1 (terminology) and annexes 2/1, 3/1 and 4/1 are not reproduced in the archived consolidation (images; B.St. 26-04-1995 and 23-06-2022)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending the basic standards (own transitional/entry-into-force articles beyond the consolidated footnotes) not archived separately"
+      ],
+      "notes": "Edited in place, no split; review binding set to null where present. Scope, exclusions, alternatives and dates added from archived binding text; unarchived annex images and standards stay unknown."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017",
+      "inputSha256": "7d59e0126d715da90bb97d6c89e51bd0495883356486758ad9e4eb4af593e840",
+      "outputSha256": "3037ed002433affa79f91374320b8c443a1d90e77f4ff95d32d5e04b3f83b662",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Annex 6 applies only to the buildings in its point 1.2.1 (industrial buildings and extensions becoming industrial buildings, with a construction application filed from 15 August 2009, plus qualifying non-industrial rooms) and not to those excluded in 1.2.2 (e.g. single-storey industrial buildings <= 100 m2, installations not in buildings). The record has no conditions or dependency stating this scope, so the actor reads as any industrial building.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (or a DEPENDS_ON link to the annex 6 scope record with its digest): building within annex 6 point 1.2.1 (construction application filed from 15 August 2009) and not excluded by point 1.2.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Annex 6 applies only to the buildings in its point 1.2.1 (new industrial buildings and extensions that become industrial buildings, plus certain non-industrial rooms under cumulative conditions, for which the building application is filed from 15 August 2009) and excludes those in point 1.2.2 (e.g. single-storey industrial buildings of at most 100 m2, installations outside buildings); art. 1 excludes existing buildings and limits extensions to the extended part. Points 1.2 to 8.3 were replaced by the royal decree of 7 December 2016 (in force 1 April 2017), whose transitional rules are not archived, so the version applying to a given permit date is unknown. The record states the duty for any 'industrial building' without this scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: building within annex 6 point 1.2.1 (application for construction filed from 15 August 2009; new industrial building or extension that becomes one) and not excluded by point 1.2.2; new buildings or extension part only (art. 1); state that the version applicable to applications between 15 August 2009 and 1 April 2017 is unknown because the 2016 amending decree's transitional rules are not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f1] Annex 6 points 1.2.1–1.2.2 govern qualifying new industrial buildings and qualifying extensions for construction applications from 15 August 2009, including only conditionally included non-industrial spaces and excluding specified premises (including small single-storey industrial buildings <=100 m2 and outdoor industrial activity). Articles 1 and 2 also apply. Generic limitations do not encode this material statutory scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add evidenced applicability and exclusions, or link the current verified scope records. Keep project-specific permit regime and Article 2 alternatives explicit; no blanket current obligation for existing premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 6 points 1.2.1 (applications from 15 August 2009; industrial buildings, extensions becoming one, non-industrial rooms <= 500 m2 per compartment under cumulative conditions) and 1.2.2 (four exclusions), art. 1, art. 2, and the footnotes (inserted KB 1 March 2009 art. 7, in force 15 August 2009; points 1.2-8.3 replaced by KB 7 December 2016 art. 91, in force 1 April 2017). Added as conditions, exceptions and timing; the wording applicable to applications between 15 August 2009 and 1 April 2017 is stated as unknown because the 2016 transitional rules are not archived.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-fcc659e703cd72986f0939b7",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64",
+            "p-d49c680e04eff7146a085b71"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-009 f2] Point 7.3 is a calculation exclusion, not a universal obligation that every door must swing in the escape direction. It concerns useful width of doors and evacuation routes leading outdoors or to a safe place; both >=0.8 m and >= required useful width br calculated according to Annex 1 using maximum normal compartment occupancy apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Explicitly restrict the door-counting rule to point 7.3 calculation and link existing width proposition lk-f9011f22-d116-4de8-b33a-c13dc73441bc after verifying current digest; distinguish 0.8 m floor and required calculated width, do not turn the exclusion into a blanket door-swing rule. Verify Annex 1 method.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified point 7.3: the sentence only governs which doors count towards the useful width. Restated as a counting rule; the action says the text does not require every door to open in the escape direction. The 0.8 m minimum is quoted as context and the width requirements are pointed to lk-f9011f22-d116-4de8-b33a-c13dc73441bc (not edited); annex 1 (br calculation) is not archived.",
+          "resolutionEvidence": ["p-27d6753db17f3229c5b9ca96"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994: annex 1 (terminology) and annexes 2/1, 3/1 and 4/1 are not reproduced in the archived consolidation (images; B.St. 26-04-1995 and 23-06-2022)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending the basic standards (own transitional/entry-into-force articles beyond the consolidated footnotes) not archived separately"
+      ],
+      "notes": "Edited in place, no split; review binding set to null where present. Scope, exclusions, alternatives and dates added from archived binding text; unarchived annex images and standards stay unknown."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+      "inputSha256": "9196ba07539d9c44ce6bced3012e2be807cb518ef999ed285eea9513355ba00d",
+      "outputSha256": "2f933803ab3362610e22b70e606072bcae76a7009893f5840b3bf149e1c3e5bf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The strip properties are part of type solution 2 for facades without continuous air cavity (annex 5/1 point 6.1.2.2.2), one optional route under 6.1.2 allowing class E essential components in medium-rise buildings; 6.2 (large-scale test) and 6.4 (applications before 1 July 2022) give other routes. The record states 'Use stone wool strips ...' as an unconditional duty and its actor only says 'specified type solutions'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Reword as a type-solution criterion: where a medium-rise building's facade without continuous air cavity relies on type solution 2 of annex 5/1 point 6.1.2.2.2 to use class E essential components, a stone wool fire barrier has at least: height/width 20 cm, lateral overhang 30 cm (type b only), class A2-s3,d0, density 60 kg/m3, mechanically fixed. Add that it is not a duty where the facade meets Table V otherwise, passed a 6.2 large-scale test or falls under 6.4.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified annex 5/1 points 6.1.1-6.1.2.2.2, 6.2 and 6.4: the strip values belong to type solution 2 for medium-high buildings without continuous air cavity, an optional route ('maken het mogelijk om aan deze vereiste te voldoen') that allows class E essential components. Restated as the minimum characteristics within that type solution, not a duty; Table V, point 6.2 (large-scale test disapplies 6.1) and point 6.4 (applications before 1 July 2022 with B-s3, d1 claddings) are stated as alternatives; point 6 dated to KB 20 May 2022 art. 27 (1 July 2022).",
+          "resolutionEvidence": [
+            "p-86271f54fa3c25359dce8730",
+            "p-4f002fb0ff14e78f12f87843",
+            "p-0d947975155735b1b0def7a2",
+            "p-f9a8ad2f57d010c53215eb33",
+            "p-4a78e8f2a68352b36815597f",
+            "p-0c0fb7880965a83132f48876"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The 30 cm lateral overhang applies only to type solution b of 6.1.2.2.2; the stone wool strips of 6.1.2.1 (with continuous cavity) and 6.1.3 (high buildings) have no overhang criterion. Title and actor ('specified facade fire barriers') do not identify which type solution, so the values may be applied to the other type solutions. Annex 5/1 point 1 scope (buildings of annexes 2/1, 3/1, 4/1) is also missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Name annex 5/1 point 6.1.2.2.2 (medium-rise, facade without continuous air cavity) in title, actor and a condition; keep 'at least' for every property.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title, actor, action and a condition now name point 6.1.2.2.2 (medium-high, facade without continuous air cavity); the 30 cm overhang is tied to solution b; the different strips of 6.1.2.1 and 6.1.3 are noted; annex 5/1 point 1 scope (buildings of annexes 2/1-4/1, images, unknown) and art. 1 are added; every property keeps 'ten minste'.",
+          "resolutionEvidence": [
+            "p-86271f54fa3c25359dce8730",
+            "p-8b7525834def6a781f70a824",
+            "p-f9a8ad2f57d010c53215eb33",
+            "p-6db266901b33ad7e4380dbc3",
+            "p-cf0feb19503e93013f112731"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The values belong to annex 5/1 point 6.1.2.2.2, type solution 2 for a facade without a continuous air cavity of a medium-high building. Type solutions are optional means ('maken het mogelijk om aan deze vereiste te voldoen') that allow essential facade components of class E; other routes exist (Table V classes, other type solutions, the large-scale test of point 6.2 which disapplies 6.1). The record states 'Use stone wool strips ...' as a threshold duty and does not name the point, the building category or the facade type; points 6.1.2.1 and 6.1.3 set different strip characteristics (no 30 cm overhang).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Reframe as the minimum characteristics of a stone wool strip used as fire barrier in type solution 2 (point 6.1.2.2.2, medium-high buildings, facade without continuous air cavity) where essential components of class E are relied on; state that the type solution is optional and that point 6.2 offers an alternative.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified annex 5/1 points 6.1.1-6.1.2.2.2, 6.2 and 6.4: the strip values belong to type solution 2 for medium-high buildings without continuous air cavity, an optional route ('maken het mogelijk om aan deze vereiste te voldoen') that allows class E essential components. Restated as the minimum characteristics within that type solution, not a duty; Table V, point 6.2 (large-scale test disapplies 6.1) and point 6.4 (applications before 1 July 2022 with B-s3, d1 claddings) are stated as alternatives; point 6 dated to KB 20 May 2022 art. 27 (1 July 2022).",
+          "resolutionEvidence": [
+            "p-86271f54fa3c25359dce8730",
+            "p-4f002fb0ff14e78f12f87843",
+            "p-0d947975155735b1b0def7a2",
+            "p-f9a8ad2f57d010c53215eb33",
+            "p-4a78e8f2a68352b36815597f",
+            "p-0c0fb7880965a83132f48876"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994: annex 1 (terminology) and annexes 2/1, 3/1 and 4/1 are not reproduced in the archived consolidation (images; B.St. 26-04-1995 and 23-06-2022)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending the basic standards (own transitional/entry-into-force articles beyond the consolidated footnotes) not archived separately",
+        "Large-scale facade test standards and criteria documents of annex 5/1 point 6.2 and plates 5.1-5.4 (not archived)"
+      ],
+      "notes": "Edited in place, no split; review binding set to null where present. Scope, exclusions, alternatives and dates added from archived binding text; unarchived annex images and standards stay unknown."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a720010",
+      "inputSha256": "7024470aaaf2ca0ae41182b9e0836b93939bf2114224897a4c0eea237c08de9a",
+      "outputSha256": "4715ba5bc4fb24a7fb634b1976fccdc780f12ca712019fb074d3269386011fb6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Annex 6 point 1.2.2 excludes single-storey industrial buildings with total area <= 100 m2, industrial installations and activities not located in buildings, parts of industrial buildings without industrial activity of more than 100 m2 per compartment (except the 1.2.1 item 3 rooms), and rooms covered by point 3 of 0.2.1 of annexes 2-4/1. This scope record lists no exclusions, so it overstates scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the four exclusions of annex 6 point 1.2.2 as exceptions (citing passage p-fcc659e703cd72986f0939b7) and state item 3 of 1.2.1 (non-industrial rooms <= 500 m2 per compartment under the cumulative conditions) as a condition or limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified point 1.2.2: the four exclusions are added as an exception, item 3 of point 1.2.1 with its cumulative conditions is added to the action and a condition, art. 1 limits are a condition and the art. 2 alternative an exception.",
+          "resolutionEvidence": [
+            "p-fcc659e703cd72986f0939b7",
+            "p-0c0fb7880965a83132f48876",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Point 1.2 was replaced by KB 7 December 2016 art. 91 (in force 1 April 2017); art. 1 limits extensions to the extension part, and art. 2 second paragraph lets a building comply with a later version.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the 2017 wording of point 1.2 and art. 1 and art. 2 second paragraph of the decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now states the 2009 insertion, the replacement of points 1.2-8.3 by KB 7 December 2016 art. 91 (1 April 2017), the 2022 'totale' amendment (art. 31, 1 July 2022) and that earlier wording and the 2016 transitional rules are not archived; art. 1 and art. 2 are stated.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-d49c680e04eff7146a085b71",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] A scope record for annex 6 must include the exclusions of point 1.2.2 (single-storey industrial buildings of at most 100 m2; industrial installations and activities not in buildings; non-industrial parts above 100 m2 per compartment except point 1.2.1(3) rooms; rooms of point 0.2.1(3) of annexes 2 to 4/1) and art. 1 (existing buildings excluded; extensions only for the extended part). Without them the record overstates scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the 1.2.2 exclusions as exceptions and the art. 1 limits as conditions; cite p-fcc659e703cd72986f0939b7 and art. 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified point 1.2.2: the four exclusions are added as an exception, item 3 of point 1.2.1 with its cumulative conditions is added to the action and a condition, art. 1 limits are a condition and the art. 2 alternative an exception.",
+          "resolutionEvidence": [
+            "p-fcc659e703cd72986f0939b7",
+            "p-0c0fb7880965a83132f48876",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Point 1.2 was replaced by the royal decree of 7 December 2016 (in force 1 April 2017; the 'totale' wording amended in 2022); its transitional rules are not archived, so the scope text applicable to applications filed between 15 August 2009 and 1 April 2017 is unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that earlier versions of point 1.2 may apply to earlier applications and are not archived.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Timing now states the 2009 insertion, the replacement of points 1.2-8.3 by KB 7 December 2016 art. 91 (1 April 2017), the 2022 'totale' amendment (art. 31, 1 July 2022) and that earlier wording and the 2016 transitional rules are not archived; art. 1 and art. 2 are stated.",
+          "resolutionEvidence": [
+            "p-0c0fb7880965a83132f48876",
+            "p-d49c680e04eff7146a085b71",
+            "p-cf0feb19503e93013f112731",
+            "p-82402def7f88840bbc03af64"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994: annex 1 (terminology) and annexes 2/1, 3/1 and 4/1 are not reproduced in the archived consolidation (images; B.St. 26-04-1995 and 23-06-2022)",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending the basic standards (own transitional/entry-into-force articles beyond the consolidated footnotes) not archived separately"
+      ],
+      "notes": "Edited in place, no split; review binding set to null where present. Scope, exclusions, alternatives and dates added from archived binding text; unarchived annex images and standards stay unknown."
+    }
+  ]
+}

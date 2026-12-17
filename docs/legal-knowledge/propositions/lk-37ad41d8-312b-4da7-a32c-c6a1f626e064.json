@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-37ad41d8-312b-4da7-a32c-c6a1f626e064",
+  "kind": "obligation",
+  "title": "From 1 January 2027 (not yet in force): Brussels gas technical regulation as amended by Brugel decision 414, art. 1.17 § 3: the distribution system operator may exchange information with network users through social networks and electronic applications, in compliance with the rules on the protection of personal data",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-6acbe183a7517c0dae80a5be",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2. Que les modifications du règlement technique entrent en vigueur au 1er janvier 2027."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-2eac95436d7235e2c1de9e82",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. Le gestionnaire du réseau de distribution peut échanger des informations avec les utilisateurs du\nréseau via les réseaux sociaux et des applications électroniques, dans le respect de la réglementation\nrelative à la protection des données à caractère personnel."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-ebcff402a6d76d87e13a15d5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Il définit les prescriptions et les règles relatives à la gestion du réseau de distribution de gaz et l’accès\nà celui-ci."
+    }
+  ],
+  "actor": {
+    "text": "Distribution system operator; network users as the other party to the exchange.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "May exchange information with network users through social networks and electronic applications, and must then respect the personal data protection rules.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Exchanges respect the regulation on the protection of personal data.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The gas technical regulation sets the rules for managing and accessing the gas distribution network (art. 1.1).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Applies from 1 January 2027 (decision 414 art. 2).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Brugel decision 414 of 20 October 2026 (source registry status FUTURE_EFFECTIVE), approving Sibelga's amended and renumbered gas distribution technical regulation, annexed in full; its art. 2 puts the amendments into force on 1 January 2027. Its Gazette publication is not archived. Decision art. 1 names the electricity regulation by a slip; its title, legal basis (art. 9 of the gas ordinance) and annex concern gas. Authority INSTRUCTION: a regulation approved by the regulator Brugel; the gas ordinance and the ordinance of 13 February 2014 were not read.",
+    "New from 1 January 2027: art. 10 of the 2018 gas regulation (record lk-c6fc3fd6-bf1d-4de0-87f9-92a1e50a8f41) has no such provision; this record is not current law before 1 January 2027.",
+    "The text does not say whether an exchange through social networks or electronic applications satisfies the written form of art. 1.17 § 1 (record lk-cb00c762-325e-4dbb-835b-06b44acfd8ac), which notifications it may replace, or whether the network user must accept that channel; those points stay unknown. It is a permission of the operator, not a duty of the network user.",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w20-fxa-fix): split from lk-2e0c5b14-7e27-4ddb-b7bc-9d3fe54e6812 after a blind Opus final review (run-lr5-opus-w20-g1-fb, package lp-871a17a750836771b430d01b) found that the operator's social-network permission (§ 3) is a separate rule from the written-form rule. Quotation re-read in p-2eac95436d7235e2c1de9e82.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Decision 414 art. 2."
+    },
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Decision 414 art. 2."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived decision; later amendments not checked."
+    },
+    "publication": {
+      "status": "UNKNOWN",
+      "note": "Gazette publication of decision 414 not archived."
+    },
+    "verifiedOn": "2026-12-16"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-2e0c5b14-7e27-4ddb-b7bc-9d3fe54e6812",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: art. 1.17 § 3 (operator may use social networks and electronic applications), from 1 January 2027."
+    }
+  ],
+  "review": null
+}

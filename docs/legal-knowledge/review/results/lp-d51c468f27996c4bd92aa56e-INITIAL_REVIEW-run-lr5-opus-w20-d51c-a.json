@@ -1,0 +1,569 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d51c468f27996c4bd92aa56e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-d51c-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:19:20Z",
+  "completedAt": "2026-12-16T19:22:09Z",
+  "assigned": [
+    "lk-023ac60b-e625-4a63-b283-42f4746ff94f",
+    "lk-0a19d790-0cf4-4641-8dd5-0b27404585cd",
+    "lk-0ab0bfaa-9cee-40e7-86a7-0d0755f808f0",
+    "lk-0b356b5a-f289-45c1-b3f6-4d3992e2fcf1",
+    "lk-12d6d195-b602-4d5e-a6df-fd68db546352",
+    "lk-1846c63d-bf60-4aad-995c-900348398241",
+    "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+    "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+    "lk-2ad7c532-8559-4778-bba3-cda998627889",
+    "lk-3a827f1b-c250-46e2-9585-f75981ce9848"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-023ac60b-e625-4a63-b283-42f4746ff94f",
+      "inputSha256": "e5135b19b6906f296c3f70bd9600dca66fe5efe00cbc8059375e4c62be26e8a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 98 § 3 (a planning regulation may make acts not listed in § 1 subject to a permit) and § 2/1 (separate exemption list for protected/listed property) are not mentioned; the § 1 list reads as exhaustive in the conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: § 3 lets regional or municipal planning regulations require a permit for other acts and works; § 2/1 allows a separate Government exemption list for heritage property.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d613a8144f870ba8e19b0de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived",
+        "brussels-permit-architect-exemption-decree-2008-11-13 (archived; not re-read, claims limited accordingly)"
+      ],
+      "attestation": {
+        "propositionSha256": "e5135b19b6906f296c3f70bd9600dca66fe5efe00cbc8059375e4c62be26e8a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out building, alteration, demolition or site storage works in Brussels performs the acts listed in art. 98 § 1.",
+        "blind": true
+      },
+      "notes": "Art. 98 § 1 checked against the full article in the archived consolidation (no 2026 amendment to art. 98). One obligation with alternative triggers; unquoted degrees and the § 2 exemption list are disclosed in limitations."
+    },
+    {
+      "propositionId": "lk-0a19d790-0cf4-4641-8dd5-0b27404585cd",
+      "inputSha256": "e3628c73b9c635f1a2c019a42a2a8b8e67678405d9b3ce684adb4e25b7a2a891",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 197/19 § 1, last paragraph: for property under art. 123/2 § 1, 3° chapter IIIter applies only to solar applications (1°); this scope limit is only in the limitations and the title states the heat-pump periods without it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the heritage-property restriction (art. 123/2 § 1, 3°: only 1° applications) into conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record combines the decision period, the exclusion of consultation/publicity and the tacit-grant consequence. Accepted as one special procedure for one actor and trigger (consequence of the same period), but the no-consultation rule could stand alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Optionally split the art. 197/21 fourth paragraph (no consultation or special publicity for 1°-3°) into its own record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06397fea360307b5c3bd6279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived",
+        "brussels-permit-architect-exemption-decree-2008-11-13 (archived; not re-read, claims limited accordingly)"
+      ],
+      "attestation": {
+        "propositionSha256": "e3628c73b9c635f1a2c019a42a2a8b8e67678405d9b3ce684adb4e25b7a2a891",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers and renovation contractors in Brussels file or execute permits for solar installations and heat pumps under this procedure.",
+        "blind": true
+      },
+      "notes": "Arts. 197/19-197/22 read in full (inserted by BESL 2026-07-09/28, in force 20-08-2026); cross-references to arts. 176 third para., 177/1, 178 § 2 second para., 178/1 and 191 checked and correctly described. Tacit grant correctly limited to solar-only and to grid-connection capacity."
+    },
+    {
+      "propositionId": "lk-0ab0bfaa-9cee-40e7-86a7-0d0755f808f0",
+      "inputSha256": "4a93270d745d2f1b8a584aaf6cf2cd4c3fc2814c7cc53efdbc4d1508d21c1ad9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 100 § 1 second paragraph (declaration committing the applicant to transfer public roads, spaces, buildings and land to the municipality free of charge) and § 3 (Government may make charges compulsory and set their value; the municipal council may raise them and then binds the authorities) are omitted; the record presents charges as purely discretionary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add § 1 second paragraph and a limitation that under § 3 charges may be compulsory in cases set by the Government or the municipal council.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title says 'a sum of money instead'; § 1 third paragraph allows a payment instead of or in addition to the charges (the action field states this correctly).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Title: 'or a sum of money instead of or in addition to them'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-807e344ad02216a8642008e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4a93270d745d2f1b8a584aaf6cf2cd4c3fc2814c7cc53efdbc4d1508d21c1ad9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company is the permit holder/developer or executes charge works.",
+        "blind": true
+      },
+      "notes": "Full art. 100 read. The § 4 public register is an administration duty bundled as a condition (minor, not split)."
+    },
+    {
+      "propositionId": "lk-0b356b5a-f289-45c1-b3f6-4d3992e2fcf1",
+      "inputSha256": "a29c90e18df93b74cd79315da97ad4e6c8e7f49eac888ec0206441259ffa6201",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' does not fit: art. 188/13 imposes duties on the urban planning administration as contact point (guidance, information, deadline monitoring, online guide).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Change kind to obligation (authority duty) or the corpus equivalent; no change to the legal content."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-391cf8f2881063a500fe91ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e48134b79cd93fc236b08a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d551b5b76342cd2ffe88ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a29c90e18df93b74cd79315da97ad4e6c8e7f49eac888ec0206441259ffa6201",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors filing renewable-energy permit applications in Brussels deal with this contact point; no duty on the company.",
+        "blind": true
+      },
+      "notes": "Art. 188/13 §§ 1-2 read in full (inserted by BESL 2026-07-09/28, in force 20-08-2026). Content accurate; the online guide itself was not consulted and is guidance."
+    },
+    {
+      "propositionId": "lk-12d6d195-b602-4d5e-a6df-fd68db546352",
+      "inputSha256": "c044093d2e497f873847574578a3697a46fc60a4d41b8a9e71f232ec55eeaa2b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two distinct actors and rules from two articles are combined: the college's decision periods (art. 156 § 2, counted from the art. 125 acknowledgement; default leads to automatic referral to the delegated official under art. 156/1) and the delegated official's periods (art. 178 § 2, counted from the art. 176 acknowledgement; default is a deemed refusal under art. 178/1, with the 60-day KCML/Brussels Mobility extension only for the delegated official). Each is independently amendable and has a different consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 156 § 2 college periods 75/90/160 days plus 30-day summer extension, and (b) art. 178 § 2 delegated-official periods 75/160/450 days plus summer extension and the § 4 60-day extension; in each, state the consequence of default (art. 156/1 referral handled under art. 178/2 within 45 days; art. 178/1 deemed refusal) and link the solar/heat-pump procedure (arts. 197/19-197/22) and mixed projects (art. 176/1) as exceptions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Suspensions of the period by an applicant amendment (art. 177/1 § 2) or an authority request to amend (art. 191 § 1) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add these period suspensions as limitations or exceptions in the successor records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e500eb781bcbfc6bcb6d858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631deef28d2a6a11b6eff2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f056e690b5dcfbff3294f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1803b404342554f5dca1dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c044093d2e497f873847574578a3697a46fc60a4d41b8a9e71f232ec55eeaa2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for or waiting on a Brussels urban planning permit depends on these decision periods.",
+        "blind": true
+      },
+      "notes": "Arts. 156, 156/1, 178, 178/1 and 178/2 read. Amounts in the record match the current bracketed text."
+    },
+    {
+      "propositionId": "lk-1846c63d-bf60-4aad-995c-900348398241",
+      "inputSha256": "3d4a36300cd076e10c46e13b296e0e53021f617bfc7b7c423012f39aae173343",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f56ab4d5968f6a3704ce2eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df62973d571e70a77448862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30248ffefbfdd8062752d5d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3d4a36300cd076e10c46e13b296e0e53021f617bfc7b7c423012f39aae173343",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor may not start works under a college permit before the 20-day period has run.",
+        "blind": true
+      },
+      "notes": "Art. 157 § 1 read in full; § 2 repealed. Second paragraph refers to the art. 101 § 7 mixed-project suspension, correctly read. Art. 161 § 1 confirms the suspension power within this period."
+    },
+    {
+      "propositionId": "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+      "inputSha256": "2578632f4064f0d465e3db46c216c5b5c0674ebc5d5fd81f86aea55421c1d742",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84186d5fbbb3dd1c8bb9820d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03724212f03e227ac65f67d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2578632f4064f0d465e3db46c216c5b5c0674ebc5d5fd81f86aea55421c1d742",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any time limit a construction company computes under the Brussels Planning Code.",
+        "blind": true
+      },
+      "notes": "Art. 12/1 read in full, including the holiday-dates delegation; matches the record."
+    },
+    {
+      "propositionId": "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+      "inputSha256": "07438fc6e9dc5eaea8f6153ddc09c6d330280d060d4beade8c9a27dc0600d9f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 101 § 3 (ten-year lapse period for green-space and heritage permits with recurring works) is listed as an exception, but it derogates from the lapse rule of § 1, not from the suspension grounds of §§ 4-7.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the § 3 item to limitations as context on the lapse period, or drop it."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "§ 7 second paragraph (final refusal of the environmental permit voids the urban planning permit) is a distinct consequence. Accepted here because it is how the § 7 suspension ends, but a separate record would be cleaner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Optionally split the art. 101 § 7 nullity into its own record; add the § 7 definition of a 'final' decision (all administrative appeals exhausted or time-barred) and the § 6 duty of the issuing authority to notify a non-party holder of the end of the suspension."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3663205304eedc3b690c3f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "07438fc6e9dc5eaea8f6153ddc09c6d330280d060d4beade8c9a27dc0600d9f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or permit holder in Brussels needs to know when the three-year lapse period does not run.",
+        "blind": true
+      },
+      "notes": "Full art. 101 read (ORD 2017-11-30, in force 01-09-2019; no later amendment). Suspension grounds §§ 4-7 and the § 8 scope exclusion correctly stated."
+    },
+    {
+      "propositionId": "lk-2ad7c532-8559-4778-bba3-cda998627889",
+      "inputSha256": "b72bdbafa5808b7e20751b4b860ac27522d77343a5ca8bd4d031c11c2f7391e4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three independently amendable rules with different triggers are combined: (a) a permit condition obliging the holder to let the Region or municipality dig or survey (art. 245 § 2), (b) the holder's duty to notify the owner, tenant/user and those charged with the works within five days by registered letter after a Government extension decision (§ 3 third paragraph, an offence under art. 300, 12°), and (c) the suspension and lapse of permits threatening the archaeological goods (§ 3 fourth paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into three records: § 2 permit condition (with the 21-day cap and its suspension), § 3 holder notification duty (five days, registered letter, art. 300, 12°), and § 3 suspension/lapse effect (with art. 247 compensation as context).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record states that archaeological operations last 'no more than 21 days'. Art. 245 § 2 third paragraph suspends that period when the operations are impossible through force majeure or through the fault of the permit holder, provided the Region or municipality notifies the holder of the facts within 5 days on pain of lapse. The cap is therefore not absolute, and the holder's own fault extends it, which matters for site scheduling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add as exception: the 21-day period is suspended for force majeure or the holder's fault if the Region/municipality notifies the facts to the holder within 5 days of their occurrence (on pain of lapse); also note that prior surveys may start as soon as the permit is issued (§ 2 fourth paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fbb203e3288de2a105cc253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b72bdbafa5808b7e20751b4b860ac27522d77343a5ca8bd4d031c11c2f7391e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor executing a Brussels permit with archaeological conditions must allow excavations and is a recipient of the holder's notice.",
+        "blind": true
+      },
+      "notes": "Arts. 244-246 and art. 300 read; art. 300, 12° confirmed. § 1 (special archaeological conditions) and § 4 (access from filing) not covered."
+    },
+    {
+      "propositionId": "lk-3a827f1b-c250-46e2-9585-f75981ce9848",
+      "inputSha256": "93af7d81a9589d1ad7a34577dfa9bd67acb98f1671b87e42aa6a0dea25f5fe03",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two rights of distinct actors with different triggers and effects are combined: the applicant's appeal against an express decision or a tacit refusal (art. 188/1 first paragraph) and the college's suspensive appeal against a delegated-official decision, limited to cases where the municipality was neither applicant nor initially competent authority, to be sent to the applicant at the same time on pain of inadmissibility (second paragraph). The college's suspensive appeal is also a condition on when the applicant may use a delegated-official permit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) applicant's appeal (30 days from receipt; 30 days after expiry of the delegated official's period for a tacit refusal; hearing on request) and (b) college's suspensive appeal (conditions, 30 days, suspensive effect of the appeal and its period, simultaneous registered letter to the applicant), linking (b) to the start-of-works records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa8c9794f73cc586aefb5835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11129c323ebae28893181ca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e1525ddd11f4a062167b3e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French-language authentic text of the Brussels Planning Code (CoBAT), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "93af7d81a9589d1ad7a34577dfa9bd67acb98f1671b87e42aa6a0dea25f5fe03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that applied for a Brussels permit can appeal and must account for the college's suspensive appeal before starting works.",
+        "blind": true
+      },
+      "notes": "Arts. 188, 188/1 and 188/2 read; content accurate. Chapter IIIbis departure (art. 197/15) disclosed in limitations, not re-verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

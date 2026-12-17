@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-711facb317c345b735241362",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-g2-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "656feb3eba48b5546f374bf5d069892d0924e634",
+  "startedAt": "2026-12-16T15:49:06Z",
+  "completedAt": "2026-12-16T15:52:04Z",
+  "assigned": [
+    "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+    "lk-216b9f11-c8db-4eb8-912f-dafcb32d8c64",
+    "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+    "lk-2cae53a1-2916-4255-b7c3-27f0249fe348",
+    "lk-34370481-46ae-4766-975a-19b841a024ea",
+    "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+    "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+    "lk-491cdf93-6aa7-4198-9c01-4098d06cd9b5",
+    "lk-559556db-805e-4e65-980d-3c3041ca8258",
+    "lk-5a99b7e9-c525-4708-b4c2-5822e50b35c8",
+    "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06",
+    "lk-da63e59a-f230-4c7e-8498-164657e5e625"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+      "inputSha256": "63808c92bf95a5c78cd347fd234227ec55c5bc36d74048a7f0156bc0e4f4d9db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 174ter (version from 22 June 2024) makes the municipality the GDPR controller for the art. 7 inventory and limits retention of the personal data to the period the land stays in the inventory, or one year after the applicable limitation periods if longer. Not mentioned among the related rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the related-rules limitation that art. 174ter governs the municipality's processing and retention of personal data in the inventory (separate claim).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de6bbf06a80c74fe81ddaa29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9de2e42bd7975cfad06ed3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cae5b4346306e9a63ed4371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "63808c92bf95a5c78cd347fd234227ec55c5bc36d74048a7f0156bc0e4f4d9db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A duty of Flemish municipalities; no duty on a construction company, which meets the inventory only through the land information register.",
+        "blind": true
+      },
+      "notes": "Art. 7 § 1 first sentence read in current Codex version 1256764; no future version; atomic after the split; art. 2, 13° definition current (1505113)."
+    },
+    {
+      "propositionId": "lk-216b9f11-c8db-4eb8-912f-dafcb32d8c64",
+      "inputSha256": "df72f616a42ee7d8be813d708254af817b3f3dc9a5460bb8b55e4d925225c2b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-18b08dfce1907daa969b7dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d666803d2d24c4f6dc8d369",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80638c0ad6d665e656ee5b73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a297a3e25d6df069cf4b0f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government recognition decisions for soil remediation organisations (art. 95, § 2)"
+      ],
+      "attestation": {
+        "propositionSha256": "df72f616a42ee7d8be813d708254af817b3f3dc9a5460bb8b55e4d925225c2b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company liable under art. 11 or 22 for contamination from a sector activity with a recognised organisation may use this transfer.",
+        "blind": true
+      },
+      "notes": "Art. 97 (1329965) and art. 95 (1329963) current, no future versions; § 1 first paragraph fully reflected; § 1 second and third paragraphs, §§ 2-3 named as separate; 'returns' reading flagged as reading."
+    },
+    {
+      "propositionId": "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+      "inputSha256": "3356702ada234ae5ce75395ba3a91527ac952745d72c7a50c6df62117faf662e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-826913472e6f9978d714cb7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea7c1ab433fc8f6b0b2ad8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e534a73a551ea978e1634366",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-292473e84b99ea6b00d6bbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-872cf3769468a34dd4deb6a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738fe7806669ccfa14b8fc23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3356702ada234ae5ce75395ba3a91527ac952745d72c7a50c6df62117faf662e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A power of the Flemish Government; it affects a construction company only indirectly through the earth-moving rules on a designated site.",
+        "blind": true
+      },
+      "notes": "Arts. 140 and 141 (2015 versions) current without future versions; art. 138 read in version 1540454 from 23 March 2026; discretionary disapplication of art. 141 correctly conditioned on a derogation."
+    },
+    {
+      "propositionId": "lk-2cae53a1-2916-4255-b7c3-27f0249fe348",
+      "inputSha256": "2dad98ed0e8fe2de5e17f1e9af4e938770550c9b57d6adf37e5a887f1518041c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The gloss on art. 9, §§ 2 to 4 ('descriptive investigation and remediation of new contamination against the remediation standards') does not fit § 4, which applies the art. 19 criterion where contamination cannot be tested against standards (current version 1540453).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe art. 9, §§ 2 to 4 as the duties of descriptive investigation and remediation of new contamination against the soil remediation standards, or against the art. 19 criterion where standards cannot be applied (§ 4).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4178dc85b1f1addb25eeefc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7e0e4a2354de8ca182a79a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38afe03527504390fc5d4617",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a64a2f990014f0aa8d22d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-079b58e863d442824e2833e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd846d57ea767fb982582574",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e15e48606ce77ff9a8dcd5e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Cooperation agreement of 25 July 2018 on remediation of petrol stations and heating-oil tanks"
+      ],
+      "attestation": {
+        "propositionSha256": "2dad98ed0e8fe2de5e17f1e9af4e938770550c9b57d6adf37e5a887f1518041c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant on renovation sites with admitted heating-oil tank claims; the contractor is rarely the applicant.",
+        "blind": true
+      },
+      "notes": "Arts. 82bis-82quinquies (2019 versions) current; only art. 82decies has a future version with unknown commencement, correctly kept as not in force; gate of art. 82ter and the 'procedure followed' condition evidenced."
+    },
+    {
+      "propositionId": "lk-34370481-46ae-4766-975a-19b841a024ea",
+      "inputSha256": "ae52d8d402f78ab1b5950860012b0516104860c8bf38e48636f614a656c90a93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 162, § 7 and § 9, 4° (version from 1 April 2026) add a further inadmissibility condition: if the Flemish Government sets a retribution for assessing an art. 146 appeal, proof of payment must be attached. No such retribution was found in the archived VLAREBO, and VLAREBO art. 211 (version from 6 December 2026) only sets the address (legal service) and adds no document for art. 146 appeals, so the 'unknown' on other prescribed documents can be narrowed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation: art. 162, § 9, 4° requires proof of payment of any retribution set under § 7 on pain of inadmissibility (none found in archived VLAREBO); VLAREBO art. 211 sends the appeal to the legal service and prescribes no extra document for art. 146 appeals.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54328e26f8c5f5eeced4336a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2f5cc5dee46a43a8444b11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11d8792084093fbbea00f789",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6126be75542f236d9435a1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae52d8d402f78ab1b5950860012b0516104860c8bf38e48636f614a656c90a93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be an interested party appealing a conformity declaration or works conditions under art. 146.",
+        "blind": true
+      },
+      "notes": "Arts. 146-148 (2015 versions) current without future versions; arts. 149-150 amended from 20 August 2026 do not touch the attachments; scoped correctly to art. 146 with arts. 153-155 distinguished."
+    },
+    {
+      "propositionId": "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+      "inputSha256": "05608340bbaba492fa511fe6031dd99479a9907d7cb52e0f481bd99c79e7258a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d39862839ecea9f602fc9987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "05608340bbaba492fa511fe6031dd99479a9907d7cb52e0f481bd99c79e7258a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duties of the soil remediation expert and OVAM; the outcome matters to a construction company as owner, user or transferor but imposes no duty on it.",
+        "blind": true
+      },
+      "notes": "Art. 27 § 1 first two sentences match current version 1248593 and are unchanged in future version 1429113 (start 3000-01-01, unknown, correctly not stated as in force); atomic after the split."
+    },
+    {
+      "propositionId": "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+      "inputSha256": "54e57c1f4dbaa33b97b55c9fa70552432a703a93fadb2d7bbd35614a2b17a7ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The art. 104 trigger is stated only as new contamination exceeding the standards; art. 104, § 3 extends art. 104 to serious contamination that cannot be tested against standards, and art. 106 lets the Government set required attachments to the reasoned position of art. 105, § 1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mention art. 104, § 3 (serious contamination of a special nature) in the scope condition and art. 106 (rules on handling the request and attachments to the reasoned position) in the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f02d650f177625ccc07565eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60b98cefc002b168be51130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65ed5a9624097630a8dc00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8c64e199667b75fc2b93c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c7dcb6c51ce0a8740627f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54e57c1f4dbaa33b97b55c9fa70552432a703a93fadb2d7bbd35614a2b17a7ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company transfers risk land affected by new contamination.",
+        "blind": true
+      },
+      "notes": "Art. 105 (1511877) and art. 104 (1505131) current without future versions; § 2 counter-exception and § 3 limited to grounds 2° and 3° correctly stated."
+    },
+    {
+      "propositionId": "lk-491cdf93-6aa7-4198-9c01-4098d06cd9b5",
+      "inputSha256": "e831adf039f7f8a7f1d1e413add0fee51eef628c16ffe5664c8e91a90794cc1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the structures not counted as land under art. 2, 9° were not read, but VLAREBO art. 4 (version from 23 January 2025) is archived: fences, advertising boards, antennas and masts, energy installations from water, wind and sun, utility and data networks, rails and charging points are not land unless a risk installation is or was in them. This matters for the exclusion in art. 2, 18°, second paragraph, c), for example a building right solely for a solar installation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Cite VLAREBO art. 4 (version from 23 January 2025) for the structures excluded from 'land', with its risk-installation and emission re-qualification proviso.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b26fc459ce7cdc5cd230500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bcf20b7265bf527b3f20c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77c250263c1fb2133e3aa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e831adf039f7f8a7f1d1e413add0fee51eef628c16ffe5664c8e91a90794cc1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company selling land or creating or ending building rights, emphyteusis or concessions in Flanders is a transferor.",
+        "blind": true
+      },
+      "notes": "Art. 101 (1248635) and art. 2 (1505113) current without future versions; 18° and 19° and the second-paragraph exclusions quoted correctly; negative scenario present."
+    },
+    {
+      "propositionId": "lk-559556db-805e-4e65-980d-3c3041ca8258",
+      "inputSha256": "1dbe901e0c953e01da0b3b0fbce9beada7cf4ed521904ed7b3c6231bba7855c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de6bbf06a80c74fe81ddaa29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9de2e42bd7975cfad06ed3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cae5b4346306e9a63ed4371",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17": "63808c92bf95a5c78cd347fd234227ec55c5bc36d74048a7f0156bc0e4f4d9db"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1dbe901e0c953e01da0b3b0fbce9beada7cf4ed521904ed7b3c6231bba7855c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A duty between public authorities; no duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 7 § 1 second sentence read in current version 1256764; atomic; DEPENDS_ON digest bound."
+    },
+    {
+      "propositionId": "lk-5a99b7e9-c525-4708-b4c2-5822e50b35c8",
+      "inputSha256": "9ae6d4352c06021b6edbfe98c56e94313b0450e40981c2387eb215aa6f308986",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9b269763a12d276b4dec9e91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cf7ce39bb70aa31e11f6bfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2495816450dbced9c5d9e863",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ae6d4352c06021b6edbfe98c56e94313b0450e40981c2387eb215aa6f308986",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An enabling power of the Flemish Government; the operative duty for operators lies in VLAREBO arts. 61 and 62.",
+        "blind": true
+      },
+      "notes": "Art. 33 (1329950) current; VLAREBO art. 61 (1310285, from 23 February 2017) and art. 62 (old version ending 5 December 2026, new version 1553778 from 6 December 2026) checked and match the cross-references."
+    },
+    {
+      "propositionId": "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06",
+      "inputSha256": "9f05ea45f6e28158b97dcabb98051d8a43deea119abe02edcd115369f52333ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 162, § 7 and § 9, 4° (version from 1 April 2026) require proof of payment of any retribution the Government sets for assessing an art. 153 appeal, on pain of inadmissibility; none was found in the archived VLAREBO. VLAREBO art. 211 (version from 6 December 2026) addresses the appeal to the Government at its legal service and repeats the copy requirement; it prescribes no other document, so the 'unknown' can be narrowed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add art. 162, § 9, 4° (retribution proof, if a retribution is set; none found) and VLAREBO art. 211 (address to the legal service; no further documents) to the conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d39862839ecea9f602fc9987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3822e406-7c93-48de-b95e-4255060ffcd3": "05608340bbaba492fa511fe6031dd99479a9907d7cb52e0f481bd99c79e7258a"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f05ea45f6e28158b97dcabb98051d8a43deea119abe02edcd115369f52333ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning, using or operating land with mixed contamination may be an interested party.",
+        "blind": true
+      },
+      "notes": "Art. 27 last sentence, art. 153 (1124492), arts. 154-155 (from 20 August 2026) and art. 4 current; future versions (start 3000-01-01) correctly kept unknown; review-intensity reading labelled as reading. Appeal right with its admissibility conditions is one procedural rule; non-split justified."
+    },
+    {
+      "propositionId": "lk-da63e59a-f230-4c7e-8498-164657e5e625",
+      "inputSha256": "c6a7495a88254dbff2f5d4b4c49bd8801d833758f1b1c352a268f474caea9c6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17ee056513ada598990056a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1afd1036620cb13d9ec93f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc76ea0e8a62b1feb2ad5083",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46b5c172e1d82971fde71f49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b814a6366796b4627e7fb4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cf009726543395cffa4a18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-491cdf93-6aa7-4198-9c01-4098d06cd9b5": "e831adf039f7f8a7f1d1e413add0fee51eef628c16ffe5664c8e91a90794cc1a",
+        "lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb": "bd90b3ee3a26861ef98c48629276e9d20727f846723fafffdc1ebac56a328efa"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c6a7495a88254dbff2f5d4b4c49bd8801d833758f1b1c352a268f474caea9c6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company transferring land in Flanders without a prior soil certificate commits the listed infringement.",
+        "blind": true
+      },
+      "notes": "Annex 1 art. 20 row '101, §1' quoted correctly (version from 1 April 2026); decree art. 5 and DABM art. 16.6.6 § 2 (EUR 50-400,000) verified; Soil Decree art. 172 applies DABM title XVI; DABM art. 16.6.1 § 1 excludes listed infringements from the criminal route; the DABM amending decree of 10 July 2026 does not touch art. 16.6.6. Not Criminal Code art. 78. Both DEPENDS_ON digests bound."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.5,
+      "detail": "run once by the orchestrator at 656feb3eba48b5546f374bf5d069892d0924e634 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.5,
+      "detail": "run once by the orchestrator at 656feb3eba48b5546f374bf5d069892d0924e634 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

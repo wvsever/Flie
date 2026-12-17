@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eef88af9725f0333775710da",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-rt-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b77728177cdadaa061a69107453bb2dc9ff635cd",
+  "startedAt": "2026-12-16T21:53:52Z",
+  "completedAt": "2026-12-16T21:58:00Z",
+  "assigned": [
+    "lk-1613e42d-8905-475c-8a15-abc902afe187",
+    "lk-217578b3-e045-48bf-97e7-d291f2fd60dd",
+    "lk-4417537f-e4be-4711-af21-026b962bd593"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1613e42d-8905-475c-8a15-abc902afe187",
+      "inputSha256": "5c3462c7ad90797899d4ae5f075386d61fcfc0f93f47ed30b895caafc7566856",
+      "outputSha256": "0de9ee541b5357b58cf6e5a54756259a5dd643f79a4a242527bba5d842e2b5f3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "explanation": "[orchestrator graph] DEPENDS_ON targets lk-cb2e1073-29db-4f17-a645-f226e914ad10, which is SPLIT (successors lk-dd42f0e2 for decree art. 2 with art. 3 and art. 8, lk-d40e2153 for art. 4); the dependency points at an inactive record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e62", "e63", "e65"],
+          "proposedCorrection": "Retarget the DEPENDS_ON to the successor the record relies on.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The record relies on decree art. 4 (successor lk-d40e2153). That successor already stores DEPENDS_ON to this record, because art. 4 applies the conditions of ordinance art. 10; retargeting the edge here would have created a dependency cycle (confirmed with legal-factory graph). The edge was removed and conditions[1] now names lk-d40e2153 as a cross-reference; the edge is stored once, on lk-d40e2153. Art. 10 of the ordinance and decree arts. 1, 4 and 8 were re-read: the content of the record holds and nothing else was changed.",
+          "resolutionEvidence": [
+            "p-54c6428dcc29edf62d96a294",
+            "p-e02b8e1a163ac751fedb2a9c",
+            "p-180df51dda5bcc5f252becfe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Ordinance art. 10 re-read; action and timing hold."
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 6, § 2 transitional end date 31 December 2018."
+        },
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 4 re-read."
+        },
+        {
+          "passageId": "p-3b9b9a2d18feb320c241ce6e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 1 definitions."
+        },
+        {
+          "passageId": "p-180df51dda5bcc5f252becfe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 8 entry into force."
+        }
+      ],
+      "notes": "Dangling DEPENDS_ON to the split lk-cb2e1073 removed (reverse edge already on successor lk-d40e2153; retargeting would create a cycle); condition cross-reference updated."
+    },
+    {
+      "propositionId": "lk-217578b3-e045-48bf-97e7-d291f2fd60dd",
+      "inputSha256": "c54a287a1553d8bed1b6d0088a74fd41ad9dbd3acc721899b6c27e9f66e80950",
+      "outputSha256": "29b96510978f94090e9f68a45def86dfc2611783da5088afb90083f7469fb32a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "explanation": "[orchestrator graph] DEPENDS_ON targets lk-693a8863-ce46-49c4-9dde-6b2e21179182 (decree of 4 April 2019 art. 39), which is SPLIT into lk-f555abba (§ 1 with § 3), lk-027670f8 (§ 2 with § 3) and lk-383a5e77 (§ 4); conditions[0] also names the split record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9", "e10"],
+          "proposedCorrection": "Retarget the DEPENDS_ON to the successors the record relies on and update the text naming the split original.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The § 3 exception is measured against the hours set under ordinance art. 64, § 2, which are art. 39, §§ 1 and 2 of the decree; conditions[0] also names the § 3 and § 4 routes. The edge is replaced by DEPENDS_ON to lk-f555abba, lk-027670f8 (evidence e1, e9) and lk-383a5e77 (e10), and conditions[0] names those records. Ordinance art. 64 and decree art. 39 were re-read: the remaining content holds.",
+          "resolutionEvidence": [
+            "p-07b5cb1361b4a5b469b7ede9",
+            "p-657425483305795fa8dcb986",
+            "e1",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Ordinance art. 64 re-read."
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 39 re-read."
+        }
+      ],
+      "notes": "Dangling DEPENDS_ON to the split lk-693a8863 replaced by three DEPENDS_ON edges to its successors; condition text updated.",
+      "dependencyDigests": {
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0": "9ccd9336ff3f9c2ad0e0ca6dfe67dbba05a62db8c96f040278e2ba335f4b4c79",
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd": "6fd95b6ff00dd45c82a07a30663a2cba306906e944bf8c7108da30430d4edc2b",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2": "21934b6a33a377177efcea798342c8ae989b010e1f9a611848d60712327af054"
+      }
+    },
+    {
+      "propositionId": "lk-4417537f-e4be-4711-af21-026b962bd593",
+      "inputSha256": "252ac3576bcf445a49b556e8e57ece81d718226f9a3ab63053738ee7cbb53f73",
+      "outputSha256": "258bbc22a9d9cb091da6a0f8b8dad57dc9409513ffb95c32077c756e7141024d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "explanation": "[orchestrator graph] DEPENDS_ON targets lk-693a8863-ce46-49c4-9dde-6b2e21179182 (decree of 4 April 2019 art. 39), which is SPLIT into lk-f555abba (§ 1 with § 3), lk-027670f8 (§ 2 with § 3) and lk-383a5e77 (§ 4); conditions[0] also names the split record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Retarget the DEPENDS_ON to the successors the record relies on and update the text naming the split original.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The 'working hours within which it is authorised to work' are those of art. 39, §§ 1 and 2 (each with the § 3 routes) and, for pile driving, debris crushing and jackhammers, the narrower § 4 windows. The edge is replaced by DEPENDS_ON to lk-f555abba, lk-027670f8 and lk-383a5e77; conditions[0] names them and states the § 4 restriction, quoted as new evidence e11 from the archived decree. Ordinance art. 64 re-read: the remaining content holds.",
+          "resolutionEvidence": [
+            "p-07b5cb1361b4a5b469b7ede9",
+            "p-657425483305795fa8dcb986",
+            "e1",
+            "e10",
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Ordinance art. 64 re-read."
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 39 re-read; § 4 quoted as e11."
+        }
+      ],
+      "notes": "Dangling DEPENDS_ON to the split lk-693a8863 replaced by three DEPENDS_ON edges to its successors; condition text updated with the § 4 restriction.",
+      "dependencyDigests": {
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0": "9ccd9336ff3f9c2ad0e0ca6dfe67dbba05a62db8c96f040278e2ba335f4b4c79",
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd": "6fd95b6ff00dd45c82a07a30663a2cba306906e944bf8c7108da30430d4edc2b",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2": "21934b6a33a377177efcea798342c8ae989b010e1f9a611848d60712327af054"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; no warning for the assigned records, no dependency cycle"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-fix/run-lr5-opus-w21-rt-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ]
+}

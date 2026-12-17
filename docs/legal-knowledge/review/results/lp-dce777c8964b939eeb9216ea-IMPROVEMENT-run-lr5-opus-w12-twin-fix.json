@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dce777c8964b939eeb9216ea",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-twin-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3bb2f28f6b13ad94812a5f868605f91edc20f4e8",
+  "startedAt": "2026-12-16T07:36:36Z",
+  "completedAt": "2026-12-16T07:42:30Z",
+  "assigned": [
+    "lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0",
+    "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+    "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ab5e1e5-8abc-4877-a0d4-f3fe91edfcc0",
+      "inputSha256": "88ad75b180b2d578165f58597c67bf1485b6e15df8062e41cb8fd4c149ad10b3",
+      "outputSha256": "a0a3b1ce74b4b16683a374ff15df520436f95cb32d9e386f5eb11810de328503",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Improver, orchestrator twin follow-up] The Walloon art. 12 criminal fines (EUR 600 to 6,000 for the illegal-stay and residence-check offences, EUR 100 to 1,000 for the permit offences) were stated only at their nominal amounts. The Walloon variant has no art. 16, but Book I of the Criminal Code applies to penalties set by decree (Special Act of 8 August 1980 art. 11, 'de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing, behoudens de uitzonderingen die voor bijzondere inbreuken door een decreet kunnen worden gesteld') and to special laws (Book I art. 77). For facts from 1 September 2026 art. 78 reads a maximum of three years' imprisonment as level 2 and a fine-only maximum above EUR 25 as level 1, with fines multiplied by 8; earlier facts keep the 1952 surcharges.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e10"],
+          "proposedCorrection": "State the art. 78 reading for facts from 1 September 2026 (level 2 / level 1, criminal fines x8: EUR 4,800-48,000 and EUR 800-8,000 per worker), the surcharges for earlier facts, and that the effect on the administrative fines stays unknown.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added Special Act art. 11, Book I arts. 77, 78 and 38 and Walloon art. 14 evidence; quantities now give the level 2 / level 1 reading, x8 amounts, no-heavier-penalty rule and the surcharges for earlier facts; administrative fines (Walloon decree of 28 February 2019, not archived) stay unknown; title, timing and a dated limitation updated.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-7b56c866e068f62df50747eb",
+            "p-2c025f9cf55afa75c207eb8e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4241f98c545c711df590188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66ac7d49da23267eabb7c862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Walloon decree of 28 February 2019 on the control of economic and employment legislation (chapter 9, administrative fines; possible exceptions to Book I)",
+        "Belgian Official Gazette publications after the archived Justel copy"
+      ],
+      "notes": "Twin fix: Walloon criminal penalties read under Criminal Code Book I art. 78 via Special Act art. 11 and Book I art. 77."
+    },
+    {
+      "propositionId": "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+      "inputSha256": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+      "outputSha256": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Improver, orchestrator twin follow-up] The record states the Flemish art. 12/4 penalty (EUR 600 to 6,000) without the Criminal Code Book I art. 78 reading. Checked: the record covers only the 2023 wording of art. 12/4 (decree of 27 October 2023, art. 6). Its entry into force was moved to 1 January 2026 ('wordt het jaartal “2025” vervangen door het jaartal “2026”', decree of 20 December 2024, in force 31 December 2024), the date from which the later version adding the principal applies (footnote (4) of the later version). So this wording never applied on its own: no facts before or after 1 September 2026 fall under it, and neither the art. 78 reading nor the 1952 surcharges arise for it. The reading belongs to the later-version records (lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e, lk-6bccbf7d-2890-4358-8016-26daeeaeece4, lk-2d87b730-d26c-4be5-90e3-dd942da75b56, fixed in this wave by run-lr5-opus-w12-d845-fix). The record carries a legacy REJECTED review bound to its digest, which an edit would unbind.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e8", "e13", "e14"],
+          "proposedCorrection": "None: leave unchanged.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Left unchanged: the wording never applied on its own (start moved to 1 January 2026, when the later version applies), so the art. 78 / surcharge reading does not arise; the record's existing limitations already say so, and the legacy REJECTED decision is preserved.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "p-17de30dafa592b7fe1c5fd10",
+            "p-84d487f67eab8f1fb546a962"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian Official Gazette publications after the archived Justel copy"],
+      "notes": "Unchanged; historical wording that never applied on its own, so the art. 78 reading does not arise."
+    },
+    {
+      "propositionId": "lk-6b20fd77-5549-41d7-9344-2cfa2aa9e855",
+      "inputSha256": "96c2e5be50f5f66b9d3c30ed3447b64fcf5a00af8365de119f4544e53a937bf5",
+      "outputSha256": "be42130d2d765ffbbab2f423b8cbc420eb5691d30f282d16d0cba04d8c804f67",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Improver, orchestrator twin follow-up] The Flemish art. 12/3 penalty (6 months to 3 years and/or EUR 600 to 6,000 per foreign national) was stated only at its nominal amount. Flemish art. 16 applies Book 1 of the Criminal Code to the Act's offences and Book I art. 78 (in force 1 September 2026, art. 38) reads a maximum of three years' imprisonment as level 2 with fines multiplied by 8; earlier facts keep the surcharges. Same defect and same fix as the model records lk-117a0f69 and lk-8de24940.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the art. 78 reading for facts from 1 September 2026 (level 2, fines x8: EUR 4,800-48,000 per foreign national, no heavier penalty than the special law) and the surcharges for earlier facts.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added Flemish art. 16 and 14 and Book I arts. 77, 78 and 38 evidence; quantities now state nominal amounts, the level-2/x8 reading, the no-heavier-penalty rule, the surcharges for earlier facts and art. 14 recidivism; 100x cap interplay left unknown; title, timing and a dated limitation updated.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-2c025f9cf55afa75c207eb8e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Criminal Code arts. 269-274 (rebellion), reserved by art. 12/3",
+        "Belgian Official Gazette publications after the archived Justel copy"
+      ],
+      "notes": "Twin fix modelled on lk-117a0f69 and lk-8de24940."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only on unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w12/stage-fix/run-lr5-opus-w12-twin-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7986 records, 1643 edges: 0 errors, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 29
+  }
+}

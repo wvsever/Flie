@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-62e8bd39e27ef2efab1887b6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-62e8-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d6664b6438934b362009fedb64820a128727c32",
+  "startedAt": "2026-12-16T12:51:19Z",
+  "completedAt": "2026-12-16T13:00:45Z",
+  "assigned": [
+    "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+    "lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c",
+    "lk-c30bb3f4-64df-438b-89f8-b4f3e1f73c5b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+      "inputSha256": "37fb39f70d99c49acbab0ff4021d654e7c5fe74bc9aa681333767fc63e1622f2",
+      "outputSha256": "8332792cd4dd24620f0d5952abda54060ec4267d891ced29c2719fe049b1aba9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f1] The record is titled and framed as art. 55, 1° (customary non-working days) but lists as an exception that the bar of 5° (reduction of work by half to raise a child) does not apply to temporary unemployment. That exception belongs to a different bar; attached here it suggests that temporary unemployment escapes the 1° bar, which the text does not say (1° applies while the worker remains bound by a contract, including during temporary unemployment).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove the 5° exception (and record it, if needed, in a separate proposition on art. 55, 5°).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 55 (passage p-24a64b2365912b40aca3efb1): the sentence 'Deze bepaling geldt niet voor periodes van tijdelijk werkloosheid' closes 5° (reduction of work to raise a child) and does not qualify 1°, which applies 'zolang de werknemer door een arbeidsovereenkomst verbonden blijft'. The exception and its evidence e4 were removed; a limitation records why and states that the 1° bar also applies during temporary unemployment.",
+          "resolutionEvidence": ["p-24a64b2365912b40aca3efb1"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] Art. 55, 7° (Saturdays or half Saturdays the Minister assimilates to non-compensable days) is a separate bar, not a condition of 1°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove the 7° condition or record it as its own proposition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: 7° (Saturdays or half Saturdays the Minister assimilates to non-compensable days, inserted by the royal decree of 13 December 1996) is a separate limb of art. 55. The condition and its evidence e5 were removed; the limb is named in a limitation and not restated, since it is a separate rule with its own ministerial act.",
+          "resolutionEvidence": ["p-24a64b2365912b40aca3efb1"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f3] The PC 124 agreement of 10 February 2022 (made binding by RD 8 January 2023) runs until 31 December 2026 (art. 15); its 2026 dates were replaced by the agreement of 28 October 2025 (RD 5 March 2026). From 1 November 2026 the agreement of 2 July 2026 (rest days 2027-2028, art. 9 § 1 same suspension and flat-rate allowance) applies; not yet shown as made generally binding in the saved texts.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Note the expiry on 31 December 2026 and the successor agreement of 2 July 2026 with its binding status.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: art. 15 of the agreement of 10 February 2022 (1 January 2023 to 31 December 2026); the agreement of 28 October 2025 (royal decree of 5 March 2026, art. 7: 1 January to 31 December 2026) replaces the 2026 rest days, keeps art. 5 § 1 and adds § 5; the agreement of 2 July 2026 (art. 19: 1 November 2026 to 31 December 2028) repeats art. 9 § 1; no royal decree making it generally binding is archived, so that effect is recorded as unknown. The royal decree of 4 October 2026 (in force 23 October 2026) fixing the 2027-2028 rest days is also noted.",
+          "resolutionEvidence": ["p-01a6df808098f09f4262bf61", "p-42f807f7a2d75532492c81a0"]
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f4] The construction rest-days paragraph and the E14 Q/S comparison are context, not conditions of art. 55, 1°.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move to limitations.",
+          "resolutionNote": "The PC 124 rest-days paragraph and the E14 Q/S example were moved from the conditions to the limitations (evidence e8 to e11 removed); the agreement's rule itself is recorded in lk-f57c7b27-1a52-407c-95ed-b40401ed2c64 and is linked instead of restated.",
+          "resolutionEvidence": ["p-01a6df808098f09f4262bf61", "p-ad5fe6eb4244821b0ae9f4aa"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f1] The record is about the art. 55, 1° bar (customary non-working days), but it lists as an 'exception' the last sentence of art. 55, 5° ('Deze bepaling geldt niet voor periodes van tijdelijk werkloosheid'). That sentence lifts the separate bar for halving work to raise a child, not the 1° bar. Kept in this record's exceptions array, it is attached to the wrong rule. Its placement could also be read as saying art. 55 is lifted during temporary unemployment, the opposite of the 1° rule this record states. The record also adds the separate 7° bar (Saturdays the Minister assimilates) as a 'condition'. That is an independently amendable bar with its own trigger and Minister's implementing act, not a condition of 1°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Remove the 5° sentence from exceptions (if wanted, mention it in limitations as context for another bar). Move the 7° Saturday bar to its own record or to limitations. Keep 1° with its own exception (income-guarantee allowance) and its 30-day rule.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same defect as Opus a f1 and f2, verified in art. 55: the 5° sentence and the 7° Saturday bar were removed from the record; only the 1° bar with its income-guarantee exception and thirty-day rule remains.",
+          "resolutionEvidence": ["p-24a64b2365912b40aca3efb1"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] The limitation says the passage read does not say who pays the rest-day allowance. But the context passage p-42f807f7a2d75532492c81a0 (art. 5 § 2 of the same agreement) says it is charged to Constructiv and paid by the signatory organisations and Constructiv's employer service. The agreement runs from 1 January 2023 to 31 December 2026 (art. 15). It was amended for 2026 by the CAO of 28 October 2025 (royal decree of 5 March 2026; art. 5 § 1 is unchanged). The record should note that the rest days from 2027 depend on a later agreement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Correct the 'who pays' remark using art. 5 § 2. Note that the 2022 agreement ends on 31 December 2026 and its 2026 amendment.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified art. 5 § 2 of the agreement of 10 February 2022: the allowance is charged to Constructiv and paid by the signatory organisations and Constructiv's employer service. The wrong 'not said who pays' remark was corrected, and the 31 December 2026 expiry, the 2026 amendment and the 2027-2028 successor texts are noted.",
+          "resolutionEvidence": ["p-42f807f7a2d75532492c81a0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24a64b2365912b40aca3efb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01a6df808098f09f4262bf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42f807f7a2d75532492c81a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad5fe6eb4244821b0ae9f4aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d781c37cbb6ac87f6a2e5aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: the record now holds only art. 55, 1°; the 5° sentence and the 7° bar were removed, the PC 124 rest-days context moved to limitations with the payer (art. 5 § 2), expiry and successor texts corrected; review set to null."
+    },
+    {
+      "propositionId": "lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c",
+      "inputSha256": "60b5d345dd147e45047882aa17d1bc0deaad8f740621d2c174590ac564807abe",
+      "outputSha256": "c5d0349ea307aafaa86c1bc8196371cf5e5ee67eb814e6a39e4c0752cbce08c5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record bundles four distinct employer duties of art. 137 with different triggers, beneficiaries and timing: the unemployment certificate at the end of the contract (§ 1, 1°, at the latest on the last working day), the monthly temporary-unemployment certificate (§ 1, 2°, b), after the month), the second copy for benefit applications (§ 1, 2°, c), in the cases of art. 133 § 1, 4°, a)-c)) and the work certificate on request (§ 2, 2°). The exception (successive part-time contracts) applies only to the first. Separate records already exist for 2° b) and 2° c) (lk-c4d671b9, lk-fc475247, lk-7185aca2), so this record overlaps them.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record for the end-of-contract unemployment certificate (§ 1, 1° with its successive part-time exception and § 2, 2°bis), one for the work certificate on request (§ 2, 2°), and rely on or merge with the existing records for § 1, 2°, b) and c).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified the whole of art. 137 (passages p-03f9c371ff57b0670446cdde, p-fa5594792b199fce636e992f, p-57d9ed6000c604059b6d5265). Split into lk-180c570b-b6be-4a57-b0b5-1c8701624d8b (§ 1, 1° with the part-time exception and § 2, 2°bis), lk-9437832d-169e-4b56-a5b8-4f279360bf9e (§ 2, 2° work certificate on request) and lk-9cd11daf-88f5-447a-99c1-5afcb6090d56 (§§ 3 and 5 apprentices). § 1, 2°, b) and c) are not restated because lk-c4d671b9-0414-42a5-8ad3-53e2c7f576c4, lk-fc475247-8bca-4fc1-9851-6c55a7740ae9 and lk-7185aca2-ee13-4646-99b3-a0a22dd653ab already state them.",
+          "resolutionEvidence": ["p-03f9c371ff57b0670446cdde", "p-fa5594792b199fce636e992f"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] § 1, 1° excludes the contract referred to in art. 79 § 4 (local employment agency work) and § 1, 2° also covers suspension under art. 5 of the Act of 19 March 1991; neither is mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add both limits for completeness.",
+          "resolutionNote": "The successor lk-180c570b-b6be-4a57-b0b5-1c8701624d8b states the exclusion of the contract referred to in art. 79, § 4. The art. 5 Act of 19 March 1991 ground belongs to § 1, 2°, which is not restated in the successors (covered by the existing monthly-certificate records).",
+          "resolutionEvidence": ["p-03f9c371ff57b0670446cdde"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f3] Several RVA guidance passages (E14, E21, strike page) are placed in conditions; they are labelled as guidance but belong in limitations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move guidance to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "In the successors RVA leaflets E14 and E21 and the strike page appear only in limitations, labelled as guidance; the claims rest on the decree text.",
+          "resolutionEvidence": ["p-03f9c371ff57b0670446cdde"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record bundles separate employer duties with different triggers and timing. (a) The unemployment certificate (C4) is due at the end of the contract, by the last working day at the latest (§ 1, 1°), with its own exception for uninterrupted successive part-time contracts. (b) The monthly temporary-unemployment certificate (§ 1, 2°, b)) is due after the month ends for suspensions under arts. 26, 28, 1°, 49, 50, 51 or 77/4. (c) The second copy for a new benefit application (§ 1, 2°, c)) is due in the cases of art. 133 § 1, 4°. (d) The work certificate and other certificates on the worker's request (§ 2). (e) The apprentice formalities (§ 3). The royal decree of 9 July 2024 amended only some of them, which shows they are independently amendable. The title alone lists four obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into at least: end-of-contract unemployment certificate with its part-time exception; monthly temporary-unemployment certificate and second copy (read with art. 138bis electronic sending); certificates on request (§ 2). Keep the 2024 repeal and transition as timing on the temporary-unemployment record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1; the 2024 repeal of § 3, first paragraph is kept as timing on the apprentice successor, and the paper control-card transition (lapsed) is noted there. The monthly certificate records already carry the 2024 amendment of art. 138bis.",
+          "resolutionEvidence": [
+            "p-03f9c371ff57b0670446cdde",
+            "p-ad82bdd618fcca0120e2e2fd",
+            "p-65314ef2051f38a3b72de3a2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dea0bc11fc58c6f5e9777fd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffdb6549bd3248df172005d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31201817171b7fd1f1840a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eeab3bdc7c3695a9cda0b854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: split into lk-180c570b-b6be-4a57-b0b5-1c8701624d8b, lk-9437832d-169e-4b56-a5b8-4f279360bf9e, lk-9cd11daf-88f5-447a-99c1-5afcb6090d56; original kept as history with lifecycle SPLIT and review null.",
+      "successorIds": [
+        "lk-180c570b-b6be-4a57-b0b5-1c8701624d8b",
+        "lk-9437832d-169e-4b56-a5b8-4f279360bf9e",
+        "lk-9cd11daf-88f5-447a-99c1-5afcb6090d56"
+      ]
+    },
+    {
+      "propositionId": "lk-c30bb3f4-64df-438b-89f8-b4f3e1f73c5b",
+      "inputSha256": "fc5f31611474004712ad32d5569cb9425b3217b6b1a6a0646ed3c841c1709a29",
+      "outputSha256": "efbb85e1463854daf5770c930ea9055586344fcdef1652794ddd286a8bcccc0c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Three distinct rules with different actors are combined: art. 43 (admission of foreign or stateless workers and counting only lawful work, with the § 2 re-admission rule), art. 69 (foreign unemployed lose benefits 90 days after the work permit expires) and art. 66 (every unemployed person must have main residence and actually stay in Belgium, with the ministerial exceptions of art. 39 MD and the EU art. 65 coordination). The residence rule applies to all claimants, Belgian or not, and its frontier-worker exception does not relate to the foreign-worker rules.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) art. 43 admission/lawful work for foreign or stateless workers, (b) art. 69 loss of benefits after permit expiry, (c) art. 66 residence condition with the MD art. 39 cases (including 3° frontier worker on temporary unemployment) and Regulation 883/2004 art. 65.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified arts. 43, 66 and 69 and ministerial decree art. 39. Split into lk-9fb7d429-0347-47ff-a8af-601df3b3cc76 (art. 43, admission, lawful work and the § 2 re-admission rule), lk-9c233a05-673e-42e4-a7f4-9d51babf465f (art. 69, compliance and loss of benefits 90 days after permit expiry) and lk-515f8f92-9d98-4e2c-a968-c3f3d09e8241 (art. 66 with the art. 39 cases and Regulation 883/2004 art. 65). Where reviewer b proposed joining arts. 43 and 69, the three-way split of reviewer a was followed because the articles concern admission and continued payment and were amended separately (Programme Act of 18 July 2025 arts. 114 and 143, in force 1 March 2026 under art. 207; no transitional rule in arts. 208-212).",
+          "resolutionEvidence": [
+            "p-27b97e15f0e3639db444a94f",
+            "p-5dd5ec00b109c5b20e81f3af",
+            "p-fca3a89962f381bf747ad5e6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines three independently amendable eligibility rules with different actors and triggers. Art. 43 governs admission of foreign or stateless workers and the counting of their work. Art. 69 requires continuing compliance and ends benefits 90 days after the work permit expires. Art. 66 sets a residence and actual-stay condition for every unemployed person, foreign or not, with ministerial exemptions and the EU coordination rule. The actor line already needs two populations ('foreign or stateless workers, and all unemployed persons'). The Act of 18 July 2025 amended arts. 43 and 69 separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into: (1) arts. 43 and 69, foreign or stateless workers (admission, counting of lawful work, permit expiry), with the 90-day rules and their exceptions; (2) art. 66, residence and actual stay in Belgium, with the art. 39 ministerial decree cases and the art. 65 Regulation 883/2004 frontier-worker context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1 (three successors).",
+          "resolutionEvidence": [
+            "p-27b97e15f0e3639db444a94f",
+            "p-5dd5ec00b109c5b20e81f3af",
+            "p-fca3a89962f381bf747ad5e6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f2] It says art. 39, 3° of the ministerial decree 'reaches the same result in national law'. But art. 66, second paragraph only empowers the Minister to set cases for an unemployed person 'not actually staying in Belgium'. It does not mention the main-residence requirement of the first paragraph. That the frontier-worker case also lifts the main-residence condition is an inference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e12"],
+          "proposedCorrection": "Mark the frontier-worker result under art. 39, 3° as an inference, since the delegation in art. 66 covers only actual stay.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 66, second paragraph delegates only the cases of an unemployed person 'die niet effectief in Belgi� verblijft'. The successor lk-515f8f92-9d98-4e2c-a968-c3f3d09e8241 says the delegation covers actual stay only and marks the frontier-worker result on main residence as an inference resting on art. 65(1) of Regulation 883/2004.",
+          "resolutionEvidence": ["p-fca3a89962f381bf747ad5e6", "p-dd5bfa3ae394f4a5c55fe2fc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd5ec00b109c5b20e81f3af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fca3a89962f381bf747ad5e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c380a56c74e81815ad672869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian legislation on foreigners and on the employment of foreign workers referred to by arts. 43 and 69 (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-9fb7d429-0347-47ff-a8af-601df3b3cc76, lk-9c233a05-673e-42e4-a7f4-9d51babf465f, lk-515f8f92-9d98-4e2c-a968-c3f3d09e8241; original kept as history with lifecycle SPLIT and review null.",
+      "successorIds": [
+        "lk-9fb7d429-0347-47ff-a8af-601df3b3cc76",
+        "lk-9c233a05-673e-42e4-a7f4-9d51babf465f",
+        "lk-515f8f92-9d98-4e2c-a968-c3f3d09e8241"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8151 propositions valid; warnings only, none for the assigned or successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8151 records, 1866 edges, 0 errors, 0 cycles; 19 warnings unrelated to the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-imp/run-lr5-opus-w15-62e8-imp",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file(s), 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

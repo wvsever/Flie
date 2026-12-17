@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b67ab916-1801-4bd7-96ef-af0e6af87eb7",
   "kind": "obligation",
   "title": "VLAREBO: transport reporting and client declaration",
@@ -61,18 +61,10 @@
   "quantities": [],
   "limitations": [
     "Unreviewed research from archived Codex version 1356545. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
-    "No executable rule, eligibility determination or government submission."
+    "No executable rule, eligibility determination or government submission.",
+    "LR5 improvement 2026-12-16: split. Two blind Opus initial reviews (run-lr5-opus-w19-c4c2-a and -b, package lp-c4c26a36f17ed1d901e77ee0) found this record bundles three independently triggered consequences of art. 173/1 (report under art. 190, § 2; report under art. 200; holding the client's declaration), and that the § 2 vehicle-mass exception, which concerns reporting only, reads as if it also lifted the declaration. Successors: lk-8a600daa-36c3-4f97-9be4-e180f6b4565d (art. 190, § 2 route), lk-95e03745-0c58-414b-b8a6-e524e0963574 (art. 200 route, works contractor reports before transport starts under art. 200 as in force from 23 January 2025), lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45 (client declaration). This record keeps its text and history and is no longer the active statement."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1cc2f949-a294-424f-92f2-1da01744e317",
-    "propositionSha256": "798da3ef18824e777144c7d9ea2fda89238379783aa6bea1dbe8acb07f783b69",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREBO arts. 173, 173/1 and 200 (versions from 1 April 2019) read; transport is reported to the recognised soil management organisation and, where no technical report is required, the contractor holds the client's declaration. The exemption for vehicles under 3.5 tonnes in art. 173/1, paragraph 2, was added; it fits the register entry's transport and technical report scope."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
@@ -80,5 +72,14 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: two blind Opus initial reviews (run-lr5-opus-w19-c4c2-a and -b, package lp-c4c26a36f17ed1d901e77ee0) found that art. 173/1 contains separate transport-report routes and a separate declaration duty; the § 2 exception applies only to reporting.",
+    "successorIds": [
+      "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+      "lk-95e03745-0c58-414b-b8a6-e524e0963574",
+      "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45"
+    ]
+  }
 }

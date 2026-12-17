@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-40976c29-05d4-4edc-a317-16c993a4360b",
   "kind": "financial",
   "title": "Brussels road works ordinance art. 81 §§ 4-6: carrying out a site without being able to show a copy of the execution permit or site declaration (with any specific execution conditions) and the start notice under art. 61 is fined 100 to 6,250 euro; starting a site without lodging the bank guarantee of art. 58 (required from the institutional applicants of art. 2, 8°, d) and j); a flat 50,000 euro under art. 29 of the implementing decree) is fined double the guarantee amount; cumulated fines for several infringements of §§ 1-4 may not exceed 50,000 euro",
@@ -100,7 +100,8 @@
     "Art. 58 § 1 names as bound by the guarantee the institutional applicants of art. 2, 8°, d) (Vivaqua) and j) (applicants to whom legislation or sector rules give the right to carry out works on the public road); art. 58 § 3 lets the Government exempt sites, which was not checked further. Whether § 5 ('anyone who starts a site') can reach a person not bound by art. 58 is not settled by the wording. The 50,000 euro and the 100,000 euro derived from it rest on the archived French Justel text of the implementing decree; later changes were not verified. Art. 61 (documents shown on first request of the police or the supervising officials: permit and its changes, specific conditions, start notice, on paper or digitally) was read; it does not mention the site declaration, which § 4 does.",
     "The § 6 cap refers to §§ 1-4 only; whether a § 5 fine is included in the cap was not established. Art. 81 § 8 lets the Government index the amounts, and art. 44 of the archived implementing decree of 4 April 2019 (brussels-road-works-implementing-decree-2019-04-04, French text) does so: the amount of the fine is multiplied by the consumer price index of the month in which the fine is imposed and divided by the index of the month in which that decree was published (April 2019). The amounts quoted here are therefore base amounts; the index figures and the amounts applying on 10 December 2026 were not verified.",
     "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the French text.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026) found this record compound; it joined the document-presentation fine (art. 81, § 4), the bank-guarantee fine (§ 5) and the cap on cumulated fines (§ 6), which have different actors, triggers and consequences. It is split into atomic successors (art. 81, § 4; § 5; and § 6): lk-4e442cac-bf04-4d42-b038-71576b02e876, lk-859c8e04-daa9-4066-840d-4581c9e2c211, lk-dec57884-3c9f-4f5f-bf25-5470d0cff9fd. This record is kept unchanged as history and must not be used as a rule."
   ],
   "secondOpinions": [
     {
@@ -110,14 +111,14 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "4d0a673b3fd46c62dd2949e0633b155dc837a84c33b786cbed8232f356dc0a1e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 81 §§ 4 to 6 still support the fines; main's quotes of ordinance art. 58 § 1 and decree art. 29 support the narrowed actor (institutional applicants of art. 2, 8°, d) and j)) and the flat 50,000 euro guarantee."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the document-presentation fine (art. 81, § 4), the bank-guarantee fine (§ 5) and the cap on cumulated fines (§ 6), which have different actors, triggers and consequences; two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-4e442cac-bf04-4d42-b038-71576b02e876",
+      "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
+      "lk-dec57884-3c9f-4f5f-bf25-5470d0cff9fd"
+    ]
   }
 }

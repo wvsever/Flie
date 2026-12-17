@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bc1525d0e0afc09da3db34ab",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-bc15-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d53cacf2fbde0de775ac92ea3991a8c1c8b3214",
+  "startedAt": "2026-12-16T14:04:43Z",
+  "completedAt": "2026-12-16T14:06:54Z",
+  "assigned": [
+    "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+    "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+    "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+    "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
+    "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+    "lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008",
+    "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009",
+    "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+    "lk-9b3c2f71-e31c-46a9-8db7-d31a6f2c0005",
+    "lk-9f4b2c7a-c7b1-48d3-9a2e-b7c1d9a30009"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+      "inputSha256": "3b49e9ae819d5b0035a48a4d4dbf9d879edf896baed6ada1531a8c16f6e03575",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 3(10) defines 'houder' as a container (recipient designed for transport/storage of F-gases); the record translates it as a person ('Holder containing reclaimed or recycled F-gas'), so the actor field names an object and no responsible party. Art. 12(7) is passive and sits under art. 12(1) (C2), which ties labelling to products and equipment, including all containers (12(1)(g)), being placed on the market, further supplied or offered to other persons. Without that trigger the record suggests that any undertaking holding a reclaimed/recycled gas cylinder (e.g. an installer's own recovery cylinder not supplied to anyone) must label it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: the undertaking that places on the market, further supplies or offers to other persons containers of reclaimed or recycled Annex I/II F-gases (art. 12(1)(g) with 12(7)); add condition: container is placed on the market/supplied/offered to others; keep recycled vs reclaimed contents (batch number and EU reclamation facility name/address only for reclamation).",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 38 second paragraph: art. 12 applies from 1 January 2025; art. 37(2) keeps art. 12 of Regulation 517/2014 for facts up to 31 December 2024. Timing is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: applies from 1 January 2025 (art. 38); earlier facts under art. 12 of Regulation 517/2014 (art. 37(2))."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Implementing Regulation (EU) 2024/2174 (archived, applies from 1 January 2025) art. 1(6)-(7) prescribes the wording '100 % gerecycled' / '100 % geregenereerd' (with the 10 % newly produced substance tolerance for reclaimed mixtures) and placement in the CLP supplementary-information section. The record only refers generically to implementing acts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or linked record citing Implementing Regulation 2024/2174 art. 1(6)-(7) for label wording and form."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3b49e9ae819d5b0035a48a4d4dbf9d879edf896baed6ada1531a8c16f6e03575",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Art. 12(7) content correct; actor mistranslated and placing-on-market trigger of art. 12(1) missing."
+    },
+    {
+      "propositionId": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+      "inputSha256": "fc476c8e0d804ebeef808ff95eb9006d98f74cc21b28950a92947f9418aae20c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'condition' is the content of the register (art. 7(1)(a)-(g)), not a prerequisite; the five-year retention and on-request availability in art. 7(2) (unless held in an authority database) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Move the field list to the action or quantities and note art. 7(2) retention as a separate or linked record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc476c8e0d804ebeef808ff95eb9006d98f74cc21b28950a92947f9418aae20c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Art. 7(1) correctly limited to operators (not manufacturers) of equipment requiring leak checks under art. 5(1); hermetic, switchgear and mobile (art. 5(5) until 12 March 2027) carve-outs follow through the actor definition."
+    },
+    {
+      "propositionId": "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+      "inputSha256": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 11(4) second subparagraph also requires the declaration to be made available on request to the competent authority or the Commission; the timing entry only mentions retention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 'and make it available on request to the competent Member State authority or the Commission'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Art. 11(4) first-placer duty; distributor and supplier duties in the same paragraph are distinct actors and correctly left out."
+    },
+    {
+      "propositionId": "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
+      "inputSha256": "46ccc995836eec1333d62112e865e34fb58c758b7d39372584257d75272f49cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The documentation duty in art. 8(9) second subparagraph attaches to the first subparagraph, which applies 'vanaf 1 januari 2025'; the record gives only the five-year retention and not the start date or the triggering works (renovation, refurbishment or demolition removing laminated-board foams in cavities or built structures containing Annex I or Annex II part 1 gases).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing 'from 1 January 2025' and spell out the triggering works in the condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46ccc995836eec1333d62112e865e34fb58c758b7d39372584257d75272f49cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Art. 8(9) second subparagraph; actor building owner or contractor is correct and construction-relevant."
+    },
+    {
+      "propositionId": "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+      "inputSha256": "04913257e6cc3e18da26a1fb1b80a04857bc766bc7fa17b16faf2c0e5e400fc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 12(14) second subparagraph links the quota exemptions to labelling: where the labelling of art. 12(8)-(12) (and the quota-exempt statement) is not applied, the HFCs are subject to the art. 16(1) quota.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that the art. 16(2) exemptions presuppose the container labelling of art. 12(8)-(14)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65037f2ee55d83843ee7a4fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "04913257e6cc3e18da26a1fb1b80a04857bc766bc7fa17b16faf2c0e5e400fc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Art. 16(1)-(2), (4), (6) read; exceptions (a)-(e) and art. 16(4) correctly stated; conditional construction relevance acknowledged."
+    },
+    {
+      "propositionId": "lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008",
+      "inputSha256": "4bb506dac791b5716375e05a2cb254a1e04f524667c26c18dfc5acb35216de3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Annex IV footnote (1) treats fixed heat pumps and double-duct air-conditioning equipment as 'split' (category 9) for this regulation; the record omits this scope extension. The action also describes a listing rather than stating the art. 11(1) prohibition on placing on the market.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State 'placing on the market is prohibited (art. 11(1), Annex IV point 9(e))' and add the footnote (1) extension."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4bb506dac791b5716375e05a2cb254a1e04f524667c26c18dfc5acb35216de3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Annex IV point 9(e), 1 January 2029, safety exception correct."
+    },
+    {
+      "propositionId": "lk-8e2a7c31-e31c-46a9-8db7-d31a6f2c0009",
+      "inputSha256": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Point 8 is headed 'met uitzondering van chillers'; small chillers are covered by point 7(c) (same date but without the GWP 750 safety fallback). The title 'Small self-contained HVAC and heat pump' does not show the chiller exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'excluding chillers (see Annex IV point 7)' to the title or action."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3fe235b2086e8c744463679b453eab1ab3d6bde506b17fa568297a9dc7614c7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Annex IV point 8(c), 1 January 2032, safety exception with GWP 750 limit correctly read."
+    },
+    {
+      "propositionId": "lk-8e72a1b4-a72c-4bd9-8e61-dc39a7b20006",
+      "inputSha256": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "95e15f1f8d08ba55c7be9f0d3a60a9e8ab9db159ed35fdad53edd171cfc54158",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Art. 22(3)-(4) correctly stated, including date, exceptions and Commission derogation."
+    },
+    {
+      "propositionId": "lk-9b3c2f71-e31c-46a9-8db7-d31a6f2c0005",
+      "inputSha256": "ec10484f74cdc4837848468e0de6772643b6f3a8f6a74f75c76990a8646c2ce1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec10484f74cdc4837848468e0de6772643b6f3a8f6a74f75c76990a8646c2ce1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium and this rule can reach a Belgian construction/HVAC undertaking only in the stated role (operator, installer, first placer, exporter or building contractor).",
+        "blind": true
+      },
+      "notes": "Annex IV point 4 (stationary refrigeration heading), 1 January 2025, chiller exclusion and safety exception correct."
+    },
+    {
+      "propositionId": "lk-9f4b2c7a-c7b1-48d3-9a2e-b7c1d9a30009",
+      "inputSha256": "882acf3bd40a61a4e19a201d9aba6e13f76a82ea25352c71e6960f055727d7a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "For Annex IV category 9, footnote (1) also treats fixed heat pumps and double-duct air-conditioning equipment as 'split'; a classifier using only the art. 3(39) definition would miss them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to Annex IV footnote (1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "882acf3bd40a61a4e19a201d9aba6e13f76a82ea25352c71e6960f055727d7a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Definition in a directly applicable EU regulation used to classify equipment installed by Belgian HVAC/construction undertakings.",
+        "blind": true
+      },
+      "notes": "Art. 3(39) definition quoted and paraphrased correctly."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

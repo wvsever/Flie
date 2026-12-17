@@ -1,0 +1,728 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-25f20a0b0f9f1d3896b6ab56",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-fx1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "30eb00f3ca548d2a1789ef2a0c2ba2b35301d4a8",
+  "startedAt": "2026-12-16T18:40:59Z",
+  "completedAt": "2026-12-16T18:50:03Z",
+  "assigned": [
+    "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+    "lk-7016b71a-2f4a-42a2-af92-000000000139",
+    "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+    "lk-7016b71a-2f4a-42a2-af92-000000000146",
+    "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935",
+    "lk-7016b71a-2f4a-42a2-af92-000000000152",
+    "lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7",
+    "lk-7016b71a-2f4a-42a2-af92-000000000150",
+    "lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78",
+    "lk-7016b71a-2f4a-42a2-af92-000000000138",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "lk-e00f8af6-e41e-43e1-9533-45225bc65b26",
+    "lk-7016b71a-2f4a-42a2-af92-000000000109",
+    "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+      "inputSha256": "52800673af8cd2b9d2af4d19472459defe3a780d624c637ffc1bb47ed10f31f2",
+      "outputSha256": "c2e6937c3679e26853224a006baf6c1fa56aa7d1f1056ed4de629764cb7707bb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] Another ACTIVE record, lk-7016b71a-2f4a-42a2-af92-000000000139, states the same VLAREBO Annex I row 43.4 (category A, more than 20 MW) from the same instrument (the per-rubric Codex piece of Annex I carries identical row text and category to the consolidated version 1356683 cited here). Two active records for one annex row is a true duplicate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-81b07b52-33ee-41e1-b31c-ad6246415d89 (it carries the art. 21 commencement split and exclusions and the Annex I footnote imports); merge lk-7016b71a-2f4a-42a2-af92-000000000139 into it and retire lk-7016b71a-2f4a-42a2-af92-000000000139 as superseded.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-7f621760f385383ec722e5c9) and the per-rubric Codex piece (p-a3f66502d41785206c6716b9) give row 43.4 with the same wording and category A; the two records state the same rule. Kept lk-81b07b52-33ee-41e1-b31c-ad6246415d89 and retired lk-7016b71a-2f4a-42a2-af92-000000000139 as lifecycle MERGED (successorIds [lk-81b07b52-33ee-41e1-b31c-ad6246415d89]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations and quantity.",
+          "resolutionEvidence": [
+            "p-7f621760f385383ec722e5c9",
+            "p-a3f66502d41785206c6716b9",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus fb f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000139 (navigation P2: PROPOSED, ACTIVE) states the same VLAREBO Annex I row (historical rubric 43.4, category A, consolidated Annex I version 1356683) with no SUPERSEDES/DUPLICATE edge between them. Two active records for one annex row double-count the rule and can drift apart. This record is the more complete one (art. 21 first-paragraph split, the five art. 21 second-paragraph exclusions, footnote (4) import as UNKNOWN, legend timing).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-81b07b52-33ee-41e1-b31c-ad6246415d89; retire lk-7016b71a-2f4a-42a2-af92-000000000139 as a duplicate (historical state recorded, successor edge to lk-81b07b52-33ee-41e1-b31c-ad6246415d89), carrying over any non-duplicated claim (its quantity phrasing) only if verified against the row text.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-7f621760f385383ec722e5c9) and the per-rubric Codex piece (p-a3f66502d41785206c6716b9) give row 43.4 with the same wording and category A; the two records state the same rule. Kept lk-81b07b52-33ee-41e1-b31c-ad6246415d89 and retired lk-7016b71a-2f4a-42a2-af92-000000000139 as lifecycle MERGED (successorIds [lk-81b07b52-33ee-41e1-b31c-ad6246415d89]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations and quantity.",
+          "resolutionEvidence": [
+            "p-7f621760f385383ec722e5c9",
+            "p-a3f66502d41785206c6716b9",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus fb f2] The timing restates only the Annex I legend. The operative schedule is in VLAREBO art. 61 (category B: first investigation deadlines by start of operation, then every ten years; version 1310285 from 23 February 2017) and art. 62 (category A: first deadlines, then every twenty years; archived version 1310286 ended 5 December 2026 after the decree of 16 October 2026, art. 22, which only replaced the VLAREM I 'VLAREBO' column reference by column 8), and art. 64 § 1 exempts a transfer from a new exploratory investigation in listed cases (e.g. report under one year old where a risk installation remains). The legend is binding and attributed, so this does not block.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO arts. 61/62 for the operative periodic schedule and art. 64 for transfer exemptions (as twin records lk-8c5ae707 and lk-8e6e16e6 already do), with the current art. 62 version stated as not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 62 Codex version 1553778 (p-7c728a530bf1d49eef8e78a9) applies from 6 December 2026; versions 1310286 (p-5c3e48a5bca3b385c4cebe29, 23 February 2017 to 5 December 2026) and 1553778 differ only in the column reference replaced by art. 22 of the decree of 16 October 2026; the twenty-year period and first-time terms are unchanged. Art. 61 (category B) version 1310285 (p-30d19601cf2c99135f1bf068) has no later version. Added art. 62 (1553778) as the operative category A schedule with quotations, pointing to lk-7f3e39cc for the first-time terms, and an art. 64, § 1 pointer (version 1520649, lk-9d3a4b54).",
+          "resolutionEvidence": [
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7070783f5b21753df632941f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3f66502d41785206c6716b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor for Annex I row 43.4 (category A): MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000139, carried-over quotations and quantity, art. 62 operative schedule (version 1553778 from 6 December 2026) and art. 64, § 1 pointer."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000139",
+      "inputSha256": "a9154e3d46bf6846f4eddd34aefa7a212820a65d117163de293cf6c468e9e277",
+      "outputSha256": "ae91bad8e41c804a9ca4200c2860b35912b34bcf0b4885f494f4d6edbd1cfd14",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3f66502d41785206c6716b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": ["lk-81b07b52-33ee-41e1-b31c-ad6246415d89"],
+      "notes": "Retired as MERGED into lk-81b07b52-33ee-41e1-b31c-ad6246415d89 (same Annex I row 43.4, category A, verified in 1356683 and the per-rubric piece); schemaVersion 1.2.0, lifecycle and merge limitation added; content otherwise unchanged."
+    },
+    {
+      "propositionId": "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+      "inputSha256": "7ef1448971a730dd84e3cc193ee73d509459c3fe85743a41baf8ef72015a8ad8",
+      "outputSha256": "91855cf1ad76b2b973476cee985037231ef2677a6b15c2c32ba41d920d54dc2e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] Another ACTIVE record, lk-7016b71a-2f4a-42a2-af92-000000000146, states the same VLAREBO Annex I row 4.2 (category B, dip coating) from the same instrument (the per-rubric Codex piece of Annex I carries identical row text and category to the consolidated version 1356683 cited here). Two active records for one annex row is a true duplicate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-88716755-3149-41ac-a093-3d06318d9cfb (it carries the art. 21 commencement split and exclusions and the Annex I footnote imports); merge lk-7016b71a-2f4a-42a2-af92-000000000146 into it and retire lk-7016b71a-2f4a-42a2-af92-000000000146 as superseded.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-d94f80cf0710c7d5819ef11b) and the per-rubric Codex piece (p-6eb8cbd8867e4d5b38d788c1) give row 4.2 with the same wording and category B; the two records state the same rule. Kept lk-88716755-3149-41ac-a093-3d06318d9cfb and retired lk-7016b71a-2f4a-42a2-af92-000000000146 as lifecycle MERGED (successorIds [lk-88716755-3149-41ac-a093-3d06318d9cfb]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations.",
+          "resolutionEvidence": [
+            "p-d94f80cf0710c7d5819ef11b",
+            "p-6eb8cbd8867e4d5b38d788c1",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus fb f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000146 (navigation P2: PROPOSED, ACTIVE) states the same VLAREBO Annex I row (historical rubric 4.2, category B, consolidated Annex I version 1356683) with no SUPERSEDES/DUPLICATE edge between them. Two active records for one annex row double-count the rule and can drift apart. This record is the more complete one (art. 21 first-paragraph split, the five art. 21 second-paragraph exclusions, footnote (4) import as UNKNOWN, legend timing).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-88716755-3149-41ac-a093-3d06318d9cfb; retire lk-7016b71a-2f4a-42a2-af92-000000000146 as a duplicate (historical state recorded, successor edge to lk-88716755-3149-41ac-a093-3d06318d9cfb), carrying over any non-duplicated claim (its quantity phrasing) only if verified against the row text.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-d94f80cf0710c7d5819ef11b) and the per-rubric Codex piece (p-6eb8cbd8867e4d5b38d788c1) give row 4.2 with the same wording and category B; the two records state the same rule. Kept lk-88716755-3149-41ac-a093-3d06318d9cfb and retired lk-7016b71a-2f4a-42a2-af92-000000000146 as lifecycle MERGED (successorIds [lk-88716755-3149-41ac-a093-3d06318d9cfb]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations.",
+          "resolutionEvidence": [
+            "p-d94f80cf0710c7d5819ef11b",
+            "p-6eb8cbd8867e4d5b38d788c1",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus fb f2] The timing restates only the Annex I legend. The operative schedule is in VLAREBO art. 61 (category B: first investigation deadlines by start of operation, then every ten years; version 1310285 from 23 February 2017) and art. 62 (category A: first deadlines, then every twenty years; archived version 1310286 ended 5 December 2026 after the decree of 16 October 2026, art. 22, which only replaced the VLAREM I 'VLAREBO' column reference by column 8), and art. 64 § 1 exempts a transfer from a new exploratory investigation in listed cases (e.g. report under one year old where a risk installation remains). The legend is binding and attributed, so this does not block.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO arts. 61/62 for the operative periodic schedule and art. 64 for transfer exemptions (as twin records lk-8c5ae707 and lk-8e6e16e6 already do), with the current art. 62 version stated as not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 62 Codex version 1553778 (p-7c728a530bf1d49eef8e78a9) applies from 6 December 2026; versions 1310286 (p-5c3e48a5bca3b385c4cebe29, 23 February 2017 to 5 December 2026) and 1553778 differ only in the column reference replaced by art. 22 of the decree of 16 October 2026; the twenty-year period and first-time terms are unchanged. Art. 61 (category B) version 1310285 (p-30d19601cf2c99135f1bf068) has no later version. Added art. 61 (1310285) as the operative category B schedule with quotations, pointing to lk-a2badaac for the first-time terms, and an art. 64, § 1 pointer (version 1520649, lk-9d3a4b54).",
+          "resolutionEvidence": [
+            "p-30d19601cf2c99135f1bf068",
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7070783f5b21753df632941f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d94f80cf0710c7d5819ef11b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor for Annex I row 4.2 (category B): MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000146, carried-over quotations, art. 61 operative schedule (version 1310285) and art. 64, § 1 pointer."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000146",
+      "inputSha256": "b19415080d6efe3316f8770be2cf6eb335dfa23a1c155b6134ac9bf8c17cdb94",
+      "outputSha256": "81ecc1f3feecdb796637435509fa9806beab4c03e8984a390750852b10bddbc9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d94f80cf0710c7d5819ef11b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": ["lk-88716755-3149-41ac-a093-3d06318d9cfb"],
+      "notes": "Retired as MERGED into lk-88716755-3149-41ac-a093-3d06318d9cfb (same Annex I row 4.2, category B, verified in 1356683 and the per-rubric piece); schemaVersion 1.2.0, lifecycle and merge limitation added; content otherwise unchanged."
+    },
+    {
+      "propositionId": "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935",
+      "inputSha256": "012d0a888a532350fdf952c91bb445d2ed0073b5015ea3e65895d0aef63fef23",
+      "outputSha256": "2da4c3cdd727c3213295cf23b457bd2458228a1b9a0205424bf844a26fdfd6ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] Another ACTIVE record, lk-7016b71a-2f4a-42a2-af92-000000000152, states the same VLAREBO Annex I row 4.6 (category B, organic-solvent surface treatment above 150 kg/h or 200 t/year) from the same instrument (the per-rubric Codex piece of Annex I carries identical row text and category to the consolidated version 1356683 cited here). Two active records for one annex row is a true duplicate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-8e6e16e6-d1a0-4b73-834f-d776835a5935 (it carries the art. 21 commencement split and exclusions and the Annex I footnote imports); merge lk-7016b71a-2f4a-42a2-af92-000000000152 into it and retire lk-7016b71a-2f4a-42a2-af92-000000000152 as superseded.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-fe1280d007e83e5ce2779b9e) and the per-rubric Codex piece (p-a5a6deb19383915e82380568) give row 4.6. with the same wording and category B; the two records state the same rule. Kept lk-8e6e16e6-d1a0-4b73-834f-d776835a5935 and retired lk-7016b71a-2f4a-42a2-af92-000000000152 as lifecycle MERGED (successorIds [lk-8e6e16e6-d1a0-4b73-834f-d776835a5935]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations and quantity.",
+          "resolutionEvidence": [
+            "p-fe1280d007e83e5ce2779b9e",
+            "p-a5a6deb19383915e82380568",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fa f2] Limitations say the start date of the Article 62 amendment by the decree of 16 October 2026 is not verified, but the archive holds Article 62 version 1553778 starting 6 December 2026 (previous version 1310286 ended 5 December 2026); the change only replaces the reference to the VLAREM I 'VLAREBO' column by column 8 of the DABM classification list and keeps the category A schedule (first investigation, then every twenty years).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that Article 62 version 1553778 applies from 6 December 2026 and that the amendment does not change the category schedule; Article 61 (category B) version 1310285 is unchanged.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: art. 62 Codex version 1553778 (p-7c728a530bf1d49eef8e78a9) applies from 6 December 2026; versions 1310286 (p-5c3e48a5bca3b385c4cebe29, 23 February 2017 to 5 December 2026) and 1553778 differ only in the column reference replaced by art. 22 of the decree of 16 October 2026; the twenty-year period and first-time terms are unchanged. Art. 61 (category B) version 1310285 (p-30d19601cf2c99135f1bf068) has no later version. Added art. 61 (1310285) as the operative category B schedule with quotations, pointing to lk-a2badaac for the first-time terms, and an art. 64, § 1 pointer (version 1520649, lk-9d3a4b54); the limitation calling the art. 62 amendment date unverified was replaced (art. 62 concerns category A only).",
+          "resolutionEvidence": [
+            "p-30d19601cf2c99135f1bf068",
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7070783f5b21753df632941f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus fb f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000152 (navigation P2: PROPOSED, ACTIVE) states the same VLAREBO Annex I row (historical rubric 4.6., category B, consolidated Annex I version 1356683) with no SUPERSEDES/DUPLICATE edge between them. Two active records for one annex row double-count the rule and can drift apart. This record is the more complete one (art. 21 first-paragraph split, the five art. 21 second-paragraph exclusions, footnote (4) import as UNKNOWN, legend timing).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-8e6e16e6-d1a0-4b73-834f-d776835a5935; retire lk-7016b71a-2f4a-42a2-af92-000000000152 as a duplicate (historical state recorded, successor edge to lk-8e6e16e6-d1a0-4b73-834f-d776835a5935), carrying over any non-duplicated claim (its quantity phrasing) only if verified against the row text.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-fe1280d007e83e5ce2779b9e) and the per-rubric Codex piece (p-a5a6deb19383915e82380568) give row 4.6. with the same wording and category B; the two records state the same rule. Kept lk-8e6e16e6-d1a0-4b73-834f-d776835a5935 and retired lk-7016b71a-2f4a-42a2-af92-000000000152 as lifecycle MERGED (successorIds [lk-8e6e16e6-d1a0-4b73-834f-d776835a5935]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations and quantity.",
+          "resolutionEvidence": [
+            "p-fe1280d007e83e5ce2779b9e",
+            "p-a5a6deb19383915e82380568",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor for Annex I row 4.6. (category B): MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000152, carried-over quotations and quantity, art. 61 operative schedule (version 1310285) and art. 64, § 1 pointer."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000152",
+      "inputSha256": "1caf785eaaef2b4db48c5d6930aa433e1567249fc7f388fba65af161d94d05b9",
+      "outputSha256": "7e303a8b8e8eecb0e1f2847bf9150c7f144baa7ce8f80527b528f6f7f4964293",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": ["lk-8e6e16e6-d1a0-4b73-834f-d776835a5935"],
+      "notes": "Retired as MERGED into lk-8e6e16e6-d1a0-4b73-834f-d776835a5935 (same Annex I row 4.6., category B, verified in 1356683 and the per-rubric piece); schemaVersion 1.2.0, lifecycle and merge limitation added; content otherwise unchanged."
+    },
+    {
+      "propositionId": "lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7",
+      "inputSha256": "94837e2dc5e6f8cd3936f3f22eab2a6993f2656399bc5771ef93f84697a7de14",
+      "outputSha256": "1335a35074dcd7652b086f84318c7a790d0deb52ba424c4f7a5fb5138fefe01a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000150 states the same VLAREBO Annex I row (historical rubric 4.4., same description) with the same category A, citing the same annex text (an Annex I Codex fragment with identical wording to version 1356683). Two ACTIVE records for one annex row and one rule can diverge under later amendment and double-count in retrieval. Row, description and category in this record are otherwise correct against Annex I version 1356683, art. 21 (1494946) and the footnotes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7 (fuller evidence: art. 21 scope and exclusions, Annex I footnotes, DEPENDS_ON art. 21 record) and retire lk-7016b71a-2f4a-42a2-af92-000000000150 into it as MERGED with a successor edge, porting its quantity (at least 100 °C and oven volume above 0.25 m3) into this record's quantities.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-fe1280d007e83e5ce2779b9e) and the per-rubric Codex piece (p-a5a6deb19383915e82380568) give row 4.4. with the same wording and category A; the two records state the same rule. Kept lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7 and retired lk-7016b71a-2f4a-42a2-af92-000000000150 as lifecycle MERGED (successorIds [lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations and quantity.",
+          "resolutionEvidence": [
+            "p-fe1280d007e83e5ce2779b9e",
+            "p-a5a6deb19383915e82380568",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000150 states the same VLAREBO Annex I row (rubric 4.4., same description, category A; Annex I rubric item and full-annex versions read identically) with no SUPERSEDED/merge edge between the two records. Two active records for one annex row double-count the rule and can drift apart.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7 (the Annex I family record with the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); carry over any evidence of lk-7016b71a-2f4a-42a2-af92-000000000150 that this record lacks (e.g. a VLAREBO art. 64 transfer-exemption quotation, version 1520649) and mark lk-7016b71a-2f4a-42a2-af92-000000000150 SUPERSEDED by lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7 with the back edge, per the merge procedure.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-fe1280d007e83e5ce2779b9e) and the per-rubric Codex piece (p-a5a6deb19383915e82380568) give row 4.4. with the same wording and category A; the two records state the same rule. Kept lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7 and retired lk-7016b71a-2f4a-42a2-af92-000000000150 as lifecycle MERGED (successorIds [lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations and quantity.",
+          "resolutionEvidence": [
+            "p-fe1280d007e83e5ce2779b9e",
+            "p-a5a6deb19383915e82380568",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus fb f2] Timing gives only the Annex I legend (every twenty years). The operative schedule for category A is VLAREBO art. 62 (version 1553778 in force from 6 December 2026, after art. 22 of the Flemish Government decree of 16 October 2026, published 26 November 2026, which changed only the VLAREM reference; the twenty-year period is unchanged), as already stated on the twin record lk-ed9def83.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "When merging, add art. 62 (version 1553778) as the operative first-time and twenty-yearly schedule, as on lk-ed9def83.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 62 Codex version 1553778 (p-7c728a530bf1d49eef8e78a9) applies from 6 December 2026; versions 1310286 (p-5c3e48a5bca3b385c4cebe29, 23 February 2017 to 5 December 2026) and 1553778 differ only in the column reference replaced by art. 22 of the decree of 16 October 2026; the twenty-year period and first-time terms are unchanged. Art. 61 (category B) version 1310285 (p-30d19601cf2c99135f1bf068) has no later version. Added art. 62 (1553778) as the operative category A schedule with quotations, pointing to lk-7f3e39cc for the first-time terms, and an art. 64, § 1 pointer (version 1520649, lk-9d3a4b54).",
+          "resolutionEvidence": [
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7070783f5b21753df632941f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor for Annex I row 4.4. (category A): MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000150, carried-over quotations and quantity, art. 62 operative schedule (version 1553778 from 6 December 2026) and art. 64, § 1 pointer."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000150",
+      "inputSha256": "827f20ad19a2d0c7ec05a45f53a60e89246adf53da5926f4c855380bd255b839",
+      "outputSha256": "3ea6486597d359203ae2997c003e1d1b4921965b9eceeadd5d8ee6cba0b057e8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": ["lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7"],
+      "notes": "Retired as MERGED into lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7 (same Annex I row 4.4., category A, verified in 1356683 and the per-rubric piece); schemaVersion 1.2.0, lifecycle and merge limitation added; content otherwise unchanged."
+    },
+    {
+      "propositionId": "lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78",
+      "inputSha256": "ec6305c63222559eac143339d34a5814d801bc68078d6f4b15cf65f4acb0d117",
+      "outputSha256": "9634176ad3b8f09c1a61a6c0bc511553086ee121a1c054b97c87d72cc0c10c13",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000138 states the same VLAREBO Annex I row (historical rubric 43.3., same description) with the same category A, citing the same annex text (an Annex I Codex fragment with identical wording to version 1356683). Two ACTIVE records for one annex row and one rule can diverge under later amendment and double-count in retrieval. Row, description and category in this record are otherwise correct against Annex I version 1356683, art. 21 (1494946) and the footnotes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78 (fuller evidence: art. 21 scope and exclusions, Annex I footnotes, DEPENDS_ON art. 21 record) and retire lk-7016b71a-2f4a-42a2-af92-000000000138 into it as MERGED with a successor edge, porting its quantity (50 MW or more total nominal thermal input).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-7f621760f385383ec722e5c9) and the per-rubric Codex piece (p-a3f66502d41785206c6716b9) give row 43.3. with the same wording and category A; the two records state the same rule. Kept lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78 and retired lk-7016b71a-2f4a-42a2-af92-000000000138 as lifecycle MERGED (successorIds [lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations and quantity.",
+          "resolutionEvidence": [
+            "p-7f621760f385383ec722e5c9",
+            "p-a3f66502d41785206c6716b9",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000138 states the same VLAREBO Annex I row (rubric 43.3., same description, category A; Annex I rubric item and full-annex versions read identically) with no SUPERSEDED/merge edge between the two records. Two active records for one annex row double-count the rule and can drift apart.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78 (the Annex I family record with the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); carry over any evidence of lk-7016b71a-2f4a-42a2-af92-000000000138 that this record lacks (e.g. a VLAREBO art. 64 transfer-exemption quotation, version 1520649) and mark lk-7016b71a-2f4a-42a2-af92-000000000138 SUPERSEDED by lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78 with the back edge, per the merge procedure.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-7f621760f385383ec722e5c9) and the per-rubric Codex piece (p-a3f66502d41785206c6716b9) give row 43.3. with the same wording and category A; the two records state the same rule. Kept lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78 and retired lk-7016b71a-2f4a-42a2-af92-000000000138 as lifecycle MERGED (successorIds [lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations and quantity.",
+          "resolutionEvidence": [
+            "p-7f621760f385383ec722e5c9",
+            "p-a3f66502d41785206c6716b9",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus fb f2] Timing gives only the Annex I legend (every twenty years). The operative schedule for category A is VLAREBO art. 62 (version 1553778 in force from 6 December 2026, after art. 22 of the Flemish Government decree of 16 October 2026, published 26 November 2026, which changed only the VLAREM reference; the twenty-year period is unchanged), as already stated on the twin record lk-ed9def83.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "When merging, add art. 62 (version 1553778) as the operative first-time and twenty-yearly schedule, as on lk-ed9def83.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 62 Codex version 1553778 (p-7c728a530bf1d49eef8e78a9) applies from 6 December 2026; versions 1310286 (p-5c3e48a5bca3b385c4cebe29, 23 February 2017 to 5 December 2026) and 1553778 differ only in the column reference replaced by art. 22 of the decree of 16 October 2026; the twenty-year period and first-time terms are unchanged. Art. 61 (category B) version 1310285 (p-30d19601cf2c99135f1bf068) has no later version. Added art. 62 (1553778) as the operative category A schedule with quotations, pointing to lk-7f3e39cc for the first-time terms, and an art. 64, § 1 pointer (version 1520649, lk-9d3a4b54).",
+          "resolutionEvidence": [
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-5c3e48a5bca3b385c4cebe29",
+            "p-7070783f5b21753df632941f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3f66502d41785206c6716b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor for Annex I row 43.3. (category A): MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000138, carried-over quotations and quantity, art. 62 operative schedule (version 1553778 from 6 December 2026) and art. 64, § 1 pointer."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000138",
+      "inputSha256": "6c87f9195cfbcc5161e52fa6401c416a378d2215d39e5806232a176c3a9ccfc4",
+      "outputSha256": "7fbedc558690f11ea2f72fccd0b5fc6f746eb40a275ebb1425e8aa80cca752fa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3f66502d41785206c6716b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": ["lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78"],
+      "notes": "Retired as MERGED into lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78 (same Annex I row 43.3., category A, verified in 1356683 and the per-rubric piece); schemaVersion 1.2.0, lifecycle and merge limitation added; content otherwise unchanged."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "862eee66bc5799b46ee3b778a47c71deb7ff0f6500d5b81b5d00676c34f5853c",
+      "outputSha256": "99dca740126d445026fc7a406d41c9ba45df3939bcb17f1c8d3aaaa47aee7bea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor for Annex I row 2.4.4. (category B): MERGED_FROM lk-e00f8af6-e41e-43e1-9533-45225bc65b26, carried-over quotations, art. 61 operative schedule (version 1310285) and art. 64, § 1 pointer; parent headings of rubrics 2 and 2.4 named."
+    },
+    {
+      "propositionId": "lk-e00f8af6-e41e-43e1-9533-45225bc65b26",
+      "inputSha256": "8374d374540b0545d75dd96fb5ab6f176caffb3f687f86ed3bd9c8ef6766167d",
+      "outputSha256": "7aafbcd9382e3ffca56180f4dbdacbf60eb6875f29edd4bb0a0f64d59b74f088",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000108 states the same VLAREBO Annex I row (historical rubric 2.4.4., same description) with the same category B, citing the same annex text (an Annex I Codex fragment with identical wording to version 1356683). Two ACTIVE records for one annex row and one rule can diverge under later amendment and double-count in retrieval. Row, description and category in this record are otherwise correct against Annex I version 1356683, art. 21 (1494946) and the footnotes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-7016b71a-2f4a-42a2-af92-000000000108 (same row, category, art. 21 scope and exclusions, footnotes, art. 61 schedule, plus art. 64 § 1 transfer exemptions and the quantity) and retire lk-e00f8af6-e41e-43e1-9533-45225bc65b26 into it as MERGED with a successor edge; port nothing else, as the kept record already covers this record's content.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-6c42be50ae432ae1e943743f) and the per-rubric Codex piece (p-ed03268162a6e284f069ec81) give row 2.4.4. with the same wording and category B; the two records state the same rule. Kept lk-7016b71a-2f4a-42a2-af92-000000000108 and retired lk-e00f8af6-e41e-43e1-9533-45225bc65b26 as lifecycle MERGED (successorIds [lk-7016b71a-2f4a-42a2-af92-000000000108]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations. The two reviews differed on the survivor (-fa proposed lk-7016b71a, -fb this record); lk-7016b71a-2f4a-42a2-af92-000000000108 was kept because it also holds the quantity and the art. 64, § 1 transfer cases with their quotation, which this record lacked.",
+          "resolutionEvidence": [
+            "p-6c42be50ae432ae1e943743f",
+            "p-ed03268162a6e284f069ec81",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000108 states the same VLAREBO Annex I row (rubric 2.4.4., same description, category B; Annex I rubric item and full-annex versions read identically) with no SUPERSEDED/merge edge between the two records. Two active records for one annex row double-count the rule and can drift apart.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-e00f8af6-e41e-43e1-9533-45225bc65b26 (the Annex I family record with the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); carry over any evidence of lk-7016b71a-2f4a-42a2-af92-000000000108 that this record lacks (e.g. a VLAREBO art. 64 transfer-exemption quotation, version 1520649) and mark lk-7016b71a-2f4a-42a2-af92-000000000108 SUPERSEDED by lk-e00f8af6-e41e-43e1-9533-45225bc65b26 with the back edge, per the merge procedure.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-6c42be50ae432ae1e943743f) and the per-rubric Codex piece (p-ed03268162a6e284f069ec81) give row 2.4.4. with the same wording and category B; the two records state the same rule. Kept lk-7016b71a-2f4a-42a2-af92-000000000108 and retired lk-e00f8af6-e41e-43e1-9533-45225bc65b26 as lifecycle MERGED (successorIds [lk-7016b71a-2f4a-42a2-af92-000000000108]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations. The two reviews differed on the survivor (-fa proposed lk-7016b71a, -fb this record); lk-7016b71a-2f4a-42a2-af92-000000000108 was kept because it also holds the quantity and the art. 64, § 1 transfer cases with their quotation, which this record lacked.",
+          "resolutionEvidence": [
+            "p-6c42be50ae432ae1e943743f",
+            "p-ed03268162a6e284f069ec81",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus fb f2] The row sits under the Annex I headings '2. Afvalstoffen: inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 ...' and '2.4. Afvalbeheer in het kader van industriële emissies'; the record quotes only the sub-rubric. The thresholds in the sub-rubric already carry the industrial-emissions scope, so this is not a material gap, but the parent heading should be named for table context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the parent headings of rubric 2 and 2.4 (Annex I version 1356683 / rubric 2 item 1540429) in the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Fixed on the survivor lk-7016b71a-2f4a-42a2-af92-000000000108: a table-context condition names rubric 2 'Afvalstoffen' (processing of waste under the decree of 2 July 1981) and sub-heading '2.4. Afvalbeheer in het kader van industriële emissies', quoted from the Annex I piece 1540429 (p-69d966f71da0e8828495b495, p-864ee21f1c7656767cdd93b1).",
+          "resolutionEvidence": ["p-69d966f71da0e8828495b495", "p-864ee21f1c7656767cdd93b1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": ["lk-7016b71a-2f4a-42a2-af92-000000000108"],
+      "notes": "Retired as MERGED into lk-7016b71a-2f4a-42a2-af92-000000000108 (same Annex I row 2.4.4., category B, verified in 1356683 and the per-rubric piece); schemaVersion 1.2.0, lifecycle and merge limitation added; content otherwise unchanged."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000109",
+      "inputSha256": "99c6db25f3be6f2e63debc574b6f98d253fde34a6b32862847feb6031de1f550",
+      "outputSha256": "beb8b042d67473026f91882405a35d602c0d9c01e3ceda5caec61b25779e2c95",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Survivor for Annex I row 2.4.5. (category B): MERGED_FROM lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb, carried-over quotations, art. 61 operative schedule (version 1310285) and art. 64, § 1 pointer; parent headings of rubrics 2 and 2.4 named; formal review cleared (bound the previous digest)."
+    },
+    {
+      "propositionId": "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+      "inputSha256": "04f6f1b065d4207c3677afbbeb513debaecaafea3147aeae862914cdfbb76b3e",
+      "outputSha256": "9c13d99822fe94595c5180586402f8d79bd275a242828ccb8295ff84f8b0a375",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000109 states the same VLAREBO Annex I row (historical rubric 2.4.5., same description) with the same category B, citing the same annex text (an Annex I Codex fragment with identical wording to version 1356683). Two ACTIVE records for one annex row and one rule can diverge under later amendment and double-count in retrieval. Row, description and category in this record are otherwise correct against Annex I version 1356683, art. 21 (1494946) and the footnotes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-7016b71a-2f4a-42a2-af92-000000000109 (same row and category, already RESEARCH_REVIEWED, with art. 21 scope and exclusions and Annex I footnotes) and retire lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb into it as MERGED with a successor edge; if wanted, port the art. 61 and art. 64 references from this record's limitations to the kept record in a separate improvement.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-6c42be50ae432ae1e943743f) and the per-rubric Codex piece (p-ed03268162a6e284f069ec81) give row 2.4.5. with the same wording and category B; the two records state the same rule. Kept lk-7016b71a-2f4a-42a2-af92-000000000109 and retired lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb as lifecycle MERGED (successorIds [lk-7016b71a-2f4a-42a2-af92-000000000109]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations. The two reviews differed on the survivor (-fa proposed lk-7016b71a, -fb this record); lk-7016b71a-2f4a-42a2-af92-000000000109 was kept, like its twin 108 for row 2.4.4., because it also holds the quantity and the operator/transferor actor; this record's 1356683 quotations and art. 61/64 pointers were carried over.",
+          "resolutionEvidence": [
+            "p-6c42be50ae432ae1e943743f",
+            "p-ed03268162a6e284f069ec81",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] True duplicate: the ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000109 states the same VLAREBO Annex I row (rubric 2.4.5., same description, category B; Annex I rubric item and full-annex versions read identically) with no SUPERSEDED/merge edge between the two records. Two active records for one annex row double-count the rule and can drift apart.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb (the Annex I family record with the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); carry over any evidence of lk-7016b71a-2f4a-42a2-af92-000000000109 that this record lacks (e.g. a VLAREBO art. 64 transfer-exemption quotation, version 1520649) and mark lk-7016b71a-2f4a-42a2-af92-000000000109 SUPERSEDED by lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb with the back edge, per the merge procedure.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the consolidated Annex I (Codex version 1356683, p-6c42be50ae432ae1e943743f) and the per-rubric Codex piece (p-ed03268162a6e284f069ec81) give row 2.4.5. with the same wording and category B; the two records state the same rule. Kept lk-7016b71a-2f4a-42a2-af92-000000000109 and retired lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb as lifecycle MERGED (successorIds [lk-7016b71a-2f4a-42a2-af92-000000000109]) with a merge limitation; the survivor has a MERGED_FROM edge and carries over the retired record's quotations. The two reviews differed on the survivor (-fa proposed lk-7016b71a, -fb this record); lk-7016b71a-2f4a-42a2-af92-000000000109 was kept, like its twin 108 for row 2.4.4., because it also holds the quantity and the operator/transferor actor; this record's 1356683 quotations and art. 61/64 pointers were carried over.",
+          "resolutionEvidence": [
+            "p-6c42be50ae432ae1e943743f",
+            "p-ed03268162a6e284f069ec81",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus fb f2] The row sits under the Annex I headings '2. Afvalstoffen: inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 ...' and '2.4. Afvalbeheer in het kader van industriële emissies'; the record quotes only the sub-rubric. The thresholds in the sub-rubric already carry the industrial-emissions scope, so this is not a material gap, but the parent heading should be named for table context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name the parent headings of rubric 2 and 2.4 (Annex I version 1356683 / rubric 2 item 1540429) in the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Fixed on the survivor lk-7016b71a-2f4a-42a2-af92-000000000109: a table-context condition names rubric 2 'Afvalstoffen' (processing of waste under the decree of 2 July 1981) and sub-heading '2.4. Afvalbeheer in het kader van industriële emissies', quoted from the Annex I piece 1540429 (p-69d966f71da0e8828495b495, p-864ee21f1c7656767cdd93b1).",
+          "resolutionEvidence": ["p-69d966f71da0e8828495b495", "p-864ee21f1c7656767cdd93b1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": ["lk-7016b71a-2f4a-42a2-af92-000000000109"],
+      "notes": "Retired as MERGED into lk-7016b71a-2f4a-42a2-af92-000000000109 (same Annex I row 2.4.5., category B, verified in 1356683 and the per-rubric piece); schemaVersion 1.2.0, lifecycle and merge limitation added; content otherwise unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 17 warnings, 0 cycles (same 17 warnings as before the edits; 7 new MERGED_FROM edges, 2055 to 2062); no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-fix/run-lr5-opus-w19-fx1-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

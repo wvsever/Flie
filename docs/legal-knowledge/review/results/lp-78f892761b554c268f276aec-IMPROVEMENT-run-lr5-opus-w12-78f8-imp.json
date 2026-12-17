@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-78f892761b554c268f276aec",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-78f8-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c9d6ecd569395b2ac4697ad9a3f857b67d3e5915",
+  "startedAt": "2026-12-16T07:10:25Z",
+  "completedAt": "2026-12-16T07:21:13Z",
+  "assigned": [
+    "lk-334d47ca-8d4b-4470-9c86-048071a41a6a",
+    "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+    "lk-5549988b-fb42-4db1-8934-4b460a0652b0",
+    "lk-ac6788d8-052b-4e64-b381-feec20085732",
+    "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-334d47ca-8d4b-4470-9c86-048071a41a6a",
+      "inputSha256": "b8d0135192347d2276180a6f4353dbed4ca8082f4c23e832b29e36edb22a69d0",
+      "outputSha256": "01c45275c13dd27ecdf41298bc4a0a273b6d245c7acd1eb17c801ba102d82af7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The description of what the decree does is taken only from the 2007 Report to the King (non-binding) and is stale against the consolidated text: art. 6 (replaced from 1 July 2013) no longer sets a cancellation period, only a duty to cancel when the posting does not take place in the declared period; art. 3 no longer concerns trainees but, since 1 January 2019, defines the risk sectors (construction, meat, cleaning) that determine whether posted self-employed must declare; art. 4 paras 3-4 are repealed and art. 5 adds the 12-month multi-country declaration. The record omits the risk-sector function, which is the most construction-relevant content.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Describe the decree from the consolidated articles: exclusions of employees (art. 1) and self-employed (art. 2); risk sectors for posted self-employed (art. 3, from 1 January 2019); declaration data (arts. 4, 7); 12-month declaration outside construction and agency work (art. 5); duty to cancel (art. 6); exemption of natural persons for strictly private purposes from the user's report (art. 8); inspectors (art. 9); construction definition (art. 10). Keep the report only as explanatory context.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the consolidated decree (text to 10 November 2022): art. 6 (from 1 July 2013) sets only a duty to cancel; art. 3 (from 1 January 2019) defines the risk sectors of Programme Act art. 137, 6°, which with art. 137, 8° determine which posted self-employed are covered; art. 4, §§ 3-4 are repealed; art. 5 allows the 12-month declaration outside construction and agency work. Title, action, a cumulative-condition line for art. 3, 1° and version timing now follow arts. 1-10 and 12; the report to the King stays explanatory context.",
+          "resolutionEvidence": [
+            "p-d4495f87122afadeb081cf88",
+            "p-023be845464bc5a72615278a",
+            "p-92e2747bcaa214842902fd28",
+            "p-b0ee9b76d7ce79af5da1b7fa",
+            "p-15e0a93c2735a945a8df770a",
+            "p-21961193017d453e27abae81",
+            "p-b43b63788e420f6c6a4a32e6",
+            "p-37df9272ebb51d2fc1e540d9",
+            "p-32fb0c4d6e5f9900838228e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The purpose list paraphrases the 2007 report to the King. The consolidated decree no longer sets a cancellation period: art. 6 (from 1 July 2013) only obliges the declarant to cancel if the posting does not take place. It also omits art. 3 (risk sectors for posted self-employed, from 1 January 2019) and art. 5 (12-month declaration).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Describe the contents from the consolidated articles 1-11 (exclusions; risk sectors; declaration data; 12-month multi-country declaration; cancellation duty; client-report data; private-purpose exemption; inspectors; construction definition), and drop 'cancellation period' from the title.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the consolidated decree (text to 10 November 2022): art. 6 (from 1 July 2013) sets only a duty to cancel; art. 3 (from 1 January 2019) defines the risk sectors of Programme Act art. 137, 6°, which with art. 137, 8° determine which posted self-employed are covered; art. 4, §§ 3-4 are repealed; art. 5 allows the 12-month declaration outside construction and agency work. Title, action, a cumulative-condition line for art. 3, 1° and version timing now follow arts. 1-10 and 12; the report to the King stays explanatory context. 'Cancellation period' was dropped from the title.",
+          "resolutionEvidence": [
+            "p-b43b63788e420f6c6a4a32e6",
+            "p-37df9272ebb51d2fc1e540d9",
+            "p-92e2747bcaa214842902fd28"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b70c63f626fb5743a6c2a04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e0a93c2735a945a8df770a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21961193017d453e27abae81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b43b63788e420f6c6a4a32e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33a20ccffeca2ab946a4ff73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13461db86d1b0f1c0c8a5cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce913fdb589965d704d949f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eba38c3e8d5524148ea23f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17a6adfa887a3bc73625a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01b786b1c69432d4d73ed5ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree no. 1 of 29 December 1992 (VAT), art. 20, § 2, cited by art. 3, 1°",
+        "joint-committee royal decrees cited by art. 3, 1° (only the PC 124 decree is archived; not reread here)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: purpose rewritten from the consolidated articles (risk sectors, 12-month declaration, duty to cancel, user report, private-purpose exemption); review reset."
+    },
+    {
+      "propositionId": "lk-36428353-3c0d-4ff2-bf67-f3ee0bdf5174",
+      "inputSha256": "92525cd64e64f746262ec808011fa2655e3f555fd66eac43d2ab783f2447c0bc",
+      "outputSha256": "05307e9b4f74c7207f193310a35a72cba87c90828726afc136747efabebdf37e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] An obligation/entitlement record whose only evidence is the FPS Employment posting sheet (guidance). The binding texts are archived: royal decree of 16 December 1981, art. 1bis (inserted by royal decree of 3 May 1999, in force 1 October 1999), which grants the bad-weather day wage by derogation from art. 27, first paragraph, 2 of the Employment Contracts Act; and art. 5, para 2 of the Posting Act of 5 March 2002 (from 30 July 2020, after 12 months of actual posting, all statutory and regulatory working conditions apply; six-month extension on reasoned notification). The posted-worker timing condition is the FPS reading ('these two provisions' is unidentified on the sheet); whether art. 1bis already applies from day one under art. 5, para 1 (provisions sanctioned by criminal penalties) is not addressed in the binding text and must stay unresolved rather than stated as rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Re-base the record on bad-weather-wages-royal-decree-1981 art. 1 and 1bis and posting-act-2002 art. 5, paras 1-2; keep the posting sheet as guidance only; state that the sheet treats art. 1bis as applying to posted workers only after 12 (18) months and that this classification is the FPS view, with the art. 5, para 1 question left open.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: RD 16 December 1981 art. 1bis (inserted by RD 3 May 1999, in force 1 October 1999) grants the day wage by derogation from art. 27, first paragraph, 2° of the Act of 3 July 1978; Posting Act art. 5 § 1 (criminally sanctioned provisions from day one) and § 2 (other statutory conditions after 12 months, from 30 July 2020, +6 months on reasoned notification). The record now leads with these binding texts; the sheet's 12/18-month classification is a guidance-labelled condition, and the § 1 versus § 2 question is stated as unknown.",
+          "resolutionEvidence": [
+            "p-1c438d3f4110a625f0872ad3",
+            "p-5753c1e1abfaa2c7cc0efbff",
+            "p-0dce7d590b38522112e11886"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 1 of the royal decree limits scope to employers and manual workers of undertakings under joint committee 124 with one of the listed normal activities; the actor omits the joint committee 124 condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'of an undertaking under joint committee 124' to the actor.",
+          "resolutionNote": "Actor now names undertakings under joint committee 124 with a normal activity listed in art. 1.",
+          "resolutionEvidence": ["p-5753c1e1abfaa2c7cc0efbff"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title states as law that art. 1bis applies to posted workers only from 30 July 2020 and after 12 (18) months. That is the FPS posting sheet's reading, and the binding texts are archived but not cited: RD 16 December 1981 art. 1bis (bad-weather-wages-royal-decree-1981) and Posting Act art. 5. Under art. 5 §1, penally sanctioned legal provisions apply from the first day of posting; §2 extends the other statutory and generally binding conditions after 12 months (+6 with a reasoned notification) from 30 July 2020. Whether art. 1bis is a non-sanctioned provision falling only under §2 is a legal classification the sheet asserts without stating its basis; the sheet's 'these two provisions' is also ambiguous (the record admits this).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Lead with RD 16 December 1981 art. 1bis (scope art. 1: PC 124 employers and manual workers; entitlement in derogation from art. 27, first paragraph, 2° of the Employment Contracts Act) and Posting Act art. 5 §§1-2. Attribute the 12/18-month application to posted workers to the FPS sheet as guidance, and record the §1 versus §2 classification as unverified.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same correction as Opus a f1: title no longer states the FPS reading as law; binding texts cited and the classification left open.",
+          "resolutionEvidence": [
+            "p-1c438d3f4110a625f0872ad3",
+            "p-0dce7d590b38522112e11886",
+            "p-c4af0e179f7cfc5ed5c35569"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] The actor omits that RD art. 1 limits the scope to companies under PC 124 (joint committee for construction) with the listed normal activity. Kind 'obligation' describes a worker entitlement; the paying party is the employer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add 'under joint committee 124' and name the employer as the party who must pay.",
+          "resolutionNote": "Actor adds the PC 124 condition and names the employer as the party owing the wage; kind kept as obligation (entitlement owed by the employer).",
+          "resolutionEvidence": ["p-5753c1e1abfaa2c7cc0efbff", "p-1c438d3f4110a625f0872ad3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c5be75bc9e4e7e002a5a28d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c628d2f28c09adff6fb20e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef5d5705207b3c51cbb08ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4af0e179f7cfc5ed5c35569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 3 July 1978 on employment contracts, art. 27 (derogated from; not read)",
+        "amendments to the royal decree of 16 December 1981 after 23 June 1999 (archived consolidation ends there)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: re-based on RD 1981 arts. 1 and 1bis and Posting Act art. 5 §§ 1-2; sheet reading kept as guidance; review reset."
+    },
+    {
+      "propositionId": "lk-5549988b-fb42-4db1-8934-4b460a0652b0",
+      "inputSha256": "53442317c02fb9b93c9f94d0e0ba0d1b7d4d1e732544e728dcf70d406780627d",
+      "outputSha256": "10a65f9e7159abdd767edf29961ff6b007ec28589b7224eeb01e12b7023d69d5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] The data duty is stated as an obligation on the strength of the social security portal page (guidance). The binding list is art. 4, para 1 of the royal decree of 20 March 2007 (archived; replaced from 1 October 2017, 10 amended from 10 November 2022): employer data (2), agency recognition number 'wanneer deze erkenning voorgeschreven is' (6), the PC 124 comparable-benefits statement (7), nature of services (5), liaison person (10). It is acknowledged in limitations but not cited, so guidance leads.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Cite art. 4, para 1 of limosa-royal-decree-2007-03-20 as the leading evidence for the data items; keep the portal only as how-to guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified art. 4, § 1, 1°-10° of the royal decree of 20 March 2007 (replaced from 1 October 2017; 10° amended from 10 November 2022) and Programme Act arts. 139-140. The action now states the full binding data list with the decree as lead evidence; the portal is a guidance-labelled condition.",
+          "resolutionEvidence": [
+            "p-15e0a93c2735a945a8df770a",
+            "p-21961193017d453e27abae81",
+            "p-aeeef0ced697c0a0d1007aa8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The record combines (a) the declarant's data duty under the Limosa decree, (b) the definition of a comparable premium in the PC 124 stamps agreement, (c) a regional recognition requirement for foreign temporary-work agencies (stated from guidance; the regional agency decrees are not cited) and (d) the foreign employer's automatic registration with the stamps collection body under the 2019 agreement. These have different actors, sources and legal force (royal decree, collective agreement, regional law) and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e9", "e10", "e12", "e13"],
+          "proposedCorrection": "Split into: Limosa declaration data (art. 4, para 1 royal decree); PC 124 comparable-premium definition and automatic registration (stamps agreement, with its generally-binding status); agency recognition only if a binding regional text is archived, else drop or mark unknown.",
+          "resolutionNote": "Not split into new records: the comparable-premium definition and the automatic stamps registration (PC 124 agreement art. 1, §§ 2-3 as amended in 2019) are already stated in lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c, so a successor would duplicate it. The registration condition was removed and the record links that one. The agency-recognition condition came only from the portal and no regional agency-work law is archived, so it was removed and marked unknown. The decree asks for the number only 'when this recognition is prescribed'. The remaining record holds one rule (the declaration data).",
+          "resolutionEvidence": [
+            "p-15e0a93c2735a945a8df770a",
+            "p-1687a4f55f54c881ed9763ce",
+            "p-3ed7be3a3860dcebda7d59bb"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] The action states a duty ('must have') from the social-security portal page only (INSTRUCTION). The binding list is archived in art. 4 §1 of the RD of 20 March 2007 (in force as amended up to 10 November 2022): employer identification (2°), nature of services (5°), the agency recognition number only 'when this recognition is prescribed' (6°), for PC 124 whether the worker enjoys benefits comparable to those of the CAO of 12 September 2013 (7°), and the liaison person (10°). The limitation acknowledges this but the evidence does not cite it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Cite RD art. 4 §1 as the lead evidence for each data item, with the portal as guidance. Note that 7° concerns benefits comparable to the CAO on fidelity and bad-weather stamps, while the portal asks only about the fidelity-stamp premium.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "As Opus a f1; the guidance condition also notes that 7° covers benefits comparable to the whole 2013 agreement on fidelity and bad-weather stamps, while the portal asks only about the fidelity premium.",
+          "resolutionEvidence": ["p-15e0a93c2735a945a8df770a", "p-3ed7be3a3860dcebda7d59bb"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Two conditions are independent rules with other actors and sources. (1) A foreign temporary-work agency needs recognition from the region where the work is done: this rule is taken from the portal only, and the regional agency-work rules are not archived or read. (2) The foreign employer's duty to register with the stamps collection body is met by the Limosa declaration: this rule comes from the PC 124 CAO (art. 1 §3 as amended in 2019). Neither is a condition of the declaration-data duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e9", "e12", "e13", "e15"],
+          "proposedCorrection": "Move the agency-recognition statement to a limitation (unknown; regional rules not archived) or a separate record. Move the stamps-registration rule to its own record based on the CAO, or link to an existing one.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As Opus a f2: the agency-recognition rule moved to a limitation as unknown (no regional rules archived); the stamps-registration rule removed and linked to the existing agreement-based record lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c. A stale typo ID in the limitations was also corrected.",
+          "resolutionEvidence": ["p-1687a4f55f54c881ed9763ce", "p-15e0a93c2735a945a8df770a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15e0a93c2735a945a8df770a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21961193017d453e27abae81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eb8be606bb02e9eebcf1fe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ed7be3a3860dcebda7d59bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc57121916cdee3dbf00e5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f23c1c7abb4dff4abed0059",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "regional legislation on recognition of (foreign) temporary-work agencies (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: decree art. 4 § 1 leads; agency recognition marked unknown; stamps registration left to lk-df7970ae; review reset."
+    },
+    {
+      "propositionId": "lk-ac6788d8-052b-4e64-b381-feec20085732",
+      "inputSha256": "7c3ab786ed635ab3eb80fc243c361d2757f12706066db1fdf417d0f5cd84fc0c",
+      "outputSha256": "f9cc4a234590e2575ccb8dddae4d8bcbe10327016d9aa216629e5833540dee11",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515",
+        "lk-8de24940-1a82-4ebe-a9ae-99d63303431a"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] One record combines the art. 4/1 employer duties (federal text, jurisdiction BE) with the Flemish-only art. 12/2 penalty, its forged-document rule and fine multiplication. The penalty is a different, regionally variant provision (Walloon, German-speaking and Brussels law differ; the Act is repealed for the Brussels-Capital Region from 1 October 2024 per the title note), so stating it under jurisdiction BE overstates scope; the forged-document rule is a condition of the Flemish penalty, not an exception to the art. 4/1 duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e7"],
+          "proposedCorrection": "Split: (1) art. 4/1 duties, jurisdiction BE excluding Brussels-Capital from 1 October 2024 (or bounded by region), without penalty; (2) Flemish art. 12/2 penalty, jurisdiction BE-VLG, with the forged-document knowledge condition and the multiplication.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515 holds the art. 4/1 duties (jurisdiction BE, Brussels-Capital repeal from 1 October 2024 as a condition). lk-8de24940-1a82-4ebe-a9ae-99d63303431a holds the Flemish art. 12/2 penalty (BE-VLG), with the forged-document knowledge rule as an exception to the penalty and the multiplication and 100-times cap.",
+          "resolutionEvidence": [
+            "p-8b8d1870136e01df6490dcde",
+            "p-9e275a8584fc15f557e39f99",
+            "p-1ebd6ae9f0cab141cfb0f6ce"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] The penalty is stated as 6 months to 3 years and EUR 600-6,000 without reading it under Criminal Code Book I art. 78 (in force 1 September 2026; Flemish art. 16 applies Book 1 of the Criminal Code to offences under this Act). For facts from 1 September 2026 a special-law penalty with a maximum of one to three years' imprisonment is read as a level-2 penalty and the fine amounts are multiplied by 8 instead of applying criminal surcharges; for earlier facts the surcharges apply. The record presents the nominal amounts as the current fine.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "State the nominal amounts as in art. 12/2 and add that from 1 September 2026 they are read under Criminal Code Book I art. 78 (level 2; fine amounts x 8 for facts after entry into force), citing criminal-code-book-1-introduction-act-2024-02-29 art. 78; earlier facts with surcharges under the Act of 5 March 1952.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified Flemish art. 16 (Book 1 of the Criminal Code applies, from 1 January 2024), Criminal Code art. 78 § 1, 7° (maximum of one to three years read as level 2) and the multiplication by 8 for facts from 1 September 2026 (art. 38), with surcharges for earlier facts. lk-8de24940-1a82-4ebe-a9ae-99d63303431a states the nominal amounts and this reading (EUR 4,800-48,000 as arithmetic); how it combines with the 100-times cap is unknown.",
+          "resolutionEvidence": [
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] '(Dimona)' is a gloss; art. 4/1, 3 only refers to declaration under the legal and regulatory provisions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Drop '(Dimona)' or mark it as inference.",
+          "resolutionNote": "'(Dimona)' dropped in lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515; the limitation says art. 4/1, 3° does not name the declaration.",
+          "resolutionEvidence": ["p-8b8d1870136e01df6490dcde"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title, actor and jurisdiction 'BE' present art. 4/1 as a Belgian rule. The Justel title note shows the Act was repealed for the Brussels-Capital Region by the ordinance of 1 February 2024 from 1 October 2024. This appears only in a limitation, so a Brussels employer would be misled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition limiting art. 4/1 to employment outside the Brussels-Capital Region from 1 October 2024 (any Brussels equivalent unknown, not archived).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515 carries a condition: repealed for the Brussels-Capital Region by the ordinance of 1 February 2024 from 1 October 2024; any Brussels equivalent is not archived and stays unknown.",
+          "resolutionEvidence": ["p-1ebd6ae9f0cab141cfb0f6ce"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f2] The record combines the employer's art. 4/1 duties (federal text applying in several regions) with the Flemish-only criminal sanction of art. 12/2 and its forged-document exception. Walloon and German-speaking sanctions differ. The sanction is also stated in pre-2026 terms: from 1 September 2026 Criminal Code Book I art. 78 (applicable to these Flemish offences through Flemish art. 16) makes a maximum of 3 years imprisonment a level 2 penalty and multiplies the fine by 8 instead of applying criminal surcharges. The limitation's 'before opdeciemen' note is therefore stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Split: keep art. 4/1 duties here, and move the Flemish art. 12/2 sanction (with the forged-document rule, the multiplication and the 100x cap) to a separate BE-VLG record that applies the Criminal Code Book I art. 78 reading from 1 September 2026.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As Opus a f1 and f2: split into lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515 and lk-8de24940-1a82-4ebe-a9ae-99d63303431a. The stale 'before opdeciemen' note is replaced in lk-8de24940-1a82-4ebe-a9ae-99d63303431a by the art. 78 reading. The original is kept as history with a split note.",
+          "resolutionEvidence": [
+            "p-9e275a8584fc15f557e39f99",
+            "p-5f6cd773b23bae6b9ca9835e",
+            "p-2c025f9cf55afa75c207eb8e"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] '(Dimona)' is an inference; art. 4/1, 3° only refers to declarations under the legal and regulatory provisions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove the gloss or mark it as inference.",
+          "resolutionNote": "As Opus a f3 (lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515).",
+          "resolutionEvidence": ["p-8b8d1870136e01df6490dcde"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b8d1870136e01df6490dcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e275a8584fc15f557e39f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ebd6ae9f0cab141cfb0f6ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels-Capital ordinance of 1 February 2024 (replacement rules not archived)",
+        "Walloon and German-speaking penalty provisions and the penalty for art. 4/1, 3°"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-a3bc2b8e-9ed3-4509-80d9-0f882d2d8515 (art. 4/1 duties) and lk-8de24940-1a82-4ebe-a9ae-99d63303431a (Flemish art. 12/2 penalty read under Criminal Code art. 78); original kept as history."
+    },
+    {
+      "propositionId": "lk-ba06dbda-c8d3-4dd0-8ceb-2d480d231a02",
+      "inputSha256": "262002e66a13b1be8cb121baef9fb5a0f1b3192cc8ebf9e0061d726af4bf2094",
+      "outputSha256": "476baa265453467071b05cc77156bd10faed03604ce0d4ec279d4552a02de1c3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action says the principal is liable 'unless it holds the written statement'. Under the amended art. 12/4, para 1 the exemption requires the written statement and, for a risk-sector direct (sub)contractor, due diligence (data request, follow-up, report); and the seventh paragraph still punishes a principal, contractor or intermediate contractor who meets those conditions if it knew beforehand that its direct (sub)contractor employed illegally staying third-country nationals. The knowledge override is omitted, so the safe harbour is overstated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State that the principal (added from 1 January 2026) escapes the para 1 penalty only if it holds the written statement, applies due diligence where the direct (sub)contractor is in a risk sector or activity, and did not know beforehand of the illegal employment; cite the seventh paragraph of para 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified § 1, second and seventh paragraphs ([4] from 1 January 2026): the written statement and, for a risk-sector direct (sub)contractor, due diligence are cumulative conditions; a party meeting them is still punished with prior knowledge, provable by any means. Title and action now state this.",
+          "resolutionEvidence": ["p-8c702c801b37e52b62548619", "p-17de30dafa592b7fe1c5fd10"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The risk sectors and additional conditions are set by Flemish Government decrees that are archived (amendments of 24 October 2025 and 4 September 2026 to the government decree of 7 December 2018); the record does not link them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Link the propositions on the Flemish Government's designation of risk sectors and the 4 September 2026 additional conditions, or name the archived decrees as unread.",
+          "resolutionNote": "Limitations now name the risk-sector and condition records by ID: art. 79/3 inserted by the decree of 24 October 2025 (lk-ad14ddab), the decree of 4 September 2026 from 16 October 2026 (lk-7775bc63, lk-81af1b60), the thresholds (lk-2661e5c8) and art. 79/2 (lk-63e7d908). No typed edge was added."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action says the principal is liable 'unless it holds the written statement', with due diligence only for risk sectors. §1, seventh paragraph ([4] from 1 January 2026) provides that the principal, contractor and intermediate contractor who meet the statement and due-diligence conditions are still punished if they knew of the illegal employment before the offence. Without this, the statement reads as an absolute safe harbour.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State that exemption requires the written statement AND, for risk-sector contractors, due diligence, and that it is lost where the party knew beforehand (proof by any means).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As Opus a f1.",
+          "resolutionEvidence": ["p-17de30dafa592b7fe1c5fd10"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The risk sectors and activities are set in art. 79/3 of the Flemish government decree of 7 December 2018, inserted by BVR 24 October 2025 (construction works of art. 30bis included). BVR 4 September 2026 (from 16 October 2026) adds thresholds below which works in immovable state are not a risk activity. Both are archived but not cited or linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Link the propositions on art. 79/3 and its 2026 thresholds, or add them as dependencies.",
+          "resolutionNote": "As Opus a f2: linked by ID in the limitations (no typed relationship added, the record stays at schema 1.1.0)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 (known only through the Justel consolidation)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: cumulative safe-harbour conditions and the prior-knowledge override stated; risk-sector records and the Criminal Code art. 78 penalty reading linked; review reset."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10,
+      "detail": "exit 0; 7947 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4,
+      "detail": "7947 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w12/stage-imp/run-lr5-opus-w12-78f8-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 64
+  }
+}
