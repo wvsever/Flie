@@ -210,6 +210,16 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result()["status"], "NO_RECORDED_CHECKLIST_BLOCKERS")
         self.assertEqual(result()["formalAcceptance"], "NOT_ATTESTED")
         self.assertFalse(result()["retrievalPromotionAuthorized"])
+        adverse = {**review, "reference":"later-review", "completedAt":"2026-12-15T10:00:00Z",
+                   "item":{**review["item"], "disposition":"NEEDS_HUMAN"}}
+        row["publishedHistory"].append(adverse)
+        self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
+        self.assertEqual(result()["adverseFinalReviewResults"], ["later-review"])
+        adverse["item"]["disposition"] = "PASS"
+        adverse["item"]["unreadSources"] = ["missing-source"]
+        self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
+        adverse["completedAt"] = "2026-12-17T10:00:00Z"
+        self.assertNotIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
         ledger["asOf"] = "2026-12-15"
         with self.assertRaises(ValueError):
             mod.acceptance_diagnostics(report, ledger)
@@ -434,6 +444,8 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         self.assertEqual(all_work["matchedSourceIds"], ["first", "second", "third"])
         self.assertEqual([i["id"] for i in all_work["items"]], ["a", "b"])
         self.assertEqual(all_work["recheckPackages"], plan["recheckPackages"])
+        self.assertEqual(all_work["dispatchablePropositionIds"], ["a"])
+        self.assertEqual(all_work["nonDispatchablePropositionIds"], ["b"])
         one = source_recheck.discovery(plan, ["second"])
         self.assertFalse(one["allIndexedSources"])
         self.assertEqual(one["items"], [items[0]])
@@ -441,6 +453,8 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         blocked = source_recheck.discovery(plan, ["third"])
         self.assertEqual(blocked["items"], [items[1]])
         self.assertEqual(blocked["recheckPackages"], [])
+        self.assertEqual(blocked["dispatchablePropositionIds"], [])
+        self.assertEqual(blocked["nonDispatchablePropositionIds"], ["b"])
         missing = source_recheck.discovery(plan, ["not-indexed"])
         self.assertEqual(missing["items"], [])
         self.assertEqual(missing["recheckPackages"], [])

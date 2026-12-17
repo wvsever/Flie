@@ -980,7 +980,10 @@ def op_remediation_discover(ex, request, given):
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
-    return {"affectedPropositions": len(data["items"]), "recheckPackages": data["recheckPackages"],
+    return {"affectedPropositions": len(data["items"]),
+            "dispatchablePropositions": len(data["dispatchablePropositionIds"]),
+            "nonDispatchablePropositions": len(data["nonDispatchablePropositionIds"]),
+            "recheckPackages": data["recheckPackages"],
             "sourceIds": data["sourceIds"], "matchedSourceIds": data["matchedSourceIds"],
             "allIndexedSources": data["allIndexedSources"]}, {"plan.json": dumps(data)}
 
@@ -2025,13 +2028,17 @@ def op_publish_sync(ex, request, given):
             ex.git("add", "--", *regenerated, cwd=wt)
             ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)
         after = ex.git("rev-parse", "HEAD", cwd=wt)
-        if after != before:
-            if bound and remote_branch_tip(ex, ex.main_ref) != p["expectedBase"]:
+        # A no-op is still a validation of exact refs. Do not report a stale
+        # head/base as successfully synchronized merely because nothing changed.
+        if remote_branch_tip(ex, ex.main_ref) != actual_base:
+            if bound:
                 raise Refusal("STALE", "SYNC_BASE_CHANGED", "main advanced during batch sync; nothing was pushed")
-            if bound and remote_branch_tip(ex, branch) != p["expectedHead"]:
+            raise claims.LedgerError("main advanced during publication sync; retry the same request")
+        if remote_branch_tip(ex, branch) != before:
+            if bound:
                 raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication advanced during batch sync; nothing was pushed")
-            if not bound and remote_branch_tip(ex, ex.main_ref) != actual_base:
-                raise claims.LedgerError("main advanced during publication sync; retry the same request")
+            raise claims.LedgerError("publication advanced during sync; retry the same request")
+        if after != before:
             # Commit the validated fast-forward and its immutable response together.
             # A crash before answer() cannot leave a moved head with no response.
             ex.pending_publication = (branch, after, actual_base, before)
