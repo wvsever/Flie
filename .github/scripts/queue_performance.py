@@ -432,6 +432,8 @@ def worker_timing_totals(workers, field):
     samples = 0
     for worker in workers:
         data = worker.get(field)
+        if field == "gitTimings" and isinstance(data, dict):
+            data = data.get("operations")
         if not isinstance(data, dict):
             continue
         samples += 1
@@ -439,6 +441,11 @@ def worker_timing_totals(workers, field):
             method, _, family = key.partition(":")
             if field == "apiTimings":
                 if method not in {"GET", "POST", "PUT", "PATCH", "DELETE"} or family not in allowed_families:
+                    continue
+            elif field == "gitTimings":
+                if key not in {"compare", "read_blobs", "combined_tree"} and not re.fullmatch(
+                        r"command:(?:init|config|fetch|cat-file|rev-parse|ls-tree|diff-tree|merge-base|rev-list|"
+                        r"read-tree|hash-object|update-index|write-tree|other)", key):
                     continue
             elif key not in allowed_phases:
                 continue
@@ -452,9 +459,11 @@ def worker_timing_totals(workers, field):
             if maximum > elapsed:
                 continue
             outcomes = row.get("outcomes")
-            if field == "apiTimings":
+            if field in {"apiTimings", "gitTimings"}:
+                allowed_outcome = (r"success|failure" if field == "gitTimings" else
+                                   r"success|transport_error|response_error|http_(?:[1-5]\d\d|other)")
                 if not isinstance(outcomes, dict) or any(
-                        not re.fullmatch(r"success|transport_error|response_error|http_(?:[1-5]\d\d|other)", k)
+                        not re.fullmatch(allowed_outcome, k)
                         or type(v) is not int or not 0 <= v <= n for k, v in outcomes.items()):
                     continue
                 if sum(outcomes.values()) != n:
@@ -464,7 +473,7 @@ def worker_timing_totals(workers, field):
             total["calls"] += n
             total["seconds"] += elapsed
             total["maxSeconds"] = max(total["maxSeconds"], maximum)
-            if field == "apiTimings":
+            if field in {"apiTimings", "gitTimings"}:
                 total["outcomes"].update(outcomes)
     for row in totals.values():
         row["meanSeconds"] = round(row["seconds"] / row["calls"], 3)
@@ -628,6 +637,7 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
         "queueWorkerApiFamilies": api_family_totals(workers),
         "queueWorkerApiTimings": worker_timing_totals(workers, "apiTimings"),
         "queueWorkerPhaseTimings": worker_timing_totals(workers, "reconcilePhases"),
+        "queueWorkerGitTimings": worker_timing_totals(workers, "gitTimings"),
         "speculativeValidationSuccessRate": None, "speculativeValidationInvalidationRate": None,
         "validationCacheReuseRate": None,
         "dominantMeasuredPhase": dominant, "phaseComparison": phases,
@@ -1046,15 +1056,16 @@ def markdown(report):
             return len(x) if isinstance(x, list) else x
         lines.append(f"| {title} | {fmt(value(a))} | {fmt(value(b))} |")
     for field, title in (("queueWorkerApiTimings", "Queue API attempt timing"),
-                         ("queueWorkerPhaseTimings", "Reconciliation phase timing")):
+                         ("queueWorkerPhaseTimings", "Reconciliation phase timing"),
+                         ("queueWorkerGitTimings", "Local Git operation timing")):
         lines += ["", "### " + title, "", "Sampled worker summaries only; unknown is not zero. "
-                  "API time overlaps reconciliation phase time; do not add them together.", "",
+                  "API and Git time overlap reconciliation phase time; Git commands also nest within high-level Git operations. Do not add them together.", "",
                   "| Window | Family / phase | Calls | Total (s) | Mean (s) | Max (s) | Non-success attempts |",
                   "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
         for label, window in (("Current", a), ("Previous", b)):
             sample = window.get(field, {})
             for name, row in sorted(sample.get("families", {}).items(), key=lambda item: (-item[1]["seconds"], item[0])):
-                failures = row["calls"] - row["outcomes"].get("success", 0) if field == "queueWorkerApiTimings" else "—"
+                failures = row["calls"] - row["outcomes"].get("success", 0) if field in {"queueWorkerApiTimings", "queueWorkerGitTimings"} else "—"
                 lines.append(f"| {label} | {name} | {row['calls']} | {row['seconds']} | "
                              f"{row['meanSeconds']} | {row['maxSeconds']} | {failures} |")
             lines.append(f"| {label}: {sample.get('workerSamples', 0)} worker summaries | — | — | — | — | — | — |")
