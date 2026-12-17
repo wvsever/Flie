@@ -1,0 +1,143 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T10:44:21Z",
+  "executorCommit": "9069609c705faf58035d45d029b7eb8615e238c2",
+  "requestCommit": "2e0a660b8d28e0626037386ceff3b4bfc93a580f",
+  "runAttempt": "1",
+  "runId": "50034248557",
+  "startedAt": "2026-12-17T10:43:56Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 4637,
+   "path": "responses/fr-9dc99e2a-859b-4d18-83e4-12f43da678b6/plan.json",
+   "sha256": "be3a1d816b915c6578d364f35455aa0ebfac40c2a3c9f5ae75d73a23f75fcb07"
+  }
+ ],
+ "operation": "remediation.plan",
+ "requestId": "fr-9dc99e2a-859b-4d18-83e4-12f43da678b6",
+ "requestSha256": "0c0444b6151dc46adda36bc82bd55ec7c9b81fabdc006376aac64080cd822a05",
+ "result": {
+  "counts": {
+   "IMPROVE": 0,
+   "RECHECK": 3
+  },
+  "items": [
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+    "findings": [],
+    "id": "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+    "pinnedDigest": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+    "findings": [],
+    "id": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "pinnedDigest": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+    "findings": [],
+    "id": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+    "pinnedDigest": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [
+     {
+      "assessmentId": "qa-2f600a2b149a144e46e89154f0232a98eb49fb3f6ee4bb98ea92de4c13e6bec8",
+      "missingSourceLabels": [
+       "Authentic Gazette text of RD 9 July 2024 NUMAC 2024203552 and current 1991 RD arts. 71/71ter with later amendments, including 2025-26 transitions and electronic submission timing.",
+       "Corpus-wide semantic duplicate and overlap review.",
+       "Sector-specific statutory applicability and product scope review."
+      ],
+      "resultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+      "resultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+      "sources": [
+       {
+        "indexSha256": "872b2997480fee29c9d0011ec13aeadc6b9d6850fc3b48d73bc558b9eff57644",
+        "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+        "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85"
+       }
+      ]
+     }
+    ],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": []
+   }
+  ],
+  "packages": [],
+  "recheckPackages": [
+   {
+    "assessmentAsOf": "2026-12-17",
+    "members": [
+     {
+      "digest": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+      "id": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0"
+     }
+    ],
+    "packageId": "lp-757afd2ed6a5438a1e27168c",
+    "protocolVersion": "1.1.0",
+    "recheckTargets": [
+     {
+      "id": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+      "targets": [
+       {
+        "assessmentId": "qa-2f600a2b149a144e46e89154f0232a98eb49fb3f6ee4bb98ea92de4c13e6bec8",
+        "missingSourceLabels": [
+         "Authentic Gazette text of RD 9 July 2024 NUMAC 2024203552 and current 1991 RD arts. 71/71ter with later amendments, including 2025-26 transitions and electronic submission timing.",
+         "Corpus-wide semantic duplicate and overlap review.",
+         "Sector-specific statutory applicability and product scope review."
+        ],
+        "resultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+        "resultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+        "sources": [
+         {
+          "indexSha256": "872b2997480fee29c9d0011ec13aeadc6b9d6850fc3b48d73bc558b9eff57644",
+          "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+          "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "scope": "source-recheck:960cec43596e01c091b2c2e29e1c077e6eb728f0a2c570caf17f38efcdb4a5a0"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7d-p1-20261217-1002",
+ "status": "OK"
+}
