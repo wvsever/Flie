@@ -38,6 +38,19 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(report["priorities"][0]["source"], "missing")
             self.assertEqual(report["priorities"][0]["constructionPropositions"], 1)
 
+    def test_reviewed_passages_aggregate_only_current_source_bindings(self):
+        from collections import defaultdict
+        from unittest.mock import Mock
+        snapshot = {"current": "a", "stale": "old", "missing": "b", "empty": ""}
+        register = {"current": {"sha256": "a"}, "stale": {"sha256": "new"}, "empty": {"sha256": ""}}
+        observed = defaultdict(set, {"current": {"existing"}})
+        reads = Mock(side_effect=register.get)
+        c.add_reviewed_passages(observed, snapshot, Mock(get=reads), {"p1", "p2"})
+        self.assertEqual(dict(observed), {"current": {"existing", "p1", "p2"}})
+        self.assertEqual(reads.call_count, 3)
+        c.add_reviewed_passages(observed, snapshot, Mock(get=reads), set())
+        self.assertEqual(reads.call_count, 3)
+
     def test_cache_invalidates_review_and_bytes(self):
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d)
