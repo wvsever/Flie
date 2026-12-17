@@ -123,7 +123,7 @@ jobs:
           if [ "$NEEDS_EVIDENCE" = 0 ] && [ -n "$CLASSIFIED_COMMIT" ]; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH" --commit "$CLASSIFIED_COMMIT"
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH"
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH" --drain-passes 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
