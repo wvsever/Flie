@@ -582,6 +582,20 @@ class RequestValidationTest(Fixture):
         response = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/response.schema.json").read_text())
         self.assertEqual(response["properties"]["status"]["enum"], list(remote.STATUSES))
 
+    def test_adversarial_request_parameters_are_documented(self):
+        schema = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/request.schema.json").read_text())
+        contracts = {rule["if"]["properties"]["operation"]["const"]:
+                     rule["then"]["properties"]["parameters"] for rule in schema["allOf"]}
+        discovery = contracts["packages.find"]
+        self.assertFalse(discovery["additionalProperties"])
+        for flag in ("adversarialCandidates", "adversarialPackages", "pendingFinalReview"):
+            self.assertEqual(discovery["properties"][flag], {"type": "boolean"})
+            self.assertNotIn(flag, discovery["required"])
+        bundle = contracts["bundle.review"]
+        self.assertFalse(bundle["additionalProperties"])
+        self.assertEqual(bundle["properties"]["fence"], {"type": "integer", "minimum": 1})
+        self.assertNotIn("fence", bundle["required"])  # ordinary bundles remain claim-free
+
     def test_request_schema_index_is_exact_and_current(self):
         folder = HERE.parent / "docs/legal-knowledge/review/remote"
         schema = json.loads((folder / "request.schema.json").read_text(encoding="utf-8"))

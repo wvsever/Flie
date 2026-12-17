@@ -235,7 +235,8 @@ class ReuseTests(unittest.TestCase):
                  "tests/e2e/fixtures.ts", "tests/e2e/new.spec.ts", "playwright.config.ts",
                  "scripts/e2e-server.ts", "scripts/local-d1.ts", "package-lock.json",
                  ".nvmrc", ".github/workflows/ci.yml", ".github/scripts/install-chromium.sh",
-                 ".github/rulesets/protect-main.json", "new-unknown-config"]
+                 ".github/rulesets/protect-main.json", ".github/scripts/ci-resource.py",
+                 ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-unknown.py", "new-unknown-config"]
         original = b"".join(row(path) for path in paths)
         baseline = reuse.inventory(original, suite)
         for path in paths:
@@ -245,7 +246,9 @@ class ReuseTests(unittest.TestCase):
         excluded = ["legal-sources/a.pdf", "docs/legal-knowledge/a.json",
                     "scripts/legalfactory/quality.py", "scripts/legal-review.py",
                     "scripts/test-legal-review.py", "scripts/legal-sources.ts",
-                    ".github/scripts/merge-queue.py", ".github/scripts/test-merge-queue-batch.py"]
+                    ".github/scripts/merge-queue.py", ".github/scripts/test-merge-queue-batch.py",
+                    ".github/scripts/merge-queue-git.py", ".github/scripts/merge-queue-recovery.py",
+                    ".github/scripts/test-merge-queue-recovery.py", ".github/scripts/queue_performance.py"]
         for path in excluded:
             with self.subTest(path=path):
                 self.assertEqual(baseline, reuse.inventory(original + row(path, B), suite))

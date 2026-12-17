@@ -10,6 +10,7 @@ Usage:
   python3 scripts/legal-personal-data.py --check
 """
 import argparse
+import heapq
 import importlib.util
 import pathlib
 import re
@@ -22,34 +23,37 @@ sys.modules[spec.name] = index
 spec.loader.exec_module(index)
 
 # YY.MM.DD-SSS.CC as printed, or eleven digits right after the words that introduce one.
+NRN_LABELS = (("rijksregister", r"\w*"), ("registre national", ""),
+              ("nationalregister", r"\w*"), ("NN", ""), ("INSZ", ""), ("NISS", ""))
 NRN = re.compile(
     r"(?<![\d.])(\d{2})\.(\d{2})\.(\d{2})[-.](\d{3})\.(\d{2})(?!\d|\.\d)"
-    r"|(?:rijksregister\w*|registre national|nationalregister\w*|NN|INSZ|NISS)\W{0,20}"
-    r"(\d{2})(\d{2})(\d{2})(\d{3})(\d{2})(?!\d)",
+    r"|(?:" + "|".join(re.escape(prefix) + suffix for prefix, suffix in NRN_LABELS)
+    + r")\W{0,20}(\d{2})(\d{2})(\d{2})(\d{3})(\d{2})(?!\d)",
     re.IGNORECASE,
 )
+NRN_DATE_PREFIX = re.compile(r"\d{2}\.")
 
 # Wording of individual notices, not of the legislation that governs them.
-NOTICE = re.compile(
-    "|".join([
-        r"datum faillissement",
-        r"date de la faillite",
-        r"rechter-commissaris\s*:",
-        r"juge[- ]commissaire\s*:",
-        r"curator\s*:",
-        r"curateur\s*:",
-        r"vredegerecht van het (eerste |tweede |derde )?kanton",
-        r"justice de paix du (premier |deuxième |second |troisième )?canton",
-        r"friedensgericht des kantons",
-        r"beschermde persoon\s*:",
-        r"personne protégée\s*:",
-        r"bewindvoerder over de (persoon|goederen)\s*:",
-        r"administrateur de la personne et des biens\s*:",
-        r"onbeheerde nalatenschap van",
-        r"succession vacante de",
-    ]),
-    re.IGNORECASE,
+# Each rule has a literal ASCII prefix, used both to build the full regex and
+# to locate candidate start positions. The suffix retains the original rule.
+NOTICE_RULES = (
+    ("datum faillissement", ""),
+    ("date de la faillite", ""),
+    ("rechter-commissaris", r"\s*:"),
+    ("juge", r"[- ]commissaire\s*:"),
+    ("curator", r"\s*:"),
+    ("curateur", r"\s*:"),
+    ("vredegerecht van het ", r"(eerste |tweede |derde )?kanton"),
+    ("justice de paix du ", r"(premier |deuxième |second |troisième )?canton"),
+    ("friedensgericht des kantons", ""),
+    ("beschermde persoon", r"\s*:"),
+    ("personne prot", r"égée\s*:"),
+    ("bewindvoerder over de ", r"(persoon|goederen)\s*:"),
+    ("administrateur de la personne et des biens", r"\s*:"),
+    ("onbeheerde nalatenschap van", ""),
+    ("succession vacante de", ""),
 )
+NOTICE = re.compile("|".join(re.escape(prefix) + suffix for prefix, suffix in NOTICE_RULES), re.IGNORECASE)
 
 # Copies archived before this check, recorded in the risk register as awaiting the owner's
 # decision: source ID -> SHA-256 of the copy. Any other copy, or a changed copy, must pass.
@@ -71,10 +75,37 @@ def valid_nrn(groups):
     return int(check) in (97 - base % 97, 97 - (2000000000 + base) % 97)
 
 
+def prefix_positions(text, prefix):
+    """Yield overlapping literal starts, including the second N in NNN."""
+    start = text.find(prefix)
+    while start >= 0:
+        yield start
+        start = text.find(prefix, start + 1)
+
+
+def candidate_matches(regex, text, streams):
+    """Preserve the full regex's leftmost, non-overlapping matching semantics."""
+    end = 0
+    for start in heapq.merge(*streams):
+        if start < end:
+            continue
+        match = regex.match(text, start)
+        if match:
+            end = match.end()
+            yield match
+
+
 def findings(text):
-    """Counts only: valid national register numbers and notice markers."""
-    nrn = sum(1 for m in NRN.finditer(text) if valid_nrn(m.groups()))
-    notices = len(NOTICE.findall(text))
+    """Counts only; skip impossible start positions, never skip a full rule."""
+    # Python's Unicode IGNORECASE also matches these non-ASCII variants of
+    # ASCII letters. Keep positions unchanged (not casefold(), which expands
+    # some characters); the original regex still decides every actual match.
+    folded = text.replace("İ", "i").replace("ı", "i").replace("ſ", "s").replace("K", "k").lower()
+    nrn_starts = [(m.start() for m in NRN_DATE_PREFIX.finditer(text))]
+    nrn_starts.extend(prefix_positions(folded, prefix.lower()) for prefix, _ in NRN_LABELS)
+    notice_starts = [prefix_positions(folded, prefix) for prefix, _ in NOTICE_RULES]
+    nrn = sum(1 for m in candidate_matches(NRN, text, nrn_starts) if valid_nrn(m.groups()))
+    notices = sum(1 for _ in candidate_matches(NOTICE, text, notice_starts))
     return nrn, notices
 
 
