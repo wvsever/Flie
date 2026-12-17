@@ -1599,11 +1599,47 @@ def prepare_syncs(q, stale, base):
     return "busy" if new or pending else "fallback"
 
 
+def preparation_identity(pr):
+    return pr["number"], pr["head"]["ref"]
+
+
+def prepared_cohort(q, listed, base):
+    """Optional scheduling hint, never a positive admission or eligibility cache.
+
+    Keep the cohort across expected Factory head changes, but discard it on
+    withdrawal, blocked membership, branch changes, base changes or an
+    outside priority arrival. Every member is revalidated by prepare().
+    """
+    snapshot = getattr(q, "_batch_prepared_cohort", None)
+    if snapshot is None or snapshot[0] != base:
+        return ()
+    wanted = snapshot[1]
+    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    current = {preparation_identity(p): p for p in queued}
+    if not all(key in current for key in wanted):
+        return ()
+    if any("queue:priority" in q.labels(p) and preparation_identity(p) not in wanted for p in queued):
+        return ()
+    return wanted
+
+
+def defer_partial_admission(q, listed, base, data):
+    if data is None:
+        return False
+    wanted = prepared_cohort(q, listed, base)
+    ready = {number for number, _ in data["members"]}
+    return bool(wanted) and ready < {number for number, _ in wanted}
+
+
 def prepare(q, listed, owner, base, size):
     """Hold main while compatible members prepare; only Factory members need fenced sync."""
     q._batch_preparation_stale_count = 0
+    # Re-run compatibility on the complete live listing so priority and
+    # durable fairness are never bypassed. The caller may defer a smaller
+    # green subset only while the larger cohort still exists.
     selected = prepare_candidates(q, listed, owner, base, size)
     if not selected or q.main_sha() != base:
+        q._batch_prepared_cohort = None
         return "fallback"
     stale, current = [], []
     for pr in selected:
@@ -1617,6 +1653,7 @@ def prepare(q, listed, owner, base, size):
     if q.main_sha() != base:
         return "fallback"
     q._batch_preparation_stale_count = len(stale)
+    q._batch_prepared_cohort = (base, tuple(preparation_identity(pr) for pr in selected))
     batch_diagnostic(q, "preparation_progress", base=base, members=len(selected),
                      staleMembers=len(stale), currentMembers=len(current),
                      estimatedReservationSeconds=preparation_budget(q, 600))
@@ -1876,6 +1913,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             close(q, pr, "infrastructure: duplicate active integration group")
         return "busy"
     if active:
+        q._batch_prepared_cohort = None
         pr = q.api("GET", f"/pulls/{active[0]['number']}")
         try:
             outcome = reconcile_group(q, pr, owner, owner_token, listed)
@@ -1899,6 +1937,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             raise
     # Still reconcile active groups above, even with no source candidates.
     if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
+        q._batch_prepared_cohort = None
         return "fallback"
     base = q.main_sha()
     if reserved is not None and reserved[2] != base:
@@ -1907,8 +1946,18 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     data = choose(q, listed, owner, base, size, deferred,
                   required_first=reserved[:2] if reserved is not None else None)
     try:
-        if data is None:
+        # A green prefix is not a reason to destroy already-invested work
+        # on a larger compatible cohort. The outer worker owns the frozen
+        # deadline; once it expires, the smaller green group is admissible.
+        partial = (reserved is None and allow_prepare
+                   and defer_partial_admission(q, listed, base, data))
+        if partial:
+            batch_diagnostic(q, "partial_admission_deferred", base=base,
+                             readyMembers=[n for n, _ in data["members"]],
+                             preparingMembers=[n for n, _ in q._batch_prepared_cohort[1]])
+        if data is None or partial:
             if reserved is not None or not allow_prepare:
+                q._batch_prepared_cohort = None
                 return "fallback"  # do not delay ordinary work for optional source preparation
             try:
                 preparation = prepare(q, listed, owner, base, size)
@@ -1918,11 +1967,15 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                            else {"stage": "PREPARE", "reason": _recovery.classify(error)[0]})
                 batch_diagnostic(q, "preparation_fallback", base=base, **details)
                 q.notice("Group preparation infrastructure unavailable; ordinary queue continues")
-                return "fallback"
-            if preparation != "ready":
-                # Source preparation is optional. Only an admitted integration may
-                # reserve main until its protected checks resolve.
-                return "preparing" if preparation == "busy" else preparation
+                preparation = "fallback"
+            if preparation == "busy" and (not partial or defer_partial_admission(q, listed, base, data)):
+                return "preparing"
+            if preparation != "ready" and not partial:
+                q._batch_prepared_cohort = None
+                return preparation
+            # A partial cohort that became incompatible, exhausted its sync
+            # or changed membership must yield to fresh final admission.
+            q._batch_prepared_cohort = None
             if q.main_sha() != base:
                 batch_diagnostic(q, "preparation_fallback", base=base, reason="MAIN_ADVANCED")
                 return "fallback"
@@ -1934,6 +1987,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                              members=[n for n, _ in data["members"]] if data else [])
             if data is None:
                 return "fallback"
+        q._batch_prepared_cohort = None
         data = untried_prefix(q, data)
         if data is None or q.main_sha() != data["base"]:
             return "fallback"
