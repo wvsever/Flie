@@ -229,6 +229,20 @@ class ClaimTests(unittest.TestCase):
         self.ledger.claim(self.pkg, "opus-rev-1", "REVIEWER", 600)
         self.assertEqual(len(self.ledger.live()), 3)
 
+    def test_adversarial_claim_is_exclusive_in_both_directions(self):
+        targeted = dict(self.pkg, scope="adversarial:test", adversarialBinding={"policyVersion":"2.1.0"})
+        self.ledger.claim(self.other, "ordinary-review", "REVIEWER", 600)
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.claim(targeted, "targeted-review", "REVIEWER", 600)
+        self.ledger.release(self.other["packageId"], "ordinary-review", "test")
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.claim(targeted, "targeted-review", "IMPROVER", 600)
+        self.ledger.claim(targeted, "targeted-review", "REVIEWER", 600)
+        for role in ("IMPROVER", "REVIEWER"):
+            with self.assertRaises(claims.ConflictError):
+                self.ledger.claim(self.other, "other-session", role, 600)
+        self.assertEqual(self.ledger.live()[0]["adversarialBinding"], targeted["adversarialBinding"])
+
     def test_simultaneous_claims_second_fails(self):
         base = self.ledger.load()["revision"]
         self.assertEqual(self.ledger.claim(self.pkg, "improver-1", "IMPROVER", 600, base_revision=base), base + 1)
