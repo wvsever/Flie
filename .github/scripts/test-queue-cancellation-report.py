@@ -200,7 +200,7 @@ class ActionTimingTest(unittest.TestCase):
     def test_attempt_binding_missing_skipped_and_aggregate(self):
         import queue_performance as perf
         runs = [dict(run(1, conclusion="success"), run_attempt=1),
-                dict(run(1, conclusion="success"), run_attempt=2),
+                dict(run(1, conclusion="success"), run_attempt=2, run_started_at="2026-12-15T12:03:00Z"),
                 run(2, name="Legal Factory requests"), run(3, name="Other")]
         job = {"id": 5, "name": "checks", "conclusion": "success",
                "started_at": "2026-12-15T12:00:00Z", "completed_at": "2026-12-15T12:01:00Z",
