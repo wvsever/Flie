@@ -136,3 +136,176 @@ def report(rows, invalid, schema, assessments, indexed, registry, snapshots, pol
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as exc:
             invalid.append({"file": path.name, "error": str(exc)})
     return {"schemaVersion": VERSION, "entries": entries, "invalid": invalid}
+
+
+REVIEW_PACKAGE_VERSION = "1.0.0"
+REVIEW_QUESTIONS = (
+    "publication and authentic text/version",
+    "entry into force, including partial or conditional commencement",
+    "application dates and applicability conditions",
+    "amendments, replacements, suspension, expiry and repeal",
+    "transitional provisions, exceptions and implementing instruments",
+    "continuity of each bound dimension across the requested interval",
+)
+
+
+def prepare_review(root, snap, package, selected, context):
+    """Produce evidence leads only; never construct or submit a temporal attestation.
+
+    The existing temporal.define validation establishes structural freshness. The
+    original semantic record, its dates and all archived evidence remain immutable.
+    """
+    from . import quality
+    import json
+
+    _, _, indexed, registry, _, _, _, passage_sources = context
+    wanted, source_ids, entries = set(), set(), []
+    for a in sorted(selected, key=quality.assessment_id):
+        pid = a["propositionId"]
+        original = indexed[a["resultReference"]]
+        item = next(i for i in original["items"]
+                    if i["propositionId"] == pid and i["inputSha256"] == a["propositionDigest"])
+        records = {}
+        for ident, digest in sorted({pid: a["propositionDigest"], **a["dependencyDigests"]}.items()):
+            record = snap["raw"].get(ident)
+            evidence = [] if record is None else record.get("evidence", [])
+            for e in evidence:
+                if e.get("passageId"):
+                    wanted.add(e["passageId"])
+                if e.get("sourceId"):
+                    source_ids.add(e["sourceId"])
+            records[ident] = {
+                "digest": digest,
+                "recordPresent": record is not None,
+                "declaredLegalValidity": None if record is None else record.get("legalValidity"),
+                "relationships": [] if record is None else record.get("relationships", []),
+                "evidence": evidence,
+            }
+        reviewed = item.get("passages", [])
+        wanted.update(p["passageId"] for p in reviewed)
+        source_ids.update(a["sourceDigests"])
+        source_ids.update(s["sourceId"] for s in original.get("sourceSnapshot", []))
+        dimensions = {**a["dimensions"],
+                      **{"productRelevance/" + k: v for k, v in a["productRelevance"].items()}}
+        entries.append({
+            "assessmentId": quality.assessment_id(a),
+            "assessmentSha256": queue.sha(a),
+            "propositionId": pid,
+            "propositionDigest": a["propositionDigest"],
+            "digestVersion": a["digestVersion"],
+            "dependencyDigests": a["dependencyDigests"],
+            "sourceDigests": a["sourceDigests"],
+            "policyVersion": a["policyVersion"],
+            "originalAsOf": a["asOf"],
+            "originalReviewerSession": a["reviewerSession"],
+            "originalResultReference": a["resultReference"],
+            "originalResultSha256": a["resultSha256"],
+            "originalResultSourceSnapshot": original.get("sourceSnapshot", []),
+            "dimensionDigests": {name: queue.sha(value) for name, value in sorted(dimensions.items())},
+            "records": records,
+            "originalReviewedPassages": reviewed,
+            "originalUnreadSources": item.get("unreadSources", []),
+            "originalFindings": item.get("findings", []),
+        })
+
+    # Reuse the validated global passage-to-source lookup. Read only the
+    # relevant per-source shards, not the full corpus again.
+    source_ids.update(passage_sources[p] for p in wanted if p in passage_sources)
+    rows = {}
+    generated = pathlib.Path(root) / "docs/legal-knowledge/generated/passages"
+    selected_sources = {passage_sources[p] for p in wanted if p in passage_sources}
+    for path in sorted(generated.glob("*.jsonl")):
+        if path.stem not in selected_sources:
+            continue
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                passage_id = row["id"]
+                if passage_id not in wanted:
+                    continue
+                quality.require(passage_sources.get(passage_id) == path.stem and
+                                row.get("source", path.stem) == path.stem,
+                                f"passage source mismatch {passage_id}")
+                source = registry.get(path.stem, {})
+                binding = {
+                    "passageId": passage_id,
+                    "sourceId": path.stem,
+                    "sourceSha256": source.get("sha256"),
+                    "versionId": row.get("versionId"),
+                    "authority": source.get("authority"),
+                    "status": source.get("status"),
+                    "indexedRowSha256": queue.sha(row),
+                    "indexPath": str(path.relative_to(root)),
+                }
+                # Legacy rows can carry source metadata; do not silently
+                # override conflicting declarations with the registry.
+                binding["metadataConsistent"] = all(
+                    k not in row or row[k] == v for k, v in (
+                        ("sourceSha256", source.get("sha256")),
+                        ("authority", source.get("authority")),
+                        ("status", source.get("status")),
+                    ))
+                binding["authoritativeVerifiedCandidate"] = (
+                    binding["metadataConsistent"] and source.get("status") == "VERIFIED"
+                    and source.get("authority") in quality.INTERVAL_AUTHORITIES
+                    and bool(protocol.SHA.fullmatch(source.get("sha256") or ""))
+                    and isinstance(binding["versionId"], str)
+                )
+                quality.require(passage_id not in rows or rows[passage_id] == binding,
+                                f"ambiguous snapshot binding {passage_id}")
+                rows[passage_id] = binding
+
+    for entry in entries:
+        blockers = []
+        for sid, expected in sorted(entry["sourceDigests"].items()):
+            if not expected or registry.get(sid, {}).get("sha256") != expected:
+                blockers.append({"code": "SOURCE_DIGEST_CHANGED_OR_MISSING", "sourceId": sid})
+            elif registry[sid].get("status") != "VERIFIED":
+                blockers.append({"code": "SOURCE_NOT_VERIFIED", "sourceId": sid})
+        for ident, record in entry["records"].items():
+            if not record["recordPresent"] or record["digest"] is None:
+                blockers.append({"code": "DEPENDENCY_MISSING", "propositionId": ident})
+            for e in record["evidence"]:
+                passage_id = e.get("passageId")
+                binding = rows.get(passage_id, {})
+                if not passage_id or not binding:
+                    blockers.append({"code": "PASSAGE_MISSING", "propositionId": ident,
+                                     "evidenceId": e.get("id"), "passageId": passage_id})
+                elif (not binding["metadataConsistent"] or binding["sourceId"] != e.get("sourceId")
+                      or binding["sourceSha256"] != e.get("sourceSha256")
+                      or binding["versionId"] != e.get("versionId")):
+                    blockers.append({"code": "PASSAGE_BINDING_MISMATCH", "propositionId": ident,
+                                     "evidenceId": e.get("id"), "passageId": passage_id})
+                elif binding["status"] != "VERIFIED":
+                    blockers.append({"code": "SOURCE_NOT_VERIFIED", "sourceId": binding["sourceId"],
+                                     "passageId": passage_id})
+        review_sources = {s["sourceId"]: s["sourceSha256"] for s in entry["originalResultSourceSnapshot"]}
+        for passage in entry["originalReviewedPassages"]:
+            passage_id = passage["passageId"]
+            if passage_id not in rows:
+                blockers.append({"code": "REVIEW_PASSAGE_MISSING", "passageId": passage_id})
+            else:
+                binding = rows[passage_id]
+                if (not binding["metadataConsistent"] or
+                        review_sources.get(binding["sourceId"]) != binding["sourceSha256"] or
+                        not binding["sourceSha256"]):
+                    blockers.append({"code": "REVIEW_PASSAGE_BINDING_UNVERIFIED", "passageId": passage_id})
+        entry["preparationBlockers"] = blockers
+        entry["reviewStatus"] = "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED"
+
+    payload = {
+        "schemaVersion": REVIEW_PACKAGE_VERSION,
+        "packageId": package["packageId"],
+        "baseCommit": package["baseCommit"],
+        "requestedAsOf": package["asOf"],
+        "sourcesDigest": snap["sourcesDigest"],
+        "purpose": "EVIDENCE_LEADS_ONLY",
+        "semanticApproval": False,
+        "questions": list(REVIEW_QUESTIONS),
+        "assessments": entries,
+        "sources": {sid: registry.get(sid) for sid in sorted(source_ids)},
+        "passages": {pid: rows.get(pid) for pid in sorted(wanted)},
+    }
+    return {**payload, "manifestSha256": queue.sha(payload)}

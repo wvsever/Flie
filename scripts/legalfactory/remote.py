@@ -703,7 +703,8 @@ def op_claim(ex, request, given):
     if package.get("scope", "").startswith("temporal:"):
         if p["role"] != "REVIEWER":
             raise invalid("temporal packages require an independent REVIEWER claim")
-        checked, _ = op_temporal_define(ex, request, {"assessmentIds": package["assessmentIds"]})
+        checked, _ = op_temporal_define(ex, request, {"assessmentIds": package["assessmentIds"]},
+                                        prepare_evidence=False)
         if checked["package"]["packageId"] != package["packageId"]:
             raise Refusal("STALE", "TEMPORAL_PACKAGE_CHANGED", "redefine the temporal package against current main")
     if package.get("scope", "").startswith("final-review:"):
@@ -1636,7 +1637,7 @@ def temporal_original(root, snap, ident, context):
     return a
 
 
-def op_temporal_define(ex, request, given):
+def op_temporal_define(ex, request, given, *, prepare_evidence=True):
     """Pin explicit immutable historical assessments, at most one per proposition and ten per package."""
     p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS})
     snap = ex.snapshot(False)
@@ -1656,7 +1657,18 @@ def op_temporal_define(ex, request, given):
     package = {"scope": scope, "packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
                "protocolVersion": version, "members": members, "size": len(members),
                "baseCommit": snap["baseCommit"], "assessmentIds": sorted(p["assessmentIds"]), "asOf": as_of}
-    return {"package": package}, {"package.json": dumps(package)}
+    result = {"package": package}
+    artifacts = {"package.json": dumps(package)}
+    if prepare_evidence:
+        manifest = temporal_attestation.prepare_review(ex.root, snap, package, selected, ctx)
+        artifacts["temporal-review.json"] = dumps(manifest)
+        result["temporalReview"] = {"artifact": "temporal-review.json",
+                                    "manifestSha256": manifest["manifestSha256"],
+                                    "assessmentCount": len(manifest["assessments"]),
+                                    "preparationBlockerCount": sum(len(a["preparationBlockers"])
+                                                                   for a in manifest["assessments"]),
+                                    "semanticApproval": False}
+    return result, artifacts
 
 
 def temporal_list(value, name):
