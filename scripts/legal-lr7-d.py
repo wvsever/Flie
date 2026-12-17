@@ -241,6 +241,13 @@ def acceptance_diagnostics(report, ledger):
                                for f in h["item"].get("findings", []))]
         current_refs = {a["resultReference"] for a in row["currentAssessments"]}
         assessed_passes = [h["reference"] for h in passing if h["reference"] in current_refs]
+        # A later non-clean independent review must not be hidden by an older
+        # clean pass, even if it carries no separately recorded material finding.
+        latest_assessed_pass = max((protocol._instant(h["completedAt"]) for h in passing
+                                    if h["reference"] in current_refs), default=None)
+        adverse = sorted(h["reference"] for h in reviews if h not in passing
+                         and (latest_assessed_pass is None
+                              or protocol._instant(h["completedAt"]) >= latest_assessed_pass))
         unresolved = sorted(f["observationId"] for f in findings[pid] if not f["closureVerified"])
         reasons = []
         if not reviews:
@@ -249,6 +256,8 @@ def acceptance_diagnostics(report, ledger):
             reasons.append("NO_CLEAN_INDEPENDENT_FINAL_PASS")
         elif not assessed_passes:
             reasons.append("NO_CURRENT_ASSESSMENT_LINKED_TO_FINAL_PASS")
+        if adverse:
+            reasons.append("UNRESOLVED_ADVERSE_FINAL_REVIEW")
         if unresolved:
             reasons.append("MATERIAL_FINDING_CLOSURE_NOT_VERIFIED")
         if row["evidenceValidation"] != "PASS":
@@ -280,6 +289,7 @@ def acceptance_diagnostics(report, ledger):
                             "independentFinalReviewResults": sorted(h["reference"] for h in reviews),
                             "cleanFinalPassResults": sorted(h["reference"] for h in passing),
                             "currentAssessmentLinkedFinalPassResults": sorted(assessed_passes),
+                            "adverseFinalReviewResults": adverse,
                             "unverifiedMaterialObservationIds": unresolved,
                             "incompleteCoreOrConstructionDimensions": incomplete,
                             "blockers": sorted(reasons),
