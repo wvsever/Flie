@@ -1,0 +1,84 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T21:58:49Z",
+  "executorCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+  "requestCommit": "5f4cf6a4ea06e4ce694d3e1c95d8b0cd57c3b62d",
+  "runAttempt": "1",
+  "runId": "50167231600",
+  "startedAt": "2026-12-17T21:58:32Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 6362,
+   "path": "responses/fr-9c70a9de-2f62-4c64-8a11-e3fc20310204/review-bundle-index.json",
+   "sha256": "306045211567a7aa29116490ced020f5daa2a5835feeb3f2c5a56073879a2d4b"
+  },
+  {
+   "bytes": 54907,
+   "path": "responses/fr-9c70a9de-2f62-4c64-8a11-e3fc20310204/review-bundle.md",
+   "sha256": "039fc300177c1c651a6f2f78a9fc55caf08ed0dae98d28c5989a69587c6cafe7"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-9c70a9de-2f62-4c64-8a11-e3fc20310204",
+ "requestSha256": "1ab8dbd1c5b824bf74a914022987b49623bde6bdb4f4e12a8a4dfb1fffed29e9",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 11.3
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 4.6
+   }
+  ],
+  "members": [
+   {
+    "digest": "b872cffe868e5bc4e67732a62134af6c2b55d447331f23bdf12782b9e336979c",
+    "id": "lk-0759b90a-b7b1-42ae-8efd-7cb0bcd49b10"
+   },
+   {
+    "digest": "27f9c3daae0ca9bd09566f149d209a032e23a4b5f08fcf69c127f49e56b48fcf",
+    "id": "lk-10f91ce2-b58d-4511-916a-9551bf1ba705"
+   },
+   {
+    "digest": "a05dae58cce0f9e74504b7abf1d0dff58cf7cd9dc8d91a225a8d0a45325991e2",
+    "id": "lk-23bc356e-c3d2-485f-9f22-a34350a7c12f"
+   },
+   {
+    "digest": "35be70407da89a9d190c667be3eaba02a574135960360e295fb6a295fca80b5f",
+    "id": "lk-4db62a0c-58a4-4d4a-9c9b-e15a2736c1ee"
+   },
+   {
+    "digest": "17c181b9ff02a48011f31816f3b91f7419472d70cef7278758173b9232cc859a",
+    "id": "lk-66b80789-25c0-4b25-a6f5-d240c5e21298"
+   },
+   {
+    "digest": "0cb445025329f74a62d3a59c82773e97ef8a7530c11cddaffc729d48c5dae3b3",
+    "id": "lk-71b95b89-20dc-42cc-97f6-51942246b17b"
+   },
+   {
+    "digest": "ce82d9db871bbcb9d0fc822f8539fc6bc8d5b3aee5a3c1cb4f70fcfadcab6de3",
+    "id": "lk-ae3f4d18-2019-4efe-a1bd-2d930ba78f07"
+   },
+   {
+    "digest": "5eb8a6ad43ccbe25dd274b1ffafe4676b678d19e93169b9816c115c9c02395a6",
+    "id": "lk-cbf5c816-2097-4a2d-bced-126078126cd8"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261217-energy-b",
+ "status": "OK"
+}
