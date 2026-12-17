@@ -53,6 +53,7 @@ TELEMETRY_RATE_LIMIT_FAILURES = 0
 TELEMETRY_API_FAMILIES = {}
 TELEMETRY_API_TIMINGS = {}
 RECONCILE_PHASES = {}
+GIT_TIMING_SNAPSHOT = None
 
 
 def api_family(request):
@@ -1376,6 +1377,7 @@ def summary(enabled):
         "rateLimitFailures": TELEMETRY_RATE_LIMIT_FAILURES, "batchSize": BATCH_SIZE,
         "apiFamilies": dict(sorted(TELEMETRY_API_FAMILIES.items())),
         "apiTimings": api_timing_snapshot(),
+        "gitTimings": GIT_TIMING_SNAPSHOT() if GIT_TIMING_SNAPSHOT is not None else None,
         "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES,
         "reconcilePhases": {name: {"calls": data["calls"], "seconds": round(data["seconds"], 3),
                                    "maxSeconds": round(data["maxSeconds"], 3)}
