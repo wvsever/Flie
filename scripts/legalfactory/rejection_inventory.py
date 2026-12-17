@@ -86,7 +86,8 @@ def _load_results(root):
 def _index_results(entries):
     by_id = collections.defaultdict(list)
     for name, result in entries:
-        base = {"reference": f"{queue.RESULTS}/{name}", "actor": result["actor"], "phase": result["phase"],
+        base = {"reference": f"{queue.RESULTS}/{name}", "resultSha256": queue.sha(result),
+                "actor": result["actor"], "phase": result["phase"],
                 "protocolVersion": result["protocolVersion"], "schemaVersion": result["schemaVersion"],
                 "policyVersion": result.get("policyVersion", "UNKNOWN"), "completedAt": result["completedAt"]}
         for item in result["items"]:
