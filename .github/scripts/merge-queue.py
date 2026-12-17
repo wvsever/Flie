@@ -185,6 +185,9 @@ RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary 
 def phase_call(name, function, *args, **kwargs):
     """Measure serialized work and deliberate waiting separately; never change the decision."""
     started = monotonic()
+    calls_before = TELEMETRY_API_CALLS
+    if name in {"batch_reconcile", "ordinary_sweep", "reserved_head_poll", "recovery_cleanup"}:
+        notice(f"Reconciliation phase starting: {name}")
     try:
         return function(*args, **kwargs)
     finally:
@@ -194,7 +197,7 @@ def phase_call(name, function, *args, **kwargs):
         data["seconds"] += elapsed
         data["maxSeconds"] = max(data["maxSeconds"], elapsed)
         if elapsed >= 10 and name != "poll_wait":
-            notice(f"Reconciliation phase {name}: {elapsed:.2f}s")
+            notice(f"Reconciliation phase {name}: {elapsed:.2f}s; API attempts={TELEMETRY_API_CALLS - calls_before}")
 
 
 def now():
@@ -895,7 +898,7 @@ def dispatch_branch_ci(branch, head):
 def notice(text):
     # Annotations are readable through the checks API, so a dry run's decisions can be
     # verified without access to Actions logs.
-    print(f"::notice title=Flie merge queue::{text}")
+    print(f"::notice title=Flie merge queue::{text}", flush=True)
 
 
 def mark(pr, state, reason, enabled):
@@ -1434,13 +1437,81 @@ def pending_sync(pr, base):
             and read_file(f"responses/{rid}.json", FACTORY_RESPONSES) is None)
 
 
+def factory_file_inventory(ref, directory):
+    """Read one complete directory at a freshly pinned branch tip.
+
+    For ordering hints only; a missing/truncated/malformed tree is not a
+    negative observation. The actual sync decision still reads live files.
+    Immutable commit/tree responses can use the existing bounded API cache.
+    """
+    def identity(value):
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value):
+            raise ValueError("invalid Factory inventory object identity")
+        return value
+
+    def entries(sha):
+        data = api("GET", f"/git/trees/{identity(sha)}")
+        if data.get("sha") != sha or data.get("truncated") is not False:
+            raise ValueError("incomplete Factory inventory tree")
+        result = {}
+        for item in data["tree"]:
+            name = item["path"]
+            if not isinstance(name, str) or "/" in name or name in result:
+                raise ValueError("invalid Factory inventory entry")
+            result[name] = item
+        return result
+
+    tip = api("GET", f"/git/ref/heads/{ref}")["object"]
+    commit_sha = identity(tip["sha"])
+    if tip.get("type") != "commit":
+        raise ValueError("Factory ref does not identify a commit")
+    commit = api("GET", f"/git/commits/{commit_sha}")
+    if commit.get("sha") != commit_sha:
+        raise ValueError("Factory inventory commit mismatch")
+    folder = entries(commit["tree"]["sha"]).get(directory)
+    if folder is None:
+        return frozenset()
+    if folder.get("type") != "tree" or folder.get("mode") != "040000":
+        raise ValueError("invalid Factory inventory directory")
+    result = set()
+    for name, item in entries(folder["sha"]).items():
+        if name.endswith(".json") and REQUEST_ID.fullmatch(name[:-5]):
+            if item.get("type") != "blob" or item.get("mode") != "100644":
+                raise ValueError("invalid Factory request or response entry")
+            identity(item["sha"])
+            result.add(name[:-5])
+    return frozenset(result)
+
+
+def pending_sync_inventory(stale, base):
+    """Consolidate repeated presence checks; return None if unverified.
+
+    Only queue ordering consumes this snapshot. No claim, synchronization,
+    branch write, review, CI or merge decision can rely on it.
+    """
+    if len(stale) < 3:
+        return None
+    try:
+        requests = factory_file_inventory(FACTORY_BRANCH, "factory-requests")
+        relevant = {sync_request_id(publication_id(pr["head"]["ref"]), pr["head"]["sha"], base)
+                    for _, pr in stale}
+        filed = requests & relevant
+        responses = factory_file_inventory(FACTORY_RESPONSES, "responses") if filed else frozenset()
+        pending = filed - responses
+        notice(f"Factory inventory ranking: candidates={len(stale)} filed={len(filed)} pending={len(pending)}")
+        return pending
+    except Exception as error:  # noqa: BLE001 - optional optimization; retain original live lookups
+        notice(f"Factory inventory ranking unavailable: {type(error).__name__}; using individual lookups")
+        return None
+
+
 def in_flight_first(pulls):
     """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
     main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
     each group the queue's effective priority/age order holds. Without this, a PR labelled later but older,
     or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
     base = main_sha()
-    ranked = []
+    ranked, stale = [], []
     for index, pr in enumerate(pulls):
         try:
             head, branch = pr["head"]["sha"], pr["head"]["ref"]
@@ -1453,7 +1524,21 @@ def in_flight_first(pulls):
                 flight = False
             else:
                 behind = api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"]
-                flight = behind == 0 or pending_sync(pr, base)
+                flight = behind == 0
+                if not flight and publication_id(branch):
+                    stale.append((index, pr))
+                    continue
+        except Exception:  # noqa: BLE001 - consider() reports the error for this PR
+            flight = False
+        ranked.append((0 if flight else 1, index, pr))
+    pending = pending_sync_inventory(stale, base)
+    for index, pr in stale:
+        try:
+            if pending is None:
+                flight = pending_sync(pr, base)
+            else:
+                rid = sync_request_id(publication_id(pr["head"]["ref"]), pr["head"]["sha"], base)
+                flight = rid in pending
         except Exception:  # noqa: BLE001 - consider() reports the error for this PR
             flight = False
         ranked.append((0 if flight else 1, index, pr))
@@ -1473,22 +1558,42 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocke
             cleanup_state["next_closed"] = monotonic() + CLOSED_LABEL_SCAN_SECONDS
     except Exception as error:  # noqa: BLE001 - label hygiene never stops the queue
         notice(f"label clean-up failed: {type(error).__name__}: {error}")
+    # A continuous sweep stops after one reservation or merge. Rank the
+    # current listing first and fetch details only for candidates actually
+    # visited. The standalone/dry-run sweep retains its full refresh.
     fresh = []
-    for item in candidates(listed):
-        try:
-            pr = api("GET", f"/pulls/{item['number']}")
-        except Exception as error:  # noqa: BLE001
-            failures += 1
-            DECISIONS.append((item["number"], "error", f"{type(error).__name__}: {error}; retried next sweep"))
-            continue
-        if candidates([pr]):
-            fresh.append(pr)
+    if progress is None:
+        for item in candidates(listed):
+            try:
+                pr = api("GET", f"/pulls/{item['number']}")
+            except Exception as error:  # noqa: BLE001
+                failures += 1
+                DECISIONS.append((item["number"], "error", f"{type(error).__name__}: {error}; retried next sweep"))
+                continue
+            if candidates([pr]):
+                fresh.append(pr)
+    else:
+        fresh = listed
     ordered = in_flight_first(candidates(fresh))
     if progress is not None:
         progress["ordered"] = ordered
     for pr in ordered:
         number = pr["number"]
         try:
+            if progress is not None:
+                snapshot = pr
+                pr = api("GET", f"/pulls/{number}")
+                if not candidates([pr]):
+                    continue
+                # A changed priority, blocked state or exact source identity
+                # invalidates the ranking; never act on the earlier snapshot.
+                if (priority_key(pr) != priority_key(snapshot)
+                        or (pr["head"]["sha"], pr["head"]["ref"], same_repo(pr)) !=
+                        (snapshot["head"]["sha"], snapshot["head"]["ref"], same_repo(snapshot))
+                        or ("queue:blocked" in labels(pr)) != ("queue:blocked" in labels(snapshot))):
+                    notice(f"#{number}: changed since queue listing; re-rank on next sweep")
+                    retry = True
+                    break
             outcome = consider(pr, owner, owner_token, enabled, busy, prefiles, sync_blocked)
         except Exception as error:  # noqa: BLE001
             # Isolate one PR's failure; it never merges and the rest of the queue proceeds. It does not hold later
