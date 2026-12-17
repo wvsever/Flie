@@ -807,6 +807,57 @@ class ClaimTest(Fixture):
         self.assertIsNone(replay["result"]["claim"])
         self.assertEqual(ex.ledger_factory().load(), before)
 
+    def test_interrupted_expiration_replays_only_original_requeued_claims(self):
+        ex = self.runner()
+        first, fence = self.claim(ex, [1], ttl=60)
+        second, _ = self.claim(ex, [2], ttl=120)
+        self.clock.advance(61)
+        body = self.request("claims.expire", {})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        self.assertEqual(lost["result"]["requeued"],
+                         [{"packageId": first["packageId"], "session": SESSION_A, "fence": fence}])
+        self.clock.advance(60)
+        before = ex.ledger_factory().load()
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["result"], lost["result"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+        self.assertEqual(ex.ledger_factory().status()["expired"][0]["packageId"], second["packageId"])
+        fresh = self.ok(self.runner(), "claims.expire", {})
+        self.assertEqual(fresh["result"]["requeued"][0]["packageId"], second["packageId"])
+
+    def test_interrupted_noop_expiration_does_not_reap_future_leases(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        body = self.request("claims.expire", {})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        self.assertEqual(lost["result"]["requeued"], [])
+        self.clock.advance(61)
+        before = ex.ledger_factory().load()
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["result"], lost["result"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+        self.assertEqual(ex.ledger_factory().status()["expired"][0]["fence"], fence)
+
+    def test_expiration_receipt_rejects_reused_request_id(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        body = self.request("claims.expire", {})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        changed = {**body, "operation": "claims.renew",
+                   "parameters": {"packageId": package["packageId"], "fence": fence}}
+        response, _ = ex.process(json.dumps(changed).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual((response["status"], response["errors"][0]["code"]),
+                         ("CONFLICT", "REQUEST_ID_REUSED"))
+        changed = {**body, "createdAt": "2026-12-12T09:01:00Z"}
+        response, _ = ex.process(json.dumps(changed).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual((response["status"], response["errors"][0]["code"]),
+                         ("CONFLICT", "REQUEST_ID_REUSED"))
+        self.assertEqual(ex.ledger_factory().load(), before)
+
     def test_interrupted_renewal_does_not_extend_lease_twice(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1], ttl=60)
@@ -1540,6 +1591,24 @@ class RecoveryTest(Fixture):
 
 
 class ReadOperationsTest(Fixture):
+    def test_quality_and_queue_share_only_content_bound_evidence_receipts(self):
+        ex = self.runner()
+        raw = {pid(1): {"evidence": []}}
+        validator = mock.Mock()
+        cache = remote._quality_cache(ex)
+        self.assertEqual(cache, ex.root / queue.EVIDENCE_CACHE)
+        self.assertEqual(queue.validate_evidence(ex.root, raw, {}, queue.sha, validator=validator),
+                         {pid(1): True})
+        self.assertEqual(queue.validate_evidence(ex.root, raw, {}, queue.sha, validator=validator,
+                                                 cache_path=cache), {pid(1): True})
+        self.assertEqual(validator.call_count, 1)
+        raw[pid(1)]["title"] = "changed"
+        validator.side_effect = ValueError("invalid evidence")
+        for _ in range(2):
+            self.assertEqual(queue.validate_evidence(ex.root, raw, {}, queue.sha, validator=validator,
+                                                     cache_path=cache), {pid(1): False})
+        self.assertEqual(validator.call_count, 3)
+
     def test_find_by_batch_and_proposition(self):
         ex = self.runner()
         found = self.ok(ex, "packages.find", {"researchBatch": "p1-002"})["result"]
@@ -1686,6 +1755,33 @@ class ReadOperationsTest(Fixture):
         self.assertNotIn("remediationCandidates", ex.stored_json(explicit["requestId"], "plan.json"))
         self.assertNotIn("remediationCandidateCount", explicit["result"])
         self.assertEqual(data["packages"], [])
+        self.assertEqual(ex.ledger_factory().load()["claims"], [])
+        self.assertEqual(discovered["result"]["planningPackageCount"], 1)
+        pin = data["planningPackages"][0]
+        self.assertEqual(pin["members"], [{"id": pid(2), "digest": self.digest(2)}])
+        self.assertNotIn("planningPackages", ex.stored_json(explicit["requestId"], "plan.json"))
+        args = {"packageId": pin["packageId"], "queueRequestId": discovered["requestId"],
+                "selectedIds": [pid(2)], "asOf": "2026-12-12"}
+        planned = {"items": [correction], "counts": {"IMPROVE": 1, "RECHECK": 0},
+                   "packages": [], "recheckPackages": []}
+        with mock.patch.object(remote.improvement, "plan_rejected", return_value=planned) as planner:
+            self.ok(ex, "remediation.plan", args)
+            self.assertEqual(planner.call_args.args[2], pin)
+            self.assertEqual(planner.call_args.args[3], [pid(2)])
+            changed = dict(correction, findings=[dict(correction["findings"][0], assessmentId="changed")])
+            planner.return_value = dict(planned, items=[changed])
+            refused = self.send(ex, self.request("remediation.plan", args))
+            self.assertEqual(refused["status"], "CONFLICT")
+            planner.return_value = dict(planned, items=[dict(correction, route="RECHECK")])
+            self.assertEqual(self.send(ex, self.request("remediation.plan", args))["status"], "CONFLICT")
+        wrong_date = dict(args, asOf="2026-12-11")
+        self.assertEqual(self.send(ex, self.request("remediation.plan", wrong_date))["status"], "INVALID")
+        wrong_member = dict(args, selectedIds=[pid(1)])
+        self.assertEqual(self.send(ex, self.request("remediation.plan", wrong_member))["status"], "INVALID")
+        for role in ("IMPROVER", "REVIEWER"):
+            refused = self.send(ex, self.request("claims.claim", {
+                "packageId": pin["packageId"], "queueRequestId": discovered["requestId"], "role": role}))
+            self.assertEqual(refused["status"], "NOT_FOUND")
         self.assertEqual(ex.ledger_factory().load()["claims"], [])
 
     def test_validation_operations(self):

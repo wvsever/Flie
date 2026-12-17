@@ -181,10 +181,10 @@ class Ledger:
         self.request_id = None  # remote request ID stored in history entries, so a replayed request is recognised
         self.request_digest = None  # canonical request content binding for new remote history entries
 
-    def find_request(self, request_id):
+    def find_request(self, request_id, data=None):
         """(claim, last history entry) of the transitions a remote request made, or (None, None)."""
         found = None, None
-        for claim in self.load()["claims"]:
+        for claim in (self.load() if data is None else data)["claims"]:
             for entry in claim["history"]:
                 if entry.get("requestId") == request_id:
                     found = claim, entry
@@ -199,8 +199,9 @@ class Ledger:
         def apply(data):
             # The executor's preflight replay lookup is not atomic with the
             # mutation. Recheck under the file lock / Git CAS on every attempt.
-            if self.request_id and any(entry.get("requestId") == self.request_id
-                                       for claim in data["claims"] for entry in claim["history"]):
+            if self.request_id and (self.request_id in data.get("expireReceipts", {}) or
+                                    any(entry.get("requestId") == self.request_id
+                                        for claim in data["claims"] for entry in claim["history"])):
                 raise ReplayedRequest(self.request_id)
             if base_revision is not None and data["revision"] != base_revision:
                 raise ConflictError(f"ledger revision is {data['revision']}, not {base_revision}")
@@ -426,9 +427,25 @@ class Ledger:
         return self._mutate(base_revision, change, f"complete {package_id} {session}")
 
     def expire_stale(self, base_revision=None):
-        """Requeue every expired lease (listed in last_expired). The revision only advances when something expired."""
+        """Requeue expired leases; explicit remote requests also persist an exact replay receipt.
+
+        Unbound maintenance sweeps still advance the revision only when a lease expires.
+        A bound no-op must be recorded too, so a lost response cannot expire later claims.
+        """
         self.last_expired = []
-        return self._mutate(base_revision, self._reap, "expire")
+
+        def change(data, now):
+            changed = self._reap(data, now)
+            if self.request_id:
+                data.setdefault("expireReceipts", {})[self.request_id] = {
+                    "requestDigest": self.request_digest,
+                    "revision": data["revision"] + 1,
+                    "requeued": self.last_expired,
+                }
+                return True
+            return changed
+
+        return self._mutate(base_revision, change, "expire")
 
     def retrying(self, operation, attempts=6, pause=0.2, sleep=time.sleep):
         """Run operation() again after a lost shared-ledger race (PushRejected), with growing pauses. Only for
