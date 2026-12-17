@@ -28819,8 +28819,17 @@
    "attempt": 1,
    "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
    "claimedAt": "2026-12-17T15:57:53Z",
-   "completion": null,
-   "expiresAt": "2026-12-17T19:57:53Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+     "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+     "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+     "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+     "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13"
+    ]
+   },
+   "expiresAt": null,
    "fence": 393,
    "heartbeatAt": "2026-12-17T15:57:53Z",
    "history": [
@@ -28833,6 +28842,36 @@
      "requestDigest": "b82ab3b1d937f7e4d69ee899739b5660ec10918f4a3b1d030658b7005536f222",
      "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc301",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt62-20261217-agent14-env",
+     "at": "2026-12-17T16:56:49Z",
+     "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "219bde7c6ec9905d62bb867d4d2f4674d978d71543380753e68372573535e3ab",
+     "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc801",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "gpt62-20261217-agent14-env",
+     "at": "2026-12-17T16:56:49Z",
+     "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "219bde7c6ec9905d62bb867d4d2f4674d978d71543380753e68372573535e3ab",
+     "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc801",
+     "to": "READY"
+    },
+    {
+     "actor": "gpt62-20261217-agent14-env",
+     "at": "2026-12-17T16:56:49Z",
+     "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "219bde7c6ec9905d62bb867d4d2f4674d978d71543380753e68372573535e3ab",
+     "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc801",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -28860,7 +28899,7 @@
    "packageId": "lp-c939c150355debc52ae519d3",
    "role": "REVIEWER",
    "session": "gpt62-20261217-agent14-env",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -30626,5 +30665,5 @@
  },
  "fence": 413,
  "ledgerVersion": "1.0.0",
- "revision": 564
+ "revision": 565
 }
