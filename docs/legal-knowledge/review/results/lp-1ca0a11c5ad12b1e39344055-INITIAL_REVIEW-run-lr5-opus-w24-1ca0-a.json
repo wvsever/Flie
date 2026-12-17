@@ -1,0 +1,611 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ca0a11c5ad12b1e39344055",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-1ca0-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:02Z",
+  "completedAt": "2026-12-17T01:23:01Z",
+  "assigned": [
+    "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8",
+    "lk-1dd0b4f8-6a69-4e02-8ac4-e18303ef1d0a",
+    "lk-340092f4-6b5b-446f-abbd-f2dfd03f2ce9",
+    "lk-4792c5ea-3a98-491c-81e0-8eb7fffd0986",
+    "lk-5a99d39e-dc01-438d-81f1-e5a066e10c2f",
+    "lk-942ffa4a-d673-46aa-adf7-853fe23b2bf3",
+    "lk-a5c8e824-6764-4b9c-a164-2109269ee5b5",
+    "lk-ce4f3de3-4ec9-48cb-a5da-c0c0c405d6ac",
+    "lk-d3563df6-d2e1-4b9b-9fa0-bfe033d26e74",
+    "lk-e149fae0-dfb5-4fb0-a36a-11114437801f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8",
+      "inputSha256": "cac392b0ea3f0a6656c509b75e569f242d61d7ecb5fec90c06da9a8f4b86189d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78d76ba647a522155085c801",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f54fceb7d24861307d2d9d17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c65aaadc59b61c5ba114016",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2da223b17177e19e138b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cac392b0ea3f0a6656c509b75e569f242d61d7ecb5fec90c06da9a8f4b86189d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders produce, hold and hand over business waste (construction and demolition waste) from their craft activity, so the Materials Decree waste duties reach them.",
+        "blind": true
+      },
+      "notes": "Art. 24 (only version, 1 June 2012) and art. 3 § 1, 4° and 6° (version 20 August 2026) match the quotes; no future version of either in the archive (only art. 40 has one). Art. 10 (version 11 April 2021) read: polluter-pays allocation the government may detail; the exception is stated correctly as a government power. No other record states art. 24."
+    },
+    {
+      "propositionId": "lk-1dd0b4f8-6a69-4e02-8ac4-e18303ef1d0a",
+      "inputSha256": "4742dbf57d9e9af770f56a4a18edaf66d5fff7f0c0f21860df2c32e07569e580",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independently amendable rules of art. 12: § 1 (prohibition, addressed to anyone, on abandoning waste or managing it contrary to the decree), § 2 (prohibition, addressed to anyone, on using or consuming materials contrary to the decree) and § 3 (positive duty of care for whoever manages waste, which the government may specify). They differ in actor, trigger and consequence: § 1 is also the trigger of the art. 46 § 1, 2° levy, § 3 is a duty-of-care obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three records: art. 12 § 1 prohibition (actor: anyone; no limitation to waste managers), art. 12 § 2 prohibition on materials use, and art. 12 § 3 duty of care for waste managers with the art. 3 § 1, 7° definition and the government's power to specify the measures (second paragraph of § 3).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is stated as whoever manages waste, but §§ 1 and 2 bind anyone (abandoning waste needs no management activity). Resolved by the split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3302813bbd68667fa051c72e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c585c82f5ca5c676ca1f54c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb7bda90f0afd18a1d9ff4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01ed2e4b82e6b538d3f6e15d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6045dc1b167827d842be17bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4742dbf57d9e9af770f56a4a18edaf66d5fff7f0c0f21860df2c32e07569e580",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders produce, hold and hand over business waste (construction and demolition waste) from their craft activity, so the Materials Decree waste duties reach them.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 12 (only version, 18 July 2022) and art. 3 § 1, 7° (20 August 2026). § 4 (asbestos) is covered separately by lk-ada25ef4; no duplicate of §§ 1-3 found."
+    },
+    {
+      "propositionId": "lk-340092f4-6b5b-446f-abbd-f2dfd03f2ce9",
+      "inputSha256": "25d7dae2fd06586ac5e31e691e83f1080d2b1e0e12e025f5db6474531035c332",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The only 'condition' is not a prerequisite of the art. 25 § 2 duty but two separate VLAREMA rules: art. 6.1.1.2 § 4 (the identification form can serve as the delivery receipt), which is already its own record lk-8e5183b5-cde9-48b4-adc9-ea1e0be413df, and the last paragraph of art. 6.1.1.2 § 1 (exemptions from the identification form keep the receipt duty), illustrated by the small-business exemption of § 1, 3°. Encoding them as conditions makes a consumer read the receipt duty as conditional on VLAREMA facts and duplicates another record's rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Remove the VLAREMA statements (e4-e6) from conditions; keep the record on art. 25 § 2 (receipt on every hand-over under § 1, 2° and 3°, producible for at least five years, cumulative household-like exemption). Mention in limitations, or as a relationship, that lk-8e5183b5 covers the identification form as receipt and that VLAREMA exemptions from the identification form leave the receipt duty intact.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The receipt duty attaches to hand-overs under § 1, 2° and 3° only (not processing within the company under § 1, 1°); the actor text implies this but conditions should state it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f9d92228586fd74970bebc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb9754ec9ba1e5d60dd0109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcb4c20684b0f80da055998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2837848adf8dbb038d22fc76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "25d7dae2fd06586ac5e31e691e83f1080d2b1e0e12e025f5db6474531035c332",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders produce, hold and hand over business waste (construction and demolition waste) from their craft activity, so the Materials Decree waste duties reach them.",
+        "blind": true
+      },
+      "notes": "Art. 25 (only version, 11 April 2021) and VLAREMA art. 6.1.1.2 (version 23 July 2026, no later version archived) quotes match. Exemption logic is cumulative and correctly stated."
+    },
+    {
+      "propositionId": "lk-4792c5ea-3a98-491c-81e0-8eb7fffd0986",
+      "inputSha256": "f7e540c5beb64c76a683451f0ebe6471420222db2c7b8b251eef15cc0d476d6d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 30 §§ 1-2 contain three independently amendable duties with different triggers: § 1 registration and identification of hazardous waste that is disposed of; § 2 first sentence, proper packaging or storage and labelling during collection, transport and temporary storage; § 2 second sentence, an identification form with every transport of hazardous waste. One record cannot carry one actor, trigger and consequence for all three.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) art. 30 § 1 registration/identification on disposal, (b) art. 30 § 2 packaging, storage and labelling, and (c) art. 30 § 2 identification form per transport, linking (c) to the VLAREMA identification-form record lk-aaf59c65.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 30 § 2 still refers to annex I B of Regulation (EC) No 1013/2006, while VLAREMA art. 6.1.1.2 § 3 (version 23 July 2026) refers to Regulation (EU) 2024/1157 for shipments; note that the reference may now be read with the new shipment regulation (not verified in the archive).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The government's power to set further rules is not a condition of the duty; move it to limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3afe76ecf447ffae6b41cc0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1732a9c5966f94c7547bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcb4c20684b0f80da055998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79677c135239e8690c883fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f7e540c5beb64c76a683451f0ebe6471420222db2c7b8b251eef15cc0d476d6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders produce, hold and hand over business waste (construction and demolition waste) from their craft activity, so the Materials Decree waste duties reach them.",
+        "blind": true
+      },
+      "notes": "Art. 30 is in its only archived version (11 April 2021); quotes match. No other record states art. 30."
+    },
+    {
+      "propositionId": "lk-5a99d39e-dc01-438d-81f1-e5a066e10c2f",
+      "inputSha256": "23e080a1cf4de9b982bd8707df97944b6f4b7c42357fe6d7710ca4f3a4d10072",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 45 (levy subjects: operators of permit-requiring installations) and art. 47 (moment the levy is due, on processing in the installations of art. 46 § 1, 1° to 18°) are not mentioned; they sit awkwardly with the specific designation of the levy debtor in art. 46 § 1, second subparagraph. Add a limitation that arts. 45 and 47 were not reconciled with point 2°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2871af2cc932cda388f86c84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f38f8f1cd0d22907f35b582",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af44d057ebd9712a89bf0ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c48b9c9c4e7c582f2c6b85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55e65a648a4885bedca0296e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-773deac7813db52eba59570c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0faf33b6077cdcbbe495aaa1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ded1ba424b6fccc626dd39a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "23e080a1cf4de9b982bd8707df97944b6f4b7c42357fe6d7710ca4f3a4d10072",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders produce, hold and hand over business waste (construction and demolition waste) from their craft activity, so the Materials Decree waste duties reach them.",
+        "blind": true
+      },
+      "notes": "Art. 46 version 1 January 2026 (only version) read: point 2°, the debtor and period sentences, § 5 indexation and § 6 x1.5 match. Abandonment and unpermitted storage are one levy point; non-split justified. Not a duplicate of lk-c8a4f1fe (point 1°). The x1.5/index combination is correctly left open. Levy, not a penalty: art. 78 Criminal Code multiplier not relevant."
+    },
+    {
+      "propositionId": "lk-942ffa4a-d673-46aa-adf7-853fe23b2bf3",
+      "inputSha256": "2f6456d137c3ccfcfe50db991c9b78eee8d71148bd3be2faaf40d19e7759e378",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The actor includes the ODB, but only the grounds for a professional plan requester (§ 2) are listed; § 3 gives the ODB ground (art. 17, 4°) and its own fallback to private plan requester. Either add § 3 or limit the actor to professional plan requesters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b37e4af66c436be1605b1f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6458ec57f80504ca7c8bfedc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34009547b412d9f42bfc2d0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46117eb6a8d8c44265be600d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e6e5ce404998aead88acec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f6456d137c3ccfcfe50db991c9b78eee8d71148bd3be2faaf40d19e7759e378",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies carrying out groundworks in Flanders register in KLIP as professional plan requesters and depend on its procedures and plan deadlines.",
+        "blind": true
+      },
+      "notes": "Art. 4 (only version, 1 January 2016) quotes match; one suspension/revocation procedure, non-split justified. The geldboete reference against art. 17 (level 1 from 8 September 2026) is correctly flagged as unresolved. No duplicate found."
+    },
+    {
+      "propositionId": "lk-a5c8e824-6764-4b9c-a164-2109269ee5b5",
+      "inputSha256": "ef2184f2675aa70bacc02c8987a35902d7a7834623b4e9c128070c1c1e9fdb18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db2c6617ca82838676bcd6f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c73109b64df86c1246f1e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-255259dd9be7d18c7da91e6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e6e5ce404998aead88acec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbe2bbfdca7758d73c122a07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef2184f2675aa70bacc02c8987a35902d7a7834623b4e9c128070c1c1e9fdb18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies carrying out groundworks in Flanders register in KLIP as professional plan requesters and depend on its procedures and plan deadlines.",
+        "blind": true
+      },
+      "notes": "Art. 3 § 2 and art. 2 (only versions, 1 January 2016) match; the refusal procedure is one rule and art. 2 is properly marked as context. Open start of the applicant's term is correctly left unknown. No duplicate found."
+    },
+    {
+      "propositionId": "lk-ce4f3de3-4ec9-48cb-a5da-c0c0c405d6ac",
+      "inputSha256": "edbc7914b1ad95de692076e5dbf9b27473cd8f7a1bbfb2099aabb09ace09ec38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e47db4874232a40449dc291f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfa4006431711e90e86b8cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb532cb5c7e17e243841078",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "edbc7914b1ad95de692076e5dbf9b27473cd8f7a1bbfb2099aabb09ace09ec38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's vans and maintenance vehicles enter municipal LEZs, and whether a city exempts specially equipped vehicles depends on this regional power.",
+        "blind": true
+      },
+      "notes": "Art. 3, 1° (version 15 December 2025, the latest archived) matches the amending decree of 28 November 2025; LEZ decree 2015 art. 4 § 2 confirms the actor and scope. The exception is correctly framed as a municipal power, not a regional exemption; pending annulment action noted. Not a duplicate of lk-7fc5e6aa (art. 3, 2°-4°) or lk-bafa4bb9 (amendment)."
+    },
+    {
+      "propositionId": "lk-d3563df6-d2e1-4b9b-9fa0-bfe033d26e74",
+      "inputSha256": "e319249a1928a8070ab116ea8f8521b6991fe5908c1499cc896f05cb5b8cc2b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2fb9754ec9ba1e5d60dd0109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89e99f9bb5f9d0c1defb64c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f9d92228586fd74970bebc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e319249a1928a8070ab116ea8f8521b6991fe5908c1499cc896f05cb5b8cc2b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders produce, hold and hand over business waste (construction and demolition waste) from their craft activity, so the Materials Decree waste duties reach them.",
+        "blind": true
+      },
+      "notes": "Art. 25 § 1 (only version, 11 April 2021) and art. 3 § 1, 16° match; the alternative routes and the other-region disposal condition are correctly stated. No duplicate (art. 24 and art. 25 § 2 are separate records)."
+    },
+    {
+      "propositionId": "lk-e149fae0-dfb5-4fb0-a36a-11114437801f",
+      "inputSha256": "dad78f9471c0719c9e7b028e0b8eed9ecc4c1e3d64c414f9ebdef8c5d7907947",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record combines two duties of different actors with different triggers and deadlines: the KLB's duty to answer a plan request within five working days after it is made available (art. 11 § 1, first paragraph, punishable under art. 17, 5°), and the agency's duty to deliver the information to the plan requester by the seventh working day after submission (fourth paragraph), plus the agency's art. 9 forwarding term as context. These are independently amendable and have distinct actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Split into a KLB answer-deadline record (art. 11 § 1, first and second paragraphs) and an agency delivery-deadline record (art. 11 § 1, fourth paragraph, with the art. 9 forwarding term as context), the latter linked to the plan requester's waiting duty in art. 11 § 2.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The agency's IMKL-conformity check by the first working day after receipt (third paragraph) and the KLB's receipt acknowledgement by the second working day (art. 10) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91f58ef46d9d39fa5e9f7f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ddaa445cab5e1340daf998f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3e3dfce23da20693e4abcfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91a40d2cfe55facf4eb1bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c035b2eb31f8c8316c204b5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dad78f9471c0719c9e7b028e0b8eed9ecc4c1e3d64c414f9ebdef8c5d7907947",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies carrying out groundworks in Flanders register in KLIP as professional plan requesters and depend on its procedures and plan deadlines.",
+        "blind": true
+      },
+      "notes": "Art. 11 and art. 9 (only versions, 1 January 2016) quotes match; the decree of 3 July 2026 amends arts. 1/1, 2, 3 and others but not art. 11 (Justel text checked). Agency designation per art. 2 § 1, 14° (23 July 2026) correctly flagged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

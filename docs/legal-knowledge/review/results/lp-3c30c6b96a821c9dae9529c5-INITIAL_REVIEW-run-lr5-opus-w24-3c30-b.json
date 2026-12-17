@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3c30c6b96a821c9dae9529c5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-3c30-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:02Z",
+  "completedAt": "2026-12-17T01:24:33Z",
+  "assigned": [
+    "lk-53ed54ba-a855-4bab-b649-4d18bd02e4e1",
+    "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+    "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+    "lk-627fccb9-9c46-487e-8f09-aaa1f2c4a3ae",
+    "lk-89effb03-01e7-44c5-9167-cf3384414aba",
+    "lk-9f68b883-ac5f-45bc-a651-3445bfce228a",
+    "lk-a61e4260-4afb-43fd-b8e6-35510bd54f18",
+    "lk-afe97b6e-d1f3-4724-a480-ec54832658d4",
+    "lk-cff880fb-f82a-4b48-87a5-9a310bee1322",
+    "lk-e88587a9-72c0-482c-874b-44b3f34ced26"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-53ed54ba-a855-4bab-b649-4d18bd02e4e1",
+      "inputSha256": "f716c7c4fe9ce8f5c6fe5e9a7593096a2222ff20200b967fc10889428c66cdfc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The title and conditions cover 3°, 3°/1 and 4° (plan requesters and any person), but the actor text also lists the KLB offences 1°, 2° and 5°, which have no condition in the record. Treating art. 17 as one penalty rule is acceptable; the actor should match the offences the record states.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Limit the actor to persons who must file a plan request (3°, 3°/1) and any person acting under the decree (4°), and mention 1°, 2° and 5° only in a limitation as KLB offences not covered here."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The level 1 penalty is in the archived Criminal Code Book I (criminal-code-book-1-introduction-act-2024-02-29, arts. 36 and 38: for natural and legal persons a fine of EUR 200 to 20,000 among other level 1 penalties), so the statement that it was not read can be replaced; the KLIP decree raises only the maximum fine to EUR 800,000. KLIP implementing decree art. 4 § 2 also lets the agency suspend or withdraw the registration of a professional plan requester who meets the conditions for punishment under art. 17, 3° or 4°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "State that level 1 means, among other options, a fine of EUR 200 to 20,000 under Criminal Code arts. 36 and 38, with a EUR 800,000 maximum fine under art. 17, second paragraph; mention KLIP implementing decree art. 4 § 2 (version from 1 January 2016) as a related administrative consequence."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The Codex archive gives art. 17 version 1544676 from 8 September 2026 with no end date; art. 17 of the decree of 5 June 2026 (flemish-enforcement-second-implementation-decree-2026, version from 8 September 2026) confirms the amendment. The open \"not verified\" statement can be narrowed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the archived consolidation shows no later version, and that the amendment comes from art. 17 of the decree of 5 June 2026, in force on 8 September 2026."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b28d94bda027d27dcda66b7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df4fb3cbcb3c414b4815379d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd7a9c73cc494c4dabd3fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91a40d2cfe55facf4eb1bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67167318975c537715c87ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8e8c4ca01300236346f0c77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f716c7c4fe9ce8f5c6fe5e9a7593096a2222ff20200b967fc10889428c66cdfc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that dig are persons who must file KLIP plan requests (art. 8), so offences 3°, 3°/1 and 4° concern them directly.",
+        "blind": true
+      },
+      "notes": "Art. 17 (version from 8 September 2026) checked against the Codex JSON and the amending decree of 5 June 2026; arts. 6, 8, 11, 13 and 17/1 read. Overlaps on 3°/1 with lk-89effb03, which states the art. 11 § 2 duty, so this is not a duplicate. No other ACTIVE record cites art. 17."
+    },
+    {
+      "propositionId": "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+      "inputSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archive shows GIPOD decree art. 12 in its version from 1 January 2022 and implementing decree art. 4 in its version from 13 November 2022, both open-ended. The decree of 3 July 2026 (in force 23 July 2026) changed other GIPOD articles but not art. 12, and the government decree of 30 January 2026 changed only art. 1 of the implementing decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace \"later amendments were not checked\" with these version facts."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9564610d4a8904a9140f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e4dd71f316a1404c0b9fe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83dd6c56ad4adf702ec6bb70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e98c04c1c63addbd576945fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns a contractor only if the municipality designates it to enter the detour, which the record states.",
+        "blind": true
+      },
+      "notes": "Art. 12 GIPOD decree and art. 4 §§ 1-2 of the implementing decree read in the current Codex versions. Actor, three-week term and the exception for an occupation that becomes known late are correct. Entering the detour is the duty of the municipality or its designee. No duplicate detour record was found."
+    },
+    {
+      "propositionId": "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+      "inputSha256": "5f42ff4a7b8abfdd2dd140d8136757a14824ba043ad57fee6faad5595631682d",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Duplicate: ACTIVE record lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad already states the same rule from the same art. 3/1 of the KLIP fee decree (passage p-7ba42d4895f00703105b50d7, version 1538510 from 1 February 2026): yearly indexation from 1 February 2026 with base index November 2017, the new index of the second month before the indexed fee takes effect, rounding up to the next ten cents, and no indexed amounts for the period before 1 February 2026. It also gives the same EUR 10, EUR 5 and EUR 5 base amounts. This record adds only the reading of the amending decree of 30 January 2026 (art. 3: art. 2 in force on 1 February 2026, not on the general date of 15 February 2026).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e6", "e7", "e11", "e12"],
+          "proposedCorrection": "Merge into lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad and keep that record. Carry over the amending decree of 30 January 2026 (art. 2 inserting art. 3/1; art. 3 setting its entry into force on 1 February 2026; Justel general entry into force 15 February 2026) as evidence or limitation, then retire this record with a successor edge. If the improvement agent prefers atomic records, split the indexation out of lk-61c62134 into a single record instead, but do not keep two ACTIVE records stating the art. 3/1 rule.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "Fee decree art. 3 (version from 1 January 2018) lets the minister adjust the amounts of arts. 1 and 2 within EUR 5-8 and EUR 5-30. The record presents EUR 5 and EUR 5 as fixed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add that the minister may adjust the art. 1 and art. 2 amounts within those limits; no adjusting ministerial decree is archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d5658dbca37d468bb57da7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81d32dcfc1e1ced4e7cf3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14677bf6c033592689fcdd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e1295051e5331fdf89b09b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-360d849d67e2c853a928d4f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bff9ea39f2525e70793d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b28d94bda027d27dcda66b7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f93ff5e6ddb81cc62229803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd31c70529b645641435535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc299b641db6edae23fe7011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd2f38406cc4d384dc499ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba42d4895f00703105b50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971a6d55b1076d174c45ac60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc37b7b2fbb6a624608a8adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecfe14413a6262a88d89394c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5f42ff4a7b8abfdd2dd140d8136757a14824ba043ad57fee6faad5595631682d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that file KLIP plan requests pay these fees.",
+        "blind": true
+      },
+      "notes": "The content is correct against the Justel text of the decree of 30 January 2026 and the Codex fee decree (arts. 1-4 and 3/1). The record should be merged because lk-61c62134 states the same indexation rule."
+    },
+    {
+      "propositionId": "lk-627fccb9-9c46-487e-8f09-aaa1f2c4a3ae",
+      "inputSha256": "bd6be6d1cf2e4b7b42041e8039a6f8c3204bab974a37cc5f305a5205664bf1d6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 5.59 sets the qualifications that designers of an urban study must have \"om in aanmerking te komen\", within the subsidy for laying or adapting housing infrastructure (book 5, part 2, title 3, chapter 2, arts. 5.56-5.63). It imposes no duty on designers. It is an eligibility condition of a subsidy that the VMSW grants to the initiator. From the art. 5.57 version of 10 October 2026, the initiator is a woonmaatschappij, or a municipality or intermunicipal association acting as contracting authority under art. 5.58, or the VMSW itself. Art. 5.56/1 applies chapter 2 by analogy to basiskoten. Kind \"obligation\" with designers as actor makes the article look like a qualification duty for any designer, for example the design office of a design-and-build contractor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change the actor to the subsidy initiator (woonmaatschappij; municipality or intermunicipal association acting as contracting authority under arts. 5.57 and 5.58, version from 10 October 2026; VMSW) and the action to: the study costs are eligible only if the designers hold the listed qualifications. Use a non-obligation kind, such as a condition of a subsidy or a financial record. State that designers have no duty under this article and that \"gelijkwaardig\" is undefined.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 5.59 is still version 1412627 from 1 January 2021 with no end date in the archive, which is consolidated to at least 10 October 2026. The surrounding arts. 5.56, 5.57 and 5.58 changed on 1 July and 10 October 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record the current versions of arts. 5.56 to 5.58 that frame the subsidy and drop the open \"not verified\" statement for art. 5.59."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2617c3ab23deb2193cef8a81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33037eb7e98dd3e659a510e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86de26c9d84e7a1723760711",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd6be6d1cf2e4b7b42041e8039a6f8c3204bab974a37cc5f305a5205664bf1d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the subsidy goes to social housing initiators, and a construction company is concerned only when its own designers draw up such a study.",
+        "blind": true
+      },
+      "notes": "The art. 5.59 text is quoted correctly. The framing as a designers obligation misstates who the rule addresses."
+    },
+    {
+      "propositionId": "lk-89effb03-01e7-44c5-9167-cf3384414aba",
+      "inputSha256": "d02ba4288e4dcc8060ce8b36459a1124b54c3a3a271e07294dfd4d5624f8e16e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 11 version 1232275 (from 1 January 2016) has no end date in the archived consolidation, which is current to at least 8 September 2026; art. 8 is likewise unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "State the version facts in place of \"not verified\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91f58ef46d9d39fa5e9f7f4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91a40d2cfe55facf4eb1bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67167318975c537715c87ecf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b28d94bda027d27dcda66b7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df4fb3cbcb3c414b4815379d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd7a9c73cc494c4dabd3fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc263be7c9ddcb2913f73a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c035b2eb31f8c8316c204b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ddaa445cab5e1340daf998f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d02ba4288e4dcc8060ce8b36459a1124b54c3a3a271e07294dfd4d5624f8e16e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that dig must wait for the KLIP plans before starting ground works.",
+        "blind": true
+      },
+      "notes": "Art. 11 § 2 and its link to art. 17, 3°/1 are correct. The actor via art. 8 and its exceptions is correct. This is not a duplicate of lk-53ed54ba, which is the penalty record."
+    },
+    {
+      "propositionId": "lk-9f68b883-ac5f-45bc-a651-3445bfce228a",
+      "inputSha256": "29f1dba3cdfa7b30a2c40f8422b04b969908ea8ceefd1e1e6fa9f092035e5e3f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two duties of art. 2.33/12 that can be amended separately. § 1 requires informing the local population and sending remarks or the meeting report to the agency, with an exemption when no study or works are needed and cost is at most EUR 1,000,000 or at most eight dwellings or lots. § 2 requires holding a plenary meeting on the studies and preliminary designs, with two cumulative preconditions and an exemption the agency grants on request. Each has its own trigger, its own exceptions and a different counterpart.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 2.33/12 § 1 information duty with its exemption, and (b) art. 2.33/12 § 2 plenary meeting duty with both preconditions (preliminary design sent; operation in principle eligible for multi-year planning or preliminary design filed), the agency exemption (2°a/b) and the agency permission in the second paragraph, 2°. Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 2.33/12 is still version 1458209 from 1 January 2023 with no end date. The archive is consolidated to at least 10 October 2026, and neighbouring arts. 2.33/9, 2.33/11 and 2.33/14 changed on 1 July 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the version facts in place of \"not verified\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20faba7c784d9e868763f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba135d4dbbe8bc90ace3274b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2eee69a1c90161c4f7d106f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c572a35b3accb95168da9ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "29f1dba3cdfa7b30a2c40f8422b04b969908ea8ceefd1e1e6fa9f092035e5e3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contextual: the duty is on the social housing initiator, not on the contractor; it is relevant only as project context for road or sewer contractors.",
+        "blind": true
+      },
+      "notes": "The text is quoted and summarised correctly: the exemption conditions in § 1 are cumulative and the cost or dwelling test is alternative. Only atomicity blocks. The duty rests on the initiator, as stated."
+    },
+    {
+      "propositionId": "lk-a61e4260-4afb-43fd-b8e6-35510bd54f18",
+      "inputSha256": "39022003f8e8a4cc312faa383dda766d3015aaed3ab6a0cc4810fe958ba31e50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents a general caravan-site subsidy. From 10 October 2026, art. 5.82 grants it only to initiators that renovate caravan sites, art. 5.85 caps it at 90% of the renovation cost, and art. 5.86 § 2 applies the art. 5.87 maximum. The limitation says so, but the title and action do not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the title: from 10 October 2026 the subsidy applies to the renovation of caravan sites (art. 5.82), and the per-pitch cap of art. 5.87 limits it (art. 5.86 § 2, last paragraph)."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record combines the grant condition (art. 5.84 norms) with the amount cap (art. 5.87). Read together they form one financial rule of the subsidy, so no split is required, but the record should say why it does not split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a short note that arts. 5.84 and 5.87 are kept together as the condition and the cap of one subsidy."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e52c68a7b91f97f64d01565f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0cc7802fffc98fb83c272f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b484428ac50f0feb0b0c50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6fadf0725efdad1b7aecd89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Ministerial norms for caravan sites under art. 5.84 (not archived)"],
+      "attestation": {
+        "propositionSha256": "39022003f8e8a4cc312faa383dda766d3015aaed3ab6a0cc4810fe958ba31e50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the subsidy goes to the initiator, a public body under Codex art. 5.55; contractors carry out the subsidised works.",
+        "blind": true
+      },
+      "notes": "Arts. 5.81-5.89 read in the current versions. The amount, the ABEX indexation base and the reliance on the ministerial norms are correct. The ministerial norms are not archived and are stated as unknown."
+    },
+    {
+      "propositionId": "lk-afe97b6e-d1f3-4724-a480-ec54832658d4",
+      "inputSha256": "f2ca911b1e6e03920d8af0b80a489e9f5e05bd9ac899c4413bf544173c81beda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 2 is version 1546584 from 23 July 2026 (decree of 3 July 2026) with no end date in the archive. Art. 2 § 2 (cumulative sector rules) belongs to the same version and is relevant context for the definitions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"not verified\" with the version facts and mention § 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df2bdc5af7674bfdaf3dc0e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8105e1bfaad8b11b7cb77240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4881cfa253f3131ac8804144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f2ca911b1e6e03920d8af0b80a489e9f5e05bd9ac899c4413bf544173c81beda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that carry out ground works in Flanders are plan requesters under these definitions.",
+        "blind": true
+      },
+      "notes": "The definitions are quoted correctly from the current version. The inference about professional versus private plan requesters follows from 5° and 6°. Grouping the definitions in one definition record is acceptable. Implementing decree arts. 2-4 (registration check) are consistent."
+    },
+    {
+      "propositionId": "lk-cff880fb-f82a-4b48-87a5-9a310bee1322",
+      "inputSha256": "1f41df4ec23ee6642652d4ec18305513037d7f0c78df2a181b3450d37b94e182",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 8 version 1232272 (from 1 January 2016) has no end date in the archived consolidation, which already contains the 23 July 2026 amendments. Art. 20 (version from 23 July 2026) allows exemptions only for KLBs, not for plan requesters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the version facts and that art. 20 exemptions concern KLBs only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cc263be7c9ddcb2913f73a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c035b2eb31f8c8316c204b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ddaa445cab5e1340daf998f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df2bdc5af7674bfdaf3dc0e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8105e1bfaad8b11b7cb77240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4881cfa253f3131ac8804144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-415aba9ff5a57ab4ffd11e93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-834a9359ca1481b248433b6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1f41df4ec23ee6642652d4ec18305513037d7f0c78df2a181b3450d37b94e182",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies carrying out ground works in the Flemish Region are the addressees.",
+        "blind": true
+      },
+      "notes": "The duty, the earliest moment (forty working days), the three exceptions, the definitions and the cumulative sector rules are correct. The missing latest moment is rightly marked as an inference. No duplicate: lk-89effb03 states art. 11 § 2."
+    },
+    {
+      "propositionId": "lk-e88587a9-72c0-482c-874b-44b3f34ced26",
+      "inputSha256": "84336cd555cc67761139a6a680592000f09636d74b1a4238a9a6680b589e6b69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record combines two eligibility conditions of art. 5.49, fourth paragraph: 1° the demolition follow-up plan and 3° the 70% reuse or recycling proof. Their scopes differ (only 1° has the 25% outer-shell limb). They are kept together as the construction and demolition waste conditions of one premium, which is acceptable, but the record does not explain this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a note explaining why 1° and 3° are not split, or split them if the improvement agent prefers one condition per record."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 5.49 is version 1550864 from 10 October 2026 with no end date. The archive holds no transitional rule for applications filed before 10 October 2026, and art. 5.53 § 1 requires the application before the works are ordered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that no transitional provision for pending applications was found in the archive and that this remains unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f10d5be94d5da96c7657f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8d2cb15caeacab7a30df5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d2ae7fe732847dfac63479e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed7347ae72dc041804c1e6bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84336cd555cc67761139a6a680592000f09636d74b1a4238a9a6680b589e6b69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the premium goes to social housing companies, and a contractor supplies the waste evidence (weighbridge tickets, demolition attestation).",
+        "blind": true
+      },
+      "notes": "The text is quoted correctly; the open reading on whether the 2,000 m² limit applies to rebuilding is kept as unknown. Art. 5.54 is read. The related records lk-6a42d6e9 (other paragraphs of art. 5.49) and lk-9eb6bc73 (art. 5.54) are complementary, not duplicates."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

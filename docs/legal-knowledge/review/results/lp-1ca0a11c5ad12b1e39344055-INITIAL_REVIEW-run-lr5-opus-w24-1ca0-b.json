@@ -1,0 +1,573 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ca0a11c5ad12b1e39344055",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-1ca0-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:02Z",
+  "completedAt": "2026-12-17T01:23:56Z",
+  "assigned": [
+    "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8",
+    "lk-1dd0b4f8-6a69-4e02-8ac4-e18303ef1d0a",
+    "lk-340092f4-6b5b-446f-abbd-f2dfd03f2ce9",
+    "lk-4792c5ea-3a98-491c-81e0-8eb7fffd0986",
+    "lk-5a99d39e-dc01-438d-81f1-e5a066e10c2f",
+    "lk-942ffa4a-d673-46aa-adf7-853fe23b2bf3",
+    "lk-a5c8e824-6764-4b9c-a164-2109269ee5b5",
+    "lk-ce4f3de3-4ec9-48cb-a5da-c0c0c405d6ac",
+    "lk-d3563df6-d2e1-4b9b-9fa0-bfe033d26e74",
+    "lk-e149fae0-dfb5-4fb0-a36a-11114437801f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8",
+      "inputSha256": "cac392b0ea3f0a6656c509b75e569f242d61d7ecb5fec90c06da9a8f4b86189d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 10 (version from 11 April 2021, archived, no end date) is readable: it allocates waste-management costs under the polluter-pays principle to the original producer, current or previous holders, product producers or distributors, without prejudice to art. 21 (extended producer responsibility). The limitation says art. 10 was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 10 allows the government to allocate costs to other parties in the chain (holders, product producers, distributors) and that no art. 10 implementing rule was checked."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78d76ba647a522155085c801",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f54fceb7d24861307d2d9d17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cac392b0ea3f0a6656c509b75e569f242d61d7ecb5fec90c06da9a8f4b86189d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company producing business waste from its activity on site is a producer of business waste under art. 3 § 1, 4° and 6°.",
+        "blind": true
+      },
+      "notes": "Art. 24 is the only archived version (from 1 June 2012, no end date); quote, actor via art. 3 § 1, 4° and 6°, and the art. 10 reservation are correct. No other record states art. 24."
+    },
+    {
+      "propositionId": "lk-1dd0b4f8-6a69-4e02-8ac4-e18303ef1d0a",
+      "inputSha256": "4742dbf57d9e9af770f56a4a18edaf66d5fff7f0c0f21860df2c32e07569e580",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independently amendable rules of art. 12: § 1 prohibition on abandoning or managing waste in breach of the decree, § 2 prohibition on using or consuming materials in breach of the decree, and § 3 duty of care of whoever manages waste (which the government may specify). They have different actors, triggers and consequences (only § 1 abandonment feeds the art. 46 § 1, 2° levy).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three records: art. 12 § 1 (anyone; abandoning or managing waste in breach), art. 12 § 2 (anyone; using or consuming materials in breach) and art. 12 § 3 (natural or legal person managing waste; reasonable measures, government may specify), with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is limited to whoever manages waste, but the prohibitions of § 1 (abandoning waste) and § 2 (using materials) name no actor and apply to anyone; abandonment by a person who is not a waste manager is covered by § 1. The action text attributes all three rules to the waste manager.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "In the split records, give § 1 and § 2 a general actor (any natural or legal person) and keep the waste manager only for § 3.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the art. 12 § 1 passage is also cited by lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad; that record cites only VLAREM II passages, not p-3302813bbd68667fa051c72e.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove or correct the cross-reference.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3302813bbd68667fa051c72e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c585c82f5ca5c676ca1f54c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb7bda90f0afd18a1d9ff4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6045dc1b167827d842be17bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4742dbf57d9e9af770f56a4a18edaf66d5fff7f0c0f21860df2c32e07569e580",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies produce, store and transport waste and use materials on site, so all three paragraphs can apply.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 12 (version from 18 July 2022, only archived version). § 4 (asbestos) is covered separately by lk-ada25ef4. Compound record with an actor narrower than §§ 1-2."
+    },
+    {
+      "propositionId": "lk-340092f4-6b5b-446f-abbd-f2dfd03f2ce9",
+      "inputSha256": "25d7dae2fd06586ac5e31e691e83f1080d2b1e0e12e025f5db6474531035c332",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The VLAREMA art. 6.1.1.2 §§ 1 and 4 content is not a condition of the art. 25 § 2 duty: § 4 lets the identification form serve as the receipt and § 1 last subparagraph keeps the receipt duty when the form is not required. It is correct (version from 23 July 2026) but is a related rule rather than a prerequisite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Move the VLAREMA content to limitations or a related-rule note, or reword the condition as 'the identification form may serve as the receipt'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f9d92228586fd74970bebc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb9754ec9ba1e5d60dd0109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcb4c20684b0f80da055998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2837848adf8dbb038d22fc76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "25d7dae2fd06586ac5e31e691e83f1080d2b1e0e12e025f5db6474531035c332",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company handing site waste to a permitted processor or registered collector is a holder of business waste making a hand-over under § 1, 2°.",
+        "blind": true
+      },
+      "notes": "Art. 25 § 2 (version from 11 April 2021, only archived version) is quoted correctly, the cumulative exception and five-year period are right, and the scope (hand-overs under § 1, 2° and 3°) is stated. No duplicate found."
+    },
+    {
+      "propositionId": "lk-4792c5ea-3a98-491c-81e0-8eb7fffd0986",
+      "inputSha256": "f7e540c5beb64c76a683451f0ebe6471420222db2c7b8b251eef15cc0d476d6d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three rules with different triggers: § 1 registration and identification of hazardous waste that is disposed of; § 2 first sentence proper packaging or storage and labelling during collection, transport and temporary storage; § 2 second sentence an identification form with every transport of hazardous waste (with data of annex I B of Regulation 1013/2006). Each can be amended, enforced and implemented (VLAREMA) separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) art. 30 § 1 registration and identification on disposal, (b) art. 30 § 2 packaging, storage and labelling during collection, transport and temporary storage, and (c) art. 30 § 2 identification form with each transport, each keeping the government's power to set further rules.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 30 § 2 still refers to annex I B of Regulation (EC) No 1013/2006. Regulation (EU) 2024/1157 (archived) art. 85 repeals 1013/2006 from 20 May 2024 while keeping it applicable until 21 May 2026; VLAREMA art. 6.1.1.2 § 3 already refers to 2024/1157. How the decree's reference reads after 21 May 2026 is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation that the referenced regulation has been replaced by Regulation (EU) 2024/1157 since 21 May 2026 and that the current data requirements for the form follow VLAREMA and the new regulation; not verified here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3afe76ecf447ffae6b41cc0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1732a9c5966f94c7547bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79677c135239e8690c883fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f7e540c5beb64c76a683451f0ebe6471420222db2c7b8b251eef15cc0d476d6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies collect, store and transport hazardous construction waste such as asbestos-containing material.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 30 (version from 11 April 2021, only archived version). §§ 3-5 (mixing) are outside the record and correctly left out."
+    },
+    {
+      "propositionId": "lk-5a99d39e-dc01-438d-81f1-e5a066e10c2f",
+      "inputSha256": "23e080a1cf4de9b982bd8707df97944b6f4b7c42357fe6d7710ca4f3a4d10072",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The Codex document metadata of the Materials Decree records an annulment action before the Constitutional Court (role number 8045, pending) against art. 46 as amended by art. 35, 4°, of the programme decree of 16 December 2022; the point 2° amount was introduced from 1 January 2023. The record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add a limitation naming the pending Constitutional Court case 8045 against art. 46 as amended in 2022, its outcome not verified."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says p-2871af2cc932cda388f86c84 is cited by lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad; that record cites only VLAREM II passages. The point 1° levy record citing this passage is lk-c8a4f1fe-98f0-42d2-b351-6f611eae8f1b.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the cross-reference with lk-c8a4f1fe-98f0-42d2-b351-6f611eae8f1b.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2871af2cc932cda388f86c84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f38f8f1cd0d22907f35b582",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af44d057ebd9712a89bf0ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c48b9c9c4e7c582f2c6b85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ded1ba424b6fccc626dd39a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-773deac7813db52eba59570c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "23e080a1cf4de9b982bd8707df97944b6f4b7c42357fe6d7710ca4f3a4d10072",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Unpermitted storage or abandonment of construction waste by a contractor triggers this levy.",
+        "blind": true
+      },
+      "notes": "Art. 46 version from 1 January 2026 (only archived version) supports the formula, K values, levy debtor, levy period, x1.5 (§ 6 names 1° to 19°) and the November 2022 index base; the open interaction is disclosed. Twin record lk-c8a4f1fe covers point 1° only; no duplicate."
+    },
+    {
+      "propositionId": "lk-942ffa4a-d673-46aa-adf7-853fe23b2bf3",
+      "inputSha256": "2f6456d137c3ccfcfe50db991c9b78eee8d71148bd3be2faaf40d19e7759e378",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 17, 4°, of the KLIP decree (version from 8 September 2026) covers intentionally ('opzettelijk') giving wrong information or misusing KLIP; the condition text says 'wrong information' without 'intentionally'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write '4° (intentionally wrong information or misuse of KLIP)'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b37e4af66c436be1605b1f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34009547b412d9f42bfc2d0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6458ec57f80504ca7c8bfedc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46117eb6a8d8c44265be600d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e6e5ce404998aead88acec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f6456d137c3ccfcfe50db991c9b78eee8d71148bd3be2faaf40d19e7759e378",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company registered as a professional plan requester in KLIP is the party whose registration may be suspended or revoked.",
+        "blind": true
+      },
+      "notes": "Art. 4 of the implementing decree exists only in the version from 1 January 2016; the 30 January 2026 decree and the 3 July 2026 gigabit decree do not amend it. Procedure, five working days, effective date, three-month default and fall-back status are correct; the art. 17 penalty-level change is disclosed."
+    },
+    {
+      "propositionId": "lk-a5c8e824-6764-4b9c-a164-2109269ee5b5",
+      "inputSha256": "ef2184f2675aa70bacc02c8987a35902d7a7834623b4e9c128070c1c1e9fdb18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db2c6617ca82838676bcd6f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c73109b64df86c1246f1e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-255259dd9be7d18c7da91e6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef2184f2675aa70bacc02c8987a35902d7a7834623b4e9c128070c1c1e9fdb18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for registration as professional plan requester goes through this procedure.",
+        "blind": true
+      },
+      "notes": "Arts. 2 and 3 of the implementing decree exist only in versions from 1 January 2016 and are not amended by the archived 2026 decrees. Grounds, three-working-day steps and back-dating to the application date are correctly stated; the open start of the applicant's term is disclosed."
+    },
+    {
+      "propositionId": "lk-ce4f3de3-4ec9-48cb-a5da-c0c0c405d6ac",
+      "inputSha256": "edbc7914b1ad95de692076e5dbf9b27473cd8f7a1bbfb2099aabb09ace09ec38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e47db4874232a40449dc291f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfa4006431711e90e86b8cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb532cb5c7e17e243841078",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "edbc7914b1ad95de692076e5dbf9b27473cd8f7a1bbfb2099aabb09ace09ec38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor and utility-maintenance vehicles entering a Flemish LEZ depend on whether the municipality uses this exception.",
+        "blind": true
+      },
+      "notes": "Art. 3, 1°, version from 15 December 2025 is the latest archived version and matches the replacing text of the decree of 28 November 2025; it implements art. 4 § 2 of the LEZ decree of 27 November 2015. The exception is correctly framed as a municipal power. lk-bafa4bb9 is an amendment record, not a duplicate."
+    },
+    {
+      "propositionId": "lk-d3563df6-d2e1-4b9b-9fa0-bfe033d26e74",
+      "inputSha256": "e319249a1928a8070ab116ea8f8521b6991fe5908c1499cc896f05cb5b8cc2b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2fb9754ec9ba1e5d60dd0109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f9d92228586fd74970bebc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e319249a1928a8070ab116ea8f8521b6991fe5908c1499cc896f05cb5b8cc2b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding site waste must route it through one of these channels.",
+        "blind": true
+      },
+      "notes": "Art. 25 § 1 (version from 11 April 2021, only archived version) and the holder definition (art. 3 § 1, 16°) are correctly quoted; the three routes and the closer-facility condition for disposal abroad are right. No duplicate found."
+    },
+    {
+      "propositionId": "lk-e149fae0-dfb5-4fb0-a36a-11114437801f",
+      "inputSha256": "dad78f9471c0719c9e7b028e0b8eed9ecc4c1e3d64c414f9ebdef8c5d7907947",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins two duties with different actors and deadlines: the KLB's duty to answer within five working days after the request is made available (art. 11 § 1, first subparagraph; failure is punishable under art. 17, 5°) and the agency's duty to make the information available to the plan requester by the seventh working day after submission (fourth subparagraph). They are independently amendable and have different consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into a KLB answer-deadline record (art. 11 § 1, first and second subparagraphs) and an agency delivery-deadline record (art. 11 § 1, fourth subparagraph, with the art. 9 one-working-day step as context).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 20 of the KLIP decree (version from 23 July 2026) lets the Flemish Government exempt an individual KLB or a category of KLBs from arts. 10 and 11 for good reasons; this derogation is not mentioned. Whether any exemption was granted was not found in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 20 as an exception to the KLB duty, with the note that no exemption decision was checked."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91f58ef46d9d39fa5e9f7f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ddaa445cab5e1340daf998f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3e3dfce23da20693e4abcfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91a40d2cfe55facf4eb1bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c035b2eb31f8c8316c204b5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dad78f9471c0719c9e7b028e0b8eed9ecc4c1e3d64c414f9ebdef8c5d7907947",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agency's delivery deadline determines when a contractor who submitted a plan request may expect plans before starting ground works (art. 11 § 2).",
+        "blind": true
+      },
+      "notes": "Art. 11 exists only in the version from 1 January 2016; the gigabit decree of 3 July 2026 amends arts. 1/1, 2, 3 and 20 but not art. 11. Quotes and deadlines are correct; the record is compound by actor."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

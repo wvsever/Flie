@@ -1,0 +1,639 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f212e2986609529bfd705505",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-f212-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:03Z",
+  "completedAt": "2026-12-17T01:23:20Z",
+  "assigned": [
+    "lk-023a3e35-0ac8-4fcd-90c2-e9b693d7ca55",
+    "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4",
+    "lk-0bad2a4a-28f7-41e3-8d06-48f7b2960f87",
+    "lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7",
+    "lk-2f992102-61ba-4266-8bfb-bc40efab7a5d",
+    "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+    "lk-677c1046-23cf-4c04-a947-a2af4639bcd8",
+    "lk-68d2055a-8a37-4a0b-ac5a-1f6178b67443",
+    "lk-71fb303c-ed3c-44b4-9396-f747b9547572",
+    "lk-7f7d77c8-fafa-42d2-b597-47032ead75c3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-023a3e35-0ac8-4fcd-90c2-e9b693d7ca55",
+      "inputSha256": "e855669622325bb6f5a5562174d5e0732fea477bc42ceffd7d3243fddfb237e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-efea9edaa553b4aeee1ad8b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-260c36db8dde7ea98da82e37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce8346120a56edda0c347f40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e855669622325bb6f5a5562174d5e0732fea477bc42ceffd7d3243fddfb237e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and developers holding environmental permits with charges (lasten) in Flanders can face administrative coercion and execution costs under this article.",
+        "blind": true
+      },
+      "notes": "Art. 77, § 6 (Codex version 1548806, from 20 August 2026, the current version in the archive; no future version) verified word for word: secured mail, coercion at the debtor's cost, period to carry out the charge after all, ex officio execution and reimbursement on a statement. Art. 79 (transferor stays bound unless substitution) supports 'normally the permit holder'. No duplicate found."
+    },
+    {
+      "propositionId": "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4",
+      "inputSha256": "053d6a7539136851901eeb7dd61c7a1d4d20f5d31a99cdb612654aff12109331",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The future version of art. 17 (Codex 1513336, start 3000-01-01, DateToBeDeterminedByFlemishGovernment) is not a reworded simplified-procedure article: it is the relocated competence article (Flemish Government, deputation, college). When that reform enters into force, the simplified procedure as recorded here no longer sits in art. 17. The limitation says only that the text was not compared.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the limitations that the future art. 17 (date still to be set by the Government) replaces the content with competence rules, so this record must be re-checked when the reform takes effect.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The procedure is not 'chosen' by the authority: art. 17, § 2 makes the simplified procedure apply by law to the listed projects. The second subparagraph of § 2 (the Government sets the criteria for a 'limited change') is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: applicant for an environmental permit and the competent authority applying the procedure; add that the criteria for a limited change are set by the Flemish Government (art. 17, § 2, second subparagraph).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46771a9dc3f2b05ce4723aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce3621ff4b2c0a36eec7c686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c38e20ce50ebd8c9651c9ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "053d6a7539136851901eeb7dd61c7a1d4d20f5d31a99cdb612654aff12109331",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms applying for limited changes or temporary site installations in Flanders fall under this procedural rule.",
+        "blind": true
+      },
+      "notes": "Art. 17, §§ 2 to 4 (Codex 1382418, current, end 2999-12-31) verified; all four categories, the exclusions for EIA, safety report, appropriate assessment and municipal-road decisions correctly stated. One rule (scope of the simplified procedure) with its exclusions."
+    },
+    {
+      "propositionId": "lk-0bad2a4a-28f7-41e3-8d06-48f7b2960f87",
+      "inputSha256": "cf6e0d3751137106da16019e122ca59e8504a1eae5f6ec84af2e2a0cec2ed738",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The last sentence of art. 7, § 2, second subparagraph ('wordt gestreefd naar een gezamenlijke indiening') is an aim, not an exception that obliges joint filing; listing it under exceptions without that nuance could be read as a counter-exception that revives the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the EIA sentence to limitations or conditions, worded as: where an EIA addresses the execution method, joint filing of those aspects is aimed for (no strict duty).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-214c512c385875e4b989eda8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34aeffd299f9353fc5ecbe89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24f52107684bb9ab799f873c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf6e0d3751137106da16019e122ca59e8504a1eae5f6ec84af2e2a0cec2ed738",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction projects with site installations needed only in the execution phase (for example dewatering) benefit from this separate-filing exception.",
+        "blind": true
+      },
+      "notes": "Art. 7, § 2 (Codex 1376578, current) verified; inadmissibility sanction, the 'at least one permit-bound element' trigger and the execution-phase exception are correct. The future version (1513292, date to be set) narrows the decree references and adds the screening sentence, as the limitation says."
+    },
+    {
+      "propositionId": "lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7",
+      "inputSha256": "26686aadb2663bf7e931e81725af4bc5585df2a9b75e9e21321df5c3eb710c61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d91ce628abcbcabaf9203a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee5bdd5c2b1652da4e1b9e70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "26686aadb2663bf7e931e81725af4bc5585df2a9b75e9e21321df5c3eb710c61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building contractors need to know when the lapse periods of building permits stop running (excavation, remediation, stop measure).",
+        "blind": true
+      },
+      "notes": "Art. 101 (Codex 1548811, from 20 August 2026, current, no future version) verified for all four suspension grounds, the maxima of one and three years, the two-year end of the stop-measure suspension and the spatial-plan exception with the kept right to planning compensation. Art. 99 confirms the two, three and five-year periods. Art. 103 (subdivision permits) is a parallel article with a different subject, not a duplicate."
+    },
+    {
+      "propositionId": "lk-2f992102-61ba-4266-8bfb-bc40efab7a5d",
+      "inputSha256": "a5861a7a78d1784fb455f726d42d2452cdfd195fd509bb833a7ac71c67c29eeb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Only the first subparagraph of art. 6 is recorded. Art. 6 (same chapter 2, which contains art. 5/2) also excludes, in its second to fourth subparagraphs, acts on parcels with provisionally or definitively protected monuments, in protected cultural-historical landscapes, townscapes or archaeological sites; acts in a demarcated riverbank zone or in the 5 m strip from the top of the embankment of classified watercourses; and acts in front of the building line or in a setback zone. A placement in any of those situations does not fall under the notification route, so the record overstates when notification suffices. In addition, VCRO art. 4.2.2, § 1 (version from 1 March 2026) bars any notification duty in spatially vulnerable areas except park areas; this statutory limit is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add exceptions from art. 6, second to fourth subparagraphs (protected heritage, riverbank zone and 5 m strip along classified watercourses, in front of the building line or in a setback zone), citing p-faca9d0c88ea1099bd6b3730, and a limitation or exception citing VCRO art. 4.2.2, § 1, second subparagraph (no notification in spatially vulnerable areas except park areas).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/6",
+          "explanation": "Quote e7 is cut off mid-word ('na de be') because of the U+FFFD in 'beëindiging'; it does not on its own support the six-month period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Extend e7 to the full clause of point 2°, a) (as far as the extraction allows) or explain the cut in the limitations.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87d252e98a0a0254de120405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48df904ca5306819c68352e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a5861a7a78d1784fb455f726d42d2452cdfd195fd509bb833a7ac71c67c29eeb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Modular-building contractors placing temporary housing units for public authorities in Flanders are directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 5/2 conditions (Codex/Justel text updated to 26 February 2026) verified: groups a) to c), the six-month/three-year/two-year periods, 1000/500 m² per property, erosion-sensitive and medium flood-risk areas (point 4 a) repealed in 2025), 10 m from boundaries. The decree of 6 February 2026 (in force 1 March 2026) repeals arts. 2 to 5 but leaves arts. 5/1, 5/2 and 6 in force; the archived Justel text shows this. No duplicate found."
+    },
+    {
+      "propositionId": "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+      "inputSha256": "120148349e11234c3a94b80abc68c7b5d6dd1a6c98b7c0cb7215b8a0d5eddfb4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable rules with different actors and triggers: (1) art. 114/8, first subparagraph: the maximum duration of the environmental permit procedure for heat pumps (competent permit authority; one month, three months for ground-source heat pumps); (2) art. 114/8, second subparagraph: a connection permit to the transmission or distribution grid is granted within two weeks of notification to the entity concerned for heat pumps up to 12 kW, or 50 kW for qualifying renewable self-consumers, unless one of three grounds applies (grid entity). The grounds, thresholds and actor of the second rule do not apply to the first.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) art. 114/8, first subparagraph: permit-procedure maximum for heat pumps, actor applicant/competent authority; (b) art. 114/8, second subparagraph: two-week grid-connection permit for heat pumps of at most 12 kW or 50 kW (self-consumers, at least 60 %), actor the grid entity notified, with the three exception grounds.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The procedure duration is measured under art. 114/3, § 1, second subparagraph, from the recognition of completeness to notification of the final decision, and § 8 excludes appeal time and other listed periods; 'met behoud van de toepassing van artikel 32 en 46' keeps the ordinary decision periods and their tacit-refusal rule. No deemed grant is attached to the one-month maximum. None of this is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the procedure record, add that the period runs from the confirmation of completeness (art. 114/3, § 1, second subparagraph, and § 2), that art. 114/3, § 8 excludes listed periods, and that arts. 32 and 46 continue to apply.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a61cda6f0618bc8960c4ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40ba467316b91f1ae3f55dfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edd7a5284e6555d170ba3ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "120148349e11234c3a94b80abc68c7b5d6dd1a6c98b7c0cb7215b8a0d5eddfb4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC and building contractors installing heat pumps in Flanders deal with both the permit procedure and the grid connection.",
+        "blind": true
+      },
+      "notes": "Text of art. 114/8 (Codex 1541289, 6 April 2026 to 31 December 2099) verified word for word; the future version 1541299 only changes the cross-reference to art. 34. Content is correct; the defect is compounding."
+    },
+    {
+      "propositionId": "lk-677c1046-23cf-4c04-a947-a2af4639bcd8",
+      "inputSha256": "5838f242762954f3e4ee5182513916234e4fd4b9235ae5cd4a12ddfbb7fcaa9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record bundles the duty to provide the guarantee (§ 1, first subparagraph) with its amount, form, pro-rata release (§ 1), forfeiture (§ 4) and release without execution (§ 5). They form one guarantee regime in one article and are correctly stated, but forfeiture and release are distinct legal effects that a later amendment could change separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Optionally split the forfeiture and release rules (§§ 4 and 5) into their own record, keeping § 1 as the obligation record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5cc40fe1501d0f3f76e969af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b4f911689dbc9966624b79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65c7232e9460c88cb012e0cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-353f4bf25bd0467f8fafcd48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc34a601f20217a7a3181332",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efea9edaa553b4aeee1ad8b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-260c36db8dde7ea98da82e37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d76319c98927bbee9ebd08b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-490658e7c258269326a52f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64913ff77d847c8af5c24eb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5838f242762954f3e4ee5182513916234e4fd4b9235ae5cd4a12ddfbb7fcaa9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Developers and contractors holding permits with charges in kind must provide this guarantee before the works start.",
+        "blind": true
+      },
+      "notes": "Art. 77, §§ 1, 4, 5 (Codex 1548806, from 20 August 2026, current) and art. 75, § 3 (Codex 1548805) verified: guarantee before the works start, subdivision-permit exception, full cost with floor of half, Deposit and Consignment Office or financial institution, release up to 60 % then balance after provisional acceptance, forfeiture cases and release without execution. Not a duplicate of lk-023a3e35 (§ 6, coercion)."
+    },
+    {
+      "propositionId": "lk-68d2055a-8a37-4a0b-ac5a-1f6178b67443",
+      "inputSha256": "0778e67844139b0b8960367a5bfb1822e5bd4d8c1729353c69882f65ed42e2bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 346 is an amending provision; the operative rule is VCRO art. 5.3.1 (vcro-codex version 1257114, current, end 2999-12-31), which has the same wording. The record leads with the amending article and kind 'amendment', although the claims are operative rules on the certificate. The future VCRO version (1513597, date to be set by the Government) only changes the reference from art. 15 to art. 17.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Lead the title and evidence with VCRO art. 5.3.1 (current consolidated version), cite art. 346 as the amending source, and use an operative kind.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8f582a1ac767e2707e7c210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-439e19c122737de7e5d6d8d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d825706d773591805c1f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86fd43869f5740214e927539",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cf131a470d64b9303345ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b30f842e08f7ab5cd26db95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb8d2f508151fce5603d3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95045fabc576110f3e8c2fa3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0778e67844139b0b8960367a5bfb1822e5bd4d8c1729353c69882f65ed42e2bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms and developers use urban-planning certificates to test projects before a permit application in Flanders.",
+        "blind": true
+      },
+      "notes": "Wording of art. 5.3.1, §§ 1 and 3 verified in both the amending text and the consolidated VCRO: indication of planning feasibility, issuing authority under art. 15, no exemption from a permit application, two-year validity. § 2 (binding force of findings) is rightly kept as context. No duplicate record of VCRO art. 5.3.1 found."
+    },
+    {
+      "propositionId": "lk-71fb303c-ed3c-44b4-9396-f747b9547572",
+      "inputSha256": "4f5e7dc98d5b3036653d6bd22da2fdf83d382b8ee13b2855473d042b60ca35f1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins independent rules of art. 114/7 with different scopes and effects: § 1, first subparagraph: three-month maximum and exemption from a specific environmental assessment for solar equipment and co-located storage on artificial structures whose primary purpose is not solar production or storage (not for protected heritage, second subparagraph); § 2: one-month maximum for any solar equipment of 100 kW or less, with a deemed grant if no decision follows in time, provided the capacity does not exceed the existing distribution-grid connection capacity. § 2 is not limited to artificial structures and is not subject to the heritage exception, yet the combined conditions list reads as if the artificial-structure condition applies to the whole record. The deemed grant is a distinct legal effect that needs its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 114/7, § 1: three-month maximum and assessment exemption for solar on artificial structures, with the heritage exception; (b) art. 114/7, § 2: one-month maximum and deemed grant for solar equipment of 100 kW or less, conditional on not exceeding the existing grid-connection capacity. Optionally keep the assessment exemption as a separate record from the duration.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The start of the three-month period (art. 114/3, § 1, second subparagraph: from recognition of completeness) and the § 8 exclusions are not given; 'met behoud van artikel 32 en 46' keeps the ordinary decision periods.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the start point and the art. 114/3, § 8 exclusions to the § 1 record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efe110801206671de2f27bd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7453253ee3de7e8fc781b5f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a61cda6f0618bc8960c4ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40ba467316b91f1ae3f55dfa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4f5e7dc98d5b3036653d6bd22da2fdf83d382b8ee13b2855473d042b60ca35f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Solar installers working on buildings in Flanders are directly concerned by the permit duration and the deemed grant.",
+        "blind": true
+      },
+      "notes": "Text of art. 114/7, §§ 1 and 2 (Codex 1541288, 6 April 2026 to 31 December 2099) verified; future version 1541298 only changes the cross-reference to art. 34. Statements are correct individually."
+    },
+    {
+      "propositionId": "lk-7f7d77c8-fafa-42d2-b597-47032ead75c3",
+      "inputSha256": "dda8e7ee718a61beb9fd650607a99bea1f645345c1251bff13f4eb17a648ca6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Except for e1 and e9 (art. 6), every quoted passage is the 2010 report to the Flemish Government (explanatory, not binding); e8 is the report's commentary on art. 1.2 of the separate permit-free acts decree. The title and action nevertheless state as law that the listed sectoral duties (aviation easements, building lines, water test, environmental permits, strips along watercourses, railways and gas pipes, pedestrian-road rules, fire prevention, heritage, nature permits, Civil Code) remain and that 'the client must check that notified works comply with the planning rules'. The binding text (art. 6, first subparagraph) says only that chapter 2 does not apply to acts conflicting with planning rules, subdivision permits or express permit conditions, without prejudice to other applicable regulations. The report's list was written for the 2010 regime and refers to repealed law (1985 environmental permit decree).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Base the action on art. 6, first subparagraph only: notification under chapter 2 is not available for acts contrary to urban-development regulations, spatial implementation plans, plans of aanleg (plannen van aanleg), subdivision permits or express permit conditions, and other applicable regulations continue to apply. Move the report's list and the client's checking duty to limitations as non-binding 2010 explanation, and drop e8 (it concerns the permit-free acts decree).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title speaks of 'an exemption from the planning permit or its replacement by a notification' and 'notified works' in general. Art. 6 applies only to chapter 2 of the notification decree; permit exemptions are governed by the separate permit-free acts decree. Since 1 March 2026 the decree of 6 February 2026 has repealed arts. 2 to 5, so chapter 2 now contains only arts. 5/1 and 5/2 (dwelling splitting and temporary movable housing placed for the government). VCRO art. 4.2.2, § 1 (version from 1 March 2026) limits notification to temporary acts. The record does not mention this narrowed scope and its broad framing overgeneralises. The record also leaves out art. 6, second to fourth subparagraphs (heritage, riverbank zones, building line and setback zone), although its title presents art. 6 as the operative basis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Limit the title to art. 6, first subparagraph of the notification decree as it applies to arts. 5/1 and 5/2 after 1 March 2026 (cite the amendment decree of 6 February 2026, arts. 1 to 3, including the transitional rule for acts notified before that date), remove the reference to permit exemptions, and either add the second to fourth subparagraphs or state that they are covered elsewhere.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d25e3c44bb76cb30901e389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97c9a9449c0a1db93654e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31d6dcff8396e224d3ce527a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41300dd33b0b66c37da2988f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df4d1f2d00425ef4cf6fb3b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41ea66e65c81b14daca68b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812251d85485fa8123cca19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5a5ffa7c30a440032a8a4fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23984652745fb2d09e8027ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fb5bd4665cf8f495056cfd5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dda8e7ee718a61beb9fd650607a99bea1f645345c1251bff13f4eb17a648ca6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction clients and contractors carrying out notifiable works in Flanders must still comply with other regulations, so the rule is relevant once restated from the binding text.",
+        "blind": true
+      },
+      "notes": "Art. 6 text (Justel, updated to 26 February 2026; inserted from 23 February 2017) verified. The amendment decree of 6 February 2026 (Codex) was read: arts. 2 to 5 repealed from 1 March 2026, art. 3 transitional rule for earlier notifications."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-18f1139a80cea46c120a1e91",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-18f1-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:02Z",
+  "completedAt": "2026-12-17T01:23:35Z",
+  "assigned": [
+    "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+    "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+    "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+    "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+    "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+    "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+    "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+    "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+    "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+      "inputSha256": "68fcb5dec92994377f734df60927d940bb130b8a18a54563b3da24f0e920fe21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc9eb74291e939f5a293bc2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea9bafb0106b803be1ddab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "68fcb5dec92994377f734df60927d940bb130b8a18a54563b3da24f0e920fe21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any applicant for CHP certificates in Flanders, including a construction company operating a qualifying CHP installation; marginal product relevance.",
+        "blind": true
+      },
+      "notes": "Art. 6.2.2 §1 first sentence (single version 1482778 from 2023-09-07) read in full with §§2-4; dossier contents, incompleteness term, 2-year final application deadline and §4 undertakings-in-difficulty bar are separate rules (lk-103c20a0, lk-723b0032). 29 May 2026 amending decree does not touch art. 6.2.2. No duplicate."
+    },
+    {
+      "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+      "inputSha256": "33e05fd4b8a07138be206899c9d0364c92e4e8d86cacb524d63a2b989be3766c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The prohibition sits in the paragraph on self-surrender by large or grouped consumers within the meaning of Energy Decree art. 7.1.10 §3 5° (more than 5 GWh); the record says only 'under the described procedure' and leaves conditions empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies where large consumers or grouped consumers as defined in Energy Decree art. 7.1.10 §3 5° surrender green certificates themselves under art. 6.1.15.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9db44510cd4d8b286de9997",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa8bf92af0effead3587a19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e8af39db2e5730b1e5b70ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "33e05fd4b8a07138be206899c9d0364c92e4e8d86cacb524d63a2b989be3766c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds electricity suppliers; a construction company is affected only as a large or grouped consumer above 5 GWh surrendering certificates itself.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.15 (version 1512720 from 2025-01-01) read in full; Energy Decree art. 7.1.10 §3 5° checked. Not amended by the 29 May 2026 decree. No duplicate."
+    },
+    {
+      "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+      "inputSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6.1.5 last paragraph routes changes in standard dossiers to the network operator (art. 6.1.2 §4), not VEKA; the record is correctly limited to expertise dossiers but does not mention the parallel standard-dossier rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: for standard dossiers changes are reported to the network operator under art. 6.1.5 last paragraph; this record covers expertise dossiers only.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5e2bf23a491936487cd332",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the certificate holder of a green-certificate expertise dossier for its own production installation in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.5 (version 1414437 from 2021-01-01) read in full; consequences (revocation, appeal, >1 MW new inspection report) are separate rules. Not amended by the 29 May 2026 decree. No duplicate."
+    },
+    {
+      "propositionId": "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+      "inputSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The demolition-and-rebuild premium is closed: art. 7.12.1 §2 first paragraph 6° (version from 2026-01-01) requires the permit to be granted by 31 December 2025 (or refused by then and granted on appeal), 3° requires the permit application from 1 October 2018, §4 requires registration within three months of the permit grant, and §1 limits it to natural persons and the available budget. The record states the payout term with no period or closure, so it reads as a live scheme.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the payout term applies only to registered dossiers whose permit was applied for from 1 October 2018 and granted by 31 December 2025 (or granted on appeal after a refusal by that date), registered within three months of the grant, within budget; no new applications.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of VEKA towards natural-person applicants; relevant to a construction company only as client information.",
+        "blind": true
+      },
+      "notes": "Art. 7.12.1 (version 1535852 from 2026-01-01) read in full. Not amended by the 29 May 2026 decree. lk-1504c132 covers the registration period; no duplicate of the payout term."
+    },
+    {
+      "propositionId": "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+      "inputSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation flags a 2026 closure but does not state it: under art. 7.12.1 §2 first paragraph 3° and 6° the premium covers permits applied for from 1 October 2018 and granted by 31 December 2025 (or granted on appeal after refusal by that date).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'Check the 2026 closure' with the stated period from art. 7.12.1 §2 (applied from 1 October 2018, granted by 31 December 2025).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Whether and from when a federal VAT rate below 21% applies to demolition and rebuilding is federal VAT law that is not archived; the trigger date of §7 stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the federal VAT reduction and its entry-into-force date are not archived and remain UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Federal VAT legislation on the reduced rate for demolition and reconstruction (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Exclusion concerns natural-person grant applicants; relevant to a construction company only as client information.",
+        "blind": true
+      },
+      "notes": "Art. 7.12.1 §7 read with §§1-6 of version 1535852; consistent with the §4 6° declaration on honour. No duplicate."
+    },
+    {
+      "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+      "inputSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 9.1.17 §3 second sentence is not an exception to art. 9.1.11 §6; it is the twin rule for the major-renovation case and sets the target the combined E-level must meet (art. 9.1.17 §1). Listing it as an exception is misleading in form.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move e3 to a limitation or a twin/related reference: in the single-dwelling major-renovation case the combined E-level must meet art. 9.1.17 §1.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237b3b389fd04c82cfec5ed2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55c8933a5bc2911c750ed602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057c0ef4ec012298d977a8dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies building extensions in Flanders under a permit or notification fall within chapter 9.1 (art. 9.1.1) and the E-level calculation rule.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.11 (single version 1465049 from 2023-02-06) and art. 9.1.17 (version 1545995 from 2026-07-20) read; chapter scope art. 9.1.1 checked. 29 May 2026 decree changes 9.1.17 §6 only. The >800 m3 strict boundary and OR-trigger are correct. No duplicate."
+    },
+    {
+      "propositionId": "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+      "inputSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 7.18.1 and 7.18.3 §1 limit applicants to non-commercial institutions answering a ministerial call published in the Belgian Official Gazette; the actor 'Applicant under sector federation agreement support' does not say so, and no call period is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the actor to 'non-commercial institution (sector federation) applying after a ministerial call under art. 7.18.3'; add that call dates and budgets are not archived and stay UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a41a8213268cb83adc13ffbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-842b7e7a3df3776c9e4b351b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial calls for sector federation agreements published in the Belgian Official Gazette (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Only non-commercial institutions (sector federations) may apply under arts. 7.18.1 and 7.18.3; a construction company is at most a member that benefits.",
+        "blind": true
+      },
+      "notes": "Arts. 7.18.1-7.18.5 (versions from 2022-09-10) read. Quantities (2 FTE, 100%, flat 15%) correct. Not amended by the 29 May 2026 decree. lk-a41a8213 covers the 100,000 euro ceiling; no duplicate."
+    },
+    {
+      "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+      "inputSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record is labelled historical but gives no period: the energielening+ covers dwellings acquired by inheritance or gift from 1 January 2021 to 31 December 2022 (art. 7.9.2/0 §1 third paragraph), and art. 7.9.2/0/1 requires renovation to the stated label within five years of the inheritance or gift.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the acquisition window and a short statement of the art. 7.9.2/0/1 result commitment (label C/B/A by loan size, within five years).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf445c85783899851a888001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9cec5b05ad8d6811aee022b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e9325c44f942e1f53ae711a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Borrowers are natural persons who acquired a dwelling by inheritance or gift; not a construction company duty.",
+        "blind": true
+      },
+      "notes": "Art. 7.9.2/0 (version 1454622 from 2022-09-01) and art. 7.9.2/0/1 (version 1439327) read. Not amended by the 29 May 2026 decree. No duplicate."
+    },
+    {
+      "propositionId": "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+      "inputSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5457853cb10d734c92a84e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns public organisations that are sole owners and their electricity offtakers; not a construction company duty.",
+        "blind": true
+      },
+      "notes": "Art. 6.7.7 (version 1508305 from 2024-07-05) read with art. 6.7.2 and 6.7.3; the record correctly describes a data-request threshold, not a PV obligation. Not amended by the 29 May 2026 decree. No duplicate."
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Within EPB scope' is not spelled out: chapter 9.1 applies only where a planning permit is applied for or a notification is made (art. 9.1.1), and EPB requirements do not apply where no architect is required for a building under 3,000 m3 (art. 9.1.20), for temporary permits up to two years (art. 9.1.21) or for detached buildings under 50 m2 (art. 9.1.22).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name arts. 9.1.1, 9.1.20, 9.1.21 and 9.1.22 in the condition or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The heritage exemptions of arts. 9.1.23 first paragraph and 9.1.24 must be reported to VEKA before works start (art. 9.1.30 §1); the major-renovation exception names only EPW units although art. 9.1.17 §2 and §2/1 also override art. 9.1.15 for offices, schools and EPN units.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8", "e10"],
+          "proposedCorrection": "Add the art. 9.1.30 §1 notification and extend the major-renovation exception to art. 9.1.17 §§2 and 2/1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66f868e1908a9c0c3965d05c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8ed2c9cfb442a4f0c5532d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a41aeef010376e9193425a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation works by a construction company under a permit or notification in Flanders fall within chapter 9.1 and art. 9.1.15.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.15 (single version 1414528) read with arts. 9.1.1, 9.1.17, 9.1.20-9.1.30. The 29 May 2026 decree adds only S-level paragraphs to 9.1.23/9.1.24 (art. 38/39, for dossiers from 1 January 2027 under art. 68) and does not change the U/R exemptions. Annex VII values not checked. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

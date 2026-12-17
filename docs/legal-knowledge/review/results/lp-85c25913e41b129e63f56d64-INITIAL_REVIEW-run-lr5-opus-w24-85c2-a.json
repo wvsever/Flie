@@ -1,0 +1,901 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-85c25913e41b129e63f56d64",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-85c2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:03Z",
+  "completedAt": "2026-12-17T01:24:44Z",
+  "assigned": [
+    "lk-1f5ade70-6d9e-46a5-a50e-dd95b3ecf9d5",
+    "lk-27ec93fb-9008-4aeb-9b90-730c892299f0",
+    "lk-32b7c52c-c59e-4f59-8800-471756cac39b",
+    "lk-534f0f60-a344-4248-a1ce-965bc1ec622c",
+    "lk-58110c8a-7e2a-4691-9e5c-4619a233c91c",
+    "lk-73f76e0c-e2f7-4865-bf49-bc99fbbb66fb",
+    "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+    "lk-fdf047de-d842-4f20-89cb-af114da55468",
+    "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+    "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1f5ade70-6d9e-46a5-a50e-dd95b3ecf9d5",
+      "inputSha256": "44256fa892e013225e4b29d09c09203c204c3b1fd24fedd05c9528a9e7867fe1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independently amendable rules with different actors: art. 6 § 2 (which Flemish entities may appoint supervisors, appointed by their leading official), art. 6 § 3 (the leading official may limit the remit to competence packages or withhold judicial-police status) and art. 6 § 4 (local supervisors under Kaderdecreet art. 8 § 2, 3°, 4°, 5°, 7° and 8° are not competent for environmental rules on class 1 installations, with the sensory-observation derogation). The art. 2, 10° definition is a fourth element. Distinct actors and consequences need their own records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) the art. 2, 10° definition with art. 6 § 2 (regional supervisors appointed by the leading official), (b) art. 6 § 3 remit limitation, and (c) art. 6 § 4 class 1 exclusion for local supervisors and its derogation; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title says municipal, intermunicipal, police, special field warden and provincial supervisors \"are not competent for class 1 installations\". Art. 6 § 4, first paragraph, only removes competence for supervision and investigation \"betreffende milieuvoorschriften\" for class 1 installations; spatial-planning (VCRO) enforcement at a class 1 site, for example by a municipal urban-planning inspector, is not excluded. The exceptions array states this correctly, but the title alone overstates the exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Title: \"... are not competent to supervise and investigate environmental rules (milieuvoorschriften) for class 1 installations, except ...\"; add a negative scenario that spatial-planning enforcement is unaffected.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Operational police staff are supervisors by operation of law under Kaderdecreet art. 97, not only by designation; art. 6 § 5 (appointment of special field wardens by ANB, limited to the environmental-management package and their territory) is not mentioned although it qualifies the 7° category.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Mention Kaderdecreet art. 97 and art. 6 § 5 in limitations or in the split record (c)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcd7dad47800ba41b337a4bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36cb6dd20526b411b2997663",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a34ad5d3120a2ee3a649a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbfc212d3baa59eb8e754aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1698f167eae7aac6f3de50cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5697dd90daa248ab6ef390c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-125774abeb7cfdeca1bb28ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32192f1329247c675410b099",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0e7f24eaade442c69c988b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Local appointment decisions of municipalities, intermunicipal bodies, police zones and provinces (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "44256fa892e013225e4b29d09c09203c204c3b1fd24fedd05c9528a9e7867fe1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating or working at classified installations or sites in Flanders can be inspected by these supervisors; which supervisor is competent depends on the installation class and the rule enforced.",
+        "blind": true
+      },
+      "notes": "Text verified against archived arts. 2 (version from 23 July 2026), 6 and 25 and Kaderdecreet art. 8. Content correct apart from title scope; compound. No ACTIVE duplicate of art. 6 found."
+    },
+    {
+      "propositionId": "lk-27ec93fb-9008-4aeb-9b90-730c892299f0",
+      "inputSha256": "2a77f5fec1b5fa709fb6c2716342d713a3943a7a9af31c1623a59c819e841341",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines the content of noise, vibration and light controls (annex 2, arts. 5-7), the supervisor choosing time and operating conditions (art. 18 § 1), an independently amendable cost consequence for a different actor (operator bears calibration cost of its legally imposed equipment, after invitation: art. 18 §§ 2-3), the five-working-day report rule (art. 19) and the general reference-method hierarchy of art. 9 § 2, which governs all technical controls and is also relied on by lk-534f0f60. Distinct actors (supervisor, operator) and consequences need separate records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into (a) operator-borne calibration cost and invitation (annex 2, art. 18 §§ 2-3), (b) measurement report within five working days (art. 19), (c) art. 9 § 2 reference-method hierarchy as one shared record linked by DEPENDS_ON from the measurement and sampling records; keep the measurement-content statement as context.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 9 § 2 also provides that where no reference method exists the supervisor accepts a method, and where no recognised person exists an accredited laboratory or a person accepted by the supervisor may carry out the control; not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add the two residual rules of art. 9 § 2, fourth and fifth paragraphs."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Evidence e11 quotes only the heading \"ART 19. (vanaf 2026-04-01)\"; it does not support \"Annex 2 version from 1 April 2026\" by itself. The limitation also says annex 2, art. 10 appears only headed \"(vanaf )\", whereas the raw archive places art. 10 inside \"BIJLAGE 2 (vanaf 2026-04-01)\"; the heading split is a passage-extraction artefact.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Cite the annex heading or art. 25, 3° for the date and correct the limitation note.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12b99dd91338f2149f5856d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-860fb2936e9bbed7f7bc840b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f887a08741e058994cab5f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ca0b3d3928636b26013834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e86f178ea7b566d09b5798c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fcf01b4f8050d660534cf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e23e96ac45b8b2f670fc55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cac19e0f9dde2d1f02fc4dbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c958bd1e1682107331b47aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de6241b9042ddc585700e848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e97b177bb27d1bfd3d492c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4a397bd758eb19e2824ab09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2a77f5fec1b5fa709fb6c2716342d713a3943a7a9af31c1623a59c819e841341",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Noise, vibration and light measurements on construction sites and depots in Flanders follow these annex 2 rules; the operator-cost rule applies only to operators of classified installations with legally imposed measuring equipment.",
+        "blind": true
+      },
+      "notes": "Wording and numbers match annex 2 (version from 1 April 2026) arts. 5-7, 18, 19 and decree art. 9 § 2."
+    },
+    {
+      "propositionId": "lk-32b7c52c-c59e-4f59-8800-471756cac39b",
+      "inputSha256": "9503f43cd9dbcc9b756cb0e0cfd1ed4678fab545b9bb63399959918a573fb14e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three unrelated VLAREMA duties with different actors and triggers are bundled: (1) VLAREMA art. 7.1.3, first paragraph (listed actors, including producers of business waste, supply data on OVAM request), (2) art. 7.3.1.2 § 1 (waste producers selected by OVAM report the previous calendar year) and (3) arts. 6.1.2.4 and 6.1.3.4 (registered transporters, and registered collectors, dealers and brokers, notify changes electronically). Each is a separate annex 1, art. 24 entry and can be amended on its own.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into three records (7.1.3; 7.3.1.2 § 1; 6.1.2.4 with its twin 6.1.3.4 may stay together as one twin rule for registered actors), each with the annex 1, art. 24 version from 23 July 2026 and DABM art. 16.6.6.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the scope of VLAREMA subsections 6.1.2 and 6.1.3 was inferred and not re-read, but VLAREMA is archived (flemish-vlarema-2012): subsection 6.1.2 is registration of waste transporters and 6.1.3 registration of collectors, dealers and brokers. The title is consistent with that.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Replace the limitation with the verified subsection headings.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Annex 1, art. 24 also exists in the version from 1 April 2026 with identical wording for these rows; the record should say the rows are unchanged since 1 April 2026 so that breaches between 1 April and 22 July 2026 are covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State both versions (from 1 April 2026 and from 23 July 2026) for the cited rows."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2544eca13cd09b72fab724f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4ff264ea5735b07ab2361b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5997df877459836bd079ce46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cb2de3a3e14936a67e2471e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9503f43cd9dbcc9b756cb0e0cfd1ed4678fab545b9bb63399959918a573fb14e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company producing business waste in Flanders is a producer under VLAREMA art. 7.1.3, 3° and may be selected for annual reporting; a company that registers as waste transporter falls under art. 6.1.2.4.",
+        "blind": true
+      },
+      "notes": "Rows verified verbatim in annex 1, art. 24 (versions from 1 April and 23 July 2026); DABM art. 16.6.6 § 2 (EUR 50-400,000 administrative fine) verified. No ACTIVE duplicate found (lk-cfbfe2ea covers another art. 24 row)."
+    },
+    {
+      "propositionId": "lk-534f0f60-a344-4248-a1ce-965bc1ec622c",
+      "inputSha256": "83806f2fe4a19d531e16f7ce1e4537afc86b2d44443508bfd0a9983e2a7da42a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines duties of different actors and independently amendable consequences: the holder's duty to supply means and staff free of charge (annex 2, art. 11 with Kaderdecreet art. 15 § 1, third paragraph), the two-part sealed sample and its exceptions (arts. 12-13), counter-sample handover or ten-working-day availability (art. 16), the five-working-day sampling report (art. 15) and the cost of a counter-analysis borne by the person concerned or the operator (art. 17, third paragraph). It also restates art. 9 § 2 (reference methods) which lk-27ec93fb restates as well.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into (a) holder supplies technical means and staff free of charge, (b) counter-sample handover and ten-working-day availability, with the single-part exceptions, (c) sampling report within five working days, (d) counter-analysis at the cost of the person concerned or the operator; link the shared art. 9 § 2 record by DEPENDS_ON.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception mentions fertiliser and dead-animal samples, but only e5 (air pollution) is cited; annex 2, art. 12 § 1, third and fourth paragraphs, are not quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add evidence for art. 12 § 1, third and fourth paragraphs."
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Annex 2, art. 11 and Kaderdecreet art. 15 § 1 grant supervisors a power to requisition means and staff free of charge (\"kunnen ... kosteloos opvorderen\"); the holder's duty is the corollary of a requisition, not a standing obligation. Art. 15, second paragraph (report to the person whose activity caused the sampling when the person concerned is unknown) is also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Word the holder duty as arising on requisition and add art. 15, second paragraph."
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Evidence e13 quotes only a heading; the note that annex 2, art. 10 appears only headed \"(vanaf )\" is an extraction artefact (the raw archive has it inside \"BIJLAGE 2 (vanaf 2026-04-01)\").",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e2"],
+          "proposedCorrection": "Cite art. 25, 3° or the annex heading and correct the limitation.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29398ddc35b09f421c661403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a48d70146be15a7b570940cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee0f4fce9fa07dc93b99da2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4958d3832f98aa5d189be2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76738b88a463dcc94c341c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988e756e91fd3d5334b9e807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da218276a3656faac08695c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea13ec8377b75eb48ea50225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e886c55c7b24a4d99201ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfd63570157a069ab8ac1de5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f1096434b59c22782126fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bb821597235b53bf7a8604f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93531ce05d954ecdca8e11c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fcf01b4f8050d660534cf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8191ef72595ea39e7ffee5e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43804843b9d2660f1d93e816",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b99dd91338f2149f5856d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-860fb2936e9bbed7f7bc840b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83806f2fe4a19d531e16f7ce1e4537afc86b2d44443508bfd0a9983e2a7da42a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Soil, groundwater, wastewater and waste sampling at Flemish construction sites and depots follows annex 2; the holder of the sampled substances may be a contractor.",
+        "blind": true
+      },
+      "notes": "All quoted wording and the 5/10 working-day periods match annex 2 (version from 1 April 2026) and Kaderdecreet art. 15."
+    },
+    {
+      "propositionId": "lk-58110c8a-7e2a-4691-9e5c-4619a233c91c",
+      "inputSha256": "1eb20661831b48aaa32aeaa3f79a99917505b2556b50065c95edeb61d4ebefb0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 14 § 5, fourth paragraph, second sentence: the ninety-day decision period is suspended from the request for advice of the Flemish restoration council (mandatory for spatial-planning restoration measures) until the advice is given or its 45-day period expires. The title and timing state that the decision lapses if the minister does not decide within ninety days (plus sixty), without this suspension, so the lapse date for spatial-planning decisions (the most frequent case for construction companies) would be computed wrongly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Add to timing and title: \"the ninety days are suspended from the request for advice of the Vlaamse Herstelraad (spatial-planning cases) until the advice or the end of its 45-day period\"; also state that the extension notice must be sent within the initial ninety days.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 14 § 1, third paragraph, makes four requirements conditions of admissibility (\"op straffe van onontvankelijkheid\"): 1° name and domicile or company name and seat (with any election of domicile at counsel), 2° signature by the appellant or counsel with a written mandate unless counsel is a lawyer, 3° subject and arguments, 4° copy of the decision (not required via the measures register). The record lists only 3° and 4° and omits the seven-day regularisation procedure, so an appeal built from the record could be inadmissible.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "List all four admissibility conditions with the register exemption for 4°, and add the seven-day regularisation after a secured request.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition \"the minister may also decide on penalty payments already forfeited\" is not supported by e8; it comes from art. 14 § 5, second paragraph, and is a power of the minister rather than a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move to action or limitations and cite art. 14 § 5, second paragraph."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-391f553c98ca2eb8f841d157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c761ede7bd4616f2e73087bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ce53f04c9226d4540ca20d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-819b763c1ff82934c55f0c70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14e01bf6b56e7d02f3cf6193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5086fa5552281050bb9fa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d98b1883b38203f0524dcd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d6bac7e968f55fcce40a0da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1eb20661831b48aaa32aeaa3f79a99917505b2556b50065c95edeb61d4ebefb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies receive administrative restoration decisions for spatial-planning and environmental breaches in Flanders and can appeal under art. 14.",
+        "blind": true
+      },
+      "notes": "Twenty-day time bar, routes, suspensive effect and its exceptions, 90+60 days and lapse verified. Kaderdecreet arts. 98 and 102/2 checked; the limitation on the 45-day Handhavingscollege appeal is accurate. One appeal procedure; not split."
+    },
+    {
+      "propositionId": "lk-73f76e0c-e2f7-4865-bf49-bc99fbbb66fb",
+      "inputSha256": "104ceaf943caf435131a3d3b65bd71b1e487544eb8d5d58937877bbda8e9183e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 13 § 1 also provides that a request sent to a non-competent person or body is forwarded to the competent restoration authority, that a spatial-planning request fitting regional priorities can be passed to the regional inspector, and that a request covering both environmental and spatial-planning breaches must say so and is decided jointly. Kaderdecreet art. 96 also opens an appeal to the Handhavingscollege within 45 days against the final decision. These are not stated; the inadmissibility rule could be read without the forwarding rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Add the forwarding, transfer and combined-breach rules and the 45-day appeal in limitations."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The kind \"obligation\" fits poorly: art. 13 sets the procedure for an optional request by a harmed third party; the authority's duty is to notify its decision within sixty days.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e9"],
+          "proposedCorrection": "Consider kind \"procedure\" or \"deadline\" for the authority duty."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e5f7857b0b1c5a93b8674a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecc46eabb83423188ee081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b4639623f3c5c5728cfb6ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6793b8698d91cad06208b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-391f553c98ca2eb8f841d157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e6d84b6a0d8f39c7d23f1df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a04b348dab61a45307585196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d08f5c07aaa636206fbd2aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "104ceaf943caf435131a3d3b65bd71b1e487544eb8d5d58937877bbda8e9183e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A neighbour of a Flemish construction site can file such a request, leading to restoration or security measures against the company; the company is not the requester.",
+        "blind": true
+      },
+      "notes": "Routes, admissibility conditions 1°-2°, seven-day regularisation, sixty days and one-pending-request rule verified against art. 13 and Kaderdecreet art. 96."
+    },
+    {
+      "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+      "inputSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 17 § 3 is subsidiary: unclaimed goods may be sold or, only if sale is not possible, transferred free of charge to a third party or destroyed. The title (\"sold, given away or destroyed\") reads as free alternatives; the timing entry is worded the same way.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write \"sold or, if sale is not possible, transferred free of charge or destroyed\".",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Kaderdecreet art. 71 § 1, second paragraph, was amended with effect from 8 September 2026 (decree of 5 June 2026, art. 79) to empower the Government to regulate free transfer and destruction as well; art. 17 is unchanged, but the record should cite the current enabling text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the 8 September 2026 version of Kaderdecreet art. 71 § 1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f835b318c6f78e5c1cc394f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor equipment or materials removed from a Flemish site during ex officio execution of a restoration or security decision are handled under art. 17.",
+        "blind": true
+      },
+      "notes": "All three paragraphs verified; ninety and fourteen days, cost conditions and hazardous/perishable exception correct."
+    },
+    {
+      "propositionId": "lk-fdf047de-d842-4f20-89cb-af114da55468",
+      "inputSha256": "c03c663a82d4e07796dd6b92a26e99198e836d13ccb8c50ffd9052262ca4c5b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7.9.2/0/16, third paragraph, of the same article derogates from the invoice-date rule: for loans under art. 7.9.2/0/8, first paragraph, 2° and 5° (works on common parts of a building with an association of co-owners), the loan is paid out only on proof of specific calls for funds by the association; only where no association exists does the invoice rule apply. The action says \"subject to derogations\" but the exceptions array is empty, so the derogation is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception with a quote of art. 7.9.2/0/16, third paragraph, and its condition; state the eligible borrower categories by reference to art. 7.9.2/0/8.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The rule binds the energy house (energiehuis) that pays out the loan; the borrower is affected. For a construction company the practical effect is that its invoices dated before the loan application are not paid from the loan. The title is not self-contained (no article number, no actor).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"Energiebesluit art. 7.9.2/0/16 (version from 1 January 2026): the energy house pays the renovation loan (verbouwlening) only on invoices dated from the loan application, except common-parts loans paid on calls for funds\"; actor: energy house, affected borrower."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e12647bdc7177f90a6d9ee10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865aea62023f1ea43f94911e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c03c663a82d4e07796dd6b92a26e99198e836d13ccb8c50ffd9052262ca4c5b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors invoice works financed by the Flemish renovation loan; invoices dated before the application are not paid from the loan. The scheme has no closing date in the archived text; the decree of 29 May 2026 does not amend this article.",
+        "blind": true
+      },
+      "notes": "Article version from 1 January 2026 is the only one archived; no future version and no change by the Government decree of 29 May 2026 (checked). lk-0fa615ac covers the 36-month drawdown deadline of the same article, not the same rule."
+    },
+    {
+      "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+      "inputSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and actor do not say which premium: the art. 6.4.2 premium paid by electricity distribution system operators to customers who on 1 March 2021 had a decentralised production installation of at most 10 kVA (commissioned 2006-2020) under the annulled compensation scheme. The registration content (§ 3, 1° to 4°) is also not listed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"Energiebesluit art. 6.4.2 § 3 (closed): registration for the prosumer-tariff compensation premium (installations up to 10 kVA) had to be made via the DSO web application before 1 January 2023, failing which the application is inadmissible\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-867211b9b699b7721d8e0776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c984186de090aaf02f135bdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The registration window closed before 1 January 2023; no current obligation or entitlement for a construction company remains under this paragraph.",
+        "blind": true
+      },
+      "notes": "Art. 6.4.2 (version from 1 July 2022) is the only archived version; not amended by the decree of 29 May 2026. Closed period stated correctly. lk-42232b72 covers the one-per-EAN rule (§ 6), not a duplicate."
+    },
+    {
+      "propositionId": "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0",
+      "inputSha256": "31a42b778aa3dfb3d13882d5ac7e01549a748d6c7931ceb025fc91268385c0f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 6.7.2 applies only to owners, emphyteutic lessees or superficies holders of buildings, or electricity customers of those buildings, connected to the same offtake point with a gross electricity offtake of more than 1 GWh per calendar year from 2021, and only after a VEKA request for the horizontal roof area or other data needed to monitor the PV obligation of title VI, chapter VII, section II. The conditions array is empty and the title is generic, so the record reads as a duty for any building owner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition (offtake point with more than 1 GWh gross offtake per calendar year from 2021; VEKA request for roof area or other data for the section II PV obligation) with a quote of the first paragraph; title: \"Energiebesluit art. 6.7.2 (version from 5 July 2024): large electricity customers (> 1 GWh) and owners of their buildings provide data requested by VEKA within sixty days of receipt\".",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The kind is \"deadline\" but the timing array is empty; the sixty days run from the day after receipt of the request (calendar days). Art. 6.7.1 requires the data to be sent electronically.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Fill timing with the sixty-day period and add the electronic-delivery rule of art. 6.7.1 as context; link the twin rule for public organisations (art. 6.7.7, record lk-fbd8a1e7) as a related record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43f93f62f22d6f1caff09480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "31a42b778aa3dfb3d13882d5ac7e01549a748d6c7931ceb025fc91268385c0f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning a building on an offtake point above 1 GWh per year could receive such a VEKA request; most construction companies are below the threshold.",
+        "blind": true
+      },
+      "notes": "Art. 6.7.2 version from 5 July 2024 is the only archived version; not amended by the decree of 29 May 2026. Twin art. 6.7.7 (public organisations, 250/100 MWh) is a separate rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}
