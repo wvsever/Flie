@@ -292,6 +292,61 @@ class RequestHealthTest(Fixture):
 
 
 class WarmSweepTest(Fixture):
+    def test_dependency_order_parses_once_and_preserves_duplicate_and_cycle_order(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        def row(rid, deps):
+            return ("", f"{remote.REQUEST_DIR}/{rid}.json",
+                    json.dumps({"parameters": {"submissionRequestIds": deps}}).encode())
+        a, b, c, d, e = ["fr-" + str(uuid.uuid4()) for _ in range(5)]
+        rows = [row(a, [b]), row(c, []), row(b, []), row(b, [c]), row(d, [e]), row(e, [d])]
+        with mock.patch.object(cli, "request_dependencies", wraps=cli.request_dependencies) as parse:
+            ordered, cycles = cli.dependency_order(rows)
+        self.assertEqual(parse.call_count, len(rows))
+        self.assertEqual(ordered, [rows[1], rows[2], rows[0], rows[3], rows[4], rows[5]])
+        self.assertEqual(cycles, {d, e})
+
+    def test_read_only_branch_drain_answers_arrival_and_reuses_executor(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        first = self.request("packages.define", {"propositionIds": [pid(1)]})
+        later = self.request("bundle.review", {"propositionIds": [pid(2)]})
+        def push(body):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        push(first)
+        ex = self.runner()
+        process = cli.process_branch
+        visits = []
+        def arriving(*args, **kwargs):
+            count = process(*args, **kwargs)
+            visits.append(args[2])
+            if len(visits) == 1:
+                push(later)
+            return count
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex) as factory, \
+                mock.patch.object(cli, "process_branch", side_effect=arriving):
+            self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch, "--drain-passes", "3"]), 0)
+            self.assertEqual(factory.call_count, 1)
+        self.assertEqual(len(visits), 2)
+        for body in (first, later):
+            self.assertTrue(ex.store.exists(remote.response_path(body["requestId"])))
+
+    def test_pinned_or_state_changing_worker_cannot_drain_new_tips(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        for lane, extra in (("read-only", ["--commit", "a" * 40]), ("serialized", [])):
+            with self.assertRaisesRegex(SystemExit, "requires read-only lane and no pinned commit"):
+                cli.main(["--lane", lane, "process", "--branch", branch, "--drain-passes", "3", *extra])
+
     def test_expired_leases_reaped_even_if_request_enumeration_fails(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -412,6 +467,22 @@ class WarmSweepTest(Fixture):
 
 
 class PendingLaneRoutingTest(Fixture):
+    def test_preflight_fetches_no_main_and_missing_ref_is_not_transport_failure(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        args = argparse.Namespace(remote="origin")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "fetch_main") as main:
+            self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
+            main.assert_not_called()
+            self.assertIsNone(cli.fetch_request_tip(args, branch))
+        failed = mock.Mock(returncode=1, stderr=b"transport unavailable")
+        with mock.patch.object(cli.subprocess, "run", return_value=failed):
+            with self.assertRaisesRegex(claims.LedgerError, "transport unavailable"):
+                cli.fetch_request_tip(args, branch)
+
     def test_lightweight_route_pins_tip_and_later_heavy_request_remains_pending(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
