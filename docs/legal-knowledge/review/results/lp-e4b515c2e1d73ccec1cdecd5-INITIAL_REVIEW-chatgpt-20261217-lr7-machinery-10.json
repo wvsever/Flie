@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e4b515c2e1d73ccec1cdecd5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-lr7-machinery-10"
+  },
+  "baseCommit": "5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+  "startedAt": "2026-12-17T19:40:00Z",
+  "completedAt": "2026-12-17T19:42:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-68c4ec77-b73d-4c36-ac6b-f3ea345e8a73",
+    "lk-71d104b8-d8a2-4c3a-b03b-71d808b9695d",
+    "lk-7454d601-637b-49e3-9208-13713e327380",
+    "lk-7a34be22-cc90-4d10-98ca-1b9a7e10f630",
+    "lk-8c6312ab-355e-40c3-839f-f29e2bed2636",
+    "lk-98211f52-efaf-4b9f-ac54-f363b21e6214",
+    "lk-c5b1c21d-de3a-449a-8f76-958d9f9e3d1f",
+    "lk-cb2e0d9e-4ad0-46c9-b7f4-7e23347ea1ce",
+    "lk-e60271cd-d257-4fe5-a2a8-b4b890e0be39",
+    "lk-ea2b1591-2682-4971-9af0-46b468fd748c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-68c4ec77-b73d-4c36-ac6b-f3ea345e8a73",
+      "inputSha256": "beb3c3d5f704ebae036c557a5cccf7ca51ef396a61704f031e8e12e29523a1c5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Construction and manufacturing firms integrating partly completed machinery need product-scope assessment; no blanket CE declaration duty for partly completed machinery follows from Article 2.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0ec898dd83f2c6b195b09ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d07a6a8c47cda6892dbfd0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Article 2(1) partly completed machinery. Partly completed machinery is expressly within the Regulation. Article 2(2) exclusions and distinct Article 11 documentation and incorporation requirements must be considered separately."
+    },
+    {
+      "propositionId": "lk-71d104b8-d8a2-4c3a-b03b-71d808b9695d",
+      "inputSha256": "c1bf7693e8a4d5db50428b55248702381b5d8085e4362f8b66595fb78ae495c5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to conformity declarations in equipment procurement and to firms issuing declarations as manufacturers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09320fff757e20c748f67c46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e08b0506fe2aa93d2aeaca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bf2a541758b9d75ddae6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex V A point 7 dated technical references. The declaration identifies applied harmonised standards or common specifications and relevant dates, or other technical specifications and their dates. Partial application of harmonised standards or common specifications requires identification of parts used. The date for harmonised standards is the OJ publication date of the reference, not necessarily publication of the standard."
+    },
+    {
+      "propositionId": "lk-7454d601-637b-49e3-9208-13713e327380",
+      "inputSha256": "c9ad040f0d9e63dad48d16456a8789b0e1fdf806cf21e24c8b1d6945cb7c7121",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Construction firms manufacturing equipment for own use or otherwise acting as manufacturers may owe both duties; ordinary operators do not.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The extracted text combines distinct separately testable duties; no substantive legal error established.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Article 10(2) pre-market technical documentation and assessment. Annex IV A documentation and the applicable Article 25 assessment must precede placement or commissioning; the manufacturer may arrange the assessment. Both obligations are correct but separately testable."
+    },
+    {
+      "propositionId": "lk-7a34be22-cc90-4d10-98ca-1b9a7e10f630",
+      "inputSha256": "a5a11d0a49b8771ea6350244b2471db13e1f339b346aa2779401dd8b0e820c81",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Manufacturers and own-brand suppliers need risk-dependent post-market processes. Product users may benefit indirectly from recall information.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The extracted text combines distinct separately testable duties; no substantive legal error established.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Article 10(4) risk-based sampling and registers. Sampling and investigation are required where appropriate in view of product risks; complaint, nonconformity and recall registers and distributor information are required where necessary. The proposition preserves both qualifiers but combines distinct administrative duties."
+    },
+    {
+      "propositionId": "lk-8c6312ab-355e-40c3-839f-f29e2bed2636",
+      "inputSha256": "91e6cdcc1bf2c2139e8b31185da40cc611e32f9588a9f560f6a967af62bf2d7d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant when a construction company becomes a manufacturer and indirectly when evaluating procurement declarations.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09320fff757e20c748f67c46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e08b0506fe2aa93d2aeaca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bf2a541758b9d75ddae6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex V A point 4 declaration responsibility. The EU declaration of conformity is issued under the manufacturer's sole responsibility. Participation of a notified body does not transfer that responsibility."
+    },
+    {
+      "propositionId": "lk-98211f52-efaf-4b9f-ac54-f363b21e6214",
+      "inputSha256": "a8c3bb4e47d9a1a2684e2ae2113c21dd4762543bb154ba17a606ad2a73f3c0f1",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Directly relevant to firms importing machinery from third countries for placement on the EU market, subject to the actual supply-chain facts.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3df66fcf0df5610ae4acf6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59a6ba579520b939290b93d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e69869231e5df9b975c201c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Article 3(20) importer definition. Importer is a natural or legal person established in the Union placing an in-scope product from a third country on the Union market. Distinct from a distributor and from ordinary intra-Union purchasers."
+    },
+    {
+      "propositionId": "lk-c5b1c21d-de3a-449a-8f76-958d9f9e3d1f",
+      "inputSha256": "388910c7946a37687a7472b48f3da0d3bffe4f95844832f8a45a740f19d452ce",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to machinery suppliers' documentation and purchasers comparing safety and emissions data; not a universal contractor obligation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The extracted text combines distinct separately testable duties; no substantive legal error established.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1937bddb8e8c74f656aabbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb8fc99edac259e8dd3db0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a4158c9e4b2e399c7e1c241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 1.7.5 sales documentation. Sales descriptions must not contradict instructions on health and safety, and performance descriptions must contain the same emission information. The second requirement is conditional on describing performance, and the two obligations are distinguishable."
+    },
+    {
+      "propositionId": "lk-cb2e0d9e-4ad0-46c9-b7f4-7e23347ea1ce",
+      "inputSha256": "33872f535dbed76edda52986601c47a9aa6b45f320047ef8ad79190395d75c46",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to machinery scope assessments and compliance classification where several product regulations may overlap; specific risk coverage must be verified case by case.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b0e134076ada95670aebc6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Article 9 more specific EU harmonisation legislation. Disapplication is limited to the risks already covered by more specific Union harmonisation legislation, not the whole product merely because another act exists."
+    },
+    {
+      "propositionId": "lk-e60271cd-d257-4fe5-a2a8-b4b890e0be39",
+      "inputSha256": "971dd9f619da00e6c0eab4dd5c2f2461c81600d61be2fcf83c368101b15ff8cd",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to construction equipment manufacturers, including own-use manufacturers. Ordinary operators do not choose conformity modules solely because they use machinery.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c15c353d745fdc07e27fd082",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cccdbacd32882910694754a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c627a2ccb59779ce245ddb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Article 6(1) Annex I Parts A and B procedures. Part A maps to Article 25(2), Part B to Article 25(3). The proposition correctly states the mapping and does not choose a specific procedure; actual classification and procedure selection require the current Annex I and Article 25 conditions."
+    },
+    {
+      "propositionId": "lk-ea2b1591-2682-4971-9af0-46b468fd748c",
+      "inputSha256": "d9af520095119f35b2af1869469125c9eef648b5bbf1f4ddcbe02ad25ccfd560",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to equipment commissioning records and manufacturer duties triggered by first intended use, rather than every equipment deployment.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4925c4bee0b782875a8f1d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3df66fcf0df5610ae4acf6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59a6ba579520b939290b93d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Article 3(13) first putting into service. First use in the Union for the intended purpose defines putting into service of machinery or related products. Subsequent use and ordinary purchase are not necessarily the first commissioning event."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.3
+    }
+  ],
+  "notes": "Independent classification of ten restricted supply-chain and conformity records. Archived operative passages and relevant surrounding context examined. No remediation, promotion or acceptance vote; uniqueness remains unknown."
+}
