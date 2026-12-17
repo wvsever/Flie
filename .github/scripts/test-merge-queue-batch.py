@@ -368,6 +368,50 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(len(writes), 1)
         self.assertEqual(q.sleep.call_count, 6)
 
+    def test_batch_runner_wait_reservation_is_bounded_without_shortening_active_ci(self):
+        now = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        run = {"created_at": (now - datetime.timedelta(minutes=11)).isoformat(), "status": "queued"}
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": [run]}), notice=Mock(),
+                            ci_approval_state=Mock(return_value=("pending", [run], [])),
+                            latest_run=Mock(return_value=run), now=lambda: now,
+                            parse_time=datetime.datetime.fromisoformat, datetime=datetime,
+                            CI_QUEUE_WAIT_MINUTES=10, CI_STUCK_MINUTES=120)
+        for workflow in ("ci.yml", "legal-quality.yml"):
+            for status in ("queued", "requested", "waiting", "pending"):
+                with self.subTest(workflow=workflow, status=status):
+                    run["status"] = status
+                    with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "CI_RUNNER_WAIT_EXHAUSTED"):
+                        batch.group_ci(q, source(), workflow)
+            run["status"] = "in_progress"
+            self.assertEqual(batch.group_ci(q, source(), workflow), "busy")
+        run["status"] = "queued"
+        run["created_at"] = (now - datetime.timedelta(minutes=10)).isoformat()
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "busy")
+        run["status"] = "in_progress"
+        run["created_at"] = (now - datetime.timedelta(minutes=121)).isoformat()
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "CI_STUCK"):
+            batch.group_ci(q, source(), "ci.yml")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_existing_commit_tree_verification_avoids_remote_write_but_requires_exact_match(self):
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        store = SimpleNamespace(combined_tree=Mock(return_value=OLD))
+        changes = [{"path": "docs/a.md", "sha": A, "mode": "100644", "type": "blob"}]
+        q = SimpleNamespace(api=Mock(return_value={"tree": {"sha": OLD},
+                            "parents": [{"sha": sha} for sha in (BASE, A, B)]}))
+        with patch.object(batch, "local_store", return_value=store):
+            tree = batch.verified_tree(q, BASE, changes, existing_commit=True)
+            self.assertEqual(tree, OLD)
+            store.combined_tree.assert_called_once_with(BASE, changes)
+            q.api.assert_not_called()
+            self.assertTrue(batch.commit_matches(q, A, data, tree))
+            q.api.return_value["tree"]["sha"] = B
+            self.assertFalse(batch.commit_matches(q, A, data, tree))
+            q.api.return_value["tree"]["sha"] = OLD
+            q.api.return_value["parents"].reverse()
+            self.assertFalse(batch.commit_matches(q, A, data, tree))
+            self.assertTrue(all(c.args[0] == "GET" for c in q.api.call_args_list))
+
     def test_group_uses_shared_approval_recovery_and_never_dispatches_hidden_run(self):
         pr = source()
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}), notice=Mock(),

@@ -101,6 +101,25 @@ class ReviewBlockerIndexTests(unittest.TestCase):
 
 
 class RemediationCandidateDiscoveryTests(unittest.TestCase):
+    def test_planning_pins_are_bounded_deterministic_and_target_bound(self):
+        from legalfactory import improvement
+        candidates = [{"propositionId": f"p{i:02}", "propositionDigest": f"d{i}",
+                       "priority": "P0" if i < 10 else "P1",
+                       "findingTargetsSha256": f"f{i}"} for i in range(23)]
+        pins = improvement.discovery_planning_packages(candidates, "2026-12-17")
+        self.assertEqual([len(p["members"]) for p in pins], [10, 10, 3])
+        self.assertEqual(pins, improvement.discovery_planning_packages(list(reversed(candidates)), "2026-12-17"))
+        self.assertEqual([m["id"] for p in pins for m in p["members"]],
+                         [c["propositionId"] for c in candidates])
+        self.assertTrue(all(p["scope"].startswith("remediation-discovery-input:") for p in pins))
+        candidates[0]["findingTargetsSha256"] = "changed"
+        changed = improvement.discovery_planning_packages(candidates, "2026-12-17")
+        self.assertNotEqual(pins[0]["packageId"], changed[0]["packageId"])
+        self.assertEqual(pins[1:], changed[1:])
+        self.assertNotEqual(pins[1]["packageId"],
+                            improvement.discovery_planning_packages(candidates, "2026-12-18")[1]["packageId"])
+        self.assertEqual(improvement.discovery_planning_packages([], "2026-12-17"), [])
+
     def test_only_eligible_corrections_are_reported_with_stable_identity(self):
         from legalfactory import improvement
         finding = {"observationId":"lf-1", "resultReference":"review.json",
@@ -537,6 +556,34 @@ class FindingLedgerTests(unittest.TestCase):
         q["assessments"].append(a)
         history["lk-test"].extend([improvement, final])
         return p, rows, history, a, indexed, final
+
+    def test_correction_followups_distinguish_bare_pass_and_verified_link(self):
+        p, rows, history, a, indexed, final = self.resolution_fixture()
+
+        def report():
+            return mod.finding_ledger.build(p, rows, history)
+
+        def action():
+            observation = report()["observations"][0]
+            followup, = observation["correctionFollowups"]
+            return followup["nextAction"]
+
+        self.assertEqual(action(), "NO_FOLLOWUP_VERIFIED_LINK")
+        a["staleReasons"] = ["SOURCE_DIGEST_CHANGED_OR_MISSING"]
+        self.assertEqual(action(), "REVERIFY_EXISTING_RESOLUTION_LINK")
+        a["staleReasons"] = []
+        del a["findingResolutions"]
+        self.assertEqual(action(), "INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED")
+        self.assertEqual(report()["summary"]["correctionFollowupCounts"],
+                         {"INDEPENDENT_FINDING_LINK_REVIEW_REQUIRED": 1})
+        self.assertEqual(report()["summary"]["verifiedClosures"], 0)
+        final["actor"]["sessionId"] = "writer"
+        self.assertEqual(action(), "INDEPENDENT_FINAL_REVIEW_REQUIRED")
+        final["actor"]["sessionId"] = "reviewer-b"
+        final["item"]["disposition"] = "REJECT"
+        self.assertEqual(action(), "RECONCILE_ADVERSE_REVIEW_OR_CONFLICT")
+        p["records"][0]["propositionDigest"] = "c"
+        self.assertEqual(action(), "REASSESS_CHANGED_OUTPUT_DIGEST")
 
     def test_explicit_final_resolution_and_stale_reopening(self):
         p, rows, history, a, indexed, final = self.resolution_fixture()
