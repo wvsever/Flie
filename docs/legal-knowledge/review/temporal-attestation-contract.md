@@ -24,3 +24,35 @@ Baseline: quality pipeline 49756122578 at 490691560c26 (7,991 propositions, 1,18
 - A linked independent reviewer result must already be published by the submitting reviewer; there is no separate temporal-only review result protocol yet. This intentionally does not generate PASS or new semantic review records. Projection use remains fail-closed until publication provenance is consumable from the pinned corpus and selective projection/conflict handling is implemented.
 
 The source registry reader now preserves its actual verification status instead of dropping it; missing status remains missing, never inferred.
+
+
+## Deterministic temporal review preparation
+
+`temporal.define` also emits a read-only `temporal-review.json` response artifact.
+The response includes its canonical manifest digest, assessment count and
+preparation blocker count. The manifest binds the existing package and base
+commit, requested date, registry digest, historical assessment and original
+review hashes, exact dimension and dependency digests, declared validity fields,
+original findings, reviewed/unread sources and indexed passage candidates.
+
+Passage candidates identify the exact per-source index file and row hash,
+source hash, authority, verification status and publisher version (including
+the explicit empty version). Missing or inconsistent bindings are reported,
+not synthesized. The original evidence and any declared dates are leads,
+not independently verified legal events. The manifest is not exhaustive
+amendment discovery or proof of continuous legal force.
+
+A reviewer must independently investigate publication, commencement,
+application, amendment, repeal, transitional conditions and continuity of each
+bound dimension, obtain missing authoritative evidence and use the existing
+exclusive REVIEWER claim and fenced submission protocol. The preparation
+artifact never contains an authored attestation, grants approval, resolves
+findings or changes eligibility. No claim is created by preparation; claim
+revalidation does not regenerate the artifact. Re-run temporal.define against
+current main if the evidence or assessment changes.
+
+The existing maximum of ten assessments and one assessment per proposition
+remains unchanged. The manifest is a response artifact, not a published corpus
+record; identical inputs produce the same canonical manifest digest. Hosted
+regression checks cover deterministic preparation and missing passage
+diagnostics alongside the existing fenced submission and publication test.

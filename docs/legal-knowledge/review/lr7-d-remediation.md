@@ -58,6 +58,23 @@ Contextual and future-sector material legal defects may be routed to an IMPROVER
 
 After an acquisition/indexing batch, the existing unified LR7 quality pipeline automatically publishes an advisory `lr7-source-rechecks` artifact, using the evidence-validated projection and inventory from its exact checkout. No claim ledger is used in CI; the candidate packages are not authorization to act. To obtain live claimable work, call `remediation.discover` with `asOf` and optionally `sourceIds` (up to 50 exact registered IDs). Omitting `sourceIds` discovers all matching indexed sources, so a missed acquisition notification does not require reconstructing an acquisition batch. Explicit IDs still filter selection without changing package identities. It returns targeted, stable per-proposition recheck packages, using current source/index digests and existing assessment bindings. Source availability alone does not clear a historical blocker. Use the same `plan.json` response to claim the recheck as REVIEWER and subsequently re-run `remediation.plan` after publication. Completed identical recheck packages are not repeatedly dispatched. Unresolved labels without authoritative identifiers remain explicitly blocked. A source-restricted dimension can be replaced only by a linked independent assessment of the same scope; unchanged dimensions remain usable. The automatic report and remote discovery are read-only; neither downloads sources, grants claims, performs reviews, nor clears findings. The remote executor reconstructs the live plan from repository state and checks the ledger; only its response can be used to acquire a claim.
 
+### Automatic material remediation candidate discovery
+
+The existing LR7 quality workflow runs discovery on assessment and indexed-source
+changes and nightly. Its source-rechecks artifact now also includes
+`remediationCandidates`, a compact priority-ordered list of records the same
+LR7-D planner routes to IMPROVE, including the current proposition digest,
+material observation IDs and the hash of the exact finding targets. It is
+advisory (no live claim ledger); no package, review or approval is issued.
+Unfiltered remote `remediation.discover` returns the same list in plan.json,
+using the live claim ledger; explicit source filters retain source-only
+semantics. To act, define a package of at most ten candidate IDs using
+`packages.define`, verify the current member digests, then invoke
+`remediation.plan` with that response and obtain an exclusive IMPROVER claim
+through the existing claim-time revalidation. Changed or blocked candidates
+must be re-planned. The report never authorizes retrieval promotion or
+independent finding closure.
+
 ### Scoped source blockers in remediation.plan
 
 The planner now exposes `sourceBlockers` and per-linked-finding `remediationEligible` / `blockingReasons`. Only explicitly future-domain relevance gaps, not also referenced by core dimensions, construction relevance, unread sources or open findings, can be nonblocking for an otherwise independently authorized construction correction. Unclassified gaps remain blocking. No inference of finding-level independence from free text is allowed. All unresolved references, structural/graph checks, review conflicts, digest checks and exclusive claims remain mandatory. A correction does not change readiness or rejected retrieval restrictions; the unresolved future-domain source still requires independent review. Claim acquisition re-evaluates the authoritative projection for the actual claim date, not the date originally pinned by the package.
