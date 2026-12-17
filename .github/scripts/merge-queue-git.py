@@ -7,6 +7,7 @@ The GitHub tree API independently materializes the tree before publication.
 import base64
 import hashlib
 from collections import OrderedDict
+from functools import wraps
 import json
 import os
 from pathlib import Path
@@ -75,6 +76,37 @@ def raw_diff(raw, limit):
     return changes
 
 
+
+def profile_git(operation):
+    """Record fixed-name aggregate timings, never arguments or subprocess output."""
+    def decorate(function):
+        @wraps(function)
+        def timed(self, *args, **kwargs):
+            family = operation
+            if family == "command":
+                family = "command:" + (args[0] if args and args[0] in {
+                    "init", "config", "fetch", "cat-file", "rev-parse", "ls-tree", "diff-tree",
+                    "merge-base", "rev-list", "read-tree", "hash-object", "update-index", "write-tree"
+                } else "other")
+            started = time.monotonic()
+            outcome = "success"
+            try:
+                return function(self, *args, **kwargs)
+            except BaseException:
+                outcome = "failure"
+                raise
+            finally:
+                elapsed = max(0, time.monotonic() - started)
+                row = self.timings.setdefault(family, {"calls": 0, "seconds": 0.0, "maxSeconds": 0.0,
+                                                       "outcomes": {"success": 0, "failure": 0}})
+                row["calls"] += 1
+                row["seconds"] += elapsed
+                row["maxSeconds"] = max(row["maxSeconds"], elapsed)
+                row["outcomes"][outcome] += 1
+        return timed
+    return decorate
+
+
 class GitStore:
     def __init__(self, remote, token="", *, max_files=None, timeout=None, max_mib=None):
         self.temp = tempfile.TemporaryDirectory(prefix="flie-queue-git-")
@@ -90,15 +122,24 @@ class GitStore:
         self.combined_trees = OrderedDict()
         self.navigation_snapshot = None
         self.fetches = 0
+        self.timings = {}
+        self.cache_hits = {"compare": 0, "combined_tree": 0}
         self.run("init", "--bare", "--template=", str(self.gitdir), init=True)
         self.run("config", "remote.origin.url", remote)
         self.run("config", "remote.origin.promisor", "true")
         self.run("config", "remote.origin.partialclonefilter", "blob:none")
         self.run("config", "gc.auto", "0")
 
+    def timing_snapshot(self):
+        return {"operations": {name: {"calls": row["calls"], "seconds": round(row["seconds"], 3),
+                                     "maxSeconds": round(row["maxSeconds"], 3), "outcomes": dict(row["outcomes"])}
+                               for name, row in sorted(self.timings.items())},
+                "cacheHits": dict(self.cache_hits), "fetches": self.fetches}
+
     def close(self):
         self.temp.cleanup()
 
+    @profile_git("command")
     def run(self, *args, data=None, index=None, fetch=False, init=False):
         # Do not inherit Git configuration, credential helpers, hooks, replace
         # refs, alternate object stores, or runner secrets other than fetch auth.
@@ -173,11 +214,13 @@ class GitStore:
                                  "--no-renames", "--no-ext-diff", "--no-textconv", base, head),
                         self.max_files)
 
+    @profile_git("compare")
     def compare(self, base, head):
         oid(base)
         oid(head)
         key = (base, head)
         if key in self.comparisons:
+            self.cache_hits["compare"] += 1
             self.comparisons.move_to_end(key)
             return self.comparisons[key]
         self.ensure(base)
@@ -196,6 +239,7 @@ class GitStore:
             self.comparisons.popitem(last=False)
         return result
 
+    @profile_git("read_blobs")
     def read_blobs(self, shas):
         """Read only explicitly named blobs; never checkout source code.
 
@@ -246,6 +290,7 @@ class GitStore:
         check(offset == len(raw), "unexpected trailing blob data")
         return result
 
+    @profile_git("combined_tree")
     def combined_tree(self, root, changes):
         oid(root)
         check(0 < len(changes) <= self.max_files, "combined tree exceeds file bound")
@@ -264,6 +309,7 @@ class GitStore:
         # The caller still independently materializes the tree via GitHub.
         key = (root, tuple(sorted(expected.items())))
         if key in self.combined_trees:
+            self.cache_hits["combined_tree"] += 1
             self.combined_trees.move_to_end(key)
             return self.combined_trees[key]
         with tempfile.TemporaryDirectory(dir=self.root) as directory:
