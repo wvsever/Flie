@@ -1,0 +1,1488 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-118ebe00696950f24ddb117c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-reach-a2"
+  },
+  "baseCommit": "5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+  "startedAt": "2026-12-17T16:51:36Z",
+  "completedAt": "2026-12-17T19:39:58.858Z",
+  "assigned": [
+    "lk-0ab708f1-e3b9-4c69-a950-1358343f88ae",
+    "lk-1361f75e-c60f-4a3c-9d47-b44cbc38b977",
+    "lk-26710c3b-33f2-4c30-8f47-5c62503ad74b",
+    "lk-2c7af1a0-3463-4f20-a685-7f819b6e4a4b",
+    "lk-2d709c33-eac0-4b82-9a9d-bd1f6efdb683",
+    "lk-42162237-8059-4cb0-8d9e-b91117d4a7b3",
+    "lk-431c0d34-930d-4c80-b08d-c952c17de478",
+    "lk-4639d86b-3c78-4b24-a183-4e207769216c",
+    "lk-5064c1d3-a57c-4546-a309-b273a0bd8603",
+    "lk-516b4bde-b5d7-46e8-8621-5b3cd7fae6e1",
+    "lk-5187e591-c00e-4981-b8e4-8ac076788797",
+    "lk-518ff733-4d4a-459d-bb7e-adb581fa379a",
+    "lk-6129fbf1-0490-4d2b-bf94-482446022ef9",
+    "lk-6e7543ae-a8b8-4ed0-9da7-f199ff5bb1d4",
+    "lk-857e1f06-a9b9-4113-af58-28e1e9da237e",
+    "lk-9025590e-b3b6-44d1-bacf-77f84de113a4",
+    "lk-9ea29446-7e51-46c1-8c20-ad2826bafc34",
+    "lk-a9db5e49-f741-481d-9e45-53f92e7f7339",
+    "lk-bf40d693-6ca9-4c58-bf64-311b80a873d7",
+    "lk-d0b1602f-29f0-424b-b7bc-2b47c9ef759d",
+    "lk-e2ebcc62-aab7-4648-9d8e-978aa681f3b4",
+    "lk-e2fb8760-a477-410e-a3af-f8891062d1f6",
+    "lk-e916682f-e4ca-46d8-92a4-87c22d535b80",
+    "lk-ea3f66f7-72b3-4ba8-b179-8c411b62a9a0",
+    "lk-f4d18b32-0b51-4e16-bd7d-927af69a3c52"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ab708f1-e3b9-4c69-a950-1358343f88ae",
+      "inputSha256": "5a53ab4a0747b30852379d753f2c6d0750b433190375956ab8fb49d5f5dc0a29",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Indirect relevance through chemical safety reports, risk management and SDS for substances procured or used by construction companies; the cited duty is the registrant's, not every contractor's.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action omits the express requirement to cover every identified use, and relies on an unresolved external list for the hazard trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e686d71f5593fea7c13c3ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7a92a8b7357a56d3b91b987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-734648b22cc37af92c773805",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify the full enumerated hazard categories and CLP version, all identified uses, Annex I and Article 14(5) health-risk exclusions. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 14(4) triggers additional exposure assessment and risk characterisation for the specified CLP hazard classes/categories or PBT/vPvB conclusions. The following sentence requires the scenarios/categories, exposure assessment and risk characterisation to cover every identified use of the registrant. Verify the full enumerated hazard categories and CLP version, all identified uses, Annex I and Article 14(5) health-risk exclusions. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5a53ab4a0747b30852379d753f2c6d0750b433190375956ab8fb49d5f5dc0a29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1361f75e-c60f-4a3c-9d47-b44cbc38b977",
+      "inputSha256": "00b545350f2dcbda6a2cb2c7b539359ae503d4d4f19f9bf5c461031ce431eea1",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Institutional Member State enforcement duty; contextual for construction compliance research, not a construction company reporting or sanction-setting obligation.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef3d1ca12d04abe627d11629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce875b75d09eebce98114e0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f46cf1fe7645ac8e995d519",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify Article 117(1) reporting frequency, applicable enforcement period and relevant national implementation. Separate Forum and Commission duties are not the Member State's report content obligation. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 127 requires the Article 117(1) Member State report to include official inspections, monitoring, sanctions and other enforcement measures under Articles 125–126 from the previous period; common issues are agreed by the Forum and the Commission makes reports available to the Agency and Forum. Verify Article 117(1) reporting frequency, applicable enforcement period and relevant national implementation. Separate Forum and Commission duties are not the Member State's report content obligation. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "00b545350f2dcbda6a2cb2c7b539359ae503d4d4f19f9bf5c461031ce431eea1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-26710c3b-33f2-4c30-8f47-5c62503ad74b",
+      "inputSha256": "c0f5efc9fd60879108723a9f2bd4b404e76113870011189390cfffd232025190",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Indirect relevance through chemical safety reports, risk management and SDS for substances procured or used by construction companies; the cited duty is the registrant's, not every contractor's.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-734648b22cc37af92c773805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e686d71f5593fea7c13c3ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-836c0bba65bc3ee21f898de2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify the registrant's assessment scope, actual risk measures and Article 31 SDS triggers; downstream user and employer duties are separate. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 14(6) requires the registrant to identify and apply adequate measures controlling risks found in the chemical safety assessment, and recommend them where appropriate in Article 31 SDS. Article 14(5) separately excludes some end-use human-health risks from the report. Verify the registrant's assessment scope, actual risk measures and Article 31 SDS triggers; downstream user and employer duties are separate. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c0f5efc9fd60879108723a9f2bd4b404e76113870011189390cfffd232025190",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2c7af1a0-3463-4f20-a685-7f819b6e4a4b",
+      "inputSha256": "8be2e7d0ed339b320c5faf990e783f9450c8baf5f8db07b9ece1c662a473731c",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Indirect relevance through chemical safety reports, risk management and SDS for substances procured or used by construction companies; the cited duty is the registrant's, not every contractor's.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The conditions omit the decisive >=10 tonnes per year per registrant threshold; they would suggest that every registration triggers the assessment and report regardless of quantity. Article 14(2) exceptions also need operative treatment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7a92a8b7357a56d3b91b987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720050bebbeb8c179b77d97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e686d71f5593fea7c13c3ec6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify applicable registration, annual tonnage per registrant, mixture concentration exemptions and occupational health law. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 14(1) requires a chemical safety assessment and report for each substance subject to the chapter's registration requirements at >=10 tonnes annually per registrant. Article 14(2) excludes substances in mixtures below the applicable CLP lower limit or 0.1% by weight where Annex XIII criteria apply. Verify applicable registration, annual tonnage per registrant, mixture concentration exemptions and occupational health law. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8be2e7d0ed339b320c5faf990e783f9450c8baf5f8db07b9ece1c662a473731c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2d709c33-eac0-4b82-9a9d-bd1f6efdb683",
+      "inputSha256": "775ebe3559ab75a797977166941ca71571ba668da1e19cce1c3efe3c4bb7a9af",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist registration of isolated chemical synthesis intermediates; ordinary construction use or transport does not establish manufacturer/importer status.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The conditions state tonnage and intermediate type but not the expressly mandatory Article 18(4) controlled-conditions precondition for applying paragraph 3. The limitation to read paragraph 4 is not an operative condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0414450a9dcf1dbda58be7dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71887bf5894e488840a8860b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6616d289fd5bbfc9671cb69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify intermediate identity, >1000 tonnes threshold per actor, Article 18(4) confirmation and all strictly controlled conditions. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 18(3) requires Annex VII information in addition to Article 18(2) for transported isolated intermediates above 1000 tonnes annually per manufacturer/importer. Article 18(4) expressly limits both paragraphs 2 and 3 to confirmed strictly controlled conditions; otherwise Article 10 applies. Verify intermediate identity, >1000 tonnes threshold per actor, Article 18(4) confirmation and all strictly controlled conditions. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "775ebe3559ab75a797977166941ca71571ba668da1e19cce1c3efe3c4bb7a9af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-42162237-8059-4cb0-8d9e-b91117d4a7b3",
+      "inputSha256": "d54c64714ef18af9c7ddc601db1c986f05f032974648e9a47b9283ccd61a7364",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Historical phase-in transition only; contextual for legacy registration history, not a current construction obligation or exemption.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c34d22262a0a61df6ed9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-341c45e042fe69bf56dc0249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b45a3473a9f5728a0736590",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Historical window ended on the stated date; verify actual historical status, tonnage, manufacture/import and Article 23(5) if analysing articles. Do not treat as current exemption. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 23(3) temporarily disapplied Articles 5, 6, 7(1), 17, 18 and 21 until 1 June 2018 for qualifying phase-in substances manufactured/imported at least once after 1 June 2007 at >=1 tonne annually per actor. Paragraphs 4–5 concern earlier submission and adapted article registration. Historical window ended on the stated date; verify actual historical status, tonnage, manufacture/import and Article 23(5) if analysing articles. Do not treat as current exemption. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d54c64714ef18af9c7ddc601db1c986f05f032974648e9a47b9283ccd61a7364",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-431c0d34-930d-4c80-b08d-c952c17de478",
+      "inputSha256": "e1cbe021e2e8ee432a18374820eab48a1c702c97bc6ccf2cd95213ac8f56ee1b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist chemical testing and evidence generation; upstream chemical hazard information may inform construction procurement but the contractor is not automatically a testing actor.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-720050bebbeb8c179b77d97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b714fe707e5f3abcb0b2d9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7a92a8b7357a56d3b91b987",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify current successor animal-testing legislation, recognised standards and applicability to the specific test; not an installer testing duty. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 13(4) requires toxicological/ecotoxicological tests and analyses to comply with GLP under Directive 2004/10/EC or internationally recognised equivalent standards and applicable animal-testing legislation. The archived reference to Directive 86/609/EEC requires successor-law verification. Verify current successor animal-testing legislation, recognised standards and applicability to the specific test; not an installer testing duty. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e1cbe021e2e8ee432a18374820eab48a1c702c97bc6ccf2cd95213ac8f56ee1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4639d86b-3c78-4b24-a183-4e207769216c",
+      "inputSha256": "44522b3609adb55f3bbe34414ced03fd52000c870267ff5f79c89fe423ebc9a3",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist chemical testing and evidence generation; upstream chemical hazard information may inform construction procurement but the contractor is not automatically a testing actor.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bb0fb8b366ddc6a2525dbc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b45a3473a9f5728a0736590",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8182ccee3b1d0893583ffe2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify existing studies, access rights and endpoint-specific Annex XI adaptations; both obligations are distinguishable. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 25(1) restricts vertebrate testing to last resort and requires measures preventing duplication of other tests. Article 26(3) separately prohibits repetition of specified existing vertebrate studies, with access under Article 27. Verify existing studies, access rights and endpoint-specific Annex XI adaptations; both obligations are distinguishable. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "44522b3609adb55f3bbe34414ced03fd52000c870267ff5f79c89fe423ebc9a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5064c1d3-a57c-4546-a309-b273a0bd8603",
+      "inputSha256": "2a0ed1f1d8702d506f3da641991f1b4ed2ba4611229d6637e8776c1f9937c5b7",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist registration of isolated chemical synthesis intermediates; ordinary construction use or transport does not establish manufacturer/importer status.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71887bf5894e488840a8860b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ddf88b68ba5a56e56f92be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0414450a9dcf1dbda58be7dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify Article 3 intermediate definition, Article 2 exemptions, actual manufacture/import and quantity; Article 18(4) governs reduced dossier requirements. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 18(1) requires a manufacturer/importer of a transported isolated intermediate at >=1 tonne annually to register it with the Agency. Paragraphs 2–4 address dossier content and controlled conditions rather than eliminating the paragraph 1 registration trigger. Verify Article 3 intermediate definition, Article 2 exemptions, actual manufacture/import and quantity; Article 18(4) governs reduced dossier requirements. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2a0ed1f1d8702d506f3da641991f1b4ed2ba4611229d6637e8776c1f9937c5b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-516b4bde-b5d7-46e8-8621-5b3cd7fae6e1",
+      "inputSha256": "a80f9ea41859818b2b0e5b932da9c132a65ca146dfedc68f17c92e2d282fbb03",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist registration of isolated chemical synthesis intermediates; ordinary construction use or transport does not establish manufacturer/importer status.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c579e5dd96f1bf075798743d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7345a4d44e4ba4e1115ea897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40ddf88b68ba5a56e56f92be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify on-site isolated intermediate identity, manufacturing role, annual amount and Article 2 exemptions. Distinguish basic registration from reduced data regime. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 17(1) requires each manufacturer of on-site isolated intermediates at >=1 tonne annually to register. Article 17(3) restricts the paragraph 2 reduced dossier to confirmed strictly controlled manufacture/use throughout the lifecycle; Article 10 otherwise applies. Verify on-site isolated intermediate identity, manufacturing role, annual amount and Article 2 exemptions. Distinguish basic registration from reduced data regime. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a80f9ea41859818b2b0e5b932da9c132a65ca146dfedc68f17c92e2d282fbb03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5187e591-c00e-4981-b8e4-8ac076788797",
+      "inputSha256": "9a20c05364d6a0c031bbdb972cd9ae5b0a7f3b7f66f68313db3429c8c8b12681",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Upstream chemical registration administration; conditionally relevant only if a construction entity actually assumes the distinct registrant/manufacturer/importer role.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action captures updating and submitting but omits the express own-initiative and without-undue-delay requirement. The specific implementing deadline has not been verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1fdaf8099b266e9e7d5c73e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92203b7c1c726290f6f98d46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3c1aadb64c7ea5dad65567f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify implementing update deadlines, actual registration and change, and whether other triggers independently apply. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 22(1)(a) requires the registrant on its own initiative and without undue delay to update and submit relevant new information after any change of status or identity, including name or address. Other triggers appear in points (b)–(i). Verify implementing update deadlines, actual registration and change, and whether other triggers independently apply. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9a20c05364d6a0c031bbdb972cd9ae5b0a7f3b7f66f68313db3429c8c8b12681",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-518ff733-4d4a-459d-bb7e-adb581fa379a",
+      "inputSha256": "75d2b80791360a56c3fab29e78eddd61da74a97ca39e007657986656a4afde8e",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Upstream chemical registration administration; conditionally relevant only if a construction entity actually assumes the distinct registrant/manufacturer/importer role.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1850c3209b2c5ac8e94a49d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-664257a2900e221691598b92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cad456b4756ff0ced7ebc03a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify actual ECHA notice and deadline, additional information, and distinguish completeness rejection from scientific evaluation and appeal. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 20(2) requires the registrant to complete and resubmit by the reasonable deadline specified by ECHA; failure causes rejection without refund. The completeness check is not a scientific quality determination, and Article 20(5) provides appeal routes. Verify actual ECHA notice and deadline, additional information, and distinguish completeness rejection from scientific evaluation and appeal. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "75d2b80791360a56c3fab29e78eddd61da74a97ca39e007657986656a4afde8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6129fbf1-0490-4d2b-bf94-482446022ef9",
+      "inputSha256": "b916251c338568b57e574400d57507c668792b0c04b53f800f25429cb41c9a08",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Institutional Member State enforcement duty; contextual for construction compliance research, not a construction company reporting or sanction-setting obligation.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce875b75d09eebce98114e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f85c502a6dbbf43328689b1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef3d1ca12d04abe627d11629",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify Belgian implementing sanction provisions and enforcement facts independently; the EU institutional rule does not specify a company fine. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 126 requires Member States to establish sanctions for infringements, take measures to ensure application and ensure sanctions are effective, proportionate and dissuasive. Commission notification is a separate obligation in the same provision. Verify Belgian implementing sanction provisions and enforcement facts independently; the EU institutional rule does not specify a company fine. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b916251c338568b57e574400d57507c668792b0c04b53f800f25429cb41c9a08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6e7543ae-a8b8-4ed0-9da7-f199ff5bb1d4",
+      "inputSha256": "33993024c63b4577e788d1b2e11a924d07cc38f905ecfbfb3ac78042527b97e4",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Upstream chemical registration administration; conditionally relevant only if a construction entity actually assumes the distinct registrant/manufacturer/importer role.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action omits the expressly concurrent payment timing relative to submission. The applicable fee regime remains an unresolved dependency.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3c1aadb64c7ea5dad65567f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fdaf8099b266e9e7d5c73e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6adfb97a9d7f8a1bf19fcf69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify actual fee liability, Title IX and the implementing fee regulation; no universal fee amount or charge inferred. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 22(5) states payment of the corresponding Title IX fee portion concurrently with submission of an updated registration. Paragraphs 1–4 specify update triggers, decisions, completeness and separate submission for tonnage updates. Verify actual fee liability, Title IX and the implementing fee regulation; no universal fee amount or charge inferred. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "33993024c63b4577e788d1b2e11a924d07cc38f905ecfbfb3ac78042527b97e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-857e1f06-a9b9-4113-af58-28e1e9da237e",
+      "inputSha256": "25fd955f4910d88c141b531414c9fd98a483a66f7bb5a14b2ed68056dffaefc4",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist registration of isolated chemical synthesis intermediates; ordinary construction use or transport does not establish manufacturer/importer status.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-664257a2900e221691598b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6616d289fd5bbfc9671cb69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1850c3209b2c5ac8e94a49d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify the exact Article 17(2)(c)/(d) or 18(2)(c)/(d) information and the applicable ground; this is not a general exemption from registration. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 19(2) permits specified separate information submission for disproportionate cost, likely substantial commercial harm from sensitive disclosure or disagreement with the lead registrant over information choice; dossier explanation of the relevant ground is mandatory. Verify the exact Article 17(2)(c)/(d) or 18(2)(c)/(d) information and the applicable ground; this is not a general exemption from registration. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "25fd955f4910d88c141b531414c9fd98a483a66f7bb5a14b2ed68056dffaefc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9025590e-b3b6-44d1-bacf-77f84de113a4",
+      "inputSha256": "2cec8fc322266895982c60095f68dd62eecf5c7f1aa9a45c6042e6e3a6e329b6",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Historical phase-in transition only; contextual for legacy registration history, not a current construction obligation or exemption.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The conditions merely cite points (a)–(c) rather than expressing their three substantive historic category/tonnage alternatives. This prevents a self-contained historical applicability assessment, not evidence of a current exemption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1467cc334d2d3dd5ed68f7d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6adfb97a9d7f8a1bf19fcf69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-341c45e042fe69bf56dc0249",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Historical exemption window ended; verify historical classifications under Directive 67/548/EEC and actual quantities, dates, substance status and actor. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 23(1) temporarily disapplied Articles 5, 6, 7(1), 17, 18 and 21 until 1 December 2010 for qualifying phase-in substances: historical CMR categories 1/2 at >=1 tonne, R50/53 at >=100 tonnes, or >=1000 tonnes, with manufacture/import at least once after 1 June 2007. Historical exemption window ended; verify historical classifications under Directive 67/548/EEC and actual quantities, dates, substance status and actor. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2cec8fc322266895982c60095f68dd62eecf5c7f1aa9a45c6042e6e3a6e329b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9ea29446-7e51-46c1-8c20-ad2826bafc34",
+      "inputSha256": "8f0f0c3445e2ef7db42f83bdb6452d056d633bdd32fec1b934260176d430c9cf",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist chemical testing and evidence generation; upstream chemical hazard information may inform construction procurement but the contractor is not automatically a testing actor.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-720050bebbeb8c179b77d97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b714fe707e5f3abcb0b2d9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7a92a8b7357a56d3b91b987",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify the applicable Annex XI adaptation and evidence quality, endpoint and actual method; the proposition isolates the permissive rule rather than claiming unrestricted waiver. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 13(1) allows information on intrinsic properties to be obtained without tests subject to Annex XI. Human toxicity information should where possible use alternatives to vertebrate tests; exposure-based omissions have separate conditions under Annex XI section 3. Verify the applicable Annex XI adaptation and evidence quality, endpoint and actual method; the proposition isolates the permissive rule rather than claiming unrestricted waiver. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8f0f0c3445e2ef7db42f83bdb6452d056d633bdd32fec1b934260176d430c9cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a9db5e49-f741-481d-9e45-53f92e7f7339",
+      "inputSha256": "66bf791c31c86a447c0cb9ca9edc1f382a47920ea53390b64ed578b3446e3f93",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Upstream chemical registration administration; conditionally relevant only if a construction entity actually assumes the distinct registrant/manufacturer/importer role.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92203b7c1c726290f6f98d46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cad456b4756ff0ced7ebc03a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fdaf8099b266e9e7d5c73e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify joint submission status, applicable period, actual ECHA communication and Article 27(8); historical phase-in timing must not be used as current permission. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 21(3) requires each other registrant for whom a lead files parts under Articles 11 or 19 to wait for the applicable paragraph 1 or 2 period to elapse and for no contrary ECHA decision concerning the lead registration; those paragraphs are subject to Article 27(8). Verify joint submission status, applicable period, actual ECHA communication and Article 27(8); historical phase-in timing must not be used as current permission. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "66bf791c31c86a447c0cb9ca9edc1f382a47920ea53390b64ed578b3446e3f93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bf40d693-6ca9-4c58-bf64-311b80a873d7",
+      "inputSha256": "0049c23818ff0920358145b0659f98aea29cda3bd41c692953bd196c678761d3",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Source navigation, not a legal obligation. Retain as contextual material only; no construction eligibility from this heading.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "This is explicitly a source-navigation instruction, not a normative action. Verify full points (a)/(b), current successor legislation and actual use before forming an exemption rule. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 2(5) introduces non-applicability of Titles II, V, VI and VII for specified medicinal and food/feed uses. Points (a) and (b) supply the actual operative categories and cross-references; Article 2(6) contains a separate Title IV rule. This is explicitly a source-navigation instruction, not a normative action. Verify full points (a)/(b), current successor legislation and actual use before forming an exemption rule. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0049c23818ff0920358145b0659f98aea29cda3bd41c692953bd196c678761d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d0b1602f-29f0-424b-b7bc-2b47c9ef759d",
+      "inputSha256": "43ac0c7ef02f9c06c7000b62c7d9034f8109fe6a74e28a709c061c16d94a0397",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist deemed-registration exemption for qualifying plant-protection or biocidal uses; potentially relevant to specialist treatment procurement, not a universal contractor exemption.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7345a4d44e4ba4e1115ea897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-836c0bba65bc3ee21f898de2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c579e5dd96f1bf075798743d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify authentic language for the Article 21, 22 and 25–28 list, Article 15 scope and successor product legislation; no blanket REACH exemption inferred. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 16(2) excludes the listed provisions for any use of substances deemed registered under Article 15. Article 15 concerns qualifying exclusively manufactured/imported plant-protection or biocidal uses under the specified instruments and conditions; the Dutch punctuation in the article list is ambiguous. Verify authentic language for the Article 21, 22 and 25–28 list, Article 15 scope and successor product legislation; no blanket REACH exemption inferred. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "43ac0c7ef02f9c06c7000b62c7d9034f8109fe6a74e28a709c061c16d94a0397",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e2ebcc62-aab7-4648-9d8e-978aa681f3b4",
+      "inputSha256": "6f628cc7058a8f79655edd63a66174fb4f02395f180c830c8483b191dca266c0",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Upstream chemical registration administration; conditionally relevant only if a construction entity actually assumes the distinct registrant/manufacturer/importer role.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b45a3473a9f5728a0736590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c34d22262a0a61df6ed9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb0fb8b366ddc6a2525dbc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify historic notification status, actual per-actor tonnage, previously submitted information and current Article 22 update regime. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 24(2) requires a manufacturer/importer of a notified substance reaching the next Article 12 threshold to submit required additional and lower-band information under Articles 10 and 12 unless already submitted under those articles. Paragraph 1 gives deemed-registration status to Directive 67/548/EEC notifications. Verify historic notification status, actual per-actor tonnage, previously submitted information and current Article 22 update regime. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6f628cc7058a8f79655edd63a66174fb4f02395f180c830c8483b191dca266c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e2fb8760-a477-410e-a3af-f8891062d1f6",
+      "inputSha256": "67ed227fe2d14a77822fedbc465009276675eafe93ff7db0fea5d241b8a105e7",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Upstream chemical registration administration; conditionally relevant only if a construction entity actually assumes the distinct registrant/manufacturer/importer role.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548d9f687863df2c5b660a89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af920052be182d22871e8c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b714fe707e5f3abcb0b2d9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify exact information item, applicable band, grounds and joint submission context. The permission and justification duty are separable. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 11(3) allows separate filing of Article 10(a)(iv), (vi), (vii) or (ix) information on any of three stated grounds and mandates explaining the corresponding ground in the dossier. Paragraph 2 limits the joint data obligation to the relevant tonnage band. Verify exact information item, applicable band, grounds and joint submission context. The permission and justification duty are separable. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "67ed227fe2d14a77822fedbc465009276675eafe93ff7db0fea5d241b8a105e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e916682f-e4ca-46d8-92a4-87c22d535b80",
+      "inputSha256": "d82a6eb755536149f50d59f85ebaa5551c1040aae31f33182ba924ef42591f35",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Indirect relevance through chemical safety reports, risk management and SDS for substances procured or used by construction companies; the cited duty is the registrant's, not every contractor's.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-734648b22cc37af92c773805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e686d71f5593fea7c13c3ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-836c0bba65bc3ee21f898de2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify that the actor is required to assess under Article 14 and actual report availability and currency; do not extend to all chemical users. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 14(7) requires registrants obliged to undertake a chemical safety assessment to keep chemical safety reports available and current at all times. Article 14(1)–(2) govern the initial assessment trigger and exclusions, and Article 22 separately regulates updates. Verify that the actor is required to assess under Article 14 and actual report availability and currency; do not extend to all chemical users. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d82a6eb755536149f50d59f85ebaa5551c1040aae31f33182ba924ef42591f35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ea3f66f7-72b3-4ba8-b179-8c411b62a9a0",
+      "inputSha256": "689a2c2af091a42d2ade764fabcfacf63d34d4b39f8084c394949c43a15f360f",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Historical phase-in transition only; contextual for legacy registration history, not a current construction obligation or exemption.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-341c45e042fe69bf56dc0249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1467cc334d2d3dd5ed68f7d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c34d22262a0a61df6ed9bd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Historical window ended; verify historic phase-in status, per-actor quantity and manufacture/import date, and paragraph 5 if article registration is involved. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 23(2) temporarily disapplied Articles 5, 6, 7(1), 17, 18 and 21 until 1 June 2013 for phase-in substances manufactured/imported at least once after 1 June 2007 at >=100 tonnes annually per manufacturer/importer. Historical window ended; verify historic phase-in status, per-actor quantity and manufacture/import date, and paragraph 5 if article registration is involved. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "689a2c2af091a42d2ade764fabcfacf63d34d4b39f8084c394949c43a15f360f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f4d18b32-0b51-4e16-bd7d-927af69a3c52",
+      "inputSha256": "b973d833cf6d09c8f69ed5b7ef7283217003fd7c19438243370301034214b985",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Upstream chemical registration administration; conditionally relevant only if a construction entity actually assumes the distinct registrant/manufacturer/importer role.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action refers to identified information but does not state the actual mandatory individual fields. Article 10 cross-references and the lead/individual split must be explicit for a complete dossier rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548d9f687863df2c5b660a89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af920052be182d22871e8c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b714fe707e5f3abcb0b2d9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+        "Verify exact dossier elements, tonnage and joint submission status; distinguish mandatory individual fields from optional and lead-submitted information. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+      ],
+      "notes": "Article 11(1) requires each registrant individually after the lead filing to submit Article 10(a)(i), (ii), (iii), (x) and relevant (viii) information. Other specified data go first through the lead subject to paragraph 3; Article 10(a)(v), (b) and certain (viii) information have an optional joint route. Verify exact dossier elements, tonnage and joint submission status; distinguish mandatory individual fields from optional and lead-submitted information. Classification only; no correction or retrieval promotion.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b973d833cf6d09c8f69ed5b7ef7283217003fd7c19438243370301034214b985",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5cc0c7c7153a51cbdadbfc6938545b43315a3a00",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.3
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "notes": "LR7 REACH-04 classification only. No PASS or change to proposition payload intended. Individual cited text and contextual passages reviewed; incomplete current legal force, full context and corpus-wide uniqueness are explicit. Scope reasons describe the independent assessment rather than attributing historical rejection reasons. Historical phase-in clauses are explicitly bounded and never treated as present exemptions."
+}
