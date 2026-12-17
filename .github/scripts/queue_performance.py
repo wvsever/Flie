@@ -928,14 +928,6 @@ def markdown(report):
             x = window["cancellations"][field]
             return len(x) if isinstance(x, list) else x
         lines.append(f"| {title} | {fmt(value(a))} | {fmt(value(b))} |")
-    lines += ["", "### Admission rejection observations", "", "| Reason | Current | Previous |", "| --- | ---: | ---: |"]
-    for reason in sorted(set(a["admissionRejectionObservations"]) | set(b["admissionRejectionObservations"])):
-        lines.append(f"| {reason} | {a['admissionRejectionObservations'].get(reason, 0)} | {b['admissionRejectionObservations'].get(reason, 0)} |")
-    lines += ["", "### Structured diagnostics (bounded observed samples)", ""]
-    for label, window in (("Current", a), ("Previous", b)):
-        lines += [f"- {label} unique admission rejections: " + json.dumps(window.get("uniqueBatchRejections", {}), sort_keys=True),
-                  f"- {label} batch lifecycle events: " + json.dumps(window.get("batchDiagnosticEvents", {}), sort_keys=True),
-                  f"- {label} CI routing and reuse: " + json.dumps(window.get("ciDiagnostics", {}), sort_keys=True)]
     for field, title in (("queueWorkerApiTimings", "Queue API attempt timing"),
                          ("queueWorkerPhaseTimings", "Reconciliation phase timing")):
         lines += ["", "### " + title, "", "Sampled worker summaries only; unknown is not zero. "
@@ -948,7 +940,15 @@ def markdown(report):
                 failures = row["calls"] - row["outcomes"].get("success", 0) if field == "queueWorkerApiTimings" else "—"
                 lines.append(f"| {label} | {name} | {row['calls']} | {row['seconds']} | "
                              f"{row['meanSeconds']} | {row['maxSeconds']} | {failures} |")
-            lines.append(f"<!-- {label}: {sample.get('workerSamples', 0)} worker timing summaries -->")
+            lines.append(f"| {label}: {sample.get('workerSamples', 0)} worker summaries | — | — | — | — | — | — |")
+    lines += ["", "### Admission rejection observations", "", "| Reason | Current | Previous |", "| --- | ---: | ---: |"]
+    for reason in sorted(set(a["admissionRejectionObservations"]) | set(b["admissionRejectionObservations"])):
+        lines.append(f"| {reason} | {a['admissionRejectionObservations'].get(reason, 0)} | {b['admissionRejectionObservations'].get(reason, 0)} |")
+    lines += ["", "### Structured diagnostics (bounded observed samples)", ""]
+    for label, window in (("Current", a), ("Previous", b)):
+        lines += [f"- {label} unique admission rejections: " + json.dumps(window.get("uniqueBatchRejections", {}), sort_keys=True),
+                  f"- {label} batch lifecycle events: " + json.dumps(window.get("batchDiagnosticEvents", {}), sort_keys=True),
+                  f"- {label} CI routing and reuse: " + json.dumps(window.get("ciDiagnostics", {}), sort_keys=True)]
     lines += ["", "### Coverage and interpretation", "",
               f"Configured current batch size: {fmt(report['configuredCapacity']['currentBatchSize'])}; theoretical throughput: unknown.",
               "", "Coverage: " + json.dumps(report["coverage"], sort_keys=True), ""]
