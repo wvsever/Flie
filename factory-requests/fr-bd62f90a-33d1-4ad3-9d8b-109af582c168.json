@@ -1,0 +1,833 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-bd62f90a-33d1-4ad3-9d8b-109af582c168",
+  "sessionId": "chatgpt-lr7-agent15-20261217",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 392,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b654ca498a8bbc7f6c0d9fdd",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7-agent15-20261217"
+      },
+      "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "startedAt": "2026-12-17T15:50:00Z",
+      "completedAt": "2026-12-17T16:14:07Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+          "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+        }
+      ],
+      "assigned": [
+        "lk-017923ae-3e37-4479-a166-ff289ba72610",
+        "lk-cb899fc2-d11a-45b7-9615-fec267c135f9",
+        "lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-017923ae-3e37-4479-a166-ff289ba72610",
+          "inputSha256": "68ca06118b80b345ecbea2fdfee740c660b0a0f1fe79bd1fcd34d650b12184b2",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "explanation": "Article 48 makes commencement depend on a ministerial integration decision or fallback date. The actual decision or its absence has not been verified.",
+              "missingSource": "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f678d05191f5f7381ef98ead",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c0ca8afe16d6b981922df71",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3c607b823e188b555f77704",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-61ad6382c8ce2c216485d577",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version."
+          ],
+          "dependencyDigests": {},
+          "notes": "Article 30 amends the second paragraph of Article 7; Article 29 changes the authority name. Consolidated Article 7 concerns the oath of designated officials, not a duty of fleet operators. Administrative terminology and designation of officials; no company emission threshold or new fleet duty."
+        },
+        {
+          "propositionId": "lk-cb899fc2-d11a-45b7-9615-fec267c135f9",
+          "inputSha256": "fe033dbc10b9a75b0ee9e1c0a2e19e4f9e223c54e3e5c4fc510f0d46bfe02127",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The personal eligibility and one-vehicle limit are supported, but operative application, approval and continued eligibility conditions in consolidated Article 8 are not represented. A pending request does not protect against a fine.",
+              "missingSource": "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-80e4e4c9ebcd1f962c981f24",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ded4343fc036942bf8fe52d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-756546e065983f62f9a84f8a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check."
+          ],
+          "dependencyDigests": {},
+          "notes": "Article 3(b) inserts Article 5(2)(2/1); Article 8 of the amendment establishes 1 January 2025. Consolidated Article 8 requires advance application with proof, a decision, continued eligibility, renewal and notification; pending application does not prevent a fine. Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption."
+        },
+        {
+          "propositionId": "lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85",
+          "inputSha256": "118e2771ac9f2b61b059ad708cbd6b671bb7db8524cd2ffe09cc35d49eff975e",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The record leaves exact register and equivalent-document criteria to verification and omits advance application, approval and ongoing eligibility conditions of consolidated Article 8. The evidence supports the core rule, not a complete eligibility decision.",
+              "missingSource": "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Personal parental/disability-card exception; no general construction or logistics employer exemption.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-80e4e4c9ebcd1f962c981f24",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ded4343fc036942bf8fe52d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-756546e065983f62f9a84f8a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check."
+          ],
+          "dependencyDigests": {},
+          "notes": "Article 3(a) replaces Article 5(2)(2): registered housing parent in specified registers OR parent on birth certificate, AND child with specified card or equivalent document. Adult child must be domiciled at the other parent's address. Consolidated Article 8 requires advance application, evidence, approval and continued eligibility. Personal parental/disability-card exception; no general construction or logistics employer exemption."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 9.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.8
+        }
+      ],
+      "notes": "Independent bounded classification of rejected records, not an acceptance vote or legal advice. Retrieval metadata was visible during cohort identification; no blindness or PASS attestation is made. Original archived HTML wording was checked against the review bundle and the later consolidated LEZ text. Unread cross-references and uncertain commencement remain explicit. No proposition correction or retrieval release."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-017923ae-3e37-4479-a166-ff289ba72610",
+        "propositionDigest": "68ca06118b80b345ecbea2fdfee740c660b0a0f1fe79bd1fcd34d650b12184b2",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "brussels-lez-amendment-2026-09-17": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882",
+          "brussels-lez-decree-2018-consolidated-2026-11": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-lr7-agent15-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b654ca498a8bbc7f6c0d9fdd-INITIAL_REVIEW-chatgpt-lr7-agent15-20261217.json",
+        "resultSha256": "f47ad38de93796852bc1e402ecf0420c70ea063584b9e66a324079408387a11c",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Core wording is supported by the archived amendment; full legal interpretation and current force are not established.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 30 amends the second paragraph of Article 7; Article 29 changes the authority name. Consolidated Article 7 concerns the oath of designated officials, not a duty of fleet operators.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-61ad6382c8ce2c216485d577"
+            ],
+            "missingSources": [
+              "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived operative wording and consolidated context were read; the missing legal dependencies remain material.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Conditional integration commencement; fallback is 1 January 2027, not proof of commencement before then.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version."
+            ],
+            "scenario": {
+              "actor": "Designated Brussels fiscal official",
+              "jurisdiction": "BE-BRU",
+              "facts": [
+                "Article 7(2) oath terminology; actual integration date unresolved"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Two language edits express one amendment of one paragraph.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The three package records are distinct; corpus-wide semantic duplicate comparison was not performed.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate assessment"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Two language edits and conditional commencement are internally coherent, but operative status depends on an unresolved external event.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Ministerial integration decision under Article 23(2) of Atlas.brussels decree of 9 July 2026 or authoritative evidence of its absence; later consolidation and separate French version."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty. For construction, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty. For logistics, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty. For cleaning, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty. For maintenance, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty. For manufacturing, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Administrative terminology and designation of officials; no company emission threshold or new fleet duty. For employment-agencies, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_SOURCE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-cb899fc2-d11a-45b7-9615-fec267c135f9",
+        "propositionDigest": "fe033dbc10b9a75b0ee9e1c0a2e19e4f9e223c54e3e5c4fc510f0d46bfe02127",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "brussels-lez-decree-2024-03-14": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e",
+          "brussels-lez-decree-2018-consolidated-2026-11": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-lr7-agent15-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b654ca498a8bbc7f6c0d9fdd-INITIAL_REVIEW-chatgpt-lr7-agent15-20261217.json",
+        "resultSha256": "f47ad38de93796852bc1e402ecf0420c70ea063584b9e66a324079408387a11c",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Core wording is supported by the archived amendment; full legal interpretation and current force are not established.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 3(b) inserts Article 5(2)(2/1); Article 8 of the amendment establishes 1 January 2025. Consolidated Article 8 requires advance application with proof, a decision, continued eligibility, renewal and notification; pending application does not prevent a fine.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-756546e065983f62f9a84f8a"
+            ],
+            "missingSources": [
+              "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived operative wording and consolidated context were read; the missing legal dependencies remain material.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 8 establishes commencement on 1 January 2025 and later consolidated text retains the exception; current force at the assessment date has not been exhaustively checked.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check."
+            ],
+            "scenario": {
+              "actor": "Natural-person plate holder or eligible family/household member",
+              "jurisdiction": "BE-BRU",
+              "facts": [
+                "Vehicle used in Brussels LEZ; personal eligibility and approval must be checked"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One personal derogation with its conditions and vehicle limit.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The three package records are distinct; corpus-wide semantic duplicate comparison was not performed.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate assessment"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "One vehicle per recognised caregiver is supported; an application is not automatic permission, and operative approval conditions and duration are not captured.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Act of 12 May 2014 Article 4/1 recognition criteria and authoritative post-July-2026 amendment and applicability check."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption. For construction, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption. For logistics, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption. For cleaning, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption. For maintenance, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption. For manufacturing, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal caregiver derogation tied to a plate holder or co-domiciled person, not a general business or construction fleet exemption. For employment-agencies, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85",
+        "propositionDigest": "118e2771ac9f2b61b059ad708cbd6b671bb7db8524cd2ffe09cc35d49eff975e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "brussels-lez-decree-2024-03-14": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e",
+          "brussels-lez-decree-2018-consolidated-2026-11": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-lr7-agent15-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b654ca498a8bbc7f6c0d9fdd-INITIAL_REVIEW-chatgpt-lr7-agent15-20261217.json",
+        "resultSha256": "f47ad38de93796852bc1e402ecf0420c70ea063584b9e66a324079408387a11c",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Core wording is supported by the archived amendment; full legal interpretation and current force are not established.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 3(a) replaces Article 5(2)(2): registered housing parent in specified registers OR parent on birth certificate, AND child with specified card or equivalent document. Adult child must be domiciled at the other parent's address. Consolidated Article 8 requires advance application, evidence, approval and continued eligibility.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-756546e065983f62f9a84f8a"
+            ],
+            "missingSources": [
+              "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived operative wording and consolidated context were read; the missing legal dependencies remain material.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 8 establishes commencement on 1 January 2025 and later consolidated text retains the exception; current force at the assessment date has not been exhaustively checked.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Personal parental/disability-card exception; no general construction or logistics employer exemption.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check."
+            ],
+            "scenario": {
+              "actor": "Natural-person plate holder or eligible family/household member",
+              "jurisdiction": "BE-BRU",
+              "facts": [
+                "Vehicle used in Brussels LEZ; personal eligibility and approval must be checked"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One personal derogation with its conditions and vehicle limit.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "The three package records are distinct; corpus-wide semantic duplicate comparison was not performed.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate assessment"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The OR between parental criteria and AND with the child's card are material; equivalent-document and application conditions remain incompletely specified.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Royal Decree of 16 July 1992 Article 1(31 and 32), Road Code Articles 27.4.1 and 27.4.3 and authoritative post-July-2026 amendment and applicability check."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal parental/disability-card exception; no general construction or logistics employer exemption. For construction, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal parental/disability-card exception; no general construction or logistics employer exemption. For logistics, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal parental/disability-card exception; no general construction or logistics employer exemption. For cleaning, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal parental/disability-card exception; no general construction or logistics employer exemption. For maintenance, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal parental/disability-card exception; no general construction or logistics employer exemption. For manufacturing, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Personal parental/disability-card exception; no general construction or logistics employer exemption. For employment-agencies, this is context rather than a sector-specific duty; no eligibility for an individual vehicle is inferred.",
+            "reviewedScope": "Exact rejected proposition and archived LEZ provisions",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "createdAt": "2026-12-17T16:14:07Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
