@@ -165,8 +165,13 @@ def bundle(ids, context=1, lean=False, checks=None, navigation=None):
     archive = review.Archive(ROOT)
     orders, out = {}, list(HEADER)
     # Record ranges at construction time, never by interpreting headings inside legal text.
+    counted, line = 0, 1
+
     def next_line():
-        return 1 + sum(part.count("\n") + 1 for part in out)
+        nonlocal counted, line
+        line += sum(part.count("\n") + 1 for part in out[counted:])
+        counted = len(out)
+        return line
 
     if navigation is not None:
         navigation.update({"headerLines": [1, next_line() - 1], "members": [], "passages": []})
@@ -215,9 +220,12 @@ def bundle(ids, context=1, lean=False, checks=None, navigation=None):
                 navigation["passages"].append({"sourceId": sid, "passageId": pas, "members": [prop["id"]],
                                                "lines": [passage_start, next_line() - 1]})
     if lean and shared:
+        start = next_line() if navigation is not None else None
         out += ["## Passages", "",
                 "Each passage once. Evidence source hashes and empty fields are left out of the records above; "
                 "`legal-review.py check` verifies the hashes.", ""]
+        if navigation is not None:
+            navigation["sharedHeaderLines"] = [start, next_line() - 1]
         for (sid, pas), entry in shared.items():
             passage_start = next_line() if navigation is not None else None
             text, cut = _passage_text(archive, sid, pas, entry["quotes"])
