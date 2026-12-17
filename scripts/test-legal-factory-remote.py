@@ -2192,6 +2192,111 @@ class ReadOperationsTest(Fixture):
         self.ok(ex, "checks.stale", {})
 
 
+class BatchedPersistenceTest(Fixture):
+    def test_batch_blob_hashing_keeps_exact_bytes_and_write_once(self):
+        store = self.runner().store
+        files = {"responses/a.json": b"{}\n", "responses/b/data.bin": b"\x00\xff\r\n",
+                 "responses/b/empty": b"", "responses/b/same": b"{}\n"}
+        with mock.patch.object(store, "git", wraps=store.git) as calls:
+            store.write(files, "batch blobs")
+            hashes = [c for c in calls.call_args_list if c.args and c.args[0] == "hash-object"]
+            self.assertEqual(len(hashes), 1)
+            self.assertIn("--stdin-paths", hashes[0].args)
+        fresh = self.runner().store
+        for path, expected in files.items():
+            self.assertEqual(fresh.read(path), expected)
+        from legalfactory.remotestore import AlreadyExists
+        with self.assertRaises(AlreadyExists):
+            fresh.write({"responses/a.json": b"replacement", "responses/c": b"other"}, "collision")
+        self.assertEqual(fresh.read("responses/a.json"), files["responses/a.json"])
+        self.assertFalse(fresh.exists("responses/c"))
+
+    def test_invalid_blob_inventory_fails_before_ref_write(self):
+        store = self.runner().store
+        with mock.patch.object(store, "git", return_value=mock.Mock(stdout=b"not-a-hash\n")):
+            with self.assertRaisesRegex(claims.LedgerError, "invalid blob inventory"):
+                store.index_entries({"a": b"1", "b": b"2"})
+        self.assertFalse(self.runner().store.exists("a"))
+
+
+class PublicationCheckSchedulingTest(unittest.TestCase):
+    def test_parallel_groups_preserve_order_and_nonzero_results(self):
+        barrier = threading.Barrier(2)
+        def run(ex, worktree, name, script, *args):
+            if name in ("guard", "evidence"):
+                barrier.wait(timeout=10)
+            return {"name": name, "exitCode": int(name == "graph")}
+        with mock.patch.object(remote, "run_check", side_effect=run), \
+                mock.patch.object(remote, "assessment_check",
+                                  return_value={"name": "quality assessments", "exitCode": 0}):
+            checks = remote.default_publish_checks(None, None, "base")
+        self.assertEqual([row["name"] for row in checks],
+                         ["guard", "results", "graph", "navigation index", "evidence", "quality assessments"])
+        self.assertEqual([row["exitCode"] for row in checks], [0, 0, 1, 0, 0, 0])
+
+    def test_busy_slot_uses_sequential_checks_and_exception_releases_slot(self):
+        names = []
+        def run(ex, worktree, name, script, *args):
+            names.append(name)
+            return {"name": name, "exitCode": 0}
+        self.assertTrue(remote._PUBLICATION_CHECK_SLOT.acquire(blocking=False))
+        try:
+            with mock.patch.object(remote, "run_check", side_effect=run), \
+                    mock.patch.object(remote, "assessment_check",
+                                      return_value={"name": "quality assessments", "exitCode": 0}):
+                remote.default_publish_checks(None, None, "base")
+            self.assertEqual(names, ["guard", "results", "graph", "navigation index", "evidence"])
+        finally:
+            remote._PUBLICATION_CHECK_SLOT.release()
+        with mock.patch.object(remote, "run_check", side_effect=OSError("test infrastructure failure")):
+            with self.assertRaisesRegex(OSError, "test infrastructure failure"):
+                remote.default_publish_checks(None, None, "base")
+        self.assertTrue(remote._PUBLICATION_CHECK_SLOT.acquire(blocking=False))
+        remote._PUBLICATION_CHECK_SLOT.release()
+
+
+class PublicationEvidenceReceiptTest(unittest.TestCase):
+    def test_publication_checks_enable_authoritative_evidence_cache(self):
+        calls = []
+        def run(ex, worktree, name, script, *args):
+            calls.append((name, script, args))
+            return {"name": name, "exitCode": 0}
+        with mock.patch.object(remote, "run_check", side_effect=run), \
+                mock.patch.object(remote, "assessment_check",
+                                  return_value={"name": "quality assessments", "exitCode": 0}):
+            checks = remote.default_publish_checks(None, None, "base")
+        self.assertEqual(len(checks), 6)
+        evidence = next(row for row in calls if row[0] == "evidence")
+        self.assertEqual(evidence[1:], ("legal-review.py",
+                         ("check", "--blind", "--validation-cache", queue.EVIDENCE_CACHE)))
+
+    def test_parallel_receipt_retention_keeps_distinct_successes(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp) / "main"
+            worktrees = [pathlib.Path(temp) / f"wt-{i}" for i in range(2)]
+            target = root / queue.EVIDENCE_CACHE
+            write_json(target, {pid(1): "a" * 64})
+            for i, wt in enumerate(worktrees):
+                write_json(wt / queue.EVIDENCE_CACHE,
+                           {pid(i + 2): "b" * 64, "invalid": "c" * 64, pid(9): "not-a-key"})
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                list(pool.map(lambda wt: remote.retain_evidence_receipts(root, wt), worktrees))
+            self.assertEqual(json.loads(target.read_bytes()),
+                             {pid(1): "a" * 64, pid(2): "b" * 64, pid(3): "b" * 64})
+            # Bad or absent caches cannot authorize a check or erase good receipts.
+            (worktrees[0] / queue.EVIDENCE_CACHE).write_text("not JSON")
+            remote.retain_evidence_receipts(root, worktrees[0])
+            self.assertEqual(len(json.loads(target.read_bytes())), 3)
+
+    def test_receipt_reuse_across_private_worktrees(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root, wt = pathlib.Path(temp) / "main", pathlib.Path(temp) / "wt"
+            write_json(wt / queue.EVIDENCE_CACHE, {pid(1): "a" * 64})
+            remote.retain_evidence_receipts(root, wt)
+            self.assertEqual(json.loads((root / queue.EVIDENCE_CACHE).read_bytes()), {pid(1): "a" * 64})
+
+
 class ExtractionCacheTest(unittest.TestCase):
     def test_worktree_shares_the_main_checkout_pdftotext_cache(self):
         with tempfile.TemporaryDirectory() as temp:
