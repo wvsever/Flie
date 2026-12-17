@@ -1,0 +1,72 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T22:04:42Z",
+  "executorCommit": "067f3f23d36323452820746a1f7c5063b7d03034",
+  "requestCommit": "85819b0db9251f404886f708e89b8e330db2f771",
+  "runAttempt": "1",
+  "runId": "50168376178",
+  "startedAt": "2026-12-17T22:04:29Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 4171,
+   "path": "responses/fr-93fd7b2c-2165-4a80-9c75-508e6b29fe04/review-bundle-index.json",
+   "sha256": "80c718fc037833fdb155b9214a5b6ea8bb8980c3da706bcd9fe98c191c7019d6"
+  },
+  {
+   "bytes": 30975,
+   "path": "responses/fr-93fd7b2c-2165-4a80-9c75-508e6b29fe04/review-bundle.md",
+   "sha256": "e54e4b95028430898bf47360249b2934e769cc71f780888caaa36ea8d89c3f90"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-93fd7b2c-2165-4a80-9c75-508e6b29fe04",
+ "requestSha256": "1c2cbdc740c4cbe6ce265a38c39ce360abd29513c13f853ee96e70eeb31f06ec",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 8.8
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 3.4
+   }
+  ],
+  "members": [
+   {
+    "digest": "27f9c3daae0ca9bd09566f149d209a032e23a4b5f08fcf69c127f49e56b48fcf",
+    "id": "lk-10f91ce2-b58d-4511-916a-9551bf1ba705"
+   },
+   {
+    "digest": "00ba29152d9feb6c72320dd59c8d19e47be468d9e7b7f46967119b8dcebe6b1d",
+    "id": "lk-5495a8b9-7ef7-4558-99d8-a83b882f7860"
+   },
+   {
+    "digest": "17c181b9ff02a48011f31816f3b91f7419472d70cef7278758173b9232cc859a",
+    "id": "lk-66b80789-25c0-4b25-a6f5-d240c5e21298"
+   },
+   {
+    "digest": "0cb445025329f74a62d3a59c82773e97ef8a7530c11cddaffc729d48c5dae3b3",
+    "id": "lk-71b95b89-20dc-42cc-97f6-51942246b17b"
+   },
+   {
+    "digest": "684dd6821a4d3edeed708f8d62a33a3d26eeae2bf067501ebe0d84df363c75fa",
+    "id": "lk-aa25d240-0e61-4c64-8534-72c82f2134ac"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-energy-20261217-a4",
+ "status": "OK"
+}
