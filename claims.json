@@ -28593,8 +28593,19 @@
    "attempt": 1,
    "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
    "claimedAt": "2026-12-17T15:57:58Z",
-   "completion": null,
-   "expiresAt": "2026-12-17T19:57:58Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008",
+     "lk-a8c21f7e-e4b7-4a2d-9f31-c1b8d7a20009",
+     "lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005",
+     "lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a",
+     "lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008",
+     "lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b",
+     "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004"
+    ]
+   },
+   "expiresAt": null,
    "fence": 394,
    "heartbeatAt": "2026-12-17T15:57:58Z",
    "history": [
@@ -28607,6 +28618,36 @@
      "requestDigest": "1e7580fa8ea3685e7a743a6e81db3cffad095225413f3cac05d0f3a3935907b0",
      "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc302",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt62-20261217-agent14-env",
+     "at": "2026-12-17T16:44:12Z",
+     "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "5f218ccdc59075a59913d6d8c45249b477db018694deda667dee2b9320bbcb29",
+     "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc701",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "gpt62-20261217-agent14-env",
+     "at": "2026-12-17T16:44:12Z",
+     "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "5f218ccdc59075a59913d6d8c45249b477db018694deda667dee2b9320bbcb29",
+     "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc701",
+     "to": "READY"
+    },
+    {
+     "actor": "gpt62-20261217-agent14-env",
+     "at": "2026-12-17T16:44:12Z",
+     "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "5f218ccdc59075a59913d6d8c45249b477db018694deda667dee2b9320bbcb29",
+     "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc701",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -28642,7 +28683,7 @@
    "packageId": "lp-d307c44f6d7b10e2f32e2b44",
    "role": "REVIEWER",
    "session": "gpt62-20261217-agent14-env",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -29733,5 +29774,5 @@
  },
  "fence": 408,
  "ledgerVersion": "1.0.0",
- "revision": 550
+ "revision": 551
 }
