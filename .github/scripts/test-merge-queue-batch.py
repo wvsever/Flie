@@ -437,6 +437,48 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(sum(call.args[0] == "POST" for call in q.api.call_args_list), 2)
         q.sleep.assert_not_called()
 
+    def test_new_integration_waits_for_original_run_without_dispatch_or_abandonment(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        pr = dict(source(ref=batch.PREFIX + "group"), created_at=clock.isoformat())
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("missing", [], [])),
+                            approve_held_ci=Mock(return_value=True), notice=Mock(), now=lambda: clock)
+        self.assertEqual(batch.combined_validation(q, pr, True), "busy")
+        self.assertEqual(q.ci_approval_state.call_count, 2)
+        q.ci_approval_state.return_value = ("hidden", [], [123])
+        clock += datetime.timedelta(seconds=5)
+        self.assertEqual(batch.combined_validation(q, pr, True), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        q.approve_held_ci.assert_not_called()
+        q.ci_approval_state.return_value = ("held", [{"id": 123}], [])
+        self.assertEqual(batch.group_ci(q, pr, "ci.yml"), "busy")
+        q.approve_held_ci.assert_called_once()
+        clock += datetime.timedelta(seconds=batch.ORIGINAL_RUN_VISIBILITY_SECONDS)
+        q.ci_approval_state.return_value = ("hidden", [], [123])
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "ORIGINAL_PR_RUN_NOT_LISTED"):
+            batch.group_ci(q, pr, "ci.yml")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_hidden_source_visibility_is_nonblocking_and_bounded_by_exact_head(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("hidden", [], [123])),
+                            notice=Mock(), now=lambda: clock)
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml", nonblocking=True), "busy")
+        clock += datetime.timedelta(seconds=batch.ORIGINAL_RUN_VISIBILITY_SECONDS)
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "ORIGINAL_PR_RUN_NOT_LISTED"):
+            batch.group_ci(q, source(), "ci.yml", nonblocking=True)
+        self.assertEqual(batch.group_ci(q, source(head=B), "ci.yml", nonblocking=True), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_abandonment_records_exact_infrastructure_reason(self):
+        q = SimpleNamespace(notice=Mock(), api=Mock())
+        error = batch._recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
+        self.assertEqual(batch.close(q, {"number": 99}, str(error), infrastructure=error), "fallback")
+        record = json.loads(q.notice.call_args.args[0].split("Queue batch diagnostic v1: ")[1])
+        self.assertEqual(record["reason"], "ORIGINAL_PR_RUN_NOT_LISTED")
+        self.assertEqual(record["stage"], "APPROVE_CI")
+
     def test_batch_runner_wait_reservation_is_bounded_without_shortening_active_ci(self):
         now = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
         run = {"created_at": (now - datetime.timedelta(minutes=11)).isoformat(), "status": "queued"}
@@ -811,6 +853,12 @@ class BatchTests(unittest.TestCase):
     def test_adaptive_preparation_budget_uses_bounded_exact_head_samples(self):
         q = SimpleNamespace()
         self.assertEqual(batch.preparation_budget(q, 600), 220)
+        q._batch_preparation_stale_count = 2
+        self.assertEqual(batch.preparation_budget(q, 600), 445)
+        q._batch_preparation_stale_count = 6
+        self.assertEqual(batch.preparation_budget(q, 600), 600)
+        self.assertEqual(batch.preparation_budget(q, 300), 300)
+        q._batch_preparation_stale_count = 0
         self.assertEqual(batch.preparation_budget(q, 60), 60)
         self.assertEqual(batch.preparation_budget(q, 0), 0)
         run = {"head_sha": A, "status": "completed", "conclusion": "success",
