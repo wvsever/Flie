@@ -895,6 +895,38 @@ class LocalGitTests(unittest.TestCase):
         self.assertIn("command:fetch", profile["operations"])
         self.assertNotIn(self.base, str(profile))
 
+    def test_immutable_object_cache_is_bounded_and_isolated(self):
+        cache = batch._git.ImmutableBytesCache(max_entries=2, max_bytes=5)
+        cache.put("a", b"12")
+        cache.put("b", b"34")
+        self.assertEqual(cache.get("a"), b"12")
+        cache.put("c", b"5")
+        self.assertIsNone(cache.get("b"))
+        self.assertEqual(cache.bytes, 3)
+        cache.put("c", b"3456")
+        self.assertIsNone(cache.get("a"))
+        self.assertEqual(cache.bytes, 4)
+        cache.put("oversize", b"123456")
+        self.assertIsNone(cache.get("oversize"))
+
+        root = self.store.tree(self.base)
+        first = self.store.entries(root)
+        sha = first["original.md"]["sha"]
+        first["original.md"]["sha"] = "0" * 40
+        self.assertEqual(self.store.read_blobs([sha]), {sha: b"original\n"})
+        with patch.object(self.store, "run", wraps=self.store.run) as run:
+            self.assertEqual(self.store.entries(root)["original.md"]["sha"], sha)
+            self.assertEqual(self.store.read_blobs([sha, sha]), {sha: b"original\n"})
+            run.assert_not_called()
+        self.assertEqual(self.store.cache_hits["tree_entries"], 1)
+        self.assertEqual(self.store.cache_hits["blob_bytes"], 1)
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.read_blobs([self.base])
+        self.assertIsNone(self.store.blob_bytes.get(self.base))
+        with patch.object(batch._git, "MAX_OUTPUT", 1):
+            with self.assertRaises(batch._git.GitUnavailable):
+                self.store.read_blobs([sha])
+
     def test_large_comparison_exact_tree_and_warm_cache(self):
         folder = self.repo / "docs" / "legal-knowledge" / "review" / "results"
         folder.mkdir(parents=True)
