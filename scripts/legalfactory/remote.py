@@ -495,22 +495,25 @@ class Executor:
                 return claim
         raise Refusal("CONFLICT", "NO_LIVE_CLAIM", f"{request['sessionId']} holds no live claim on {package_id}")
 
+    @staticmethod
+    def live_claim_view(claim, now):
+        """Return a usable lease view from one pinned ledger snapshot, never a later fence."""
+        if claim["state"] not in claims.ACTIVE or claims._parse(claim["expiresAt"]) <= now:
+            return None
+        view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
+                                          "attempt", "members")}
+        if "adversarialBinding" in claim:
+            view["adversarialBinding"] = claim["adversarialBinding"]
+        if "findingTargets" in claim:
+            view["findingTargets"] = claim["findingTargets"]
+            view["findingTargetsSha256"] = queue.sha(claim["findingTargets"])
+        return view
+
     def claim_view(self, led, package_id, session, fence):
-        # A successful mutation can be followed by expiry/reacquisition before
-        # this read. Never disclose a successor attempt as the original claim.
-        now = self.now()
         for claim in led.load()["claims"]:
             if (claim["packageId"] == package_id and claim["session"] == session
-                    and claim.get("fence") == fence and claim["state"] in claims.ACTIVE
-                    and claims._parse(claim["expiresAt"]) > now):
-                view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
-                                                  "attempt", "members")}
-                if "adversarialBinding" in claim:
-                    view["adversarialBinding"] = claim["adversarialBinding"]
-                if "findingTargets" in claim:
-                    view["findingTargets"] = claim["findingTargets"]
-                    view["findingTargetsSha256"] = queue.sha(claim["findingTargets"])
-                return view
+                    and claim.get("fence") == fence):
+                return self.live_claim_view(claim, self.now())
         return None
 
     def staged_results(self):
@@ -697,8 +700,18 @@ def replayed(ex, led, request):
     if entry.get("to") == "STALE":
         raise Refusal("STALE", "STALE", "the claim was marked STALE by this request",
                       {"replayed": True, "packageId": claim["packageId"], "state": claim["state"]})
-    return {"replayed": True, "packageId": claim["packageId"], "fence": claim.get("fence"), "state": claim["state"],
-            "at": entry["at"]}
+    answer = {"replayed": True, "packageId": claim["packageId"], "fence": claim.get("fence"),
+              "state": entry["to"], "currentState": claim["state"], "at": entry["at"]}
+    if request["operation"] in ("claims.claim", "claims.renew"):
+        # A committed historical acquisition/renewal does not imply the
+        # lease survived the interruption. Never advertise a later attempt.
+        view = ex.live_claim_view(claim, ex.now())
+        if view is None:
+            raise Refusal("CONFLICT", "REPLAY_LEASE_INACTIVE",
+                          "the original request succeeded, but its lease is no longer usable; rediscover work",
+                          {**answer, "claim": None, "leaseUsable": False})
+        answer.update(claim=view, leaseUsable=True)
+    return answer
 
 
 def adversarial_work(ex, request, wanted, ledger, limit):
@@ -791,7 +804,8 @@ def op_claim(ex, request, given):
     base = ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
-    return {"revision": revision, "fence": led.last_fence, "claim": view, "replayed": False}, {}
+    return {"revision": revision, "fence": led.last_fence, "claim": view,
+            "leaseUsable": view is not None, "replayed": False}, {}
 
 
 def op_renew(ex, request, given):
@@ -801,7 +815,8 @@ def op_renew(ex, request, given):
     if again:
         return again, {}
     revision = led.retrying(lambda: led.heartbeat(p["packageId"], request["sessionId"], p.get("ttl"), None, p["fence"]))
-    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"], p["fence"])}, {}
+    view = ex.claim_view(led, p["packageId"], request["sessionId"], p["fence"])
+    return {"revision": revision, "claim": view, "leaseUsable": view is not None, "replayed": False}, {}
 
 
 def op_release(ex, request, given):
