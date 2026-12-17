@@ -287,6 +287,58 @@ class RequestHealthTest(Fixture):
 
 
 class WarmSweepTest(Fixture):
+    def test_expired_leases_reaped_even_if_request_enumeration_fails(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        _, expired_fence = self.claim(ex, [1], ttl=60)
+        _, live_fence = self.claim(ex, [2], ttl=3600)
+        self.clock.advance(61)
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "request_heads", side_effect=RuntimeError("remote unavailable")):
+            with self.assertRaisesRegex(RuntimeError, "remote unavailable"):
+                cli.main(["--lane", "serialized", "sweep"])
+        ledger = ex.ledger_factory().load()
+        by_fence = {claim["fence"]: claim for claim in ledger["claims"]}
+        self.assertEqual(by_fence[expired_fence]["state"], "QUEUED")
+        self.assertEqual(by_fence[live_fence]["state"], "CLAIMED")
+        self.assertIsNone(by_fence[expired_fence]["expiresAt"])
+
+    def test_read_only_and_publication_sweeps_do_not_reap_claims(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        self.claim(ex, [1], ttl=60)
+        self.clock.advance(61)
+        before = ex.ledger_factory().load()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex):
+            for lane in ("read-only", "publication"):
+                self.assertEqual(cli.main(["--lane", lane, "sweep"]), 0)
+        self.assertEqual(ex.ledger_factory().load(), before)
+
+    def test_failed_or_truncated_request_blob_is_not_invalid_payload(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        body = self.request("claims.status", {})
+        raw = json.dumps(body).encode()
+        entries = [(f"{remote.REQUEST_DIR}/{body['requestId']}.json", "a" * 40)]
+        error = subprocess.CalledProcessError(1, ["git", "cat-file"], stderr=b"transport failed")
+        with mock.patch.object(cli, "git", return_value=str(len(raw))), \
+                mock.patch.object(cli.subprocess, "run", side_effect=error):
+            with self.assertRaises(subprocess.CalledProcessError):
+                cli.requests_at("HEAD", entries=entries)
+        with mock.patch.object(cli, "git", return_value=str(len(raw))), \
+                mock.patch.object(cli.subprocess, "run", return_value=mock.Mock(stdout=raw[:-1])):
+            with self.assertRaisesRegex(claims.LedgerError, "length mismatch"):
+                cli.requests_at("HEAD", entries=entries)
+        with mock.patch.object(cli, "git", return_value=str(len(raw))), \
+                mock.patch.object(cli.subprocess, "run", return_value=mock.Mock(stdout=raw)) as read:
+            self.assertEqual(cli.requests_at("HEAD", entries=entries)[0][2], raw)
+            self.assertTrue(read.call_args.kwargs["check"])
+
     def test_second_pass_answers_arrival_on_changed_branch_without_new_worker(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
