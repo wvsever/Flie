@@ -1,0 +1,2449 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-c7ae29f4-304e-470f-906f-1cd918a830b1",
+  "sessionId": "chatgpt-20261217-agent18-c7fc790f",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 376,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "packageId": "lp-5394a60e04f94e945b902a8a",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261217-agent18-c7fc790f"
+      },
+      "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "startedAt": "2026-12-17T15:43:34Z",
+      "completedAt": "2026-12-17T15:48:31Z",
+      "assigned": [
+        "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+        "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+        "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+        "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+        "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+        "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+        "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+        "lk-ecb35ede-df15-407e-b77d-40b916fa75a4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+          "inputSha256": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The precise age threshold and its implementing rules are external to this article.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The archived article bars the paid-sportsperson contract below the cross-referenced age threshold; it does not prescribe a minimum age for construction work.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c41018141022578d322ead46",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-436105e921b38c5a30d79880",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7f7c64dcd1660ca97aed747",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check"
+          ],
+          "notes": "The archived article bars the paid-sportsperson contract below the cross-referenced age threshold; it does not prescribe a minimum age for construction work. This is restricted classification, not a current-law attestation or remediation.",
+          "attestation": {
+            "propositionSha256": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+          "inputSha256": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 8 paragraph 2 expressly allows a qualified electronic seal in addition to qualified or functionally adequate electronic signatures. The action text does not expressly preserve that option.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0bd06f56040565c07efd725f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e04a92885deedab6ceea2b3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-004a668fe9eaa50f9aba4cb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5de4690e307dfe89bd5fd83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba1bc6233da001780d4fc2d0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7941fd8be18b89d8707f501",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Electronic archiving rules in Economic Law Code book XII, eIDAS references, relevant agency collective agreements and post-archive amendments"
+          ],
+          "notes": "The writing deadline, three cumulative exception conditions and minimum five-year archival period match the archived clauses; the action omits the expressly permitted qualified electronic seal and the full archival process is not stated. This is restricted classification, not a current-law attestation or remediation.",
+          "attestation": {
+            "propositionSha256": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+          "inputSha256": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The article 9 statement omits the conditional article 8ter assignment-letter regime and article 9bis supplementary information.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1be59d853ac438320f9e79d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-136acb4e7fc0f1e45e27952e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a9fc93e6cefcc431efdb4f3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Binding PC 322 agreements needed to establish article 8ter application and current implementing instruments; article 17 and later amendment chain"
+          ],
+          "notes": "Article 9 supports the contract fields. Article 8ter conditionally shifts the same fields to an assignment letter for open-ended agency contracts; article 9bis adds information for the recruitment-motive case. This is restricted classification, not a current-law attestation or remediation.",
+          "attestation": {
+            "propositionSha256": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+          "inputSha256": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "Article 7.12 expressly includes a guardian among recipients, not only parents; distinguish cash pay, benefits and prohibited work.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The cash-pay account, invalidity of alternate payment and fourth working day deadline match the archive. Article 7.12 also covers unlawful child work and payments to a guardian; the record's conditions mention only parents.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-abb8772fdeca0eb1eabd55b5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3263da25f47b8d74d8508dc5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ff48c2827cfa21a54d20e86",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Wage Protection Act 12 April 1965; Act of 30 April 1958 and applicable royal withdrawal rules; later amendment check"
+          ],
+          "notes": "The cash-pay account, invalidity of alternate payment and fourth working day deadline match the archive. Article 7.12 also covers unlawful child work and payments to a guardian; the record's conditions mention only parents. This is restricted classification, not a current-law attestation or remediation.",
+          "attestation": {
+            "propositionSha256": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+          "inputSha256": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Actual scope depends on the article 3 categories and operative royal decrees; this enabling power alone does not establish an employer exemption.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Article 4 authorizes the King to change the application of article 3 provisions on proposal and advice and specifies voting when the National Labour Council substitutes for committees. It does not itself impose a task on a company.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f1b8c62efd02123abf4c32cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dc7862084523992b76d447dc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+          ],
+          "notes": "Article 4 authorizes the King to change the application of article 3 provisions on proposal and advice and specifies voting when the National Labour Council substitutes for committees. It does not itself impose a task on a company. This is restricted classification, not a current-law attestation or remediation.",
+          "attestation": {
+            "propositionSha256": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+          "inputSha256": "d8ff0ffd5d868e7552ae1f3634bc1ccc46fc25b611b5ba83a9dfd896ac3b2297",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The required consent and undertakings and time/activity restriction from article 7.3 are not represented in this authorization proposition.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Articles 7.6 to 7.10 support prior written permission, valid-request deadline and inspection presentation. Article 7.3 separately requires parental or guardian written consent, safety undertakings and bounded time/activity.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9f7469cc6cb38d950e3de93f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6b4a079e62415b622caf782f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45521bacb179f4b394b39679",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ec5088b892517cd43f0ded6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0f07f6c1861030e82e10e41e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-abb8772fdeca0eb1eabd55b5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e1bab590e7724cb8fa67aa9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d0a561bb84f5e46f9d4566b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-89d4f0389f29a19cc1a11f78",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Article 7.4 and implementing decrees under articles 7.2, 7.5; article 49 inspection scope and later amendment check"
+          ],
+          "notes": "Articles 7.6 to 7.10 support prior written permission, valid-request deadline and inspection presentation. Article 7.3 separately requires parental or guardian written consent, safety undertakings and bounded time/activity. This is restricted classification, not a current-law attestation or remediation.",
+          "attestation": {
+            "propositionSha256": "d8ff0ffd5d868e7552ae1f3634bc1ccc46fc25b611b5ba83a9dfd896ac3b2297",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+          "inputSha256": "4e403bcd29749c0ae27323fd3fb2d5745c7f75a4714c1f0015cd0722b760b333",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The activity list may be altered by royal decree; verify the live article 7.2 scope separately.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Royal decrees modifying article 7.2 list and post-archive amendment check"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The article expressly prohibits paid or unpaid intermediaries from promoting article 7.2 activities without a derogation request. It is not a general rule for intermediating construction workers.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0f07f6c1861030e82e10e41e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-abb8772fdeca0eb1eabd55b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7b7b4e6eb61a3da721b2ce49",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Royal decrees modifying article 7.2 list and post-archive amendment check"
+          ],
+          "notes": "The article expressly prohibits paid or unpaid intermediaries from promoting article 7.2 activities without a derogation request. It is not a general rule for intermediating construction workers. This is restricted classification, not a current-law attestation or remediation.",
+          "attestation": {
+            "propositionSha256": "4e403bcd29749c0ae27323fd3fb2d5745c7f75a4714c1f0015cd0722b760b333",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-ecb35ede-df15-407e-b77d-40b916fa75a4",
+          "inputSha256": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+          "digestVersion": "2",
+          "disposition": "REJECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 7.8.2.7 also requires appropriate weight for the child's view in accordance with age and maturity; the action only mentions whether the child consents.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The text supports the official's additional conditions on hours, supervision, school absence, insurance, welfare and child views; it expressly requires age- and maturity-appropriate weight for those views, not simply recording consent.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6b4a079e62415b622caf782f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-45521bacb179f4b394b39679",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ec5088b892517cd43f0ded6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General conditions and procedure under articles 7.3 to 7.5, implementing royal decrees and later amendment check"
+          ],
+          "notes": "The text supports the official's additional conditions on hours, supervision, school absence, insurance, welfare and child views; it expressly requires age- and maturity-appropriate weight for those views, not simply recording consent. This is restricted classification, not a current-law attestation or remediation.",
+          "attestation": {
+            "propositionSha256": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 36.3,
+          "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 5.3,
+          "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4"
+        }
+      ],
+      "policyVersion": "2.1.0",
+      "notes": "Agent 18 restricted LR7 classification. No approval or proposition changes. Archived passages were examined; material external and additional context gaps remain explicit."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+        "propositionDigest": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The archived article bars the paid-sportsperson contract below the cross-referenced age threshold; it does not prescribe a minimum age for construction work.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary archived clauses and adjacent passages read; remaining instruments and context require verification.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited passages substantiate the core archived text; current and cross-instrument evidence is incomplete.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive and amendment notes do not establish an independently verified legal-force interval through 17 December 2026.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check"
+            ]
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "The archived article bars the paid-sportsperson contract below the cross-referenced age threshold; it does not prescribe a minimum age for construction work.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Ordinary Belgian construction employer not organizing child performances or employing paid sportspersons",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary construction employment only"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One narrowly stated prohibition or contract-content requirement, evaluated as a single legal proposition.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The precise age threshold and its implementing rules are external to this article.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Act of 24 February 1978 article 6 and implementing age rules; post-archive amendment check"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns employer using a paid-sportsperson employment contract, not ordinary construction workforce administration.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns employer using a paid-sportsperson employment contract, not ordinary cleaning workforce administration.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns employer using a paid-sportsperson employment contract, not ordinary maintenance workforce administration.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns employer using a paid-sportsperson employment contract, not ordinary logistics workforce administration.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns employer using a paid-sportsperson employment contract, not ordinary employment-agencies workforce administration.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns employer using a paid-sportsperson employment contract, not ordinary manufacturing workforce administration.",
+            "reviewedScope": "Labour Act article 10bis: paid-sportsperson contracts",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18",
+        "propositionDigest": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "temporary-work-act-1987": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323",
+          "labour-act-2026-05-18": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The writing deadline, three cumulative exception conditions and minimum five-year archival period match the archived clauses; the action omits the expressly permitted qualified electronic seal and the full archival process is not stated.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": [
+              "Electronic archiving rules in Economic Law Code book XII, eIDAS references, relevant agency collective agreements and post-archive amendments"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary archived clauses and adjacent passages read; remaining instruments and context require verification.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": [
+              "Electronic archiving rules in Economic Law Code book XII, eIDAS references, relevant agency collective agreements and post-archive amendments"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited passages substantiate the core archived text; current and cross-instrument evidence is incomplete.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": [
+              "Electronic archiving rules in Economic Law Code book XII, eIDAS references, relevant agency collective agreements and post-archive amendments"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive and amendment notes do not establish an independently verified legal-force interval through 17 December 2026.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": [
+              "Electronic archiving rules in Economic Law Code book XII, eIDAS references, relevant agency collective agreements and post-archive amendments"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The writing deadline, three cumulative exception conditions and minimum five-year archival period match the archived clauses; the action omits the expressly permitted qualified electronic seal and the full archival process is not stated.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": [
+              "Electronic archiving rules in Economic Law Code book XII, eIDAS references, relevant agency collective agreements and post-archive amendments"
+            ],
+            "scenario": {
+              "actor": "Temporary work agency, not the user undertaking",
+              "jurisdiction": "BE",
+              "facts": [
+                "Temporary Work Act article 8, including 2026 amendment"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Combines multiple separately testable actors, legal requirements or conditions.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 8 paragraph 2 expressly allows a qualified electronic seal in addition to qualified or functionally adequate electronic signatures. The action text does not expressly preserve that option.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": [
+              "Electronic archiving rules in Economic Law Code book XII, eIDAS references, relevant agency collective agreements and post-archive amendments"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant when the construction company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant when the cleaning company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant when the maintenance company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant when the logistics company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "DIRECT",
+            "rationale": "The agency is the direct addressee of the contract obligation.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "INDIRECT",
+            "rationale": "Relevant when the manufacturing company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 8, including 2026 amendment",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-44560b8a-0818-4bf2-a6ea-3587c5fb2eb2",
+        "propositionDigest": "207a783dd8a3e4c9f85f4d90de1ec5570aaf0dea3fabc929c3c65934c0d13b6f",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "temporary-work-act-1987": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 9 supports the contract fields. Article 8ter conditionally shifts the same fields to an assignment letter for open-ended agency contracts; article 9bis adds information for the recruitment-motive case.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Binding PC 322 agreements needed to establish article 8ter application and current implementing instruments; article 17 and later amendment chain"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary archived clauses and adjacent passages read; remaining instruments and context require verification.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Binding PC 322 agreements needed to establish article 8ter application and current implementing instruments; article 17 and later amendment chain"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited passages substantiate the core archived text; current and cross-instrument evidence is incomplete.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Binding PC 322 agreements needed to establish article 8ter application and current implementing instruments; article 17 and later amendment chain"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive and amendment notes do not establish an independently verified legal-force interval through 17 December 2026.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Binding PC 322 agreements needed to establish article 8ter application and current implementing instruments; article 17 and later amendment chain"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Article 9 supports the contract fields. Article 8ter conditionally shifts the same fields to an assignment letter for open-ended agency contracts; article 9bis adds information for the recruitment-motive case.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Binding PC 322 agreements needed to establish article 8ter application and current implementing instruments; article 17 and later amendment chain"
+            ],
+            "scenario": {
+              "actor": "Temporary agency preparing the worker contract",
+              "jurisdiction": "BE",
+              "facts": [
+                "Temporary Work Act article 9 and adjacent articles 8ter and 9bis"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One narrowly stated prohibition or contract-content requirement, evaluated as a single legal proposition.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The article 9 statement omits the conditional article 8ter assignment-letter regime and article 9bis supplementary information.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Binding PC 322 agreements needed to establish article 8ter application and current implementing instruments; article 17 and later amendment chain"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant when the construction company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant when the cleaning company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant when the maintenance company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant when the logistics company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "DIRECT",
+            "rationale": "The agency is the direct addressee of the contract obligation.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant when the manufacturing company engages temporary agency workers; the agency remains the contractual obligor.",
+            "reviewedScope": "Temporary Work Act article 9 and adjacent articles 8ter and 9bis",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5eb18683-842c-4bc0-a9fe-06a311b0a502",
+        "propositionDigest": "1d06fc01a67b88b4da224075ad0a0cee8a3f43444781dc20907334565c5deddf",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The cash-pay account, invalidity of alternate payment and fourth working day deadline match the archive. Article 7.12 also covers unlawful child work and payments to a guardian; the record's conditions mention only parents.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Wage Protection Act 12 April 1965; Act of 30 April 1958 and applicable royal withdrawal rules; later amendment check"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary archived clauses and adjacent passages read; remaining instruments and context require verification.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Wage Protection Act 12 April 1965; Act of 30 April 1958 and applicable royal withdrawal rules; later amendment check"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited passages substantiate the core archived text; current and cross-instrument evidence is incomplete.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Wage Protection Act 12 April 1965; Act of 30 April 1958 and applicable royal withdrawal rules; later amendment check"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive and amendment notes do not establish an independently verified legal-force interval through 17 December 2026.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Wage Protection Act 12 April 1965; Act of 30 April 1958 and applicable royal withdrawal rules; later amendment check"
+            ]
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "The cash-pay account, invalidity of alternate payment and fourth working day deadline match the archive. Article 7.12 also covers unlawful child work and payments to a guardian; the record's conditions mention only parents.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Ordinary Belgian construction employer not organizing child performances or employing paid sportspersons",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary construction employment only"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Combines multiple separately testable actors, legal requirements or conditions.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 7.12 expressly includes a guardian among recipients, not only parents; distinguish cash pay, benefits and prohibited work.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Wage Protection Act 12 April 1965; Act of 30 April 1958 and applicable royal withdrawal rules; later amendment check"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns individual derogation applicant for child activities, not ordinary construction workforce administration.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns individual derogation applicant for child activities, not ordinary cleaning workforce administration.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns individual derogation applicant for child activities, not ordinary maintenance workforce administration.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns individual derogation applicant for child activities, not ordinary logistics workforce administration.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns individual derogation applicant for child activities, not ordinary employment-agencies workforce administration.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns individual derogation applicant for child activities, not ordinary manufacturing workforce administration.",
+            "reviewedScope": "Labour Act articles 7.12 to 7.14: child performer pay",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-7f42eb38-afa4-4582-9a31-1f08e5d7b8e8",
+        "propositionDigest": "400d2a3235cd257df4bc26d5203272c8c9d32b3ee4f3ab5b326d2c86eab452ab",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Article 4 authorizes the King to change the application of article 3 provisions on proposal and advice and specifies voting when the National Labour Council substitutes for committees. It does not itself impose a task on a company.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary archived clauses and adjacent passages read; remaining instruments and context require verification.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited passages substantiate the core archived text; current and cross-instrument evidence is incomplete.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive and amendment notes do not establish an independently verified legal-force interval through 17 December 2026.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Article 4 authorizes the King to change the application of article 3 provisions on proposal and advice and specifies voting when the National Labour Council substitutes for committees. It does not itself impose a task on a company.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+            ],
+            "scenario": {
+              "actor": "King and competent joint committees or National Labour Council",
+              "jurisdiction": "BE",
+              "facts": [
+                "Labour Act article 4: legislative extension or exclusion"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Combines multiple separately testable actors, legal requirements or conditions.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Actual scope depends on the article 3 categories and operative royal decrees; this enabling power alone does not establish an employer exemption.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Article 3 worker categories and applicable implementing royal decrees including sector-specific provisions; later amendment check"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "The provision delegates legislative powers; the construction employer needs separate applicable implementing instruments, not this provision as a standalone obligation.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "The provision delegates legislative powers; the cleaning employer needs separate applicable implementing instruments, not this provision as a standalone obligation.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "The provision delegates legislative powers; the maintenance employer needs separate applicable implementing instruments, not this provision as a standalone obligation.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "The provision delegates legislative powers; the logistics employer needs separate applicable implementing instruments, not this provision as a standalone obligation.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "The provision delegates legislative powers; the employment-agencies employer needs separate applicable implementing instruments, not this provision as a standalone obligation.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONTEXTUAL",
+            "rationale": "The provision delegates legislative powers; the manufacturing employer needs separate applicable implementing instruments, not this provision as a standalone obligation.",
+            "reviewedScope": "Labour Act article 4: legislative extension or exclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-883752e0-a43d-432d-a5b7-f221dab1f76e",
+        "propositionDigest": "d8ff0ffd5d868e7552ae1f3634bc1ccc46fc25b611b5ba83a9dfd896ac3b2297",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Articles 7.6 to 7.10 support prior written permission, valid-request deadline and inspection presentation. Article 7.3 separately requires parental or guardian written consent, safety undertakings and bounded time/activity.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Article 7.4 and implementing decrees under articles 7.2, 7.5; article 49 inspection scope and later amendment check"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary archived clauses and adjacent passages read; remaining instruments and context require verification.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Article 7.4 and implementing decrees under articles 7.2, 7.5; article 49 inspection scope and later amendment check"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited passages substantiate the core archived text; current and cross-instrument evidence is incomplete.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Article 7.4 and implementing decrees under articles 7.2, 7.5; article 49 inspection scope and later amendment check"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive and amendment notes do not establish an independently verified legal-force interval through 17 December 2026.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Article 7.4 and implementing decrees under articles 7.2, 7.5; article 49 inspection scope and later amendment check"
+            ]
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "Articles 7.6 to 7.10 support prior written permission, valid-request deadline and inspection presentation. Article 7.3 separately requires parental or guardian written consent, safety undertakings and bounded time/activity.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Ordinary Belgian construction employer not organizing child performances or employing paid sportspersons",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary construction employment only"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Combines multiple separately testable actors, legal requirements or conditions.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The required consent and undertakings and time/activity restriction from article 7.3 are not represented in this authorization proposition.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Article 7.4 and implementing decrees under articles 7.2, 7.5; article 49 inspection scope and later amendment check"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns belgian-domiciled natural person organizing a listed child activity, not ordinary construction workforce administration.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns belgian-domiciled natural person organizing a listed child activity, not ordinary cleaning workforce administration.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns belgian-domiciled natural person organizing a listed child activity, not ordinary maintenance workforce administration.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns belgian-domiciled natural person organizing a listed child activity, not ordinary logistics workforce administration.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns belgian-domiciled natural person organizing a listed child activity, not ordinary employment-agencies workforce administration.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns belgian-domiciled natural person organizing a listed child activity, not ordinary manufacturing workforce administration.",
+            "reviewedScope": "Labour Act articles 7.2, 7.3, 7.6 to 7.10: child performance derogation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b740989b-154d-4f4b-aef6-7ffb31326279",
+        "propositionDigest": "4e403bcd29749c0ae27323fd3fb2d5745c7f75a4714c1f0015cd0722b760b333",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The article expressly prohibits paid or unpaid intermediaries from promoting article 7.2 activities without a derogation request. It is not a general rule for intermediating construction workers.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Royal decrees modifying article 7.2 list and post-archive amendment check"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary archived clauses and adjacent passages read; remaining instruments and context require verification.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Royal decrees modifying article 7.2 list and post-archive amendment check"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited passages substantiate the core archived text; current and cross-instrument evidence is incomplete.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Royal decrees modifying article 7.2 list and post-archive amendment check"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive and amendment notes do not establish an independently verified legal-force interval through 17 December 2026.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Royal decrees modifying article 7.2 list and post-archive amendment check"
+            ]
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "The article expressly prohibits paid or unpaid intermediaries from promoting article 7.2 activities without a derogation request. It is not a general rule for intermediating construction workers.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Ordinary Belgian construction employer not organizing child performances or employing paid sportspersons",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary construction employment only"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One narrowly stated prohibition or contract-content requirement, evaluated as a single legal proposition.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The activity list may be altered by royal decree; verify the live article 7.2 scope separately.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Royal decrees modifying article 7.2 list and post-archive amendment check"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns intermediary or broker promoting listed child activities, not ordinary construction workforce administration.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns intermediary or broker promoting listed child activities, not ordinary cleaning workforce administration.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns intermediary or broker promoting listed child activities, not ordinary maintenance workforce administration.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns intermediary or broker promoting listed child activities, not ordinary logistics workforce administration.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONDITIONAL",
+            "rationale": "Only where the intermediary promotes a listed child activity; not ordinary temporary staffing.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns intermediary or broker promoting listed child activities, not ordinary manufacturing workforce administration.",
+            "reviewedScope": "Labour Act article 7.11: intermediary prohibition",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ecb35ede-df15-407e-b77d-40b916fa75a4",
+        "propositionDigest": "d1b16573d3484256411a232eb025d22f76fd6097cf54d9746dc20849737291f3",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "labour-act-1971": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5394a60e04f94e945b902a8a-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "b98ca40e242eef446e511bddcfb50a32c6e72d82b3baefa807f5a15bea0366ea",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The text supports the official's additional conditions on hours, supervision, school absence, insurance, welfare and child views; it expressly requires age- and maturity-appropriate weight for those views, not simply recording consent.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "General conditions and procedure under articles 7.3 to 7.5, implementing royal decrees and later amendment check"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary archived clauses and adjacent passages read; remaining instruments and context require verification.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "General conditions and procedure under articles 7.3 to 7.5, implementing royal decrees and later amendment check"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited passages substantiate the core archived text; current and cross-instrument evidence is incomplete.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "General conditions and procedure under articles 7.3 to 7.5, implementing royal decrees and later amendment check"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive and amendment notes do not establish an independently verified legal-force interval through 17 December 2026.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "General conditions and procedure under articles 7.3 to 7.5, implementing royal decrees and later amendment check"
+            ]
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "The text supports the official's additional conditions on hours, supervision, school absence, insurance, welfare and child views; it expressly requires age- and maturity-appropriate weight for those views, not simply recording consent.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Ordinary Belgian construction employer not organizing child performances or employing paid sportspersons",
+              "jurisdiction": "BE",
+              "facts": [
+                "Ordinary construction employment only"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Combines multiple separately testable actors, legal requirements or conditions.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was performed.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Independent semantic duplicate search"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 7.8.2.7 also requires appropriate weight for the child's view in accordance with age and maturity; the action only mentions whether the child consents.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "General conditions and procedure under articles 7.3 to 7.5, implementing royal decrees and later amendment check"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns competent official granting child activity derogation, not ordinary construction workforce administration.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns competent official granting child activity derogation, not ordinary cleaning workforce administration.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns competent official granting child activity derogation, not ordinary maintenance workforce administration.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns competent official granting child activity derogation, not ordinary logistics workforce administration.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns competent official granting child activity derogation, not ordinary employment-agencies workforce administration.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "IRRELEVANT",
+            "rationale": "The provision concerns competent official granting child activity derogation, not ordinary manufacturing workforce administration.",
+            "reviewedScope": "Labour Act article 7.8: special conditions on child performance",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "createdAt": "2026-12-17T15:48:31Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
