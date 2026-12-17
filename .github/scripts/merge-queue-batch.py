@@ -1019,7 +1019,8 @@ def remember_structural(q, base, pr, error):
             cache.popitem(last=False)
 
 
-def scan_once(q, listed, owner, base, size, preparing=False, required_first=None, skip_anchor=None):
+def scan_once(q, listed, owner, base, size, preparing=False, required_first=None, skip_anchor=None,
+              ordering=None):
     """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
     cache, selected, changes, skipped = {}, [], [], []
@@ -1034,7 +1035,15 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
             batch_diagnostic(q, "structural_shortfall", base=base, candidates=len(queued),
                              cachedRejected=sum(structural_key(base, p) in rejected for p in queued))
         return [], []
-    ordered = q.in_flight_first(queued)
+    # The alternate cohort uses the same listing and base; ranking is only
+    # a hint. Reuse it for that immediate alternate scan, never the fresh
+    # member, review or exact CI checks and never across separate polls.
+    if ordering is not None and "ordered" in ordering:
+        ordered = ordering["ordered"]
+    else:
+        ordered = q.in_flight_first(queued)
+        if ordering is not None:
+            ordering["ordered"] = ordered
     if required_first is not None:
         number, head = required_first
         reserved = [p for p in ordered if p["number"] == number and p["head"]["sha"] == head]
@@ -1119,7 +1128,8 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
 
 
 def scan(q, listed, owner, base, size, preparing=False, required_first=None):
-    selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first)
+    ordering = {}
+    selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first, ordering=ordering)
     # A greedy singleton may have the wrong workload class or overlap with
     # every other candidate. Try at most one alternate cohort, only if the
     # singleton can be deferred and there are at least two other candidates.
@@ -1131,7 +1141,7 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
     if len(queued) < 3 or "queue:priority" in q.labels(anchor) or not may_defer(q, anchor, []):
         return selected, skipped
     alternate, deferred = scan_once(q, listed, owner, base, size, preparing,
-                                    skip_anchor=(anchor["number"], anchor["head"]["sha"]))
+                                    skip_anchor=(anchor["number"], anchor["head"]["sha"]), ordering=ordering)
     if len(alternate) >= 2 and any(p["number"] == anchor["number"] for p in deferred):
         batch_diagnostic(q, "alternate_cohort", base=base, preparing=preparing,
                          anchor=anchor["number"], selected=[p["number"] for p in alternate],
@@ -1234,7 +1244,13 @@ def start(q, data, owner):
     return "busy"
 
 
-def group_ci(q, pr, workflow):
+# An optional source preflight must not sleep for 30 seconds per missing run.
+# Keep bounded exact-head dispatch receipts in the worker, never as validation.
+SOURCE_DISPATCH_VISIBILITY_SECONDS = 30
+SOURCE_DISPATCH_LIMIT = 128
+
+
+def group_ci(q, pr, workflow, nonblocking=False):
     head, ref = pr["head"]["sha"], pr["head"]["ref"]
     runs = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")["workflow_runs"]
     state, runs, hidden = q.ci_approval_state(pr, pr["base"]["sha"], runs, workflow)
@@ -1249,6 +1265,24 @@ def group_ci(q, pr, workflow):
             raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
         return "busy"
     if state == "missing":
+        if nonblocking:
+            receipts = getattr(q, "_batch_source_dispatches", None)
+            if receipts is None:
+                receipts = q._batch_source_dispatches = OrderedDict()
+            key = (workflow, ref, head)
+            if key in receipts:
+                age = (q.now() - receipts[key]).total_seconds()
+                if age >= SOURCE_DISPATCH_VISIBILITY_SECONDS:
+                    raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
+                return "busy"
+            if len(receipts) >= SOURCE_DISPATCH_LIMIT:
+                # Do not evict an exact-head dispatch fence to start more runs.
+                raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_BUDGET_EXHAUSTED")
+            # Record before the POST: a lost response must not cause another
+            # dispatch in the same worker. A future sweep still reads live CI.
+            receipts[key] = q.now()
+            q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
+            return "busy"
         q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
         # The Actions listing can lag a dispatch. Do not start another run in
         # the next poll if this dispatch is not yet visible.
@@ -1541,7 +1575,7 @@ def prepare(q, listed, owner, base, size):
     # A red or unavailable source check abandons preparation; normal queue handles recovery.
     waiting = False
     for pr in current:
-        state = group_ci(q, pr, "ci.yml")
+        state = group_ci(q, pr, "ci.yml", nonblocking=True)
         if state not in ("busy", "success"):
             return "fallback"
         waiting |= state == "busy"
