@@ -1540,6 +1540,24 @@ class RecoveryTest(Fixture):
 
 
 class ReadOperationsTest(Fixture):
+    def test_quality_and_queue_share_only_content_bound_evidence_receipts(self):
+        ex = self.runner()
+        raw = {pid(1): {"evidence": []}}
+        validator = mock.Mock()
+        cache = remote._quality_cache(ex)
+        self.assertEqual(cache, ex.root / queue.EVIDENCE_CACHE)
+        self.assertEqual(queue.validate_evidence(ex.root, raw, {}, queue.sha, validator=validator),
+                         {pid(1): True})
+        self.assertEqual(queue.validate_evidence(ex.root, raw, {}, queue.sha, validator=validator,
+                                                 cache_path=cache), {pid(1): True})
+        self.assertEqual(validator.call_count, 1)
+        raw[pid(1)]["title"] = "changed"
+        validator.side_effect = ValueError("invalid evidence")
+        for _ in range(2):
+            self.assertEqual(queue.validate_evidence(ex.root, raw, {}, queue.sha, validator=validator,
+                                                     cache_path=cache), {pid(1): False})
+        self.assertEqual(validator.call_count, 3)
+
     def test_find_by_batch_and_proposition(self):
         ex = self.runner()
         found = self.ok(ex, "packages.find", {"researchBatch": "p1-002"})["result"]
