@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4f57acc22ff751f29e237bd8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-vlarem-agent6-20261217"
+  },
+  "baseCommit": "5b77f567d365536751b2f82987f8dd9d89538afe",
+  "startedAt": "2026-12-17T16:40:00Z",
+  "completedAt": "2026-12-17T16:50:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-3b8f2802-b851-4e55-ae2e-dfe10ca5996e",
+    "lk-490aa784-1895-4359-9150-e388e165644e",
+    "lk-56addd26-6b01-4c80-818b-7189f8a63b81",
+    "lk-60220648-7111-4b3f-9a08-177ee1de28d3",
+    "lk-7016b71a-2f4a-42a2-af92-000000000009",
+    "lk-7016b71a-2f4a-42a2-af92-000000000030",
+    "lk-7016b71a-2f4a-42a2-af92-000000000031",
+    "lk-7016b71a-2f4a-42a2-af92-000000000038",
+    "lk-7016b71a-2f4a-42a2-af92-000000000039",
+    "lk-7016b71a-2f4a-42a2-af92-000000000040",
+    "lk-7016b71a-2f4a-42a2-af92-000000000048",
+    "lk-7016b71a-2f4a-42a2-af92-000000000062",
+    "lk-7016b71a-2f4a-42a2-af92-000000000063",
+    "lk-7016b71a-2f4a-42a2-af92-000000000066",
+    "lk-7016b71a-2f4a-42a2-af92-000000000080",
+    "lk-7016b71a-2f4a-42a2-af92-000000000081",
+    "lk-7016b71a-2f4a-42a2-af92-000000000086",
+    "lk-7252c0e8-8cb9-46e8-8d1d-d1229c8201ac",
+    "lk-b33a6ce8-8203-4bbe-9e4e-d2cb26208b6b",
+    "lk-caf31c2d-6a7b-4016-8ec8-32297bebc4b7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3b8f2802-b851-4e55-ae2e-dfe10ca5996e",
+      "inputSha256": "8186e3bd9490d3202e8b9fff93aceb34ffb20f447865cf0c5673e32fecec17d7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.32.8.2.1.3 §§1,4,5.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Separate §1 and §5 derogations; do not extend the notification acknowledgement to barefoot floors. Preserve accredited laboratory and scope of turbidity limit.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7abf0e23b10167dd5dc7bc9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-289d867657cab1272989c706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e872bc5ad56faa5f66ccaa4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d8f89ef210a60fe8f60955c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f67b1b72466299ee76c7dfcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e244beb9f3fef8b905e11fde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b6eb2091abb4b9ad952583e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.32.8.2.1.3 §§1,4,5"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8186e3bd9490d3202e8b9fff93aceb34ffb20f447865cf0c5673e32fecec17d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. The 1.5 m width, drainage and turbidity provisions are supported in part; notification acknowledgement is not an exception to the barefoot floor requirement. §1 permits derogation by permit or acknowledgement; §5 only mentions the environmental permit. §4 requires appropriate receiving water/sewer, tap points, and accredited water laboratory; 0.5 NTU applies to swimming and therapy baths specifically."
+    },
+    {
+      "propositionId": "lk-490aa784-1895-4359-9150-e388e165644e",
+      "inputSha256": "f93e7102755afd866b5ee0f40b3f9653f8beb87ee2168f97d3184f803149bd4a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Arts. 5.32.8.2.1.4–5.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Preserve the cabin exception, shower transitional condition and distinction between installation and shower delivery temperature; separate design requirements.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e244beb9f3fef8b905e11fde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b6eb2091abb4b9ad952583e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b81584d7869012bf7a32a307",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d75b3798626c10899097735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65331f9174ea15c27d701534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a6ea0de09753d2e21ee1660",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Arts. 5.32.8.2.1.4–5"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f93e7102755afd866b5ee0f40b3f9653f8beb87ee2168f97d3184f803149bd4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Materials, wall-hung toilets, slope and shower installation temperature match; the operative exceptions omit approved alternative separation for qualifying older indoor pools and therapy baths. Pass-through cabin exception depends on approval and clearly separated zones; shower temperature rule for therapy baths first permitted before 1 Oct 2019 applies from 1 Oct 2022. The 60°C requirement concerns installation water, not direct shower temperature."
+    },
+    {
+      "propositionId": "lk-56addd26-6b01-4c80-818b-7189f8a63b81",
+      "inputSha256": "9895e0fa1f3b883b4ad1b31a214ec0c85a8e1c1cc105e7c75a5575ddd0bebb63",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.32.8.1.4.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Include discussion with the public-health department and preserve separate environmental permit process; do not assign operator responsibility to contractor.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-493a6b33b23bdf5faafde7c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75035c62b8fc103f302833cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c39b3e5a7333f1363803ac9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.32.8.1.4"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9895e0fa1f3b883b4ad1b31a214ec0c85a8e1c1cc105e7c75a5575ddd0bebb63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Both reporting building-technical changes and three-month advance submission for approval match the archive. The operator must also discuss the proposed modification with the health department; the environmental permit procedure remains applicable. Distinct notification and approval duties."
+    },
+    {
+      "propositionId": "lk-60220648-7111-4b3f-9a08-177ee1de28d3",
+      "inputSha256": "3acc5cb53ee61615134c417229d93027ae6e0f5c35b20caec9da2152bc5d3b99",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.29.0.12.",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Verify Regulation 333/2011 and applicable classification list; the record is a cross-reference, not an end-of-waste determination.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-167dd16973c32b1952423b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f775a7b1c80c98cd68b276e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f310dbebf20a37d195126ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92c48c0277048e78c9669cc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c8f264b015cb7b2bd2c8552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08645563aae154394cb7c3be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.29.0.12"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3acc5cb53ee61615134c417229d93027ae6e0f5c35b20caec9da2152bc5d3b99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. The rubric 29.6 scrap-storage cross-reference to Regulation 333/2011 matches the archival wording. The actual end-of-waste criteria, material scope and classification thresholds are unreviewed; cannot infer scrap ceases to be waste from storage alone."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000009",
+      "inputSha256": "78fe89e3cef3260a8e3c0db6ff06904bc55d0ce283429f4c74c3a6aebafc182d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 4.4.5.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Preserve the four categories and scope cross-reference; verify current smog rules before any operational use.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da61c8f00bf927f7bcbc6c11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c462901c78f480a5c0c5d1bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e48b40d80accd9d9809b12ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 4.4.5.2"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "78fe89e3cef3260a8e3c0db6ff06904bc55d0ce283429f4c74c3a6aebafc182d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. General maximum reduction measures match the archive, but the action omits the four specified types of intervention. Covered installation under art. 4.4.5.1 and unfavourable meteorology, temporary process limitation, fuel switching where possible, suspension and delayed restart are material. Historic smog alarm provision is separate."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000030",
+      "inputSha256": "ce6ccaef0c3615bf218e4ac185ee8e89186720f330825c8c06ec1e95cf2fccf4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.41.2.4 §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b91de74d0deebbff439b449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f7015df33a2b48f3c79199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dcdf78ef133e1eddc58e6b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.41.2.4 §2"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ce6ccaef0c3615bf218e4ac185ee8e89186720f330825c8c06ec1e95cf2fccf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Gas-tightness and resistance to tetrachloroethylene vapour match the passage. This concerns pipes that may contain that vapour in the covered textile-cleaning context, not all solvent piping; applicability and transitional provisions outstanding."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000031",
+      "inputSha256": "a800c7c9dec16c3a48be1d950a6ad901c79530449b68d37e97d14e90d9a70915",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.41.2.4 §4.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Check and retain applicable historical renovation transition in art. 5.41.2.6; do not assume the requirement applies to every existing room.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8dcdf78ef133e1eddc58e6b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2194a96fb76d17f33f682f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d22c8a5d97dfd38b3af9aef5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.41.2.4 §4"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a800c7c9dec16c3a48be1d950a6ad901c79530449b68d37e97d14e90d9a70915",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Liquid-tight and solvent-resistant flooring matches the source. The distinct archived transition in art. 5.41.2.6 limits the floor rule for previously operating installations to rooms fully renovated after 1 Jan 2004; current version and applicability not established."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000038",
+      "inputSha256": "f06a8a3792243e0fd3053e6863220ef8a1f7aacecbbfec42fbdc74221b1d9787",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.2.2.11.2 §1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38b42e13efe236bb00adf26d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0c44f70b638d2bda51e66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d99a6a99e265fb17ef1541c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.2.2.11.2 §1"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f06a8a3792243e0fd3053e6863220ef8a1f7aacecbbfec42fbdc74221b1d9787",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. No weighbridge required by derogation from art. 5.2.1.2 matches the archive. The specific facility classification is not established by this paragraph; other weighbridge exemptions in other chapters cannot be treated as interchangeable."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000039",
+      "inputSha256": "2acda45050b552bb4408e08f9519ac6ad63e92da8eef4c2265b98f17591e9abf",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.2.2.11.2 §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c0c44f70b638d2bda51e66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d99a6a99e265fb17ef1541c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b4706558ad9e766113f6a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.2.2.11.2 §2"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2acda45050b552bb4408e08f9519ac6ad63e92da8eef4c2265b98f17591e9abf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. The five work-plan subjects match the source, including downtime treatment and nuisance measures. The word 'only' limits the required work-plan content by derogation; not a generic exemption from other facility duties."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000040",
+      "inputSha256": "8cfda4a448188fffaaec67369a0765f0b15fc7ea5ffa99fc84a4a1facde75df8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.2.2.11.2 §3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d99a6a99e265fb17ef1541c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b4706558ad9e766113f6a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce872b994cf919620b8eee9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.2.2.11.2 §3"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8cfda4a448188fffaaec67369a0765f0b15fc7ea5ffa99fc84a4a1facde75df8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. The derogation from art. 5.2.1.5 §1 for a sign matches the archive. Exemption is from the specified sign requirement only; it does not waive other warning or safety signage duties."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000048",
+      "inputSha256": "d4186a5c97c46d0d82f5bf29f672cf3356acb9e31b7db557a92c5731cfc2031c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc026732957521ad150359ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-942ebcec335f664339c7979d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b77dd987ded557b1e8e7b5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.16.4.3.7 §3"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d4186a5c97c46d0d82f5bf29f672cf3356acb9e31b7db557a92c5731cfc2031c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Appropriate filling or emptying method and suitable equipment match the source. Context is reservoir operations at covered filling installations; no particular equipment standard is specified in this paragraph."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000062",
+      "inputSha256": "8e59aa4bdf3f531d4c3f525528acba9bc7d8bc2e6191aa2c6eb5a2d586cfaddb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.2.2.1.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate weighbridge and recordkeeping derogations, retaining all listed register categories and verifying facility scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22904489296422b7d89fa577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c395c8694dcac9c2a6d46084",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1edb91d0521585de39fe60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.2.2.1.2"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8e59aa4bdf3f531d4c3f525528acba9bc7d8bc2e6191aa2c6eb5a2d586cfaddb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Both weighbridge derogation and limited outgoing-waste and operating-event register are supported, but register fields are underspecified. The text includes difficulties, failures, observations, measurements and other operational information; the two derogations are independent."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000063",
+      "inputSha256": "8c964de35fd4e3a26b4f48756e38ff75fb9f1fba62354ff630d475a481f9ecd7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.2.3bis.3.4.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-920af34b715216ac1b42a88e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0d6eef07e76494cc1a9a898",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11f2cb39cdf57584964c7aad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.2.3bis.3.4"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8c964de35fd4e3a26b4f48756e38ff75fb9f1fba62354ff630d475a481f9ecd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. The weighbridge derogation matches the cited paragraph. Adjacent text concerns carcass delivery and receipt, not general construction waste. Exact installation scope is not established by the exemption alone."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000066",
+      "inputSha256": "277f0b2133828bcbf601d45b3246e5b75443e051736c528f29644789a57fbfab",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.4.2.4.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Preserve the prohibition relationship and identify separately assessable safeguards; this classification does not establish permission to manufacture.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b41eed069b5a47e27bb2daf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b8aee2c5415ac26efb8617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a765cae28d7dca486c734bce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.4.2.4"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "277f0b2133828bcbf601d45b3246e5b75443e051736c528f29644789a57fbfab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. White-lead preparation has multiple stage-specific safeguards in the archive; record only refers to them generically. The prohibition cross-reference in art. 5.4.1.3 §2 and each applicable stage-specific exposure-control requirement remain essential; current authorisation and prohibition status must be verified independently."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000080",
+      "inputSha256": "6aff6bfb948f19914b2e9f5a6bf35d94dfddbce80d070ecad1c5d0772e73731e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.46.0.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Retain the explicit minimum-height calculation cross-reference and sector scope; no generic chimney dimension can be inferred.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9dfd5d12b23e6660fa17a96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1903b3e10d05693196fafb05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb44e01636a65d6f97dae455",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.46.0.2"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6aff6bfb948f19914b2e9f5a6bf35d94dfddbce80d070ecad1c5d0772e73731e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Capture at origin, necessary treatment and adequate chimney dispersion are supported, but the calculation cross-reference is not encoded. Rubric 46 limits scope; minimum chimney height must be determined by art. 4.4.2.3, with emission/immision requirements and health/environment criteria."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000081",
+      "inputSha256": "6ae9beddedb5bae72e3b9007e939e4d5a43f9a0efaf2086b26f84ef4abca3c21",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.48.0.1 §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Explicitly retain short-duration front-quay location, exclusion from classification list/regulation, and chapter-level scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aaee197392f98573ff44a29c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44ea2aa5927b1650aaaecdd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74087b914f20e6cb953ffbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.48.0.1 §2"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6ae9beddedb5bae72e3b9007e939e4d5a43f9a0efaf2086b26f84ef4abca3c21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. The exclusion exists, but the proposition does not encode the legally decisive conditions or chapter extent. Short-duration transit storage on the front quays is excluded where not covered by the classification list or regulation. The adjacent §3 covers other storage separately."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000086",
+      "inputSha256": "9a15148aa9c64ae90048664bd9e8cdfbd568a5696b0670114341a767f51548f3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Contained use risk assessment §3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "State the highest plausible level and measure-specific exception based on sufficient scientific proof in consultation with authority.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9342f6cbf9120538a36195bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb7ee90e4deea06c8defd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec0b30eb9791d9f9f9bb85a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Contained use risk assessment §3"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9a15148aa9c64ae90048664bd9e8cdfbd568a5696b0670114341a767f51548f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Higher-risk measures and scientific consultation exception are supported but need precise formulation. Use the strictest protection measures of the highest risk level plausibly applicable in the specific case; consultation can demonstrate particular measures unnecessary, not automatically lower the entire classification."
+    },
+    {
+      "propositionId": "lk-7252c0e8-8cb9-46e8-8d1d-d1229c8201ac",
+      "inputSha256": "ae865659829e54571e3501f42e7c4e1f9c54c1fc7e4c7f53cf43fc9f284d82ff",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 5.32.8.1.11 §§1–4.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Preserve non-injury and independent equipment-safety requirement and distinguish CEN standard reference for recreational/therapeutic facilities.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-381723a1bc215aaabf2c5ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca118f8e9e70a46a0f090665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fddad4ff4520ddbddbd5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff294e9fbdcab06155a0812e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda6bf4522893e58c8d83e5d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 5.32.8.1.11 §§1–4"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ae865659829e54571e3501f42e7c4e1f9c54c1fc7e4c7f53cf43fc9f284d82ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Emergency access, washable non-injurious surfaces and material requirements match, but equipment safety and CEN construction standards are omitted. Internal equipment includes recreational and therapeutic facilities; visitor safety is expressly required. Historical immersion/hot whirlpool transition applies to specified paragraphs."
+    },
+    {
+      "propositionId": "lk-b33a6ce8-8203-4bbe-9e4e-d2cb26208b6b",
+      "inputSha256": "0b5713290e52c436a04a9d2c9e389d3ce9a64f8149fdd9282c7a551adc95cd3f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 4.5.6.1 §1.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2eb6e8be7c288e9ca191e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f9bfe9eec306534bdf863cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76cd56a3df5036d4cf483ffb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 4.5.6.1 §1"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0b5713290e52c436a04a9d2c9e389d3ce9a64f8149fdd9282c7a551adc95cd3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. Discretionary authority to impose stricter noise limits and measurement conditions, class 1/2 and listed sensitive settings match the archived text. §2 allows indoor limits for shared walls/floors and different times; §1 does not itself impose a numerical limit on a contractor. Actual permit and current force are unverified."
+    },
+    {
+      "propositionId": "lk-caf31c2d-6a7b-4016-8ec8-32297bebc4b7",
+      "inputSha256": "e4f987d30afaacd0db6545cb251ea6d16f08e9b67f0a9ece641a8dc143117412",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived wording and publisher version metadata do not establish current legal force for Art. 6.11.1.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Record complete exception boundaries, including patio-heater fuels, written consents and waste exclusions; reconcile overlapping record independently before canonical designation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-520caf2b9b3d1fac073b4ddb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+        "Complete applicable context, classification/permit and cross-references for Art. 6.11.1"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e4f987d30afaacd0db6545cb251ea6d16f08e9b67f0a9ece641a8dc143117412",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Bounded LR7 comparison of archived wording and read adjacent passages only. General prohibition matches, but operative exceptions only give examples; the title omits solid fossil fuel for patio heaters and explicit fire-service/written consent distinctions. Full nine exceptions and governing cross-references matter. No listed general construction-waste exception. Compared with lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad, which records the same prohibition and all nine categories; strong overlap identified, canonical dependency binding not yet verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.9
+    }
+  ],
+  "notes": "Independent bounded LR7 classification, not acceptance. Historical wording compared, material unknowns retained; no proposition corrections."
+}
