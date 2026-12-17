@@ -161,7 +161,7 @@ class LegalContextTests(unittest.TestCase):
         self.assertIn("None found mechanically.", context.render(bundle, {}, "test"))
 
     def test_batch_context_preserves_separate_bundles_and_reuses_inputs(self):
-        ids = ["lk-" + "1" * 36, "lk-" + "2" * 36]
+        ids = ["lk-11111111-1111-4111-8111-111111111111", "lk-22222222-2222-4222-8222-222222222222"]
         sid = "example-act-1990"
         with tempfile.TemporaryDirectory() as temp:
             folder = pathlib.Path(temp)
