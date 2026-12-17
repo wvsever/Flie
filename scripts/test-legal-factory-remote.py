@@ -683,6 +683,68 @@ class ClaimTest(Fixture):
         self.assertEqual(response["result"]["fence"], lost["result"]["fence"])
         self.assertEqual(len(ex.ledger_factory().load()["claims"]), 1)
 
+    def test_interrupted_renewal_does_not_extend_lease_twice(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        body = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence, "ttl": 120})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        self.clock.advance(30)
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+        self.assertTrue(recovered["result"]["replayed"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+        claim, event = ex.ledger_factory().find_request(body["requestId"])
+        self.assertEqual(event["from"], event["to"])
+        self.assertEqual(event["reason"], "lease renewed")
+        self.assertEqual(claim["fence"], fence)
+
+    def test_same_request_race_replays_after_preflight_miss(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        body = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        real_replayed = remote.replayed
+        calls = []
+
+        def missed_once(*args):
+            calls.append(1)
+            return real_replayed(*args) if len(calls) > 1 else None
+
+        with mock.patch.object(remote, "replayed", side_effect=missed_once):
+            recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+        self.assertTrue(recovered["result"]["replayed"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+
+    def test_reused_request_id_with_changed_payload_is_refused(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        body = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence, "ttl": 120})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        changed = {**body, "parameters": {**body["parameters"], "ttl": 600}}
+        recovered = self.send(self.runner(), changed)
+        self.assertEqual((recovered["status"], recovered["errors"][0]["code"]),
+                         ("CONFLICT", "REQUEST_ID_REUSED"))
+        self.assertEqual(ex.ledger_factory().load(), before)
+
+    def test_exhausted_claim_contention_leaves_original_request_retryable(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        body = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence})
+        raw = json.dumps(body).encode()
+        with mock.patch.object(claims.Ledger, "retrying", side_effect=claims.PushRejected("contention")):
+            with self.assertRaises(claims.LedgerError):
+                ex.answer(raw, body["requestId"] + ".json", SESSION_A)
+        self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+
     def test_claim_of_a_changed_package_is_stale(self):
         ex = self.runner()
         qid, package = self.define(ex, [1])
@@ -1019,6 +1081,26 @@ class SubmissionTest(Fixture):
         replay = self.send(self.runner(), body)
         self.assertTrue(replay["result"]["replayed"])
         self.assertEqual(replay["result"]["commit"], lost["result"]["commit"])
+        self.assertEqual(replay["result"]["pullRequest"]["head"], lost["result"]["branch"])
+        self.assertEqual(replay["result"]["pullRequest"]["base"], "main")
+        self.assertEqual(ex.ledger_factory().load()["claims"][0]["fence"], fence)
+
+    def test_orphan_publication_does_not_replay_for_different_submission(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        body = self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        git(ex.root, "push", "origin", f"{lost['result']['commit']}:refs/heads/{lost['result']['branch']}")
+        other_id = f"fr-{uuid.uuid4()}"
+        changed = {**body, "parameters": {"submissionRequestIds": [other_id]}}
+        rejected = self.send(self.runner(), changed)
+        self.assertEqual((rejected["status"], rejected["errors"][0]["code"]), ("CONFLICT", "BRANCH_EXISTS"))
+        store = self.runner().store
+        self.assertFalse(store.exists("publications/" + other_id))
+        self.assertFalse(store.exists("publications/" + review["requestId"]))
 
     def test_atomic_prepare_crash_before_commit_leaves_no_publication(self):
         ex = self.runner()
@@ -1201,6 +1283,32 @@ class SubmissionTest(Fixture):
         refused = self.send(self.runner(), body)
         self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "SYNC_HEAD_CHANGED"))
 
+    def test_noop_sync_refuses_main_advance_during_checks(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        base = git(self.origin, "rev-parse", "main")
+        body = self.request("publish.sync", {"publicationRequestId": published["requestId"],
+                                             "expectedBase": base, "expectedHead": head}, baseCommit=base)
+        tip = remote.remote_branch_tip
+        reads = []
+
+        def racing_tip(executor, name):
+            value = tip(executor, name)
+            if name == executor.main_ref:
+                reads.append(value)
+                if len(reads) > 1:
+                    return "a" * 40
+            return value
+
+        with mock.patch.object(remote, "remote_branch_tip", side_effect=racing_tip):
+            refused = self.send(self.runner(), body)
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "SYNC_BASE_CHANGED"))
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+
     def test_sync_failed_checks_leave_head_unchanged(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
@@ -1315,6 +1423,9 @@ class ReadOperationsTest(Fixture):
         self.assertTrue(discovered["result"]["allIndexedSources"])
         self.assertEqual(discovered["result"]["recheckPackages"], explicit["result"]["recheckPackages"])
         self.assertEqual(missing["result"]["affectedPropositions"], 0)
+        self.assertEqual(discovered["result"]["dispatchablePropositions"], 1)
+        self.assertEqual(discovered["result"]["nonDispatchablePropositions"], 0)
+        self.assertEqual(missing["result"]["dispatchablePropositions"], 0)
         data = ex.stored_json(discovered["requestId"], "plan.json")
         self.assertEqual(data["matchedSourceIds"], ["src-a"])
         self.assertEqual(data["packages"], [])

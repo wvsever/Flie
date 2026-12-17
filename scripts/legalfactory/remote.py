@@ -358,7 +358,12 @@ class Executor:
             request = validate_request(raw, file_name, branch_session)
             response["operation"] = request["operation"]
             handler, _ = OPERATIONS[request["operation"]]
-            result, out_files = handler(self, request, request["parameters"])
+            try:
+                result, out_files = handler(self, request, request["parameters"])
+            except claims.ReplayedRequest:
+                # The durable ledger won a same-request race after preflight.
+                # Re-enter the handler's replay path; never repeat the mutation.
+                result, out_files = handler(self, request, request["parameters"])
             response["result"] = result
             # a name starting with "/" is a store path of its own (staged submissions); others go under the response
             files = {(name[1:] if name.startswith("/") else response_file(request_id, name)): data
@@ -368,7 +373,11 @@ class Executor:
             response["errors"].append({"code": refusal.code, "message": refusal.message})
             if refusal.result:
                 response["result"] = refusal.result
-        except claims.ConflictError as error:  # also StaleError and PushRejected after retries
+        except (claims.PushRejected, claims.ReplayedRequest) as error:
+            # Exhausted CAS contention is retryable infrastructure, not an
+            # immutable semantic refusal. Leave the original request unanswered.
+            raise claims.LedgerError(str(error)) from error
+        except claims.ConflictError as error:  # includes StaleError
             response["status"] = "STALE" if isinstance(error, claims.StaleError) else "CONFLICT"
             response["errors"].append({"code": type(error).__name__, "message": str(error)})
         except subprocess.TimeoutExpired as error:  # answered, so a slow request never blocks its branch for good
@@ -431,6 +440,7 @@ class Executor:
     def ledger(self, request):
         led = self.ledger_factory()
         led.request_id = request["requestId"]
+        led.request_digest = sha256(dumps(request))
         return led
 
     def current_digests(self):
@@ -662,8 +672,9 @@ def replayed(ex, led, request):
     claim, entry = led.find_request(request["requestId"])
     if claim is None:
         return None
-    if entry.get("actor") != request["sessionId"]:
-        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another session; use a new UUID")
+    if (entry.get("actor") != request["sessionId"] or
+            ("requestDigest" in entry and entry["requestDigest"] != sha256(dumps(request)))):
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another request; use a new UUID")
     if entry.get("to") == "STALE":
         raise Refusal("STALE", "STALE", "the claim was marked STALE by this request",
                       {"replayed": True, "packageId": claim["packageId"], "state": claim["state"]})
@@ -980,7 +991,10 @@ def op_remediation_discover(ex, request, given):
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
-    return {"affectedPropositions": len(data["items"]), "recheckPackages": data["recheckPackages"],
+    return {"affectedPropositions": len(data["items"]),
+            "dispatchablePropositions": len(data["dispatchablePropositionIds"]),
+            "nonDispatchablePropositions": len(data["nonDispatchablePropositionIds"]),
+            "recheckPackages": data["recheckPackages"],
             "sourceIds": data["sourceIds"], "matchedSourceIds": data["matchedSourceIds"],
             "allIndexedSources": data["allIndexedSources"]}, {"plan.json": dumps(data)}
 
@@ -1835,12 +1849,36 @@ def op_publish_prepare(ex, request, given):
                          "title": text(120)})
     branch = PUBLISH_PREFIX + request["requestId"]
     tip = remote_branch_tip(ex, branch)
-    if tip:  # an interrupted run pushed the branch but stored no response: answer from the branch
+    if tip:  # compatibility with the old non-atomic executor
         ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, tip)
-        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..{tip}"):
-            return {"branch": branch, "commit": tip, "replayed": True, "compareUrl": compare_url(ex, branch)}, \
-                {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
-        raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} already exists")
+        # Bind recovery to the exact original commit metadata, not an arbitrary
+        # occurrence of the request UUID somewhere in branch history.
+        message = ex.git("show", "-s", "--format=%B", tip).splitlines()
+        marker = f"Published by the remote factory executor for request {request['requestId']}."
+        submissions = f"Submissions: {', '.join(p['submissionRequestIds'])}"
+        parents = ex.git("show", "-s", "--format=%P", tip).split()
+        if len(parents) == 1 and marker in message and submissions in message:
+            foreign = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z",
+                                               parents[0], tip).split("\0") if path and not publishable(path)]
+            if foreign:
+                raise Refusal("CONFLICT", "BRANCH_NOT_PUBLISHABLE", "orphan publication changes forbidden paths")
+            for rid in p["submissionRequestIds"]:
+                response = ex.stored_response(rid)
+                if (response is None or response.get("status") != "OK" or
+                        response.get("operation") not in ("submit.result", "submit.temporal")):
+                    raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted Factory submission")
+                earlier = ex.store.read(f"publications/{rid}")
+                if earlier is not None:
+                    raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} already has a publication marker")
+            title = message[0]
+            body = (f"Recovered legacy Factory publication {request['requestId']} on {parents[0][:12]}.\n\n"
+                    f"Submissions: {', '.join(p['submissionRequestIds'])}\n\n"
+                    "Required CI and independent review gates still apply.")
+            return {"branch": branch, "commit": tip, "baseCommit": parents[0], "replayed": True,
+                    "compareUrl": compare_url(ex, branch), "pullRequest": {
+                        "title": title, "head": branch, "base": ex.main_ref, "body": body}}, {
+                        f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
+        raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} exists without matching publication metadata")
     staged, assessments, temporal = [], [], []
     for rid in p["submissionRequestIds"]:
         response = ex.stored_response(rid)
@@ -2025,13 +2063,17 @@ def op_publish_sync(ex, request, given):
             ex.git("add", "--", *regenerated, cwd=wt)
             ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)
         after = ex.git("rev-parse", "HEAD", cwd=wt)
-        if after != before:
-            if bound and remote_branch_tip(ex, ex.main_ref) != p["expectedBase"]:
+        # A no-op is still a validation of exact refs. Do not report a stale
+        # head/base as successfully synchronized merely because nothing changed.
+        if remote_branch_tip(ex, ex.main_ref) != actual_base:
+            if bound:
                 raise Refusal("STALE", "SYNC_BASE_CHANGED", "main advanced during batch sync; nothing was pushed")
-            if bound and remote_branch_tip(ex, branch) != p["expectedHead"]:
+            raise claims.LedgerError("main advanced during publication sync; retry the same request")
+        if remote_branch_tip(ex, branch) != before:
+            if bound:
                 raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication advanced during batch sync; nothing was pushed")
-            if not bound and remote_branch_tip(ex, ex.main_ref) != actual_base:
-                raise claims.LedgerError("main advanced during publication sync; retry the same request")
+            raise claims.LedgerError("publication advanced during sync; retry the same request")
+        if after != before:
             # Commit the validated fast-forward and its immutable response together.
             # A crash before answer() cannot leave a moved head with no response.
             ex.pending_publication = (branch, after, actual_base, before)

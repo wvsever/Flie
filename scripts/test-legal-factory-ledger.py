@@ -93,6 +93,17 @@ class SharedLedgerTest(unittest.TestCase):
         log = git(self.bare, "log", "--format=%s%n%an", BRANCH)
         self.assertIn("claim lp-000000000000000000000001 improver-1", log)
 
+    def test_claim_fetch_does_not_read_or_overwrite_shared_fetch_head(self):
+        self.a.claim(self.p1, "improver-1", "IMPROVER", 600)
+        clone = self.clones[0]
+        fetch_head = clone / ".git" / "FETCH_HEAD"
+        sentinel = b"unrelated fetch from another worker\n"
+        fetch_head.write_bytes(sentinel)
+        self.assertEqual(self.a.load()["revision"], 1)
+        self.assertEqual(fetch_head.read_bytes(), sentinel)
+        self.assertEqual(git(clone, "for-each-ref", "--format=%(refname)",
+                             "refs/legal-factory/ledger/").strip(), "")
+
     def test_working_tree_and_branch_untouched(self):
         clone = self.clones[0]
         (clone / "f.txt").write_text("x")

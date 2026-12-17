@@ -239,6 +239,43 @@ class FailureClassification(unittest.TestCase):
         self.assertEqual(q.setting("INFRA_RETRIES_TEST", 2, 0, 5), 2)
 
 
+class ApiTimingTest(unittest.TestCase):
+    def test_records_success_and_transport_failure_without_recording_request(self):
+        request = q.urllib.request.Request("https://api.github.com/repos/example/private/pulls/42?token=redacted")
+        response = Mock()
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=False)
+        response.read.return_value = b"{}"
+        with patch.object(q, "TELEMETRY_API_TIMINGS", {}), patch.object(q, "TELEMETRY_API_FAMILIES", {}), \
+                patch.object(q, "TELEMETRY_API_CALLS", 0), \
+                patch.object(q.time, "perf_counter", side_effect=[1.0, 3.0, 4.0, 5.0]), \
+                patch.object(q.urllib.request, "urlopen", side_effect=[response, TimeoutError("private")]):
+            with q.telemetry_urlopen(request, timeout=30) as received:
+                self.assertEqual(received.read(), b"{}")
+            with self.assertRaises(TimeoutError):
+                with q.telemetry_urlopen(request, timeout=30):
+                    self.fail("unexpected response")
+            self.assertEqual(q.api_timing_snapshot(), {"GET:pr_detail": {
+                "calls": 2, "seconds": 3.0, "maxSeconds": 2.0,
+                "outcomes": {"success": 1, "transport_error": 1}}})
+            self.assertEqual(q.TELEMETRY_API_CALLS, 2)
+
+    def test_http_errors_and_rate_limits_remain_fail_closed(self):
+        from email.message import Message
+        request = q.urllib.request.Request("https://api.github.com/graphql", method="POST")
+        headers = Message()
+        headers["Retry-After"] = "10"
+        error = q.urllib.error.HTTPError(request.full_url, 403, "rate limited", headers, None)
+        with patch.object(q, "TELEMETRY_API_TIMINGS", {}), patch.object(q, "TELEMETRY_API_FAMILIES", {}), \
+                patch.object(q, "TELEMETRY_API_CALLS", 0), patch.object(q, "TELEMETRY_RATE_LIMIT_FAILURES", 0), \
+                patch.object(q.urllib.request, "urlopen", side_effect=error):
+            with self.assertRaises(q.urllib.error.HTTPError):
+                with q.telemetry_urlopen(request, timeout=30):
+                    self.fail("unexpected response")
+            self.assertEqual(q.TELEMETRY_RATE_LIMIT_FAILURES, 1)
+            self.assertEqual(q.api_timing_snapshot()["POST:graphql"]["outcomes"], {"http_403": 1})
+
+
 class QueuePolicy(unittest.TestCase):
     def test_priority_and_eligibility(self):
         items = [pr(1, []), pr(2, [q.READY]), pr(3, [q.READY, q.PRIORITY]),
