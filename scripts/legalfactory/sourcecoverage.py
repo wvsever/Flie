@@ -77,6 +77,15 @@ def cached_passages(root, sid, expected, reviewed, cache_dir):
     return value
 
 
+def add_reviewed_passages(observed, snapshot, register, reviewed):
+    """Bind observations once per review result, before intersecting actual passage IDs."""
+    if not reviewed:
+        return
+    for sid, digest in snapshot.items():
+        if digest and digest == register.get(sid, {}).get("sha256"):
+            observed[sid].update(reviewed)
+
+
 def build(root, projection, *, source_manifest=None, raw=None, entries=None, cache_dir=None):
     root = pathlib.Path(root)
     if cache_dir:
@@ -104,16 +113,12 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
         if result["completedAt"][:10] > projection["asOf"] or result["phase"] == "IMPROVEMENT":
             continue
         snapshot = {s["sourceId"]: s["sourceSha256"] for s in result.get("sourceSnapshot", [])}
+        reviewed_passages = set()
         for item in result["items"]:
             pid = item["propositionId"]
             if pid not in digests or item["inputSha256"] != digests[pid]:
                 continue
-            for p in item["passages"]:
-                if p["outcome"] in REVIEWED:
-                    # Later intersect with the actual current passage file of a bound source.
-                    for sid, digest in snapshot.items():
-                        if digest and digest == register.get(sid, {}).get("sha256"):
-                            observed[sid].add(p["passageId"])
+            reviewed_passages.update(p["passageId"] for p in item["passages"] if p["outcome"] in REVIEWED)
             for label in item.get("unreadSources", []):
                 blocked.add(pid)
                 key = ("sourceId", label) if label in listed else ("unresolvedName", label)
@@ -126,6 +131,8 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
                     key = ("sourceId", f["missingSource"]) if f["missingSource"] in listed else ("unresolvedName", f["missingSource"])
                     unresolved[key]["propositions"].add(pid)
                     unresolved[key]["materialFindings"].add((name, pid, f["id"]))
+        # Later intersect with actual current passage IDs of each bound source.
+        add_reviewed_passages(observed, snapshot, register, reviewed_passages)
     sources = {}
     instruments = collections.defaultdict(list)
     for sid, row in sorted(listed.items()):

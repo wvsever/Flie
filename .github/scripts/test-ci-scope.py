@@ -76,6 +76,13 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(scope.classify(paths), "legal")
         self.assertEqual(scope.format_manifest("legal", paths), ("legal", "ALL"))
 
+    def test_child_labour_candidate_manifest_routes_legal_only(self):
+        path = "docs/legal-acquisition-2026-12-17-child-labour-amendment.json"
+        self.assertEqual(scope.classify_ci([path]), "legal")
+        self.assertFalse(scope.browser_relevant(path))
+        self.assertEqual(scope.classify_ci([path, "frontend/src/app/app.ts"]), "full")
+        self.assertEqual(scope.classify_ci(["docs/legal-acquisition-2026-12-17-config.json"]), "full")
+
     def test_reviewed_acquisition_manifests_use_legal_ci_on_all_verified_events(self):
         # PR #574 was a single reviewed acquisition manifest but ran all six browser shards.
         path = "docs/legal-acquisition-reviewed-2026-12-16-child-labour.json"
