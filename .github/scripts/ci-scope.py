@@ -66,7 +66,11 @@ def classify(paths):
 # Deliberately separate application CI routing from the merge queue's existing
 # compatibility classification. These paths are absent from every application's
 # sparse checkout; static checks and the complete legal index still run.
+# Only an edit to this existing standalone Factory workflow qualifies; additions,
+# deletions, mode changes and all other workflows remain full CI.
+FACTORY_REQUEST_WORKFLOW = ".github/workflows/legal-factory-requests.yml"
 LEGAL_TOOLING_EXACT = {
+    FACTORY_REQUEST_WORKFLOW,
     # Factory contracts are not application inputs. Keep classify() unchanged:
     # contract edits require legal-tooling regressions and are not legal data.
     "docs/legal-knowledge/review/quality-assessment.schema.json",
@@ -258,6 +262,9 @@ def diff_mode(base, changed=None):
             return "full"
         if fields[4] not in (b"A", b"D", b"M"):
             route_reason("UNSUPPORTED_DIFF_STATUS")
+            return "full"
+        if path == FACTORY_REQUEST_WORKFLOW and fields[4] != b"M":
+            route_reason("FACTORY_WORKFLOW_STRUCTURE_CHANGED", path=path)
             return "full"
         paths.append(path)
         if fields[4] != b"D":
