@@ -101,6 +101,25 @@ class ReviewBlockerIndexTests(unittest.TestCase):
 
 
 class RemediationCandidateDiscoveryTests(unittest.TestCase):
+    def test_planning_pins_are_bounded_deterministic_and_target_bound(self):
+        from legalfactory import improvement
+        candidates = [{"propositionId": f"p{i:02}", "propositionDigest": f"d{i}",
+                       "priority": "P0" if i < 10 else "P1",
+                       "findingTargetsSha256": f"f{i}"} for i in range(23)]
+        pins = improvement.discovery_planning_packages(candidates, "2026-12-17")
+        self.assertEqual([len(p["members"]) for p in pins], [10, 10, 3])
+        self.assertEqual(pins, improvement.discovery_planning_packages(list(reversed(candidates)), "2026-12-17"))
+        self.assertEqual([m["id"] for p in pins for m in p["members"]],
+                         [c["propositionId"] for c in candidates])
+        self.assertTrue(all(p["scope"].startswith("remediation-discovery-input:") for p in pins))
+        candidates[0]["findingTargetsSha256"] = "changed"
+        changed = improvement.discovery_planning_packages(candidates, "2026-12-17")
+        self.assertNotEqual(pins[0]["packageId"], changed[0]["packageId"])
+        self.assertEqual(pins[1:], changed[1:])
+        self.assertNotEqual(pins[1]["packageId"],
+                            improvement.discovery_planning_packages(candidates, "2026-12-18")[1]["packageId"])
+        self.assertEqual(improvement.discovery_planning_packages([], "2026-12-17"), [])
+
     def test_only_eligible_corrections_are_reported_with_stable_identity(self):
         from legalfactory import improvement
         finding = {"observationId":"lf-1", "resultReference":"review.json",
