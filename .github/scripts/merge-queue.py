@@ -185,6 +185,9 @@ RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary 
 def phase_call(name, function, *args, **kwargs):
     """Measure serialized work and deliberate waiting separately; never change the decision."""
     started = monotonic()
+    calls_before = TELEMETRY_API_CALLS
+    if name in {"batch_reconcile", "ordinary_sweep", "reserved_head_poll", "recovery_cleanup"}:
+        notice(f"Reconciliation phase starting: {name}")
     try:
         return function(*args, **kwargs)
     finally:
@@ -194,7 +197,7 @@ def phase_call(name, function, *args, **kwargs):
         data["seconds"] += elapsed
         data["maxSeconds"] = max(data["maxSeconds"], elapsed)
         if elapsed >= 10 and name != "poll_wait":
-            notice(f"Reconciliation phase {name}: {elapsed:.2f}s")
+            notice(f"Reconciliation phase {name}: {elapsed:.2f}s; API attempts={TELEMETRY_API_CALLS - calls_before}")
 
 
 def now():
@@ -895,7 +898,7 @@ def dispatch_branch_ci(branch, head):
 def notice(text):
     # Annotations are readable through the checks API, so a dry run's decisions can be
     # verified without access to Actions logs.
-    print(f"::notice title=Flie merge queue::{text}")
+    print(f"::notice title=Flie merge queue::{text}", flush=True)
 
 
 def mark(pr, state, reason, enabled):
