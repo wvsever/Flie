@@ -729,8 +729,10 @@ class BatchTests(unittest.TestCase):
             request = json.loads(base64.b64decode(call.args[2]["content"]))
             self.assertEqual(request["parameters"]["expectedHead"], pr["head"]["sha"])
             self.assertEqual(request["parameters"]["expectedBase"], BASE)
-        self.assertEqual(sum(c.args[0] == "POST" and c.args[1].endswith("/dispatches")
-                             for c in q.api.call_args_list), 1)
+        dispatches = [c for c in q.api.call_args_list
+                      if c.args[0] == "POST" and c.args[1].endswith("/dispatches")]
+        self.assertEqual(len(dispatches), 1)
+        self.assertEqual(dispatches[0].args[2], {"ref": "main", "inputs": {"mode": "publication"}})
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         q.api.assert_not_called()
@@ -753,6 +755,7 @@ class BatchTests(unittest.TestCase):
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         self.assertEqual([c.args[0] for c in q.api.call_args_list], ["GET", "POST"])
+        self.assertEqual(q.api.call_args_list[-1].args[2], {"ref": "main", "inputs": {"mode": "publication"}})
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         q.api.assert_not_called()

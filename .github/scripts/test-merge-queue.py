@@ -923,7 +923,7 @@ class QueueSimulation(unittest.TestCase):
         self.assertTrue(q.REQUEST_ID.fullmatch(filed["requestId"]))
         self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
         self.assertIn(("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
-                       {"ref": "main", "inputs": {"mode": "serialized"}}),
+                       {"ref": "main", "inputs": {"mode": "publication"}}),
                       [tuple(call[:3]) for call in self.gh.calls])
         # A second sweep files nothing new while the request is pending.
         self.sweep()

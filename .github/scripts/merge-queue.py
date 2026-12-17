@@ -1074,7 +1074,7 @@ def factory_sync(pr, publication, base, enabled):
                                          "content": base64.b64encode(body).decode(), "branch": FACTORY_BRANCH})
         # Pushes made with the workflow token start no workflow; dispatch the Factory sweep.
         api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",
-            {"ref": "main", "inputs": {"mode": "serialized"}})
+            {"ref": "main", "inputs": {"mode": "publication"}})
         return True
     age = now() - parse_time(json.loads(filed)["createdAt"])
     minutes = int(age.total_seconds() // 60)
@@ -1089,7 +1089,7 @@ def factory_sync(pr, publication, base, enabled):
         # Recover a lost or failed Factory run, at most once per FACTORY_RETRY_MINUTES; the request is answered once.
         notice(f"#{pr['number']}: re-dispatching the Factory request workflow for {rid}")
         api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",
-            {"ref": "main", "inputs": {"mode": "serialized"}})
+            {"ref": "main", "inputs": {"mode": "publication"}})
     return True
 
 
