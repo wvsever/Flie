@@ -14,6 +14,48 @@ def row():
             "structuredFindingLinks":[], "unknownDimensions":[]}
 
 
+class ReviewBlockerIndexTests(unittest.TestCase):
+    def test_index_preserves_digest_and_recheck_fences(self):
+        from legalfactory import improvement
+        entries = [
+            ("current.json", {"phase":"INITIAL_REVIEW",
+                              "blocked":[{"propositionId":"a","inputSha256":"new"}],
+                              "items":[{"propositionId":"a","inputSha256":"new","disposition":"CONFLICT"},
+                                       {"propositionId":"b","inputSha256":"new","disposition":"PASS"},
+                                       {"propositionId":"outside","inputSha256":"new","disposition":"REJECT"}]}),
+            ("legacy.json", {"phase":"FINAL_REVIEW",
+                             "blocked":[{"propositionId":"a"}, {"propositionId":"b","inputSha256":"old"}],
+                             "items":[{"propositionId":"b","inputSha256":"old","disposition":"NEEDS_HUMAN"}]}),
+            ("improvement.json", {"phase":"IMPROVEMENT",
+                                  "blocked":[{"propositionId":"b"}], "items":[]}),
+            ("final.json", {"phase":"FINAL_REVIEW", "blocked":[],
+                            "items":[{"propositionId":"c","inputSha256":"new","disposition":"INCOMPLETE"},
+                                     {"propositionId":"d","inputSha256":"new","disposition":"REJECT"}]}),
+        ]
+        index = improvement.index_review_blockers(iter(entries), ["a", "b", "c", "d"])
+        self.assertNotIn("outside", index)
+        self.assertNotIn("absent", index)
+        # Compare against the previous exhaustive algorithm, including stale
+        # and digest-less blockers, independent rechecks, and other phases.
+        for pid in ("a", "b", "c", "d", "absent"):
+            for digest in ("new", "old", "unseen"):
+                for rechecked in (set(), {improvement.source_recheck.result_ref("current.json")},
+                                  {improvement.source_recheck.result_ref("legacy.json")}):
+                    expected = set()
+                    for name, result in entries:
+                        if result["phase"] == "IMPROVEMENT" or improvement.source_recheck.result_ref(name) in rechecked:
+                            continue
+                        if any(b["propositionId"] == pid and b.get("inputSha256", digest) == digest
+                               for b in result["blocked"]):
+                            expected.add("BLOCKED_REVIEW")
+                        if any(i["propositionId"] == pid and i["inputSha256"] == digest
+                               and i["disposition"] in ("CONFLICT", "NEEDS_HUMAN", "INCOMPLETE", "REJECT")
+                               for i in result["items"]):
+                            expected.add("UNRESOLVED_REVIEW_DISPOSITION")
+                    with self.subTest(pid=pid, digest=digest, rechecked=rechecked):
+                        self.assertEqual(improvement.review_blocker_reasons(index, pid, digest, rechecked), expected)
+
+
 class RoutingTests(unittest.TestCase):
     def test_resolution_throughput_keeps_observations_distinct_from_defects(self):
         projection = {"baseCommit": "commit", "asOf": "2026-12-17", "evidenceValidationPerformed": True,

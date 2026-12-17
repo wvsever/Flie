@@ -147,6 +147,38 @@ def dependency_order(rows):
     return ordered, set()
 
 
+
+def profiled_answer(ex, raw, name, session, commit, problem, lane):
+    """Observe the complete answer attempt, including durable storage, without changing its outcome."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return ex.answer(raw, name, session, commit, problem, lane="all")
+    started = time.monotonic()
+    response = None
+    outcome = "interrupted"
+    try:
+        response = ex.answer(raw, name, session, commit, problem, lane="all")
+        outcome = "answered" if response is not None else "already_answered_or_skipped"
+        return response
+    finally:
+        op = response.get("operation") if isinstance(response, dict) else None
+        status = response.get("status") if isinstance(response, dict) else None
+        row = {"operation": op if isinstance(op, str) and op in remote.OPERATIONS else "unknown",
+               "lane": lane if lane in remote.LANES else "unknown",
+               "outcome": outcome,
+               "status": status if status in ("OK", "INVALID", "NOT_FOUND", "CONFLICT", "STALE",
+                                              "FAILED", "ERROR") else None,
+               "wallSeconds": round(max(0, time.monotonic() - started), 3)}
+        if isinstance(response, dict):
+            execution = response.get("execution") or {}
+            start, end = timestamp(execution.get("startedAt")), timestamp(execution.get("completedAt"))
+            row["executorSeconds"] = round(end - start, 3) if start is not None and end is not None and end >= start else None
+        # Diagnostic output must never turn a durable response into a failed request.
+        try:
+            print("Factory answer timing v1: " + json.dumps(row, sort_keys=True), flush=True)
+        except OSError:
+            pass
+
+
 def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None,
                    pending_rows=None, known_pending=None, global_cycles=None, deferred=None):
     if not branch.startswith(remote.REQUEST_PREFIX):
@@ -189,7 +221,7 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
                 if deferred is not None:
                     deferred.add(branch)
                 continue
-        response = ex.answer(raw, name, session, commit, problem, lane="all")
+        response = profiled_answer(ex, raw, name, session, commit, problem, lane)
         if response is None:
             continue
         count += 1
@@ -484,6 +516,8 @@ def health_report(args, now=None):
     outcomes = collections.Counter(status for _, status in responses.values())
     durations, delays, queue_delays = [], [], []
     by_operation = collections.defaultdict(list)
+    queue_by_operation = collections.defaultdict(list)
+    persistence_by_operation = collections.defaultdict(list)
     unavailable = 0
     mismatches = 0
     sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
@@ -520,12 +554,17 @@ def health_report(args, now=None):
                 continue
             delays.append(published - created)
             queue_delays.append(started - created)
+            operation = response.get("operation")
+            operation = operation if isinstance(operation, str) and operation in remote.OPERATIONS else "unknown"
+            queue_by_operation[operation].append(started - created)
+            if completed is not None and started <= completed <= published:
+                persistence_by_operation[operation].append(published - completed)
         except (ValueError, TypeError, KeyError, AttributeError):
             unavailable += 1
     def utc(epoch):
         return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
 
-    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.1.0",
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.2.0",
             "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
             "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
                                "recentResponses": len(previous) if store.tip else None,
@@ -552,6 +591,8 @@ def health_report(args, now=None):
             "responsesPerHour": round(len(responses) / args.hours, 2),
             "responsesPerMinute": round(len(responses) / (args.hours * 60), 3),
             "executionSecondsByOperation": {op: percentiles(times) for op, times in sorted(by_operation.items())},
+            "queueDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(queue_by_operation.items())},
+            "responsePersistenceDelaySecondsByOperation": {op: percentiles(times) for op, times in sorted(persistence_by_operation.items())},
             "responseStatuses": {status: outcomes[status] for status in sorted(statuses)},
             "executorErrorRate": round(outcomes["ERROR"] / len(responses), 6) if responses else None,
             "nonOkResponseRate": round((len(responses) - outcomes["OK"]) / len(responses), 6) if responses else None,
