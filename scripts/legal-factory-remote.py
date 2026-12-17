@@ -294,6 +294,40 @@ def cmd_process(args):
     return 0
 
 
+def independent_queue_syncs(branch, rows, known_pending):
+    """Only independent, explicitly fenced, same-base queue syncs may overlap.
+
+    Do not parallelize arbitrary sessions, mixed operations, dependent
+    requests or duplicate targets. Each selected row still passes the full
+    process_branch/Executor validation and atomic response/publication CAS.
+    """
+    if branch != remote.REQUEST_PREFIX + "flie-merge-queue" or len(rows) < 2:
+        return False
+    bases, targets, ids = set(), set(), set()
+    try:
+        for _, path, raw in rows:
+            request = json.loads(raw)
+            p = request["parameters"]
+            rid = request["requestId"]
+            target = p["publicationRequestId"]
+            base, head = p["expectedBase"], p["expectedHead"]
+            if (request["operation"] != "publish.sync" or request["sessionId"] != "flie-merge-queue"
+                    or request["baseCommit"] != base or not remote.REQUEST_ID.fullmatch(rid)
+                    or path != f"{remote.REQUEST_DIR}/{rid}.json"
+                    or not remote.REQUEST_ID.fullmatch(target)
+                    or not remote.protocol.COMMIT.fullmatch(base)
+                    or not remote.protocol.COMMIT.fullmatch(head)
+                    or request_dependencies(raw) & known_pending
+                    or target in targets or rid in ids):
+                return False
+            bases.add(base)
+            targets.add(target)
+            ids.add(rid)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+    return len(bases) == 1
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
@@ -376,12 +410,12 @@ def cmd_sweep(args):
         passes += 1
         before = sum(statuses.values())
         deferred = set()
-        def visit(worker, sha, branch):
+        def visit(worker, sha, branch, rows=None):
             local_statuses = collections.Counter()
             local_deferred = set()
             try:
                 process_branch(worker, branch, sha, main_ref, args.lane, answered, local_statuses,
-                               active[branch], known_pending, cycles, local_deferred)
+                               active[branch] if rows is None else rows, known_pending, cycles, local_deferred)
                 return local_statuses, local_deferred, 0, 0
             except SystemExit as error:
                 print(f"{branch}: skipped: {error}", file=sys.stderr)
@@ -413,8 +447,8 @@ def cmd_sweep(args):
             visited += 1
             if args.lane == "publication":
                 pub_rows = lane_rows
-                # Keep sync operations sequential (shared publication branches), and
-                # preserve each request branch's internal ordering.
+                # General publication branches keep their internal ordering.
+                # The narrow fenced queue-sync cohort is handled separately below.
                 if args.publication_workers > 1 and all(json.loads(raw).get("operation") == "publish.prepare"
                                                         for raw in pub_rows):
                     parallel.append((sha, branch))
@@ -429,7 +463,21 @@ def cmd_sweep(args):
                     collect(future.result())
             ex.store.refresh()
         for sha, branch in sequential:
-            collect(visit(ex, sha, branch))
+            rows = active[branch]
+            if (args.lane == "publication" and args.publication_workers > 1
+                    and independent_queue_syncs(branch, rows, known_pending)):
+                # Separate executors and private response-store refs; the
+                # shared response ref arbitrates each atomic push via CAS.
+                # No other publication branch visit overlaps this cohort.
+                print(f"Parallel fenced queue syncs: {len(rows)} requests, "
+                      f"{args.publication_workers} workers", flush=True)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
+                    futures = [pool.submit(visit, executor(args), sha, branch, [row]) for row in rows]
+                    for future in futures:
+                        collect(future.result())
+                ex.store.refresh()
+            else:
+                collect(visit(ex, sha, branch))
         processing_seconds += time.monotonic() - processing_started
         # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
         if failed or skipped or sum(statuses.values()) == before:
@@ -459,6 +507,8 @@ def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
     the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
     A push router can classify its branch in one scan, before either execution lane is queued."""
+    if args.capabilities and (not args.branch or args.any):
+        raise SystemExit("--capabilities requires --branch and exact counts")
     fetch_main(args)
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
@@ -476,9 +526,13 @@ def cmd_pending(args):
                 out.write(f"pending={pending}\n")
         return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
+    read_only_needs_evidence = False
     for sha, _ in heads:
         for _, _, raw in requests_at(sha, answered):
-            counts[remote.lane_of(raw)] += 1
+            lane = remote.lane_of(raw)
+            counts[lane] += 1
+            if lane == "read-only" and not remote.lightweight_read_only(raw):
+                read_only_needs_evidence = True
     pending = (sum(counts.values()) if args.lane == "all" else
                counts["read-only"] + counts["serialized"] if args.lane == "core" else counts[args.lane])
     print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
@@ -486,6 +540,9 @@ def cmd_pending(args):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
             out.write(f"pending={pending}\nread_only={counts['read-only']}\nserialized={counts['serialized']}\n"
                       f"publication={counts['publication']}\n")
+            if args.capabilities:
+                out.write(f"read_only_needs_evidence={int(read_only_needs_evidence)}\n"
+                          f"request_commit={heads[0][0] if heads else ''}\n")
     return 0
 
 
@@ -728,6 +785,7 @@ def main(argv=None):
     s = sub.add_parser("pending")
     s.add_argument("--branch", help="one request branch (default: all)")
     s.add_argument("--any", action="store_true", help="existence only: pending=0 or 1, no exact lane counts")
+    s.add_argument("--capabilities", action="store_true", help="include setup requirements and pinned branch tip")
     s.add_argument("--first", help="prefer this branch for the existence check")
     s.set_defaults(fn=cmd_pending)
     s = sub.add_parser("report")

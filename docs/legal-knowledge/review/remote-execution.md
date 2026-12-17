@@ -114,6 +114,8 @@ Status values: `OK`; `INVALID` (schema, allowlist or parameter); `NOT_FOUND`; `C
 
 On GitHub each of those fetches is a network round trip: the "Answer requests" step took a median of 108 s of a 142-second job while answering nothing new. A push that carries only read-only requests no longer runs the serialized job's setup (Node.js, `pdftotext`, cache restore) at all.
 
+LR7 assessment submission reuses the quality contract, policy registry, passage index, reverse dependency edges and main result index only within the pinned executor snapshot. Each submission rebuilds reviewer independence from main and the current staged result population, including successor attribution; each assessment still checks its individual digest, evidence, dependencies and result linkage. The LR7 quality projection likewise reuses reverse graph and writer indexes for its own immutable input population. Claims, temporal attestations, and publication gates are unchanged.
+
 **Validation throughput** (executor compute per request, real corpus; "cold" without the evidence-pass cache, "warm" with it; the old operation takes at most 50 records, so 200 records needed four requests):
 
 | Workload | Old `validate.propositions` | New `validate.proposition`, cold | New, warm |
