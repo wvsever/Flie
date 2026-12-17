@@ -1,0 +1,3115 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ec81943a-b726-4a59-9f35-ec1746e98240",
+  "sessionId": "gpt62-lr7-eu1151-a-20261217",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 457,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-0ef2760d3a830d10d7b25099",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "gpt62-lr7-eu1151-a-20261217"
+      },
+      "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+      "startedAt": "2026-12-17T22:03:40Z",
+      "completedAt": "2026-12-17T22:08:15Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-regulation-2017-1151",
+          "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        }
+      ],
+      "assigned": [
+        "lk-2c7d4be1-7f28-45ca-9c31-8736ebc1549a",
+        "lk-3d1a6e9c-9b41-48df-a07b-62ce5f9a1834",
+        "lk-4ab61e92-3f84-4b2d-97fe-1c583a06bd49",
+        "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000a",
+        "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000e",
+        "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000d",
+        "lk-b19c3a84-527e-4e31-bf65-1408eac20002",
+        "lk-b19c3a84-527e-4e31-bf65-1408eac20005",
+        "lk-b19c3a84-527e-4e31-bf65-1408eac20007",
+        "lk-b19c3a84-527e-4e31-bf65-1408eac20008",
+        "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba04",
+        "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba06"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-2c7d4be1-7f28-45ca-9c31-8736ebc1549a",
+          "inputSha256": "d83150a3db63b15a3f4c8266945a4966a3522b368b71865029424618bd704126",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The definition supports five minutes, the first coolant temperature of at least 70 C, and approved oil substitution; the definition of test start also covers hybrid movement before engine start.",
+              "proposedCorrection": "Include the point 2.6.5 test-start definition and distinguish vehicle running time from engine start.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Cold-start period in RDE testing (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bfdbec90e3b9695dfadd2bf3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72f7d3a37f53e90162d34a75",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-277c3a2a972ad1e8480da581",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Cold-start period in RDE testing (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "d83150a3db63b15a3f4c8266945a4966a3522b368b71865029424618bd704126",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-3d1a6e9c-9b41-48df-a07b-62ce5f9a1834",
+          "inputSha256": "4ac5d2a835aa04e66c8947bb5d281f31323a6ed3381c52070657215152c077f3",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Appendix 5 point 8 prohibits alteration or unnecessary influence on engine and after-treatment performance, not every effect on any vehicle performance.",
+              "proposedCorrection": "Narrow the title and actor to the specified sensors and auxiliary equipment.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Measurement equipment must not affect vehicle performance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-183fbd5d4551f51a4347a54c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fecc66f6415b6a0d6da11f8e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bb3b46568a43e02c23a96f80",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Measurement equipment must not affect vehicle performance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "4ac5d2a835aa04e66c8947bb5d281f31323a6ed3381c52070657215152c077f3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-4ab61e92-3f84-4b2d-97fe-1c583a06bd49",
+          "inputSha256": "7533a4b42e053cc211201866b9d45e56d408af27913be5f76a2f572f1482abcf",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Annex XX point 2.2 supports commercial fuel with the suitable Annex IX reference fuel in disputes, specifically for the listed UN Regulation 85 clauses.",
+              "proposedCorrection": "Bind the relevant UN Regulation 85 clauses and Annex IX specifications.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Annex XX test fuel selection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d283c5e1623d48fc31d621e1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5d1ab803b3499661b95c90ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9881aa60b01e719ecb956658",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Annex XX test fuel selection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "7533a4b42e053cc211201866b9d45e56d408af27913be5f76a2f572f1482abcf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000a",
+          "inputSha256": "15a25ee44dc0a5e697ba38770224dcf8cbc1d4fc0869c6d221cb77ec50110481",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Point 7.6 requires inclusion of cold-start pollutant gas and particle-number emissions; extended-temperature conditioning in the last three hours triggers point 7.5 correction.",
+              "proposedCorrection": "Distinguish inclusion from the extended-condition correction and exclude CO2 from that correction.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Include cold-start pollutant emissions (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a2498edb6bd3f27f5bbcad55",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-087b5777ebbd67a9ef9eb17a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-adf506ba81d24b0a035b9945",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Include cold-start pollutant emissions (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "15a25ee44dc0a5e697ba38770224dcf8cbc1d4fc0869c6d221cb77ec50110481",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000e",
+          "inputSha256": "9015b1c15c8a3305b224158319b8e4ba0278d0663602baa71bda38ed5fd787b7",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Appendix 4 point 3.4.6 supports independent power for sensors and auxiliary equipment and permits vehicle-battery power for external safety lighting.",
+              "proposedCorrection": "Retain external lighting exception; verify its boundary against the general PEMS supply rule.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Independent power supply for RDE auxiliary sensors (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1bc7dbe3f64cb4a530763bc6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f72f4028c1742644319880f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6519a17cfdea3fd33793d29",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Independent power supply for RDE auxiliary sensors (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "9015b1c15c8a3305b224158319b8e4ba0278d0663602baa71bda38ed5fd787b7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000d",
+          "inputSha256": "07e380edf12f23bd035d7829838a4c0963123e4089ad032fb0b5daf549d5c602",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Appendix 8 point 3.1 includes zero-CO2 moving intervals at ground speed at least 1 km/h; periodic instrument checks and drift checks are excluded.",
+              "proposedCorrection": "Specify the calculation exclusions, not a generic inclusion of every interval.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window calculation starting speed (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a65c75f281309557bb3dd4d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f496516555d31698927bc3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-07d5cbb764c6d236a2ad40c3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window calculation starting speed (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "07e380edf12f23bd035d7829838a4c0963123e4089ad032fb0b5daf549d5c602",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20002",
+          "inputSha256": "0276176702c4a6cee9151e5892ed33261ab3856911b1f91360c9d0d90aa15f0c",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Appendix 8 point 4.4.1 categorizes by average ground speed, but thresholds and different boundaries for speed-limited vehicles are omitted.",
+              "proposedCorrection": "Bound low, medium and high bins with the 90 km/h limiter variation.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window speed classification (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-96104057898c0ef9f9e2b0b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3b5f421baf49c3dbfe10e47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c77afc608430cce4126839cf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window speed classification (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "0276176702c4a6cee9151e5892ed33261ab3856911b1f91360c9d0d90aa15f0c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20005",
+          "inputSha256": "fa83de8ac4f0804b74f673299fe27b252512496ad83d4c20a96a220b8a8a7e6c",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Appendix 11 point 3.2 uses engine operation in the OVC-HEV distance ratio; Annex IIIA point 2.5.2 defines engine-off criteria, not a general engine-operation duty.",
+              "proposedCorrection": "State the OVC-HEV calculation context and resolve the textual cross-reference to the engine-off definition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Combustion engine operating determination for RDE calculation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1d16a86fcf81ec4a6cf5bc48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1b28234f8350d5ca7b8ee892",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d52754db51d1de3d73f92a55",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Combustion engine operating determination for RDE calculation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "fa83de8ac4f0804b74f673299fe27b252512496ad83d4c20a96a220b8a8a7e6c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20007",
+          "inputSha256": "52a1bbff702eebf84390bf3796307b85076c371453a3be188f1c90eea6b2dad6",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Appendix 11 requires applicable Ki factors, while Annex IIIA point 5.3.4 includes offsets, regeneration checks and situations where correction is not applied.",
+              "proposedCorrection": "Bind the regeneration conditions, offsets and exception to applying the factor.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Applicable regeneration factors in final RDE results (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1b28234f8350d5ca7b8ee892",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d52754db51d1de3d73f92a55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34d2528ee7e90f7e4eaf6c74",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Applicable regeneration factors in final RDE results (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "52a1bbff702eebf84390bf3796307b85076c371453a3be188f1c90eea6b2dad6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20008",
+          "inputSha256": "3db52885e4eebd83c1ebac1470b103e7fa6f79f6272c0f450a1d0706c0cf014e",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Annex VIII point 2.2 identifies the Regulation 715/2007 Annex I Table 4 limits; point 2.3 excludes compression-ignition engines from the Type 6 test.",
+              "proposedCorrection": "Preserve the cross-reference and expressly restrict the relevant vehicle population.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Low-temperature test emissions limit cross-reference (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5433c4055fd4040f999746a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77cbb56a262879d2f4c8f24b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28e183a692fbad0281cc5457",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Low-temperature test emissions limit cross-reference (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "3db52885e4eebd83c1ebac1470b103e7fa6f79f6272c0f450a1d0706c0cf014e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba04",
+          "inputSha256": "0209ee2187d75fac5e946b91a6600c45e0d0d28461af8cb31a0106b4296c1ec6",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Appendix 4 point 6.4 supports GNSS-only consistency checks, manual correction over 40 m, retention and marking; completeness/interpolation is a distinct additional requirement.",
+              "proposedCorrection": "Separate data correction from retention/marking if independently amendable; account for interpolation and missing formula.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for GNSS altitude correction provenance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a282be547202b6cc496da32d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d2707f26376a4ac5a9525ff7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74a2b7d17e5f3841e980d960",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for GNSS altitude correction provenance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "0209ee2187d75fac5e946b91a6600c45e0d0d28461af8cb31a0106b4296c1ec6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba06",
+          "inputSha256": "7d3a86482b4a9f32bbb719f94c90e0c2f1c8221b2f4bbe7dd460358db8e83a9a",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Annex IV Appendix 2 points 2.1-2.2 support marking; the symbol is rectangular, expresses the approval free-acceleration coefficient in inverse metres and has a specified location.",
+              "proposedCorrection": "Bound the symbol format, provenance and approval-specific location; identify the responsible manufacturer.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/limitations",
+              "explanation": "Technical type-approval or test procedure, not a direct obligation of an ordinary Belgian construction company merely purchasing or driving vehicles.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current force and vehicle-specific transitional applicability are not established solely by the archived consolidation date; no full amendment/application chain verified.",
+              "missingSource": "Full authentic amendment/application chain and applicable referenced standards or procedures for Opacity correction coefficient marking (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established).",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-34d2528ee7e90f7e4eaf6c74",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ae808f1859dd69fc30cf91c9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e48f2a53b22ae8e96fd43db2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amendment/application chain and applicable referenced standards or procedures for Opacity correction coefficient marking (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+          ],
+          "registerLinks": [
+            "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+          ],
+          "dependencyDigests": {},
+          "notes": "Archived wording and adjacent passages examined; context bundle mechanically groups annex text under article headings and may omit material passages. Not a readiness pass. Prior rejection unchanged.",
+          "attestation": {
+            "propositionSha256": "7d3a86482b4a9f32bbb719f94c90e0c2f1c8221b2f4bbe7dd460358db8e83a9a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 067f3f23d36323452820746a1f7c5063b7d03034",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.5
+        }
+      ],
+      "notes": "Independent bounded LR7 classification of rejected records; no PASS, remediation, or retrieval promotion. Current force remains UNKNOWN. Blindness not attested because prior-result metadata was used for reconciliation and a prior review was exposed for one record."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-2c7d4be1-7f28-45ca-9c31-8736ebc1549a",
+        "propositionDigest": "d83150a3db63b15a3f4c8266945a4966a3522b368b71865029424618bd704126",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The definition supports five minutes, the first coolant temperature of at least 70 C, and approved oil substitution; the definition of test start also covers hybrid movement before engine start.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Cold-start period in RDE testing (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Include the point 2.6.5 test-start definition and distinguish vehicle running time from engine start.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Cold-start period in RDE testing (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Cold-start period in RDE testing (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Cold-start period in RDE testing (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Cold-start period in RDE testing (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "Emission test procedure",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Include the point 2.6.5 test-start definition and distinguish vehicle running time from engine start.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Cold-start period in RDE testing (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Cold-start period in RDE testing; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_DEFINITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-3d1a6e9c-9b41-48df-a07b-62ce5f9a1834",
+        "propositionDigest": "4ac5d2a835aa04e66c8947bb5d281f31323a6ed3381c52070657215152c077f3",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Appendix 5 point 8 prohibits alteration or unnecessary influence on engine and after-treatment performance, not every effect on any vehicle performance.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Measurement equipment must not affect vehicle performance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Narrow the title and actor to the specified sensors and auxiliary equipment.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Measurement equipment must not affect vehicle performance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Measurement equipment must not affect vehicle performance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Measurement equipment must not affect vehicle performance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Measurement equipment must not affect vehicle performance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "Sensors and auxiliary equipment used in emissions measurements",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Narrow the title and actor to the specified sensors and auxiliary equipment.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Measurement equipment must not affect vehicle performance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Measurement equipment must not affect vehicle performance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-4ab61e92-3f84-4b2d-97fe-1c583a06bd49",
+        "propositionDigest": "7533a4b42e053cc211201866b9d45e56d408af27913be5f76a2f572f1482abcf",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Annex XX point 2.2 supports commercial fuel with the suitable Annex IX reference fuel in disputes, specifically for the listed UN Regulation 85 clauses.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Annex XX test fuel selection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bind the relevant UN Regulation 85 clauses and Annex IX specifications.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Annex XX test fuel selection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Annex XX test fuel selection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Annex XX test fuel selection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Annex XX test fuel selection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "Annex XX power measurement testing procedure",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bind the relevant UN Regulation 85 clauses and Annex IX specifications.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Annex XX test fuel selection (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Annex XX test fuel selection; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000a",
+        "propositionDigest": "15a25ee44dc0a5e697ba38770224dcf8cbc1d4fc0869c6d221cb77ec50110481",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Point 7.6 requires inclusion of cold-start pollutant gas and particle-number emissions; extended-temperature conditioning in the last three hours triggers point 7.5 correction.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Include cold-start pollutant emissions (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Distinguish inclusion from the extended-condition correction and exclude CO2 from that correction.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Include cold-start pollutant emissions (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Include cold-start pollutant emissions (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Include cold-start pollutant emissions (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Include cold-start pollutant emissions (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "RDE emissions calculation operator",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Distinguish inclusion from the extended-condition correction and exclude CO2 from that correction.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Include cold-start pollutant emissions (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Include cold-start pollutant emissions; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000e",
+        "propositionDigest": "9015b1c15c8a3305b224158319b8e4ba0278d0663602baa71bda38ed5fd787b7",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Appendix 4 point 3.4.6 supports independent power for sensors and auxiliary equipment and permits vehicle-battery power for external safety lighting.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Independent power supply for RDE auxiliary sensors (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Retain external lighting exception; verify its boundary against the general PEMS supply rule.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Independent power supply for RDE auxiliary sensors (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Independent power supply for RDE auxiliary sensors (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Independent power supply for RDE auxiliary sensors (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Independent power supply for RDE auxiliary sensors (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "PEMS installer",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Retain external lighting exception; verify its boundary against the general PEMS supply rule.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Independent power supply for RDE auxiliary sensors (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Independent power supply for RDE auxiliary sensors; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000d",
+        "propositionDigest": "07e380edf12f23bd035d7829838a4c0963123e4089ad032fb0b5daf549d5c602",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Appendix 8 point 3.1 includes zero-CO2 moving intervals at ground speed at least 1 km/h; periodic instrument checks and drift checks are excluded.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window calculation starting speed (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Specify the calculation exclusions, not a generic inclusion of every interval.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window calculation starting speed (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window calculation starting speed (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window calculation starting speed (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window calculation starting speed (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "RDE moving-average calculation operator",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Specify the calculation exclusions, not a generic inclusion of every interval.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window calculation starting speed (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Moving-average window calculation starting speed; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20002",
+        "propositionDigest": "0276176702c4a6cee9151e5892ed33261ab3856911b1f91360c9d0d90aa15f0c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Appendix 8 point 4.4.1 categorizes by average ground speed, but thresholds and different boundaries for speed-limited vehicles are omitted.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window speed classification (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bound low, medium and high bins with the 90 km/h limiter variation.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window speed classification (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window speed classification (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window speed classification (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window speed classification (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "RDE test evaluator",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bound low, medium and high bins with the 90 km/h limiter variation.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Moving-average window speed classification (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Moving-average window speed classification; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20005",
+        "propositionDigest": "fa83de8ac4f0804b74f673299fe27b252512496ad83d4c20a96a220b8a8a7e6c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Appendix 11 point 3.2 uses engine operation in the OVC-HEV distance ratio; Annex IIIA point 2.5.2 defines engine-off criteria, not a general engine-operation duty.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Combustion engine operating determination for RDE calculation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "State the OVC-HEV calculation context and resolve the textual cross-reference to the engine-off definition.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Combustion engine operating determination for RDE calculation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Combustion engine operating determination for RDE calculation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Combustion engine operating determination for RDE calculation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Combustion engine operating determination for RDE calculation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "RDE result evaluator",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "State the OVC-HEV calculation context and resolve the textual cross-reference to the engine-off definition.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Combustion engine operating determination for RDE calculation (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Combustion engine operating determination for RDE calculation; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20007",
+        "propositionDigest": "52a1bbff702eebf84390bf3796307b85076c371453a3be188f1c90eea6b2dad6",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Appendix 11 requires applicable Ki factors, while Annex IIIA point 5.3.4 includes offsets, regeneration checks and situations where correction is not applied.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Applicable regeneration factors in final RDE results (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bind the regeneration conditions, offsets and exception to applying the factor.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Applicable regeneration factors in final RDE results (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Applicable regeneration factors in final RDE results (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Applicable regeneration factors in final RDE results (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Applicable regeneration factors in final RDE results (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "RDE result evaluator",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bind the regeneration conditions, offsets and exception to applying the factor.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Applicable regeneration factors in final RDE results (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Applicable regeneration factors in final RDE results; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20008",
+        "propositionDigest": "3db52885e4eebd83c1ebac1470b103e7fa6f79f6272c0f450a1d0706c0cf014e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Annex VIII point 2.2 identifies the Regulation 715/2007 Annex I Table 4 limits; point 2.3 excludes compression-ignition engines from the Type 6 test.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Low-temperature test emissions limit cross-reference (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Preserve the cross-reference and expressly restrict the relevant vehicle population.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Low-temperature test emissions limit cross-reference (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Low-temperature test emissions limit cross-reference (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Low-temperature test emissions limit cross-reference (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Low-temperature test emissions limit cross-reference (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "Type 6 emissions test evaluator",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded technical rule, including its conditions or exception; no independent substantive obligation identified in the stated scope.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Preserve the cross-reference and expressly restrict the relevant vehicle population.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Low-temperature test emissions limit cross-reference (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Low-temperature test emissions limit cross-reference; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba04",
+        "propositionDigest": "0209ee2187d75fac5e946b91a6600c45e0d0d28461af8cb31a0106b4296c1ec6",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Appendix 4 point 6.4 supports GNSS-only consistency checks, manual correction over 40 m, retention and marking; completeness/interpolation is a distinct additional requirement.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for GNSS altitude correction provenance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Separate data correction from retention/marking if independently amendable; account for interpolation and missing formula.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for GNSS altitude correction provenance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for GNSS altitude correction provenance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for GNSS altitude correction provenance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for GNSS altitude correction provenance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "RDE procedure using only GNSS altitude",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Separate data correction from retention/marking if independently amendable; account for interpolation and missing formula.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Separate data correction from retention/marking if independently amendable; account for interpolation and missing formula.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for GNSS altitude correction provenance (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "GNSS altitude correction provenance; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba06",
+        "propositionDigest": "7d3a86482b4a9f32bbb719f94c90e0c2f1c8221b2f4bbe7dd460358db8e83a9a",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "gpt62-lr7-eu1151-a-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0ef2760d3a830d10d7b25099-INITIAL_REVIEW-gpt62-lr7-eu1151-a-20261217.json",
+        "resultSha256": "ade7ab44b5e7a8ef0c33fe0ae90d3ad9c116815db50e45506ec52479ba5c2c42",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Annex IV Appendix 2 points 2.1-2.2 support marking; the symbol is rectangular, expresses the approval free-acceleration coefficient in inverse metres and has a specified location.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Opacity correction coefficient marking (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bound the symbol format, provenance and approval-specific location; identify the responsible manufacturer.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Opacity correction coefficient marking (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited text supports the local rule, but referenced procedures and current application context have not been comprehensively verified.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Opacity correction coefficient marking (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive version is not a proposition-level legal validity interval; full amendment and transition applicability not verified.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Opacity correction coefficient marking (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The cited provision concerns the relevant technical test or approval actor; ordinary fleet operation is not that scenario.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Opacity correction coefficient marking (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ],
+            "scenario": {
+              "actor": "Vehicles conforming to a type subject to the opacity test",
+              "jurisdiction": "EU",
+              "facts": [
+                "Technical type-approval or emissions test within the provision's vehicle and procedure scope; exact applicability not fully verified."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Bound the symbol format, provenance and approval-specific location; identify the responsible manufacturer.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic duplicate search across the corpus; similar technical provisions are not presumed duplicates.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bound the symbol format, provenance and approval-specific location; identify the responsible manufacturer.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [
+              "Full authentic amendment/application chain and applicable referenced standards or procedures for Opacity correction coefficient marking (archived consolidation dated 2026-08-13; Regulation (EU) 2026/1791 identified; complete verification not established)."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to specialized emissions testing or technical inspection services, not ordinary maintenance work.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Indirect fleet procurement or vehicle conformity context only; no direct ordinary fleet operator duty.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Context only for supplying staff to regulated technical services; no employment agency obligation established.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant if a business manufactures vehicles or equipment or performs emissions/type-approval testing; not generic manufacturing duty.",
+            "reviewedScope": "Opacity correction coefficient marking; archived Dutch text and relevant adjacent provisions, not an exhaustive current-law review",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "OUTSIDE_PRODUCT_SCOPE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+  "createdAt": "2026-12-17T22:08:15Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
