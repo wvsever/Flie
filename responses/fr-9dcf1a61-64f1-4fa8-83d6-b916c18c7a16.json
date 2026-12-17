@@ -1,0 +1,64 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T16:47:31Z",
+  "executorCommit": "84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+  "requestCommit": "292f9a5dc9fa68e554a57c1177ae2b1df2c3f9f3",
+  "runAttempt": "1",
+  "runId": "50105123842",
+  "startedAt": "2026-12-17T16:47:11Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 6826,
+   "path": "responses/fr-9dcf1a61-64f1-4fa8-83d6-b916c18c7a16/review-bundle-index.json",
+   "sha256": "75f13c612d3d2502d0fb92c6c10279513d645d0967a52f3fa5fd916ba4031df5"
+  },
+  {
+   "bytes": 48191,
+   "path": "responses/fr-9dcf1a61-64f1-4fa8-83d6-b916c18c7a16/review-bundle.md",
+   "sha256": "8087a57c5836d72b7d22b577c6d43f7d64beb8939ae0a3ac27e64a7cec4dc63d"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-9dcf1a61-64f1-4fa8-83d6-b916c18c7a16",
+ "requestSha256": "e83358e3f6332b1b85c7cd1f762487f9ab4bf9871cfb475feee50ef61e230c8b",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 11.4
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 3.6
+   }
+  ],
+  "members": [
+   {
+    "digest": "ee8a2d903c0d154b9654e6ce475ca04d9e89800843f850787db1cb7a9e6fb210",
+    "id": "lk-43791a7e-ebb6-4a13-b924-3289d6b54ebd"
+   },
+   {
+    "digest": "f83287f7d7d1635edfc1f02c1b219e8d61829d26a7cc4dfd6507bc0d49f8a9e0",
+    "id": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377"
+   },
+   {
+    "digest": "f527381f7586a085a0e0701d6d7599ad7db329c2eb3fc08eecca83e4c0477189",
+    "id": "lk-e546e0a5-1212-46c9-aa62-e0a6f9c7c2f7"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7-agent16-20261217",
+ "status": "OK"
+}
