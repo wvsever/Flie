@@ -537,6 +537,31 @@ class PendingLaneRoutingTest(Fixture):
 
 
 class PublicationLaneTest(Fixture):
+    def test_only_disjoint_fenced_queue_syncs_can_overlap(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        base, head, other = ("a" * 40, "b" * 40, "c" * 40)
+        session = "flie-merge-queue"
+        branch = remote.REQUEST_PREFIX + session
+        def row(target, expected_base=base, expected_head=head):
+            rid = "fr-" + str(uuid.uuid4())
+            body = {"operation": "publish.sync", "requestId": rid, "sessionId": session,
+                    "baseCommit": expected_base, "parameters": {"publicationRequestId": target,
+                    "expectedBase": expected_base, "expectedHead": expected_head}}
+            return ("", f"{remote.REQUEST_DIR}/{rid}.json", json.dumps(body).encode())
+        a, b = ("fr-" + str(uuid.uuid4()) for _ in range(2))
+        first, second = row(a), row(b, expected_head=other)
+        self.assertTrue(cli.independent_queue_syncs(branch, [first, second], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, row(a)], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, row(b, other)], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, second], {b}))
+        self.assertFalse(cli.independent_queue_syncs(remote.REQUEST_PREFIX + SESSION_A, [first, second], set()))
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, second, ("", "bad", b"{}")], set()))
+        value = json.loads(second[2])
+        value["parameters"].pop("expectedHead")
+        self.assertFalse(cli.independent_queue_syncs(branch, [first, (*second[:2], json.dumps(value).encode())], set()))
+
     def test_independent_claim_completes_while_publication_is_validating(self):
         from concurrent.futures import ThreadPoolExecutor
 
