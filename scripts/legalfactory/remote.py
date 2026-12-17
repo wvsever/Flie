@@ -688,7 +688,10 @@ def op_packages_find(ex, request, given):
 # ---- operations: claims -------------------------------------------------------------------------------------------
 
 def replayed(ex, led, request):
-    claim, entry = led.find_request(request["requestId"])
+    data = led.load()
+    if request["requestId"] in data.get("expireReceipts", {}):
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another request; use a new UUID")
+    claim, entry = led.find_request(request["requestId"], data)
     if claim is None:
         return None
     if (entry.get("actor") != request["sessionId"] or
@@ -875,6 +878,13 @@ def op_status(ex, request, given):
 def op_expire(ex, request, given):
     params(given)
     led = ex.ledger(request)
+    data = led.load()
+    receipt = data.get("expireReceipts", {}).get(request["requestId"])
+    claim, _ = led.find_request(request["requestId"], data)
+    if claim is not None or (receipt is not None and receipt["requestDigest"] != led.request_digest):
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another request; use a new UUID")
+    if receipt is not None:
+        return {"revision": receipt["revision"], "requeued": receipt["requeued"]}, {}
     revision = led.retrying(lambda: led.expire_stale())
     return {"revision": revision, "requeued": led.last_expired}, {}
 
