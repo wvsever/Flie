@@ -656,6 +656,62 @@ def adversarial_candidates(rows, raw, live=(), blocked=(), ledger_provided=False
                                               x["priority"], -x["signalCount"], x["propositionId"]))
 
 
+def adversarial_binding(snap, pid, policy_document, as_of):
+    """Exact proposition, transitive dependency, archived source and policy bindings; no historical findings."""
+    raw, records = snap["raw"], snap["records"]
+    digests = {i: r["digest"] for i, r in records.items()}
+    deps = dependencies(raw, digests, pid)
+    sources = source_binding(raw, snap["sources"], {pid, *deps}, {}, (), {})
+    if any(v is None for v in deps.values()) or not sources or any(v is None for v in sources.values()):
+        raise ValueError("unbound adversarial dependency or source")
+    priority = records[pid]["gatePriority"]
+    requirements = policy_document["tiers"][priority]["requirements"]
+    families = sorted({family for rule in requirements for family in rule["families"]})
+    return {"asOf": as_of, "propositionId": pid, "propositionDigest": digests[pid],
+            "dependencyDigests": deps, "sourceDigests": sources,
+            "policyVersion": policy_document["policyVersion"], "policySha256": queue.sha(policy_document),
+            "eligibleFamilies": families, "requiresBlind": any(rule.get("blind", False) for rule in requirements)}
+
+
+def adversarial_packages(rows, snap, policy_document, as_of, session, limit=10, known=None):
+    """One stable member per package; unrelated candidate changes do not change package identity.
+    Public package metadata intentionally omits ranking rationale and historical conclusions.
+    """
+    known = results.plain(snap["results"]) if known is None else known
+    packages = []
+    for row in rows:
+        if not row["eligibleForTargetedDiscovery"]:
+            continue
+        pid, digest = row["propositionId"], row["propositionDigest"]
+        if session in protocol.writers(known, pid, digest):
+            continue
+        if any(r["actor"]["sessionId"] == session and any(
+                i["propositionId"] == pid and i["inputSha256"] == digest for i in r["items"]) for r in known):
+            continue
+        try:
+            binding = adversarial_binding(snap, pid, policy_document, as_of)
+        except ValueError:
+            continue
+        if binding["propositionDigest"] != digest:
+            continue
+        scope = "adversarial:" + queue.sha(binding)
+        version = protocol.CURRENT_PROTOCOL_VERSION
+        packages.append({"packageId": queue.package_id(scope, [(pid, digest)], version), "scope": scope,
+                         "protocolVersion": version, "size": 1, "members": [{"id": pid, "digest": digest}],
+                         "adversarialBinding": binding})
+        if len(packages) >= limit:
+            break
+    return packages
+
+
+def require_adversarial_sidecars(result, assessments):
+    """Exactly one structured adversarial assessment per actually reviewed item; blocked work stays explicit."""
+    expected = {i["propositionId"] for i in result["items"]}
+    found = [a.get("propositionId") for a in assessments if a.get("adversarialReview")]
+    if len(found) != len(expected) or set(found) != expected or len(assessments) != len(found):
+        raise ValueError("targeted review requires exactly one eight-dimensional assessment per reviewed item")
+
+
 def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     root = pathlib.Path(root)
     day(as_of)
@@ -716,6 +772,15 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                               "temporalValidity":temporal})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
             invalid.append({"file":path.name, "error":str(e)})
+    # Catch direct publication that omits the sidecars, as well as remote staging omissions.
+    for reference, result in indexed.items():
+        if result.get("reviewPurpose") == "ADVERSARIAL":
+            linked = [e["assessment"] for pid in result["assigned"] for e in by_pid[pid]
+                      if e["assessment"]["resultReference"] == reference]
+            try:
+                require_adversarial_sidecars(result, linked)
+            except ValueError as error:
+                invalid.append({"file": reference, "error": str(error)})
     temporal_report = temporal_attestation.report(
         attestation_rows, invalid_attestations,
         json.loads((root / REVIEW / "temporal-attestation.schema.json").read_bytes()) if attestation_rows else {},

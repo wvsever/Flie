@@ -582,6 +582,20 @@ class RequestValidationTest(Fixture):
         response = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/response.schema.json").read_text())
         self.assertEqual(response["properties"]["status"]["enum"], list(remote.STATUSES))
 
+    def test_adversarial_request_parameters_are_documented(self):
+        schema = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/request.schema.json").read_text())
+        contracts = {rule["if"]["properties"]["operation"]["const"]:
+                     rule["then"]["properties"]["parameters"] for rule in schema["allOf"]}
+        discovery = contracts["packages.find"]
+        self.assertFalse(discovery["additionalProperties"])
+        for flag in ("adversarialCandidates", "adversarialPackages", "pendingFinalReview"):
+            self.assertEqual(discovery["properties"][flag], {"type": "boolean"})
+            self.assertNotIn(flag, discovery["required"])
+        bundle = contracts["bundle.review"]
+        self.assertFalse(bundle["additionalProperties"])
+        self.assertEqual(bundle["properties"]["fence"], {"type": "integer", "minimum": 1})
+        self.assertNotIn("fence", bundle["required"])  # ordinary bundles remain claim-free
+
     def test_request_schema_index_is_exact_and_current(self):
         folder = HERE.parent / "docs/legal-knowledge/review/remote"
         schema = json.loads((folder / "request.schema.json").read_text(encoding="utf-8"))
@@ -942,6 +956,37 @@ class AssessmentTest(Fixture):
         self.assertEqual(queue.read_sources(ex.root)["src-a"]["status"], "VERIFIED")
         defined = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
         package = defined["result"]["package"]
+        manifest = ex.stored_json(defined["requestId"], "temporal-review.json")
+        self.assertEqual(manifest["purpose"], "EVIDENCE_LEADS_ONLY")
+        self.assertFalse(manifest["semanticApproval"])
+        self.assertEqual(manifest["packageId"], package["packageId"])
+        self.assertEqual(manifest["baseCommit"], package["baseCommit"])
+        self.assertEqual(manifest["manifestSha256"], queue.sha({
+            k: v for k, v in manifest.items() if k != "manifestSha256"}))
+        self.assertEqual(defined["result"]["temporalReview"]["manifestSha256"], manifest["manifestSha256"])
+        entry = manifest["assessments"][0]
+        self.assertEqual(entry["assessmentId"], qa_id)
+        self.assertEqual(entry["assessmentSha256"], queue.sha(assessment))
+        self.assertEqual(entry["originalResultSha256"], queue.sha(original))
+        self.assertEqual(entry["reviewStatus"], "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED")
+        self.assertEqual(entry["dimensionDigests"]["productRelevance/construction"],
+                         queue.sha(assessment["productRelevance"]["construction"]))
+        passage_id = "p-" + f"{1:024x}"
+        binding = manifest["passages"][passage_id]
+        self.assertEqual(binding["sourceSha256"], HEX)
+        self.assertEqual(binding["versionId"], "")
+        self.assertTrue(binding["authoritativeVerifiedCandidate"])
+        repeated = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
+        self.assertEqual(ex.stored_json(repeated["requestId"], "temporal-review.json"), manifest)
+
+        # Preparation remains diagnostic when a candidate row is unavailable.
+        snap = ex.snapshot(False)
+        ctx = remote.temporal_context(ex.root, snap)
+        missing_lookup = (*ctx[:-1], {})
+        missing = t.prepare_review(ex.root, snap, package, [assessment], missing_lookup)
+        self.assertIsNone(missing["passages"][passage_id])
+        self.assertFalse(missing["semanticApproval"])
+        self.assertIn("PASSAGE_MISSING", {b["code"] for b in missing["assessments"][0]["preparationBlockers"]})
         claim = self.ok(ex, "claims.claim", {"packageId": package["packageId"], "role": "REVIEWER",
                                              "queueRequestId": defined["requestId"]})
         fence = claim["result"]["fence"]
@@ -1480,6 +1525,20 @@ class ReadOperationsTest(Fixture):
         for call in self.tools.calls:
             self.assertTrue(all(isinstance(a, str) for a in call))
 
+    def test_review_defaults_to_lean_and_preserves_explicit_verbose_mode(self):
+        ex = self.runner()
+        for parameters, lean in [({}, True), ({"lean": True}, True), ({"lean": False}, False)]:
+            self.ok(ex, "bundle.review", {"propositionIds": [pid(1)], **parameters})
+            call = [c for c in self.tools.calls if c[0] == "legal-review-package.py"][-1]
+            self.assertEqual("--lean" in call, lean)
+
+    def test_context_defaults_to_targeted_budget_and_allows_expansion(self):
+        ex = self.runner()
+        for parameters, budget in [({}, "24000"), ({"budget": 60000}, "60000")]:
+            self.ok(ex, "bundle.context", {"propositionIds": [pid(1)], **parameters})
+            call = [c for c in self.tools.calls if c[0] == "legal-context.py"][-1]
+            self.assertEqual(call[-2:], ("--budget", budget))
+
     def test_context_batch_uses_one_tool_call_and_keeps_individual_files(self):
         ex = self.runner()
         result = self.ok(ex, "bundle.context", {"propositionIds": [pid(1), pid(2)], "budget": 1000})
@@ -1495,9 +1554,15 @@ class ReadOperationsTest(Fixture):
 
     def test_remediation_discover_recovers_without_source_ids(self):
         ex = self.runner()
-        item = {"id": pid(1), "recheckTargets": [{"sources": [{"sourceId": "src-a"}]}]}
+        item = {"id": pid(1), "route": "RECHECK", "recheckTargets": [{"sources": [{"sourceId": "src-a"}]}]}
+        correction = {"id": pid(2), "route": "IMPROVE", "recheckTargets": [],
+                      "currentDigest": self.digest(2), "constructionRelevance": "DIRECT",
+                      "findings": [{"observationId": "lf-1", "resultReference": "review.json",
+                                    "resultSha256": "result", "findingId": "f1", "findingSha256": "finding",
+                                    "finding": {"severity": "MAJOR", "resolution": "OPEN"},
+                                    "assessmentId": "a1", "subcode": "INCORRECT_MODALITY"}]}
         plan = {"baseCommit": ex.snapshot(False)["baseCommit"], "asOf": "2026-12-12",
-                "items": [item], "recheckPackages": [{"packageId": "stable", "members": [{"id": pid(1)}]}]}
+                "items": [item, correction], "recheckPackages": [{"packageId": "stable", "members": [{"id": pid(1)}]}]}
         with mock.patch.object(remote.improvement, "plan_rejected", return_value=plan):
             discovered = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12"})
             explicit = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12", "sourceIds": ["src-a"]})
@@ -1510,6 +1575,11 @@ class ReadOperationsTest(Fixture):
         self.assertEqual(missing["result"]["dispatchablePropositions"], 0)
         data = ex.stored_json(discovered["requestId"], "plan.json")
         self.assertEqual(data["matchedSourceIds"], ["src-a"])
+        self.assertEqual(discovered["result"]["remediationCandidateCount"], 1)
+        self.assertEqual([r["propositionId"] for r in data["remediationCandidates"]], [pid(2)])
+        self.assertEqual(data["remediationCandidates"][0]["propositionDigest"], self.digest(2))
+        self.assertNotIn("remediationCandidates", ex.stored_json(explicit["requestId"], "plan.json"))
+        self.assertNotIn("remediationCandidateCount", explicit["result"])
         self.assertEqual(data["packages"], [])
         self.assertEqual(ex.ledger_factory().load()["claims"], [])
 

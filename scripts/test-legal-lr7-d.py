@@ -14,6 +14,50 @@ def row():
             "structuredFindingLinks":[], "unknownDimensions":[]}
 
 
+class RunReportsTests(unittest.TestCase):
+    def test_reuses_only_pinned_checkout_reports_and_rebuilds_on_date_change(self):
+        from unittest import mock
+        from legalfactory import improvement
+        root = pathlib.Path(__file__).resolve().parent
+        snap = {"baseCommit":"a" * 40}
+        reports = improvement.RunReports()
+        def projection(path, day):
+            return {"baseCommit":snap["baseCommit"], "asOf":day}
+        with mock.patch.object(improvement.queue, "base_commit", return_value=snap["baseCommit"]) as head, \
+             mock.patch.object(improvement.quality, "build", side_effect=projection) as quality_build, \
+             mock.patch.object(improvement.rejection_inventory, "build", return_value=snap.copy()) as inventory_build:
+            first = reports.get(root, snap, "2026-12-17")
+            repeat = reports.get(root, snap, "2026-12-17")
+            self.assertIs(first[0], repeat[0])
+            self.assertIs(first[1], repeat[1])
+            second = reports.get(root, snap, "2026-12-18")
+            self.assertIsNot(first[0], second[0])
+            self.assertIs(first[1], second[1])
+            self.assertEqual(quality_build.call_count, 2)
+            self.assertEqual(inventory_build.call_count, 1)
+            head.return_value = "b" * 40
+            with self.assertRaises(ValueError):
+                reports.get(root, snap, "2026-12-18")
+            with self.assertRaises(ValueError):
+                reports.get(root, {"baseCommit":"b" * 40}, "2026-12-18")
+            self.assertEqual(quality_build.call_count, 2)
+
+    def test_planner_reuses_reports_but_passes_fresh_claims_and_time(self):
+        from unittest import mock
+        from legalfactory import improvement
+        root = pathlib.Path(__file__).resolve().parent
+        snap = {"baseCommit":"a" * 40}
+        cache = mock.Mock()
+        cache.get.return_value = ({"projection":1}, {"inventory":1})
+        first, second = {"claims":[]}, {"claims":[{"state":"ACTIVE"}]}
+        with mock.patch.object(improvement, "plan_from_reports") as planner:
+            improvement.plan_rejected(root, snap, None, None, "2026-12-17", first, "first", run_reports=cache)
+            improvement.plan_rejected(root, snap, None, None, "2026-12-17", second, "second", run_reports=cache)
+            self.assertEqual(planner.call_count, 2)
+            self.assertEqual(planner.call_args_list[0].args[-2:], (first, "first"))
+            self.assertEqual(planner.call_args_list[1].args[-2:], (second, "second"))
+
+
 class ReviewBlockerIndexTests(unittest.TestCase):
     def test_index_preserves_digest_and_recheck_fences(self):
         from legalfactory import improvement
@@ -54,6 +98,39 @@ class ReviewBlockerIndexTests(unittest.TestCase):
                             expected.add("UNRESOLVED_REVIEW_DISPOSITION")
                     with self.subTest(pid=pid, digest=digest, rechecked=rechecked):
                         self.assertEqual(improvement.review_blocker_reasons(index, pid, digest, rechecked), expected)
+
+
+class RemediationCandidateDiscoveryTests(unittest.TestCase):
+    def test_only_eligible_corrections_are_reported_with_stable_identity(self):
+        from legalfactory import improvement
+        finding = {"observationId":"lf-1", "resultReference":"review.json",
+                   "resultSha256":"result", "findingId":"f1", "findingSha256":"finding",
+                   "finding":{"severity":"MAJOR", "resolution":"OPEN"},
+                   "assessmentId":"a1", "subcode":"INCORRECT_MODALITY"}
+
+        def item(pid, route):
+            return {"id":pid, "route":route, "currentDigest":"digest-" + pid,
+                    "constructionRelevance":"DIRECT", "findings":[finding]}
+
+        eligible = item("a", "IMPROVE")
+        eligible["findings"].append(dict(finding, assessmentId="a2"))
+        second = item("b", "IMPROVE")
+        blocked = item("c", "RECHECK")
+        plan = {"items":[second, blocked, eligible], "packages":[]}
+        records = {"a":{"priority":"P0"}, "b":{"priority":"P1"}, "c":{"priority":"P0"}}
+        result = improvement.remediation_candidates(plan, records)
+        self.assertEqual([r["propositionId"] for r in result], ["a", "b"])
+        self.assertEqual(result[0]["findingObservationIds"], ["lf-1"])
+        self.assertEqual(result[0]["propositionDigest"], "digest-a")
+        self.assertEqual(result[0]["findingTargetsSha256"],
+                         improvement.queue.sha(improvement.finding_targets([eligible])))
+        plan["items"].reverse()
+        self.assertEqual(result, improvement.remediation_candidates(plan, records))
+        self.assertEqual(plan["packages"], [])
+        eligible["route"] = "RECHECK"
+        self.assertEqual([r["propositionId"] for r in improvement.remediation_candidates(plan, records)], ["b"])
+        second["route"] = "RECHECK"
+        self.assertEqual(improvement.remediation_candidates(plan, records), [])
 
 
 class RoutingTests(unittest.TestCase):
@@ -519,6 +596,46 @@ class FindingLedgerTests(unittest.TestCase):
 
 
 class SourceIdentityRecheckTests(unittest.TestCase):
+    def test_candidate_index_matches_reference_scan_and_preserves_boundaries(self):
+        import re
+        from legalfactory import source_recheck, protocol
+        sources = {
+            "act-2025": {"sha256": "a" * 64, "instrumentId": "EU:CELEX:32024R2865",
+                         "registeredUrl": "https://example.invalid/act"},
+            "act": {"sha256": "b" * 64},
+            "act.v2": {"sha256": "c" * 64},
+            "unindexed": {"sha256": "d" * 64},
+            "invalid": {"sha256": "wrong"},
+            "other": {"sha256": "e" * 64, "instrumentId": "EU:CELEX:32024R2865"},
+        }
+        indexed = {sid: "f" * 64 for sid in sources if sid != "unindexed"}
+        def reference(labels, bindings):
+            instruments = source_recheck.instrument_labels(labels)
+            urls = {m.rstrip(".,;:)]") for label in labels
+                    for m in re.findall(r'https://[^\s<>"\']+', label)}
+            out = []
+            for sid in sorted(indexed):
+                source = sources[sid]
+                digest = source["sha256"]
+                if not protocol.SHA.fullmatch(digest):
+                    continue
+                if (source.get("instrumentId") in instruments or source.get("registeredUrl") in urls
+                        or sid in bindings and bindings[sid] != digest or any(
+                        re.search(r"(?<![A-Za-z0-9_-])" + re.escape(sid) + r"(?![A-Za-z0-9_-])", label)
+                        for label in labels)):
+                    out.append({"sourceId": sid, "sourceSha256": digest, "indexSha256": indexed[sid]})
+            return out
+        lookup = source_recheck.CandidateIndex(sources, indexed)
+        for labels in ([], ["act-2025"], ["prefix-act-2025", "ACT"], ["(act.v2)"],
+                       ["https://example.invalid/act."], ["CELEX 32024R2865"],
+                       ["éacté", "invalid unindexed"], ["act_1", "act-2025-x"]):
+            for bindings in ({}, {"other": "a" * 64}, {"act": "b" * 64, "unindexed": "x"}):
+                with self.subTest(labels=labels, bindings=bindings):
+                    self.assertEqual(lookup.candidates(labels, bindings), reference(labels, bindings))
+        found = lookup.candidates(["act-2025"], {})
+        found[0]["sourceSha256"] = "changed"
+        self.assertEqual(lookup.candidates(["act-2025"], {}), reference(["act-2025"], {}))
+
     def test_all_indexed_discovery_recovers_missed_batches_without_regrouping(self):
         from legalfactory import source_recheck
         items = [{"id":"a", "recheckTargets":[{"sources":[{"sourceId":"first"}, {"sourceId":"second"}]}]},

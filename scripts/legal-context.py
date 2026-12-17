@@ -486,10 +486,12 @@ def render(bundle, records, title, budget=60000):
              "Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part "
              "that is not listed may still exist: an empty section does not prove that no exception, amendment or "
              "derogation exists. Quote only from the original versions, and record what you could not read in "
-             "limitations.", ""]
+             "limitations. Retrieve full passages with source.passages; use source.context or source.search for "
+             "additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, "
+             "not permission to skip material evidence.", ""]
     sizes = {"target": 12000, "neighbours": 3000, "scope": 2500, "inbound": 2000, "outbound": 2500, "external": 1600,
              "cited": 4000, "versions": 4000}
-    headings = {"target": "Target articles (whole article)",
+    headings = {"target": "Target articles (whole article or marked excerpt)",
                 "inbound": "Same instrument: articles that refer to the target",
                 "external": "Other archived texts that cite the target article",
                 "outbound": "Same instrument: articles the target cites",
@@ -506,8 +508,8 @@ def render(bundle, records, title, budget=60000):
         for entry in entries:
             size = sizes[section]
             if section != "target" and used > budget:
-                lines.append(f"- {entry['source']} {entry['article'] or ''} ({', '.join(entry['passages'][:3])}): "
-                             f"{entry['why']}. Not shown: budget reached.")
+                lines.append(f"- {entry['source']} {entry['article'] or ''} ({', '.join(entry['passages'])}): "
+                             f"{entry['why']}. Not shown: budget reached; retrieve all listed passages with source.passages.")
                 continue
             text = (excerpt(entry["text"], entry["offset"], size) if entry.get("offset") is not None
                     else clip(entry["text"], size))
