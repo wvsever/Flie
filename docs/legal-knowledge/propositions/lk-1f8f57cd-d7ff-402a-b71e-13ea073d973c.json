@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-1f8f57cd-d7ff-402a-b71e-13ea073d973c",
+  "kind": "deadline",
+  "title": "Omgevingshandhavingsbesluit art. 13 § 3, first paragraph: the authority or person handling an enforcement request informs the requester of its decision by secured dispatch as soon as possible and at the latest within sixty days after notification of the request",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+      "passageId": "p-ce6793b8698d91cad06208b5",
+      "versionId": "",
+      "versionStart": "2026-04-01",
+      "versionEnd": "",
+      "quote": "§3. De behandelende overheid, vermeld in paragraaf 1, brengt de verzoeker zo snel mogelijk en in elk geval binnen zestig dagen na de kennisgeving van een handhavingsverzoek met een beveiligde zending op de hoogte van haar beslissing."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+      "passageId": "p-1ecc46eabb83423188ee081a",
+      "versionId": "",
+      "versionStart": "2026-04-01",
+      "versionEnd": "",
+      "quote": "§ 1. Het handhavingsverzoek vermeld in artikel 96 van het Kaderdecreet Vlaamse Handhaving van 14 juli 2023 wordt in de volgende gevallen bij de volgende instanties of personen ingediend met een beveiligde zending:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "versionId": "",
+      "versionStart": "2026-04-01",
+      "versionEnd": "",
+      "quote": "3° dit besluit, met uitzondering van artikel 18, dat in werking treedt op de dag die volgt op de bekendmaking ervan in het Belgisch Staatsblad."
+    }
+  ],
+  "actor": {
+    "text": "The authority or person handling the request under art. 13, § 1 (competent restoration authority, municipal urban-planning inspector or mayor).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Informs the requester of its decision on the enforcement request by secured dispatch.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "As soon as possible and at the latest within sixty days after notification of the request.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The decree applies from 1 April 2026 (art. 25, 3°).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Sixty days.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Successor of lk-ce384bfd-a23c-411b-abf6-99608121e878 (split in LR5 improvement 2026-12-17): covers only the decision notice of art. 13, § 3, first paragraph. Filing and admissibility: lk-63258010-eeaf-4ad4-961d-89f952893fcc; the duty of the restoration authority to start a procedure once a request is granted (Kaderdecreet art. 96, last paragraph): lk-f8e5ac45-b84e-4d43-b945-1db7a15ff00f.",
+    "The decree does not state the consequence of a decision notified after sixty days; it stays UNKNOWN. Kaderdecreet art. 96, last paragraph (appeal to the Handhavingscollege within a time bar of forty-five days against the final administrative decision on the request) still appears in the archived Justel copy (flemish-enforcement-framework-decree-2023) but not in the Codex version of art. 96 from 27 June 2024 (flemish-enforcement-framework-decree-2023-codex), whose note states that the sixth and last paragraph was annulled by judgment 23/2025 of the Constitutional Court of 13 February 2025. The judgment itself is not archived; this record asserts no appeal route against the decision on a request, and other remedies were not researched.",
+    "For a construction company the relevance is indirect: it is not the addressee of this notice; a granted request can lead to restoration or security measures against it (see the successor on the effect of granting a request).",
+    "Source: Flemish Government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Belgian Official Gazette 28 July 2025, numac 2025005435) as archived from Codex Vlaanderen open data, consolidated plain text without version IDs (SHA-256 243711fd…78a87b). Art. 13 and art. 25 are archived in one version each, from 1 April 2026. The authentic Gazette text, corrections and amendments after the archive date were not verified.",
+    "LR5 improvement 2026-12-17: created as an atomic successor of lk-ce384bfd-a23c-411b-abf6-99608121e878: blind Opus final reviews run-lr5-opus-w24-g3-fa and -fb found the sixty-day decision notice joined to the Kaderdecreet art. 96 duty of the restoration authority after granting a request (different instrument, trigger and consequence), now in lk-f8e5ac45-b84e-4d43-b945-1db7a15ff00f.",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-ce384bfd-a23c-411b-abf6-99608121e878",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the authority's sixty-day decision notice."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-63258010-eeaf-4ad4-961d-89f952893fcc",
+      "evidenceIds": ["e1", "e2"],
+      "note": "The decision concerns the enforcement request filed under art. 13, § 1, stated in that record ('De behandelende overheid, vermeld in paragraaf 1')."
+    }
+  ],
+  "review": null
+}

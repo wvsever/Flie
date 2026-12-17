@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f4baaaa79a84cd917f1fd34b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-g4-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c0c81fd107634b375de4c2d68359b7205a819f65",
+  "startedAt": "2026-12-17T02:05:24Z",
+  "completedAt": "2026-12-17T02:10:02Z",
+  "assigned": ["lk-7360369d-e9bb-44a6-8e29-e6e1e40ba802"],
+  "items": [
+    {
+      "propositionId": "lk-7360369d-e9bb-44a6-8e29-e6e1e40ba802",
+      "inputSha256": "82824f467c84d9312bcf56e35935d5685040fa53747bd5f94f99bf1dabfc1437",
+      "outputSha256": "c397565783398f9d7061425561f351b8dfb94dbeabe989cf4491e49966a39896",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus fa f1] The record joins three separately listed annex rows that set three different duties. (1) Row 6.5.4.1, first sentence: the installation must be placed under supervision; the sentence is passive and names no actor. (2) Row 6.5.4.1, second and third sentences: the technician or expert draws up the certificate/attest after placement and before first use. (3) Row 6.5.4.3, first paragraph: the technician or expert applies the green marking plate within one month of installation. The duties differ in actor, trigger and deadline. The parent was split because it joined duties with different actors or triggers, and this successor repeats that problem.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three records: (a) row 6.5.4.1, first sentence (placement under supervision; actor not named); (b) row 6.5.4.1, second and third sentences (attest after placement and before first use, giving the technician's name and recognition number); (c) row 6.5.4.3, first paragraph (green marking plate within one month, with its listed data). Each keeps the chapter 6.5 scope condition and the certificaat/attest limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Both reviewers agree and the archived annex 1, art. 12 (vanaf 2026-11-03) lists the three rows separately ('6.5.4.1, eerste zin', '6.5.4.1, tweede en derde zin', '6.5.4.3, eerste lid'). Split into lk-504c5219-9cc3-44a4-9980-fb35edf8d593 (row 6.5.4.1, first sentence; passive, actor not named), lk-cdd0d2a9-e375-4ea5-a09f-c876222e2e9d (row 6.5.4.1, second and third sentences; attest after placement and before first use) and lk-716b5499-a88e-4de8-a283-4a69ee65c56f (row 6.5.4.3, first paragraph; green marking plate within one month). Each keeps the chapter 6.5 scope (VLAREM II art. 6.5.1.1) and the annex version; the original is SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "p-3ccc12d753f14c7c432aef10",
+            "p-b87a5ce52dd043dde5aac9e7",
+            "p-a05291c78f7f8bdf8d798c9d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus fa f2] The title covers the 'first to third sentences' of 6.5.4.1, but the action leaves out the third-sentence requirement that the certificate states the technician's or expert's name and recognition number. It also leaves out the content of the green plate (recognition number, placement date, next inspection date for underground tanks).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "In the split records, state the third-sentence content requirement and the plate data.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The row '6.5.4.1, tweede en derde zin' reads 'Dit certificaat vermeldt bovendien de naam en het erkenningsnummer ...', and row '6.5.4.3, eerste lid' lists '- zijn erkenningsnummer; - de datum van de plaatsing van de opslaginstallatie; - de uiterste datum van de eerstvolgende controle ingeval van opslag in ondergrondse houder'. lk-cdd0d2a9-e375-4ea5-a09f-c876222e2e9d now states the name and recognition number; lk-716b5499-a88e-4de8-a283-4a69ee65c56f states the three plate data items (the last only for underground tanks).",
+          "resolutionEvidence": ["p-3ccc12d753f14c7c432aef10", "p-b87a5ce52dd043dde5aac9e7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] The record joins three separately listed annex rows with different triggers and timing: placement under supervision (6.5.4.1 first sentence, passive, no named actor), the attest drawn up after placement and before first use (6.5.4.1 second and third sentences), and the green marking plate within one month of installation (6.5.4.3 first paragraph). Each is an independently amendable requirement and a separate infringement row; the split from lk-b7de45d7 left this successor compound.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) row 6.5.4.1 first sentence (placement under supervision of a recognised technician or expert), (b) row 6.5.4.1 second and third sentences (attest after placement and before first use, stating the name and recognition number), and (c) row 6.5.4.3 first paragraph (green marking plate within one month, with its content), each with the chapter 6.5 scope and the certificaat/attest limitation; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Both reviewers agree and the archived annex 1, art. 12 (vanaf 2026-11-03) lists the three rows separately ('6.5.4.1, eerste zin', '6.5.4.1, tweede en derde zin', '6.5.4.3, eerste lid'). Split into lk-504c5219-9cc3-44a4-9980-fb35edf8d593 (row 6.5.4.1, first sentence; passive, actor not named), lk-cdd0d2a9-e375-4ea5-a09f-c876222e2e9d (row 6.5.4.1, second and third sentences; attest after placement and before first use) and lk-716b5499-a88e-4de8-a283-4a69ee65c56f (row 6.5.4.3, first paragraph; green marking plate within one month). Each keeps the chapter 6.5 scope (VLAREM II art. 6.5.1.1) and the annex version; the original is SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "p-3ccc12d753f14c7c432aef10",
+            "p-b87a5ce52dd043dde5aac9e7",
+            "p-a05291c78f7f8bdf8d798c9d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus fb f2] The annex row '6.5.4.1, tweede en derde zin' also requires the certificate to state the name and recognition number of the technician or expert, and row 6.5.4.3 lists the plate's required data (recognition number, placement date, latest date of the next check for underground tanks); the record omits both although the title cites 'first to third sentences'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "In the successors, state that the attest names the technician or expert and gives the recognition number, and list the three data items on the green plate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The row '6.5.4.1, tweede en derde zin' reads 'Dit certificaat vermeldt bovendien de naam en het erkenningsnummer ...', and row '6.5.4.3, eerste lid' lists '- zijn erkenningsnummer; - de datum van de plaatsing van de opslaginstallatie; - de uiterste datum van de eerstvolgende controle ingeval van opslag in ondergrondse houder'. lk-cdd0d2a9-e375-4ea5-a09f-c876222e2e9d now states the name and recognition number; lk-716b5499-a88e-4de8-a283-4a69ee65c56f states the three plate data items (the last only for underground tanks).",
+          "resolutionEvidence": ["p-3ccc12d753f14c7c432aef10", "p-b87a5ce52dd043dde5aac9e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ccc12d753f14c7c432aef10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccf1ae2f469cd38fca24fc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd49334d5f470d2e608348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd241e66c271dd3a0fef8334",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d33015d5fba66adff4d74f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4719b5e7dcb54d548388b76c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85c4f45c513e96c53e3d609c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87a5ce52dd043dde5aac9e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-570b8225f953b79da302f686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a05291c78f7f8bdf8d798c9d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Omgevingshandhavingsbesluit and VLAREM II (Codex consolidations read instead)",
+        "Transitional provisions of the decree introducing the VLAREM II chapter 6.5 versions from 1 January 2025",
+        "VLAREL recognition rules for technicians and experts"
+      ],
+      "successorIds": [
+        "lk-504c5219-9cc3-44a4-9980-fb35edf8d593",
+        "lk-cdd0d2a9-e375-4ea5-a09f-c876222e2e9d",
+        "lk-716b5499-a88e-4de8-a283-4a69ee65c56f"
+      ],
+      "notes": "Successor digests: lk-504c5219-9cc3-44a4-9980-fb35edf8d593 08e18a3698be01a52bb2c6ba09add17d5f9afbcef6e73666c514936ab063acaf; lk-cdd0d2a9-e375-4ea5-a09f-c876222e2e9d 901ff5cdbd5732aa57c6b8367d1df586e84ef30e0898ca3f39650d5dab8ce829; lk-716b5499-a88e-4de8-a283-4a69ee65c56f 8e39424f88656e06817f71fe0cea6c0b324bc661fd12d89ad6c3f6a296f195d2. The rows are word for word the same in the annex 1 version headed '(vanaf 2026-04-01)'. Twin VLAREM II substantive records lk-d0278d7f-ec86-4ae7-81fa-023b721c4d63 (arts. 6.5.4.1 and 6.5.4.4, compound) and lk-a4721de7-c408-44a5-b7f1-ba6fb2b17a07 (art. 6.5.4.3) were not edited (unassigned)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8565 propositions valid; corpus-wide version warnings only, none on the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8565 records, 2487 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w24/stage-fix/run-lr5-opus-w24-g4-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
