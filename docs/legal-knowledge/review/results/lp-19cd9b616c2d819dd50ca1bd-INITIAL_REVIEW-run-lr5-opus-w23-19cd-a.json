@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-19cd9b616c2d819dd50ca1bd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-19cd-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "92064923ba1cfd0f4478f3f9bff242902a060848",
+  "startedAt": "2026-12-17T00:23:29Z",
+  "completedAt": "2026-12-17T00:27:20Z",
+  "assigned": [
+    "lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4",
+    "lk-5f2a0d97-e39c-4a18-a572-06df9b4ce381",
+    "lk-62c5a615-7383-47d2-af43-4c40c3d4e5f6",
+    "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+    "lk-6a731ce5-2e51-4b9a-97fc-ec6a18d073b5",
+    "lk-6aad5cfe-c328-452b-b01b-45a5b74d7aad",
+    "lk-6bf812a0-6a51-4e09-bd32-8f72e5a301c6",
+    "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "lk-6f1b1d60-3a11-4b09-ad02-823dd4e5f6a7",
+    "lk-73c9c4ea-8fe3-4f3c-a440-fe5dc3d4e5f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4",
+      "inputSha256": "16bbda999464298657acd7251160fc724967aeb812e177e68ada13180a87ef67",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art. 6.1.9 § 2, second paragraph, second sentence imposes a separate duty on a different actor: in standard dossiers the network operator of art. 6.1.2 § 4 informs VEKA at least monthly of the meter readings it has validated. The record's actor is the certificate holder, yet its timing claim carries the network operator's duty, so two actors and independently amendable consequences sit in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Keep this record for the certificate holder (measure; in standard dossiers inform the network operator of the measurement data; in expertise dossiers inform VEKA monthly). Create a successor record for the network operator's duty to inform VEKA at least monthly of the validated readings in standard dossiers, and remove that duty from this record's timing.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty although § 3 lets VEKA decide, in derogation from § 2, that no measurement is needed (VEKA then estimates). That derogation is recorded separately as lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6 with EXCEPTION_TO this record; the limitation only says to read § 3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the § 3 derogation in exceptions or limitations with a pointer to lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6. Also state that no frequency is set for the certificate holder's report to the network operator in standard dossiers, and that exactly 10,000 kWh is covered by neither § 1 ('meer dan') nor § 2 ('minder dan').",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bda6599e6e61399f0d633584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "16bbda999464298657acd7251160fc724967aeb812e177e68ada13180a87ef67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Energiebesluit art. 6.1.9 (version 1414441 from 1 January 2021, no later or future version in the archive and not amended by the decree of 29 May 2026) binds any certificate holder of a Flemish renewable installation below 10,000 kWh a year, which a construction company owning such an installation can be.",
+        "blind": true
+      },
+      "notes": "Wording matches art. 6.1.9 § 2. The network operator's reporting duty to VEKA must be split out. No duplicate: lk-7ae91b6f covers § 1, and lk-2daf60f0 covers § 3."
+    },
+    {
+      "propositionId": "lk-5f2a0d97-e39c-4a18-a572-06df9b4ce381",
+      "inputSha256": "eecb995d7ab0ddb5568f22a672366c72025cbc538575e2762d5b5773e054add2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The timing array is empty, and the record only says to 'verify application/installation date windows'. The archived text settles the windows. Art. 6.4.1/6 § 5/1 (version from 1 July 2025, kept in the version from 1 January 2027) says the premium is paid only for invoices dated 1 July 2022 up to and including 30 June 2024, and may be applied for up to 24 months after the invoice date. The last possible application date was therefore 30 June 2026, and no new applications are possible now. The record reads as an open entitlement ('may qualify').",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: invoices dated 1 July 2022 to 30 June 2024 inclusive; application within 24 months of the invoice date (art. 6.4.1/6 § 5/1, cite its passage); closed for new applications since 30 June 2026. Historical, so it only stays relevant for applications already made (and for checks or recovery on them).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The amounts are incomplete. The cited paragraph raises the premium by 50% for protected customers ('Voor beschermde afnemers wordt de premie ... verhoogd met 50%'). Art. 6.4.1/6 § 5/1 caps the premium plus that increase, together with any art. 6.4.1/1/3 premium, at 100% of the invoiced costs excluding VAT. Under § 5/1 the premium may be claimed on a material invoice that shows set data, and the claimable area may never exceed the square metres of insulation bought (6.4.1/1/6, fourth paragraph, 3°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Add the 50% increase for protected customers, the 100%-of-invoice (excl. VAT) cap, and the area cap at the square metres bought, with evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The work conditions 1° to 8° are not stated: no counting of existing layers, lambda values per NBN B 62-002/ETA/CE-DOP, only directly or indirectly heated spaces, roof or attic floor but not both in one protected volume, vapour barrier on pitched roofs, application contents. Also missing: the exclusion of woonmaatschappijen (6.4.1/6 § 6), the allocation in co-ownership (6.4.1/2 § 1, 2°), and that the distribution system operator grants the premium (6.4.1 § 1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Summarise the eligibility conditions or point to them, and name the distribution system operator as the granting body.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e9325c44f942e1f53ae711a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630eb0bbb29c84b8435843d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-441e67c1b78a7839e40abc01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "eecb995d7ab0ddb5568f22a672366c72025cbc538575e2762d5b5773e054add2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The DIY premium of Energiebesluit art. 6.4.1/1/6 is a residential renovation premium in the Flemish Region; its invoice window (1 July 2022 to 30 June 2024) and 24-month application term in art. 6.4.1/6 § 5/1 were checked against the current and the 2027 versions.",
+        "blind": true
+      },
+      "notes": "Text and amounts match version 1457675, which is still current and has no future version. The 29 May 2026 decree does not touch art. 6.4.1/1/6. Its art. 18 and transitional art. 66 concern 6.4.1/6 § 5 and 6.4.1/5/2 only."
+    },
+    {
+      "propositionId": "lk-62c5a615-7383-47d2-af43-4c40c3d4e5f6",
+      "inputSha256": "5f32a7cbfa59c02899cf950fdd4acfaaf6b900c2dd45fe7b1d31559d13bf7519",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action leaves out the third content element of the letter: for non-protected customers, the indicative total annual cost of an average household at the operator's tariff and at the lowest commercial supplier tariff. The trigger is also implicit: termination of a household supply contract, notified by the supplier at least 45 calendar days before the end of notice (§ 2, art. 5.2.1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the cost-comparison element for non-protected customers and state the trigger (the supplier's § 2 notice of termination) as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b093627fe364ebe041859191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62c5a615738307d23f434c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb86e0dee8260860dc30430",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5f32a7cbfa59c02899cf950fdd4acfaaf6b900c2dd45fe7b1d31559d13bf7519",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 5.2.2 § 3 binds the distribution system operator towards household customers when a supplier terminates a supply contract; a construction company is not the actor.",
+        "blind": true
+      },
+      "notes": "Matches art. 5.2.2 § 3, version 1445032 (current, no future version, not amended by the 29 May 2026 decree). Ten calendar days runs from receipt of the supplier's notice."
+    },
+    {
+      "propositionId": "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+      "inputSha256": "fc19e12e471a129f223594b2378259a9ab0f8a1937a7488efae8c13e89024fb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Codex comment on version 1454275 says it first applies to dossiers notified or applied for from 1 January 2023. Earlier versions of art. 9.1.12/3, which governed 2013 to 2022 dossiers, are not in the archive. The limitation calls the transition unresolved but does not give this reason. The first sentence of § 1 also relieves systems in such buildings of several art. 9.1.12/2 conditions, which is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the version comment in limitations, say that the earlier versions applying to 2013 to 2022 dossiers are not archived, and mention the § 1 relief from conditions 1° b and c, 2° b, 3° a and 4° a.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-423535d35efda6188f7b01cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69297d33c7b22397b5547641",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec5adbee88f494fa282b8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53f324a0dac107b847d713ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fc19e12e471a129f223594b2378259a9ab0f8a1937a7488efae8c13e89024fb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 9.1.12/3 lies in the EPB chapter, which applies to buildings climatised to a set indoor temperature (art. 9.1.1). The record is bounded as historical context for public office and school buildings notified or applied for from 1 January 2013, which a construction company may build.",
+        "blind": true
+      },
+      "notes": "§ 2 matches. The DEPENDS_ON on § 1, first paragraph, stays an explicit unresolved reference, which is correct (lk-423535d3 covers the EPN cohorts, not the legacy rule). Arts. 33 to 39 of the 29 May 2026 decree do not amend art. 9.1.12/3."
+    },
+    {
+      "propositionId": "lk-6a731ce5-2e51-4b9a-97fc-ec6a18d073b5",
+      "inputSha256": "683b7b7a63d0af7b4f070fd72cb62981aa9e088e57ef6bba025bc7277c32b9f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d431ee809e41dc32ad9eabb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad55610c83ac7cf6e231ea1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4efb7169e202214785766d1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "683b7b7a63d0af7b4f070fd72cb62981aa9e088e57ef6bba025bc7277c32b9f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3.3.1 binds any citizen energy community or renewable energy community and its members, which a construction company can join; version 1439808 from 1 January 2022 is current and has no future version.",
+        "blind": true
+      },
+      "notes": "Matches the first sentence of art. 3.3.1. The required particulars and the 2022 notification transition are correctly left to other records. No duplicate found."
+    },
+    {
+      "propositionId": "lk-6aad5cfe-c328-452b-b01b-45a5b74d7aad",
+      "inputSha256": "ef03e08e6baeed6cf5f1225d0a0dba20718039a5c72cf9cdd7130d6864e0b216",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty, yet art. 9.2.5 (version from 8 January 2026) expressly derogates from 'artikel 9.2.3/1, §1, eerste lid'. First, an owner who already holds a valid EPC at construction (energieprestatiecertificaat bij de bouw) covering the whole building or unit may use it to meet the § 1 second and third paragraphs, §§ 2 and 3. Second, the owner or real-right holder of a residential unit with a valid small non-residential or non-residential EPC covering the whole unit may use it, provided the own site has at least one unit with a non-residential use. The minister decides which parts must be used; that ministerial decree is not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both art. 9.2.5 alternatives as exceptions with evidence from art. 9.2.5, and note that the ministerial rule is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The timing array is empty, so the record says when the duty arises but not by when the certificate must exist. In the same paragraph, § 1, second paragraph, requires the residential EPC to be available at the latest at the first advertisement if there is publicity, and otherwise before the private deed is signed or, without one, before the authentic deed is executed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two availability moments of § 1, second paragraph, as timing with evidence from the same passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-861e5094a466b0dcb66f7439",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50c960768fc6ef558498d9b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5705be721ee0dc3def9ce6d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ef03e08e6baeed6cf5f1225d0a0dba20718039a5c72cf9cdd7130d6864e0b216",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 9.2.3/1 binds the owner or real-right holder who creates or transfers superficies or emphyteusis on a Flemish residential building or unit; a construction company can be that owner. Version 1483055 is current, and art. 9.2.5 (version 8 January 2026) derogates from it.",
+        "blind": true
+      },
+      "notes": "Wording matches. Showing the certificate on request and handing it over (§ 1, third paragraph) are separate duties, which may stay out of scope if the limitations say so. Deed statements in § 2 are in lk-dbb45270; no duplicate.",
+      "unreadSources": [
+        "Ministerial rule under Energiebesluit art. 9.2.5 on the parts of the EPC at construction to be used: not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-6bf812a0-6a51-4e09-bd32-8f72e5a301c6",
+      "inputSha256": "2d26e631959b5d76c52154a753f466a63c320183e5879b01fa0717c33dc1dc14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Nothing says the support is an investment subsidy awarded through calls (art. 7.6.1 § 2), each opened by ministerial decision, and none is archived. Whether a call is open now is therefore unknown. The duty binds applicants and beneficiaries whatever the call status. The accredited inspection report confirming the metering (art. 7.6.4 § 1) and recovery for failing to report quantities (7.6.4 § 4, 3°) are linked rules left unmentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: call-based scheme, calls not archived, open status unknown. Point to art. 7.6.4 § 1 and § 4 as related rules.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-748597dc7674d9b6163404bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a5a16e389fe7b594c8ac006",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f1b1d603a117b093d02823d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2d26e631959b5d76c52154a753f466a63c320183e5879b01fa0717c33dc1dc14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.6.2 § 2 binds any applicant for Flemish biomethane investment support (art. 7.6.1), whatever its sector; version 1430277 is current, with no future version or amendment by the 29 May 2026 decree.",
+        "blind": true
+      },
+      "notes": "Matches § 2 in full, including the VEKA 'unless otherwise determined' reservation.",
+      "unreadSources": [
+        "Ministerial calls for biomethane investment support under Energiebesluit art. 7.6.1 § 2: not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+      "inputSha256": "18a9fd4f32bb76c3c6703cd0b82c80ac412180ee6485caac868663b03b3dee73",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor 'Party responsible for metering in existing qualifying buildings' is undetermined, although the binding text names it. Art. 3/1.1.1 implements Energiedecreet art. 4/1.2.2 § 3, under which the heat or cold network operator, or the manager of a central source serving several buildings or several consumers in one building, ensures that individual meters are installed. Read alone, the record could suggest that the renovating contractor or owner bears the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the actor to the heat or cold network operator or the manager of the central source (Energiedecreet art. 4/1.2.2 § 3, first paragraph), add that article as evidence, and say that § 5 restores that duty in derogation from the art. 3/1.1.1 §§ 1-4 exemptions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "There is no link to the base obligation lk-cf33548f-08d9-4c54-9afe-1d3d935cd3f2 (Energiedecreet art. 4/1.2.2 § 3), and the record does not say that § 5 overrides the exemptions in §§ 1-4. Also unstated: new meters must be remotely readable (art. 3/1.2.1 § 1/1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add DEPENDS_ON lk-cf33548f-08d9-4c54-9afe-1d3d935cd3f2 with its digest, and note the derogation from §§ 1-4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af540a5563656a1be7475c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42dbbf7df4e00e376d302a89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d2eca10b64c0d821bc1560",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "18a9fd4f32bb76c3c6703cd0b82c80ac412180ee6485caac868663b03b3dee73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3/1.1.1 § 5 applies to existing Flemish apartment and multifunctional buildings with central heating or cooling or district heating that undergo a major energy renovation or meter replacement, work a construction company may carry out.",
+        "blind": true
+      },
+      "notes": "Text matches § 5 of version 1407440 (current, no future version, not amended in 2026)."
+    },
+    {
+      "propositionId": "lk-6f1b1d60-3a11-4b09-ad02-823dd4e5f6a7",
+      "inputSha256": "5847c54a861ede0cfa2d39475ed57de05c2e3129004a7a0aabd0e8fcf4f584cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action gives the last annual accounts filed with the National Bank as the general basis for turnover, balance-sheet total and headcount. The same § 3 sets other bases. For enterprises that need not draw up annual accounts, turnover comes from the last direct-tax return before the application date and headcount from the employees of the last four quarters as RSZ can certify (fourth paragraph). For recently founded enterprises with no accounts or tax return yet, the data come from a financial plan for the first production year (fifth paragraph). For those enterprises the record gives the wrong basis.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the fourth and fifth paragraphs of § 3 as alternative bases (conditions or exceptions) with evidence quotes from the same passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "§ 3 is a determination rule ('wordt ... vastgesteld'): VEKA determines size from the enterprise's declaration on honour and the stated data. The record makes the applicant the one who 'determines' its size. It also leaves out the call-based nature of the scheme, with unarchived calls and unknown open status.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Recast: 'Enterprise size (SME definition) is determined from a declaration on honour and ...'; the applicant supplies the declaration. Add the call-based scope limitation.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a5a16e389fe7b594c8ac006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f1b1d603a117b093d02823d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9527490786ed7c1d1e5804b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5847c54a861ede0cfa2d39475ed57de05c2e3129004a7a0aabd0e8fcf4f584cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.6.2 § 3 applies to enterprise applicants for Flemish biomethane investment support; enterprise size sets the aid ceiling (65/55/45% in art. 7.6.3 § 3). Version 1430277 is current.",
+        "blind": true
+      },
+      "notes": "The first three paragraphs match. The record is incomplete because two alternative bases are missing.",
+      "unreadSources": [
+        "Ministerial calls for biomethane investment support under Energiebesluit art. 7.6.1 § 2: not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-73c9c4ea-8fe3-4f3c-a440-fe5dc3d4e5f6",
+      "inputSha256": "e8cf209f3dee5200cbf639c14407b563794af73f588beb64681ca9055122e053",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The requirements and the accuracy class depend on the Royal Decree of 15 April 2016 on measuring instruments, which is not archived. Also not stated: remote readability, with existing meters to be made remotely readable or replaced by 1 January 2027 (§ 1/1), a separate rule close at hand that may need its own record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the Royal Decree of 15 April 2016 is not archived, and check whether a record covers § 1/1 (remote readability by 1 January 2027).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3d2eca10b64c0d821bc1560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73c9c4ea8fe3bf3ca440fe5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7e4da46093cc1883d3b01d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e8cf209f3dee5200cbf639c14407b563794af73f588beb64681ca9055122e053",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3/1.2.1 § 1 covers heat, cooling and hot-water meters installed under Energiedecreet art. 4/1.2.2 §§ 1 and 3 in Flemish buildings, which an installation contractor may place. Version 1407441 is current, with no future version.",
+        "blind": true
+      },
+      "notes": "All four paragraphs of § 1 are rendered faithfully, including the water-meter derogation and its conditions. Maintenance and verification (§ 2) are in lk-9f4b032e; no duplicate.",
+      "unreadSources": [
+        "Royal Decree of 15 April 2016 on measuring instruments (betreffende meetinstrumenten): not archived"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
