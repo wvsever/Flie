@@ -30,6 +30,28 @@ class ReportTest(unittest.TestCase):
 
 
 class PerformanceTest(unittest.TestCase):
+    def test_worker_timing_aggregation_is_weighted_and_validated(self):
+        import queue_performance as perf
+        first = {"apiTimings": {"GET:pr_detail": {"calls": 2, "seconds": 8, "maxSeconds": 6,
+                                                   "outcomes": {"success": 1, "http_403": 1}},
+                                "GET:unknown-private-path": {"calls": 1, "seconds": 1, "maxSeconds": 1,
+                                                            "outcomes": {"success": 1}}}}
+        second = {"apiTimings": {"GET:pr_detail": {"calls": 1, "seconds": 1, "maxSeconds": 1,
+                                                    "outcomes": {"success": 1}},
+                                 "GET:contents": {"calls": 2, "seconds": 3, "maxSeconds": 2,
+                                                  "outcomes": {"success": 1}}}}
+        result = perf.worker_timing_totals([first, second, {}], "apiTimings")
+        self.assertEqual(result["workerSamples"], 2)
+        self.assertEqual(result["families"], {"GET:pr_detail": {"calls": 3, "seconds": 9,
+            "maxSeconds": 6, "meanSeconds": 3, "outcomes": {"success": 2, "http_403": 1}}})
+        phases = perf.worker_timing_totals([{"reconcilePhases": {
+            "poll_wait": {"calls": 2, "seconds": 40, "maxSeconds": 20},
+            "ordinary_sweep": {"calls": 1, "seconds": 4, "maxSeconds": 4},
+            "arbitrary": {"calls": 1, "seconds": 2, "maxSeconds": 2}}}], "reconcilePhases")
+        self.assertEqual(phases["families"]["poll_wait"]["meanSeconds"], 20)
+        self.assertNotIn("arbitrary", phases["families"])
+        self.assertEqual(perf.worker_timing_totals([{}], "apiTimings"), {"workerSamples": 0, "families": {}})
+
     def test_batch_dedup_and_failed_group(self):
         import hashlib
         import json
