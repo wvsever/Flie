@@ -408,9 +408,11 @@ class BatchTests(unittest.TestCase):
 
     def test_multiple_syncs_share_one_dispatch_and_are_durable(self):
         stored = {}
+        runs = []
         clock = datetime.datetime(2026, 12, 15, 12, tzinfo=datetime.timezone.utc)
         q = SimpleNamespace(
             FACTORY_BRANCH="requests", FACTORY_RESPONSES="responses", FACTORY_WORKFLOW="factory.yml",
+            factory_busy=Mock(return_value=False),
             base64=base64, now=lambda: clock, parse_time=datetime.datetime.fromisoformat,
             main_sha=lambda: BASE, notice=Mock(), publication_id=lambda ref: ref.split("/")[-1],
             sync_request_id=lambda publication, head, base: publication.replace("batch:", "batch-") + head[:4],
@@ -421,6 +423,8 @@ class BatchTests(unittest.TestCase):
         def api(method, path, body=None):
             if method == "PUT":
                 stored[(path.removeprefix("/contents/"), q.FACTORY_BRANCH)] = base64.b64decode(body["content"])
+            if method == "GET" and path.endswith("/runs?per_page=1"):
+                return {"workflow_runs": runs}
             return {}
         q.api = Mock(side_effect=api)
         prs = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
@@ -433,6 +437,28 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(request["parameters"]["expectedBase"], BASE)
         self.assertEqual(sum(c.args[0] == "POST" and c.args[1].endswith("/dispatches")
                              for c in q.api.call_args_list), 1)
+        q.api.reset_mock()
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        q.api.assert_not_called()
+
+        # An interrupted worker can leave all files present but no Factory run.
+        # A fresh worker must recover the wake-up, not rewrite the requests.
+        clock += datetime.timedelta(seconds=batch.SYNC_WAKE_GRACE_SECONDS)
+        del q._batch_sync_wake_attempt
+        runs.append({"status": "in_progress", "created_at": clock.isoformat()})
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        runs[0]["status"] = "completed"
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        runs.clear()
+        q.factory_busy.return_value = True
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        q.factory_busy.return_value = False
+        q.api.reset_mock()
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        self.assertEqual([c.args[0] for c in q.api.call_args_list], ["GET", "POST"])
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         q.api.assert_not_called()
