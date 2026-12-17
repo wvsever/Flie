@@ -318,6 +318,51 @@ class QueuePolicy(unittest.TestCase):
         finally:
             q.reset_immutable_cache()
 
+    def test_compact_ranking_ancestry_cache_is_bounded_and_exact(self):
+        a, b, c = ("a" * 40, "b" * 40, "c" * 40)
+        q.reset_immutable_cache()
+        try:
+            def comparison(method, path):
+                base = path.split("/compare/")[1].split("...")[0]
+                return {"behind_by": 1, "base_commit": {"sha": base}}
+            with patch.object(q, "api", side_effect=comparison) as api, \
+                    patch.object(q, "ANCESTRY_CACHE_LIMIT", 2):
+                self.assertEqual(q.ranking_behind_count(a, b), 1)
+                q.IMMUTABLE_CACHE.clear()
+                self.assertEqual(q.ranking_behind_count(a, b), 1)
+                self.assertEqual(api.call_count, 1)
+                self.assertEqual(q.RANKING_CACHE_STATS["ancestryHits"], 1)
+                q.ranking_behind_count(a, c)
+                q.ranking_behind_count(b, c)
+                self.assertEqual(len(q.ANCESTRY_CACHE), 2)
+                q.ranking_behind_count(a, b)
+                self.assertEqual(api.call_count, 4)
+                q.ranking_behind_count("main", b)
+                q.ranking_behind_count("main", b)
+                self.assertEqual(api.call_count, 6)
+        finally:
+            q.reset_immutable_cache()
+
+    def test_compact_ancestry_rejects_bad_counts_and_does_not_cache_partial_results(self):
+        a, b = ("a" * 40, "b" * 40)
+        q.reset_immutable_cache()
+        try:
+            with patch.object(q, "api", side_effect=[
+                    {"behind_by": True}, {"behind_by": -1},
+                    {"behind_by": 1, "base_commit": {"sha": a}, "truncated": True},
+                    {"behind_by": 2, "base_commit": {"sha": b}},
+                    {"behind_by": 3, "base_commit": {"sha": a}}]) as api:
+                for _ in range(2):
+                    with self.assertRaises(ValueError):
+                        q.ranking_behind_count(a, b)
+                self.assertEqual(q.ranking_behind_count(a, b), 1)
+                self.assertEqual(q.ranking_behind_count(a, b), 2)
+                self.assertEqual(q.ranking_behind_count(a, b), 3)
+                self.assertEqual(q.ranking_behind_count(a, b), 3)
+                self.assertEqual(api.call_count, 5)
+        finally:
+            q.reset_immutable_cache()
+
     def test_immutable_cache_has_memory_and_entry_bounds(self):
         q.reset_immutable_cache()
         try:
@@ -1274,9 +1319,17 @@ class QueueSimulation(unittest.TestCase):
             f"/git/trees/{c}": {"sha": c, "truncated": False, "tree": [
                 {"path": rid + ".json", "type": "blob", "mode": "100644", "sha": d}]},
         }
+        q.reset_immutable_cache()
+        self.addCleanup(q.reset_immutable_cache)
         with patch.object(q, "api", side_effect=lambda method, path: routes[path]) as read:
             self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), {rid})
             self.assertEqual(read.call_count, 4)
+            self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), {rid})
+            self.assertEqual(read.call_count, 5)  # moving ref still checked
+            self.assertEqual(q.RANKING_CACHE_STATS["inventoryHits"], 1)
+            new = "e" * 40
+            routes[f"/git/ref/heads/{q.FACTORY_BRANCH}"]["object"]["sha"] = new
+            routes[f"/git/commits/{new}"] = {"sha": new, "tree": {"sha": b}}
             routes[f"/git/trees/{c}"]["truncated"] = True
             with self.assertRaises(ValueError):
                 q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests")
@@ -1284,6 +1337,10 @@ class QueueSimulation(unittest.TestCase):
             routes[f"/git/trees/{c}"]["tree"][0]["mode"] = "120000"
             with self.assertRaises(ValueError):
                 q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests")
+            routes[f"/git/trees/{c}"]["tree"] = []
+            self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), set())
+            self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), set())
+            self.assertEqual(q.RANKING_CACHE_STATS["inventoryHits"], 2)
 
     def test_pending_factory_sync_reserves_the_merge(self):
         self.publication(1)
