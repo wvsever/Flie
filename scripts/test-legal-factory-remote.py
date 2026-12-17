@@ -410,6 +410,7 @@ class PendingLaneRoutingTest(Fixture):
     def test_existence_gate_prioritizes_trigger_and_preserves_exact_pending(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
         first = self.request("metrics.report", {}, SESSION_A)
         mutation = self.request("claims.claim", {}, SESSION_B)
         branches = [(SESSION_A, first), (SESSION_B, mutation)]
@@ -440,6 +441,7 @@ class PendingLaneRoutingTest(Fixture):
     def test_sweep_visits_only_branches_with_work_for_lane(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
         ex = self.runner()
         answered = self.request("unknown.operation", {}, SESSION_A)
         self.send(ex, answered)
