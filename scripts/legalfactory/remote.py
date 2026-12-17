@@ -495,22 +495,25 @@ class Executor:
                 return claim
         raise Refusal("CONFLICT", "NO_LIVE_CLAIM", f"{request['sessionId']} holds no live claim on {package_id}")
 
+    @staticmethod
+    def live_claim_view(claim, now):
+        """Return a usable lease view from one pinned ledger snapshot, never a later fence."""
+        if claim["state"] not in claims.ACTIVE or claims._parse(claim["expiresAt"]) <= now:
+            return None
+        view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
+                                          "attempt", "members")}
+        if "adversarialBinding" in claim:
+            view["adversarialBinding"] = claim["adversarialBinding"]
+        if "findingTargets" in claim:
+            view["findingTargets"] = claim["findingTargets"]
+            view["findingTargetsSha256"] = queue.sha(claim["findingTargets"])
+        return view
+
     def claim_view(self, led, package_id, session, fence):
-        # A successful mutation can be followed by expiry/reacquisition before
-        # this read. Never disclose a successor attempt as the original claim.
-        now = self.now()
         for claim in led.load()["claims"]:
             if (claim["packageId"] == package_id and claim["session"] == session
-                    and claim.get("fence") == fence and claim["state"] in claims.ACTIVE
-                    and claims._parse(claim["expiresAt"]) > now):
-                view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
-                                                  "attempt", "members")}
-                if "adversarialBinding" in claim:
-                    view["adversarialBinding"] = claim["adversarialBinding"]
-                if "findingTargets" in claim:
-                    view["findingTargets"] = claim["findingTargets"]
-                    view["findingTargetsSha256"] = queue.sha(claim["findingTargets"])
-                return view
+                    and claim.get("fence") == fence):
+                return self.live_claim_view(claim, self.now())
         return None
 
     def staged_results(self):
@@ -685,7 +688,10 @@ def op_packages_find(ex, request, given):
 # ---- operations: claims -------------------------------------------------------------------------------------------
 
 def replayed(ex, led, request):
-    claim, entry = led.find_request(request["requestId"])
+    data = led.load()
+    if request["requestId"] in data.get("expireReceipts", {}):
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another request; use a new UUID")
+    claim, entry = led.find_request(request["requestId"], data)
     if claim is None:
         return None
     if (entry.get("actor") != request["sessionId"] or
@@ -694,8 +700,18 @@ def replayed(ex, led, request):
     if entry.get("to") == "STALE":
         raise Refusal("STALE", "STALE", "the claim was marked STALE by this request",
                       {"replayed": True, "packageId": claim["packageId"], "state": claim["state"]})
-    return {"replayed": True, "packageId": claim["packageId"], "fence": claim.get("fence"), "state": claim["state"],
-            "at": entry["at"]}
+    answer = {"replayed": True, "packageId": claim["packageId"], "fence": claim.get("fence"),
+              "state": entry["to"], "currentState": claim["state"], "at": entry["at"]}
+    if request["operation"] in ("claims.claim", "claims.renew"):
+        # A committed historical acquisition/renewal does not imply the
+        # lease survived the interruption. Never advertise a later attempt.
+        view = ex.live_claim_view(claim, ex.now())
+        if view is None:
+            raise Refusal("CONFLICT", "REPLAY_LEASE_INACTIVE",
+                          "the original request succeeded, but its lease is no longer usable; rediscover work",
+                          {**answer, "claim": None, "leaseUsable": False})
+        answer.update(claim=view, leaseUsable=True)
+    return answer
 
 
 def adversarial_work(ex, request, wanted, ledger, limit):
@@ -788,7 +804,8 @@ def op_claim(ex, request, given):
     base = ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
-    return {"revision": revision, "fence": led.last_fence, "claim": view, "replayed": False}, {}
+    return {"revision": revision, "fence": led.last_fence, "claim": view,
+            "leaseUsable": view is not None, "replayed": False}, {}
 
 
 def op_renew(ex, request, given):
@@ -798,7 +815,8 @@ def op_renew(ex, request, given):
     if again:
         return again, {}
     revision = led.retrying(lambda: led.heartbeat(p["packageId"], request["sessionId"], p.get("ttl"), None, p["fence"]))
-    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"], p["fence"])}, {}
+    view = ex.claim_view(led, p["packageId"], request["sessionId"], p["fence"])
+    return {"revision": revision, "claim": view, "leaseUsable": view is not None, "replayed": False}, {}
 
 
 def op_release(ex, request, given):
@@ -860,6 +878,13 @@ def op_status(ex, request, given):
 def op_expire(ex, request, given):
     params(given)
     led = ex.ledger(request)
+    data = led.load()
+    receipt = data.get("expireReceipts", {}).get(request["requestId"])
+    claim, _ = led.find_request(request["requestId"], data)
+    if claim is not None or (receipt is not None and receipt["requestDigest"] != led.request_digest):
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another request; use a new UUID")
+    if receipt is not None:
+        return {"revision": receipt["revision"], "requeued": receipt["requeued"]}, {}
     revision = led.retrying(lambda: led.expire_stale())
     return {"revision": revision, "requeued": led.last_expired}, {}
 
@@ -904,8 +929,14 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         path = f"context/{pid}.md"
         index.append({"id": pid, "digest": records[pid]["digest"], "file": path, "bytes": len(files[path])})
-    return {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
-                                      "section never proves that no exception, amendment or derogation exists"}, files
+    result = {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
+                                         "section never proves that no exception, amendment or derogation exists"}
+    shared = contextview.shared_context_view(files)
+    if shared is not None:
+        raw, metadata = shared
+        files[metadata["file"]] = raw
+        result["sharedContext"] = metadata
+    return result, files
 
 
 def op_bundle_review(ex, request, given):
@@ -2243,7 +2274,10 @@ def _where(value, name):
 
 
 def _quality_cache(ex):
-    path = ex.root / ".cache" / "legal-quality" / "evidence-cache.json"
+    # The queue and quality projection use the same content-bound evidence validator.
+    # Share its pass receipts (not reports or live ledger state) with the Factory
+    # workflow cache, which already restores docs/legal-knowledge/review/.cache.
+    path = ex.root / queue.EVIDENCE_CACHE
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -2264,7 +2298,7 @@ def op_source_coverage(ex, request, given):
     from . import quality, sourcecoverage
     cache = _quality_cache(ex)
     projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None)
-    report = sourcecoverage.build(ex.root, projection, cache_dir=cache.parent / "source-coverage")
+    report = sourcecoverage.build(ex.root, projection, cache_dir=ex.root / ".cache" / "legal-quality" / "source-coverage")
     return {"baseCommit": report["baseCommit"], "metrics": report["metrics"],
             "confirmedCompleteness": report["confirmedCompleteness"]}, sourcecoverage.files(report)
 
