@@ -134,6 +134,35 @@ class Store:
         out = self.git("ls-tree", "-r", "--name-only", "-z", self.tip, "--", *sorted(names)).stdout
         return names & set(out.decode().split("\0"))
 
+    def index_entries(self, files):
+        """Hash immutable payloads in one Git process for multi-file responses.
+        Use numbered private files and no filters: no request-controlled path or
+        attributes may affect blob bytes. Reuse these entries across CAS retries."""
+        rows = sorted(files.items())
+        if not rows:
+            return b""
+        if len(rows) == 1:
+            hashes = [self.git("hash-object", "-w", "--stdin", input=rows[0][1]).stdout.strip()]
+        else:
+            with tempfile.TemporaryDirectory() as temp:
+                paths = []
+                for i, (_, data) in enumerate(rows):
+                    path = pathlib.Path(temp) / str(i)
+                    path.write_bytes(data)
+                    paths.append(os.fsencode(path))
+                if any(b"\n" in p or b"\r" in p for p in paths):
+                    # Unusual TMPDIR: avoid the line-oriented pathname interface.
+                    hashes = [self.git("hash-object", "-w", "--stdin", input=data).stdout.strip()
+                              for _, data in rows]
+                else:
+                    hashes = self.git("hash-object", "-w", "--no-filters", "--stdin-paths",
+                                      input=b"\n".join(paths) + b"\n").stdout.splitlines()
+        if len(hashes) != len(rows) or any(
+                len(h) not in (40, 64) or any(c not in b"0123456789abcdef" for c in h) for h in hashes):
+            raise LedgerError("Git returned an invalid blob inventory")
+        return b"".join(b"100644 " + h + b"\t" + path.encode() + b"\0"
+                        for (path, _), h in zip(rows, hashes))
+
     def write(self, files, message, attempts=8, *, publication=None, before_push=None,
               publication_expected_head=""):
         """Add every file in one commit. A publication (branch, commit) is created or advanced
@@ -147,9 +176,7 @@ class Store:
             raise LedgerError("publication sync must fast-forward its expected head")
         files = {safe_path(p): bytes(b) for p, b in files.items()}
         # Blob content never changes on CAS retry. Prepare index entries once.
-        index_entries = b"".join(
-            b"100644 " + self.git("hash-object", "-w", "--stdin", input=data).stdout.strip()
-            + b"\t" + path.encode() + b"\0" for path, data in sorted(files.items()))
+        index_entries = self.index_entries(files)
         for attempt in range(attempts):
             self.last_attempts = attempt + 1
             self.refresh()
