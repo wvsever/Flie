@@ -764,7 +764,48 @@ class ClaimTest(Fixture):
         self.assertEqual(response["status"], "OK")
         self.assertTrue(response["result"]["replayed"])
         self.assertEqual(response["result"]["fence"], lost["result"]["fence"])
+        self.assertEqual(response["result"]["claim"], lost["result"]["claim"])
+        self.assertTrue(response["result"]["leaseUsable"])
         self.assertEqual(len(ex.ledger_factory().load()["claims"]), 1)
+
+    def test_interrupted_claim_replay_cannot_return_reclaimed_fence(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        body = self.request("claims.claim", {"packageId": package["packageId"], "role": "REVIEWER",
+                                             "queueRequestId": qid, "ttl": 60})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        old_fence = lost["result"]["fence"]
+        self.clock.advance(61)
+        _, new_fence = self.claim(self.runner(), [1])
+        self.assertGreater(new_fence, old_fence)
+        before = ex.ledger_factory().load()
+        replay = self.send(self.runner(), body)
+        self.assertEqual((replay["status"], replay["errors"][0]["code"]),
+                         ("CONFLICT", "REPLAY_LEASE_INACTIVE"))
+        self.assertEqual(replay["result"]["fence"], old_fence)
+        self.assertEqual(replay["result"]["currentState"], "QUEUED")
+        self.assertFalse(replay["result"]["leaseUsable"])
+        self.assertIsNone(replay["result"]["claim"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+        self.assertIsNone(ex.claim_view(ex.ledger_factory(), package["packageId"], SESSION_A, old_fence))
+        self.assertEqual(ex.claim_view(ex.ledger_factory(), package["packageId"], SESSION_A,
+                                       new_fence)["fence"], new_fence)
+
+    def test_interrupted_renewal_replay_after_expiration_without_reap(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        body = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence, "ttl": 60})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        self.clock.advance(61)
+        replay = self.send(self.runner(), body)
+        self.assertEqual((replay["status"], replay["errors"][0]["code"]),
+                         ("CONFLICT", "REPLAY_LEASE_INACTIVE"))
+        self.assertEqual(replay["result"]["fence"], fence)
+        self.assertIsNone(replay["result"]["claim"])
+        self.assertEqual(ex.ledger_factory().load(), before)
 
     def test_interrupted_renewal_does_not_extend_lease_twice(self):
         ex = self.runner()
@@ -777,6 +818,8 @@ class ClaimTest(Fixture):
         recovered = self.send(self.runner(), body)
         self.assertEqual(recovered["status"], "OK", recovered["errors"])
         self.assertTrue(recovered["result"]["replayed"])
+        self.assertTrue(recovered["result"]["leaseUsable"])
+        self.assertEqual(recovered["result"]["claim"], lost["result"]["claim"])
         self.assertEqual(ex.ledger_factory().load(), before)
         claim, event = ex.ledger_factory().find_request(body["requestId"])
         self.assertEqual(event["from"], event["to"])
@@ -1551,6 +1594,68 @@ class ReadOperationsTest(Fixture):
             self.assertEqual(raw, f"# Legal context: {bundle['id']}\n".encode())
             self.assertEqual(bundle["bytes"], len(raw))
             self.assertEqual(bundle["digest"], ex.snapshot(False)["records"][bundle["id"]]["digest"])
+
+    def test_shared_context_only_deduplicates_exact_source_passage_excerpts(self):
+        passage = "p-" + "1" * 24
+        other = "p-" + "2" * 24
+        quote = "Exact authoritative excerpt. " * 60
+
+        def block(sid, pas, why, text):
+            return f"### {sid} · Art. 1 · LEGISLATION\n\nWhy: {why}. Passages: {pas}.\n\n> {text}\n"
+
+        first = block("src-a", passage, "assigned passage", quote)
+        second = block("src-a", passage, "exception to rule", quote)
+        distinct = (block("src-b", passage, "different source", quote)
+                    + block("src-a", other, "different passage", quote)
+                    + block("src-a", passage, "different excerpt", quote + "more"))
+        files = {"context/one.md": first.encode(), "context/two.md": (second + distinct
+                 + "Not shown: budget reached.\n").encode()}
+        original = dict(files)
+        raw, meta = contextview.shared_context_view(files)
+        view = raw.decode()
+        self.assertEqual(files, original)
+        self.assertEqual(meta["duplicateExcerpts"], 1)
+        self.assertEqual(meta["bytesSaved"], sum(map(len, files.values())) - len(raw))
+        self.assertGreater(meta["bytesSaved"], 0)
+        self.assertIn("Read identical shared excerpt S1 above (canonical context/one.md:5).", view)
+        self.assertIn("Why: exception to rule.", view)
+        self.assertIn("Not shown: budget reached.", view)
+        self.assertIn(distinct, view)
+        self.assertIn(first.split("\n")[-2], view)
+        self.assertIsNone(contextview.shared_context_view({"context/one.md": first.encode()}))
+        self.assertIsNone(contextview.shared_context_view({"context/one.md": first.encode(),
+                                                           "context/two.md": distinct.encode()}))
+
+    def test_context_batch_exposes_shared_view_without_replacing_canonical_files(self):
+        ex = self.runner()
+        original_run = self.tools.run
+        passage = "p-" + "1" * 24
+        quote = "Exact authoritative excerpt. " * 100
+
+        def run(script, *args, **kwargs):
+            response = original_run(script, *args, **kwargs)
+            if script == "legal-context.py" and "--propositions" in args:
+                end = args.index("--output-dir")
+                out = pathlib.Path(args[end + 1])
+                for pid in args[1:end]:
+                    (out / (pid + ".md")).write_text(
+                        f"# Legal context: {pid}\n\n### src-a · Art. 1 · LEGISLATION\n\n"
+                        f"Why: assigned passage. Passages: {passage}.\n\n> {quote}\n", encoding="utf-8")
+            return response
+
+        with mock.patch.object(self.tools, "run", side_effect=run):
+            response = self.ok(ex, "bundle.context", {"propositionIds": [pid(1), pid(2)]})
+        result = response["result"]
+        shared = result["sharedContext"]
+        raw = ex.store.read(remote.response_file(response["requestId"], shared["file"]))
+        self.assertEqual(raw.count(quote.encode()), 1)
+        self.assertEqual(shared["bytes"], len(raw))
+        self.assertEqual(shared["duplicateExcerpts"], 1)
+        for bundle in result["bundles"]:
+            canonical = ex.store.read(remote.response_file(response["requestId"], bundle["file"]))
+            self.assertIn(quote.encode(), canonical)
+            self.assertEqual(bundle["bytes"], len(canonical))
+        self.assertEqual(shared["originalBytes"], sum(b["bytes"] for b in result["bundles"]))
 
     def test_remediation_discover_recovers_without_source_ids(self):
         ex = self.runner()
