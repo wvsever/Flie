@@ -56,6 +56,39 @@ class ReviewBlockerIndexTests(unittest.TestCase):
                         self.assertEqual(improvement.review_blocker_reasons(index, pid, digest, rechecked), expected)
 
 
+class RemediationCandidateDiscoveryTests(unittest.TestCase):
+    def test_only_eligible_corrections_are_reported_with_stable_identity(self):
+        from legalfactory import improvement
+        finding = {"observationId":"lf-1", "resultReference":"review.json",
+                   "resultSha256":"result", "findingId":"f1", "findingSha256":"finding",
+                   "finding":{"severity":"MAJOR", "resolution":"OPEN"},
+                   "assessmentId":"a1", "subcode":"INCORRECT_MODALITY"}
+
+        def item(pid, route):
+            return {"id":pid, "route":route, "currentDigest":"digest-" + pid,
+                    "constructionRelevance":"DIRECT", "findings":[finding]}
+
+        eligible = item("a", "IMPROVE")
+        eligible["findings"].append(dict(finding, assessmentId="a2"))
+        second = item("b", "IMPROVE")
+        blocked = item("c", "RECHECK")
+        plan = {"items":[second, blocked, eligible], "packages":[]}
+        records = {"a":{"priority":"P0"}, "b":{"priority":"P1"}, "c":{"priority":"P0"}}
+        result = improvement.remediation_candidates(plan, records)
+        self.assertEqual([r["propositionId"] for r in result], ["a", "b"])
+        self.assertEqual(result[0]["findingObservationIds"], ["lf-1"])
+        self.assertEqual(result[0]["propositionDigest"], "digest-a")
+        self.assertEqual(result[0]["findingTargetsSha256"],
+                         improvement.queue.sha(improvement.finding_targets([eligible])))
+        plan["items"].reverse()
+        self.assertEqual(result, improvement.remediation_candidates(plan, records))
+        self.assertEqual(plan["packages"], [])
+        eligible["route"] = "RECHECK"
+        self.assertEqual([r["propositionId"] for r in improvement.remediation_candidates(plan, records)], ["b"])
+        second["route"] = "RECHECK"
+        self.assertEqual(improvement.remediation_candidates(plan, records), [])
+
+
 class RoutingTests(unittest.TestCase):
     def test_resolution_throughput_keeps_observations_distinct_from_defects(self):
         projection = {"baseCommit": "commit", "asOf": "2026-12-17", "evidenceValidationPerformed": True,

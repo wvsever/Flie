@@ -997,7 +997,7 @@ def op_remediation_plan(ex, request, given):
 
 
 def op_remediation_discover(ex, request, given):
-    """Find source-bound rechecks after acquisition/indexing, without making claims."""
+    """Find source-bound rechecks and current material correction candidates without making claims."""
     p = params(given, required={"asOf": date}, optional={"sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
     if p["asOf"] > ex.now().date().isoformat():
         raise invalid("asOf cannot lie in the future")
@@ -1007,7 +1007,12 @@ def op_remediation_discover(ex, request, given):
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
-    return {"affectedPropositions": len(data["items"]),
+    # An explicit source filter retains its original source-only contract.
+    extra = {}
+    if "sourceIds" not in p:
+        data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
+        extra["remediationCandidateCount"] = len(data["remediationCandidates"])
+    return {**extra, "affectedPropositions": len(data["items"]),
             "dispatchablePropositions": len(data["dispatchablePropositionIds"]),
             "nonDispatchablePropositions": len(data["nonDispatchablePropositionIds"]),
             "recheckPackages": data["recheckPackages"],
