@@ -455,6 +455,17 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         raise Ineligible("source contains unsupported code, unknown paths or duplicate paths")
     has_props = any(_scope.PROPOSITION.fullmatch(p) for p in names)
     require(not (set(names) & NAV_PATHS) or has_props, "navigation without proposition changes")
+    # The exact local comparison already proves whether a path was removed,
+    # renamed or has an unsupported mode. Reject these before fetching mutable
+    # CI/review state; keep all exact tree-entry checks for positive admission.
+    for file in changed:
+        require(file["status"] in ("added", "modified") and not file.get("previous_filename"),
+                "rename, removal or unusual change")
+        if "old_mode" in file:
+            require(file.get("mode") == "100644" and
+                    (file["status"] == "added" and file["old_mode"] == "000000" and file.get("old_sha") == "0" * 40
+                     or file["status"] == "modified" and file["old_mode"] == "100644"),
+                    "rename, removal or unusual change")
     # Reject known-incompatible manifests before mutable CI/review queries.
     # A supported manifest still has to pass every existing gate and exact tree check.
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
