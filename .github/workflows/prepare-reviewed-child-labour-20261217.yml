@@ -1,0 +1,61 @@
+name: Prepare independently reviewed child labour decree
+on:
+  push:
+    branches: [acquisition/prepare-child-labour-20261217]
+    paths:
+      - .github/workflows/prepare-reviewed-child-labour-20261217.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: prepare-reviewed-child-labour-20261217
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/acquisition/prepare-child-labour-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - name: Fetch retained approved candidate, not publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/wvsever/Flie/actions/artifacts/16975252608 --jq '.workflow_run.id' | grep -Fx 49749341749
+          gh run download 49749341749 --name legal-source-candidates --dir "$RUNNER_TEMP/reviewed-candidates"
+      - name: Switch to isolated publication on pinned main
+        run: git switch -c acquisition/reviewed-child-labour-20261217 564e5d980aad3d0ed8f105bf586156dbaf146573
+      - name: Apply existing independent source approval and validate
+        run: |
+          set -euo pipefail
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
+          python3 .github/scripts/import-reviewed-legal-sources.py "$RUNNER_TEMP/reviewed-candidates" --manifest docs/legal-acquisition-reviewed-2026-12-16-child-labour.json --run-id 49749341749 --apply
+          python3 .github/scripts/ci-retry.py -- npm ci --ignore-scripts
+          ./node_modules/.bin/prettier --write scripts/legal-sources.ts
+          node scripts/legal-sources.ts verify
+          python3 scripts/legal-index.py --build
+          python3 scripts/legal-personal-data.py --check
+          python3 scripts/legal-index.py --check
+          python3 - <<'PY'
+          import json, pathlib
+          m=json.loads(pathlib.Path("docs/legal-acquisition-reviewed-2026-12-16-child-labour.json").read_text())["sources"][0]
+          rows={r["id"]:r for r in map(json.loads,pathlib.Path("docs/legal-knowledge/generated/sources.jsonl").read_text().splitlines())}
+          r=rows[m["id"]]
+          assert r["sha256"] == m["rawSha256"] and r["extraction"] == "EXTRACTED" and r["passages"] > 0
+          print(r["id"], r["passages"], r["sha256"])
+          PY
+      - name: Publish only independently reviewed and validated archive
+        run: |
+          set -euo pipefail
+          git add scripts/legal-sources.ts docs/legal-sources.md legal-sources/child-labour-royal-decree-1993-03-11.html docs/legal-knowledge/generated/
+          git diff --cached --name-only
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive and index independently reviewed child-labour decree"
+          git push origin HEAD:refs/heads/acquisition/reviewed-child-labour-20261217
