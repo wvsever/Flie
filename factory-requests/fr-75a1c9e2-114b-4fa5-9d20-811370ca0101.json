@@ -1,0 +1,2189 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-75a1c9e2-114b-4fa5-9d20-811370ca0101",
+  "sessionId": "chatgpt-20261217-lr7-machinery-10",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 424,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-70f5a5e22c8ef0974e1bd008",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261217-lr7-machinery-10"
+      },
+      "baseCommit": "34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+      "startedAt": "2026-12-17T20:08:00Z",
+      "completedAt": "2026-12-17T20:12:00Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-25d71dab-67fb-4580-97ae-106ae7b2c25a",
+        "lk-313791f8-55f8-4d16-b1a3-2c22894d4380",
+        "lk-338d4f1b-e969-48de-9332-ccf1bb0b4a5d",
+        "lk-341b9466-a601-443e-9f40-148c1c495a88",
+        "lk-4643e0f7-3729-460d-ae2a-71817fdfd129",
+        "lk-536c8ea0-e209-48dc-a9a7-36c0670a69e8",
+        "lk-648e6c18-cd36-41a3-8db7-633a3663591a",
+        "lk-69eb6370-4885-4454-b328-19230e547a59",
+        "lk-a9635287-c5d3-4e1f-84d0-c78fe56f7888",
+        "lk-fb68d1a3-4f4c-4c41-9129-342f74bc6ab1"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-25d71dab-67fb-4580-97ae-106ae7b2c25a",
+          "inputSha256": "18b235291436ea00f72a5f1d00e98e7f206f151a128c0b4c43e02f1197dde3f3",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-099f6435f87df3156bc8e3cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex IV A(m) source code disclosure. The authority must need the source code or programming logic to verify Annex III conformity and make a reasoned request. The provision does not require public disclosure."
+        },
+        {
+          "propositionId": "lk-313791f8-55f8-4d16-b1a3-2c22894d4380",
+          "inputSha256": "bf7c5e599d241323d6d95375f42a4eed32d4753d8ef730e6ae9724582436f1ed",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9e139bcc71681255357b6a11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-408fbc5a955f22c12f08ff08",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0e7c4d43016511e1fcd5b60",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex III 1.2.1(f) traceability logging. Intervention data and uploaded safety software versions must be recorded and made available for five years after upload solely for conformity demonstration on reasoned competent authority request. The separate one-year safety decision data retention for self-evolving logic is not this requirement."
+        },
+        {
+          "propositionId": "lk-338d4f1b-e969-48de-9332-ccf1bb0b4a5d",
+          "inputSha256": "03da983ddf2ce937f5ae95ae0f561bf9954e30d071fa68d2218853ccee8429bf",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-099f6435f87df3156bc8e3cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex IV A(n) sensor-driven safety systems. The description covers general characteristics, capabilities, limitations, data and development, testing and validation processes where applicable and safety-related actions are sensor-driven. The scope includes sensor-fed, remotely driven or autonomous products."
+        },
+        {
+          "propositionId": "lk-341b9466-a601-443e-9f40-148c1c495a88",
+          "inputSha256": "c9ae9fa8ca2452b395e0d8fe173bb21bcc71b00cd79638b070d72845fffe908e",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-39e0b7597e182e4ff0923847",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e139bcc71681255357b6a11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-408fbc5a955f22c12f08ff08",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex III 1.1.9 software and data integrity. Safety-critical software and data must be identifiable and protected against intentional or accidental corruption. The adjacent hardware and interface protection provisions are separate."
+        },
+        {
+          "propositionId": "lk-4643e0f7-3729-460d-ae2a-71817fdfd129",
+          "inputSha256": "3507e03b266e688138b840c43b5757dec1ba176ec5933bc93eb6b54f6d78c0d4",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to manufacturers and technical file review by construction equipment purchasers.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Procedure, applicable requirements and protective measures are correct, but point (ii) also requires residual-risk information where applicable. A broad statement of the documentation contents omits that qualification.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3d5eb110efd7488dd3ad4f43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-099f6435f87df3156bc8e3cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex IV A(b) risk assessment documentation. Procedure, applicable requirements and protective measures are correct, but point (ii) also requires residual-risk information where applicable. A broad statement of the documentation contents omits that qualification."
+        },
+        {
+          "propositionId": "lk-536c8ea0-e209-48dc-a9a7-36c0670a69e8",
+          "inputSha256": "3dd35fa39caf9cda4086de7af52550c1fb3134a609f5e74f55f83693962fb654",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to maintenance and conformity checking of safety-critical machinery software.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-39e0b7597e182e4ff0923847",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e139bcc71681255357b6a11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-408fbc5a955f22c12f08ff08",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex III 1.1.9 installed safety software identification. Machinery must identify installed software necessary for safe functioning and provide that information at any time in an easily accessible form. The requirement concerns the machine's capability."
+        },
+        {
+          "propositionId": "lk-648e6c18-cd36-41a3-8db7-633a3663591a",
+          "inputSha256": "6366ae6975c19b1d90ecf33bf53b113e72af0c00635ed628f4e4fd3b8b86e60b",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-39e0b7597e182e4ff0923847",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e139bcc71681255357b6a11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-408fbc5a955f22c12f08ff08",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex III 1.1.9 software intervention evidence. The machine collects evidence of legitimate or illegitimate interventions and modifications of installed software or its configuration. This differs from the specific five-year traceability log requirement."
+        },
+        {
+          "propositionId": "lk-69eb6370-4885-4454-b328-19230e547a59",
+          "inputSha256": "65d2afddbd4ed8c2bdb5fc2dc7ccf65d4bd45680110aa4eee28109a6cf28a062",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-175441637636aa3749e2e1e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex III B(1) risk assessment. The manufacturer must ensure risk assessment to identify applicable requirements and use results in design and construction to eliminate hazards or minimize relevant risks. The proposition states the core duty; detailed iterative steps are separate."
+        },
+        {
+          "propositionId": "lk-a9635287-c5d3-4e1f-84d0-c78fe56f7888",
+          "inputSha256": "9848110835f2e2f542083e22bfec5821ab9b7d15bf158a57e3a910d97d24f8e4",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to automated machinery integrators and manufacturers, including construction equipment integration.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Annex III B(1) lifecycle and integrated machinery risks. The conditions correctly limit evolving-behaviour risks to foreseeable risks at placement and intended evolution of self-evolving behaviour or logic with varying autonomy; interaction risks concern machines functioning as an integrated whole under Article 3(1)(d)."
+        },
+        {
+          "propositionId": "lk-fb68d1a3-4f4c-4c41-9129-342f74bc6ab1",
+          "inputSha256": "4a19b8f216b7f7b12783e7c517515e7fa0e2cfd7f47dcb800be944df0f87df3c",
+          "digestVersion": "2",
+          "dependencyDigests": {},
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Relevant to identification of separately marketed machinery safety software and components; not every safety-related software feature qualifies.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cd26c88d3198e2525e3940de",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4925c4bee0b782875a8f1d3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Classification only. Article 3(3) safety component. The definition includes physical or digital components including software, separately marketed, intended or designed for safety, whose failure or malfunction endangers people and which are not needed for operation or replaceable by ordinary components. The final alternatives are correctly grouped."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 8.7
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.4
+        }
+      ],
+      "notes": "Independent multidimensional classification of ten restricted Machinery Regulation records. No remediation, promotion or acceptance vote; uniqueness remains unknown."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-25d71dab-67fb-4580-97ae-106ae7b2c25a",
+        "propositionDigest": "18b235291436ea00f72a5f1d00e98e7f206f151a128c0b4c43e02f1197dde3f3",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "The authority must need the source code or programming logic to verify Annex III conformity and make a reasoned request. The provision does not require public disclosure.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The authority must need the source code or programming logic to verify Annex III conformity and make a reasoned request. The provision does not require public disclosure.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer of machinery or related products.",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex IV A(m) source code disclosure",
+                "The equipment and actor meet the specified statutory scope."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded legal requirement or definition.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The authority must need the source code or programming logic to verify Annex III conformity and make a reasoned request. The provision does not require public disclosure.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(m) source code disclosure",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-313791f8-55f8-4d16-b1a3-2c22894d4380",
+        "propositionDigest": "bf7c5e599d241323d6d95375f42a4eed32d4753d8ef730e6ae9724582436f1ed",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "Intervention data and uploaded safety software versions must be recorded and made available for five years after upload solely for conformity demonstration on reasoned competent authority request. The separate one-year safety decision data retention for self-evolving logic is not this requirement.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Intervention data and uploaded safety software versions must be recorded and made available for five years after upload solely for conformity demonstration on reasoned competent authority request. The separate one-year safety decision data retention for self-evolving logic is not this requirement.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer designing machinery or related product control systems.",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex III 1.2.1(f) traceability logging",
+                "Reasoned national competent authority request; purpose limited to Annex III conformity."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable requirements.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Intervention data and uploaded safety software versions must be recorded and made available for five years after upload solely for conformity demonstration on reasoned competent authority request. The separate one-year safety decision data retention for self-evolving logic is not this requirement.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.2.1(f) traceability logging",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-338d4f1b-e969-48de-9332-ccf1bb0b4a5d",
+        "propositionDigest": "03da983ddf2ce937f5ae95ae0f561bf9954e30d071fa68d2218853ccee8429bf",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "The description covers general characteristics, capabilities, limitations, data and development, testing and validation processes where applicable and safety-related actions are sensor-driven. The scope includes sensor-fed, remotely driven or autonomous products.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The description covers general characteristics, capabilities, limitations, data and development, testing and validation processes where applicable and safety-related actions are sensor-driven. The scope includes sensor-fed, remotely driven or autonomous products.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer preparing technical documentation for sensor-fed, remotely driven or autonomous machinery or related products",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex IV A(n) sensor-driven safety systems",
+                "Sensor-fed, remotely driven or autonomous product; safety-related actions controlled by sensor data; description where applicable."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded legal requirement or definition.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The description covers general characteristics, capabilities, limitations, data and development, testing and validation processes where applicable and safety-related actions are sensor-driven. The scope includes sensor-fed, remotely driven or autonomous products.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(n) sensor-driven safety systems",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-341b9466-a601-443e-9f40-148c1c495a88",
+        "propositionDigest": "c9ae9fa8ca2452b395e0d8fe173bb21bcc71b00cd79638b070d72845fffe908e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "Safety-critical software and data must be identifiable and protected against intentional or accidental corruption. The adjacent hardware and interface protection provisions are separate.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Safety-critical software and data must be identifiable and protected against intentional or accidental corruption. The adjacent hardware and interface protection provisions are separate.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer of machinery or related products",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex III 1.1.9 software and data integrity",
+                "The equipment and actor meet the specified statutory scope."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable requirements.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Safety-critical software and data must be identifiable and protected against intentional or accidental corruption. The adjacent hardware and interface protection provisions are separate.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software and data integrity",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-4643e0f7-3729-460d-ae2a-71817fdfd129",
+        "propositionDigest": "3507e03b266e688138b840c43b5757dec1ba176ec5933bc93eb6b54f6d78c0d4",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Procedure, applicable requirements and protective measures are correct, but point (ii) also requires residual-risk information where applicable. A broad statement of the documentation contents omits that qualification.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Procedure, applicable requirements and protective measures are correct, but point (ii) also requires residual-risk information where applicable. A broad statement of the documentation contents omits that qualification.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Relevant to manufacturers and technical file review by construction equipment purchasers.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer of machinery or related products.",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex IV A(b) risk assessment documentation",
+                "The equipment and actor meet the specified statutory scope."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable requirements.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Procedure, applicable requirements and protective measures are correct, but point (ii) also requires residual-risk information where applicable. A broad statement of the documentation contents omits that qualification.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to manufacturers and technical file review by construction equipment purchasers. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to manufacturers and technical file review by construction equipment purchasers. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to manufacturers and technical file review by construction equipment purchasers. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to manufacturers and technical file review by construction equipment purchasers. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to manufacturers and technical file review by construction equipment purchasers. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to manufacturers and technical file review by construction equipment purchasers. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex IV A(b) risk assessment documentation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONDITION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-536c8ea0-e209-48dc-a9a7-36c0670a69e8",
+        "propositionDigest": "3dd35fa39caf9cda4086de7af52550c1fb3134a609f5e74f55f83693962fb654",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "Machinery must identify installed software necessary for safe functioning and provide that information at any time in an easily accessible form. The requirement concerns the machine's capability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Machinery must identify installed software necessary for safe functioning and provide that information at any time in an easily accessible form. The requirement concerns the machine's capability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to maintenance and conformity checking of safety-critical machinery software.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer of machinery or related products",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex III 1.1.9 installed safety software identification",
+                "Installed software necessary for safe functioning."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded legal requirement or definition.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Machinery must identify installed software necessary for safe functioning and provide that information at any time in an easily accessible form. The requirement concerns the machine's capability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to maintenance and conformity checking of safety-critical machinery software. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to maintenance and conformity checking of safety-critical machinery software. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to maintenance and conformity checking of safety-critical machinery software. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to maintenance and conformity checking of safety-critical machinery software. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to maintenance and conformity checking of safety-critical machinery software. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to maintenance and conformity checking of safety-critical machinery software. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 installed safety software identification",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-648e6c18-cd36-41a3-8db7-633a3663591a",
+        "propositionDigest": "6366ae6975c19b1d90ecf33bf53b113e72af0c00635ed628f4e4fd3b8b86e60b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "The machine collects evidence of legitimate or illegitimate interventions and modifications of installed software or its configuration. This differs from the specific five-year traceability log requirement.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The machine collects evidence of legitimate or illegitimate interventions and modifications of installed software or its configuration. This differs from the specific five-year traceability log requirement.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer of machinery or related products",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex III 1.1.9 software intervention evidence",
+                "The equipment and actor meet the specified statutory scope."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded legal requirement or definition.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The machine collects evidence of legitimate or illegitimate interventions and modifications of installed software or its configuration. This differs from the specific five-year traceability log requirement.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III 1.1.9 software intervention evidence",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-69eb6370-4885-4454-b328-19230e547a59",
+        "propositionDigest": "65d2afddbd4ed8c2bdb5fc2dc7ccf65d4bd45680110aa4eee28109a6cf28a062",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "The manufacturer must ensure risk assessment to identify applicable requirements and use results in design and construction to eliminate hazards or minimize relevant risks. The proposition states the core duty; detailed iterative steps are separate.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The manufacturer must ensure risk assessment to identify applicable requirements and use results in design and construction to eliminate hazards or minimize relevant risks. The proposition states the core duty; detailed iterative steps are separate.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer of machinery or a related product.",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex III B(1) risk assessment",
+                "The equipment and actor meet the specified statutory scope."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable requirements.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The manufacturer must ensure risk assessment to identify applicable requirements and use results in design and construction to eliminate hazards or minimize relevant risks. The proposition states the core duty; detailed iterative steps are separate.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) risk assessment",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-a9635287-c5d3-4e1f-84d0-c78fe56f7888",
+        "propositionDigest": "9848110835f2e2f542083e22bfec5821ab9b7d15bf158a57e3a910d97d24f8e4",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "The conditions correctly limit evolving-behaviour risks to foreseeable risks at placement and intended evolution of self-evolving behaviour or logic with varying autonomy; interaction risks concern machines functioning as an integrated whole under Article 3(1)(d).",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The conditions correctly limit evolving-behaviour risks to foreseeable risks at placement and intended evolution of self-evolving behaviour or logic with varying autonomy; interaction risks concern machines functioning as an integrated whole under Article 3(1)(d).",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to automated machinery integrators and manufacturers, including construction equipment integration.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Manufacturer conducting the Annex III risk assessment.",
+              "jurisdiction": "EU",
+              "facts": [
+                "Annex III B(1) lifecycle and integrated machinery risks",
+                "Lifecycle hazards: only those foreseeable when the machine is placed on the market because they concern the intended evolution of fully or partly self-evolving behaviour or logic of a product designed to operate with varying levels of autonomy. Interaction risks: machines arranged and controlled to function as an integrated whole forming a machine under Article 3, point 1(d)."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable requirements.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The conditions correctly limit evolving-behaviour risks to foreseeable risks at placement and intended evolution of self-evolving behaviour or logic with varying autonomy; interaction risks concern machines functioning as an integrated whole under Article 3(1)(d).",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to automated machinery integrators and manufacturers, including construction equipment integration. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to automated machinery integrators and manufacturers, including construction equipment integration. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to automated machinery integrators and manufacturers, including construction equipment integration. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to automated machinery integrators and manufacturers, including construction equipment integration. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to automated machinery integrators and manufacturers, including construction equipment integration. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to automated machinery integrators and manufacturers, including construction equipment integration. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Annex III B(1) lifecycle and integrated machinery risks",
+            "evidenceRefs": [
+              "e1",
+              "e2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-fb68d1a3-4f4c-4c41-9129-342f74bc6ab1",
+        "propositionDigest": "4a19b8f216b7f7b12783e7c517515e7fa0e2cfd7f47dcb800be944df0f87df3c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-20261217-lr7-machinery-10",
+        "resultReference": "docs/legal-knowledge/review/results/lp-70f5a5e22c8ef0974e1bd008-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+        "resultSha256": "4864a908a31f6fb921c310b4f4119d699000040c079e5cb417f109d64823e1e9",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "CORRECT",
+            "rationale": "The definition includes physical or digital components including software, separately marketed, intended or designed for safety, whose failure or malfunction endangers people and which are not needed for operation or replaceable by ordinary components. The final alternatives are correctly grouped.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "contextCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The definition includes physical or digital components including software, separately marketed, intended or designed for safety, whose failure or malfunction endangers people and which are not needed for operation or replaceable by ordinary components. The final alternatives are correctly grouped.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "evidenceCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "Direct statutory quotation supports the stated core rule, and adjacent passages supply context.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "legalForce": {
+            "value": "FUTURE",
+            "rationale": "General application is 20 January 2027, subject to Article 52 transitional rules; the Regulation as an instrument is already in force.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1",
+              "p-a06daab11490f2b92f419673",
+              "p-bd60525390b43d8906f5cfe8"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "VERIFIED",
+            "rationale": "Relevant to identification of separately marketed machinery safety software and components; not every safety-related software feature qualifies.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Operator classifying a component",
+              "jurisdiction": "EU",
+              "facts": [
+                "Article 3(3) safety component",
+                "The equipment and actor meet the specified statutory scope."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One bounded legal requirement or definition.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "COMPLETE",
+            "rationale": "The definition includes physical or digital components including software, separately marketed, intended or designed for safety, whose failure or malfunction endangers people and which are not needed for operation or replaceable by ordinary components. The final alternatives are correctly grouped.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to identification of separately marketed machinery safety software and components; not every safety-related software feature qualifies. Domain: construction; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to identification of separately marketed machinery safety software and components; not every safety-related software feature qualifies. Domain: cleaning; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to identification of separately marketed machinery safety software and components; not every safety-related software feature qualifies. Domain: employment-agencies; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to identification of separately marketed machinery safety software and components; not every safety-related software feature qualifies. Domain: logistics; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to identification of separately marketed machinery safety software and components; not every safety-related software feature qualifies. Domain: maintenance; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to identification of separately marketed machinery safety software and components; not every safety-related software feature qualifies. Domain: manufacturing; actual equipment and legal actor determine applicability.",
+            "reviewedScope": "Article 3(3) safety component",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      }
+    ]
+  },
+  "baseCommit": "34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+  "createdAt": "2026-12-17T20:12:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
