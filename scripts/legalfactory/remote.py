@@ -919,8 +919,14 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         path = f"context/{pid}.md"
         index.append({"id": pid, "digest": records[pid]["digest"], "file": path, "bytes": len(files[path])})
-    return {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
-                                      "section never proves that no exception, amendment or derogation exists"}, files
+    result = {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
+                                         "section never proves that no exception, amendment or derogation exists"}
+    shared = contextview.shared_context_view(files)
+    if shared is not None:
+        raw, metadata = shared
+        files[metadata["file"]] = raw
+        result["sharedContext"] = metadata
+    return result, files
 
 
 def op_bundle_review(ex, request, given):
