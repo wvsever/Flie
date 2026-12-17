@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9516ac11-7b2f-41dc-9cc9-7f09a7244e6b",
   "kind": "financial",
   "title": "Administrative fines of EUR 500 to 4,000 per infringement for missing or incorrect KBO registration of working partners or helpers, with directors jointly liable",
@@ -39,7 +39,8 @@
     "Evidence is the archived Dutch consolidated eJustice text of the Programme Act of 22 December 2023 (NUMAC 2023048600, published 29 December 2023, text updated to 2 July 2026). It shows the amending article as enacted, not the current consolidated wording of the amended instrument; check later amendments of Royal Decree no. 38 (or the Code of Economic Law) and the French text in the Belgian Official Gazette.",
     "The committee report records conflicting maximum amounts (see lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134); the enacted text quoted here is the reference, subject to later amendments.",
     "Cross-check 2026-12-08: royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026, copy dated 9 June 2026) art. 17bis, §§ 1ter and 1quater (passages p-e2fba2723173ccba9091b246, p-4c6c87b18309417acc0e3a2c) set EUR 500 to 4,000 per infringement for not or not correctly completing the art. 23bis/1 (working partner) or 23bis/2 (helper) formalities, with directors or managers jointly liable for the company fine; § 2/1 (p-2f2ee966dc507a7bc4fe10a6) sets EUR 1,000 to 8,000 on repetition within a year; § 2 (p-072f5b1e24ca60449d04edec) allows reduction to 40% of the minimum. Unlike § 1quinquies, these amounts carry no indexation clause in the text. Current force not certified.",
-    "Cross-check 2026-12-08: dlpa-withholding-self-employed-2026-10-01 (private-sector commentary, not law and not an official RSVZ, RSZ or FOD Financiën position; it carries less weight than their guidance and none against the law text; p-a1c29d4f3fec3af9eb3cc400) lists unpaid fines for not registering working partners and helpers in the KBO among the social debts that can trigger the RSVZ withholding, consistent with royal-decree-38-1967 art. 15/1, § 1, 5° (p-2568cc1f49a6be9966f4b97e), under which fines under the decree count as social debts."
+    "Cross-check 2026-12-08: dlpa-withholding-self-employed-2026-10-01 (private-sector commentary, not law and not an official RSVZ, RSZ or FOD Financiën position; it carries less weight than their guidance and none against the law text; p-a1c29d4f3fec3af9eb3cc400) lists unpaid fines for not registering working partners and helpers in the KBO among the social debts that can trigger the RSVZ withholding, consistent with royal-decree-38-1967 art. 15/1, § 1, 5° (p-2568cc1f49a6be9966f4b97e), under which fines under the decree count as social debts.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w15-7785-imp): split into lk-21a2d5f4-ab1e-403c-ad5a-4ee29669904a (company fine of § 1ter with directors' joint liability), lk-38b625cf-1e6e-4292-9345-5716467c54a1 (self-employed helper fine of § 1quater), lk-6e9744e1-7ade-47e0-96f8-d1aa45ef31a5 (repeat fine of § 2/1) and lk-ac994167-27c1-4535-bf45-ce95bb4e8173 (reduction below the minimum of § 2, including the labour courts), led by the consolidated royal decree no. 38 with entry into force 1 July 2024 (Justel note to art. 17bis: Programme Act of 22 December 2023, art. 66). The twelve-month notice limit of art. 17ter is already stated in lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd and is not carried forward. This record keeps its text as history."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-96ac678f-1845-4ae9-9916-89baa3ad985f"],
@@ -113,14 +114,15 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-96ac678f-1845-4ae9-9916-89baa3ad985f",
-    "propositionSha256": "1845c491dac86203d0c497540d7f5c04ceac95cf2e7cc91b1a2fda3103120b4f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 66 and 67 of the Programme Act of 22 December 2023 (art. 17bis, §§ 1ter, 1quater, 2 and 2/1, and art. 17ter of royal decree No. 38) support the EUR 500 to 4,000 fines, the directors' joint liability, the 40 percent floor and the twelve-month notice; reductions and repeat fines are read as powers. It applies to a construction company with working partners or to a self-employed contractor with helpers."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record of two actors and fines (RD 38 art. 17bis §§ 1ter and 1quater) with the repeat fine (§ 2/1), the reduction (§ 2) and the art. 17ter notice period; split into atomic successors from the consolidated royal decree no. 38 (blind Opus review run-lr5-opus-w15-7785-a).",
+    "successorIds": [
+      "lk-21a2d5f4-ab1e-403c-ad5a-4ee29669904a",
+      "lk-38b625cf-1e6e-4292-9345-5716467c54a1",
+      "lk-6e9744e1-7ade-47e0-96f8-d1aa45ef31a5",
+      "lk-ac994167-27c1-4535-bf45-ce95bb4e8173"
+    ]
   }
 }

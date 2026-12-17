@@ -1,0 +1,419 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-97ea8894074056870669813f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-97ea-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bfb140eb7164f3cb60fbaa36ce368e35e6d7d4aa",
+  "startedAt": "2026-12-16T20:51:53Z",
+  "completedAt": "2026-12-16T20:59:00Z",
+  "assigned": [
+    "lk-c05a24bc-7117-4dc2-9529-a736c1778ed7",
+    "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+    "lk-fdf0866c-436c-4682-9bdc-b639e0d7b4ef"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8348 propositions; no warning for the assigned records or successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-imp/run-lr5-opus-w21-97ea-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  },
+  "items": [
+    {
+      "propositionId": "lk-c05a24bc-7117-4dc2-9529-a736c1778ed7",
+      "inputSha256": "8a66c227a59f0394457dfc42380be9fba4afa1611bb445cfef67d05149c5c24a",
+      "outputSha256": "e775eb893f549274391a335b1e5ff81d7d2278678ed4c14a55fa3da5f396ceca",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-8271c641-bf03-4391-a216-6d2b2ff2c02c",
+        "lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The Brussels Mobility consultation in art. 177 § 2 is 'onder voorbehoud van § 4' (Government list of works exempted wholly or partly from the opinions); and since 20 August 2026 art. 197/21 fourth paragraph derogates from art. 177 § 2 for art. 197/19 § 1, 1° to 3° renewable-energy applications. Neither is mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the § 4 exemption list (decree of 13 November 2008 as amended) and the art. 197/21 derogation as exceptions to the consultation duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 177 § 2 opens 'Onder voorbehoud van § 4' and § 4 empowers the Government exemption list; art. 197/21, fourth paragraph, derogates from art. 177 § 2 for art. 197/19, 1° to 3° applications from 20 August 2026. Both stated as exceptions in successor lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3 (consultation record).",
+          "resolutionEvidence": [
+            "p-a51994d0af8062373c35767f",
+            "p-2d53381212edcff5113b3b4d",
+            "p-854df7ed0e3b3575aea4aa98"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The record joins two rules with different actors: the substantive conformity requirement of art. 189/1 for the permit and the procedural consultation duty of the delegated official under art. 177 § 2, 3°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Consider splitting conformity (art. 189/1) from consultation (art. 177 § 2, 3°).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as b/f1: split into lk-8271c641-bf03-4391-a216-6d2b2ff2c02c (art. 189/1) and lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3 (art. 177 § 2, 3°).",
+          "resolutionEvidence": ["p-3168ef1d57e2e80d2c149f46", "p-a51994d0af8062373c35767f"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins two independently amendable rules with different actors and triggers: art. 189/1 (every permit that includes works on roads and public space, whichever authority issues it, must conform to the regulatory provisions of the regional and municipal mobility plans, subject to an art. 126 § 11, 3° derogation) and art. 177 § 2, 3° (a consultation duty of the delegated official only, in the delegated-official procedure, subject to the Government exemption list of art. 177 § 4). Municipal permits under art. 126 § 2 carry no Brussels Mobility consultation, so the combined record invites misapplication.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into (a) an art. 189/1 conformity obligation of the permitting authority with the art. 126 § 11, 3° derogation (regional plan only, Brussels Mobility approval) and (b) an art. 177 § 2, 3° consultation duty of the delegated official, subject to art. 177 § 4 and, from 20 August 2026, art. 197/21 for chapter IIIter applications; link them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 189/1 binds every permit that includes works on roads and public space ('de vergunningen ... moeten beantwoorden'), while art. 177 § 2, 3° is a consultation duty of the delegated official only; art. 126 § 2 lists no Brussels Mobility consultation. Reviewers disagreed on severity (a: PASS with MINOR; b: SPLIT, MAJOR); decided for the split because actors, triggers and exceptions differ (the 2026 art. 197/21 derogation touches only the consultation). Successors: lk-8271c641-bf03-4391-a216-6d2b2ff2c02c (conformity, art. 126 § 11, 3° derogation, art. 30/9 § 2) and lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3 (consultation, § 4 list, art. 197/21 derogation, § 3 periods; DEPENDS_ON lk-8271c641-bf03-4391-a216-6d2b2ff2c02c).",
+          "resolutionEvidence": [
+            "p-3168ef1d57e2e80d2c149f46",
+            "p-a51994d0af8062373c35767f",
+            "p-8e907d820578e7b925178f6c",
+            "p-5a66bcf47dd4333ca4a8ed9a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 30/9 § 2 (p-1651c5debe652cf1075a1c05): the regulatory provisions of a planning master plan (richtplan van aanleg/PAD) abrogate, within its perimeter, the conflicting regulatory provisions of the regional and municipal mobility plans. Not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or exception noting art. 30/9 § 2 for PAD perimeters.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 30/9 § 2 abrogates, within the PAD perimeter, conflicting regulatory provisions of the regional and municipal mobility plans. Added as a quoted exception in lk-8271c641-bf03-4391-a216-6d2b2ff2c02c.",
+          "resolutionEvidence": ["p-1651c5debe652cf1075a1c05"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5d551b5b76342cd2ffe88ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3168ef1d57e2e80d2c149f46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa9554fb7a276f246eef9127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e907d820578e7b925178f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1651c5debe652cf1075a1c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)",
+        "Ordinance of 30 November 2017 and BESL 2026-07-09/28 transitional provisions for pending applications: not archived",
+        "brussels-permit-architect-exemption-decree-2008-11-13 (archived; only its title checked, claims limited accordingly)"
+      ],
+      "notes": "Original marked SPLIT (lifecycle, schema migrated to 1.2.0, review reset to null) with a dated LR5 limitation naming the successors lk-8271c641-bf03-4391-a216-6d2b2ff2c02c (art. 189/1 conformity) and lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3 (art. 177 § 2, 3° consultation). No other proposition points at this original. No existing active record stated either rule (searched propositions for 189/1 and the art. 177 § 2, 3° wording)."
+    },
+    {
+      "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+      "inputSha256": "1f557c0f95bf780cbbc04c885dd2152b26e3c0ddc4fcfca5407baa70bfdadbc0",
+      "outputSha256": "eb8924b6d047290e5fe4816139fa04ab8cf69584931bf1a07217f914f7962bab",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title states that the fire service must be consulted on every urban planning permit application and that no permit may be issued without its opinion. Since 20 August 2026 art. 197/21 fourth paragraph (inserted by BESL 2026-07-09/28) provides that, by derogation from arts. 126 § 11 and 177 § 2, applications under art. 197/19 § 1, 1° to 3° (solar installations up to 100 kW, non-geothermal heat pumps under 50 MW and combinations) are not submitted to the administrations and advisory bodies; art. 197/22 even deems small solar permits granted without a decision. The record has no exception and its absolute wording is wrong for these applications, which construction companies commonly file.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add an exception: from 20 August 2026 applications under art. 197/19 § 1, 1° to 3° are not submitted to the fire service or other advisory bodies (art. 197/21, fourth paragraph); qualify 'every application' and 'no permit without its opinion' accordingly.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: art. 197/21, fourth paragraph (in force 20 August 2026), derogates from arts. 126 § 11 and 177 § 2 for art. 197/19, 1° to 3° applications, which are not submitted to administrations and advisory bodies; art. 123/2 § 1, 6° makes the delegated official competent for them. Added the exception with quotes and qualified the title ('subject to ... except ...'; 'where it must be consulted, no permit without its opinion'); geothermal-only applications (4°) stay covered.",
+          "resolutionEvidence": [
+            "p-2d53381212edcff5113b3b4d",
+            "p-854df7ed0e3b3575aea4aa98",
+            "p-e89b27fae240e9dcd9310bea"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title says the fire service must be consulted on every application and no permit may issue without its opinion. Since 20 August 2026 art. 197/21, fourth paragraph (p-2d53381212edcff5113b3b4d, inserted by BESL 2026-07-09/28), provides that, in derogation of art. 177 § 2 (and art. 126 § 11), applications covered by art. 197/19 § 1, 1° to 3° (solar installations of 100 kW or less, non-geothermal heat pumps under 50 MW, or a combination) are not submitted to the administrations and advisory bodies. For those applications the SIAMU consultation and the 'no permit without its opinion' rule do not apply. The record states no such exception, and the § 4 exemption-list condition does not cover it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add an exception citing art. 197/21, fourth paragraph, with art. 197/19 § 1, 1°-3° (in force 20 August 2026), and qualify 'every application' in the title.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["p-2d53381212edcff5113b3b4d", "p-854df7ed0e3b3575aea4aa98"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Two parallel procedures (municipal art. 126 and delegated official art. 177) are combined; acceptable because the wording is identical, but each is independently amendable.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep combined only with an explicit note on why it is not split, or split per procedure.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept combined with an explicit limitation: the fire-service wording of arts. 126 and 177 is identical; each provision is independently amendable and must be re-checked separately.",
+          "resolutionEvidence": ["p-8e907d820578e7b925178f6c", "p-a51994d0af8062373c35767f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dd4f68b464701299c775730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e907d820578e7b925178f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)",
+        "Ordinance of 30 November 2017 and BESL 2026-07-09/28 transitional provisions for pending applications: not archived"
+      ],
+      "notes": "Added art. 197/21 fourth-paragraph exception (cross-reference to lk-8926333a), qualified title, kept arts. 126/177 combined with an explicit note; the Brussels Mobility cross-reference now names successor lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3; review reset to null."
+    },
+    {
+      "propositionId": "lk-fdf0866c-436c-4682-9bdc-b639e0d7b4ef",
+      "inputSha256": "c814953a6c4190b9d83889d3bbd13215d601947c9293dc492e992f05200fe928",
+      "outputSha256": "701f8532ad0c2f1ef766051ac8a4f8beaf13487b31bd67c765c5599bed6c4e06",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Since 20 August 2026 art. 197/21 third paragraph provides that art. 177/1 (applicant amendments before the delegated official) does not apply while an application under art. 197/19 § 1 (solar installations, heat pumps and combinations) is being handled. The record states without exception that the applicant may amend before the delegated official's decision, which is wrong for these renewable-energy applications.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e10"],
+          "proposedCorrection": "Add an exception: art. 177/1 does not apply to applications under art. 197/19 § 1 handled under chapter IIIter (art. 197/21, third paragraph, in force 20 August 2026).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: art. 197/21, third paragraph: 'De artikelen 177/1, 178, § 2, tweede lid, en 191 zijn niet van toepassing tijdens de behandeling van de aanvraag', for all chapter IIIter applications (art. 197/19 § 1, 1° to 4°), in force 20 August 2026. Added as a quoted exception and in the title; art. 188/4 on appeal is not mentioned by art. 197/21 and left unknown.",
+          "resolutionEvidence": ["p-2d53381212edcff5113b3b4d", "p-854df7ed0e3b3575aea4aa98"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] The end of the suspension (lifted when the acknowledgement of the complete amended file is sent, or on expiry of the 30-day check without acknowledgement or incompleteness notice; for non-minor amendments the decision period starts only from the acknowledgement) is not stated. Art. 197/10bis § 1 reduces the art. 177/1 § 4 30-day periods to 20 days for chapter IIIbis applications.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e10", "e11"],
+          "proposedCorrection": "Add a timing entry for the end of the suspension and mention art. 197/10bis § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in arts. 126/1 §§ 4-6, 177/1 §§ 4-6 and 188/4 §§ 4-5: added a quoted timing entry for the end of the suspension (lifted on the acknowledgement for minor amendments; for other amendments the period starts from the acknowledgement; lifted on the day after the thirty-day period if the authority neither acknowledges nor notifies incompleteness). Art. 197/10bis § 1 added to the limitations.",
+          "resolutionEvidence": [
+            "p-0ed1a49e3decca9d56fbcbde",
+            "p-3cb84e9f8b71a217e1d0c1ce",
+            "p-d688681cfc99332380acb0b8",
+            "p-d9228687911a24e243abd43c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 197/21, third paragraph (p-2d53381212edcff5113b3b4d, in force 20 August 2026) provides that arts. 177/1, 178 § 2, second paragraph, and 191 do not apply while an application under chapter IIIter (art. 197/19 § 1: solar installations of 100 kW or less, heat pumps, geothermal heat pumps) is being processed. For those applications the applicant cannot amend before the delegated official under art. 177/1. The record states the amendment right before the delegated official without that exception and has an empty exceptions array.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e10"],
+          "proposedCorrection": "Add an exception: art. 177/1 does not apply to applications within art. 197/19 § 1 (chapter IIIter, in force 20 August 2026), per art. 197/21, third paragraph.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["p-2d53381212edcff5113b3b4d", "p-854df7ed0e3b3575aea4aa98"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Three parallel articles for three authorities (arts. 126/1, 177/1, 188/4) with different suspended periods and differing inquiry rules are bundled; they are independently amendable (as the 2026 exclusion of art. 177/1 alone shows).",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e5", "e7"],
+          "proposedCorrection": "Consider one record per authority, or state per-article differences explicitly.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept as one record of the same amendment mechanism; per-article differences (publicity window, suspended period, § 6 only for college and delegated official, 2026 exclusion of art. 177/1 alone) are now stated explicitly in conditions, exceptions, timing and a limitation.",
+          "resolutionEvidence": [
+            "p-0ed1a49e3decca9d56fbcbde",
+            "p-3cb84e9f8b71a217e1d0c1ce",
+            "p-d688681cfc99332380acb0b8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] Art. 197/10bis § 1 reduces the two thirty-day periods of art. 177/1 § 4 to twenty days for chapter IIIbis applications (filed up to 30 June 2025; historical).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Mention art. 197/10bis § 1 as a historical variant.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 197/10bis § 1 reduces the two thirty-day periods of art. 177/1 § 4 to twenty days; chapter IIIbis covers applications filed 13 May 2021 to 30 June 2025 (art. 197/1). Added to the limitations as a variant for still-pending applications.",
+          "resolutionEvidence": ["p-d9228687911a24e243abd43c", "p-fa18fd6ddf09ea7842a11b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5b73f56a8c63e5f248beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cb84e9f8b71a217e1d0c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdea5eb878234b0df0848f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aa956908c445c16920b561c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d688681cfc99332380acb0b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0d10f6271ea8b277d6d65cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9228687911a24e243abd43c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of the Brussels Planning Code (equally authentic; only the Dutch Justel consolidation is archived)",
+        "Ordinance of 30 November 2017 and BESL 2026-07-09/28 transitional provisions for pending applications: not archived"
+      ],
+      "notes": "Added art. 197/21 third-paragraph exception (cross-reference to lk-ec53492b), end-of-suspension timing for all three articles, art. 197/10bis § 1 limitation and an atomicity note; review reset to null."
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b4949b40755eb1d620d26b2a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-fix-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "780df2506cfba4b822ce666b6f59508f3b96f504",
+  "startedAt": "2026-12-16T13:20:00Z",
+  "completedAt": "2026-12-16T13:28:12Z",
+  "assigned": [
+    "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+    "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+    "lk-08b87e97-1139-4707-9ede-712c2b710ef2",
+    "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+    "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+    "lk-c099f570-7b7a-4458-909f-cc1fa10df07f",
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 after the edits; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8177 records, 1924 edges: 0 errors, 19 warnings (unrelated), 0 dependency cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-fix/run-lr5-opus-w15-fix-fix",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file, 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  },
+  "items": [
+    {
+      "propositionId": "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+      "inputSha256": "58ed0cd7e765fcd5d26810b03a6ccab554be07cb5871a61da5c1975725f02ad5",
+      "outputSha256": "f6c418e630af2a3949c2ac3612c6701e5c23a7a2eb94468b05698240a3090e7e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Review run-lr5-opus-w15-g4-fa f1] The record duplicates active records on the same articles: lk-df01222d-dd0b-40c9-8163-5b6ec12276a2 and lk-8e536d0f-d8af-4fc5-967d-33b0eea3cd9f state the same core rule (art. 71, fifth paragraph: a PC 124 worker meets the art. 71 duties always; art. 71ter, section 4: a temporarily unemployed claimant meets them through the electronic application). It also restates rules that already have their own active records: art. 71ter, section 2 confirmation timing (lk-b7d28f99-a30a-4e86-8c76-54406e0d40ae), section 3 notice (lk-2f718af8-aa3b-4e1c-ac90-876c22c4c143), the exclusion of the personnel-register exemption (lk-738beed9-6f69-4973-aead-9f81d02d25f7) and the 2024 transitional paper-card regime and end of the employer's duty (lk-883daa5c-0f92-4225-83fb-106cb0ba43e2). The claims are correct against arts. 71 and 71ter of the royal decree of 25 November 1991 and the royal and ministerial decrees of 9 July 2024, but three active records for one rule and a compound record covering independently amendable paragraphs (arts. 71 and 71ter, sections 2-4, and art. 7 of the 2024 decree) breach one rule per record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e10", "e11", "e23", "e25", "e29", "e15"],
+          "proposedCorrection": "Merge lk-d5c114f0 with lk-df01222d and lk-8e536d0f into one surviving record for art. 71ter, section 4 (electronic application from 1 January 2025) read with art. 71, fifth paragraph (PC 124: always); mark the others MERGED/SUPERSEDED with successor edges. In the survivor, keep the timing, notice, register-exemption and transitional claims only as links to lk-b7d28f99, lk-2f718af8, lk-738beed9 and lk-883daa5c instead of restating them; keep the E21 start-date difference as a guidance limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 71 and 71ter (p-87c7db0c17cf41ba5492a5b3, p-23a1eafc9d2c02dcd0e8482a) and the royal decree of 9 July 2024: content correct but duplicated. The record now keeps only art. 71ter, § 4, first paragraph ('De tijdelijk werkloze die aanspraak maakt op uitkeringen overeenkomstig de artikelen 106, 107 of 108 moet de verplichtingen voorzien in artikel 71 naleven via een elektronische toepassing'), which applies to all sectors and has no other owner; the PC 124 rule (lk-8e536d0f), § 2 confirmation (lk-b7d28f99), § 3 notice (lk-2f718af8), register exemption (lk-738beed9) and art. 7 transition (lk-883daa5c) are pointers only.",
+          "resolutionEvidence": [
+            "e5",
+            "e23",
+            "e32",
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-87c7db0c17cf41ba5492a5b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Review run-lr5-opus-w15-g4-fa f2] The record has no relationships, although it restates or overlaps the records named in f1 and cites lk-3691f42e only in prose.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "Add DEPENDS_ON or related edges to the surviving and atomic records after the merge.",
+          "resolutionNote": "DEPENDS_ON edge added to lk-d314cbe7 (holder of the art. 71 duties that § 4 makes the worker meet electronically), and conditions, exceptions and timing name lk-8e536d0f, lk-b7d28f99, lk-2f718af8, lk-738beed9 and lk-883daa5c as owners of the moved claims.",
+          "resolutionEvidence": ["e5", "p-23a1eafc9d2c02dcd0e8482a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Review run-lr5-opus-w15-g4-fb f1] The record still bundles independently amendable rules with distinct triggers and sources: art. 71ter, § 4 (electronic application, from 1 January 2025), art. 71, fifth paragraph (PC 124 'always', in force since 1 July 2009), art. 71ter, § 2 (month-end electronic confirmation and its two exceptions), art. 71ter, § 3 (notice when electronic entry is impossible), the exclusion of the personnel-register exemption, art. 71 third paragraph (exemption from holding/showing the card), and the transitional paper-card regime of art. 7 of the royal decree of 9 July 2024 with the employer-side 'no longer bound' rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e10", "e11", "e15", "e18", "e23", "e25", "e29", "e32"],
+          "proposedCorrection": "Reduce this record to the general art. 71ter, § 4, first paragraph rule (a temporarily unemployed worker claiming under arts. 106-108 meets the art. 71 duties through the electronic application from 1 January 2025, with the art. 71 third-paragraph exemption from items 1° and 5° and the PC 327-type exclusion of art. 6 of the 2024 decree as context), and move every other claim out by reference to the existing atomic records listed in f2.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 71 and 71ter (p-87c7db0c17cf41ba5492a5b3, p-23a1eafc9d2c02dcd0e8482a) and the royal decree of 9 July 2024: content correct but duplicated. The record now keeps only art. 71ter, § 4, first paragraph ('De tijdelijk werkloze die aanspraak maakt op uitkeringen overeenkomstig de artikelen 106, 107 of 108 moet de verplichtingen voorzien in artikel 71 naleven via een elektronische toepassing'), which applies to all sectors and has no other owner; the PC 124 rule (lk-8e536d0f), § 2 confirmation (lk-b7d28f99), § 3 notice (lk-2f718af8), register exemption (lk-738beed9) and art. 7 transition (lk-883daa5c) are pointers only.",
+          "resolutionEvidence": [
+            "e5",
+            "e23",
+            "e32",
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-87c7db0c17cf41ba5492a5b3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Review run-lr5-opus-w15-g4-fb f2] Duplicate search of docs/legal-knowledge/propositions found active atomic records that already state most of this record's claims, none of them linked: lk-8e536d0f-d8af-4fc5-967d-33b0eea3cd9f and lk-df01222d-dd0b-40c9-8163-5b6ec12276a2 (PC 124 'always' under art. 71, fifth paragraph, plus art. 71ter, § 4 for construction, near-identical to this title), lk-b7d28f99-a30a-4e86-8c76-54406e0d40ae (art. 71ter, § 2 month-end confirmation), lk-2f718af8-aa3b-4e1c-ac90-876c22c4c143 (art. 71ter, §§ 3 and 4 notice), lk-738beed9-6f69-4973-aead-9f81d02d25f7 (personnel-register exemption not for temporarily unemployed) and lk-883daa5c-0f92-4225-83fb-106cb0ba43e2 (employer no longer bound to deliver paper cards; transition to 30 June / 31 December 2025). The same rule held in several records can drift apart.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e25", "e29", "e18"],
+          "proposedCorrection": "Merge: retire the duplicated claims from this record (or supersede it by the atomic records) and add relationships to lk-8e536d0f/lk-df01222d (themselves near-duplicates of each other; keep one), lk-b7d28f99, lk-2f718af8, lk-738beed9 and lk-883daa5c, keeping only the general art. 71ter, § 4 rule here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "DEPENDS_ON edge added to lk-d314cbe7 (holder of the art. 71 duties that § 4 makes the worker meet electronically), and conditions, exceptions and timing name lk-8e536d0f, lk-b7d28f99, lk-2f718af8, lk-738beed9 and lk-883daa5c as owners of the moved claims.",
+          "resolutionEvidence": ["e5", "p-23a1eafc9d2c02dcd0e8482a"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Review run-lr5-opus-w15-g4-fb f3] The condition cites leaflet T79 as agreeing with the decree, but T79 is not among the evidence; the statement rests on a limitation only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Either cite the T79 passage or drop the T79 remark; the decree text alone settles the construction start rule.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The T79 remark had no cited passage; it is removed. The construction start rule is a pointer to lk-8e536d0f (art. 71, fifth paragraph).",
+          "resolutionEvidence": ["e11", "p-87c7db0c17cf41ba5492a5b3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69425b5636551174b110db5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49882846ac00eaedca2f03d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Narrowed (preferred option a) to the general art. 71ter, § 4, first-paragraph rule for every temporarily unemployed claimant, which no other active record holds as its own rule (lk-d314cbe7 states it only as a condition of art. 71; lk-8e536d0f and lk-df01222d are construction-specific). PC 124, § 2, § 3, register-exemption and transition claims are now pointers to their owners; new DEPENDS_ON lk-d314cbe7; schema 1.2.0."
+    },
+    {
+      "propositionId": "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+      "inputSha256": "75a72579456b71968a6b15c6bbb2aee5edcc1ced5fad1622affd87f96be9c48f",
+      "outputSha256": "ff30fe14080ce71d5bb6590a0aa24801584009613db3a92793bc20849fea48b7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-g3-fa f1] True duplicate: the record's binding rule (art. 71, fifth paragraph, and art. 71ter, section 4, of the royal decree of 25 November 1991: a PC 124 worker must always meet the art. 71 duties, through the electronic application when claiming temporary-unemployment benefits) is stated with the same kind (obligation), actor, action and almost the same title as the active record lk-8e536d0f-d8af-4fc5-967d-33b0eea3cd9f, and again in lk-d314cbe7 and lk-d5c114f0. The record itself says the same decree rule is held in lk-8e536d0f and that it only adds the T71/E74 practice. Two active obligation records for one rule will be retrieved and amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Merge into lk-8e536d0f-d8af-4fc5-967d-33b0eea3cd9f: move the T71/E74 guidance points (activate from the first day of the month, send only in a month with temporary unemployment, registration with a payment institution, new employer, PC 327 wording) and the art. 7 transition of the royal decree of 9 July 2024 into that record as labelled guidance/timing, and mark this record MERGED with a successor edge. Alternatively recast this record as kind 'reference' that states no rule of its own and only maps the T71/E74 statements to lk-8e536d0f.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Arts. 71 (fifth paragraph) and 71ter, § 4, verified (p-87c7db0c17cf41ba5492a5b3, p-23a1eafc9d2c02dcd0e8482a): same rule as lk-8e536d0f. Preferred option (a) applied: the record is recast as kind 'reference' that states no rule of its own and keeps only its unique T71/E74 practice, with a DEPENDS_ON edge to lk-8e536d0f (and to lk-b7d28f99 for the month-end sending); the PC 327 exclusion and art. 7 transition, held in lk-883daa5c and lk-d314cbe7, are removed. No survivor edit was needed.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "p-87c7db0c17cf41ba5492a5b3",
+            "p-23a1eafc9d2c02dcd0e8482a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-g3-fb f1] True duplicate: the normative rule (PC 124 worker must always meet the art. 71 control-card duties whether or not the contract is suspended, and as a temporarily unemployed claimant through the electronic application under art. 71ter, § 4) is the same rule, from the same passages, as active record lk-8e536d0f-d8af-4fc5-967d-33b0eea3cd9f (near-identical title) and is also stated in lk-d314cbe7 and lk-d5c114f0; the action itself concedes this. Keeping a second kind 'obligation' record for one rule creates two owners that can drift.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Merge into lk-8e536d0f (adding the labelled T71/E74 guidance points and the PC 327 and transitional notes there), or rebuild this record as kind 'reference' stating no rule of its own and pointing to lk-8e536d0f for the decree rule.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Arts. 71 (fifth paragraph) and 71ter, § 4, verified (p-87c7db0c17cf41ba5492a5b3, p-23a1eafc9d2c02dcd0e8482a): same rule as lk-8e536d0f. Preferred option (a) applied: the record is recast as kind 'reference' that states no rule of its own and keeps only its unique T71/E74 practice, with a DEPENDS_ON edge to lk-8e536d0f (and to lk-b7d28f99 for the month-end sending); the PC 327 exclusion and art. 7 transition, held in lk-883daa5c and lk-d314cbe7, are removed. No survivor edit was needed.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "p-87c7db0c17cf41ba5492a5b3",
+            "p-23a1eafc9d2c02dcd0e8482a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-g3-fb f2] Art. 71, fourth and fifth paragraphs refer to the 'applicable' duties (word 'toepasselijke' inserted from 1 January 2025); under the third paragraph items 1° and 5° do not apply to an e-card user.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Say 'the applicable control-card duties' and note that items 1° and 5° do not apply to an e-card user.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The restated decree action is removed; the pointer now says 'the applicable art. 71 duties', and lk-8e536d0f states that items 1° and 5° do not apply to an e-card user (art. 71, third paragraph).",
+          "resolutionEvidence": ["e13", "e14", "p-87c7db0c17cf41ba5492a5b3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cd5947e6f01650e5ff5693a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e3a6e073025ba1f164f7af0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf28b6890aed4fea64569d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f237b016298533304eb7da0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "notes": "Recast as a guidance-only reference record (T71/E74 practice) depending on lk-8e536d0f and lk-b7d28f99; schema 1.2.0."
+    },
+    {
+      "propositionId": "lk-08b87e97-1139-4707-9ede-712c2b710ef2",
+      "inputSha256": "be8168a3956275701a5f0b75c10b9264316852b6591403c48293ebf2bdec3c73",
+      "outputSha256": "49e438214ef0c2adae813ba8e99eba1711e762a964e7ca591686359f82007030",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-g3-fb f1] True duplicate of active lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2 (the DEPENDS_ON target): that record already states the art. 114, § 6 rates with ceiling C, both exceptions (income-guarantee allowance divided by 26; apprentice amount of art. 124 without art. 115) and that the amounts are the same whatever the family situation. This record's only addition, that § 6 is not graded by family category or duration unlike § 3, is a reading of the same paragraph. Two records now own art. 114, §§ 6 and 7.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e6", "e8"],
+          "proposedCorrection": "Keep one owner for art. 114, §§ 6 and 7: either merge this record's § 3 comparison into lk-f51fb8cb, or remove the § 6/§ 7 rule and exceptions from lk-f51fb8cb (leaving it the art. 115 minimums and amounts) and keep this record as the atomic rate record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 114, §§ 3, 6 and 7 verified (p-03dbadce8be447883e897db5, Act of 18 July 2025, from 1 March 2026). Option (a): the record keeps only its unique content, the comparison of § 6 with § 3 (§ 3 uses 'de gezinscategorie ... en de werkloosheidsduur', § 6 neither); the rates, ceiling C and the § 6, third-paragraph and § 7 amounts are pointers to lk-f51fb8cb, which stays their single owner (DEPENDS_ON kept, note corrected); the rate quantity is removed.",
+          "resolutionEvidence": ["e1", "e4", "e5", "p-03dbadce8be447883e897db5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Narrowed to the § 6 versus § 3 comparison; rates and exceptions point to lk-f51fb8cb."
+    },
+    {
+      "propositionId": "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+      "inputSha256": "89ef48384ec2630b0a7769076973b19227512b16d67c675b6d4f7439c84af428",
+      "outputSha256": "3cb0bc89ad6e98f6be2f0d7f85461b4ac80f22bbede828ccc2b9a7715597f31f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Review run-lr5-opus-w15-g3-fa f1] The art. 118, section 3, rule and its 45+ exception are also stated in lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2 (as a condition and exception of the rate record), and this record names it only in a limitation with no relationship edge. Not a true duplicate (different main rule), but the overlap is untracked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e21"],
+          "proposedCorrection": "Add a relationship to lk-f51fb8cb (e.g. RELATED or DEPENDS_ON for ceiling C and the amounts) and, in a later improvement of lk-f51fb8cb, point its art. 118, section 3, items to this record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 118, § 3 (p-812e7d89a3f267fa8b08755e) and art. 133, § 1, 4° (p-4119770423d9dea987d8737e) verified. Option (a): the art. 118, § 3 rule and 45+ exception stay owned by lk-f51fb8cb and the application cases by lk-6bc0cfd3; this record keeps only the T66 guidance on the wage basis (last wage of the current work cycle, kept with the same employer, T66 revision cases and 45+ wording) compared with the decree, with DEPENDS_ON edges to lk-f51fb8cb and lk-6bc0cfd3. Ceiling quantities moved out.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e21",
+            "p-812e7d89a3f267fa8b08755e",
+            "p-4119770423d9dea987d8737e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Review run-lr5-opus-w15-g3-fa f2] The apprentice amount of art. 114, section 7, is an exception to the benefit amount, not to the revision rule of art. 118, section 3; it is already held in lk-08b87e97 and lk-f51fb8cb.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e29"],
+          "proposedCorrection": "Move the apprentice item to limitations as context or drop it with a pointer to lk-08b87e97.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The art. 114, § 7 apprentice item is removed; it is held in lk-08b87e97 (pointer) and lk-f51fb8cb.",
+          "resolutionEvidence": ["e13", "p-03dbadce8be447883e897db5"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-g3-fb f1] True duplicate: the record's binding rule (art. 118, § 3: the average daily wage taken at the start of temporary unemployment is kept and revised on an application under art. 133, § 1, 4°) and its exception (art. 118, § 3, third paragraph, 45+ resumption) are stated in active lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2 (condition 1 and exception 2), as the record's own last limitation concedes; the ceiling C, the T66 EUR 3,571.18 cap and the RVA daily table are also in lk-f51fb8cb. Two records own one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e21", "e22", "e23", "e24"],
+          "proposedCorrection": "Keep a single owner for art. 118, § 3: remove the art. 118, § 3 condition and exception from lk-f51fb8cb (which then keeps the rates and minimums) and keep this record, or fold this record's art. 133, § 1, 4° triggers and T66 comparison into lk-f51fb8cb and retire it with a MERGED_INTO edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 118, § 3 (p-812e7d89a3f267fa8b08755e) and art. 133, § 1, 4° (p-4119770423d9dea987d8737e) verified. Option (a): the art. 118, § 3 rule and 45+ exception stay owned by lk-f51fb8cb and the application cases by lk-6bc0cfd3; this record keeps only the T66 guidance on the wage basis (last wage of the current work cycle, kept with the same employer, T66 revision cases and 45+ wording) compared with the decree, with DEPENDS_ON edges to lk-f51fb8cb and lk-6bc0cfd3. Ceiling quantities moved out.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e21",
+            "p-812e7d89a3f267fa8b08755e",
+            "p-4119770423d9dea987d8737e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Review run-lr5-opus-w15-g3-fb f2] The art. 114, § 7 apprentice amount concerns the benefit rate, not the wage basis of art. 118, § 3, and is already in lk-08b87e97 and lk-f51fb8cb.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e29"],
+          "proposedCorrection": "Drop the art. 114, § 7 exception here and point to the rate record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The art. 114, § 7 apprentice item is removed; it is held in lk-08b87e97 (pointer) and lk-f51fb8cb.",
+          "resolutionEvidence": ["e13", "p-03dbadce8be447883e897db5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-812e7d89a3f267fa8b08755e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "notes": "Narrowed to the T66 guidance on the wage basis; schema 1.2.0 with DEPENDS_ON lk-f51fb8cb and lk-6bc0cfd3."
+    },
+    {
+      "propositionId": "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+      "inputSha256": "0a51a1a91960259f6899f19e975a0cfdd6c0011592c5ab910861049b45988562",
+      "outputSha256": "1244e2e8151c15a044c707926b215ec51882341d67b8301b8f3e732228c4a774",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-g2-fa f1] The record's operative claim, the content list 1° to 7° of art. 1bis of the royal decree of 14 November 2011, is already stated in the active record lk-56619d5f-c887-43d4-827d-4817ea504a58 (quantities, quoting the same seven items from the same passage p-4dca780e033145e94c78620e), and lk-b9698699-68c1-4f00-9d7c-fccdad640d62 refers to lk-56619d5f as the record holding 'art. 1bis with the data to communicate'. The DEPENDS_ON note here describes that target as holding only the duty and timing, which is wrong. Two active records stating the same statutory list can diverge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13", "e14", "e15", "e16", "e17", "e18", "e19"],
+          "proposedCorrection": "Keep one record for the art. 1bis content list: either merge this record's additions (E29 site-description and grouping guidance, art. 2 electronic-form rule, not-in-force training-plan sentence) into lk-56619d5f and mark this record MERGED, or remove the content list from lk-56619d5f's quantities (leaving it the duty/timing record), retitle it, and correct this record's DEPENDS_ON note accordingly.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 1bis (p-4dca780e033145e94c78620e) verified: the seven items are already in lk-56619d5f's quantities. Option (a): the list is a pointer to lk-56619d5f; this record keeps its unique content (art. 2 electronic form, p-3f6f20f1d4d1cabc6038cdb5; the not-in-force training-plan sentence of art. 50; the two E29 practices) and the DEPENDS_ON note now says the target holds the duty, timing and list.",
+          "resolutionEvidence": [
+            "e12",
+            "e16",
+            "e23",
+            "p-4dca780e033145e94c78620e",
+            "p-3f6f20f1d4d1cabc6038cdb5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/0",
+          "explanation": "[Review run-lr5-opus-w15-g2-fb f1] The same seven art. 1bis items are also stated as claims in the dependency target lk-56619d5f-c887-43d4-827d-4817ea504a58 (its quantities), so the content list has two active owners; the duty and timing in that target also overlap lk-b9698699 and lk-f17070ca. Not a true duplicate of this record, which is the dedicated content record with the E29 guidance, but the overlap can drift.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e12", "e16"],
+          "proposedCorrection": "Keep this record as the owner of the art. 1bis content list and, in a separate improvement of lk-56619d5f, replace its data list with a reference to this record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The two reviewers proposed opposite owners. Without editing lk-56619d5f (only option (b) allows a survivor edit), the list stays with lk-56619d5f and this record no longer restates it, so only one active record states the list; moving the list out of lk-56619d5f is left to a later improvement of that record.",
+          "resolutionEvidence": ["e12", "p-4dca780e033145e94c78620e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Narrowed to the art. 2 form rule, the not-in-force training-plan sentence and the E29 practice; the art. 1bis list points to lk-56619d5f."
+    },
+    {
+      "propositionId": "lk-c099f570-7b7a-4458-909f-cc1fa10df07f",
+      "inputSha256": "452caf9ab21b9b673cc73023ccccefaa02b4e71d0d2b3a0ff7cd4c4781dbf5b4",
+      "outputSha256": "0f3ab26a059a641dfab1c6ff72437487032bf4de7903410c197083bbda88f9bc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-g2-fa f1] The binding duty stated here (employer provides on its own initiative the second copy of the temporary-unemployment certificate with the benefit-application data, only in the cases of art. 133, § 1, 4°, a) to c), art. 137, § 1, 2°, c)), with the same actor, the same three cases and the same ASR scenario 2 guidance reading, is already the action and conditions of the active record lk-7185aca2-ee13-4646-99b3-a0a22dd653ab (its title and action include the provision of the copy, not only the art. 138bis transmission as this record's note says). The genuinely new content here is the after-30-September divergence (art. 133, § 1, 4°, d)), the ex officio filing note and the strike case of art. 137, § 2, 3°, c).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e19", "e20", "e21", "e22", "e23"],
+          "proposedCorrection": "Merge into one record for the art. 137, § 1, 2°, c), duty: move the d) divergence, the ex officio note and the strike exception into lk-7185aca2 (or move the art. 138bis transmission here) and mark the other MERGED; alternatively narrow this record to the guidance divergence on the after-30-September case and the strike exception, with EXCEPTION_TO/DEPENDS_ON edges to lk-7185aca2, without restating the duty.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Arts. 133, § 1, 4° (p-4119770423d9dea987d8737e) and 137, § 1, 2°, c) (p-03f9c371ff57b0670446cdde: 'in de gevallen (bedoeld in artikel 133, § 1, 4°, a), b) en c)') verified. Option (a): the duty is a pointer to lk-7185aca2; the record keeps its unique content (E29/T79 case list, the after-30-September divergence with art. 133, § 1, 4°, d), and the strike case) with DEPENDS_ON edges to lk-7185aca2 and lk-6bc0cfd3.",
+          "resolutionEvidence": [
+            "e18",
+            "e20",
+            "e24",
+            "e25",
+            "p-03f9c371ff57b0670446cdde",
+            "p-4119770423d9dea987d8737e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Review run-lr5-opus-w15-g2-fb f1] The record's binding claim (art. 137, § 1, 2°, c): the employer provides on its own initiative the second copy of the temporary-unemployment certificate with the application data, only in the cases of art. 133, § 1, 4°, a) to c), including the new-employer case and the 36-month case, with the open question on the ex officio filing under b)) is the same rule, actor, trigger and cases already held by the active record lk-7185aca2-ee13-4646-99b3-a0a22dd653ab, which also names ASR scenario 2 as an E29 reading. The record even depends on that target. Two active records for one rule duplicate the normative claim; the worker-side art. 133, § 1, 4° cases including d) are moreover held in lk-6bc0cfd3-b35e-4f77-9326-6882973de31a.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e20", "e21", "e22", "e23"],
+          "proposedCorrection": "Merge into lk-7185aca2: move this record's distinct content there (the T79 statements, and the divergence that the leaflets' 'first temporary unemployment after 30 September' case corresponds to art. 133, § 1, 4°, d), which art. 137, § 1, 2°, c) does not list, so it is RVA practice only) and mark this record MERGED with a successor edge; or recast this record as a guidance-only divergence record that does not restate the binding duty.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Arts. 133, § 1, 4° (p-4119770423d9dea987d8737e) and 137, § 1, 2°, c) (p-03f9c371ff57b0670446cdde: 'in de gevallen (bedoeld in artikel 133, § 1, 4°, a), b) en c)') verified. Option (a): the duty is a pointer to lk-7185aca2; the record keeps its unique content (E29/T79 case list, the after-30-September divergence with art. 133, § 1, 4°, d), and the strike case) with DEPENDS_ON edges to lk-7185aca2 and lk-6bc0cfd3.",
+          "resolutionEvidence": [
+            "e18",
+            "e20",
+            "e24",
+            "e25",
+            "p-03f9c371ff57b0670446cdde",
+            "p-4119770423d9dea987d8737e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Review run-lr5-opus-w15-g2-fb f2] Art. 137, § 2, 3°, c) (second copy on the worker's request where unemployment results from a strike or lock-out) is not an exception to § 1, 2°, c): it is a separate rule with a different trigger (worker's request) and a different suspension ground than arts. 26, 28, 1°, 49, 50, 51 and 77/4. No active record holds it as its own rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e27", "e28", "e10"],
+          "proposedCorrection": "Hold the strike or lock-out request rule of art. 137, § 2, 3°, c) as its own record (linked to lk-e24d6632 / lk-31b53224 on art. 137, § 6) instead of an exception here.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab5e847249b6339b1561214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686cc12352552097fbeaa788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909749bd9f46a0653b92d858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Narrowed to the E29/T79 guidance and its divergence from the decree. The strike case of art. 137, § 2, 3°, c), is kept as an exception because no other active record holds it; holding it as its own record (finding f3) stays open."
+    },
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "a4335f55b7af48d0b24df78b887e27d8079c3c2218eb478dc05d1832cfc6ff14",
+      "outputSha256": "00d65441107b03b0ec92b2cd9692876cb16ab84ba57a1fa43b2376ae0010db21",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Orchestrator finding, run-lr5-orchestrator, final-review fix wave] Likely twin of the defect fixed in lk-c099f570: the RVA E21 'first temporary unemployment after 30 September' trigger may be stated as an employer duty, while arts. 133, § 1, 4°, and 137, § 1, 2°, c), of the royal decree of 25 November 1991 limit the employer's own duty to cases a) to c).",
+          "evidenceIds": ["e5", "e18", "e22", "e23"],
+          "proposedCorrection": "Verify in the archived text; state that art. 137, § 1, 2°, c), does not cover a d)-only case and that the after-30-September case is RVA practice, or dismiss with quoted evidence.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Partly confirmed. The record already labelled the E21 occasions as guidance and named only a) to c) as statutory, but called the employer trigger in a d)-only case 'UNKNOWN'. The archived art. 137, § 1, 2°, c) (p-03f9c371ff57b0670446cdde) names only 'artikel 133, § 1, 4°, a), b) en c)', and art. 133, § 1, 4°, d) (p-4119770423d9dea987d8737e) says 'de aanvraag die uitsluitend valt onder de toepassing van deze littera ... wordt ambtshalve door de uitbetalingsinstelling ingediend'. Action and title now say the decree imposes no employer duty in a d)-only case and the E21 after-30/09 case is RVA practice, consistent with lk-c099f570.",
+          "resolutionEvidence": [
+            "e5",
+            "e18",
+            "e22",
+            "e23",
+            "p-03f9c371ff57b0670446cdde",
+            "p-4119770423d9dea987d8737e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d35ac24e49240a85eda1f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Orchestrator finding checked against arts. 133 and 137 in the archived Justel text; action and title corrected. This record (E21) and lk-c099f570 (E29/T79) state parallel guidance divergences; a later merge review may join them."
+    }
+  ]
+}

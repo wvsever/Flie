@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0825ea633269011024e6549d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-0825-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:54Z",
+  "completedAt": "2026-12-16T07:04:23Z",
+  "assigned": [
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000c",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000d",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000e",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a720010"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000f",
+      "inputSha256": "2901eb32c5d9d1541d330f244c1323fc17ff16fa89416900e7cae0721e18cf14",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 limits the whole parking chapter (inserted by KB 20 May 2022 art. 51, in force 1 July 2022) to parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1; the record has no conditions and its actor/title read as applying to any parking. Annexes 2/1, 3/1 and 4/1 are archived only as images, so which parkings (and which permit-application dates) fall under point 5.2.4 is unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies only to parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (annex 7 point 3.2; content of point 5.2.4 and the applicable permit-application dates unknown because those annexes are archived only as images); chapter 3 of annex 7 in this wording in force from 1 July 2022 (KB 20 May 2022 art. 51).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The point 3.3.1 limit is 250 m2 total parking area, raised to 625 m2 for parkings without car lift where no point is more than 45 m from the fire-brigade entrance; the exception only says 'section 3.3.1 threshold'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the limit: total area <= 250 m2, or <= 625 m2 for parkings without car lift where no point is further than 45 m from the fire-brigade entrance (annex 7 point 3.3.1 footnote).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d971c4afcfeeff80f5b67e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (archived only as images; content, including point 5.2.4 and scope dates, unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "2901eb32c5d9d1541d330f244c1323fc17ff16fa89416900e7cae0721e18cf14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Relevant to contractors building parkings, but whether a given parking falls under point 5.2.4 of annexes 2/1-4/1 cannot be checked from the archive.",
+        "blind": true
+      },
+      "notes": "Duty and both exceptions match annex 7 point 3.3.2; missing chapter scope (point 3.2)."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0010",
+      "inputSha256": "2303a39c4ce8ecd5fed819a5bea8b118e4b727f919c83cfeb80da6c3e094708f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 limits the whole parking chapter (inserted by KB 20 May 2022 art. 51, in force 1 July 2022) to parkings of point 5.2.4 of annexes 2/1, 3/1 and 4/1; the record has no conditions and its actor/title read as applying to any parking. Annexes 2/1, 3/1 and 4/1 are archived only as images, so which parkings (and which permit-application dates) fall under point 5.2.4 is unknown. The record also omits that 3.3.4.1 concerns parking floors equipped with a sprinkler installation (3.3.4).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: parking within the scope of annex 7 point 3.2 (parkings of point 5.2.4 of annexes 2/1, 3/1, 4/1; content unknown) and parking floor equipped with a sprinkler installation (point 3.3.4); in force from 1 July 2022.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Point 3.3.4.2 (sprinkler installation type 2) grants express deviations from NBN EN 12845 / NFPA 13 (risk class OH1, or LH with at least 4 mm/min, 30-minute water supply) for 'Sprinkler'-type sub-compartments <= 1250 m2 above ground or <= 7 m deep in parkings <= 10 000 m2; the record states the chosen standard must be applied in full with no exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exception: the deviations of annex 7 point 3.3.4.2 apply to qualifying 'Sprinkler' sub-compartments, or link a separate record for 3.3.4.2 as EXCEPTION_TO.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89445d89c39bc4ad17761097",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d893a58b89e6a4f1454dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f82148e90e52876bb7df46f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (archived only as images; content, including point 5.2.4 and scope dates, unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "2303a39c4ce8ecd5fed819a5bea8b118e4b727f919c83cfeb80da6c3e094708f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Relevant to parking sprinkler installers, but point 5.2.4 scope of annexes 2/1-4/1 is not readable.",
+        "blind": true
+      },
+      "notes": "Quote and action correct; scope and the 3.3.4.2 deviations missing."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+      "inputSha256": "e43153c70c34211ccbf0abea9e0e7830a0a62f6b4df1cfdce0428ad8be563e11",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 applies only to the buildings in its point 1.2.1 (industrial buildings and extensions becoming industrial buildings, with a construction application filed from 15 August 2009, plus qualifying non-industrial rooms) and not to those excluded in 1.2.2 (e.g. single-storey industrial buildings <= 100 m2, installations not in buildings). The record has no conditions or dependency stating this scope, so the actor reads as any industrial building.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (or a DEPENDS_ON link to the annex 6 scope record with its digest): building within annex 6 point 1.2.1 (construction application filed from 15 August 2009) and not excluded by point 1.2.2.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Point 8.1.1 continues that the number and location of the staging positions are set in agreement with the competent fire service, subject to the listed criteria (limited distance, reachable facades for >= 2 500 m2 / >= 5 000 m2 ground area, vehicle protected).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation pointing to the second paragraph of annex 6 point 8.1.1 (number and location agreed with the fire service).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e43153c70c34211ccbf0abea9e0e7830a0a62f6b4df1cfdce0428ad8be563e11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors designing or building new industrial buildings in Belgium must provide this, subject to annex 6 scope.",
+        "blind": true
+      },
+      "notes": "Wording matches annex 6 point 8.1.1 first sentence; annex 6 scope missing."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0016",
+      "inputSha256": "d2945e487b34bd20e752e954d68afbb7231f251e0813b0f3c012f631f3ad7f36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 applies only to the buildings in its point 1.2.1 (industrial buildings and extensions becoming industrial buildings, with a construction application filed from 15 August 2009, plus qualifying non-industrial rooms) and not to those excluded in 1.2.2 (e.g. single-storey industrial buildings <= 100 m2, installations not in buildings). The record has no conditions or dependency stating this scope, so the actor reads as any industrial building.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (or a DEPENDS_ON link to the annex 6 scope record with its digest): building within annex 6 point 1.2.1 (construction application filed from 15 August 2009) and not excluded by point 1.2.2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d2945e487b34bd20e752e954d68afbb7231f251e0813b0f3c012f631f3ad7f36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors finishing new industrial buildings within annex 6 scope.",
+        "blind": true
+      },
+      "notes": "Wording matches annex 6 point 7.4 second paragraph; annex 6 scope missing."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017",
+      "inputSha256": "7d59e0126d715da90bb97d6c89e51bd0495883356486758ad9e4eb4af593e840",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 applies only to the buildings in its point 1.2.1 (industrial buildings and extensions becoming industrial buildings, with a construction application filed from 15 August 2009, plus qualifying non-industrial rooms) and not to those excluded in 1.2.2 (e.g. single-storey industrial buildings <= 100 m2, installations not in buildings). The record has no conditions or dependency stating this scope, so the actor reads as any industrial building.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (or a DEPENDS_ON link to the annex 6 scope record with its digest): building within annex 6 point 1.2.1 (construction application filed from 15 August 2009) and not excluded by point 1.2.2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7d59e0126d715da90bb97d6c89e51bd0495883356486758ad9e4eb4af593e840",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to design of evacuation doors in new industrial buildings within annex 6 scope.",
+        "blind": true
+      },
+      "notes": "Wording matches annex 6 point 7.3; annex 6 scope missing."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000c",
+      "inputSha256": "69f2e7591aa2ffde48ff2f1fe4c600ce4a8f23d996e1bd6179b82bbc1ccb1df9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 6/2 says 'tot 1 december 2016' (until); 'through' may suggest 1 December 2016 is included.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace 'through 1 December 2016' by 'until 1 December 2016'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62aa2936153cb8356f7e31fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49a186cba281fb4ab744057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcdfe4335daa3fa621ccd6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "69f2e7591aa2ffde48ff2f1fe4c600ce4a8f23d996e1bd6179b82bbc1ccb1df9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to work on existing buildings containing legacy non-CE products; historical transitional rule only.",
+        "blind": true
+      },
+      "notes": "Matches art. 6/2 as amended by KB 7 December 2016 art. 5."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000d",
+      "inputSha256": "c680c180c458df98ad695d710a4d776bb67969c4ce4fb54628e8dad5e602221e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3bcdfe4335daa3fa621ccd6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62aa2936153cb8356f7e31fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac02bf3036952215529bdeb0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c680c180c458df98ad695d710a4d776bb67969c4ce4fb54628e8dad5e602221e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to roof work on buildings with legacy A1 roof finishes; historical transitional rule only.",
+        "blind": true
+      },
+      "notes": "Matches art. 6/3 as amended by KB 7 December 2016 art. 6."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000e",
+      "inputSha256": "c4a6d1ec88d0e39c52fd16e5e8678a492096220d9130a9c51700891e975036a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex 5/1 point 1 limits its requirements to buildings of annexes 2/1, 3/1 and 4/1 (content archived only as images), and point 5 exempts up to 10 % of each visible surface from Tables I-IV; Table II values depend on occupancy type (point 2) and building height class.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition referring to annex 5/1 point 1 scope and a limitation noting the 10 % small-surface rule of point 5 and the dependence on occupancy type and building height.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a340a5aef43ad3a94c07a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3998bfda8b1fc6a75578d037",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (archived only as images; content, including point 5.2.4 and scope dates, unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "c4a6d1ec88d0e39c52fd16e5e8678a492096220d9130a9c51700891e975036a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Reference record pointing to Table II; building coverage depends on annexes 2/1-4/1 which are not readable.",
+        "blind": true
+      },
+      "notes": "Accurate pointer to annex 5/1 point 3 table II; low risk as reference."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+      "inputSha256": "9196ba07539d9c44ce6bced3012e2be807cb518ef999ed285eea9513355ba00d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The strip properties are part of type solution 2 for facades without continuous air cavity (annex 5/1 point 6.1.2.2.2), one optional route under 6.1.2 allowing class E essential components in medium-rise buildings; 6.2 (large-scale test) and 6.4 (applications before 1 July 2022) give other routes. The record states 'Use stone wool strips ...' as an unconditional duty and its actor only says 'specified type solutions'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Reword as a type-solution criterion: where a medium-rise building's facade without continuous air cavity relies on type solution 2 of annex 5/1 point 6.1.2.2.2 to use class E essential components, a stone wool fire barrier has at least: height/width 20 cm, lateral overhang 30 cm (type b only), class A2-s3,d0, density 60 kg/m3, mechanically fixed. Add that it is not a duty where the facade meets Table V otherwise, passed a 6.2 large-scale test or falls under 6.4.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The 30 cm lateral overhang applies only to type solution b of 6.1.2.2.2; the stone wool strips of 6.1.2.1 (with continuous cavity) and 6.1.3 (high buildings) have no overhang criterion. Title and actor ('specified facade fire barriers') do not identify which type solution, so the values may be applied to the other type solutions. Annex 5/1 point 1 scope (buildings of annexes 2/1, 3/1, 4/1) is also missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Name annex 5/1 point 6.1.2.2.2 (medium-rise, facade without continuous air cavity) in title, actor and a condition; keep 'at least' for every property.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (archived only as images; content, including point 5.2.4 and scope dates, unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "9196ba07539d9c44ce6bced3012e2be807cb518ef999ed285eea9513355ba00d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Relevant to facade contractors, but building coverage depends on annexes 2/1-4/1 (images) and on the design route chosen.",
+        "blind": true
+      },
+      "notes": "Values correctly quoted, but optional type-solution criterion stated as a duty without identifying the type solution."
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a720010",
+      "inputSha256": "7024470aaaf2ca0ae41182b9e0836b93939bf2114224897a4c0eea237c08de9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Annex 6 point 1.2.2 excludes single-storey industrial buildings with total area <= 100 m2, industrial installations and activities not located in buildings, parts of industrial buildings without industrial activity of more than 100 m2 per compartment (except the 1.2.1 item 3 rooms), and rooms covered by point 3 of 0.2.1 of annexes 2-4/1. This scope record lists no exclusions, so it overstates scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the four exclusions of annex 6 point 1.2.2 as exceptions (citing passage p-fcc659e703cd72986f0939b7) and state item 3 of 1.2.1 (non-industrial rooms <= 500 m2 per compartment under the cumulative conditions) as a condition or limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Point 1.2 was replaced by KB 7 December 2016 art. 91 (in force 1 April 2017); art. 1 limits extensions to the extension part, and art. 2 second paragraph lets a building comply with a later version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the 2017 wording of point 1.2 and art. 1 and art. 2 second paragraph of the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7024470aaaf2ca0ae41182b9e0836b93939bf2114224897a4c0eea237c08de9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines whether annex 6 applies to an industrial building a Belgian contractor builds or extends.",
+        "blind": true
+      },
+      "notes": "Positive scope correct; exclusions of 1.2.2 missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bf1336f82f365d357857a24d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-bf13-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "703e10f3f813b95a923327e453b39ad9f1ab18c0",
+  "startedAt": "2026-12-16T16:27:22Z",
+  "completedAt": "2026-12-16T16:29:03Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000106",
+    "lk-7016b71a-2f4a-42a2-af92-000000000107",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lk-7016b71a-2f4a-42a2-af92-000000000116",
+    "lk-7016b71a-2f4a-42a2-af92-000000000117",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000119"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000106",
+      "inputSha256": "b1c1c5d317401aebff60ee6ce33362419fd497896784a1939ce3779d0474aba6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for this rubric without the temporal scope VLAREBO art. 21, first paragraph, 1° and 2° sets (annex I only for exploitation begun before 1 June 2015; column 8 of the DABM classification list for later starts) and without the art. 21 second-paragraph exclusions. The generic limitation 'verify applicable classification list' does not state the reference date, so a reader could apply this historical row to an establishment begun after 31 May 2015 or to a temporary or mobile site activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition, cited from VLAREBO art. 21 (version 1494946, from 12 February 2024, in force), that annex I (column 'Categorie') lists only risk establishments whose exploitation began before 1 June 2015 and that establishments begun after 31 May 2015 are classified in column 8 of the classification list of DABM art. 5.2.1, § 1 (not read; stays unknown); add the art. 21 second-paragraph exclusions (closed before 11 February 1946, temporary and mobile establishments or activities under DABM art. 5.1.1, 10° and 11°, functional paving with waste, remediation-works establishments); state the meaning of the category letter from the annex legend and footnotes (1) and (4) (VLAREM I annex 1 as in force on 31 May 2015, not read).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The category letters are not explained; the annex legend (O: orienting investigation at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years) and the operative schedules in arts. 61 and 62 are what give the letters effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the legend line for each category used and cite art. 61 or 62 (art. 62 version from 6 December 2026 refers to column 8 of the DABM classification list) without stating a site-specific deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Subrubric 2.1.2 b) covers storage of waste that may also include asbestos waste as in c), and c) covers bonded asbestos-cement or asbestos-containing building-material waste; the actor text 'including the specified asbestos waste' blurs the two alternatives. Subrubric a) is absent from the in-force row and is not a risk establishment by this row.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State b) and c) as two alternative descriptions, each above 1 tonne storage capacity, both category A.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "b1c1c5d317401aebff60ee6ce33362419fd497896784a1939ce3779d0474aba6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Quote matches rubric 2 version 1540429 (from 1 February 2016, open-ended, in force); annex I and art. 21 are not amended by the decree of 16 October 2026. Blocking: missing art. 21 temporal scope and exclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+      "inputSha256": "01148bac2083ab1ede0a030275034551a1fc2794945e96c2d91fe2d192367440",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for this rubric without the temporal scope VLAREBO art. 21, first paragraph, 1° and 2° sets (annex I only for exploitation begun before 1 June 2015; column 8 of the DABM classification list for later starts) and without the art. 21 second-paragraph exclusions. The generic limitation 'verify applicable classification list' does not state the reference date, so a reader could apply this historical row to an establishment begun after 31 May 2015 or to a temporary or mobile site activity. This matters especially here: site-bound temporary storage of excavated soil by a contractor may be a temporary establishment excluded by art. 21, second paragraph, 2°, and the earth-moving (grondverzet) chapter of VLAREBO, not this rubric, governs soil movement as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition, cited from VLAREBO art. 21 (version 1494946, from 12 February 2024, in force), that annex I (column 'Categorie') lists only risk establishments whose exploitation began before 1 June 2015 and that establishments begun after 31 May 2015 are classified in column 8 of the classification list of DABM art. 5.2.1, § 1 (not read; stays unknown); add the art. 21 second-paragraph exclusions (closed before 11 February 1946, temporary and mobile establishments or activities under DABM art. 5.1.1, 10° and 11°, functional paving with waste, remediation-works establishments); state the meaning of the category letter from the annex legend and footnotes (1) and (4) (VLAREM I annex 1 as in force on 31 May 2015, not read).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The category letters are not explained; the annex legend (O: orienting investigation at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years) and the operative schedules in arts. 61 and 62 are what give the letters effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the legend line for each category used and cite art. 61 or 62 (art. 62 version from 6 December 2026 refers to column 8 of the DABM classification list) without stating a site-specific deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "01148bac2083ab1ede0a030275034551a1fc2794945e96c2d91fe2d192367440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Quote matches rubric 2 version 1540429 (in force). Category O up to 10,000 m3 inclusive, A above; boundaries correct. Blocking: missing art. 21 temporal scope and exclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "862eee66bc5799b46ee3b778a47c71deb7ff0f6500d5b81b5d00676c34f5853c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cade6f85b76336e5eb0d9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f2d99b657b6a45f74ca1c09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "862eee66bc5799b46ee3b778a47c71deb7ff0f6500d5b81b5d00676c34f5853c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 2.4.4 quote, legend, art. 21 (1494946, in force), art. 61 (1310285, open-ended, not amended by the 16 October 2026 decree) and art. 64 § 1 (1520649, open-ended) verified against the archived Codex JSON. Art. 21 first paragraph 3° (PFAS) and last paragraph are not relevant to this rubric. Construction relevance low."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+      "inputSha256": "a2b3ec18375c389dad35c6d45f78fc16f2f195d65f9f6f3c86a5927a0f97055b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for this rubric without the temporal scope VLAREBO art. 21, first paragraph, 1° and 2° sets (annex I only for exploitation begun before 1 June 2015; column 8 of the DABM classification list for later starts) and without the art. 21 second-paragraph exclusions. The generic limitation 'verify applicable classification list' does not state the reference date, so a reader could apply this historical row to an establishment begun after 31 May 2015 or to a temporary or mobile site activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition, cited from VLAREBO art. 21 (version 1494946, from 12 February 2024, in force), that annex I (column 'Categorie') lists only risk establishments whose exploitation began before 1 June 2015 and that establishments begun after 31 May 2015 are classified in column 8 of the classification list of DABM art. 5.2.1, § 1 (not read; stays unknown); add the art. 21 second-paragraph exclusions (closed before 11 February 1946, temporary and mobile establishments or activities under DABM art. 5.1.1, 10° and 11°, functional paving with waste, remediation-works establishments); state the meaning of the category letter from the annex legend and footnotes (1) and (4) (VLAREM I annex 1 as in force on 31 May 2015, not read).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The category letters are not explained; the annex legend (O: orienting investigation at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years) and the operative schedules in arts. 61 and 62 are what give the letters effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the legend line for each category used and cite art. 61 or 62 (art. 62 version from 6 December 2026 refers to column 8 of the DABM classification list) without stating a site-specific deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "a2b3ec18375c389dad35c6d45f78fc16f2f195d65f9f6f3c86a5927a0f97055b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 29.5.2 (version 1540451 from 1 April 2019, in force) verified; 2° and 3° are both A, so 'more than 200/100 kW: A' is correct. Blocking: missing art. 21 temporal scope and exclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+      "inputSha256": "d36c497180a5c2b0899979d3b214966ba6012c50efab96a2ea95d2cb03e6f2c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for this rubric without the temporal scope VLAREBO art. 21, first paragraph, 1° and 2° sets (annex I only for exploitation begun before 1 June 2015; column 8 of the DABM classification list for later starts) and without the art. 21 second-paragraph exclusions. The generic limitation 'verify applicable classification list' does not state the reference date, so a reader could apply this historical row to an establishment begun after 31 May 2015 or to a temporary or mobile site activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition, cited from VLAREBO art. 21 (version 1494946, from 12 February 2024, in force), that annex I (column 'Categorie') lists only risk establishments whose exploitation began before 1 June 2015 and that establishments begun after 31 May 2015 are classified in column 8 of the classification list of DABM art. 5.2.1, § 1 (not read; stays unknown); add the art. 21 second-paragraph exclusions (closed before 11 February 1946, temporary and mobile establishments or activities under DABM art. 5.1.1, 10° and 11°, functional paving with waste, remediation-works establishments); state the meaning of the category letter from the annex legend and footnotes (1) and (4) (VLAREM I annex 1 as in force on 31 May 2015, not read).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The category letters are not explained; the annex legend (O: orienting investigation at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years) and the operative schedules in arts. 61 and 62 are what give the letters effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the legend line for each category used and cite art. 61 or 62 (art. 62 version from 6 December 2026 refers to column 8 of the DABM classification list) without stating a site-specific deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "d36c497180a5c2b0899979d3b214966ba6012c50efab96a2ea95d2cb03e6f2c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 29.5.3 thresholds and O/A/B categories verified against version 1540451 (in force). Blocking: missing art. 21 temporal scope and exclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+      "inputSha256": "ed2c6dda86e8aaea8cc96a3ecd519e40f5c7d50bed2c4d6e6ac78dad1e1c6e28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for this rubric without the temporal scope VLAREBO art. 21, first paragraph, 1° and 2° sets (annex I only for exploitation begun before 1 June 2015; column 8 of the DABM classification list for later starts) and without the art. 21 second-paragraph exclusions. The generic limitation 'verify applicable classification list' does not state the reference date, so a reader could apply this historical row to an establishment begun after 31 May 2015 or to a temporary or mobile site activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition, cited from VLAREBO art. 21 (version 1494946, from 12 February 2024, in force), that annex I (column 'Categorie') lists only risk establishments whose exploitation began before 1 June 2015 and that establishments begun after 31 May 2015 are classified in column 8 of the classification list of DABM art. 5.2.1, § 1 (not read; stays unknown); add the art. 21 second-paragraph exclusions (closed before 11 February 1946, temporary and mobile establishments or activities under DABM art. 5.1.1, 10° and 11°, functional paving with waste, remediation-works establishments); state the meaning of the category letter from the annex legend and footnotes (1) and (4) (VLAREM I annex 1 as in force on 31 May 2015, not read).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The category letters are not explained; the annex legend (O: orienting investigation at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years) and the operative schedules in arts. 61 and 62 are what give the letters effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the legend line for each category used and cite art. 61 or 62 (art. 62 version from 6 December 2026 refers to column 8 of the DABM classification list) without stating a site-specific deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "ed2c6dda86e8aaea8cc96a3ecd519e40f5c7d50bed2c4d6e6ac78dad1e1c6e28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 29.5.4 thresholds, categories and the exclusion of blasting a building or other fixed structure verified against version 1540451 (in force); on-site blasting of structures by a contractor is outside this row. Blocking: missing art. 21 temporal scope and exclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000116",
+      "inputSha256": "373b6e0fe5fde104a076089d2360416ff575fa9725a0ba2cfa4f8d3f2c5adeeb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the annex I category for this rubric without the temporal scope VLAREBO art. 21, first paragraph, 1° and 2° sets (annex I only for exploitation begun before 1 June 2015; column 8 of the DABM classification list for later starts) and without the art. 21 second-paragraph exclusions. The generic limitation 'verify applicable classification list' does not state the reference date, so a reader could apply this historical row to an establishment begun after 31 May 2015 or to a temporary or mobile site activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition, cited from VLAREBO art. 21 (version 1494946, from 12 February 2024, in force), that annex I (column 'Categorie') lists only risk establishments whose exploitation began before 1 June 2015 and that establishments begun after 31 May 2015 are classified in column 8 of the classification list of DABM art. 5.2.1, § 1 (not read; stays unknown); add the art. 21 second-paragraph exclusions (closed before 11 February 1946, temporary and mobile establishments or activities under DABM art. 5.1.1, 10° and 11°, functional paving with waste, remediation-works establishments); state the meaning of the category letter from the annex legend and footnotes (1) and (4) (VLAREM I annex 1 as in force on 31 May 2015, not read).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The category letters are not explained; the annex legend (O: orienting investigation at transfer, closure and bankruptcy; A: also every twenty years; B: also every ten years) and the operative schedules in arts. 61 and 62 are what give the letters effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the legend line for each category used and cite art. 61 or 62 (art. 62 version from 6 December 2026 refers to column 8 of the DABM classification list) without stating a site-specific deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "373b6e0fe5fde104a076089d2360416ff575fa9725a0ba2cfa4f8d3f2c5adeeb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 29.5.5 verified against version 1540451 (in force); the in-force row has no 1°, so volumes up to the 2° thresholds are not listed. Blocking: missing art. 21 temporal scope and exclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000117",
+      "inputSha256": "34ff238fe2e7793ec2462c604990fde30772210b785d05411e1daa56dfd44d3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "34ff238fe2e7793ec2462c604990fde30772210b785d05411e1daa56dfd44d3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 3.6.3 2° and 3° verified against rubric 3 version 1540291 (from 4 October 2014, open-ended, in force); exclusion of 3.6.5 and art. 21 applicability guard present and correct. OVAM is mentioned only in a limitation, not as the legal basis."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "d2faa1e87e3a654e30643578efb82512d1c8b3b049a45505124029f74a0ceff8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "'500 tot 100.000' read with the next line '100.000 inwonerequivalenten of meer' (category A) most naturally makes 100,000 fall under 4° (A); the record keeps the boundary unresolved, which is cautious but not wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally note that the plain reading puts exactly 100,000 population equivalents in 4° (A), while keeping the record non-executable.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "d2faa1e87e3a654e30643578efb82512d1c8b3b049a45505124029f74a0ceff8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 3.6.4 3° and 4° verified against version 1540291 (in force); art. 21 guard present."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000119",
+      "inputSha256": "11d3e2d54880d23a5bd51440439fdc80b92b024905d76541eb7da0f21ec7acad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (footnotes 1-4 of VLAREBO annex I)",
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (risk establishments begun after 31 May 2015)",
+        "Seventh column ('R' marking) of the historical VLAREM I classification list"
+      ],
+      "attestation": {
+        "propositionSha256": "11d3e2d54880d23a5bd51440439fdc80b92b024905d76541eb7da0f21ec7acad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric rows can apply to a construction company only for a fixed establishment begun before 1 June 2015 that is not a temporary or mobile activity excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 3.6.6 verified against version 1540291 (in force); the undefined 'R' marking in the seventh column is correctly left unresolved. Rubric 3.6.7 is a separate row, not covered here."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

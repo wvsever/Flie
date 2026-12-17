@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6dd2b8d67270db74e42b9ddc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-6dd2-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "56737b2c03c0b5fcdd5035aaef0c069936a91cdf",
+  "startedAt": "2026-12-16T17:49:26Z",
+  "completedAt": "2026-12-16T17:55:53Z",
+  "assigned": [
+    "lk-90f0dda3-905c-4ef8-b819-af9953f85f5c",
+    "lk-982a98e0-9e67-41e7-97ea-13d5cb518db0",
+    "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+    "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-90f0dda3-905c-4ef8-b819-af9953f85f5c",
+      "inputSha256": "6e5c17f870b28b784be6cca93f3b9501a5a867e4618acba97e97ef91f50b8300",
+      "outputSha256": "ddf5aac9a95bf81e0050917a7cbb1cc48934b2598c02bda7e66852efc14a3123",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The 120-day deadline is art. 201 § 5 (version 1356640), which governs dredging or clearing works prepared with a technical report and temporary bank deposit for dewatering (§§ 1-4). For sediment from emergency clearing, art. 201/3 § 3 (version 1356649, cited here as context p-a36ebf905007965a674c6c84) sets a separate 60-day deadline after the end of the emergency clearing. The record's actor ('person handling dewatered dredging or clearance sediment'), generic title and empty conditions apply 120 days to all dewatered sediment, which gives the wrong, longer deadline for emergency clearing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the record to dredging or clearing works under art. 201 (non-emergency, with prior technical report and temporary bank deposit), add an exception or graph link to the 60-day rule of art. 201/3 § 3 for emergency clearing, and retitle e.g. 'VLAREBO art. 201: removal or use of dewatered sediment within 120 days after ordinary dredging works'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in VLAREBO art. 201 (version 1356640, from 2019-04-01, no later version), which sits in part E 'Procedure voor tijdelijke oeverdeponie voor ontwatering van bagger- of ruimingsspecie', and art. 201/3 § 3 (version 1356649, part F, emergency clearing): 'De ontwaterde bagger- of ruimingspecie wordt uiterlijk zestig dagen na de beëindiging van de noodruiming afgevoerd of gebruikt conform artikel 190 tot en met 192.' Title, actor and a new scope condition now limit the 120-day rule to the art. 201 bank-deposit procedure (technical report § 1, start notification § 3, code of good practice § 4, chapter scope art. 159); the 60-day emergency-clearing rule is added as an exception (e5). Both reviewers agree; review set to null.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-a36ebf905007965a674c6c84",
+            "p-e24bb05df6e631048bfbff36"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] § 5 is passive; the parties named in art. 201 are the initiator of the works (initiatiefnemer, defined in art. 158, 4° b) and the executor (uitvoerder van de werken). 'Person handling' is vague.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the passive duty falls on the works initiator/executor and that the text does not name a single responsible party.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now names the initiator (art. 201 §§ 1-2) and executor (§§ 3-4) of the works and states that § 5 is passive and names no single responsible party.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The 120-day rule in art. 201 par. 5 belongs to part E, the procedure for temporary bank deposit (oeverdeponie) for dewatering; the record states it for any person handling dewatered sediment, which conflicts with the 60-day rule of art. 201/3 par. 3 for emergency clearance and overstates scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit actor and condition to dredging or clearance sediment dewatered by temporary bank deposit under the art. 201 procedure, and note that emergency clearance follows art. 201/3 (60 days after the end of the emergency clearance).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same defect as reviewer a f1; resolved by the same edit (scope limited to the art. 201 part E temporary bank-deposit procedure; art. 201/3 § 3 60-day rule for emergency clearing added as exception).",
+          "resolutionEvidence": ["e5", "e2", "e4", "p-a36ebf905007965a674c6c84"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d343ab115e6fd7dbf38a67b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e24bb05df6e631048bfbff36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c5f5572680210762615d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeeabbe6dafc466a262bbee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a36ebf905007965a674c6c84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc367ee86cefd5d6ad7dd205",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial code of good practice for temporary bank deposit for dewatering (art. 201 § 4): not archived"
+      ],
+      "notes": "Both reviewers CORRECT with one MAJOR (overgeneralised scope); verified and resolved. No GPT-6.2 result mentions this ID. No other active record states art. 201/3 § 3; the 60-day rule is recorded as an exception here, not as a new record. Decree of 16 October 2026 (ch. 5) amends VLAREBO arts. 62, 135, 137, 140, 155, 157/1-2, 211, 212, not 201. Formal review set to null; no split."
+    },
+    {
+      "propositionId": "lk-982a98e0-9e67-41e7-97ea-13d5cb518db0",
+      "inputSha256": "af341dc1ad3df370053845d0d402191b9b00697843106832d768904a9624a9be",
+      "outputSha256": "2652ddcb98117f6439b08ffacccde1a5a87478813a26dd22797fba171feb1d5f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] VLAREBO art. 227 (version 1106284, from 2008) exempts the 'formality of Soil Decree art. 19 § 3'. In the archived Soil Decree, art. 19 (version 1248587, in force from 1 January 2015) reads '§ 3. ...', so that paragraph is repealed (passage p-1c4ae7e49f97483b568cafa2). The record presents the exemption as operative without saying that the underlying formality no longer exists; the content of the former § 3 is not archived and stays unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the record as historical/spent: state that Soil Decree art. 19 § 3 is repealed in the version in force since 1 January 2015, so art. 227 has no current operative effect; keep the former formality's content UNKNOWN (not archived).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: archived Soil Decree art. 19, version 1248587 (from 2015-01-01, end null, only archived version), reads '§ 3. ...'. Added e2 quoting it; title and action now state that the transitional exemption is spent and has no current operative effect; a limitation records that the former § 3 formality, its repeal date/act and 1995 decree art. 30 § 2 are not archived and stay unknown.",
+          "resolutionEvidence": ["e2", "p-1c4ae7e49f97483b568cafa2"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] 'Persons concerned with land designated under the 1995 decree' is vague and the conditions (designation under 1995 decree art. 30 § 2 AND remediation or aftercare in progress at Soil Decree commencement) are only in the action text, with an empty conditions array.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the two cumulative conditions into the conditions array.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The two cumulative conditions (designation under 1995 decree art. 30 § 2; remediation or aftercare in progress at Soil Decree commencement) moved into the conditions array; actor reworded without inventing a party.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 227 exempts land from the formality of Soil Decree art. 19 par. 3, but the archived Soil Decree art. 19 in force since 1 January 2015 shows par. 3 as repealed; the record presents the exemption as current without saying the underlying formality no longer exists. The exact repeal date before 2015 is not shown by the archive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the referenced art. 19 par. 3 formality is repealed in the Soil Decree version in force from 1 January 2015, so art. 227 is historical/spent transitional law with no current effect; keep the earlier repeal date UNKNOWN.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as reviewer a f1; resolved by the same edit. The exact repeal date before 2015 stays unknown, as b proposed.",
+          "resolutionEvidence": ["e2", "p-1c4ae7e49f97483b568cafa2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c49f36e814072935a3a1a723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4ae7e49f97483b568cafa2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2249a762209b3a705ad642a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-813f313a26c8c4eaf6bb7ba3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Soil Decree art. 19 § 3 as in force before 1 January 2015 (historical version not archived)",
+        "Decree of 22 February 1995 on soil remediation, art. 30 § 2: not archived"
+      ],
+      "notes": "Both reviewers CORRECT with one MAJOR (currency); verified: Soil Decree art. 19 § 3 shown as repealed since at least 1 January 2015. Record kept as a spent transitional exception (historical), not superseded. No GPT-6.2 result mentions this ID. No split."
+    },
+    {
+      "propositionId": "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+      "inputSha256": "91dafae510e3be627a3b70a765fdb433ecd18fc61b6cc8be7371c6cc671b8ed3",
+      "outputSha256": "81875182e5a29ec28d114fa51e24a99f5715a8411fad5a7ef046fcd896fbdf45",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] VLAREBO art. 21 (version 1494946, from 12 February 2024), second paragraph, excludes temporary installations (DABM art. 5.1.1, 11°), mobile or movable installations (5.1.1, 10°), installations closed before 11 February 1946, functional hardening with distinguishable waste and remediation-works installations from the risk-installation list. These exclusions are directly relevant to construction sites and are not named; Annex I footnotes (2)-(4) also fix referenced legislation and VLAREM rubrics at their 31 May 2015 version.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to conditions or limitations: the art. 21 second-paragraph exclusions (notably temporary and mobile installations) and that referenced legislation and rubric notes are read as in force on 31 May 2015 (Annex I footnotes (2)-(4)).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 (version 1494946, from 2024-02-12, only version) second paragraph 1°-5° and Annex I footnotes (1), (2), (4) (p-4b62adab5e717eb82d53e244). Added e6-e15 and an Article 21 exceptions entry plus a condition on the 31 May 2015 reference date, matching the wave-18 fix of twin lk-167a27b0 (rubric 17.2.2).",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "e14", "e6", "e7", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Rubric 17.2.1 sits under heading 17.2 'Industriële activiteiten en opslagplaatsen met risico's van zware ongevallen (EU-richtlijn 96/82/EG)'; the actor text omits this parent heading and the archived rubric text is itself truncated ('[...]'). Category B is correctly read from current Annex I (version 1356683) and matches the 2014 rubric-17 fragment (1540307).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Name the 17.2 major-accident (Directive 96/82/EC) heading in the actor text and note that the archived rubric wording is truncated.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Actor names heading 17.2 (major-accident installations, Directive 96/82/EC), quoted as e16 from p-667a627ee408a6e85ee980a6; limitation records that the archived rubric text is itself truncated ('[...]') and the omitted wording stays unknown.",
+          "resolutionEvidence": ["e16"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Annex I explanatory note (2) makes the referenced VLAREM title I annex 6 quantities the legislation as in force on 31 May 2015, and art. 21 second paragraph excludes installations closed before 11 February 1946, temporary and mobile installations; the record only says scope must match.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add that the annex 6 quantities are read as in force on 31 May 2015 (note (2)) and name the art. 21 second-paragraph exclusions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: footnote (2) (legislation referred to, here VLAREM title I annex 6, read as in force on 31 May 2015) added as e15 and art. 21 second-paragraph exclusions added.",
+          "resolutionEvidence": ["e15", "e10", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and title I annex 6 as in force on 31 May 2015: not archived"
+      ],
+      "notes": "Both reviewers PASS with MINOR scope findings; made the substantive twin fix (art. 21 second-paragraph exclusions, Annex I footnotes (1), (2), (4)) used for lk-167a27b0 in wave 18, plus the 17.2 heading. The decree of 16 October 2026 amends art. 62 (operative schedule reference), not art. 21, art. 61 or Annex I; noted in a limitation with its start date unverified."
+    },
+    {
+      "propositionId": "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935",
+      "inputSha256": "ea1200517e20a6e844b4c9004e2de919ba7e6c9f54c4062468c0ba5238f08dc6",
+      "outputSha256": "012d0a888a532350fdf952c91bb445d2ed0073b5015ea3e65895d0aef63fef23",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] VLAREBO art. 21 (version 1494946, from 12 February 2024), second paragraph, excludes temporary installations (DABM art. 5.1.1, 11°), mobile or movable installations (5.1.1, 10°), installations closed before 11 February 1946, functional hardening with distinguishable waste and remediation-works installations from the risk-installation list. These exclusions are directly relevant to construction sites and are not named; Annex I footnotes (2)-(4) also fix referenced legislation and VLAREM rubrics at their 31 May 2015 version.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to conditions or limitations: the art. 21 second-paragraph exclusions (notably temporary and mobile installations) and that referenced legislation and rubric notes are read as in force on 31 May 2015 (Annex I footnotes (2)-(4)).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 21 version 1494946 second paragraph and Annex I footnotes (1) and (4); added e6-e14, an Article 21 exceptions entry and a condition on the historical rubric descriptions and exceptions as in force on 31 May 2015, as on twin records. Footnote (2) not added: rubric 4.6 refers to no other legislation.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "e14", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015: not archived"
+      ],
+      "notes": "Reviewer a PASS with one MINOR, reviewer b PASS without findings; made the substantive twin fix (art. 21 second-paragraph exclusions, Annex I footnotes (1) and (4)). Annex I, art. 21 and art. 61 not amended by the decree of 16 October 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-imp/run-lr5-opus-w19-6dd2-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

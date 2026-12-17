@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0833be64a76f532bfaeecf52",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-0833-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "96255bc246421c99e810c6425fcb8932f67a227e",
+  "startedAt": "2026-12-16T23:22:15Z",
+  "completedAt": "2026-12-16T23:35:10Z",
+  "assigned": [
+    "lk-23aa11d8-f0f1-40d3-9f1a-917d27fbe5be",
+    "lk-25e7344b-1f73-48fa-a24c-fd4d617273ec",
+    "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+    "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+    "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+    "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+    "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+    "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+    "lk-33906a1a-0bb3-4e59-944f-fdba85b7f304",
+    "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-23aa11d8-f0f1-40d3-9f1a-917d27fbe5be",
+      "inputSha256": "028798a55726c026e3c6529165d581178510be96c73ab2a009a8abbca7a35ff9",
+      "outputSha256": "eecd2179d1d1b3903a504388bb2dc0a6747a3a6a9ff550c7b46fc43d0b837492",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 9.2.5 (version 1536412, from 2026-01-08) derogates expressly from art. 9.2.4, first paragraph: an owner who already has a valid EPC at construction (EPC bij de bouw) covering the whole building or unit may use it to meet the art. 9.2.4 second and third paragraph duties, and an owner or real-right holder of a residential unit with a valid (small) non-residential EPC covering the whole unit may do so where at least one non-residential unit is on the same site. The record states an unqualified duty to hold a residential EPC, which is wrong for newly built rental units, a core construction case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions citing art. 9.2.5 first and second paragraphs (EPC at construction covering the whole building/unit; non-residential EPC covering the whole unit where a non-residential unit is on the same own site), each with its evidence, or add an EXCEPTION_TO relationship to a separate art. 9.2.5 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now state both art. 9.2.5 derogations (EPC at construction covering the whole building or unit; small non-residential or non-residential EPC covering the whole residential unit with a non-residential unit on the own site) and the ministerial parts rule (not archived, unknown).",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-c62e28dd6bb17c1b256a90fc"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 9.2.5 (version 1536412, in force from 2026-01-08) derogates expressly from art. 9.2.4, first paragraph: an owner who already holds a valid EPC at construction (EPC bij de bouw) covering the whole building or unit may use it to meet art. 9.2.4, second and third paragraphs; an owner or real-right holder of a residential unit with a valid small non-residential or non-residential EPC covering the whole unit may do the same if a non-residential unit is on the same site. The record lists no exceptions and so tells a landlord of a new building that a separate residential EPC is always required.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 9.2.5 derogations (EPC at construction for the whole building/unit; non-residential EPC for a residential unit where a non-residential unit is on the site; minister determines which parts must be used) as exceptions or as a linked EXCEPTION_TO record citing art. 9.2.5 version 1536412.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-c62e28dd6bb17c1b256a90fc"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The same paragraph states when the EPC must be available (at first publicity, otherwise before the new lease) and the copy-to-tenant duty; timing is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the availability moments from art. 9.2.4, second paragraph, or link the record that holds them.",
+          "resolutionNote": "Timing now gives the availability moments of art. 9.2.4, second paragraph (first advertisement; otherwise before the new lease).",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] Article 9.2.5 permits use of a valid whole-building/unit EPC at construction and separately a valid small/non-residential EPC covering the entire residential unit on a site with at least one non-residential unit. The proposition states an unconditional residential EPC type requirement, so it can wrongly require a second certificate.",
+          "proposedCorrection": "Add both alternative certificate exceptions with exact conditions and the ministerially determined parts requirement; bind current article 9.2.5 evidence. Keep the two alternatives distinct.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f1; the two alternatives are kept as separate exception entries.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f2] The statutory definition of verhuur in article 1.1.1 §2, 103°, a) includes ordinary rentals only when longer than two months, as well as immovable leasing and residential tenancy. The proposition does not distinguish this scope from every short stay.",
+          "proposedCorrection": "Bind the applicable version of the definition, distinguishing ordinary rent over two months from the other listed contract types. Check version change on 1 January 2027; do not extend the two-month cutoff to all categories.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition binds art. 1.1.1, § 2, 103°, a) (version 1545945, to 2026-12-31); the 1 January 2027 version 1552302 has the same wording (limitation). The two-month cut-off is stated only for ordinary rent.",
+          "resolutionEvidence": ["e9", "p-96007c69d09fd61d224daf8b"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f3] Article 9.2.4 requires availability by first advertising or, absent advertising, before the new lease; presentation on candidate request and copy at contract formation are distinct duties.",
+          "proposedCorrection": "Clarify the availability timing and keep presentation/copy obligations atomic, with related common-parts EPC obligation under article 9.2.5/3 if applicable.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Availability timing added; presentation and copy duties and the art. 9.2.5/3 common-parts copy are named in a limitation as separate duties not stated by this record.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-f336fbbfbc91a41880442467"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cd02c0b41add9a15bfb83fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7896c212c9d2a41d7f633c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96007c69d09fd61d224daf8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rules under Energiebesluit art. 9.2.5 on the parts of the EPC at construction or non-residential EPC to be used"
+      ],
+      "notes": "Verified in art. 9.2.4 (version 1483056) and art. 9.2.5 (version 1536412, from 2026-01-08; only archived versions). Both art. 9.2.5 alternatives added as exceptions with their own evidence; availability timing and the verhuur definition (art. 1.1.1, § 2, 103°, a), identical in the 2026 and 2027 versions) added. Presentation/copy duties and the art. 9.2.5/3 common-parts copy left to separate records, stated in a limitation."
+    },
+    {
+      "propositionId": "lk-25e7344b-1f73-48fa-a24c-fd4d617273ec",
+      "inputSha256": "a214c9f4aa818adcf5f273bf8cfa32bcf3cf2ab6023cf9692a5b045c9359787c",
+      "outputSha256": "ab79d2d3279b7446acb12b11d9bac30a31a696f8583200aa7439c528dc8b2969",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The actor is given as the \"large non-residential unit\". The third paragraph of art. 9.2.6/3 places the obligation on the owner or, where a long lease (erfpacht) or building right (opstal) exists, on the long-lease holder or building-right holder. A unit cannot bear a legal duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: owner of the large non-residential unit, or the erfpachter or opstalhouder where such a right exists (art. 9.2.6/3, third paragraph); add that passage text as evidence.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Actor is now the owner or, where an erfpacht or opstalrecht exists, the erfpachter or opstalhouder (third paragraph).",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Exceptions are empty although the same article contains a demolition exemption (fourth paragraph: environmental permit including demolition, notification to VEKA at least one month before the obligation takes effect, proof of completed demolition within five years; cumulative) and an exemption during the validity of an EPC at construction meeting the E-level requirement and covering the whole unit (sixth paragraph), and art. 9.2.10 allows an EPC at construction covering the whole building or unit to be used for art. 9.2.6/3. The earlier 2028 date for public and government-used units (second paragraph) is only mentioned as a limitation. Art. 9.2.7/0 also extends the duty to residential units certified with a non-residential EPC.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the fourth-paragraph demolition exemption with its three cumulative conditions, the sixth-paragraph EPC-at-construction exemption with its two conditions, the art. 9.2.10 alternative and the second-paragraph 1 January 2028 date for listed public bodies (excluding community and subsidised education buildings) as exceptions/conditions, or split them into linked EXCEPTION_TO records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions add the cumulative demolition exemption, the sixth-paragraph EPC-at-construction exemption (E-level, whole unit) and the art. 9.2.10 alternative; the 1 January 2028 public date with its education carve-out is a timing entry; art. 9.2.7/0 extension is a condition.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f1] The record names the 'large non-residential unit' as actor. Art. 9.2.6/3, third paragraph, places the duty on the owner or, where a long lease (erfpacht) or building right (opstal) exists, on the erfpachter or opstalhouder. A building unit cannot bear an obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: owner of the large non-residential unit, or the erfpachter or opstalhouder where an erfpacht or opstalrecht exists (art. 9.2.6/3, third paragraph); add that quote as evidence.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The same article contains two derogations from the first paragraph: (4th-5th para.) units to be fully demolished with a demolition permit, notified to VEKA at the latest one month before the obligation applies and with demolition completed within five years of the permit; (6th para.) units that already have a valid EPC at construction meeting the E-level requirement and covering the whole unit are exempt during its validity. The exceptions field is empty and no EXCEPTION_TO link exists, so the baseline is presented without them. The 2028 public-sector date is only in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the demolition and EPC-at-construction derogations (or link the existing art. 9.2.6/3 exception record by EXCEPTION_TO) and state the earlier 1 January 2028 date for public buildings and buildings used by the listed public authorities (education buildings excluded) as an exception or condition rather than only a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f2; the existing demolition record lk-c8fc7cc6 is named in the exception text (it is unassigned and not edited).",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] The large unit is the object, not the legally responsible person. Paragraph 3 identifies owner or, where applicable, the emphyteutic lessee or superficies holder.",
+          "proposedCorrection": "Bind the duty to the responsible legal actor and distinguish ownership and real rights.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f2] Paragraphs 4–6 contain the cumulative complete-demolition exception (permit including demolition, VEKA notification, proof within five years) and valid whole-building EPC-at-construction exemption with E-level compliance. Article 9.2.10 also addresses the alternative certificate. Neither is represented.",
+          "proposedCorrection": "Bind the two exemptions and exact conditions; reconcile article 9.2.10 and the existing exception proposition instead of assuming universal EPC NR requirement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f2; art. 9.2.10 read together with the sixth-paragraph E-level condition.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f3] The public-sector accelerated 1 January 2028 rule (with community and subsidised education carve-out) appears in the same version, not later legislation. A vague limitation does not adequately identify the earlier date or distinguish current legal force from future obligation.",
+          "proposedCorrection": "Record 2030 baseline and 2028 exception with exact actor/use scope and education carve-out, without asserting a 2026 minimum-label duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing now states the 2030 baseline and the 2028 date for public buildings and listed public users, excluding community and subsidised education buildings; a limitation says no duty applies before those dates.",
+          "resolutionEvidence": ["e1", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rules on the form and content of the demolition notice (art. 9.2.6/3, fifth paragraph)"
+      ],
+      "notes": "Art. 9.2.6/3 version 1508362 (only archived version) read in full with art. 9.2.10 (1483087) and art. 9.2.7/0 (1536415). Actor corrected; 2028 public date moved to timing; demolition, EPC-at-construction and art. 9.2.10 exceptions added; art. 9.2.7/0 extension added as condition. Kept as one record: the exceptions qualify the single label-E duty. The demolition exemption is also held in lk-c8fc7cc6 (unassigned, not edited)."
+    },
+    {
+      "propositionId": "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+      "inputSha256": "e6ec894e09c662e155ebcafafe80867fa49fbda764606fe588086116a252d50f",
+      "outputSha256": "9d1c15d35e074a70f8cb61b8b2f1ac685a3ab602628c7ea73e1fde80b55bd688",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] The current July 2025–December 2026 version and Article 66 transitional applicability are described, but the transition and later successor are not evidence-bound, and the operative claim can be retrieved without its temporal limitations.",
+          "proposedCorrection": "Add primary article 66 evidence p-1ba85ef08a11d2f6708239f4 and a digest-verified successor relationship; distinguish the current version from its continued application to qualifying 6.4.1/5/2 §§1,2,4 applications before 1 January 2027. Do not equate archive end date with universal repeal.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 66 (p-1ba85ef08a11d2f6708239f4) bound as e2; timing distinguishes this version (1 July 2025 to 31 December 2026, kept for art. 6.4.1/5/2, §§ 1, 2 and 4 applications before 1 January 2027) from the successor lk-ffd6353d. No SUPERSEDES edge: the graph has no version-succession type and SUPERSEDES would mark this still-applicable version as replaced.",
+          "resolutionEvidence": ["e1", "e2", "p-1ba85ef08a11d2f6708239f4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f2] The actor/action says 'identified premium or housing allowance' without identifying the subsection and the pre-July 2025 housing allowance regime in the operative claim.",
+          "proposedCorrection": "Specify exact subsection and housing-code book/part/title/chapter, previous invoice or invoice portion used for calculation, prior application date strictly before 1 July 2025, and similar premium under this subsection.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action names the subsection and the Codex Wonen allowance (book 5, part 5, title 3, chapter 1, as in force before 1 July 2025); condition states the strictly-before-1-July-2025 application.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Both Opus reviews PASS without findings; the GPT-6.2 MAJOR finding is resolved by binding art. 66 of the decree of 29 May 2026 as evidence and stating the version period and transitional scope in timing. Formal review set to null because the digest changed."
+    },
+    {
+      "propositionId": "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+      "inputSha256": "3fd80fdd40f6806a965d45a755e245894600fc5f7591c62b2899f4fb8411697a",
+      "outputSha256": "161218982f65c936e01c45bac88853535a2a7159733a6bf4102edc9f46bbb608",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f1] Art. 6.1.9 §3 is an exception to §2's certificate-holder measurement requirement in the green certificate calculation regime. Art. 6.2/3.11 also incorporates art. 6.1.9 for renewable electricity reporting. The record can be read as a general exemption from electricity metering.",
+          "proposedCorrection": "State the exact §2 derogation and certificate calculation/reporting context, identify the certificate holder and link art. 6.1.8 and the cross-reference in art. 6.2/3.11. Exactly 10,000 kWh is not within the strict less-than exception; do not infer general grid-meter exemption.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action names the § 2 derogation (certificate holder's measurement), conditions give the art. 6.1.8 certificate-calculation context, the art. 6.2/3.11, 1° cross-reference (whether § 3 reaches that reporting stays unknown) and that it is no general grid-metering exemption; EXCEPTION_TO lk-5c0d8e29 (§ 2 duty) added.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee5bfec3390607e8faf7d0ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c76c767d4ec196f4e06f9fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 6.1.9 version 1414441 (only version) read with arts. 6.1.8 and 6.2/3.11. Record now states the § 2 duty it derogates from, the certificate-calculation context, the 6.2/3.11 cross-reference and that 'less than' excludes 10,000 kWh; EXCEPTION_TO lk-5c0d8e29 added; schema migrated to 1.2.0 for the relationship."
+    },
+    {
+      "propositionId": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+      "inputSha256": "0b56a3a95ec918cf8c781829f1604716040c8a7db633057cb2831dc6ab93c3f0",
+      "outputSha256": "417b51fed1baf301a37c93912440f90e00452163e0ad8148f66e6351bbbcf763",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] All three evidence IDs are attached to every element although each element is supported by one specific paragraph; and the underlying art. 9.2.10/2 obligation (user of a public building of at least 250 m2) is not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Attach e1 to the condition and first timing clause, e2 to the exception, e3 to the 1 February 2024 submission clause, and mention art. 9.2.10/2 as the obligation derogated from.",
+          "rootCause": "OTHER",
+          "resolutionNote": "e1 on condition and first timing entry, e2 on the exception, e3 on the 1 February 2024 entry; art. 9.2.10/2 named and linked.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Each claim cites e1, e2 and e3 together although the floor-area condition is only in e1, the lapse rule only in e2 and the 1 February 2024 submission date only in e3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind each claim to its own evidence item.",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f1] The 500 m² upper threshold is a derogation from art. 9.2.10/2 public-display duty, whose underlying trigger is at least 250 m² in the retrieved version. It is not a general EPC acquisition or display exemption for all public buildings ≤500 m².",
+          "proposedCorrection": "Link the existing display-obligation proposition lk-dedd4148-b177-461e-9a75-4565f64faa8e after verifying its dated applicability. Specify valid certificate, display context, expiry and separate energy-expert submission actor; preserve historical-only retrieval.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition states the derogation from the art. 9.2.10/2 display duty (user of a public building of at least 250 m2; 500 m2 included), EXCEPTION_TO lk-dedd4148 added, energy-expert submission actor and the end of the window on 1 January 2025 stated.",
+          "resolutionEvidence": ["e1", "e3", "e4", "p-817b2f4ff9f0fcb02cfaf197"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 12.3.23 version 1431035 and art. 9.2.10/2 version 1483140 (only versions). Each element now bound to its own paragraph; derogated display duty (at least 250 m2) linked by EXCEPTION_TO lk-dedd4148; expired window stated. Schema migrated to 1.2.0 for the relationship."
+    },
+    {
+      "propositionId": "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+      "inputSha256": "a85a277df04d756e94ee301de2f5f1f6f729add045ebd63290ec12881aee2b7d",
+      "outputSha256": "4e63bfe89e338c46a0394df3def639c3db043ec08fe200accdc4280f5abd68f0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The last sentence delegates to the minister the technical characteristics of the installations for which data must be provided; that implementing rule is not archived, so the precise reporting content (and possibly the installations covered) remains unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "Ministerial rules determining the technical characteristics under Energiebesluit art. 10.1.4 (not archived)",
+          "proposedCorrection": "Add a limitation that the reportable technical characteristics are set by ministerial rule not archived, and that scope may depend on it.",
+          "resolutionNote": "Condition and actor state that the installations covered depend on ministerial technical characteristics that are not archived, so scope and format stay unknown.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f1] Art. 10.1.4 delegates technical characteristics and arts. 10.1.7–9 prescribe implementation dependencies for classification, units, reporting method and quality. Deadline and source/production categories are otherwise supported.",
+          "proposedCorrection": "Link applicable reporting rules, preserve the two reporting time bases and distinguish this renewable installation rule from CHP/self-generation rules without assuming exclusivity.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Arts. 10.1.7 to 10.1.9 bound; the two time bases are split; CHP (10.1.3) and self-generation (10.1.5) records named without assuming exclusivity.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e6d23f4e92e95f6eab8467f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999927bcc6a1f7ec77eedff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3305feeb50e6518f6056a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f2d555721668d4f415991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-170fe3156cddfcfb9cc5177b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb76970b21dc5f7671a448be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rules under Energiebesluit arts. 10.1.4, 10.1.7 and 10.1.8 (technical characteristics, format, reporting method)"
+      ],
+      "notes": "Only MINOR findings; fixed rather than left blocked. Art. 10.1.4 version 1414536 (only version) read with arts. 10.1.3, 10.1.5, 10.1.7 to 10.1.9."
+    },
+    {
+      "propositionId": "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+      "inputSha256": "6ea6f9df4680f1fe658e09b6c90b5ccf95bfc6aa8e1a1975bfcad8b268c36efb",
+      "outputSha256": "955734cc9e483c479d24e30355dd2c8fc8afb69ff9aee751628c8cc4783fe24d",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261214-1952 f1] The narrow enabling-power reading matches art. 9.1.32/2 and distinguishes contractor-specific art. 9.1.32/1 in prose. Actual applicable annex calculation scope and implementing quality-control instruments remain unverified.",
+          "proposedCorrection": "Bind the relevant annex/implementing context or explicitly retain as a non-self-executing reference; link the contractor counterpart without conflating reporters, contractors and control organisations.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Kept explicitly as a non-self-executing enabling power; contractor counterpart art. 9.1.32/1 (lk-d3b6a51c) named without conflating reporters and contractors; implementing instrument not identified, stated as unknown.",
+          "resolutionEvidence": ["e1", "p-b6510ac1d79bfd4a053b6b23"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-306f98a9b89c289a9f38de43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6510ac1d79bfd4a053b6b23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any ministerial implementing rule under Energiebesluit art. 9.1.32/2 (none identified in the archive)"
+      ],
+      "notes": "Both Opus reviews PASS. GPT-6.2 MINOR handled: title clarified as an enabling power; contractor counterpart lk-d3b6a51c named; no implementing provision for art. 9.1.32/2 found in the archived ministerial decree of 28 December 2018, so its application stays UNKNOWN."
+    },
+    {
+      "propositionId": "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+      "inputSha256": "9431fb6d03b4fe008f9fbfc4a8280a53590881bcca323f6e0c64ad09b90c15c7",
+      "outputSha256": "e5c89c8946513865f7080829e0f014204e06f38b4861f985b01143cf00440f3e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The last subparagraph of para. 4 lets the minister extend the 1 March 2021 deadline three times by one month; the timing states 1 March 2021 as absolute.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the minister could extend the 1 March 2021 deadline up to three times by one month (extension decisions not archived).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing adds the ministerial power to extend three times by one month; extension decisions not archived, so the actual final date stays unknown.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The same paragraph lets the minister extend the 1 March 2021 deadline three times by one month; the record omits this, though the window is expired in any case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention the possible ministerial extension (at most to 1 June 2021).",
+          "resolutionNote": "Same as Opus a f1 (at most to 1 June 2021).",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f1] Art. 7.8.1 §4 permits the minister to extend the absolute 1 March 2021 filing date three times by one month. The quoted base deadline is correct but the absolute wording omits this discretionary power.",
+          "proposedCorrection": "Include the extension power, keep the three-month registration-relative deadline distinct, and verify any actual ministerial extension instrument before determining a historic final deadline. Distinguish from the 2024 premium scheme.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f1; the three-month registration-relative deadline is a separate timing entry.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261213-1922 f2] §2 limits the 2019 premium cohort to vehicles ordered by 31 December 2019; §1 sets eligible persons/vehicles. Registration deadline is not sufficient eligibility.",
+          "proposedCorrection": "Link historic cohort and eligibility clauses; do not infer a new application route or current award.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor states the § 1 eligible persons and vehicles; condition adds the 2019 order-by-31-December-2019 rule; limitation says no current right or application route.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3342228a84fffcffffd85784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da4ce7163bef03e76fe7f2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4262eecbafdc42486b36f221",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a917db3e2b4207e53e6fafd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any ministerial decision extending the 1 March 2021 deadline (not archived)"
+      ],
+      "notes": "Art. 7.8.1 version 1414502 (only version). Extension power, eligibility of § 1, 2019 order cohort and period of the closed scheme (premium years 2016 to 2019; last registration 1 March 2021, at most 1 June 2021 if extended) added; repayment/notification of § 5 left to lk-1a917db3."
+    },
+    {
+      "propositionId": "lk-33906a1a-0bb3-4e59-944f-fdba85b7f304",
+      "inputSha256": "be36ba0a5acedaa68d9d8771e791513e008394381e55021edc7d044a89464e57",
+      "outputSha256": "c5ba8547fdd2383bf07b486617ae530409e5461e8dd994f04a11c8803c98bc88",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record does not say who grants the exemption. Art. 9.1.30 para. 4 provides that the minister, after VEKA advice, sets the general exemptions referred to in art. 9.1.22/1; any implementing ministerial decision is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: exemption only through a general ministerial exemption under art. 9.1.30 para. 4 (after VEKA advice); the implementing decision is not archived, so whether a given building is exempted stays UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now names the minister after VEKA advice (art. 9.1.30, § 4) as the authority setting general exemptions; not automatic.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f1] The record names buildings as actor and does not say who grants the exemption; art. 9.1.30, §4 (version 1546001, from 2026-07-20) provides that the minister, after VEKA advice, sets general exemptions under art. 9.1.22/1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the minister (after VEKA advice, art. 9.1.30 §4) as the authority that may set the exemption; keep 'not automatic'.",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] The enabling Energy Decree article 11.1.4, 8° restricts agricultural building exemptions to buildings not intended for habitation. Article 9.1.30 §4 confers general exemption power on the minister after VEKA advice. The proposition omits these boundaries and might be misread as a self-executing exemption.",
+          "proposedCorrection": "Bind the enabling non-residential scope, ministerial power, and distinguish low-energy buildings from agreement-sector buildings; do not make a blanket individual entitlement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition binds Energy Decree art. 11.1.4, 8° (agricultural buildings not intended for habitation); the two building categories are kept distinct and no blanket entitlement is stated.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f2] Existing proposition lk-0cf09d12-dd58-4d4d-a426-fa0d67248010 addresses implementing ministerial article 54. Overlap is contextual, not necessarily duplicate: ministerial exemption differs from statutory enabling power.",
+          "proposedCorrection": "Reconcile the current ministerial text and statutory hierarchy and link the existing implementation record where valid; retain separate enabling and implemented claims unless equivalence verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation names lk-0cf09d12 (ministerial decree art. 54, low-energy agricultural buildings) as the implementing rule, not a duplicate; no general exemption for the policy-agreement category found, stated as unknown.",
+          "resolutionEvidence": ["e1", "p-f769ea18e0e9b6bf410e5858"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-861e5094a466b0dcb66f7439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 9.1.22/1 version 1483052 read with art. 9.1.30, § 4 (1546001, from 2026-07-20) and Energy Decree art. 11.1.4, 8° (1445195). Authority and non-residential statutory limit added; implementing ministerial art. 54 record lk-0cf09d12 named as distinct. Formal review set to null because the digest changed."
+    },
+    {
+      "propositionId": "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b",
+      "inputSha256": "b9ccb866281837e6389fede3c9e9d3c3cb2443be93511d492fd369103e6d7863",
+      "outputSha256": "fdfdb556fee16ada52c1cd2ac85d5d5e1886634fd8e314030d536bee3cf26034",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1012-20261214-1952 f1] Art. 8.6.3 permits a test after substantial changes and specifies delegated annual training conditions. Annual attendance and illness/maternity derogation are correct but do not determine recognition status on their own.",
+          "proposedCorrection": "Link art. 8.6.2 and applicable ministerial conditions; state the substantial-change test is discretionary, not automatic. Preserve at least three consecutive months for illness.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition binds art. 8.6.2, 1° and 2°; the test after substantial changes is stated as a ministerial option; limitation says annual training alone does not decide recognition status.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54e87fd1211c56b3e417f63d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-632a6211d8bd1f3e00a9dd76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial conditions for EPB reporters' annual training (ministerial decree of 28 December 2018, not verified for this record)"
+      ],
+      "notes": "Both Opus reviews PASS without findings; GPT-6.2 MINOR fixed: art. 8.6.2 persons and the discretionary test after substantial changes added; illness derogation (at least three consecutive months) kept non-automatic."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8423 propositions; no error; assigned records only ENDS_SOON warnings where a quoted version ends 2026-12-31 (lk-23aa11d8 definition evidence, lk-2d4d15d5 by design)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w22/stage-imp/run-lr5-opus-w22-0833-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ae41e0ca4d9bca07ea85c058",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-ae41-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:16:06Z",
+  "completedAt": "2026-12-16T23:19:22Z",
+  "assigned": [
+    "lk-39c9e953-6784-4cda-82e2-6f2358b91764",
+    "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+    "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+    "lk-3d4a9b70-b5f7-4a82-9d10-ce6f183b52a7",
+    "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+    "lk-3fb0bfc9-f87b-47c5-8cb6-d59f6d923e83",
+    "lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6",
+    "lk-42232b72-8cac-4a4b-a0f8-6d76d4e5f6a7",
+    "lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6",
+    "lk-457de112-1298-4c75-a50d-a413d4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-39c9e953-6784-4cda-82e2-6f2358b91764",
+      "inputSha256": "63c517f21ff56428ddfaa3b8c8ac38d4f52147b6ef9ec91ab65a28bc187976e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Selected project' does not name the scheme: art. 7.11.3 § 4 (version 1526516, from 2025-05-20) applies to projects selected in a call under chapter 7.11 (new solar installations above 25 kW inverter AC power or onshore wind turbines above 10 kWe up to 300 kWe, art. 7.11.1 § 1). The 60-day filing deadline and one-year exclusion are in the sibling record lk-8ad10d4e; release and forfeiture of the security are in art. 7.11.4 § 5.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the condition as 'project selected for support in a VEKA call under Energiebesluit chapter 7.11 (art. 7.11.1)' and mention that release/forfeiture follows art. 7.11.4 § 5.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecf43a8fbdd277a399c90840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b719c1c8ac02a8a777a3f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-334463479cb2deee4dc8f1bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "63c517f21ff56428ddfaa3b8c8ac38d4f52147b6ef9ec91ab65a28bc187976e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may apply for call support for a solar installation on its own premises and would then owe the security.",
+        "blind": true
+      },
+      "notes": "Quote, 7.5% and EUR 2,000 floor verified against the current version 1526516 (no end date, no future version, not amended by the BVR of 29 May 2026)."
+    },
+    {
+      "propositionId": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+      "inputSha256": "3025f5bd17aaf14e61cf6d9ce949b95b861f7f47026ad108f47481899b2c424f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty. Art. 6.5.13 is in the section on the enterprise energy audit whose scope is art. 6.5.9 (establishments with final energy use between 0.05 and 0.1 PJ/year, or establishments of large enterprises below 0.1 PJ/year); art. 6.5.10 (version from 2026-01-08) sets the audit deadlines and lets building units with a valid non-residential EPC be left out. The 13% threshold is an internal rate of return after taxes (art. 6.5.13 § 2, 7°). Non-execution can lead to recovery under art. 6.6.5 for undertakings with a cost limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 6.5.9 scope condition, 'after taxes' to the quantity, and a note on the art. 6.6.5 consequence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-519122bbe2a53caaeb48415c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670e3e732736b3fe627c7028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55662e5c07b8ced7c9276bc6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3025f5bd17aaf14e61cf6d9ce949b95b861f7f47026ad108f47481899b2c424f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company establishment within the art. 6.5.9 energy-use or large-enterprise scope must hold an enterprise energy audit and implement its measures.",
+        "blind": true
+      },
+      "notes": "Quotes verified against current version 1454241 of art. 6.5.13 (no end date, no future version)."
+    },
+    {
+      "propositionId": "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+      "inputSha256": "145f1aa17c3a4a24d2306b505d462a539d1bc575602470ebbbf9f5c72bd69379",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-170fe3156cddfcfb9cc5177b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "145f1aa17c3a4a24d2306b505d462a539d1bc575602470ebbbf9f5c72bd69379",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to heat or cooling network operators, which an ordinary Belgian construction company is not.",
+        "blind": true
+      },
+      "notes": "Quote and dates verified against current version 1414534 of art. 10.1.1/1; first-report date 1 July 2019 is historical; data list items 1-6 not in this record as stated in limitations."
+    },
+    {
+      "propositionId": "lk-3d4a9b70-b5f7-4a82-9d10-ce6f183b52a7",
+      "inputSha256": "0ad6fd68b37f69df4497dc47b2805e9151b2aa8ce17a14e936ad654573210d72",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines two obligations with different actors: repayment of the premium by the person in § 1, second paragraph, 1° or 2° (first paragraph of § 5) and notification of VEKA by the owner, lessee and leasing company when ownership or the lease ends (second paragraph of § 5). The protocol requires a distinct actor to get its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) repayment by the premium recipient on disposal within ten years of registration (except transfer of the real property), on lease termination within ten years of the lease start, or on non-compliance with the § 3 first-paragraph technical conditions; and (b) notification of VEKA by the owner, lessee and leasing company on end of ownership or lease.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The scheme closed: art. 7.14.1 § 1 grants the premium until 31 March 2023 to natural persons (including self-employed) and, under § 6, to investors in buildings on private distribution networks. The ten-year repayment period therefore runs until about 2033 for awarded premiums.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the award window (until 31 March 2023) and recipient categories in the conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cea9718b9d51d70189c5fb6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4b8ac99435bf3180f9c0d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00c8c9861e5cd9fa2d488979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ad6fd68b37f69df4497dc47b2805e9151b2aa8ce17a14e936ad654573210d72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A self-employed builder or an investor under § 6 who received the premium remains bound by the repayment rule for ten years.",
+        "blind": true
+      },
+      "notes": "Quotes verified against current version 1465047 of art. 7.14.1."
+    },
+    {
+      "propositionId": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+      "inputSha256": "5aa5567939945d1dc3a02218d728a54db383b79a19b16212299a2e55983402dc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 6.5.13 § 2 requires the audit to contain at least all eight listed elements; the record covers only 1° to 4° and omits 5° (list of measures), 6° (per-measure cost, savings, payback and after-tax IRR), 7° (list of measures with IRR of at least 13% after tax) and 8° (chronological implementation plan). No other record cites this passage, so the record misstates the minimum content.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Include elements 5° to 8° (or split them into linked sibling records) and drop the 'partial list' wording.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Under art. 6.5.11 the audit is carried out by accepted energy experts on the initiative and responsibility of the operator; the operator (exploitant) of an establishment within art. 6.5.9 scope is the responsible actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of an establishment within art. 6.5.9, with the audit prepared by accepted energy experts.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54e038c3de83a30a046b07e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d9c82d546a37dd893aeaccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-519122bbe2a53caaeb48415c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5aa5567939945d1dc3a02218d728a54db383b79a19b16212299a2e55983402dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company establishment within the art. 6.5.9 scope must have an enterprise energy audit with this content.",
+        "blind": true
+      },
+      "notes": "Quotes verified against current version 1454241; § 1 quality conditions also apply."
+    },
+    {
+      "propositionId": "lk-3fb0bfc9-f87b-47c5-8cb6-d59f6d923e83",
+      "inputSha256": "6abb6098832c27681f24716d199dfc9b9991caf54b5d64765b07636cc3b28ce6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The deadline record has an empty timing array; the six-week period is only in the action. Under art. 6.2/1.1 the period in art. 6.2/1.7 § 1, fifth paragraph does not start until requested information is complete. Under the transitional note to version 1526507 (BVR of 2 May 2025, art. 16) the amended first paragraph applies only to projects without a banding factor request before that decree took effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move 'within six weeks after receipt of the information' to timing and add the art. 6.2/1.1 suspension and the project-specific (art. 6.2/1.7 § 1 categories) scope.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad4bc4bb137cf2ddbb61f370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c618555dacf9fc1322c65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ee3c456c1540db4c9b53bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6abb6098832c27681f24716d199dfc9b9991caf54b5d64765b07636cc3b28ce6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The actor is VEKA; a construction company is at most an applicant for a project-specific banding factor.",
+        "blind": true
+      },
+      "notes": "Quote verified against current version 1526507 of art. 6.2/1.7 § 1, fifth paragraph; minister validation is in sibling lk-899d0a76."
+    },
+    {
+      "propositionId": "lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6",
+      "inputSha256": "5fcf55f2e3710a9a2e19830cd1fc64a1dfd8a3b308cbcea56a3060d871ee1991",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a5ed49797f116a9d5936511",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4137d31837857678c1c56bf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd4f28435de16d6758d8d10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree fixing the data in the draft REG report (not identified in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "5fcf55f2e3710a9a2e19830cd1fc64a1dfd8a3b308cbcea56a3060d871ee1991",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to electricity distribution system operators and the local transmission system operator.",
+        "blind": true
+      },
+      "notes": "Quotes verified against current version 1448009 of art. 6.4.15 § 1; the BVR of 29 May 2026 amends referenced arts. 6.4.1/5/2 and 6.4.1/6 from 1 January 2027 but not art. 6.4.15."
+    },
+    {
+      "propositionId": "lk-42232b72-8cac-4a4b-a0f8-6d76d4e5f6a7",
+      "inputSha256": "91086f89fe4a9b2376b060b1b1a72abd1c89fe12944f17b04312ad395037cdb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff72407916100d19db0fa09e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42232b728cac8a4be0f86d76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02183b57d97204c6c5b205ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "91086f89fe4a9b2376b060b1b1a72abd1c89fe12944f17b04312ad395037cdb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical premium: applicants had to register before 1 January 2023 (art. 6.4.2 § 3), so it creates no current right or duty.",
+        "blind": true
+      },
+      "notes": "Quote verified against current version 1449251 of art. 6.4.2 § 6; the premium is paid by the distribution operator under a public-service obligation (§ 1); limitations correctly mark it historical."
+    },
+    {
+      "propositionId": "lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6",
+      "inputSha256": "d00af95d6bd7d641a931e5a21019517eb37d50f83af4eac208c7cea2c736190e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Non-compliance does not block the project but tightens the required E-level by 10%, or from 2023 by 15% or 30% (art. 9.1.11 § 4). The exemption paragraph literally covers paragraphs two to six, which do not include the 2019 cohort in the eighth paragraph; the record states the exemption faithfully but should flag this drafting point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add the art. 9.1.11 § 4 consequence and a note on the exemption's paragraph range.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53f324a0dac107b847d713ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423535d35efda6188f7b01cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69297d33c7b22397b5547641",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d00af95d6bd7d641a931e5a21019517eb37d50f83af4eac208c7cea2c736190e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies building new non-residential units in Flanders (as builder-declarant or contractor) are directly affected by EPN renewable-energy requirements.",
+        "blind": true
+      },
+      "notes": "All 15 quotes and cohort values verified against current version 1454275 of art. 9.1.12/3 (from 2023-01-01, no end); 2025 cohort systems are art. 9.1.12/2 1° (solar thermal) and 2° (PV); the BVR of 29 May 2026 does not amend art. 9.1.12/3."
+    },
+    {
+      "propositionId": "lk-457de112-1298-4c75-a50d-a413d4e5f6a7",
+      "inputSha256": "2bb7a6752642ff9251de7a9f6dd74589e8ceed9e71dfef07b85c998161fa9517",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record joins two eligibility conditions in one: capacity above 10 kW for any guarantee of origin (first paragraph) and injection into an enumerated network only for tradable guarantees (second paragraph). Both are eligibility conditions with the same actor, so a split is optional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally split or state explicitly that the injection condition only applies to tradable guarantees.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ccf0f2c11504991d30384d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-457de11212980c75a50da413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f4d578e3d588ce1f8c0c03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2bb7a6752642ff9251de7a9f6dd74589e8ceed9e71dfef07b85c998161fa9517",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning a renewable electricity installation above 10 kW can apply for guarantees of origin.",
+        "blind": true
+      },
+      "notes": "Quotes verified against current version 1424854 of art. 6.2/3.10; thermal installations follow a separate 300 kW threshold."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

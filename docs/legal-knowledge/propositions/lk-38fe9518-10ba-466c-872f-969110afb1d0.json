@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-38fe9518-10ba-466c-872f-969110afb1d0",
   "kind": "financial",
   "title": "Walloon gas connection regulation ≥250 m³(n)/h (CWaPE-approved 26 March 2015), IX.a-IX.c: unless the offer sets other terms, the network user or its agent pays the full amount of the offer before the connection works are carried out; the connection may only be put or kept in service after full payment of the related invoices; other GRD invoices are payable within 15 days of receipt; a cancelled work request still costs the internal and external expenses incurred with a minimum of 5% of the offer",
@@ -96,7 +96,8 @@
     "Applies only to network users (URD) whose connection capacity is 250 m³(n)/h or more, i.e. large industrial connections, as defined in section I; smaller connections fall under a different operator regulation (for ORES below 250 m³(n)/h see ores-gas-connection-regulation-2014). The R.T. GAZ (Walloon government decree of 12 July 2007) prevails in case of conflict; it is archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text; whether it includes all later amendments was not verified) and was read for the follow-up of 10 December 2026: no provision on payment before connection works or on cancellation costs was found (searching for 'paiement', 'acompte' and 'annulation' finds only art. 124, § 1, 6, under which the access contract, not the connection contract, contains payment terms and any financial guarantees; an empty search does not prove absence); art. 15, § 1, 4 has the GRD publish its connection tariffs.",
     "Late-payment interest under the Act of 2 August 2002 and interruption 15 days after a registered formal notice (IX.d-IX.e, passages p-876aba77…, p-2eceb916…) were read and not made into a separate proposition.",
     "A contractor acting as the customer's agent ('mandataire') for the connection request should plan the connection date after full payment of the offer; Flie could show the payment as a precondition the office confirms, not as a fact it checks.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist.",
+    "LR5 improvement 2026-12-16: split after the blind reviews run-lr5-opus-w22-b78f-a and -b (ATOMICITY): prepayment before works (lk-62283e95), commissioning only after full payment (lk-6c5d6878), 15-day term for other invoices (lk-cd685ab2) and cancellation costs of at least 5% (lk-24e1322d), each with its contractual basis (R.T. Gaz arts. 87 and 90). This record is kept unchanged as history."
   ],
   "secondOpinions": [
     {
@@ -112,14 +113,15 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "af29d7bddc21a5b00f323e048c61d07ff6fd7222a515a23b4b513168577a7b78",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): the claims and quotes from the 2015 connection regulation are unchanged; main's limitation on what the R.T. Gaz search found only adds context. Operator conditions approved by CWaPE, not law."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four independently triggered contract terms of IX.a and IX.c (prepayment, commissioning after payment, 15-day term for other invoices, cancellation costs); split after the blind reviews run-lr5-opus-w22-b78f-a and -b. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-62283e95-be03-49f7-b3ee-94c5f68bdb3f",
+      "lk-6c5d6878-ccfb-492c-b1ad-5eeece511daf",
+      "lk-cd685ab2-5f42-4fa2-998b-8e717b402d80",
+      "lk-24e1322d-8e75-4189-b583-bf4c920bd634"
+    ]
   }
 }

@@ -1,0 +1,614 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-945795c96d78721ace2441ac",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-9457-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:52Z",
+  "completedAt": "2026-12-16T07:05:03Z",
+  "assigned": [
+    "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+    "lk-2542192b-616d-48ce-aa0a-c893107bb971",
+    "lk-6eb2b105-6b63-4789-91b1-6568a98c72a6",
+    "lk-7549aa6e-797a-4b00-8a50-637f785a7e1e",
+    "lk-81af1b60-17ac-432a-8eee-9c835fbd3900",
+    "lk-ab43e406-813f-435f-b551-730099501a93",
+    "lk-b3b8422c-4edf-4698-9e51-db878f51130a",
+    "lk-e2e91c92-d952-4ca1-a236-00b305854907",
+    "lk-f7e4af62-1b3d-4171-9607-d319da58ddbb",
+    "lk-f8963d75-a18c-48ba-ac62-115169a0138b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+      "inputSha256": "0b31eeac106308debbfdf01f7e15833e3e28fc2754278da1e5e09940e3ebeb34",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record states the fine as EUR 600 to 6,000 with no reading rule. Flemish art. 16 of the Act makes Book 1 of the Criminal Code applicable, and from 1 September 2026 the new Criminal Code Book 1 art. 78 (Act of 29 February 2024, archived) reads a special-law penalty of up to three years' imprisonment as a level 2 penalty and multiplies the statutory fine amounts by 8 (EUR 4,800 to 48,000 per foreign national, subject to the 100x cap), except for facts before its entry into force, where the criminal surcharges (opdeciemen) of the Act of 5 March 1952 apply. Stating the nominal amounts as the payable fine understates the exposure eightfold and the record is silent on the in-force reading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep the statutory text but add to quantities/timing: amounts are nominal; for facts from 1 September 2026 read under Criminal Code Book 1 art. 78 (level 2 penalty; fine x8 = EUR 4,800-48,000 per foreign national before the 100x cap); for earlier facts the opdeciemen of the Act of 5 March 1952 apply. Cite the archived criminal-code-book-1-introduction-act-2024-02-29 and Flemish art. 16 of the Act.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Flemish art. 14 of the Act allows the maximum penalty of arts. 12 to 12/4 to be doubled for a repeat offence within five years; not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation noting Flemish art. 14 (recidivism within five years: maximum doubled)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e275a8584fc15f557e39f99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b31eeac106308debbfdf01f7e15833e3e28fc2754278da1e5e09940e3ebeb34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Quote and Flemish variant (incl. 2023 'foreign nationals concerned' wording, in force 1 January 2024) verified; the decree of 19 June 2026 does not touch art. 12/1. Fine currency under the new Criminal Code is missing."
+    },
+    {
+      "propositionId": "lk-2542192b-616d-48ce-aa0a-c893107bb971",
+      "inputSha256": "c66e62d12ac31e81a527f414b12256b25fb10f27df7a046bb4cbc2b9092e08ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 12/4, §1, second paragraph, 2° as inserted by art. 6 was replaced by the decree of 27 June 2025 (art. 3; Justel marker in force 1 January 2026, shown as 'toekomstig recht') and amended by the archived decree of 19 June 2026 (art. 2; Justel in force 19 July 2026). In that version the due-diligence condition applies only where the direct (sub)contractor belongs to the risk sectors or activities the Flemish Government sets, the principal is added, private-purpose natural-person principals are excluded and the report is made in the manner the Government sets. Art. 6 itself entered into force only on 1 January 2026, the same day, so the 2023 wording the record presents as the operative rule (due diligence for every direct subcontractor) may never have applied unchanged. The record mentions only the principal addition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e12", "e13"],
+          "proposedCorrection": "Add to timing/limitations: the 2023 second paragraph, 2° was replaced by the decree of 27 June 2025 (not archived; Justel: from 1 January 2026) and amended by the decree of 19 June 2026 (archived, art. 2), limiting due diligence to risk sectors or activities set by the Flemish Government (arts. 79/1-79/3 of the government decree of 7 December 2018) and adding the principal; point readers to the consolidated art. 12/4 record for the operative rule and state the overlap on 1 January 2026 as unresolved where Justel's 'future law' label leaves the date uncertain.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 6, 1°, 4° and 5° also extend the predicate offences in §§1-3 to art. 12/1, §1 of the Act and art. 22, 1° of the decree of 15 October 2021 (foreign self-employed), and let inspectors prove knowledge by any means instead of the art. 12/7 notification; the summary omits these changes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention the extension of predicate offences and the change in proof of knowledge, or state that the record covers only art. 6, 2° and 3°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac207e467a7acdb71edbf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0724e43c5aaba6361f3440eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8095ef04504b79054e1ff000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-386eb0535ffd1a70e846ea91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa1d542ac38580a180ce8b8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c607e6fe65e626959511db39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4c27cd412b82bfefc07df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd93c4d1190dfdc98c4752b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending art. 12/4 of the Act of 30 April 1999 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c66e62d12ac31e81a527f414b12256b25fb10f27df7a046bb4cbc2b9092e08ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 6 wording, art. 15 deferral and the government decree dates (1 January 2025 replaced by 1 January 2026 by the decree of 20 December 2024) verified against archived texts."
+    },
+    {
+      "propositionId": "lk-6eb2b105-6b63-4789-91b1-6568a98c72a6",
+      "inputSha256": "0fd0f30d7da4513ad1fd432c2747e3001a6875b8d8f0818a1e4097a4c89ca34f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. 13, §1 (mandatory withdrawal) was not read, but it is archived in the same version and supplied as context; the second exception sentence (1° e) and f) and 4°) is summarised without its own quote.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Update the limitation and add a quote for the second exception sentence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-203c8bd2208d55c4e00a2641",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-137c4f67df64ff1ee7ea98da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3c4496ec3b91ffe39abfd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0fd0f30d7da4513ad1fd432c2747e3001a6875b8d8f0818a1e4097a4c89ca34f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 13, §2 (version 1535531 from 1 January 2026) matches; art. 17, 3° is the Blue Card category; amendments of 28 November 2025 (directors, grounds e) and f)) reflected."
+    },
+    {
+      "propositionId": "lk-7549aa6e-797a-4b00-8a50-637f785a7e1e",
+      "inputSha256": "84f75fc05c29244fd22d1d92d59fbc49ca3421d85272d3a2e5f233ca581dc10e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The title-block note of the federal repeal by the Act of 9 May 2018 (except young au pairs) explains why the unmarked federal articles no longer apply and the regional variants govern; it is left uninterpreted. The Brussels ordinance of 1 February 2024 is archived (brussels-economic-migration-ordinance-2024-02-01) although the limitation says it was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Explain the 2018 note and refer to the archived Brussels ordinance as the replacing instrument for Brussels."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b73071527318f5e476287704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ebd6ae9f0cab141cfb0f6ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cede6f62eac9388bf56ddfdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66ac7d49da23267eabb7c862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84f75fc05c29244fd22d1d92d59fbc49ca3421d85272d3a2e5f233ca581dc10e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Navigation record; title block, Brussels repeal from 1 October 2024 and text update to 9 July 2026 verified."
+    },
+    {
+      "propositionId": "lk-81af1b60-17ac-432a-8eee-9c835fbd3900",
+      "inputSha256": "c7ddf3a847603f9220abecdf35968df574e0d741537a5bc268b28f8d829704ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 79/3 existed before 16 October 2026 (inserted by the decree of 24 October 2025) without the art. 30bis §7/§9 and tachograph limits added by the decree of 4 September 2026 (Gazette 6 October 2026, in force 16 October 2026); the earlier version is not mentioned and the 16 October date rests on version metadata, not on a quoted entry-into-force provision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the 30bis and tachograph limitations apply from 16 October 2026 under the decree of 4 September 2026 and that a broader list applied before."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c7ddf3a847603f9220abecdf35968df574e0d741537a5bc268b28f8d829704ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "List verified against art. 79/3 version 1550948 and the amending decree of 4 September 2026."
+    },
+    {
+      "propositionId": "lk-ab43e406-813f-435f-b551-730099501a93",
+      "inputSha256": "b2bb8ed583e54b2755cd52b5ebea2cca34a1aacf507b444e47cc7232e7091e4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The new Criminal Code Book 1 (Act of 29 February 2024) is archived and in force from 1 September 2026; its chapter 5 is 'civil provisions and security measures' (art. 66: no civil liability for another's fine), whereas old Book 1 chapter V concerned recidivism. Both readings are now checkable, and art. 78 (conversion of special-law penalties) reaches the Act through this article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record both readings of 'chapter V' (old recidivism chapter; new chapter 5 civil provisions) and note that from 1 September 2026 Book 1 of the new Code, including art. 78, applies."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ad104335a4eec8aea4ed0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599c6db4cbefc28d16480e9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b2bb8ed583e54b2755cd52b5ebea2cca34a1aacf507b444e47cc7232e7091e4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Text and 1 January 2024 entry into force verified."
+    },
+    {
+      "propositionId": "lk-b3b8422c-4edf-4698-9e51-db878f51130a",
+      "inputSha256": "402e7de4d757ff8b8ac8c6181f75275c8833d733c0a1492560705b0a06473628",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Collecting these data is the way to satisfy the condition for exemption from chain-liability penalties under art. 12/4, §1, second paragraph, 2°, not a free-standing obligation; the posted-service case also covers self-employed provision under art. 2, §2, 5° of the government decree of 17 December 2021, which is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the duty operates as a condition for escaping liability, and add the self-employed service reference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f882754dde995e535a26d74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c799f37a2e86833777f1ccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9947f33c55b16efd6543dbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bf9b0d4b847b8a67d89ca2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "402e7de4d757ff8b8ac8c6181f75275c8833d733c0a1492560705b0a06473628",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 79/1 version 1550946 from 16 October 2026 and the amending decree of 4 September 2026 verified."
+    },
+    {
+      "propositionId": "lk-e2e91c92-d952-4ca1-a236-00b305854907",
+      "inputSha256": "5055ae82a21677a19b3201f2ded70e22ae66e7603597e063e028ea2c9c492812",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e58c01e2e1c031e2bb117e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd8a2366ca09cea18fa150a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-203c8bd2208d55c4e00a2641",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a330f3ce496a8f0b1f1cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3bd110eb5969adf722977c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-019cd8e06bc0c52c2d6def8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5055ae82a21677a19b3201f2ded70e22ae66e7603597e063e028ea2c9c492812",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 12, §2 version 1535530 from 1 January 2026 and the decree of 28 November 2025 (in force 1 January 2026; transitional rule for applications filed by 31 December 2025) verified."
+    },
+    {
+      "propositionId": "lk-f7e4af62-1b3d-4171-9607-d319da58ddbb",
+      "inputSha256": "117aacfbd81cef261763623cbb7bf4d75b911889760bddb33cfc280248320dc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a3c4496ec3b91ffe39abfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-636753e6f7ee1dd094241618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d060d4bc5f0d0773a849e7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e6aad92c96d0198f0095d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737c3dedc4ea309cab12ea52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-019cd8e06bc0c52c2d6def8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d9b17eab3295adc1b1eaa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c43df715a0a672bab72ea35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88847a971819fdff33d935a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616c26cb9ca9badcb08aaee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb06ef3ec676e4edf2e9a00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "117aacfbd81cef261763623cbb7bf4d75b911889760bddb33cfc280248320dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 16, §2, 2° (all conditions) and art. 18 exemption verified; amendment of 28 November 2025 in force 1 January 2026."
+    },
+    {
+      "propositionId": "lk-f8963d75-a18c-48ba-ac62-115169a0138b",
+      "inputSha256": "96d6bd66185c0b2b7a4578c41cb188520eaaae1566f8f2e68f8e2c58416b389e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 8, 1°, a) (in §4, 3° 'geëist' replaced by 'gevraagd') is omitted; general entry into force of art. 8, 1° is 10 December 2023 but no date is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add the 3° wording change and the 10 December 2023 date for art. 8, 1°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34b79d2606ed83d6a7980276",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89e1152178f729ecb31a4f58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8095ef04504b79054e1ff000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-386eb0535ffd1a70e846ea91",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "96d6bd66185c0b2b7a4578c41cb188520eaaae1566f8f2e68f8e2c58416b389e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish foreign-workers rules apply to Belgian construction companies employing or subcontracting third-country nationals in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 8 and art. 15 verified; government decree of 26 April 2024 as amended sets 1 January 2026 for art. 8, 2°."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

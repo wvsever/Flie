@@ -1,0 +1,476 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b65025d4d4b5c09c97f4087",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-1b65-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "92064923ba1cfd0f4478f3f9bff242902a060848",
+  "startedAt": "2026-12-17T00:23:27Z",
+  "completedAt": "2026-12-17T00:26:43Z",
+  "assigned": [
+    "lk-9934b851-0df1-4f09-87f4-30d6aff14bdf",
+    "lk-9a881bc3-2435-42e8-9771-b639af403985",
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-9f4b032e-e63a-4b79-bc31-5a8d62fe41c9",
+    "lk-a0c9d1f0-a679-4e90-ba4d-8e65f02f2ce5",
+    "lk-a102b195-5775-4d71-a702-e491c3d4e5f6",
+    "lk-a13d95ef-c1ae-4d38-8f07-52d6b1a39e84",
+    "lk-a41a8213-268c-483a-ac13-ffbdd4e5f6a7",
+    "lk-a548ce3b-d3c8-4f52-8a09-e4d216b7c39f",
+    "lk-a5b52e29-9645-446b-a7c9-e6e6c3d4e5f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9934b851-0df1-4f09-87f4-30d6aff14bdf",
+      "inputSha256": "2f36e5e58ad479104ee5f63ff32e784a77bd4e249268e3a1179e5b19e74514ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-644e6de45eb2fe5f5dbd8c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f36e5e58ad479104ee5f63ff32e784a77bd4e249268e3a1179e5b19e74514ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Section III of chapter VII (PV obligation) covers only public organisations within Energy Decree art. 7.7.3, par. 1, third paragraph, not private construction companies.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 6.7.6 version 1471367 (from 24 June 2023, no end date, no future version; not amended by the decree of 29 May 2026). Scope rule within chapter VII 'PV-verplichting voor grote afnemers', section III. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-9a881bc3-2435-42e8-9771-b639af403985",
+      "inputSha256": "2470374ee263c67a12e46721949d44c78b26113dfe4b9285570ddea66cc7cf6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c0c51eff8096def971976610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2f452e1c888b94acbdb2224",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55e2b270ae257b11b6ec3ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1e38a6833b1061944e51a1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2470374ee263c67a12e46721949d44c78b26113dfe4b9285570ddea66cc7cf6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty falls on energy houses with a cooperation agreement under art. 7.9.1, not on construction companies.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 7.9.4, par. 2 (version 1483045 from 7 September 2023, no future version). The limitation correctly separates the minister's 31 March decision deadline (par. 3) and the par. 1 conditions. The 29 May 2026 decree (art. 26) changes only art. 7.9.1, par. 1 procedure for new cooperation agreements from 1 January 2027 and does not touch art. 7.9.4."
+    },
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "8fc90e5982ca094486049a990149c32f24d3be907d65324371433b966e187aa7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The rule concerns premiums under arts. 6.4.1/1 and 6.4.1/5, but those premiums could only be applied for until 28 February 2026 (art. 6.4.1/5, last paragraph: 'kunnen uiterlijk tot 28 februari 2026 worden aangevraagd'; art. 6.4.1/1 sets amounts only for applications filed up to 28 February 2026). The record presents the five-year bar without saying that no new application under these articles is possible, so it reads as a live restriction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: the premiums of arts. 6.4.1/1 and 6.4.1/5 could be applied for only until 28 February 2026, so the five-year bar no longer has practical effect for new applications; it matters only for assessing applications filed on or before that date.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The art. 66 transitional note (decree of 29 May 2026) concerns applications under art. 6.4.1/5/2, which the five-year bar does not cover; the wording of this paragraph is the same in version 1545978 from 1 January 2027, so the transition does not change this rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the paragraph reads the same in the 2027 version and that art. 66 has no effect on this rule; keep the successor link."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8fc90e5982ca094486049a990149c32f24d3be907d65324371433b966e187aa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the investor in a non-residential building eligible under art. 6.4.1/5, so the bar could apply to its own historic applications.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 6.4.1/6, par. 3, third paragraph, version 1527401 (1 July 2025 to 31 December 2026); identical in future version 1545978 (from 1 January 2027; the decree of 29 May 2026 amends only par. 5). Twin lk-8048817a is a version successor, not a duplicate; lk-28fa8957 is a compound record of the 2022 amending decree, not a duplicate."
+    },
+    {
+      "propositionId": "lk-9f4b032e-e63a-4b79-bc31-5a8d62fe41c9",
+      "inputSha256": "f0caa93d3f06354942073e01e031f08254b8ec9616adf58e24d66e1fd732a59c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 3/1.2.1, par. 2 is passive. The record's 'party responsible' could name the heat or cold network operator or the manager of a central source, who must have meters installed under Energy Decree art. 4/1.2.2, par. 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: the heat or cold network operator or manager of a central source serving several buildings or users (Energy Decree art. 4/1.2.2), as responsible for installed meters and heat cost allocators."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The separate duty in par. 1/1 (existing meters and allocators remote-readable or replaced by 1 January 2027) and the minister's power in par. 3 to set verification rules are not mentioned; any ministerial verification rules are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to par. 1/1 (separate record) and noting that ministerial verification rules under par. 3 are not archived and stay unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73c9c4ea8fe3bf3ca440fe5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e4da46093cc1883d3b01d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2e303788f2ecbb89c7511e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules on verification of meter accuracy under Energiebesluit art. 3/1.2.1, par. 3 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f0caa93d3f06354942073e01e031f08254b8ec9616adf58e24d66e1fd732a59c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of heat network or central source managers; a construction company is affected only as installer or if it manages such a source.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 3/1.2.1, par. 2, version 1407441 (from 7 November 2020, no future version, not amended by the decree of 29 May 2026). Art. 3/1.2.2 derogates only from par. 1."
+    },
+    {
+      "propositionId": "lk-a0c9d1f0-a679-4e90-ba4d-8e65f02f2ce5",
+      "inputSha256": "3562a0ae0f722f5806f8c3d8d1a58b693b3504da347bd793290d7928756c00bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor could name the covered parties: the person transferring a non-residential building in full ownership by notarial transfer (art. 9.2.8, par. 1, first paragraph) and the owner establishing or transferring a building lease or building right (art. 9.2.8/1, par. 1, first paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: transferor in a notarial full-ownership transfer, or owner establishing or transferring erfpacht or opstal, of a non-residential building or unit."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3562a0ae0f722f5806f8c3d8d1a58b693b3504da347bd793290d7928756c00bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that sells or grants erfpacht or opstal on its own non-residential building is covered by arts. 9.2.8 and 9.2.8/1.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 9.2.10/0, first paragraph, version 1483088 (from 7 September 2023, no future version; the decree of 29 May 2026 changes art. 9.2.11 only). The second paragraph (split, merger, takeover) is a separate rule. lk-c8fc7cc6 cites this passage only as context for a demolition exemption, so it is not a duplicate."
+    },
+    {
+      "propositionId": "lk-a102b195-5775-4d71-a702-e491c3d4e5f6",
+      "inputSha256": "fc34787743284905bda6b2df4a34f48dc969e322ddfc9e74044e03f70aefb02b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 3/1.5.1, par. 1 limits the whole cost-allocation article to apartment buildings and multifunctional buildings with a central heating, cooling or hot-water source serving several users in one building, or supplied from a heat or cold network or a central source serving several buildings. The record has no condition and its actor is generic, so it reads as a general rule for any heating or cooling cost allocation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies only to apartment buildings and multifunctional buildings with a central source serving several users in the building, or supplied from a heat or cold network or a central source serving several buildings (art. 3/1.5.1, par. 1); cite that passage as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record combines the 40-90% split, the variable-cost key, the fixed-cost key and two fallbacks, and every element binds all five evidence IDs. These are one coherent paragraph but each element should bind its own quote.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind each element to its own evidence ID (e1 split, e2 variable key, e3 fixed key, e4 allocator fallback, e5 cooling fallback)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-577e1d4283865f6b31f4876b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a102b19557759d714702e491",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4108ae0f699d92ff5f38e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc34787743284905bda6b2df4a34f48dc969e322ddfc9e74044e03f70aefb02b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The allocation duty falls on whoever allocates heating or cooling costs in covered apartment or multifunctional buildings, not normally on a construction company.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 3/1.5.1, par. 4, version 1407443 (from 7 November 2020, no future version, not amended by the decree of 29 May 2026). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-a13d95ef-c1ae-4d38-8f07-52d6b1a39e84",
+      "inputSha256": "527b395415106eb80445835003c6abf7de02932f00b8d9d60dba7745b748a92d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record says 'historical' but gives no period. Art. 6.4.1/1/3 allows activation from 1 January 2017 with a premium application; the underlying network-operator premiums of arts. 6.4.1/1 and 6.4.1/5 could only be applied for until 28 February 2026, so new activations appear no longer possible (inference; the article itself sets no end date).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the period: activation possible from 1 January 2017 together with a premium application; since premiums under arts. 6.4.1/1 and 6.4.1/5 could be applied for only until 28 February 2026, no new activation appears possible; the rule is relevant only to assess existing vouchers."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edc49953b2738e6c77ed594b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-819da9767a43ca892f0c21b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a5ed49797f116a9d5936511",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "527b395415106eb80445835003c6abf7de02932f00b8d9d60dba7745b748a92d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The voucher is for investors in dwellings and residential units connected before 2006; a construction company is not normally the investor.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 6.4.1/1/3, version 1447951 (from 1 July 2022, no future version, not amended by the decree of 29 May 2026). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-a41a8213-268c-483a-ac13-ffbdd4e5f6a7",
+      "inputSha256": "1fdfb44c1b25a426fd173062ce4776e5728811443f3accb5f722117d74d4dea2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Under art. 7.18.1 and 7.18.3 only non-commercial institutions (sector federations) can apply; 'applicant' is vague.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: non-commercial institution concluding a sector federation agreement (art. 7.18.1), applying after a ministerial call published in the Belgian Official Gazette (art. 7.18.3)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f35aa7198109dd0fb6092f82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a41a8213268cb83adc13ffbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial calls for sector federation agreements under Energiebesluit art. 7.18.3 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1fdfb44c1b25a426fd173062ce4776e5728811443f3accb5f722117d74d4dea2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Only non-commercial institutions apply; a construction company benefits only indirectly as a member of a sector federation.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 7.18.2, par. 1, version 1454269 (from 10 September 2022, no future version). Agreements last at most four years (par. 3). Calls and their budgets are not archived; whether a call is open is unknown, as the limitation says."
+    },
+    {
+      "propositionId": "lk-a548ce3b-d3c8-4f52-8a09-e4d216b7c39f",
+      "inputSha256": "2211a487148981196725f23c2c1e8e9f9aedd7a9bee5576d04480c7351e1044c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f380ab3853cfd86cdf42238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-938f2f7f640b3977928b83ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9c2b47bf43aa5c4ec08ba3a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2211a487148981196725f23c2c1e8e9f9aedd7a9bee5576d04480c7351e1044c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company running an establishment covered by the energy plan, enterprise energy audit or energy balance duties of chapter V is the operator whose data this article protects.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 6.5.23, version 1454252 (from 12 December 2022, no future version, not amended by the decree of 29 May 2026). Confidentiality, operator access and the anonymised-data derogation are one rule. Art. 6.5.24 (controller role, retention) is separate. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-a5b52e29-9645-446b-a7c9-e6e6c3d4e5f6",
+      "inputSha256": "9e290c1af6d58a278cc5d44960fb31da85e51be318cbc4b0cf7ea2d19def3443",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8511335ab901154ad0cf9339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5b52e299645c46b47c9e6e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3527158763e9c531f4962662",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9e290c1af6d58a278cc5d44960fb31da85e51be318cbc4b0cf7ea2d19def3443",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns a renewable production installation (e.g. rooftop PV) and applies for guarantees of origin is covered.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 6.2/3.3, par. 6, version 1381621 (from 17 August 2019, no future version; the 2027 future version of art. 6.2.3/1 is a different article). The condition correctly limits it to installations without a periodic re-inspection duty under par. 3, art. 6.2/3.14 or 6.2/3.16. No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

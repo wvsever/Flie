@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a204d28f-32f4-4e43-bb2c-32ca19b62b2d",
   "kind": "obligation",
   "title": "VLAREBO: transport to soil storage or treatment facility",
@@ -117,18 +117,10 @@
   "limitations": [
     "Unreviewed research from archived Codex version 1356563. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
     "No executable rule, eligibility determination or government submission.",
-    "Art. 173/1, § 2 exempts transport with vehicles under 3.5 tonnes maximum authorised mass from reporting, as a derogation from art. 173/1, § 1; whether that exemption also covers every transport reported under art. 190, § 2 is not settled by the saved text and stays unknown."
+    "Art. 173/1, § 2 exempts transport with vehicles under 3.5 tonnes maximum authorised mass from reporting, as a derogation from art. 173/1, § 1; whether that exemption also covers every transport reported under art. 190, § 2 is not settled by the saved text and stays unknown.",
+    "LR5 improvement 2026-12-16: split into two atomic successors, each with a SPLIT_FROM edge: lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c (transport report with the seven data items, art. 190, § 2, first paragraph; the reporting party is not designated by the text) and lk-dbc794ce-892f-4161-85cc-04ae8c833f57 (receipt report by the intermediate storage site, soil-cleaning centre or dredging-spoil facility, second paragraph). This record keeps its text, evidence and history otherwise; read the successors for the current rules."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1cc2f949-a294-424f-92f2-1da01744e317",
-    "propositionSha256": "cea7e21c8d25e8c660a1662654bb75c7cbacabbaaff4fc9f5addda448b80d783",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREBO art. 190 (version from 1 April 2019), all paragraphs, and art. 173/1 read; for works needing a technical report, transport to an intermediate storage site, soil cleaning centre or sediment facility is reported to the recognised soil management organisation with the listed data. A limitation now records that the reach of the under-3.5-tonne exemption of art. 173/1, paragraph 2, is not settled; the rule is core to the register entry's transport reporting."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
@@ -136,5 +128,13 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the transport report of VLAREBO art. 190, § 2, first paragraph with the receiving facility's separate receipt report (second paragraph); LR5 initial reviews (ATOMICITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+      "lk-dbc794ce-892f-4161-85cc-04ae8c833f57"
+    ]
+  }
 }

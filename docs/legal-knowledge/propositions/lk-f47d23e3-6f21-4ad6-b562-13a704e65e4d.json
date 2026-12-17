@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d",
   "kind": "definition",
-  "title": "RVA E74 and T71 guidance: eC3.2 calendar entries, with unemployment days left blank, V for holidays, A for other paid or unpaid non-working days, and the card confirmed and sent from the last working day",
+  "title": "RVA E74 and T71 guidance (not law): eC3.2 calendar entries, with unemployment days left blank, Z for incapacity, V for holidays and A for other paid or unpaid non-working days; the card is confirmed under art. 71ter, section 2, of the royal decree of 25 November 1991 at the earliest on the penultimate working day of the month (E74's 'from the last working day' is guidance)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
@@ -206,12 +206,12 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "From the last working day of the month the worker confirms the calendar and sends the card to the payment institution.",
-      "evidenceIds": ["e3"]
+      "text": "Royal decree of 25 November 1991, art. 71ter, section 2, third paragraph, applied to the temporarily unemployed by section 4: the worker meets the duty to sign and transmit the card by an electronic confirmation made at the earliest on the penultimate working day of the month (working days being all days except Saturdays, Sundays and public holidays), and earlier in two listed cases, one of them where the entries show that no benefits are claimed for the rest of the month. This is the default; the rule is held as its own record in lk-b7d28f99-a30a-4e86-8c76-54406e0d40ae.",
+      "evidenceIds": ["e13", "e14", "e15", "e16"]
     },
     {
-      "text": "The royal decree of 25 November 1991 (art. 71ter, § 2, applied to the temporarily unemployed by § 4) words the moment differently from the E74 sheet: the electronic confirmation is made at the earliest on the penultimate working day of the month (working days being all days except Saturdays, Sundays and public holidays), and earlier in two listed cases, one of them where the entries show that no benefits are claimed for the rest of the month. Both readings are recorded; neither is chosen here.",
-      "evidenceIds": ["e13", "e14", "e15", "e16"]
+      "text": "RVA guidance (E74, update of 1 July 2026; not law): from the last working day of the month the worker confirms the calendar and sends the card to the payment institution. This differs from the decree by one working day and does not change the decree's default (conflict 43 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d).",
+      "evidenceIds": ["e3"]
     }
   ],
   "quantities": [],
@@ -221,7 +221,8 @@
     "Source type: RVA/ONEM worker information sheet T71 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
     "9 December 2026 follow-up: arts. 71 and 71ter of the royal decree of 25 November 1991 and art. 41 of the ministerial decree of 26 November 1991 were read in the saved consolidated texts. The letters Z, V and A and what is entered under each are not in those articles (art. 40 of the ministerial decree leaves the content and model of the card to the management committee, and the card is completed according to the RVA's directions), so the calendar codes rest on the guidance.",
     "For Flie: this mapping explains why the worker's card and the company's absence records should tell the same story (holiday, sickness, catch-up rest), but Flie must not fill, prefill or send the card.",
-    "9 December 2026 follow-up: two official sources word the earliest confirmation day differently: art. 71ter, § 2, third paragraph of the royal decree says the penultimate working day of the month at the earliest; RVA sheet E74 (update of 1 July 2026, guidance, not law) says from the last working day of the month. E74's own example of a worker recalled on the last working day after already confirming and sending the card fits the decree. For Flie this matters only for an optional reminder; the decree is the legal instrument.",
+    "9 December 2026 follow-up, corrected 16 December 2026: art. 71ter, section 2, third paragraph, of the royal decree says the penultimate working day of the month at the earliest; RVA sheet E74 (update of 1 July 2026, guidance, not law) says from the last working day of the month. Under D-047877e9 the decree in force is the default and the guidance cannot change it; the difference is recorded as conflict 43 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, where a company may set its own value for an optional reminder. E74's own example of a worker recalled on the last working day after already confirming and sending the card fits the decree.",
+    "LR5 improvement 2026-12-16: following two blind Opus initial reviews (run-lr5-opus-w15-7e7b-a and -b, package lp-7e7b4176090b164ab966c075), the title and timing now state art. 71ter, section 2, as the default for the confirmation moment and E74's 'last working day' only as differing guidance; the confirmation rule itself is not duplicated but pointed to lk-b7d28f99-a30a-4e86-8c76-54406e0d40ae, so this record keeps the calendar codes (guidance) as its subject.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [

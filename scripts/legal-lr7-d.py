@@ -80,6 +80,46 @@ def route(row, q):
     return "DEFER_UNVERIFIED_SECTOR_SCOPE"
 
 
+def audit_metrics(rows):
+    """Report observations, not independent legal acceptance or dispatch authority."""
+    def aggregate(group):
+        improved = [r for r in group if r["currentRevisionChangeKinds"]]
+        complete = [r for r in group if r["currentAssessments"] and not
+                    (r["missingDimensions"] or r["unknownDimensions"] or r["conflicts"])]
+        dates = collections.Counter()
+        for r in improved:
+            dates.update({h["completedAt"][:10] for h in r["publishedHistory"]
+                          if h["phase"] == "IMPROVEMENT"
+                          and h.get("item", {}).get("outputSha256") == r["propositionDigest"]
+                          and h.get("item", {}).get("inputSha256") != r["propositionDigest"]})
+        return {
+            "population": len(group),
+            "currentlyRejected": sum(r["currentlyRejected"] for r in group),
+            "historicalAssessmentCoverage": sum(bool(r["assessmentHistory"]) for r in group),
+            "historicalAssessmentCoverageOfRejected": sum(
+                bool(r["assessmentHistory"]) and r["currentlyRejected"] for r in group),
+            "currentAssessmentCoverage": sum(bool(r["currentAssessments"]) for r in group),
+            "completeCurrentDimensionCoverage": len(complete),
+            "incompleteOrAbsentCurrentDimensionCoverage": len(group) - len(complete),
+            "currentConflicts": sum(bool(r["conflicts"]) for r in group),
+            "currentRevisionImproved": len(improved),
+            "improvedWithoutCurrentDigestFinalReview": sum(
+                not r["currentDigestFinalReviewResults"] for r in improved),
+            "improvedWithCurrentDigestFinalReview": sum(
+                bool(r["currentDigestFinalReviewResults"]) for r in improved),
+            "improvedWithExistingGateReady": sum(r["readinessVerifiedByExistingGate"] for r in improved),
+            "improvementCompletionDateObservations": dict(sorted(dates.items())),
+        }
+
+    return {"total": aggregate(rows),
+            "byPriority": {p: aggregate([r for r in rows if r["priority"] == p]) for p in PRIORITIES},
+            "formalLR7Acceptance": "NOT_ATTESTED",
+            "liveClaimEligibility": "NOT_EVALUATED",
+            "notice": ("Counts of matching published current-revision records, not all historical "
+                       "improvements, merge dates or verified LR7-D attribution. A final-review result "
+                       "or existing-gate pass does not establish formal LR7 acceptance.")}
+
+
 def reconcile(inventory, projection, cohort, history, read_record):
     report = lr7c.reconcile(inventory, projection, cohort, read_record=read_record, priorities=PRIORITIES)
     inv = lr7c.index(inventory["records"])
@@ -162,8 +202,98 @@ def reconcile(inventory, projection, cohort, history, read_record):
     report["routing"] = [{"route": k, "propositionIds": sorted(v)} for k,v in sorted(actions.items())]
     # Remove LR7-C's broad suggestion list; only this report's restricted routing is offered.
     report.pop("candidateRemediationPackages")
+    s["auditMetrics"] = audit_metrics(report["records"])
     report["completion"] = "NOT_ATTESTED"
     return report
+
+
+def acceptance_diagnostics(report, ledger):
+    """Conservative checklist for published, changed same-proposition revisions.
+
+    It consumes existing validated projections and the explicit finding ledger.
+    It cannot approve a proposition, authorize retrieval, or assess legal truth.
+    A clean checklist only means no blocker was found by these recorded checks.
+    """
+    if (report["baseCommit"], report["asOf"]) != (ledger["baseCommit"], ledger["asOf"]):
+        raise ValueError("acceptance inputs must share checkout and projection date")
+    findings = collections.defaultdict(list)
+    for observation in ledger["observations"]:
+        findings[observation["propositionId"]].append(observation)
+    diagnostics = []
+    for row in sorted(report["records"], key=lambda r: r["propositionId"]):
+        pid, digest = row["propositionId"], row["propositionDigest"]
+        history = finding_ledger.visible(row["publishedHistory"], report["asOf"])
+        changes = [h for h in history if h["phase"] == "IMPROVEMENT"
+                   and h.get("item", {}).get("outputSha256") == digest
+                   and h["item"]["inputSha256"] != digest]
+        if not changes:
+            continue
+        last = max(protocol._instant(h["completedAt"]) for h in changes)
+        writers = {h["actor"]["sessionId"] for h in changes}
+        reviews = [h for h in history if h["phase"] == "FINAL_REVIEW"
+                   and h.get("item", {}).get("inputSha256") == digest
+                   and protocol._instant(h["completedAt"]) > last
+                   and h["actor"]["role"] == "REVIEWER"
+                   and h["actor"]["sessionId"] not in writers]
+        passing = [h for h in reviews if h["item"]["disposition"] == "PASS"
+                   and not h["item"].get("unreadSources")
+                   and not any(f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"
+                               for f in h["item"].get("findings", []))]
+        current_refs = {a["resultReference"] for a in row["currentAssessments"]}
+        assessed_passes = [h["reference"] for h in passing if h["reference"] in current_refs]
+        unresolved = sorted(f["observationId"] for f in findings[pid] if not f["closureVerified"])
+        reasons = []
+        if not reviews:
+            reasons.append("NO_SUBSEQUENT_INDEPENDENT_FINAL_REVIEW")
+        elif not passing:
+            reasons.append("NO_CLEAN_INDEPENDENT_FINAL_PASS")
+        elif not assessed_passes:
+            reasons.append("NO_CURRENT_ASSESSMENT_LINKED_TO_FINAL_PASS")
+        if unresolved:
+            reasons.append("MATERIAL_FINDING_CLOSURE_NOT_VERIFIED")
+        if row["evidenceValidation"] != "PASS":
+            reasons.append("EVIDENCE_NOT_VALIDATED")
+        if row["graphValidation"] != "PASS":
+            reasons.append("GRAPH_NOT_VALIDATED")
+        if not row["readinessVerifiedByExistingGate"]:
+            reasons.append("EXISTING_REVIEW_GATE_NOT_MET")
+        if not row["currentAssessments"]:
+            reasons.append("NO_CURRENT_ASSESSMENT")
+        if row["conflicts"]:
+            reasons.append("ASSESSMENT_CONFLICT")
+        # Future domain uncertainty must remain visible, but does not itself
+        # prevent checking a correction for the construction domain.
+        required = lambda d: not d.startswith("productRelevance/") or d == "productRelevance/construction"
+        incomplete = sorted({d for d in row["missingDimensions"] + row["unknownDimensions"] if required(d)})
+        if incomplete:
+            reasons.append("INCOMPLETE_CORE_OR_CONSTRUCTION_DIMENSIONS")
+        if row["unreadOrMissingSources"] or row["sourceRegistryIssues"]:
+            reasons.append("SOURCE_GAPS_REMAIN")
+        if row["unresolvedDependencies"]:
+            reasons.append("DEPENDENCIES_UNRESOLVED")
+        if row["currentlyRejected"]:
+            reasons.append("FORMAL_REJECTION_RETAINED")
+        if row["lifecycle"] != "ACTIVE":
+            reasons.append("NON_ACTIVE_LIFECYCLE")
+        diagnostics.append({"propositionId": pid, "propositionDigest": digest, "priority": row["priority"],
+                            "improvementResults": sorted(h["reference"] for h in changes),
+                            "independentFinalReviewResults": sorted(h["reference"] for h in reviews),
+                            "cleanFinalPassResults": sorted(h["reference"] for h in passing),
+                            "currentAssessmentLinkedFinalPassResults": sorted(assessed_passes),
+                            "unverifiedMaterialObservationIds": unresolved,
+                            "incompleteCoreOrConstructionDimensions": incomplete,
+                            "blockers": sorted(reasons),
+                            "status": "BLOCKERS_RECORDED" if reasons else "NO_RECORDED_CHECKLIST_BLOCKERS",
+                            "formalAcceptance": "NOT_ATTESTED", "retrievalPromotionAuthorized": False})
+    return {"scope": "CURRENT_CHANGED_REVISIONS_IN_LR7_D_RECONCILIATION",
+            "baseCommit": report["baseCommit"], "asOf": report["asOf"],
+            "formalAcceptance": "NOT_ATTESTED", "liveClaimEligibility": "NOT_EVALUATED",
+            "summary": {"population": len(diagnostics),
+                        "withRecordedBlockers": sum(bool(r["blockers"]) for r in diagnostics),
+                        "withoutRecordedChecklistBlockers": sum(not r["blockers"] for r in diagnostics),
+                        "blockerCounts": dict(sorted(collections.Counter(
+                            b for r in diagnostics for b in r["blockers"]).items()))},
+            "records": diagnostics}
 
 
 def markdown(report):
@@ -178,6 +308,23 @@ def markdown(report):
              f"- Stale assessments: {s['staleAssessments']}", "", "## Routing (not claims)", "",
              "| Route | Count |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in s["routes"].items()]
+    if "auditMetrics" in s:
+        lines += ["", "## Audit metrics (observations, not formal acceptance)", "",
+                  "| Priority | Rejected | Historical coverage (rejected) | Current coverage | Complete current dimensions | Improved | Awaiting final review | Existing gate ready (improved) |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for p, m in s["auditMetrics"]["byPriority"].items():
+            lines.append(f"| {p} | {m['currentlyRejected']} | {m['historicalAssessmentCoverageOfRejected']} | {m['currentAssessmentCoverage']} | {m['completeCurrentDimensionCoverage']} | {m['currentRevisionImproved']} | {m['improvedWithoutCurrentDigestFinalReview']} | {m['improvedWithExistingGateReady']} |")
+        lines += ["", s["auditMetrics"]["notice"]]
+    if "acceptanceChecklist" in s:
+        a = s["acceptanceChecklist"]
+        lines += ["", "## Acceptance checklist (not acceptance)", "",
+                  f"- Current changed revisions checked: {a['population']}",
+                  f"- With recorded blockers: {a['withRecordedBlockers']}",
+                  f"- Without recorded checklist blockers: {a['withoutRecordedChecklistBlockers']}",
+                  "", "| Recorded blocker | Revisions |", "|---|---:|"]
+        lines += [f"| {k} | {v} |" for k,v in a["blockerCounts"].items()]
+        lines += ["", "See acceptance-checklist.json for exact review and finding observation references. "
+                  "No formal acceptance or retrieval release is attested."]
     if "sameSnapshotDateFilterComparison" in s:
         lines += ["", "## Same-snapshot temporal selection comparison (diagnostic only)", "",
                   "| Cohort | Population | Legacy exact-date coverage | Current coverage | Existing gate ready |",
@@ -215,6 +362,9 @@ def main():
                                   (root / "docs/texts-to-download.md").read_text(encoding="utf-8"))
     report["summary"]["materialFindingLedger"] = ledger["summary"]
     report["materialFindingLedgerFile"] = "finding-ledger.json"
+    acceptance = acceptance_diagnostics(report, ledger)
+    report["summary"]["acceptanceChecklist"] = acceptance["summary"]
+    report["acceptanceChecklistFile"] = "acceptance-checklist.json"
     pinned = json.loads((root / "docs/legal-knowledge/review/lr7-c-cohort.json").read_bytes())
     pinned_ids = {r["propositionId"] for r in pinned["records"]}
     if len(pinned_ids) != 96:
@@ -238,6 +388,7 @@ def main():
     (output / "reconciliation.md").write_text(markdown(report) + "\n" + finding_ledger.markdown(ledger), encoding="utf-8")
     (output / "finding-ledger.json").write_text(rejection_inventory.stable(ledger), encoding="utf-8")
     (output / "finding-ledger.md").write_text(finding_ledger.markdown(ledger), encoding="utf-8")
+    (output / "acceptance-checklist.json").write_text(rejection_inventory.stable(acceptance), encoding="utf-8")
 
 
 if __name__ == "__main__":

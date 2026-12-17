@@ -1,0 +1,1021 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-89faad076527248985dd022c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-r1-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "69c417278e14781feba513a0403ac18c9f34a171",
+  "startedAt": "2026-12-16T20:13:16Z",
+  "completedAt": "2026-12-16T20:16:31Z",
+  "assigned": [
+    "lk-00647ba3-5785-48c0-afeb-d8597356d843",
+    "lk-37ad41d8-312b-4da7-a32c-c6a1f626e064",
+    "lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760",
+    "lk-58fc2411-5c06-495a-9a09-bbb4d6ffea3c",
+    "lk-5e97a53b-e13b-43a2-bff3-a7d30430ae42",
+    "lk-cb00c762-325e-4dbb-835b-06b44acfd8ac",
+    "lk-d058bb10-a560-41e7-adb8-98ce5dd0eded",
+    "lk-f26b4dcb-9598-47bb-a8b0-241cb20da15a",
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-f05a9841-9a3f-4582-b02b-e2929113c545"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00647ba3-5785-48c0-afeb-d8597356d843",
+      "inputSha256": "9bfcf8b6771ed7ebb3d6046e85a837f036d9c1e532fbb41d12d13717c4b43bb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ec4e7b7900f8db2ef547205",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f161380b8c7c17b5065e7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-696b78b9d74aaf44b9016d21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edc7853204dd85ff16f1308b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-928e91a0b4b8bf6027666aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e12a18c8dbcb9c8cbc9b0cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760": "27d127db957a7f500549427f18c9980d3e4116f04538eadf04bc741810a3e52d"
+      },
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; legal basis of the technical regulation)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (text layer unreadable; amended-article list not re-verified by this reviewer)",
+        "Sibelga proposal articles approved by Brugel decision 136 of 17 June 2020 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9bfcf8b6771ed7ebb3d6046e85a837f036d9c1e532fbb41d12d13717c4b43bb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company renovating or extending a Brussels building with a gas connection whose private-land network exceeds 10 m can face the renewal surcharge as network user or owner (art. 117, fifth subparagraph).",
+        "blind": true
+      },
+      "notes": "Quote verified in 2018 art. 117 fifth subparagraph and 2027 art. 3.71; 2027 wording refers to art. 3.17 (ten metres), same substance; bounded to 31 December 2026; no active duplicate (lk-2aa02e2f covers subparagraphs 1-4)."
+    },
+    {
+      "propositionId": "lk-37ad41d8-312b-4da7-a32c-c6a1f626e064",
+      "inputSha256": "02d11e21055af9a4a63b7c29dd374191a7f25c3e2fed70768a1ce3c472f020be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 1.17 § 3 is a permission of the operator ('peut échanger'); kind 'obligation' overstates it, although the action text correctly says 'may'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use kind 'permission' (or the schema's nearest equivalent) for this record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d4a6c00e207d43e7d380e73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eac95436d7235e2c1de9e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1f25042bf08c5fc98c04ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687ec1d0700f5d32d27f4f73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebcff402a6d76d87e13a15d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-975cb36fced49943e2ffcad1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels ordinance of 13 February 2014 on electronic communication (not archived)",
+        "Personal data protection rules referred to in § 3 (GDPR; not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "02d11e21055af9a4a63b7c29dd374191a7f25c3e2fed70768a1ce3c472f020be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies as Brussels gas network users may receive operator information through social networks or apps from 1 January 2027; the record is a future, operator-side permission.",
+        "blind": true
+      },
+      "notes": "Quote verified in decision 414 art. 1.17 § 3; future effective 1 January 2027 stated in title; no 2018 counterpart in art. 10 (checked); no active duplicate."
+    },
+    {
+      "propositionId": "lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760",
+      "inputSha256": "27d127db957a7f500549427f18c9980d3e4116f04538eadf04bc741810a3e52d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-306276c928a9adb7a9121529",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39117fe1d40da2c3079d769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fe480e095c1659e1ca8b014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ed61e92951f69fc9b83fc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaaeb6919192fe2aeba16e75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87aca831ab13174b12bee955",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; legal basis of the technical regulation)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (text layer unreadable; amended-article list not re-verified by this reviewer)",
+        "Sibelga proposal articles approved by Brugel decision 136 of 17 June 2020 (not archived)",
+        "Regional Urban Planning Regulation (RRU) of 21 November 2006, Title I art. 11 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "27d127db957a7f500549427f18c9980d3e4116f04538eadf04bc741810a3e52d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Owners and their contractors designing a new Brussels building or meter room must plan for the 10 m private-land limit of the gas network unless Sibelga expressly agrees.",
+        "blind": true
+      },
+      "notes": "Quotes verified in 2018 art. 77 and 2027 art. 3.17 (same substance); bounded to 31 December 2026; no active duplicate (lk-580b96fb/lk-f26b4dcb use 10 m only as a standard-connection criterion)."
+    },
+    {
+      "propositionId": "lk-58fc2411-5c06-495a-9a09-bbb4d6ffea3c",
+      "inputSha256": "2b5dcb48cbc67e0fe1c942cc334f879f8cf5e0efe952f7ce275f55cde9be36a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83a0923a3723a0266a21b361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d0293a6e653b9893fa075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3ea0de435621a8e20b51ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cf01602c347f52b7a567874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e41d2123685706e855e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb623ba115e2aa79d20845c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-560a860d2b460ef4658ad2bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e0f9a0b9c9b75931c3c4814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0464f7277110740d272a31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39d1ec8899415f5e62dff075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b18d41fa872752c4a0c288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20798d362a7c0c8e2cc9c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5dd7bc99e1850916a50f46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a428924e5a1e310644003a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613fba6fef09b576db162367",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; legal basis of the technical regulation)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (text layer unreadable; amended-article list not re-verified by this reviewer)",
+        "Sibelga proposal articles approved by Brugel decision 136 of 17 June 2020 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2b5dcb48cbc67e0fe1c942cc334f879f8cf5e0efe952f7ce275f55cde9be36a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor needing to enter a meter room or work on Sibelga gas equipment in Brussels needs the operator's prior agreement and must follow its access and safety rules.",
+        "blind": true
+      },
+      "notes": "Quote verified in 2018 art. 21 § 1 and identical 2027 art. 1.42 § 1; currency bounded; addressee inference is flagged as not stated in the text; no active duplicate."
+    },
+    {
+      "propositionId": "lk-5e97a53b-e13b-43a2-bff3-a7d30430ae42",
+      "inputSha256": "f876699452bd3271efe9916f5b6572da047b64162422255f6381a722ab0babc2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 21 § 3 (where access is subject to the network user's own access procedures or specific safety rules, the network user must inform the operator in writing; failing that the operator follows its own safety rules) is a separate obligation with its own trigger and form requirement, not a prerequisite of the § 2 access duty. Listing it as a condition makes the access duty read as cumulative with it, the same defect for which § 1 was removed from this record; the title also lists § 3 as part of the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Remove § 3 from the conditions and the title and state it in its own record (2018 art. 21 § 3, until 31 December 2026; 2027 art. 1.42 § 3 same wording), or at most mention it as context in limitations; keep § 2 (access and clear surroundings) with the domicile exception and the § 5 damages consequence.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Stale notes contradict the record: one limitation says § 5 is context although the title and conditions state it, and the earlier improvement note says the successor states 'art. 21 §§ 1-2 only' although § 1 has since been moved to lk-58fc2411.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Align the limitations with the final scope (§ 2 with § 5; § 1 in lk-58fc2411) and mark the older improvement note as superseded.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6d0293a6e653b9893fa075b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ea0de435621a8e20b51ac2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe18ce8f79708cebc6a4ccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a80865a85f04afea3e8f7fc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3f3680c05dfcb3724bc34b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb4f1560095004ae2be14f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cf01602c347f52b7a567874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e41d2123685706e855e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb623ba115e2aa79d20845c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a428924e5a1e310644003a74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-613fba6fef09b576db162367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03af2cf57081762741419e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-560a860d2b460ef4658ad2bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e0f9a0b9c9b75931c3c4814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0464f7277110740d272a31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39d1ec8899415f5e62dff075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b18d41fa872752c4a0c288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20798d362a7c0c8e2cc9c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4fc3b18829cb8d246a9b82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7efc4e2e9767e4d5b730672d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15051958fab557f6933872cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; legal basis of the technical regulation)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (text layer unreadable; amended-article list not re-verified by this reviewer)",
+        "Sibelga proposal articles approved by Brugel decision 136 of 17 June 2020 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f876699452bd3271efe9916f5b6572da047b64162422255f6381a722ab0babc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies working on Brussels sites with Sibelga gas installations must not block access to meter rooms or connection equipment and must keep their surroundings clear.",
+        "blind": true
+      },
+      "notes": "Quotes verified in 2018 art. 21 §§ 2, 3, 5 and 2027 art. 1.42 (access duty unchanged; § 5 cut-off power added from 2027). Split needed for § 3 written-information duty."
+    },
+    {
+      "propositionId": "lk-cb00c762-325e-4dbb-835b-06b44acfd8ac",
+      "inputSha256": "99b09b41117bcf281944828074816d635188fd6eed75c8b71d23b616d6b56f19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5598eee04a8e914ce1c9277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa10a080e7f5a3bfb1d07360",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d4a6c00e207d43e7d380e73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eac95436d7235e2c1de9e82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687ec1d0700f5d32d27f4f73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebcff402a6d76d87e13a15d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-975cb36fced49943e2ffcad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37fec7bb276c39ef56c9bc25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca24e1742525d8d6177afe3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ea6922dea41a7092c693100",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels ordinance of 13 February 2014 on electronic communication (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "99b09b41117bcf281944828074816d635188fd6eed75c8b71d23b616d6b56f19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "From 1 January 2027 a construction company exchanging notifications with Sibelga under the gas regulation (connection requests, notices) must use written form per art. 1.17.",
+        "blind": true
+      },
+      "notes": "Quotes verified in decision 414 art. 1.17 §§ 1-2 and art. 1.50 § 2 derogation; 2018 art. 10 counterpart checked (Civil Code art. 2281 form); future status stated; no active duplicate."
+    },
+    {
+      "propositionId": "lk-d058bb10-a560-41e7-adb8-98ce5dd0eded",
+      "inputSha256": "4400e58597ae92e2d6404db68cd6f41b6848c040c97206db8ea57d38c9b7932a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5598eee04a8e914ce1c9277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa10a080e7f5a3bfb1d07360",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d4a6c00e207d43e7d380e73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687ec1d0700f5d32d27f4f73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebcff402a6d76d87e13a15d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-975cb36fced49943e2ffcad1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4400e58597ae92e2d6404db68cd6f41b6848c040c97206db8ea57d38c9b7932a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operator-side duty; relevant to a construction company only as context on what Sibelga's letters must contain from 1 January 2027, as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes verified in decision 414 art. 1.17 § 1, second and third subparagraphs; 2018 art. 10 has no such duty (checked); future status stated; no active duplicate."
+    },
+    {
+      "propositionId": "lk-f26b4dcb-9598-47bb-a8b0-241cb20da15a",
+      "inputSha256": "c04283f8d6e9c3730cfa9a138df67d815c5b78ae9e5150e2b26a6348a5d20ca3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3.86 (context passage p-78b50792867ade3c948bcbef) lets the operator derogate from any provision of the regulation where justified by the characteristics of the connection, without prejudice to safety rules; this general derogation can affect the no-study rule and the twenty-day period but is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add art. 3.86 as an exception or limitation with its own evidence quote.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the twenty-day deadline (art. 3.38) with the separate no-prior-study rule (art. 3.33); the standard-connection definition (art. 3.13) is a legitimate condition, but the no-study rule is independently amendable. Not blocking because it mirrors the 2018 counterpart lk-580b96fb and shares trigger and actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Consider stating art. 3.33 in its own record, or explain the non-split in limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4563bce2dc70528f4d77b14a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30ea309734ad4880ea0af6de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c69ec8c12fff49af9ef9a280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9e0970653cde46c743cf2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c387036270a832dc66ed5ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-518e5ca9994185872629f5c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8e7beedc5b6b1d737335f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a07f05d9db303ca787e9af8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e7d0c1821b8986607e1b92b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2dddfbedbc8ca7e21febc71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11182030f716c5d317f30bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e69e3ab0de399bd414c0b298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72cb45c4f16ab80a0412bf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a41d93f6d195cd27a55d2147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e126b5f18e3da13373d136c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78b50792867ade3c948bcbef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fc6e03cc571559cb736e248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392ec214ce068a4e48249440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ebaeb67a80b903465393304",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived)",
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c04283f8d6e9c3730cfa9a138df67d815c5b78ae9e5150e2b26a6348a5d20ca3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company requesting a standard gas connection for a Brussels building from 1 January 2027 relies on the 21 mbar criteria and the twenty-working-day period after paying the offer.",
+        "blind": true
+      },
+      "notes": "Quotes verified in decision 414 arts. 3.13, 3.14, 3.33, 3.38, 1.3, 3.1, 3.87; '3.377'/'3.355' extraction cross-references noted; future status stated; 2018 counterpart lk-580b96fb bounded to 31 December 2026, so not a duplicate."
+    },
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "2eea09506d32c8ebdaa25b74d0fdbe54bede37edfc8c9e4e47ac028695cad731",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5",
+          "explanation": "The Chapter IIIter exception mentions the 30/90-day periods of art. 197/21 but not that art. 197/21, third paragraph, disapplies arts. 177/1, 178 § 2 second paragraph and 191, nor that art. 197/22 replaces the deemed refusal with a deemed grant for solar applications within the existing connection capacity (context passage p-db949777b8ed824b76538354; record lk-975381cf).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Extend the Chapter IIIter exception: arts. 177/1, 178 § 2 second paragraph and 191 do not apply, and under art. 197/22 silence means a deemed grant for art. 197/19 § 1, 1° solar applications not exceeding the existing connection capacity (cross-reference lk-975381cf).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1803b404342554f5dca1dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e3678ddc1410edde10c20a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cb84e9f8b71a217e1d0c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdea5eb878234b0df0848f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d104489524d86b4b55016bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86fd3ca07e2e09a6d84c60e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6aa20389d21f82259bf1f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a39c1b441aac0c0e1a3172",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa18fd6ddf09ea7842a11b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0334328ee154136d52199e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30de0b0bf12fef96722a3583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Government decree fixing summer-holiday dates under CoBAT art. 12/1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2eea09506d32c8ebdaa25b74d0fdbe54bede37edfc8c9e4e47ac028695cad731",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for a Brussels urban planning permit decided by the delegated official relies on the art. 178 decision periods and the art. 178/1 deemed refusal.",
+        "blind": true
+      },
+      "notes": "Quotes verified against the Justel consolidation (to 27 October 2026); current wording since 1 September 2019; suspensions of arts. 177/1, 191, 194/1 and Chapter IIIbis/IIIter derogations covered; no active duplicate (lk-12d6d195 is SPLIT; lk-f05a9841 covers art. 156)."
+    },
+    {
+      "propositionId": "lk-f05a9841-9a3f-4582-b02b-e2929113c545",
+      "inputSha256": "fcc94002077888ced93da5bdffa10ddb7ccda87a83e9cde9c0c08589b06d21e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e500eb781bcbfc6bcb6d858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631deef28d2a6a11b6eff2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f056e690b5dcfbff3294f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f56ab4d5968f6a3704ce2eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bf4fb76387e435dd5dc56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47c6cd4f2f957a589262ab1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf354e476ddf0c2840794885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5b73f56a8c63e5f248beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30de0b0bf12fef96722a3583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2415b4a7d8b6a93bd51b3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d336fe2f7faad4a977cfb256",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (not archived)",
+        "Government decree fixing summer-holiday dates under CoBAT art. 12/1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fcc94002077888ced93da5bdffa10ddb7ccda87a83e9cde9c0c08589b06d21e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying for a municipal urban planning permit in Brussels relies on the college's art. 156 periods and the automatic referral to the delegated official.",
+        "blind": true
+      },
+      "notes": "Quotes verified against the Justel consolidation; bracketed current amounts (75/90/160 days) read correctly; arts. 156/1, 178/2, 126/1, 191 and 194/1 covered; no active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

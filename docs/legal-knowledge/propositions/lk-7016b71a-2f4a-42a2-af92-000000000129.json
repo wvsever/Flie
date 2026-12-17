@@ -15,6 +15,46 @@
       "versionStart": "2014-10-04",
       "versionEnd": "",
       "quote": "17.3.6. Opslagplaatsen voor vloeistoffen met een ontvlammingspunt hoger dan 55°C, maar dat 100°C niet overtreft, met uitzondering van deze bedoeld onder rubriek 48, met een totaal inhoudsvermogen van:\n2° a) meer dan 20 000 l tot en met 500 000 l bij uitsluitend ondergrondse opslag of bij combinatie van ondergrondse of bovengrondse opslag A\nb) meer dan 20 000 l tot en met 500 000 l bij uitsluitend bovengrondse opslag O\n3° a) meer dan 500 000 l bij uitsluitend ondergrondse opslag of bij combinatie van ondergrondse of bovengrondse opslag B\nb) meer dan 500 000 l bij uitsluitend bovengrondse opsla A"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-0d986d75fe995ccf0ddf52a2",
+      "versionId": "1540307",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "17.3. Niet onder 17.2 en 17.4 vallende inrichtingen op opslagplaatsen voor gevaarlijke producten."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-0d986d75fe995ccf0ddf52a2",
+      "versionId": "1540307",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van deze rubriek worden als \"gevaarlijke producten\" beschouwd, de stoffen bedoeld in bijlage 7 bij titel I van het VLAREM"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+      "versionId": "1540307",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "(2) Tenzij uitdrukkelijk anders vermeld, is de wetgeving waar in de omschrijving van een rubriek of subrubriek in bovenstaande tabel naar verwezen wordt de wetgeving zoals die van kracht was op 31 mei 2015."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+      "versionId": "1540307",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "(3) De verwijzing naar een rubriek of subrubriek in de omschrijving in bovenstaande tabel heeft betrekking op de betreffende rubriek of subrubriek zoals vermeld in de indelingslijst in bijlage 1 van VLAREM I zoals die van kracht was op 31 mei 2015."
     }
   ],
   "actor": {
@@ -25,8 +65,22 @@
     "text": "Category depends on storage type and capacity.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Rubric 17.3.6 sits under the rubric 17.3 heading, which covers storage of 'gevaarlijke producten'; for this rubric these are the substances referred to in Annex 7 to Title I of VLAREM, read (Annex I note (2)) as that legislation stood on 31 May 2015. Stored liquids that are not such dangerous products are not classified by this row.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Storage covered by rubric 48 is excluded by the row itself.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Installations that fall under rubric 17.2 (major-accident installations; Annex I rows 17.2.1 and 17.2.2, category B, see lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64 and lk-167a27b0-ee65-499e-b636-75a109b403d8) or under rubric 17.4 are not classified under rubric 17.3 and so not under 17.3.6. Those rubric references are to the VLAREM I classification list as it stood on 31 May 2015 (Annex I note (3)). Annex I contains no row for rubric 17.4, so an installation under 17.4 gets no category from this row.",
+      "evidenceIds": ["e2", "e5"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -38,7 +92,8 @@
     "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
     "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
     "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
-    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "LR5 improvement 2026-12-16: added the rubric 17.3 heading of the archived Annex I (version 1540307, from 2014-10-04, no end date) as a condition (the stored liquids must be 'gevaarlijke producten' under Annex 7 to Title I of VLAREM) and as an exception (installations under rubric 17.2 or 17.4 fall outside 17.3), with Annex I notes (2) and (3) fixing the references at 31 May 2015. Annex 7 to Title I of VLAREM and the 31 May 2015 VLAREM I classification list (including the scope of historical rubric 17.4) are not archived: which products are dangerous products and which storages fell under 17.2 or 17.4 stay unknown."
   ],
   "review": null
 }

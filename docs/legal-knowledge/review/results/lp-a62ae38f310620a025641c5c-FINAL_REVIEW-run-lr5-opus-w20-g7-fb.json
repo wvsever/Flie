@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a62ae38f310620a025641c5c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-g7-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:53:18Z",
+  "completedAt": "2026-12-16T19:56:28Z",
+  "assigned": [
+    "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+    "lk-57e7a309-2e42-4a49-a5c7-c999839c8d09",
+    "lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63",
+    "lk-904aa3bb-23d3-442e-96ee-9a3fe4066016",
+    "lk-9790a6e6-f4e2-4daf-b692-2eee7d3a0e8f",
+    "lk-aef1fabd-f284-4735-81d5-68bd971e105f",
+    "lk-cb0f26ff-6003-4a00-86f5-c20ac322e362",
+    "lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+      "inputSha256": "d4ae1434e6b9a08297d06b93fd5f6ef00701e77ffde3979b6b6dc642f94ec172",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "VLAREMA art. 5.3.3.5 sits in subsection 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen' of section 5.3 'Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn', whose art. 5.3.1.1 says the section contains the conditions for the use of grondstoffen (raw materials: by-products or end-of-waste materials, art. 1.2.1 § 2, 35°), and art. 5.3.3.1 applies annex 2.2 section 2 to 'het gebruik van grondstoffen als bouwstoffen'. The record states the rule for building materials generally and names as actor whoever uses building materials, without this scope, so a contractor using primary (virgin) building materials would wrongly be told the rule binds them. Art. 5.3.1.2 adds that raw materials used in breach of these conditions or outside the declared application are treated as waste.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (evidence: art. 5.3.1.1, passage p-7f66c9b54f33c8add2a385aa, quote 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen.'; and art. 5.3.3.1, passage p-f1db50ba7883f675d626fc35) that the ban on raising ground and backfilling excavations applies only to raw materials (grondstoffen: by-products or end-of-waste materials, for example recycled aggregates certified under the unit regulation or materials with a raw material declaration) used as building materials; narrow the title, actor and action to such raw-material building materials; add a limitation that primary building materials are not covered by this subsection and that, under art. 5.3.1.2 (p-bf9cab783203a8a1c3a3760d), raw materials used in breach of the conditions are treated as waste.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ea884d78be7df3cd13ba0d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d22b7550958b4c596182f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45f454f7db862ffb70a52b6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of the decrees amending VLAREMA (not archived; Codex consolidation used)",
+        "VLAREBO (Flemish soil decree implementing order) soil-use rules, not read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "d4ae1434e6b9a08297d06b93fd5f6ef00701e77ffde3979b6b6dc642f94ec172",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction contractor raising ground or backfilling excavations with recycled or secondary building materials is directly concerned.",
+        "blind": true
+      },
+      "notes": "Quote, version (1499395 from 2024-04-08, no later or future Codex version) and the declaration exception are correct; no other ACTIVE record states art. 5.3.3.5 § 3 al. 1 (lk-736012fd is SPLIT). Blocking gap: subsection 5.3.3 scope (raw materials used as building materials) is missing."
+    },
+    {
+      "propositionId": "lk-57e7a309-2e42-4a49-a5c7-c999839c8d09",
+      "inputSha256": "66f3fc973dd12555884364a50268a723eb061da68872c1f3fbd4a76d0cbf09e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-38bab989024fd1bf158785ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ef908ddeedf1dfae5ab60ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2c604880d50caedc44bab7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of the decrees amending VLAREMA (not archived; Codex consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "66f3fc973dd12555884364a50268a723eb061da68872c1f3fbd4a76d0cbf09e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and carriers transporting or storing declared secondary raw materials on Flemish sites hold such materials.",
+        "blind": true
+      },
+      "notes": "Art. 2.4.2.6 al. 1-2 version 1499141 from 2025-03-29, no future version; the decree of 5 June 2026 does not amend it. Atomic after the split; sibling lk-052e3860 holds al. 3; no duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63",
+      "inputSha256": "0c35294a427f272c452ff82023b3b3225c4a71f86595f828edc9fe8df3478fd9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761c97529836f50aeaa36eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c48c52a0c5710a55f9097e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2632466ea169a8367c4455bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8cb22323bf10d255800f982",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II chapter 5.60 and annex 1 rubric 60 (not archived; Codex consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "0c35294a427f272c452ff82023b3b3225c4a71f86595f828edc9fe8df3478fd9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or earthworks company may operate a rubric 60 filling of an excavation or pit in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.8 first sentence confirmed in both Codex copies (from 2014-10-04); chapter scope art. 5.60.1 and rubric 60 (version 1553172 from 2026-11-03) with its exclusions read; art. 5.60.8 has no permit-derogation clause unlike art. 5.60.5. No duplicate ACTIVE record (lk-1847805e is SPLIT; lk-1c82e5bc is chapter 5.18)."
+    },
+    {
+      "propositionId": "lk-904aa3bb-23d3-442e-96ee-9a3fe4066016",
+      "inputSha256": "216b38248a4efa9c1d650b2b1ac183ed8cf14bf7efa8611030c60414e73b58f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-486e795730aa885584962b75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b440d07304bad0abd01c46d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faf06847c0103cc268b69249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f7c0e664c29f10f9305d17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of the decrees amending VLAREMA (not archived; Codex consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "216b38248a4efa9c1d650b2b1ac183ed8cf14bf7efa8611030c60414e73b58f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies produce construction and demolition waste in Flanders.",
+        "blind": true
+      },
+      "notes": "Definition 11°/1 matches version 1546414 from 2026-07-23 (decree of 5 June 2026 adds only 83°/0/1-2); art. 5.2.16.3 § 3 (version 1499372 from 2024-07-01, no future version) is binding text and supports the packaging and household-contents exclusion. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-9790a6e6-f4e2-4daf-b692-2eee7d3a0e8f",
+      "inputSha256": "59a37df9dc9cfe8dd9a7dcdaaf17065f23bb60fb3cf2c0489e3677fe6c4739ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b9d4d2c74ca966eba96fb16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486e795730aa885584962b75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9610a7fe-9db3-4e59-a214-d887233eb990": "a516e5addcea4176749725b471e71b7b3183cef5d19b658ec0cb281c9efc4c83"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of the decrees amending VLAREMA (not archived; Codex consolidation used)",
+        "NBN test-method standards referred to in 88° b) (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "59a37df9dc9cfe8dd9a7dcdaaf17065f23bb60fb3cf2c0489e3677fe6c4739ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors use shaped building materials such as concrete elements in Flanders.",
+        "blind": true
+      },
+      "notes": "88° a) and b) quoted correctly; the cumulative reading is consistent with 59° (a non-shaped building material does not meet all criteria). DEPENDS_ON lk-9610a7fe digest verified with the review module. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-aef1fabd-f284-4735-81d5-68bd971e105f",
+      "inputSha256": "94951b20b6b149b18a91117d5309364b3905df36abf1b94bd4fe4abe51a25aab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761c97529836f50aeaa36eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c48c52a0c5710a55f9097e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2632466ea169a8367c4455bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8cb22323bf10d255800f982",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II chapter 5.60 and annex 1 rubric 60 (not archived; Codex consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "94951b20b6b149b18a91117d5309364b3905df36abf1b94bd4fe4abe51a25aab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or earthworks company may operate a rubric 60 filling of an excavation or pit in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.8 second sentence: threshold more than 250 m3, 24 hours, fax/e-mail/letter, two divisions, all correct in both Codex copies; the record rightly leaves the start of the 24-hour period open. Distinct from art. 5.60.6 (immediate notice, lk-3b414e0a). No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-cb0f26ff-6003-4a00-86f5-c20ac322e362",
+      "inputSha256": "47aa107db8f3509eb68aa5a7748638ed5452a3b9ec8eb01f89f142bbcb2b8b48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a3d93033e508f43fe5eac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486e795730aa885584962b75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of the decrees amending VLAREMA (not archived; Codex consolidation used)",
+        "Eenheidsreglement for recycled aggregates (unit regulation; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "47aa107db8f3509eb68aa5a7748638ed5452a3b9ec8eb01f89f142bbcb2b8b48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use and supply recycled aggregates in Flanders.",
+        "blind": true
+      },
+      "notes": "Definition 29° matches version 1546414 from 2026-07-23 including the certification element; the unit regulation is rightly marked unread. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b",
+      "inputSha256": "631cae3156f853daab43ebb10ba349670fc4edb9a5a46e8349254d7f1a364892",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "VLAREMA art. 5.3.3.5 sits in subsection 5.3.3 'Voorwaarden voor het gebruik van grondstoffen als bouwstoffen' of section 5.3 'Bepalingen over het beheer van specifieke materialen die geen afvalstof zijn', whose art. 5.3.1.1 says the section contains the conditions for the use of grondstoffen (raw materials: by-products or end-of-waste materials, art. 1.2.1 § 2, 35°), and art. 5.3.3.1 applies annex 2.2 section 2 to 'het gebruik van grondstoffen als bouwstoffen'. The record states the rule for building materials generally and names as actor whoever uses building materials, without this scope, so a contractor using primary (virgin) building materials would wrongly be told the rule binds them. Art. 5.3.1.2 adds that raw materials used in breach of these conditions or outside the declared application are treated as waste.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (evidence: art. 5.3.1.1, passage p-7f66c9b54f33c8add2a385aa, quote 'Deze afdeling bevat de voorwaarden die moeten zijn vervuld bij het gebruik van grondstoffen.'; and art. 5.3.3.1, passage p-f1db50ba7883f675d626fc35) that the removal duty for temporary site constructions applies only to raw materials (grondstoffen: by-products or end-of-waste materials, for example recycled aggregates certified under the unit regulation or materials with a raw material declaration) used as building materials; narrow the title, actor and action to such raw-material building materials; add a limitation that primary building materials are not covered by this subsection and that, under art. 5.3.1.2 (p-bf9cab783203a8a1c3a3760d), raw materials used in breach of the conditions are treated as waste.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ea884d78be7df3cd13ba0d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d22b7550958b4c596182f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45f454f7db862ffb70a52b6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of the decrees amending VLAREMA (not archived; Codex consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "631cae3156f853daab43ebb10ba349670fc4edb9a5a46e8349254d7f1a364892",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction contractor building temporary site roads or platforms with recycled materials is directly concerned.",
+        "blind": true
+      },
+      "notes": "Quote, timing (before handover), condition and in-site reuse exception are correct; version 1499395 from 2024-04-08 with no later or future version; no duplicate ACTIVE record. Blocking gap: subsection 5.3.3 scope (raw materials used as building materials) is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

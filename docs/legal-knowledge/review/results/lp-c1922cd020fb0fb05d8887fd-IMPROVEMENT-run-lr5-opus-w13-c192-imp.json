@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c1922cd020fb0fb05d8887fd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-c192-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6b963f0648b0bee510f7d5fe94d3ba97b39fbf66",
+  "startedAt": "2026-12-16T08:23:07Z",
+  "completedAt": "2026-12-16T08:31:52Z",
+  "assigned": [
+    "lk-36a0ac7a-607f-483a-86cd-ed11444ef9a0",
+    "lk-3dd49322-ad40-4a81-8a6f-caaf56c4e0bc",
+    "lk-58693728-f99b-4b30-a5d3-83e2d956b990",
+    "lk-ad11ec94-8c45-427a-b96a-bfea4de21a26"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-36a0ac7a-607f-483a-86cd-ed11444ef9a0",
+      "inputSha256": "f8cad65e493b80e9dc00b6abae2da1e53e44d4e2df709094baff5ccc2af7acbe",
+      "outputSha256": "01541df1e84eb4a5c5d7a46fe277702974594dbbdd91cb82efe1f7899213717d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The royal decree of 20 March 2007, art. 2, excludes categories of posted self-employed persons from chapter 8 (for example urgent repairs of delivered machines up to 5 days a calendar month, meetings in a limited circle, business visits up to 5 days a month; the initial-assembly exclusion does not apply to construction). The record only says the decree was not quoted; the exceptions array is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation pointing to RD 20 March 2007 art. 2 (and art. 3, 1°: construction risk sector = VAT art. 20 § 2 works AND the listed joint-committee scope, cumulatively) or to the record that holds those exclusions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor now states the Limosa royal decree art. 2 exclusions (art. 138, third paragraph; initial-assembly exclusion not for construction) and the cumulative construction risk sector of art. 3, 1°.",
+          "resolutionEvidence": [
+            "p-023be845464bc5a72615278a",
+            "p-92e2747bcaa214842902fd28",
+            "p-f22e114e9d0406cf288d5889"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines independently amendable rules with distinct triggers and actors: the prior declaration itself (art. 153, first paragraph), the fax/letter fallback when electronic declaration is impossible, RSVZ's receipt and acknowledgment, the King's power to set a cancellation period, and the separate duty to make a new declaration when the posting runs beyond the foreseen duration (a distinct trigger and a separately sanctioned obligation). For employees the same content is split between lk-13331255 and lk-ad11ec94.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into (a) the prior declaration by the posted self-employed person or agent before starting, and (b) the new declaration before the end of the initially foreseen duration when the posting is extended; keep fallback/receipt/cancellation as context or a separate procedural record, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five successors: prior declaration (art. 153, first paragraph, with the repealed trainee paragraph), fax or letter fallback, receipt and acknowledgment, cancellation delegation (with RD art. 6) and new declaration on extension; each has a SPLIT_FROM edge. The original is SPLIT and kept as history.",
+          "resolutionEvidence": ["p-30f0cbaf29de39f2755181a6", "p-37df9272ebb51d2fc1e540d9"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The exclusions of categories of posted self-employed persons made under art. 138, third paragraph (Limosa royal decree art. 2, e.g. first installation up to eight days, not for construction; urgent repairs up to five days a month; business visits) are not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception or limitation pointing to Limosa royal decree art. 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exclusions of Limosa royal decree art. 2 added as an exception in every successor; earlier wordings (2° to 7° before 1 January 2019) recorded as unknown.",
+          "resolutionEvidence": ["p-023be845464bc5a72615278a", "p-f22e114e9d0406cf288d5889"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f3] Chapter VIII of Title IV (arts. 137-167) entered into force on 1 April 2007 (art. 167), with a transitional deadline of six months after entry into force for work already started (art. 165); the record does not state this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the entry into force of 1 April 2007 and the spent art. 165 transition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Entry into force on 1 April 2007 (art. 167) and the spent six-month transition (art. 165) added to every successor.",
+          "resolutionEvidence": ["p-e4ead5edf3c99c17471ce635", "p-077993a5c057b8f6ea7d10a9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e92a368e631c72079d46d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2159f3f146b0c28f2c04c647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30f0cbaf29de39f2755181a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d96b95e131c1c6af25666c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22e114e9d0406cf288d5889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-077993a5c057b8f6ea7d10a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f789b2d942d9776d582af8db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14f768e375f2447e7479a759",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Limosa royal decree of 20 March 2007, wordings of arts. 2 and 6 before 1 January 2019 / 1 July 2013 (not archived)",
+        "Act of 24 February 2003, art. 3"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-be27155c-51b8-4f7f-aa4e-c39c78722271, lk-271d5999-9621-4f51-8422-fcf9cfa497de, lk-acacd8a0-fe51-4d0f-86ea-1508d3007de6, lk-967b59ff-9292-4aaf-8f33-56744b49dda6, lk-a1b38c10-d1e2-4211-922a-3c2234a0b109 (art. 153 paragraphs 1, 3, 4, 5 and 6). Note: unassigned lk-bf2d3057 only mentions lk-ad11ec94 in a limitation; no relationship edge points at either original.",
+      "successorIds": [
+        "lk-be27155c-51b8-4f7f-aa4e-c39c78722271",
+        "lk-271d5999-9621-4f51-8422-fcf9cfa497de",
+        "lk-acacd8a0-fe51-4d0f-86ea-1508d3007de6",
+        "lk-967b59ff-9292-4aaf-8f33-56744b49dda6",
+        "lk-a1b38c10-d1e2-4211-922a-3c2234a0b109"
+      ]
+    },
+    {
+      "propositionId": "lk-3dd49322-ad40-4a81-8a6f-caaf56c4e0bc",
+      "inputSha256": "45107c9cfdd47027c00efe0cb225e515b10cc3295bbcc6934a03b12469dd9661",
+      "outputSha256": "aac39f3ee6aad49dc3e888c97ab15437b65d3f399bb1ae30e107ebf4adfbc764",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The King used the delegation: RD 1 April 2007 art. 2 exempts employers of workers in the categories of RD 20 March 2007 art. 1, 4° to 11° from providing comparable documents. The exception only states the delegation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add that RD 1 April 2007 art. 2 (current wording) implements the delegation, with its categories, or mark the implementing exemptions as recorded elsewhere.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation now records that RD 1 April 2007 art. 2 (from 1 February 2018) exempts for workers in Limosa RD art. 1, 4° to 11°, in the current wording only; any exemption under the 2006 wording is unknown.",
+          "resolutionEvidence": ["e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The record states the 2006 wording of Wage Protection Act art. 15bis §§ 2 and 5 but attaches as 'the period set by the King' the twelve months of royal decree of 1 April 2007 art. 1 in its wording from 1 February 2018. Art. 15bis §§ 1-4 were replaced by the Act of 11 December 2016 (art. 11) from 30 December 2016 (now: employers with substantial activities abroad must 'bezorgen' documents and translations on request), so the 2006 § 2 was no longer in force when the twelve-month wording took effect. The quantity belongs to a different version of the rule; the period applicable under the 2006 wording (1 April 2007 to 29 December 2016) is unknown in the archive. The record also does not state that its 2006 § 2 ended on 29 December 2016 (only § 5 survives unchanged).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "State the validity of the 2006 § 2 wording (1 April 2007 to 29 December 2016, replaced by Act of 11 December 2016 art. 11), record the period under that wording as unknown (earlier wording of decree art. 1 not archived), and attach the twelve-month period only to the current rule (lk-5a37d7d7 / lk-68807b89).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: Wage Protection Act art. 15bis §§ 1 to 4 replaced by the Act of 11 December 2016, art. 11, from 30 December 2016. Timing now gives the validity of the 2006 wording (1 April 2007 to 29 December 2016); the quantity records the period under that wording as unknown and attaches the twelve months only to the current § 2.",
+          "resolutionEvidence": ["e17", "e18", "e19", "p-babc0833fd791adb135df614"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The King used the power to exempt: royal decree of 1 April 2007 art. 2 (wording from 1 February 2018) exempts the employers for workers in Limosa decree art. 1, 4° to 11°. Not recorded (and belongs to the current wording).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation referring to decree art. 2 for the current rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1: RD art. 2 exemption recorded for the current wording.",
+          "resolutionEvidence": ["e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac1f3b6e8c744da017531ab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01134e434ba1c0a4b1cd21c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca1f4c233ee91889bf3fd51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b71fd448171d2f06be888b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0aab8adae346513a98dcd85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b83011f7a531b781f1a895e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c62d8949029c10564a27156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babc0833fd791adb135df614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 1 April 2007, wording of arts. 1 and 2 before 1 February 2018 (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: validity of the 2006 wording stated; twelve-month period detached from the 2006 wording (unknown under it); RD art. 2 exemption noted for the current wording."
+    },
+    {
+      "propositionId": "lk-58693728-f99b-4b30-a5d3-83e2d956b990",
+      "inputSha256": "47ce177422b994d94e1cf6eede30d847ff6c530dc768fc9805d35f387ad044ff",
+      "outputSha256": "3c6a15887b5bd18cc3da8fc3af60de4ba6a170b24874144809c4fd32230cc417",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 92 of the same Act: public contracts with an estimated value below EUR 30,000 are subject only to Title 1 (except arts. 12 to 12/8 and 14), the scope provisions of chapter 1 of Title 2 and art. 165 § 2. Art. 67 therefore does not apply to these low-value contracts, which are common for small construction firms; the record states the duty for every candidate or tenderer at any stage without this limit, and it covers only the classic sector of Title 2 (special sectors and concessions have their own provisions).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition/limitation: applies to public contracts under Title 2 (classic sectors) with an estimated value of EUR 30,000 or more; contracts below EUR 30,000 are excluded by art. 92; special sectors and concessions are governed by their own provisions (not covered here).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Justel text: art. 92 subjects contracts below EUR 30,000 only to Title 1 (except arts. 12 to 12/8 and 14), chapter 1 of Title 2 and art. 165, § 2. Added as the first condition (evidence e12); classic sectors only, special sectors (art. 151) and concessions stated as not covered; title updated.",
+          "resolutionEvidence": ["e12", "p-a87745043ee071a5a07da9ba"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Art. 67 § 1 triggers exclusion when the authority has established or is otherwise aware of the final conviction; and § 2, third paragraph, bars participation of an operator in a mandatory exclusion situation on the day after the deadline for requests or tenders unless art. 70 corrective measures are proven. Neither point is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the knowledge trigger and the § 2, third paragraph rule (with passage evidence).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Action now states the knowledge trigger; timing adds the art. 67, § 2, third paragraph reference date.",
+          "resolutionEvidence": ["e1", "e13"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] The title bundles the conviction grounds, the no-conviction illegal-employment ground, the management-member extension, the derogations and the duration. Acceptable as one article, but the illegal-employment ground (separate trigger) and the duration could be separate records; the title is too long to read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Shorten the title; consider splitting the art. 67 § 1, third paragraph illegal-employment ground into its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Title shortened. The illegal-employment ground is kept in this record because it is a derogation from the first paragraph of the same exclusion duty and shares its duration and corrective-measure rules.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 92 of the Act (Justel text to 16 February 2026) subjects public contracts with an estimated value below EUR 30,000 only to Title 1, the scope provisions of chapter 1 of Title 2 and art. 165, § 2; art. 67 therefore does not apply to these low-value contracts. The record presents the exclusion duty for every award procedure without this scope limit; for small construction companies many public jobs are low-value contracts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception/scope condition: not applicable to contracts with an estimated value below EUR 30,000 (art. 92), and state that the scope covers award procedures under Title 2 (classical sectors); special-sector and defence regimes not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1: art. 92 scope limit added as a condition with evidence e12.",
+          "resolutionEvidence": ["e12", "p-a87745043ee071a5a07da9ba"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] Art. 70, § 1, fourth paragraph: an operator excluded by a final judgment from procurement procedures cannot rely on corrective measures during that exclusion; art. 70, § 2 requires the candidate to state its corrective measures for art. 67 grounds on its own initiative at the start of the procedure (when the documents say so).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add these limits to the corrective-measures exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Corrective-measures exception now includes art. 70, § 1, fourth paragraph and § 2 (wording from 31 May 2022).",
+          "resolutionEvidence": ["e14", "e15", "e16", "p-05ef94cff7628ce3e4929b6c"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f3] Art. 67, § 2, third paragraph fixes the reference moment (the day after the deadline for requests to participate or tenders) at which an operator in a mandatory exclusion situation may not take part; not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the reference date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Reference date of art. 67, § 2, third paragraph added to timing.",
+          "resolutionEvidence": ["e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b9cdc842c16c8eee9f2de68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05ef94cff7628ce3e4929b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4296f2065c28338a35f51c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 18 April 2017 (award rules) and royal decree further defining the art. 67 offences"
+      ],
+      "notes": "LR5 improvement 2026-12-16: art. 92 scope limit (below EUR 30,000), knowledge trigger, § 2 reference date and art. 70 limits added; title shortened."
+    },
+    {
+      "propositionId": "lk-ad11ec94-8c45-427a-b96a-bfea4de21a26",
+      "inputSha256": "39665d629a2045cadccce40448660d6edc38ddfdece6d641040bfbe8ffd8ea56",
+      "outputSha256": "b127b2bcbfd6aa0018efccfed2b4636bb695b6ee0fbbc84cfcb3f490a3c3ac88",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record bundles four independently amendable rules with different actors and triggers: the fax/letter fallback (trigger: inability to declare electronically), RSZ's receipt/acknowledgment (actor RSZ), the King's power to set a cancellation period (actor King; decree art. 6) and the declarant's duty to make a new declaration before the end of the declared duration when the posting is extended (distinct trigger, separately sanctioned). The action mixes an entitlement (receiving a receipt) with an obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6", "e7", "e10"],
+          "proposedCorrection": "Split at least the new-declaration-on-extension obligation into its own record; keep the fallback/receipt and the cancellation delegation as separate procedural or reference records, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors: fax or letter fallback (art. 139, third paragraph), receipt and acknowledgment by RSZ (fourth), cancellation delegation with RD art. 6 (fifth) and new declaration on extension (sixth); each has a SPLIT_FROM edge. The original is SPLIT and kept as history; the prior declaration itself stays in lk-13331255.",
+          "resolutionEvidence": ["p-eb69082d36445aea0e4ce2b4", "p-37df9272ebb51d2fc1e540d9"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Chapter VIII of Title IV (arts. 137-167) entered into force on 1 April 2007 (art. 167), with a transitional deadline of six months after entry into force for work already started (art. 165); the record does not state this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the entry into force of 1 April 2007.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Entry into force on 1 April 2007 (art. 167) and the spent art. 165 transition added to every successor, with the Limosa royal decree art. 1 exclusions.",
+          "resolutionEvidence": [
+            "p-e4ead5edf3c99c17471ce635",
+            "p-077993a5c057b8f6ea7d10a9",
+            "p-d4495f87122afadeb081cf88"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-156fcbfeca561e666804f27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-695ddfc6d721a155eae0ea4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb69082d36445aea0e4ce2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5daa6f2190e0069043f05e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37df9272ebb51d2fc1e540d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22e114e9d0406cf288d5889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4495f87122afadeb081cf88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-077993a5c057b8f6ea7d10a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46094611b353c5f394e50525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cff8bb091cca03287fc9c0ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Limosa royal decree of 20 March 2007, wording of art. 6 before 1 July 2013 (not archived)",
+        "Act of 24 February 2003, art. 3"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-31a773b0-64fd-4c53-898e-6e8d6e8a9846, lk-8dc72301-da21-4c3f-bb3e-54f54e587566, lk-26755c92-3bb8-470f-861c-748a218223a1, lk-a7b0bae6-5cef-4ed7-a98d-7274e465b6c0 (art. 139 paragraphs 3, 4, 5 and 6). Unassigned lk-bf2d3057-78d6-42a9-af4b-28b21dd8ed4d cites this original in a limitation text (not a relationship).",
+      "successorIds": [
+        "lk-31a773b0-64fd-4c53-898e-6e8d6e8a9846",
+        "lk-8dc72301-da21-4c3f-bb3e-54f54e587566",
+        "lk-26755c92-3bb8-470f-861c-748a218223a1",
+        "lk-a7b0bae6-5cef-4ed7-a98d-7274e465b6c0"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8000 propositions; no error or warning for the assigned records or the nine successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-imp/run-lr5-opus-w13-c192-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,0 +1,769 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-acac21734f1193f6f875f5bd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-acac-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:19:20Z",
+  "completedAt": "2026-12-16T19:21:42Z",
+  "assigned": [
+    "lk-bb91c10f-19df-43a9-87f7-38c61a7ce2fa",
+    "lk-bc9f6c31-1ed0-4057-a1e7-9d9982bad2ad",
+    "lk-c0e15fa5-3222-4938-80e9-dc8afcd87e86",
+    "lk-c270bfaf-5ae2-4791-9ade-86b78a595314",
+    "lk-c4142886-7e1f-4c75-82da-cf39aaeedaac",
+    "lk-c4709537-87fa-4283-b343-06a437031bde",
+    "lk-c4a1d972-9422-400d-b83d-12bd304eebbf",
+    "lk-cf09c940-e091-4b9f-bf0c-d37ba8efe217",
+    "lk-d146f221-fffd-43ac-ac05-24163d626ee2",
+    "lk-d147f40d-e4cc-442f-bac8-75dc4f9c209a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-bb91c10f-19df-43a9-87f7-38c61a7ce2fa",
+      "inputSha256": "b6ebc8d310fb6f3dc81030ead7b2408dcdd8f5139a48f27594b69df4a8d256b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived decision 260/2024 (brugel-decision-260-2024-gas-technical-regulation, section 2) limits the 2024 gas amendment to out-of-contract consumption, integrity breaches, meter reading, estimation and rectification, so arts. 116 and 118 were not touched and remain in force on the review date. Brugel decision 414 of 20 October 2026 (archived) approves an amended gas regulation in force on 1 January 2027 that renumbers these rules (the access/valve rule and the encastrement rule appear as Art. 3.7x, the latter as Art. 3.72) with near-identical wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the 'not verified' limitation: state that decision 260/2024 did not amend arts. 116/118, set versionEnd 2026-12-31 for the 2018 numbering and add or link a successor record citing the decision 414 regulation (Art. 3.72 and the preceding intervention article) from 1 January 2027.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines two distinct rules (art. 116 reserved intervention with the valve exception; art. 118 authorisation for a built-in connection with protection and inspection duties).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider splitting art. 118 into its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80ba3224f58e919c402a1745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ec4e7b7900f8db2ef547205",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f161380b8c7c17b5065e7d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-696b78b9d74aaf44b9016d21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc9644102fdd5aba60b6726c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas technical regulation as amended by Brugel decision 260/2024 (Gazette copy archived but its text layer is not machine-readable)",
+        "Brussels gas ordinance of 1 April 2004 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6ebc8d310fb6f3dc81030ead7b2408dcdd8f5139a48f27594b69df4a8d256b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation and installation contractors in Brussels work near gas connections and must not intervene on them or build them in without DSO authorisation.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 116 and 118 of annex B. Binding force rests on art. 9 of the gas ordinance (Brugel approval power), quoted in decisions 260/2024 and 414/2026 but the ordinance itself is not archived."
+    },
+    {
+      "propositionId": "lk-bc9f6c31-1ed0-4057-a1e7-9d9982bad2ad",
+      "inputSha256": "4b169843caace55345c93691e51039ca7fd7c97fd5fd0c8c85e312647df8988b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the electricity annex is superseded 'on a date not found in the saved texts', but archived decision 259/2024 (section 6, arts. 2-3) repeals all previous versions and puts the new electricity regulation into force on 1 April 2024. The gas annex is further amended by decision 414/2026 with effect from 1 January 2027.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that annex A ceased to apply on 31 March 2024 (decision 259/2024, arts. 2-3) and that annex B, as amended by decisions 136/2020 and 260/2024, is replaced by the decision 414/2026 text from 1 January 2027.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Brugel's remark that the changes are transitional and a thorough revision will follow is commentary in the analysis section, not a legal condition of the approval.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move this to limitations or context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8acb92e7ad3722db793014b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0eea9b4124c6446e46d8550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)",
+        "Brussels gas ordinance of 1 April 2004 (consolidated, not archived)",
+        "Ordinance of 23 July 2018 amending the electricity and gas ordinances (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4b169843caace55345c93691e51039ca7fd7c97fd5fd0c8c85e312647df8988b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical instrument record establishing which Brussels distribution technical regulations applied to construction-site connections from 1 January 2019.",
+        "blind": true
+      },
+      "notes": "Facts, dates and the art. 267ter exception match pages 3-5 of the decision; the ordinance of 23 July 2018 and its art. 92 are known only from the decision's quotation."
+    },
+    {
+      "propositionId": "lk-c0e15fa5-3222-4938-80e9-dc8afcd87e86",
+      "inputSha256": "68c44e4c4cd63e533eecfa3783d7a718063a720f6a7f58d149e384cd82f98959",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived source brugel-decision-259-2024-electricity-technical-regulation, section 6, arts. 2-3) approves a new electricity distribution technical regulation, repeals 'toutes les précédentes versions des règlements techniques' and puts the new regulation into force on 1 April 2024; the archived coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, amended by decisions 305/2024 and 380/2026) uses a new Title.Article numbering. Annex A of decision 80 (2018) therefore ceased to apply on 31 March 2024, yet the record states its articles as current rules with no versionEnd and only says currency 'was not verified'. For gas, archived decision 260/2024 (section 2 and decision art. 2) states that precisely the rules on detection and invoicing of out-of-contract consumption and of integrity breaches of connection or meter were amended with effect from 1 April 2024, so gas art. 9 (2018) is also superseded; the record calls it only 'probably superseded'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the record as historical (both articles applied 1 January 2019 - 31 March 2024) and create successor records: electricity from the coordinated regulation, Title I chapter 2 (unmetered consumption, out-of-contract consumption), and gas from the decision 260/2024 text (UNKNOWN until a readable copy is archived) and, from 1 January 2027, the decision 414/2026 regulation.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines electricity and gas rules and several distinct rules (who is charged, default tariff, lower-tariff derogation, higher-tariff rule) in one record; the 'quantities' entry holds a qualitative tariff rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split per energy carrier in the successor records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9b214558fb77c17cb3f5d30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-674a0d65b0e3c81bd4d7a9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92bbe9965d75c43b725a09aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb965a929151e83da872e40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd651deb9801d0673fc30fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28da34851c9f6fe9fffe795d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecdcb0303369ab5795fe5459",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88782e146e9249dec958858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b5d9b0b65975f6d51e23a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dfece23b37cb672be6e7a38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas technical regulation as amended by Brugel decision 260/2024 (Gazette copy archived but its text layer is not machine-readable)",
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)",
+        "Brussels gas ordinance of 1 April 2004 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "68c44e4c4cd63e533eecfa3783d7a718063a720f6a7f58d149e384cd82f98959",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites in Brussels may draw electricity or gas on inactive access points before a supply contract exists.",
+        "blind": true
+      },
+      "notes": "Quotes match electricity art. 6 and gas art. 9 of decision 80 (2018)."
+    },
+    {
+      "propositionId": "lk-c270bfaf-5ae2-4791-9ade-86b78a595314",
+      "inputSha256": "39b4b8649b51aa6cfb834fb037cc7d8ef9fb7e9c9b217fad04cda118ec815857",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived source brugel-decision-259-2024-electricity-technical-regulation, section 6, arts. 2-3) approves a new electricity distribution technical regulation, repeals 'toutes les précédentes versions des règlements techniques' and puts the new regulation into force on 1 April 2024; the archived coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, amended by decisions 305/2024 and 380/2026) uses a new Title.Article numbering. Annex A of decision 80 (2018) therefore ceased to apply on 31 March 2024, yet the record states its articles as current rules with no versionEnd and only says currency 'was not verified'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the record as historical (versionEnd 2024-03-31, annex A of decision 80 as amended by decision 136/2020) and create a successor record from the archived coordinated regulation (decision 259/2024 as amended by 305/2024 and 380/2026), re-checking the energising, first-switching-device and out-of-service reservations in its Title III connection code.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02c57235eadfc305abf45070",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85ada42a14bfe9884228bc33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c49408ba90cd4c81a2dcb53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce7d05f8643b2f81e81c3169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69ff89a474bf5ab5cbea0668",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34cc2afc22e602e1942a35d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6831b7ba8f9f1c657ad625dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b38203e621274e5bab43b4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1e9c069a4de73ff8b68385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "39b4b8649b51aa6cfb834fb037cc7d8ef9fb7e9c9b217fad04cda118ec815857",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electricians and contractors working on Brussels building supplies must not energise or disconnect DSO connections.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 115, 122 and 129 of annex A (2018); the content was correct for 1 January 2019 - 31 March 2024."
+    },
+    {
+      "propositionId": "lk-c4142886-7e1f-4c75-82da-cf39aaeedaac",
+      "inputSha256": "3aee189b541772a8a8a362c25c71c87bc9ede8ea80cab40980f737549af1b337",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived source brugel-decision-259-2024-electricity-technical-regulation, section 6, arts. 2-3) approves a new electricity distribution technical regulation, repeals 'toutes les précédentes versions des règlements techniques' and puts the new regulation into force on 1 April 2024; the archived coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, amended by decisions 305/2024 and 380/2026) uses a new Title.Article numbering. Annex A of decision 80 (2018) therefore ceased to apply on 31 March 2024, yet the record states its articles as current rules with no versionEnd and only says currency 'was not verified'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the record as historical (versionEnd 2024-03-31, annex A of decision 80 as amended by decision 136/2020) and create a successor record from the archived coordinated regulation (decision 259/2024 as amended by 305/2024 and 380/2026), including whether the 29 November 2006 cut-off, the DSO deadline and the ten-day registered-letter disconnection rule survive.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20ef4a7af57ebff0cce66eb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcf86d00728fd9ae9446d974",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdff6b8bafc3aacb733fc74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-364d24fc08bc293cb723d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbb48eea3cc18be6b5cf7cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e50d4f628d9c7ce0caf3343c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3aee189b541772a8a8a362c25c71c87bc9ede8ea80cab40980f737549af1b337",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors remedying non-conforming user installations in Brussels act within the DSO's conformity deadlines.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 138-139 of annex A (2018)."
+    },
+    {
+      "propositionId": "lk-c4709537-87fa-4283-b343-06a437031bde",
+      "inputSha256": "2e2baafddfd517c83bebcae3c7cc61cbe9b63538dea659b026c604d23792b8e7",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived source brugel-decision-259-2024-electricity-technical-regulation, section 6, arts. 2-3) approves a new electricity distribution technical regulation, repeals 'toutes les précédentes versions des règlements techniques' and puts the new regulation into force on 1 April 2024; the archived coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, amended by decisions 305/2024 and 380/2026) uses a new Title.Article numbering. Annex A of decision 80 (2018) therefore ceased to apply on 31 March 2024, yet the record states its articles as current rules with no versionEnd and only says currency 'was not verified'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the record as historical (versionEnd 2024-03-31, annex A of decision 80 as amended by decision 136/2020) and create a successor record from the archived coordinated regulation (decision 259/2024 as amended by 305/2024 and 380/2026); the 2024 regulation has its own section on uniformisation of the high-voltage network (Title II, chapter 2, section 2.1) whose periods and cost rules must be read afresh.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97ed7b1f9e6e10690fe53cf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b8af23895230d0e647fbdcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1a78d06c646bcb03bde874b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3a58158e73e34a8e85bef56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-927e6bdd758edf0c8c9598d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e38df9288a54fbcb71171d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2e2baafddfd517c83bebcae3c7cc61cbe9b63538dea659b026c604d23792b8e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only to construction companies owning or modifying high-voltage customer cabins in Brussels.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 58 § 2 and 59 § 2 of annex A (2018)."
+    },
+    {
+      "propositionId": "lk-c4a1d972-9422-400d-b83d-12bd304eebbf",
+      "inputSha256": "3aa104c844ae3135007e129f11f2cabd4cd6ee5ccbb3f753c6815cfbc0b8466b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived source brugel-decision-259-2024-electricity-technical-regulation, section 6, arts. 2-3) approves a new electricity distribution technical regulation, repeals 'toutes les précédentes versions des règlements techniques' and puts the new regulation into force on 1 April 2024; the archived coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, amended by decisions 305/2024 and 380/2026) uses a new Title.Article numbering. Annex A of decision 80 (2018) therefore ceased to apply on 31 March 2024, yet the record states its articles as current rules with no versionEnd and only says currency 'was not verified'. The gas part (art. 21, 2018) was not within the scope of the 2024 gas amendment (decision 260/2024, section 2) and still applies until 31 December 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split: keep a gas record on art. 21 (annex B) with versionEnd 2026-12-31 and a successor from the decision 414/2026 regulation; rebase the electricity access duties on the coordinated 2024 regulation (Title I chapter 4, access to DSO installations, which keeps the domicile wording) and mark the 2018 electricity arts. 18 and 219 historical.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Electricity and gas rules from two instruments in one record.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-817cd7fa39a1eba7eab8ec4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba023022b429d46598a68cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6889ef3cb8490c0283450657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8580c084ed84ab7837d58433",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e8d06e62245d881e7a1b90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-296549844d71f4dca74f2ec0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7a9028ae4d9be8bb464b981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83a0923a3723a0266a21b361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d0293a6e653b9893fa075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3ea0de435621a8e20b51ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe18ce8f79708cebc6a4ccf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas technical regulation as amended by Brugel decision 260/2024 (Gazette copy archived but its text layer is not machine-readable)",
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)",
+        "Brussels gas ordinance of 1 April 2004 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3aa104c844ae3135007e129f11f2cabd4cd6ee5ccbb3f753c6815cfbc0b8466b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on Brussels sites must keep DSO meters, connection boxes and cabins accessible and clear.",
+        "blind": true
+      },
+      "notes": "Quotes match electricity arts. 18 and 219 § 1 and gas art. 21 of decision 80 (2018)."
+    },
+    {
+      "propositionId": "lk-cf09c940-e091-4b9f-bf0c-d37ba8efe217",
+      "inputSha256": "d52ec9d8738a340189a314b0e78c89bc06abadcb8cb792ef35bdbcf386de2ad8",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived source brugel-decision-259-2024-electricity-technical-regulation, section 6, arts. 2-3) approves a new electricity distribution technical regulation, repeals 'toutes les précédentes versions des règlements techniques' and puts the new regulation into force on 1 April 2024; the archived coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, amended by decisions 305/2024 and 380/2026) uses a new Title.Article numbering. Annex A of decision 80 (2018) therefore ceased to apply on 31 March 2024, yet the record states its articles as current rules with no versionEnd and only says currency 'was not verified'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the record as historical (versionEnd 2024-03-31, annex A of decision 80 as amended by decision 136/2020) and create a successor record from the archived coordinated regulation (decision 259/2024 as amended by 305/2024 and 380/2026), re-checking the content of the high-voltage connection project, the 30-day lapse and the adaptation-cost rule.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39e337ff43cbe9e66330d5fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f23273f78e729826254c055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5088bee771586d68218e2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33246dea512266ec994905bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0f25db8b249aa32594f7204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77b26a3ece2e7251b92567b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9c584333868d6ab3b59138d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d52ec9d8738a340189a314b0e78c89bc06abadcb8cb792ef35bdbcf386de2ad8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Developers and electrical contractors requesting Brussels high-voltage connections must accept the DSO connection project in time.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 106-108 of annex A (2018)."
+    },
+    {
+      "propositionId": "lk-d146f221-fffd-43ac-ac05-24163d626ee2",
+      "inputSha256": "e8892db3ea77f92e540095fbca43a9d28cb4b958b81d4ff78d4bbd802727c57d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived source brugel-decision-259-2024-electricity-technical-regulation, section 6, arts. 2-3) approves a new electricity distribution technical regulation, repeals 'toutes les précédentes versions des règlements techniques' and puts the new regulation into force on 1 April 2024; the archived coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, amended by decisions 305/2024 and 380/2026) uses a new Title.Article numbering. Annex A of decision 80 (2018) therefore ceased to apply on 31 March 2024, yet the record states its articles as current rules with no versionEnd and only says currency 'was not verified'. The gas part (arts. 50, 52, 53, 2018) was outside the scope of the 2024 gas amendment and still applies until 31 December 2026; decision 414/2026 renumbers it from 1 January 2027.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split: keep a gas record (annex B arts. 50, 52, 53 § 1, versionEnd 2026-12-31, with a successor from the decision 414 regulation); rebase the electricity rule on the coordinated 2024 regulation (Title III connection code: scope, ownership of connection and metering, DSO-only operations) and mark the 2018 electricity arts. 64-66 historical.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines scope, ownership and a reserved-operations prohibition for two energy carriers.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-550446d16b40f56ceb00983f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecdde8d53461d45e6049aad1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d3ee60f3f136b4a4ce3a69c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5160bbe63398e7ad9d70f542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f40c9b3f3eeccc8ce423de0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ca692d1c1e2b3a26749a4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ec798e0dc7c00c104e2b68f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa547c1b7984a3646d460a3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b6a08949faee76df39b68e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1342edd7fa4bda844b1fce64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f6aa97c4ecf475adefc91df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas technical regulation as amended by Brugel decision 260/2024 (Gazette copy archived but its text layer is not machine-readable)",
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)",
+        "Brussels gas ordinance of 1 April 2004 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e8892db3ea77f92e540095fbca43a9d28cb4b958b81d4ff78d4bbd802727c57d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electricians, plumbers and renovation contractors in Brussels must not move or alter DSO connections and meters.",
+        "blind": true
+      },
+      "notes": "Quotes match electricity arts. 64-66 and gas arts. 50, 52, 53 of decision 80 (2018)."
+    },
+    {
+      "propositionId": "lk-d147f40d-e4cc-442f-bac8-75dc4f9c209a",
+      "inputSha256": "2982cf8bd815377523836a63e9e5ddf48d833a17b9d13ce46f3ebfa6d600fca3",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Brugel decision 259 of 21 February 2024 (archived source brugel-decision-259-2024-electricity-technical-regulation, section 6, arts. 2-3) approves a new electricity distribution technical regulation, repeals 'toutes les précédentes versions des règlements techniques' and puts the new regulation into force on 1 April 2024; the archived coordinated version at 1 April 2026 (brussels-electricity-technical-regulation-coordinated-2026-04-01, amended by decisions 305/2024 and 380/2026) uses a new Title.Article numbering. Annex A of decision 80 (2018) therefore ceased to apply on 31 March 2024, yet the record states its articles as current rules with no versionEnd and only says currency 'was not verified'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the record as historical (versionEnd 2024-03-31, annex A of decision 80 as amended by decision 136/2020) and create a successor record from the archived coordinated regulation (decision 259/2024 as amended by 305/2024 and 380/2026); note that the current text changes the substance: it allows new private networks for EV charging points from an existing customer cabin, assimilates previously approved multi-user networks to private networks, and moves the constitution cut-off to the 23 May 2014 decree (coordinated text, approval article for private networks, § 1 last paragraph and § 3, 5°).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3a7686c47bf78a8a1abd769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223dd64b89fa53f39c748b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a9cef9871accef7068d588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84dc061a8cbb474e124e12a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-809257222800c6c3a133f654",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb4c99468572665d93968e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a0b18198de62cedf785e6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d50d3f74d78c4ac9ddd21ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13ac9e9ce6b194606b62ceb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce845e82202f93601e733bb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a93ea076300415f71b6d1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e57500fd1ea2198d4c8415c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0ec8e3400c5f72bb2566fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels electricity ordinance of 19 July 2001 (consolidated, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2982cf8bd815377523836a63e9e5ddf48d833a17b9d13ce46f3ebfa6d600fca3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Developers and contractors designing shared supplies behind one customer cabin in Brussels need the private-network rules.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 2 § 2, 87°-88°, 34 and 38 of annex A (2018); the current regulation is materially different, so the record would mislead if applied today."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

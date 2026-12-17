@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fc650313fcc38ca4e1832488",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-g4-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe1b1b2829d369661ea83462c0c9133aa683d83e",
+  "startedAt": "2026-12-16T13:13:31Z",
+  "completedAt": "2026-12-16T13:17:29Z",
+  "assigned": [
+    "lk-be3ba36f-dcb8-43ab-b2a8-a08c344dcea6",
+    "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+    "lk-058f0527-96e2-4d29-95b1-abff90178669",
+    "lk-0983d77f-6ce9-482c-9faf-28788e2d2239",
+    "lk-1379d6f1-b7a5-4889-89c4-7e758404d2af",
+    "lk-1528fd17-3941-423f-b933-d30571e26240",
+    "lk-221ed8f8-4180-402c-9afc-dbee2253f082",
+    "lk-23f17391-9753-4f84-b299-dcb9abe06448",
+    "lk-51f48941-bf63-43de-b69d-6f9334ab2109",
+    "lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-be3ba36f-dcb8-43ab-b2a8-a08c344dcea6",
+      "inputSha256": "7ebe0f60c830099f7f22c87c934990a50cd3034f33cecb87aabf5649d03eac6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efa27f5553709151be543d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52df1ab2bf9c1103f723d2b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b68efd8af8138d362ec94bfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acd7295a00bfe19b00094817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-020b15d50a6e5b8424336348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e6beacfc559ea998f002bc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d60f385d22f36b6336f777f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecf16a498c0cdbb2d4e503f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0cfbfd67ce416776a982434",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Income Tax Code 1992 provisions designating the withholding agent (not archived for this record)",
+        "Annex III versions for income years other than 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "7ebe0f60c830099f7f22c87c934990a50cd3034f33cecb87aabf5649d03eac6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer paying extra-statutory supplements to temporarily unemployed workers withholds at the rate of annex III no. 79.2.2.",
+        "blind": true
+      },
+      "notes": "Annex III no. 79.2.2 (income from 1 January 2026, archived FisconetPlus coordination incl. KB 27.09.2026 changes, none touching no. 79) read in full context of nos. 79-81; 26.75% without reduction confirmed; T66 correctly labelled guidance. No other active record states this rule (predecessor lk-ea62d999 only)."
+    },
+    {
+      "propositionId": "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+      "inputSha256": "58ed0cd7e765fcd5d26810b03a6ccab554be07cb5871a61da5c1975725f02ad5",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record still bundles independently amendable rules with distinct triggers and sources: art. 71ter, § 4 (electronic application, from 1 January 2025), art. 71, fifth paragraph (PC 124 'always', in force since 1 July 2009), art. 71ter, § 2 (month-end electronic confirmation and its two exceptions), art. 71ter, § 3 (notice when electronic entry is impossible), the exclusion of the personnel-register exemption, art. 71 third paragraph (exemption from holding/showing the card), and the transitional paper-card regime of art. 7 of the royal decree of 9 July 2024 with the employer-side 'no longer bound' rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e10", "e11", "e15", "e18", "e23", "e25", "e29", "e32"],
+          "proposedCorrection": "Reduce this record to the general art. 71ter, § 4, first paragraph rule (a temporarily unemployed worker claiming under arts. 106-108 meets the art. 71 duties through the electronic application from 1 January 2025, with the art. 71 third-paragraph exemption from items 1° and 5° and the PC 327-type exclusion of art. 6 of the 2024 decree as context), and move every other claim out by reference to the existing atomic records listed in f2.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "Duplicate search of docs/legal-knowledge/propositions found active atomic records that already state most of this record's claims, none of them linked: lk-8e536d0f-d8af-4fc5-967d-33b0eea3cd9f and lk-df01222d-dd0b-40c9-8163-5b6ec12276a2 (PC 124 'always' under art. 71, fifth paragraph, plus art. 71ter, § 4 for construction, near-identical to this title), lk-b7d28f99-a30a-4e86-8c76-54406e0d40ae (art. 71ter, § 2 month-end confirmation), lk-2f718af8-aa3b-4e1c-ac90-876c22c4c143 (art. 71ter, §§ 3 and 4 notice), lk-738beed9-6f69-4973-aead-9f81d02d25f7 (personnel-register exemption not for temporarily unemployed) and lk-883daa5c-0f92-4225-83fb-106cb0ba43e2 (employer no longer bound to deliver paper cards; transition to 30 June / 31 December 2025). The same rule held in several records can drift apart.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e25", "e29", "e18"],
+          "proposedCorrection": "Merge: retire the duplicated claims from this record (or supersede it by the atomic records) and add relationships to lk-8e536d0f/lk-df01222d (themselves near-duplicates of each other; keep one), lk-b7d28f99, lk-2f718af8, lk-738beed9 and lk-883daa5c, keeping only the general art. 71ter, § 4 rule here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition cites leaflet T79 as agreeing with the decree, but T79 is not among the evidence; the statement rests on a limitation only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Either cite the T79 passage or drop the T79 remark; the decree text alone settles the construction start rule.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-325027296c072703d614ed98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69425b5636551174b110db5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49882846ac00eaedca2f03d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7a28815f6213382ef475ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df07fb666ec144eed12e56c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17888de10873ab030c9676ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f661ed3f874831db8177a53d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6189440733cb90049faa1a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022aee4de900ae6d242bb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61292c06fad2226bc6f4697f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e098df50599688f92a6bead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d48b25fa138422896be386c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "RVA leaflet T79 (referred to but not cited)",
+        "Ministerial decision, if any, moving the 30 June 2025 transition date (art. 7, § 4, royal decree of 9 July 2024)"
+      ],
+      "attestation": {
+        "propositionSha256": "58ed0cd7e765fcd5d26810b03a6ccab554be07cb5871a61da5c1975725f02ad5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 workers and their employers are directly concerned by the electronic control-card regime.",
+        "blind": true
+      },
+      "notes": "Legal content verified against arts. 71 and 71ter (Justel to 14 October 2026) and the royal and ministerial decrees of 9 July 2024 (art. 1 renumbering checked: the PC 124 paragraph is the current fifth paragraph). No legal error found; blocking issue is compound content duplicating existing atomic records."
+    },
+    {
+      "propositionId": "lk-058f0527-96e2-4d29-95b1-abff90178669",
+      "inputSha256": "e28c603ec2ceab800d7e79119eadc2d1ae9e89bfbf3c0c04996e99c68409ac9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Under arts. VI.4-5 to VI.4-11 the application is filed with DG HUA, examined by DG TWW (advice, art. VI.4-9) and decided by the Minister (art. VI.4-11); the actor names only DG HUA as handling it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say the FAQ describes the time to the decision, which the Minister takes on a TWW advice, for applications filed with DG HUA.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e28c603ec2ceab800d7e79119eadc2d1ae9e89bfbf3c0c04996e99c68409ac9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies seeking asbestos-removal accreditation or listing for simple handling are concerned; the record is labelled guidance only.",
+        "blind": true
+      },
+      "notes": "FAQ passage read; Codex arts. VI.4-5 to VI.4-13 and VI.4-23/24 read: no statutory decision deadline, confirming the record's limitation. Only predecessor lk-bbad4485 holds the same passage."
+    },
+    {
+      "propositionId": "lk-0983d77f-6ce9-482c-9faf-28788e2d2239",
+      "inputSha256": "8e7fab56eb983bd88b9cf2572bc296cdcc5b0caee13d89656b5a29ec463445be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b06288c2c8d04321d5c69e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a46095c2e8cf0a7d7c82e7fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6597dcf2955fd98eab96b849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d82f22ddfead13acfa39e12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c900bfec86466fd81b3f7f47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7374c7f111037c04ec86788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d615debec3475752ed0d3d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa52c603c05858f286806d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c062c823529c83049891d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-55be9bef-cc36-4f25-8808-ba7b6b51d4f6": "07445c2d9f018118406e8662f0118a2be629bd134cf5ba4f2d4d5890744f767a",
+        "lk-bcaf6025-1641-4d12-b51f-371bb2d70d05": "d3168d83ced1c31f14879f99e75ad16ed74d2edf63136fe5d862bc40561f5964"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e7fab56eb983bd88b9cf2572bc296cdcc5b0caee13d89656b5a29ec463445be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer with asbestos-cement roofing on its own buildings has the inventory and management-programme duties.",
+        "blind": true
+      },
+      "notes": "Codex arts. VI.3-4, VI.3-11 (incl. removal priority, § 2 last paragraph) and VI.3-36 read in the archived consolidation; binding duties lead, FAQ labelled. Dependencies bound at current digests computed with legal-review.py proposition_digest."
+    },
+    {
+      "propositionId": "lk-1379d6f1-b7a5-4889-89c4-7e758404d2af",
+      "inputSha256": "7b5328ff0abd04561d1edbb9ab1719fb0721a7e121da20db057baaaba28dc49e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions list Art. 2(5) and 2(7) but not the whole-regulation exclusions of Art. 2(1) to 2(3) (e.g. waste, Art. 2(2)), which a construction company may meet.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add a limitation pointing to Art. 2(1)-(3) as further scope exclusions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-773fac9bd20bf4bbeb911b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-190658e8f7d7a0c97aad37f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aa36d398496eabfc51cc42e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "English and French REACH consolidations and the authentic Official Journal text of Article 37(6) (not archived; the SDS-qualifier point stays unresolved as the record says)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b5328ff0abd04561d1edbb9ab1719fb0721a7e121da20db057baaaba28dc49e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies are downstream users of substances and mixtures and can rely on the under-1-tonne CSR exemption.",
+        "blind": true
+      },
+      "notes": "Archived Dutch consolidation 22.06.2026 read: Art. 37(4)-(6), 38(1), 39(1), 2(5), 2(7). Disputed SDS qualifier is correctly bounded and not automated. No duplicate record of Art. 37(6)."
+    },
+    {
+      "propositionId": "lk-1528fd17-3941-423f-b933-d30571e26240",
+      "inputSha256": "db2d53a0151ea865f4242ddabe6488e8c129530ff665f5692589b6434501ffc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-575b3a7fbd7b03203d831793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83f0271b5b732de0792dfc63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29": "d1ec2a778a187dc8b5560e4d65d49b5b2d5e8d945e2bc96c61870926c60a0f60"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db2d53a0151ea865f4242ddabe6488e8c129530ff665f5692589b6434501ffc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction asbestos-removal undertakings using the glove-bag method.",
+        "blind": true
+      },
+      "notes": "Art. VI.3-55 §§ 1-2 (amended 22.12.2025) and VI.3-56 read; FAQ narrower wording correctly subordinated to the Codex. Binding conditions are held in lk-0dbc7783 (bound); this record adds only the FAQ's 'open air' explanation, so not a duplicate."
+    },
+    {
+      "propositionId": "lk-221ed8f8-4180-402c-9afc-dbee2253f082",
+      "inputSha256": "5f4f22f1a7c527928a61fdbdee5b67556dd85de9a49b89361331443b58844447",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2163bc961b200e72a322c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51f48941-bf63-43de-b69d-6f9334ab2109": "8cbdbba37b53506b4fc75d744f6aea1b1d86dabe2e45fc7e5c464ea0c4bfd522"
+      },
+      "unreadSources": [
+        "Amendments to the Programme Act (I) of 27 December 2006 after 4 June 2024 (full Gazette check)"
+      ],
+      "attestation": {
+        "propositionSha256": "5f4f22f1a7c527928a61fdbdee5b67556dd85de9a49b89361331443b58844447",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer can be the liable third party against whom Fedris is subrogated.",
+        "blind": true
+      },
+      "notes": "Art. 125 § 3 and art. 133 read; Fedris naming from 1.1.2017 confirmed; open interpretation correctly left unknown. Dependency lk-51f48941 bound."
+    },
+    {
+      "propositionId": "lk-23f17391-9753-4f84-b299-dcb9abe06448",
+      "inputSha256": "0eae8611e6ba53d4caa67c1fa9109b9086bfed7e81b44bf3c1e6a4cb7aec2cc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action also states the host employer's onward duty to inform its own prevention advisers and Committee (art. VI.3-53, last paragraph), a different actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the host employer's duty to its own record or mark it as context only.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The exception names lk-3aed2585 and lk-9cfb02f4 in text but adds no relationship edges.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add relationship edges (e.g. RELATED or EXCEPTION_TO as appropriate) to those records.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b86184b8f8d5e1edc8249485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac97b1ac5ba49c1cc99468f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fff5aa897918b53ab0eca300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-664fcdd9241fe12fd83e120d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0eae8611e6ba53d4caa67c1fa9109b9086bfed7e81b44bf3c1e6a4cb7aec2cc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies carrying out asbestos removal choose one of these techniques.",
+        "blind": true
+      },
+      "notes": "Arts. VI.3-52 to VI.3-56, VI.3-60, VI.3-61 and VI.3-73 read (2025 amendments in force 22.12.2025). FAQ remark labelled guidance. No other record states art. VI.3-53."
+    },
+    {
+      "propositionId": "lk-51f48941-bf63-43de-b69d-6f9334ab2109",
+      "inputSha256": "8cbdbba37b53506b4fc75d744f6aea1b1d86dabe2e45fc7e5c464ea0c4bfd522",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the Dutch reading (immunity) without signalling that the equally authentic French text reads the reverse, and names only the Asbestos Fund although § 1 also covers compensation under similar foreign legislation; both points are correctly set out in actor, conditions and limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e25", "e26"],
+          "proposedCorrection": "Add 'Dutch text; the French text diverges' and 'or a similar foreign scheme' to the title.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2163bc961b200e72a322c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594726961c785fbd621c63cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f270eaaad1fea31639de6219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-472a2ccd2024f1135fcdf2ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eb9273cb1e0f77eceb10bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ba5f9348e25dfce5f5cbd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8954a23cc0a1ee68446066d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bac065fbe729e301c8e44de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-388c5aaf4a48d1356a23f2d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4d3825a15536d288a25d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfe67c539d9f183c87f254e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2dbcb058f53c9fc2bac54e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-107c6ef775e8b22128f44cc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65abb1275e684a1b8fd347c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caa341a217bbd77353f137e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4d10f29ac3302e06ae61b5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64b9a7ea280b2fc2c05d056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372108f96545e2a6aa90df35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2bc776ecde7af0812ef8dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f12e5ea84ae8ee23aaef5bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185ba680613de663cbdf2262",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84dc1cf6774fc94efa56cc26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2002e37510ea41d615262ed3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89fd18dcaef7123967f7e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da2f6f67fb7892c56a8fec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a55103f0725ac439226b10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d33d5be9c1e4193480c6f80d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e370cd319394e575dc218a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935522626776296f8dbdb1ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ad89dea984236ab168b6bbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46fbb268d75e1061241e4ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3576f68cf1d051ff1f44c828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5eb7adaff869176daa3635",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7799fb00585e1f50f43c0fec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b28dc6df286a6ef844dc4b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caec3aed608f1bd84f8b41f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8036b3d5de5251e38c25d724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-619a6f9554ede8d2bad4aeb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc4aa68fa56ead541dafdd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0a0a73c3bd1decebe3b923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc02f48cf3bcca175db3c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81afdc9f0fc83d6b6fadb971",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c9f8e34d452e9040d8fe563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96ac2ff7e611dac40160f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dd9c27de4bef45ee72ceaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1a42c2bdbbf1bfed7caf39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa8af1e6c989865d38304370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae2767822700b647e2719ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd4bbc5a51931458d87d04f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99b110bec8d7c1674099f2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37a19ec5316b4816b86e4f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e68c8141a79e39d63ed8434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea592b9d514c4d12326f7f94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c02ddbc4ac395659dd465de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ee6d05e88ee4137e0b069e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89253eb9b608b809d754831f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf22525f564b1ff1b4f9cd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb0c3a6c1ff0aae8c980371",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the Programme Act (I) after 4 June 2024 and to the royal decree of 11 May 2007 after 20 February 2023 (full Gazette check)"
+      ],
+      "attestation": {
+        "propositionSha256": "8cbdbba37b53506b4fc75d744f6aea1b1d86dabe2e45fc7e5c464ea0c4bfd522",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers liable to the Asbestos Fund contribution are the protected third parties; the § 2 exception (unheeded authority order) concerns them directly.",
+        "blind": true
+      },
+      "notes": "Art. 125 §§ 1-5, arts. 116 (current and 2006 Gazette) and 133, and art. 19 of the royal decree of 11 May 2007 read. Parliamentary documents only support a labelled interpretation, the Act leads. Language divergence and stale cross-reference recorded as documentation only, consistent with D-047877e9. No duplicate beyond its split family."
+    },
+    {
+      "propositionId": "lk-8c37a201-5531-4c46-99d3-0c6b9bcab3e8",
+      "inputSha256": "932387358f69564c1b587ab74ccfd9f7ea7174df5fcebd32f5aabf001156e859",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2163bc961b200e72a322c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-221ed8f8-4180-402c-9afc-dbee2253f082": "5f4f22f1a7c527928a61fdbdee5b67556dd85de9a49b89361331443b58844447"
+      },
+      "unreadSources": [
+        "Amendments to the Programme Act (I) after 4 June 2024 (full Gazette check)"
+      ],
+      "attestation": {
+        "propositionSha256": "932387358f69564c1b587ab74ccfd9f7ea7174df5fcebd32f5aabf001156e859",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer settling with an asbestos victim meets the Fund's prior-approval requirement on the victim's side.",
+        "blind": true
+      },
+      "notes": "Art. 125 § 4 read; royal decree of 11 May 2007 searched: no implementing rules for the § 4 information duty found, consistent with the record. Dependency lk-221ed8f8 bound."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run once by the orchestrator at fe1b1b2829d369661ea83462c0c9133aa683d83e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at fe1b1b2829d369661ea83462c0c9133aa683d83e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

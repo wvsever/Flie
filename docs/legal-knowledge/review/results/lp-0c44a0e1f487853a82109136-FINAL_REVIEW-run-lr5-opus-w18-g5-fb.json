@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0c44a0e1f487853a82109136",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-g5-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cd2ed3977fa7d4abc4f40ff0c28b5b8db4ce0087",
+  "startedAt": "2026-12-16T17:19:43Z",
+  "completedAt": "2026-12-16T17:21:40Z",
+  "assigned": ["lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133"],
+  "items": [
+    {
+      "propositionId": "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+      "inputSha256": "8063d791fc92a517a8448f61ba613fe36aa1b71819145aaa13581f11d3d1987f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing restates only the Annex I legend ('om de twintig jaar'). The operative periodic duty for category A operators is VLAREBO art. 62, whose version 1310286 ended on 5 December 2026 and whose version 1553778 applies from 6 December 2026 (archived as a ToekomstigeArtikelVersie, now in force): a first exploratory investigation by fixed deadlines (before 31 December 2013 or 31 December 2017 for older establishments, otherwise within twelve or twenty years of starting operation) and then every twenty years. The legend is correct, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation or timing note that the periodic schedule is set by VLAREBO art. 62 (version 1553778 from 6 December 2026), and that transfer-time exemptions from a new investigation are in VLAREBO art. 64 (version 1520649); quote them if they are to be relied on.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The legend names investigation at bankruptcy, but at bankruptcy the Soil Decree (art. 34, version 1124453) places the exploratory investigation on the initiative of the curator, who is neither the operator nor the transferor named in the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e14"],
+          "proposedCorrection": "Mention that the person bound depends on the trigger (transferor at transfer, operator at closure and periodically, curator at bankruptcy under Soil Decree art. 34), or state that the actor for each trigger is set by the Soil Decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c46ec4e4f05399fc1732b2a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (imported by VLAREBO Annex I footnotes (1), (3) and (4); not archived)",
+        "Waste decree of 2 July 1981 and its implementing decrees as in force on 31 May 2015 (Annex I rubric 2 heading and footnote (2); not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8063d791fc92a517a8448f61ba613fe36aa1b71819145aaa13581f11d3d1987f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that has operated, since before 1 June 2015, a Flemish depot storing waste not linked to processing (for example construction and demolition waste) can fall under this Annex I row and its soil-investigation duties.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO Codex JSON: Annex I version 1356683 (from 2019-04-01, no end) and fragment 1540429 both list row 2.1.1 as category A; art. 21 version 1494946 is current with no future version; the rows 2.1.2 b)/c) and 2.1.3 overlap is stated correctly and left UNKNOWN; DABM art. 5.1.1, 10 and 11 quoted from the version from 2026-11-03. Soil Decree art. 2, 14 (risk establishments on a Government list) and its 2026 and 3000-01-01 versions do not alter this row. No DEPENDS_ON/EXCEPTION_TO/DEFINES targets, so no dependency digests. Only MINOR findings."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.7,
+      "detail": "run once by the orchestrator at 7efb0903b4c01c774c27ed7cb4d6255d0ebc209c for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.4,
+      "detail": "run once by the orchestrator at 7efb0903b4c01c774c27ed7cb4d6255d0ebc209c for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

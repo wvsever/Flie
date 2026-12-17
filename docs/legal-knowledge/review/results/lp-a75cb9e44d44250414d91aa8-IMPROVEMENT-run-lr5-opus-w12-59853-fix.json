@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a75cb9e44d44250414d91aa8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-59853-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3bb2f28f6b13ad94812a5f868605f91edc20f4e8",
+  "startedAt": "2026-12-16T07:36:38Z",
+  "completedAt": "2026-12-16T07:39:39Z",
+  "assigned": ["lk-cc25c30d-63e1-4b9f-96c1-f931f04d9a3b"],
+  "items": [
+    {
+      "propositionId": "lk-cc25c30d-63e1-4b9f-96c1-f931f04d9a3b",
+      "inputSha256": "9f81e6141118eac15198637ae8c0a45ce53371d13d7e543ca99d9010d22cbded",
+      "outputSha256": "5de324c2893f48a81334e6ebdd819d4136404bb0fad9d18504dd1f78ac048344",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-a343c522-34d6-4ae6-a107-9a68e72084b9",
+        "lk-8da22f7f-5e43-4426-a45b-52d3aca305da"
+      ],
+      "passages": [
+        {
+          "passageId": "p-c02e87bf7fdb50ac0f5d82e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2669377900c86bada6f13b69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regional (Flemish, Walloon, Brussels) implementing rules on contractor recognition"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fa f1] The sentence 'Except for revision, class increase or extension, the renewal is granted without a full file' (RD art. 14 § 6, second paragraph) is a separate procedural rule on the content of the request, not a prerequisite of the three-month time limit; filing it under conditions blurs the Boolean structure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the 'no full file' sentence to limitations or a note as a related rule of the same paragraph, or keep it but label it as a separate procedural rule rather than a condition.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against RD art. 14 § 6 (p-dcc9521eb663f0e4faabe453): the second paragraph (renewal without a full file, except for revision, class increase or extension) is a separate sentence on the content of the renewal file and does not condition the three-month time limit or the late-request effect. Split into lk-a343c522-34d6-4ae6-a107-9a68e72084b9 (first and third paragraphs: time limit and late-request effect, kind deadline) and lk-8da22f7f-5e43-4426-a45b-52d3aca305da (second paragraph: full-file dispensation with its three carve-outs, kind exception); the original is marked SPLIT with successorIds and keeps its text and history.",
+          "resolutionEvidence": ["p-dcc9521eb663f0e4faabe453"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fb f1] Art. 14 § 6, second paragraph (no full file needed for a renewal except in case of revision, class increase or extension) is a separate procedural rule about the content of the renewal file, not a condition of the three-month filing time limit or of the reduced validity on a late request. Filing it under conditions and in the title bundles two independently amendable rules and misstates the Boolean logic: the time limit applies whether or not a full file is required.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Keep this record to art. 14 § 6, first and third paragraphs (request at the latest three months before expiry; renewal on a late request limited to the remaining months from the expiry date). Remove e3 and the full-file sentence from the title and conditions, and state the full-file dispensation (with its revision, class-increase and extension carve-outs) in its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against RD art. 14 § 6 (p-dcc9521eb663f0e4faabe453): the second paragraph (renewal without a full file, except for revision, class increase or extension) is a separate sentence on the content of the renewal file and does not condition the three-month time limit or the late-request effect. Split into lk-a343c522-34d6-4ae6-a107-9a68e72084b9 (first and third paragraphs: time limit and late-request effect, kind deadline) and lk-8da22f7f-5e43-4426-a45b-52d3aca305da (second paragraph: full-file dispensation with its three carve-outs, kind exception); the original is marked SPLIT with successorIds and keeps its text and history.",
+          "resolutionEvidence": ["p-dcc9521eb663f0e4faabe453"]
+        }
+      ],
+      "notes": "Successor lk-a343c522-34d6-4ae6-a107-9a68e72084b9 digest a0ba5cc8b40af70a883530bbd8afdfc4ffc1c9501f4bbbd2db58a08b5975ca4d; successor lk-8da22f7f-5e43-4426-a45b-52d3aca305da digest 121c62b17193ea8a1fa9b2fb9a75a54a1931603aa6b283c24a420af0a0766f96. Both carry SPLIT_FROM, the RD and Act source and scope limitations, the regional-authority unknown and review null. Only unassigned record referring to the original: lk-425a87be-a8ac-4ccd-9a59-175121c07f55 (lifecycle successorIds only, no typed edge)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only (version-window notices on unrelated records)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7988 records, 1645 edges: 0 errors, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fcbd2e1a28e9323329978e65",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-fcbd-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6de84bffca7dbb1678315ec8dda0b5e0bdc98974",
+  "startedAt": "2026-12-16T16:34:39Z",
+  "completedAt": "2026-12-16T16:39:15Z",
+  "assigned": [
+    "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+    "lk-678e7b46-9efc-469b-b386-46c0a45e02f1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+      "inputSha256": "8556b250500550977920787b03c9f957adcffbc86b14b2fa3bc1fc1d0b7cbc3a",
+      "outputSha256": "6ab10b44efdbbbbd46482b147b9750ddd4e14d6213343c89d57ef4cce2a10dbf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Under Soil Decree art. 162, § 9, 3° (version in force since 2026-04-01; same wording in the unknown-date future version), when a fee is set under § 6 (applications for the art. 164 and 165 powers), proof of payment must be attached to the application, on pain of inadmissibility. The record says only that payment is 'a condition of assessment' and gives no time for payment and no consequence. An applicant who follows the record could file without proof and have the application declared inadmissible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition with evidence from Soil Decree art. 162, § 9, 3°: proof of payment of the fee must be attached to the deviation application, otherwise the application is inadmissible. Add a timing entry: OVAM sets the fee on prior request within ten days, payment follows, and the application is then filed with the proof of payment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Soil Decree art. 162, § 9, 3° with § 6 (version 1507022, in force since 1 April 2026; the 3000-01-01 future version keeps the same § 9 and is not applied) requires proof of payment of a fee set for an application under arts. 164 and 165 to be attached on pain of inadmissibility. Added as a condition (evidence e4-e6), the action and timing now place payment and proof before filing, with a DEPENDS_ON link to the § 9 record lk-0b160003-b110-4e16-8016-000000004aa5.",
+          "resolutionEvidence": ["p-6258a608658a1f10d51cb863", "p-0ee9eca6a4e3e0c6d34032f2"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f2] Art. 222 applies art. 218, § 2 accordingly: the costs are an estimate of working hours multiplied by OVAM's published hourly rates per staff level, including overheads. The record says only 'Fee equals processing costs'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the costs are calculated under art. 218, § 2 (estimated hours multiplied by OVAM's published hourly rate per staff level).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: VLAREBO art. 218, § 2 (version 1520660, from 2025-01-23, current) applies accordingly under art. 222; its cost method (estimated hours x hourly rate per staff level, including overheads, published by OVAM) is quoted as e7/e8 in the quantity. The published rates are not archived and are not stated.",
+          "resolutionEvidence": ["p-91fca202adce2e4604458146", "p-5e366d033f4e95ed8afe9695"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Soil Decree art. 162 §9, 3° (current version from 2026-04-01) requires proof of payment of a fee set under §6 (art. 164/165 applications) to be attached to the application on pain of inadmissibility; art. 222 also applies art. 218 §2 (fee computed from estimated work hours times OVAM hourly rates per staff level). Neither is reflected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a condition: proof of payment must accompany the application, otherwise it is inadmissible (Soil Decree art. 162 §9, 3°, with §6); add to the quantity that costs are computed as under VLAREBO art. 218 §2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Soil Decree art. 162, § 9, 3° with § 6 (version 1507022, in force since 1 April 2026; the 3000-01-01 future version keeps the same § 9 and is not applied) requires proof of payment of a fee set for an application under arts. 164 and 165 to be attached on pain of inadmissibility. Added as a condition (evidence e4-e6), the action and timing now place payment and proof before filing, with a DEPENDS_ON link to the § 9 record lk-0b160003-b110-4e16-8016-000000004aa5. Verified: VLAREBO art. 218, § 2 (version 1520660, from 2025-01-23, current) applies accordingly under art. 222; its cost method (estimated hours x hourly rate per staff level, including overheads, published by OVAM) is quoted as e7/e8 in the quantity. The published rates are not archived and are not stated.",
+          "resolutionEvidence": [
+            "p-6258a608658a1f10d51cb863",
+            "p-0ee9eca6a4e3e0c6d34032f2",
+            "p-91fca202adce2e4604458146"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f56504f89fa4a7c0178a75ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e366d033f4e95ed8afe9695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398fdce5bacd1ea7fa1c0560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6258a608658a1f10d51cb863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ee9eca6a4e3e0c6d34032f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91fca202adce2e4604458146",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0b160003-b110-4e16-8016-000000004aa5": "22d1c5e032c6ed7874df397f5cc6f110b1affe4a34a9cc6475001b8995f48cfb"
+      },
+      "unreadSources": [
+        "OVAM hourly rates per staff level published on the OVAM website (VLAREBO art. 218, § 2): not archived"
+      ],
+      "notes": "Reviewers a (MAJOR) and b (MINOR) agree on the substance; the inadmissibility sanction is in binding text, so it is treated as material. Schema raised to 1.2.0 for the relationship. Art. 223 (filing route) stays a separate record."
+    },
+    {
+      "propositionId": "lk-678e7b46-9efc-469b-b386-46c0a45e02f1",
+      "inputSha256": "46a3a1e78339111db56e76a0db6d44dbd4139cfcdd45dc22933b482d7e804d1e",
+      "outputSha256": "e9373c1ed16bff471cfb74b6d6549ca9865066f2cd8c32b1cc3684cf95301bf4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The evidence quotes art. 78, 5°, h) and i), 6°, a)-d) (permit, screening, project-EIA and safety-report data, each conditional) and 7° (art. 52 request). The action covers only 5°, c)-g). Art. 79 adds the consequence: a project without the art. 78 data is incomplete. Soil Decree art. 47, § 2 requires the project to be drawn up under the direction of a soil remediation expert.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e13"],
+          "proposedCorrection": "Either drop e6-e13 or add them to the action with their 'if applicable' conditions. Add the art. 79 incompleteness consequence and state that the project is drawn up under the direction of a soil remediation expert (Soil Decree art. 47, § 2).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against VLAREBO art. 78 (version 1533808, from 2025-12-01, no future version) and art. 79 (version 1106136): the action now states all quoted items, 5° c) to i), 6° a) to d) as five conditional items in conditions, and 7° where applicable; the art. 79 incompleteness consequence (e15) is in the action; Soil Decree art. 47, § 2 (version 1329959, from 2018-04-01) is quoted (e16) for drawing up under the direction of a soil remediation expert. Items 1° to 5° b) remain uncovered and are recorded as a limitation (no other record cites them).",
+          "resolutionEvidence": [
+            "p-e729a6f21542d3d075ada050",
+            "p-de52515231a2a62347fb428d",
+            "p-4de573814a56ce9efcf7845b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record cites art. 78, 5° h) and i), 6° a)-d) and 7° (evidence e6-e13) as support for its action, but the action states only 5° c)-g). Mandatory minimum contents (activities on neighbouring land affecting remediation, aftercare and its duration, data on notifiable or permit-requiring installations, project-m.e.r. screening note or project-MER data, safety-report data, and the motivated request under Soil Decree art. 52) are therefore omitted, and no other proposition cites this passage. Under VLAREBO art. 79 a remediation project lacking any art. 78 item is incomplete, so the omission is material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Either (a) extend the action to all items quoted (5° c)-i), 6° a)-d) as conditional items, 7° 'where applicable') and add the art. 79 consequence, or (b) narrow evidence to e1-e5, keep the title, and create a separate record for 5° h)-i), 6° and 7° so the passage is fully covered.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against VLAREBO art. 78 (version 1533808, from 2025-12-01, no future version) and art. 79 (version 1106136): the action now states all quoted items, 5° c) to i), 6° a) to d) as five conditional items in conditions, and 7° where applicable; the art. 79 incompleteness consequence (e15) is in the action; Soil Decree art. 47, § 2 (version 1329959, from 2018-04-01) is quoted (e16) for drawing up under the direction of a soil remediation expert. Items 1° to 5° b) remain uncovered and are recorded as a limitation (no other record cites them).",
+          "resolutionEvidence": [
+            "p-e729a6f21542d3d075ada050",
+            "p-de52515231a2a62347fb428d",
+            "p-4de573814a56ce9efcf7845b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0dc5d2da1117dc2417ab58b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e729a6f21542d3d075ada050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3a727b860c52aa3e5e2868",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de52515231a2a62347fb428d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4de573814a56ce9efcf7845b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Soil Decree art. 47, § 2 standard procedure / code of good practice for soil remediation projects: not archived",
+        "DABM arts. 4.3.3 and 4.4.5 not restated (cross-referenced only)"
+      ],
+      "notes": "Reviewer b (MAJOR) and a (MINOR) disagree on severity; under art. 79 a project missing art. 78 items is incomplete, so the omission is material and option (a) was taken (one dossier-content rule, not split). The p-0dc5 passage is now cited for the art. 78 opening words and is YIELDED_CLAIMS rather than CONTEXT_ONLY."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8218 propositions; no error; only pre-existing version warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w18/stage-imp/run-lr5-opus-w18-fcbd-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

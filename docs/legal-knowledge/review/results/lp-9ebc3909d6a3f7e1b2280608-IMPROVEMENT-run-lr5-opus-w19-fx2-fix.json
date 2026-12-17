@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9ebc3909d6a3f7e1b2280608",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-fx2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "30eb00f3ca548d2a1789ef2a0c2ba2b35301d4a8",
+  "startedAt": "2026-12-16T18:40:59Z",
+  "completedAt": "2026-12-16T18:52:42Z",
+  "assigned": [
+    "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+    "lk-95e03745-0c58-414b-b8a6-e524e0963574",
+    "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+    "lk-05951928-8912-4e03-9abd-a200d192ebe4",
+    "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+    "lk-3a27eaed-b00a-4b35-a184-f82bb83803db"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+      "inputSha256": "7fba8b4140242c5ad6abee6ca785b83230f315442fad437c030c3ba9aa1af3b8",
+      "outputSha256": "ba9e31f240726faca63177c15c44a6ab7ab49c67e96fbd848271d901efee4d69",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-18e631d4-791e-4081-9143-7d2a66717cab",
+        "lk-068ba272-d054-40fa-905c-6b148e50a814",
+        "lk-fedc9f3c-ae56-4adf-9b9d-79917a764782"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w19-g3-fa f1] The record joins three actors with their own triggers and periods: OVAM's duty to notify owners and users within fourteen days of receiving an admissible and complete project (art. 81, first and second paragraphs); the owners' and users' entitlement to send objections or comments by letter within thirty days of receiving the notice; and the association of co-owners' own duty to inform owners and users within ten days of receiving OVAM's notice (art. 81, third paragraph, second sentence). The association's duty is an independent obligation of a different actor, recorded only as an \"exception\". The title \"remediation project notice and objections\" and the actor field do not say who must do what.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split into: (a) OVAM notifies owners and users within fourteen days, with the notice content of the second paragraph, the co-ownership addressee derogation and the art. 82 exception; (b) the association of co-owners informs owners and users within ten days of receiving OVAM's notice; (c) owners and users may send objections or comments by letter to OVAM within thirty days of receiving the notice. Give each a self-contained title naming actor and article.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in VLAREBO art. 81 (version 1520651): the first paragraph gives OVAM's 14-day notice, the second paragraph its content including the owners' and users' 30-day objection possibility, and the third paragraph (not the second, as the record said) the co-ownership derogation and the association's own 10-day duty; art. 82 (version 1106139) exempts owners and users whose signed consent or objections are in the project. Split into three successors: lk-18e631d4-791e-4081-9143-7d2a66717cab (OVAM, 14 days, with the co-ownership derogation and art. 82), lk-068ba272-d054-40fa-905c-6b148e50a814 (association of co-owners, 10 days) and lk-fedc9f3c-ae56-4adf-9b9d-79917a764782 (owners and users, 30-day objections), each with a self-contained title naming actor and article.",
+          "resolutionEvidence": ["p-2ca687835df7a3441098758f", "p-d25cd3f70b4dbbe9a3fa3f21"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w19-g3-fb f1] Art. 81, second paragraph contains a distinct obligation of a different actor with its own deadline: the association of co-owners must inform the owners and users within ten days of receiving OVAM's notice. The record bundles it with OVAM's fourteen-day notification duty (actor 'OVAM, affected owners/users and where applicable association of co-owners'; timing joins 14, 30 and 10 days). The record gives no reason for not splitting. Under the LR5 ATOMICITY probe, a distinct actor gets its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Keep this record for OVAM's art. 81, first paragraph duty (14 days; contents 1°-2° including the 30-day objection window), with the co-ownership derogation (OVAM notifies only the association) and the art. 82 exception as exceptions. Create a successor record for the association of co-owners' duty to inform owners and users within ten days of receipt (art. 81, second paragraph, second sentence).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split: the association's ten-day duty is its own successor lk-068ba272-d054-40fa-905c-6b148e50a814 (art. 81, third paragraph, second sentence), DEPENDS_ON the OVAM successor; the OVAM successor keeps the co-ownership derogation and art. 82 as exceptions.",
+          "resolutionEvidence": ["p-2ca687835df7a3441098758f"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w19-g3-fb f2] The action is OVAM's notification, but the actor lists OVAM, owners/users and the association together. The title 'VLAREBO: remediation project notice and objections' names no article and no actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: OVAM. Title: 'VLAREBO art. 81, first paragraph and art. 82: OVAM notifies owners and users of land needed for remediation works within fourteen days of an admissible and complete soil remediation project; objections within thirty days'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Each successor names one actor and the article in its title; the OVAM successor's actor is OVAM alone.",
+          "resolutionEvidence": ["p-2ca687835df7a3441098758f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ca687835df7a3441098758f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d25cd3f70b4dbbe9a3fa3f21",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREBO arts. 83-86 advice and public-inquiry route (not assessed, outside the record)",
+        "VLAREBO art. 80 admissibility and completeness (not restated)"
+      ],
+      "notes": "Retired as SPLIT into three atomic successors (OVAM 14 days; association of co-owners 10 days; owners and users 30-day objections); original kept as history with lifecycle SPLIT, review null and a correcting limitation (co-ownership rule is in the third paragraph)."
+    },
+    {
+      "propositionId": "lk-95e03745-0c58-414b-b8a6-e524e0963574",
+      "inputSha256": "0a4a7d8648c64462aee4aac9e42efe6f2738d344c1a0601bea292be4160a296a",
+      "outputSha256": "506ab40c1508b1909134d9b3acc25ca1f6b3a8272b16a71354e84c73a027afa9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-706711d3-e828-4e53-9730-a88642876483",
+        "lk-554d663e-8b4d-455a-8365-baf03cd53cee"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w19-g3-fa f1] The record joins two duties of art. 200 with different triggers and timing: the pre-transport report with six data items (\"Voor de start van het transport\", first paragraph) and the separate after-works report of the quantity of soil materials delivered (\"Na de uitvoering van de werken\", second paragraph). They are independently amendable and actionable, and the art. 173/1, § 2 vehicle-mass derogation is worded for reporting \"het transport\", so whether it also lifts the after-works quantity report is not clear; bundling hides that difference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 173/1, § 1, second paragraph, first sentence with art. 200, first paragraph: works contractor reports the transport with the six items before transport starts, with the § 2 vehicle-mass exception and § 3 mutual-agreement form; and (b) art. 200, second paragraph: after the works the works contractor reports the quantity of soil materials delivered, stating that whether art. 173/1, § 2 or § 3 applies to it is unknown. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in VLAREBO art. 200 (version 1520657): the first paragraph requires the report before the transport starts with six items, the second paragraph a separate report of the quantity delivered after the works; art. 173/1, § 2 (version 1356545) lifts reporting of 'het transport' for vehicles below 3.5 tonnes. Split into lk-706711d3-e828-4e53-9730-a88642876483 (pre-transport report, with the § 2 vehicle-mass exception and § 3 mutual-agreement form) and lk-554d663e-8b4d-455a-8365-baf03cd53cee (after-works quantity report), which states as unknown whether § 2 or § 3 applies to it and DEPENDS_ON the first.",
+          "resolutionEvidence": [
+            "p-25f01f101b82cc522e5f68f3",
+            "p-8aa9def2dcd80669b66cd5f3",
+            "p-295fd8943f03fcd11670796f",
+            "p-dcf381ee159f8c2e0a5c57d3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Ministerial codes of good practice under VLAREBO (not archived)",
+        "OVAM and soil management organisation procedures, tools and forms (guidance, not used)"
+      ],
+      "notes": "Retired as SPLIT into the pre-transport report and the after-works quantity report (reviewer a MAJOR; reviewer b PASS); original kept as history with lifecycle SPLIT and review null. Parent lk-b67ab916 lists this record as a successor."
+    },
+    {
+      "propositionId": "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+      "inputSha256": "fa42805fc8c60b90b114851027490aab91709498792909a6b6f8f5b8805c72a1",
+      "outputSha256": "514dd72b763e04d48237513eada8db1d0c835ba8780d1115ebc5dc6c3aeeb1a8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-23bf0453-8653-4058-b393-280b2ea1fd70",
+        "lk-68e8d040-21b7-464c-b9c0-e6c40f7a9f58"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w19-g3-fa f1] Art. 77/4, § 2 (same-day communication of the economic causes to the works council or, failing one, the union delegation) is a separate obligation from the § 1 notice and RVA communication: different paragraph, addressee and content, and a different consequence, since the normal-wage sanction of § 6, first paragraph attaches only to the § 1 notice formalities and § 4 repeats only § 1. The record keeps it as a \"condition\" and in the title, so the record joins independently amendable duties with different consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e16", "e6"],
+          "proposedCorrection": "Keep here art. 77/4, § 1 (seven-day posted or individual notice with its content, same-day electronic RVA communication) and § 4 (repeat on increase or move to full suspension); move the § 2 works-council or union-delegation communication of economic causes to its own record with DEPENDS_ON this one, noting that § 6 does not attach a wage sanction to it and that whether a § 4 repeat triggers a new § 2 communication is not stated. Retitle accordingly.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived Justel text of art. 77/4: § 2 is a separate paragraph with another addressee (works council or union delegation) and content (economic causes), § 4 repeats only § 1, and § 6, first paragraph attaches the normal-wage sanction only to the § 1 notice formalities. Split into lk-23bf0453-8653-4058-b393-280b2ea1fd70 (§ 1 notice and same-day RVA communication, § 4 repeat, with all prerequisites and DEPENDS_ON links carried over) and lk-68e8d040-21b7-464c-b9c0-e6c40f7a9f58 (§ 2 communication, DEPENDS_ON the first), which states that § 6 attaches no wage sanction to it and that whether a § 4 repeat triggers a new § 2 communication is not stated.",
+          "resolutionEvidence": ["p-1821d77703706ca86a182768"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7": "75670ce9a52f23b3d8800cd9e01038c7583d437af124eae7b497222f9848d1c6",
+        "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42": "816ed985cf18fb0260b9d7b3889de3276c59b8b22953f3045c87d9871dc24623",
+        "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe": "abe1cc02079a530b319ec89c1ba508d2eb5dd1c72b7d2dd5173fcb886b26156d",
+        "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180": "84023200e531010ec93ef69c3075c0df93b806a871d65742e6c4ec45e82acd69"
+      },
+      "unreadSources": [
+        "Act of 5 December 1968 scope provisions",
+        "RVA form model and electronic channel specifications (guidance)",
+        "Amendments to the Act of 3 July 1978 after the archived Justel consolidation",
+        "Social Penal Code sanctions for a failure under art. 77/4, § 2 (not checked)"
+      ],
+      "notes": "Retired as SPLIT into the § 1/§ 4 notice and RVA communication record and the § 2 works-council communication record (reviewer a MAJOR; reviewer b PASS); original kept as history with lifecycle SPLIT and review null."
+    },
+    {
+      "propositionId": "lk-05951928-8912-4e03-9abd-a200d192ebe4",
+      "inputSha256": "48df682d880bffe4b80ba813529f657e7c70786de25f20dee274f4b2527df378",
+      "outputSha256": "55b3a6a8132a83a34b7fbc9ef678dc3328827aa2add0efda801c292c4ef29d56",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w19-g5-fa f1] The linked, archived VLAREBO rules on the same study are omitted and the record wrongly leaves them unknown. VLAREBO art. 181 (version from 2 June 2025, flemish-vlarebo-2007) provides: § 1 the receiving-land study is drawn up and submitted under the direction of a soil remediation expert according to a standard procedure that the minister sets on OVAM's proposal (a ministerial instrument, not mere OVAM guidance); § 2, second paragraph, the study for filling a quarry, excavation or other pit, commissioned by the operator or owner, forms part of the permit application for the rubric 60 installation and evaluates the soil materials against the receiving ground (the same wording as art. 5.60.2, fourth paragraph). Art. 179 (version from 1 April 2019) requires the study to be drawn up before the soil materials are used on the receiving ground. VLAREM II art. 5.60.3, § 2, 2° also makes all of VLAREBO title III, chapter XIII applicable. The record's timing ('no other deadline'), its statement that the text does not say to whom the study is supplied, and its treatment of the standard procedure as unknown OVAM guidance therefore miss binding context on timing, addressee and author, and the actor tension (VLAREM: bouwheer; VLAREBO: commissioned by the operator or owner) is not noted. The same VLAREBO rule is held in lk-7e455415-2102-4648-a6b3-0dc6c10c05fb, which is not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add VLAREBO arts. 179 and 181, §§ 1-2 (versions from 1 April 2019 and 2 June 2025) as linked context: the study is made before the soil is used, under a soil remediation expert per the ministerial standard procedure (content not archived, stays unknown), commissioned by the operator or owner, and forms part of the rubric 60 permit application. State the bouwheer/operator-owner actor difference as an open point, replace the 'standard procedure is OVAM guidance' wording, and add a relationship to lk-7e455415-2102-4648-a6b3-0dc6c10c05fb.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 179 (version 1356552: study drawn up before the soil is used) and art. 181, §§ 1-2 (version 1526758: drawn up and submitted under a soil remediation expert per a standard procedure set by the minister on OVAM's proposal; for a pit filling, made on the instructions of the operator or owner, part of the rubric 60 permit application), and VLAREM II art. 5.60.3, § 2, 2° (VLAREBO title III, chapter XIII applies). Added as a condition and in the timing with quotations e10 to e13; the standard procedure is now stated as ministerial with unknown content, the 'not said to whom' remark is replaced, the bouwheer versus operator/owner difference is recorded as an open question, and a DEPENDS_ON link to lk-7e455415-2102-4648-a6b3-0dc6c10c05fb is added.",
+          "resolutionEvidence": [
+            "p-076afcae3964e32dd8156f0e",
+            "p-5b3997170ee9cfef5e708127",
+            "p-e50149cf17823eb94175777e",
+            "p-59ce9ca44525dc3de2016390"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w19-g5-fa f2] Transitional rule not mentioned: rubric 60 in its current wording (pit definition with the 1.5 m depth criterion, waste remark, functional raising and cellar exclusions) was substituted by art. 55, 21° of the VLAREM amending decree of 21 June 2024 (flemish-vlarem-ii-water-amendment-decree-2024-06-21), in force 8 April 2025 under the ministerial decree of 30 September 2024; art. 68 of the 2024 decree keeps the earlier classification list for permit applications and notifications filed before that date. The record's statement that no transitional rule was found refers only to chapter 5.60 and does not cover this classification-list transition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: the rubric 60 wording dates from art. 55, 21° of the decree of 21 June 2024 (in force 8 April 2025); its art. 68 keeps the earlier classification list for applications and notifications filed before that date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 55, 21° of the decree of 21 June 2024 substitutes rubric 60 (passage p-8918b0477220c437d33bb508); the ministerial decree of 30 September 2024 brings art. 55, 11° to 23° into force on 8 April 2025; art. 68 keeps the classification list valid at filing for applications and notifications filed before that date. Added as a condition with quotations, and the limitation now says the earlier 'no transitional rule' finding concerned chapter 5.60 only.",
+          "resolutionEvidence": [
+            "p-8918b0477220c437d33bb508",
+            "p-d4396a3fdaa7e9fac50b3c3c",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w19-g5-fb f1] The archived VLAREBO art. 181 (version from 2 June 2025) answers part of the record's open questions: § 1 says the receiving-land study is drawn up and submitted under a soil remediation expert following a standard procedure that the minister sets on OVAM's proposal, and § 2, second paragraph, says the study for filling a quarry or pit, commissioned by the operator or owner, forms part of the permit application for the rubric 60 installation and evaluates the soil materials against the receiving land (the same sentence as art. 5.60.2, fourth paragraph). The record does not link this provision (held in lk-7e455415-2102-4648-a6b3-0dc6c10c05fb) and calls the standard procedure's nature unknown. The record's claims are not wrong, so this does not block.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation and a RELATED relationship to lk-7e455415-2102-4648-a6b3-0dc6c10c05fb: VLAREBO art. 181 §§ 1-2 (version from 2 June 2025) make the pit-filling receiving-land study part of the rubric 60 permit application and say the standard procedure is set by the minister on OVAM's proposal; how this relates to the VLAREM II 'bouwheer' wording stays an open question.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same change as f1: VLAREBO art. 181, §§ 1-2 added with quotations and a DEPENDS_ON link (the schema has no RELATED type) to lk-7e455415-2102-4648-a6b3-0dc6c10c05fb; the bouwheer wording stays an open question.",
+          "resolutionEvidence": ["p-5b3997170ee9cfef5e708127", "p-e50149cf17823eb94175777e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-076afcae3964e32dd8156f0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e50149cf17823eb94175777e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8918b0477220c437d33bb508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4396a3fdaa7e9fac50b3c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of VLAREM II art. 5.60.x and of the amending decrees (only Codex consolidations read)",
+        "Ministerial standard procedure for the receiving-land study (VLAREBO art. 181, § 1): not archived"
+      ],
+      "notes": "VLAREBO arts. 179 and 181 and VLAREM II art. 5.60.3, § 2, 2° added as linked binding context; rubric 60 classification-list transition added."
+    },
+    {
+      "propositionId": "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+      "inputSha256": "13a591d10ef4aeb3da682869ea92eea138873eb5f68a760ec258e5399bdfd89c",
+      "outputSha256": "9eef06b900caf14e818a158fc125106658191f3218a152bb3d972d274d4b9de5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w19-g5-fa f1] The deviation ceiling is stated per destination type 'by after-use' (I-III: 80 % of the matching type's remediation standards; IV-V: type III values) without the linked VLAREBO annex IV rule that determines that destination type. VLAREBO annex IV, art. 4/1 (archived annex version from 1 April 2019, no later version in the archive) provides that, by derogation from annex IV arts. 2 and 4, quarries, excavations and other pits permitted under rubric 60 that lie in destination type I or II are classified fully in destination type III, unless they lie in water-catchment areas or protection zones type I, II or III. Outside those zones the 1° ceiling for a type I or II pit is therefore set by the type III standards, not the type I or II ones; the record (which says annex IV was not read) states a ceiling that can be wrong. The rule is held in lk-2b816006-73e9-4802-992d-abeedc16bb2f, which is not linked. How art. 4/1 combines with art. 5.60.2's reference to classification by after-use is not settled by the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add VLAREBO annex IV, art. 4/1 (version from 1 April 2019) as a linked condition of the deviation exception: rubric 60 pits in destination type I or II are classified as type III unless they lie in a water-catchment area or protection zone I-III. Record the interaction with 'conform hun nabestemming' as an open question, without choosing a reading, and add a relationship to lk-2b816006-73e9-4802-992d-abeedc16bb2f.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO annex IV (version 1356702, from 1 April 2019, the only archived version; not amended by the decree of 16 October 2026): art. 4/1 classifies rubric 60 pits in destination type I or II wholly in type III, unless they lie in water-catchment areas or protection zones type I-III. Added to the deviation exception and the ceiling quantity with quotation e17, the interaction with 'conform hun nabestemming' kept as an open question without choosing a reading, the annex IV limitation updated (arts. 2, 4, 4/1 and 6 read) and a DEPENDS_ON link to lk-2b816006-73e9-4802-992d-abeedc16bb2f added.",
+          "resolutionEvidence": ["p-d4d36ee8808c791007c86619", "p-81b6bad31d0cf4cf49f9650f"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w19-g5-fa f2] Transitional rule not mentioned: rubric 60 in its current wording (pit definition with the 1.5 m depth criterion, waste remark, functional raising and cellar exclusions) was substituted by art. 55, 21° of the VLAREM amending decree of 21 June 2024 (flemish-vlarem-ii-water-amendment-decree-2024-06-21), in force 8 April 2025 under the ministerial decree of 30 September 2024; art. 68 of the 2024 decree keeps the earlier classification list for permit applications and notifications filed before that date. The record's statement that no transitional rule was found refers only to chapter 5.60 and does not cover this classification-list transition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: the rubric 60 wording dates from art. 55, 21° of the decree of 21 June 2024 (in force 8 April 2025); its art. 68 keeps the earlier classification list for applications and notifications filed before that date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 55, 21° of the decree of 21 June 2024 substitutes rubric 60 (passage p-8918b0477220c437d33bb508); the ministerial decree of 30 September 2024 brings art. 55, 11° to 23° into force on 8 April 2025; art. 68 keeps the classification list valid at filing for applications and notifications filed before that date. Added as a condition with quotations, and the limitation now says the earlier 'no transitional rule' finding concerned chapter 5.60 only.",
+          "resolutionEvidence": [
+            "p-8918b0477220c437d33bb508",
+            "p-d4396a3fdaa7e9fac50b3c3c",
+            "p-ad42f094a977d869041f4ce8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d36ee8808c791007c86619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8918b0477220c437d33bb508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4396a3fdaa7e9fac50b3c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of VLAREM II art. 5.60.x and of the amending decrees (only Codex consolidations read)",
+        "VLAREBO annex V free-use values (archived Codex item is only a link to the Gazette PDF of 17 December 2018)"
+      ],
+      "notes": "Annex IV art. 4/1 reclassification added to the deviation ceiling (open question on 'nabestemming'); rubric 60 transition added. lk-8c77a728 DEPENDS_ON this record and will be re-reviewed."
+    },
+    {
+      "propositionId": "lk-3a27eaed-b00a-4b35-a184-f82bb83803db",
+      "inputSha256": "5be60153d3839c370b75ebc47f0662e5ff0e6efc5559c888b35d589124fe080c",
+      "outputSha256": "90e4ba7fdd3ca86114add393bf34799f2bb3425aa1fcc9ba7dd5f0e3d10f5f28",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w19-g6-fa f1] Art. 5.2.1.1, § 3 (version from 4 October 2014) provides that 'de volgende voorwaarden inzake de aanvaarding van afvalstoffen, het werkplan en inrichting en infrastructuur' do not apply to storage of waste, with a view to its regular removal, at the installation where the waste is produced. In section 5.2.1 the following articles sit under exactly matching headings: art. 5.2.1.2 under 'De aanvaarding en registratie van afvalstoffen', art. 5.2.1.3 under 'Het werkplan' and arts. 5.2.1.4-5.2.1.5 under 'Inrichting en infrastructuur' (Codex table of contents, identical in flemish-vlarem-ii-1995 and both Codex copies). Art. 5.2.1.2, § 3 is therefore an acceptance condition that the text itself disapplies to storage at the place of production with a view to regular removal. The record leaves this unresolved in limitations and omits it from exceptions, although it is directly relevant to a contractor storing its own waste at its own classified depot.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception citing art. 5.2.1.1, § 3 (passage p-516a3862efc1c268a557b9e6 or its Codex equivalent): the hours rule does not apply to storage of waste, with a view to its regular removal, at the installation where the waste is produced, because art. 5.2.1.2 falls under the heading 'De aanvaarding en registratie van afvalstoffen' to which § 3 refers. Replace the limitation saying this was not resolved; keep a note that the reading rests on the section headings.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.2.1.1, § 3 (version from 4 October 2014) disapplies 'de volgende voorwaarden inzake de aanvaarding van afvalstoffen, het werkplan en inrichting en infrastructuur' to storage of waste, with a view to regular removal, at the installation where it is produced; in section 5.2.1 art. 5.2.1.2 stands under 'De aanvaarding en registratie van afvalstoffen' (table of contents identical in the archived copy and the Codex copies of 10 and 13 December 2026). Added as an exception with quotations e6 and e7, noting that the reading rests on the headings and that § 3 also covers removal; the limitation that left it unresolved is replaced.",
+          "resolutionEvidence": ["p-516a3862efc1c268a557b9e6", "p-96140621710067d00ca0a8dd"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w19-g6-fa f2] The excluded rubric 2.2.2, h) (temporary crushing of construction and demolition waste at a specific building, demolition or road site) has its own stricter rule in art. 5.2.2.4bis.6 (version from 31 March 2012): supply and treatment of waste and removal of recycled aggregates are prohibited on weekdays between 19:00 and 7:00 and on Saturdays, Sundays and public holidays. For construction users the exclusion should point to that rule so it is not read as 'no hours limit'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation noting that installations under rubric 2.2.2, h) are governed instead by art. 5.2.2.4bis.6 (separate record if not yet held).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.2.2.4bis.6 (version from 31 March 2012, unchanged in the 13 December 2026 Codex copy) and its subsection scope art. 5.2.2.4bis.1 (rubric 2.2.2, h)) quoted as e8 and e9 and added to the art. 5.2.1.1, § 6 exclusion and a limitation; no separate record of art. 5.2.2.4bis.6 exists, none was created.",
+          "resolutionEvidence": ["p-fb695ead319c87dd5b25711e", "p-6c97d5bd5e6ab878fd0a33f8"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w19-g6-fb f1] Art. 5.2.1.2 sits under the section heading 'De aanvaarding en registratie van afvalstoffen' (table of contents of VLAREM II), and art. 5.2.1.1, § 3 says the conditions on acceptance of waste, the work plan and installation and infrastructure do not apply to storage of waste, for its regular removal, at the installation where it is produced. That heading supports reading the hours rule as one of the excluded acceptance conditions for on-site storage of own waste. The record discloses the point as unresolved in its limitations and does not assert the rule applies, so this does not block.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "In the limitation on art. 5.2.1.1, § 3, add that art. 5.2.1.2 is placed under the heading 'De aanvaarding en registratie van afvalstoffen', which points to § 3 falling under the excluded acceptance conditions for storage at the place of production; keep it UNKNOWN rather than an affirmative exception unless the company decides otherwise.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The heading-based reading proposed here is adopted; review -fa (MAJOR) asked for an affirmative exception, so it is stated as an exception with the reading's basis disclosed rather than kept UNKNOWN.",
+          "resolutionEvidence": ["p-516a3862efc1c268a557b9e6", "p-96140621710067d00ca0a8dd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d66803386b2aecd9b324c1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2888080a0056a5fe06800d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96140621710067d00ca0a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb695ead319c87dd5b25711e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c97d5bd5e6ab878fd0a33f8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the amending decree giving art. 5.2.1.2 its version from 1 June 2020"
+      ],
+      "notes": "Art. 5.2.1.1, § 3 storage-at-place-of-production exception added; art. 5.2.2.4bis.6 pointed to for rubric 2.2.2, h)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8260 propositions; no warning for the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors; 17 warnings, all pre-existing UNRESOLVED_REFERENCES on other records; none new"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-fix/run-lr5-opus-w19-fx2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  }
+}

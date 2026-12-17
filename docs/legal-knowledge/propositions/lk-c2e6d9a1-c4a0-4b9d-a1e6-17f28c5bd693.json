@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693",
   "kind": "deadline",
-  "title": "Heat and cooling operators: annual public-service cost statement",
+  "title": "Heat and cooling suppliers and network operators: cost statement to VEKA by 1 March and repayment of excess compensation by 1 May (Energiebesluit art. 5/1.7.1 § 4; compensation from 2019, Energy Fund financing stopped on 1 January 2021)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -15,33 +15,64 @@
       "versionStart": "2021-01-01",
       "versionEnd": "",
       "quote": "§ 4. Elke warmte- of koudeleverancier en elke warmte- of koudenetbeheerder bezorgt tegen uiterlijk 1 maart van het daaropvolgende jaar aan het VEKA een overzicht van de in het voorgaande jaar daadwerkelijk gemaakte kosten voor de uitvoering van de openbaredienstverplichtingen, ingesteld door of krachtens de artikelen 4/1.1.4, 4/1.1.5, 4/1.1.6, eerste lid, 2° en 3°, en 6.2.2, van het Energiedecreet van 8 mei 2009. Indien dat bedrag lager is dan het bedrag dat zij overeenkomstig paragraaf 2, derde lid ontving, dan wordt het verschil door die betrokken warmte- of koudeleverancier of warmte- of koudenetbeheerder tegen uiterlijk 1 mei aan het Energiefonds teruggestort."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-e9ac08f82cb05878057ae6ff",
+      "versionId": "1414364",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "wordt vanaf kalenderjaar 2019 een vergoeding toegekend aan de warmte- of koudeleveranciers en voor warmte- of koudenetbeheerders."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-8e1208628f62511d7680e9f2",
+      "versionId": "1414364",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "De financiering van de openbare dienstverplichtingen, ingesteld door of krachtens de artikelen 4/1.1.4, 4/1.1.5, 4/1.1.6, eerste lid, 2° en 3°, en 6.2.2, van het Energiedecreet van 8 mei 2009 wordt op 1 januari 2021 via het energiefonds stopgezet."
     }
   ],
   "actor": {
-    "text": "Heat/cooling supplier and network operator",
+    "text": "Each heat or cooling supplier and each heat or cooling network operator (warmte- of koudeleverancier, warmte- of koudenetbeheerder)",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Provide VEKA a prior-year actual-cost statement and return any excess payment to the Energy Fund",
+    "text": "Sends VEKA, by 1 March of the following year, a statement of the costs actually incurred in the preceding year for the public-service obligations under Energy Decree arts. 4/1.1.4, 4/1.1.5, 4/1.1.6, first paragraph, 2° and 3°, and 6.2.2",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Specified public-service obligations and comparison to amount received under paragraph 2.",
+      "text": "If the costs stated are lower than the compensation received under § 2, third paragraph, the supplier or network operator repays the difference to the Energy Fund by 1 May (a consequential duty in the same paragraph).",
       "evidenceIds": ["e1"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Statement by 1 March of the following year; excess by 1 May.",
-      "evidenceIds": ["e1"]
+      "text": "Statement by 1 March of the year after the cost year; repayment of any excess by 1 May. The compensation is granted from calendar year 2019 (§ 2) and its financing via the Energy Fund stopped on 1 January 2021 (§ 5); on that reading the statement and repayment concern compensation received for 2019 and 2020, the last statement falling due by 1 March 2021 and any repayment by 1 May 2021.",
+      "evidenceIds": ["e1", "e2", "e3"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Archived article 5/1.7.1., publisher version 1414364; start metadata 2021-01-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
-    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule."
+    "The § 4 wording remains in the archived text without an end date, but it has an object only where a compensation under § 2 was received; § 5 stops the Energy Fund financing on 1 January 2021. Whether compensation was actually paid for 2019 or 2020, any ministerial rules under § 3 and any later financing are not archived and stay unknown. Treat the duty as historical unless such a compensation is shown.",
+    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+    "LR5 improvement 2026-12-17: added § 2 (compensation from 2019) and § 5 (Energy Fund financing stopped on 1 January 2021) and marked the duty as concerning 2019-2020 compensation; the repayment is now stated as a consequential condition of the statement duty, after two blind Opus initial reviews (run-lr5-opus-w23-ed81-a and -b, package lp-ed812bd072f084b2bd0155b4). Quotations re-checked against the archived text.",
+    "LR5 improvement 2026-12-17 (final-review fix): split into lk-744ef2be-cb57-4b79-85b0-dc53ee26afa6 (cost statement to VEKA by 1 March) and lk-8c478bf9-9bc3-43ea-b4e3-752bd0f339a9 (repayment of excess compensation to the Energy Fund by 1 May), each keeping the § 2 and § 5 historical scope; this record is kept as SPLIT history."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the 1 March cost statement to VEKA and the 1 May repayment of excess compensation to the Energy Fund (art. 5/1.7.1 § 4), with the repayment filed as a condition; final blind reviews run-lr5-opus-w23-g1-fa and -fb (package lp-31cb4a0890a9a05b0d207ec5) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-744ef2be-cb57-4b79-85b0-dc53ee26afa6",
+      "lk-8c478bf9-9bc3-43ea-b4e3-752bd0f339a9"
+    ]
+  }
 }

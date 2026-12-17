@@ -1,0 +1,667 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8c25f3bd8b42280644e1be1c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-8c25-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e",
+  "startedAt": "2026-12-16T19:14:53Z",
+  "completedAt": "2026-12-16T19:18:24Z",
+  "assigned": [
+    "lk-026aebdd-fc04-4a57-9cb5-8c29d2eb3f61",
+    "lk-0c1e221e-174b-480f-8ee7-0cbcf2007d9a",
+    "lk-0f40a114-2970-4699-85e5-e06513700554",
+    "lk-1847805e-d13d-44cb-bb83-277580d94170",
+    "lk-3b414e0a-2d51-428d-9ab5-77291bc8765f",
+    "lk-59ea2b7f-79ab-493d-b767-30e6d2771e6b",
+    "lk-736012fd-ae5c-44d4-9dba-e18267830f79",
+    "lk-b1a0a7ee-8572-47e0-9320-9f0a38a6edbc",
+    "lk-c1c2a189-2ba2-41ec-b54e-be9d8d61ac17",
+    "lk-f8ccf5d7-9d58-472e-8940-dbd7f30e531e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-026aebdd-fc04-4a57-9cb5-8c29d2eb3f61",
+      "inputSha256": "2e9a00e2ee14e54d99c9e343c502836cc34059acc97719f1a5273f9b6e11343c",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Brugel decision 259 of 21 February 2024 (legal-sources/brugel-decision-259-2024-electricity-technical-regulation.pdf, decision arts. 2-3; also published in the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation in force from 1 April 2024. The decision 80 (2018) regulation cited as the sole evidence was therefore no longer in force on the record date; the limitation that later replacement was 'not checked' does not cure a record stated as current law. The successor is art. 4.32 of the 2024 regulation (coordinated version at 1 April 2026), whose wording differs: it applies to the 'utilisateur du réseau de distribution primaire'; for low voltage the DSO informs 'le plus tôt possible et au plus tard, deux jours avant le début de l'interruption'; and the exemption concerns 'interruptions' of less than a quarter of an hour. Working days follow art. 1.3 (which now also presumes receipt of a notification on the third working day).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Supersede with a record citing art. 4.32 (and art. 1.3 for day counting) of the electricity technical regulation approved by Brugel decision 259 (in force 1 April 2024, as amended by decisions 305 and 380), with the 'primary network user' actor and the 'as early as possible and at the latest two days before' low-voltage wording; keep decision 80 art. 171 only as historical text valid until 31 March 2024.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "High-voltage and low-voltage notices have different addressees, periods and exceptions (the quarter-hour exemption applies only to low voltage); consider separate records when superseding.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b9ae2b39c60eedffbd13d8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e54032e5db825add91fc9fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0f0f2506802a9389eefeaca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36436877729a8eedaaf88f95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf21bdd1a283ac510fc19df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c0a21c1cb313a0f4cd67d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-electricity-technical-regulation-2024-gazette (archived; the Poppler extraction of the authentic bilingual Gazette text is garbled, so the successor article wording was read from the Sibelga coordinated version, a secondary source)"
+      ],
+      "attestation": {
+        "propositionSha256": "2e9a00e2ee14e54d99c9e343c502836cc34059acc97719f1a5273f9b6e11343c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction site or building with a Brussels distribution connection is a network user receiving planned-interruption notices, but the cited 2018 text is repealed.",
+        "blind": true
+      },
+      "notes": "Stale: decision 80 regulation abrogated from 1 April 2024 by Brugel decision 259; successor art. 4.32 has changed wording."
+    },
+    {
+      "propositionId": "lk-0c1e221e-174b-480f-8ee7-0cbcf2007d9a",
+      "inputSha256": "692124597ab41314c7f0e47fa371c5703a125482855707bef6e044c3c012a088",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Brugel decision 259 of 21 February 2024 (legal-sources/brugel-decision-259-2024-electricity-technical-regulation.pdf, decision arts. 2-3; also published in the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation in force from 1 April 2024. The decision 80 (2018) regulation cited as the sole evidence was therefore no longer in force on the record date; the limitation that later replacement was 'not checked' does not cure a record stated as current law. The successor provisions differ materially: art. 3.54 § 2 limits the no-study rule to low-voltage requests below 56 kVA (§ 3 requires a detail study above 56 kVA); art. 3.55 limits the five-day completeness check to those < 56 kVA requests; art. 3.56 refers to the conditions of art. 3.13 § 4 (not art. 87 § 5), requires the network to be 'disponible à proximité' and adds a 40-working-day execution period for other installations up to 56 kVA.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Supersede with records citing arts. 3.54-3.56 of the 2024 regulation (Brugel decision 259, in force 1 April 2024, coordinated at 1 April 2026), with the 56 kVA scope and the art. 3.13 § 4 reference; read art. 3.13 § 4 for the private-domain length condition instead of decision 80 art. 87 § 5.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independently amendable rules with different triggers and consequences: the no-prior-study rule with a file-opening charge (art. 116 § 1), the DSO's five-day completeness answer (art. 117) and the DSO's ten-day offer for simple connections up to 25 kVA (art. 118). The actor field also mixes the applicant and the DSO.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into separate records (no-study rule and file charge; five-day completeness check; ten-day offer with its three cumulative conditions), each citing the successor article of the 2024 regulation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85ada42a14bfe9884228bc33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c49408ba90cd4c81a2dcb53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b754749cdec7571a1f9209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f469929534b8361d0f9c8d70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1da0d89af34e2ee94d05f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36436877729a8eedaaf88f95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf21bdd1a283ac510fc19df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c0a21c1cb313a0f4cd67d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a155af79096067cd63c6ced5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d2d1c0653003a4647523fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4da9cfaae1d2284db8d83101",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-electricity-technical-regulation-2024-gazette (archived; the Poppler extraction of the authentic bilingual Gazette text is garbled, so the successor article wording was read from the Sibelga coordinated version, a secondary source)"
+      ],
+      "attestation": {
+        "propositionSha256": "692124597ab41314c7f0e47fa371c5703a125482855707bef6e044c3c012a088",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies and their clients request low-voltage site and building connections from Sibelga in Brussels, but the cited 2018 articles are repealed.",
+        "blind": true
+      },
+      "notes": "Stale (decision 80 repealed from 1 April 2024; successor arts. 3.54-3.56 changed scope to < 56 kVA and cross-reference) and compound."
+    },
+    {
+      "propositionId": "lk-0f40a114-2970-4699-85e5-e06513700554",
+      "inputSha256": "8696ddfc595ae36a60cf499a2a8a45b07db390f15a74b4106244dd9b5a0b4811",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Brugel decision 259 of 21 February 2024 (legal-sources/brugel-decision-259-2024-electricity-technical-regulation.pdf, decision arts. 2-3; also published in the Gazette of 18 March 2024, brussels-electricity-technical-regulation-2024-gazette) abrogates all previous versions of the electricity technical regulations and replaces them by the new regulation in force from 1 April 2024. The decision 80 (2018) regulation cited as the sole evidence was therefore no longer in force on the record date; the limitation that later replacement was 'not checked' does not cure a record stated as current law. The successor art. 3.19 § 1 of the 2024 regulation keeps the prohibition but refers to separate connections 'au sens du RGIE' and to a 'disposition explicite' in the connection contract; a new § 2 adds that when two installations on separate connections are combined in one unit the owners inform the DSO before the works start and must regroup the meters under one connection within the period set by the DSO (at least two months).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Supersede with a record citing art. 3.19 § 1 of the electricity technical regulation approved by Brugel decision 259 (in force 1 April 2024, coordinated at 1 April 2026); consider a separate record for the new § 2 notice and regrouping duty, which is directly relevant to renovation works merging units.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-278ff582f58177fefd10d9bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b6ca94fff6932c71f11928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb763a1d084ff40e81c5bcf6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-electricity-technical-regulation-2024-gazette (archived; the Poppler extraction of the authentic bilingual Gazette text is garbled, so the successor article wording was read from the Sibelga coordinated version, a secondary source)"
+      ],
+      "attestation": {
+        "propositionSha256": "8696ddfc595ae36a60cf499a2a8a45b07db390f15a74b4106244dd9b5a0b4811",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electricians and renovation contractors working on Brussels buildings with several connections may link or merge installations, but the cited 2018 article is repealed.",
+        "blind": true
+      },
+      "notes": "Stale: decision 80 art. 80 replaced by art. 3.19 of the 2024 regulation, which adds a notice and regrouping duty."
+    },
+    {
+      "propositionId": "lk-1847805e-d13d-44cb-bb83-277580d94170",
+      "inputSha256": "ab64a6869eabf19fbadc507ea422227aa71d2edbb1da316832cdd9c5fa304702",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 5.60.8 sets two duties with different triggers and consequences: the first paragraph requires the operator to repair any affected final slope or plot boundary as soon as possible (no volume threshold), the second requires a report within 24 hours of each repair of an actual instability above 250 m³ to two divisions by fax, e-mail or letter. The record's timing, conditions and quantities mix them, so the 250 m³ threshold reads as if it qualified the repair duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) repair of affected final slopes or plot boundaries as soon as possible and (b) 24-hour notice of each repair of an actual instability above 250 m³ affecting a final slope or the plot boundary, both scoped to rubric 60 installations under art. 5.60.1; keep the rubric 60 scope and exclusions in each.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761c97529836f50aeaa36eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab64a6869eabf19fbadc507ea422227aa71d2edbb1da316832cdd9c5fa304702",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or earthworks company may operate a permitted rubric 60 pit filling in Flanders; text verified current in the Codex consolidation of 13 December 2026.",
+        "blind": true
+      },
+      "notes": "Text and currency verified (art. 5.60.8 from 4 October 2014 still current on Codex 13 December 2026; rubric 60 from 3 November 2026). Compound of repair and notice duties."
+    },
+    {
+      "propositionId": "lk-3b414e0a-2d51-428d-9ab5-77291bc8765f",
+      "inputSha256": "6317d4e0c0fc100155be3a6146bb0bbce42427044f2b182bb56c693fbd55cf4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bef3d5b020f569c0f28e46d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3304f06ada8dd3fa2367dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6317d4e0c0fc100155be3a6146bb0bbce42427044f2b182bb56c693fbd55cf4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthworks contractors can be the operator of a permitted rubric 60 pit filling in Flanders; the exclusions for functional raising and backfilling exposed cellars are stated.",
+        "blind": true
+      },
+      "notes": "Two alternative triggers (threatening instability; actual instability > 250 m³) lead to one identical notice duty, so one rule with OR logic. Art. 5.60.6 (from 4 October 2014) and rubric 60 (from 3 November 2026) current on Codex 13 December 2026."
+    },
+    {
+      "propositionId": "lk-59ea2b7f-79ab-493d-b767-30e6d2771e6b",
+      "inputSha256": "5b96c1f66acaa0d244551a2edc494c66d129e32d938092b538eba4ca5c1a6fd5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 2.4.2.6 contains two independent duties with different actors and triggers: the holder of the raw materials must show proof of the raw material declaration to the supervisor on request during transport and storage (derogable in the declaration), and the holder of the declaration must lay down the conditions of use in a written agreement signed with every user, amended and re-signed when conditions change. The record merges both into one actor and action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) proof of the raw material declaration on request during transport and storage, unless the declaration derogates, and (b) the written user agreement between the declaration holder and each user, with its amendment on change of conditions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The availability of declarations in OVAM's online counter and register (e4) is information, not a condition of either duty; move it to limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38bab989024fd1bf158785ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ef908ddeedf1dfae5ab60ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2c604880d50caedc44bab7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5b96c1f66acaa0d244551a2edc494c66d129e32d938092b538eba4ca5c1a6fd5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors transport, store and use secondary raw materials covered by a raw material declaration in Flanders.",
+        "blind": true
+      },
+      "notes": "Wording verified against VLAREMA art. 2.4.2.6 (from 29 March 2025; not amended by the decree of 5 June 2026). Two actors and duties combined."
+    },
+    {
+      "propositionId": "lk-736012fd-ae5c-44d4-9dba-e18267830f79",
+      "inputSha256": "0524fb0660bb294c478cbcb523d62adacfad256656f873ca14d5e09a82f6998d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines at least four independently amendable rules of art. 5.3.3.5: § 1 construction function and visual and plan distinction from the soil; § 2 use of non-shaped building material per the VLAREBO art. 171 list unless the declaration or delivery note says otherwise; § 3 first paragraph exclusion of building materials for raising ground and backfilling excavations unless the declaration allows it (a prohibition, recorded only as an 'exception'); § 3 second paragraph removal of temporary site constructions before handover unless reused on the site (a separate trigger and deadline).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into separate records for § 1, § 2, § 3 first paragraph (prohibition with declaration exception) and § 3 second paragraph (removal before handover unless reused on site).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "e2 duplicates part of e1; e3-e5 cite passages that the bundle marks as context, which is acceptable but the evidence set should match the split records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f791721721ef6fff1f7a4911",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f607fb0027726663b862119b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ea884d78be7df3cd13ba0d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d22b7550958b4c596182f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45f454f7db862ffb70a52b6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarebo-2007 art. 171 (list of applications for structural soil use) archived but not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "0524fb0660bb294c478cbcb523d62adacfad256656f873ca14d5e09a82f6998d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors place recycled and other building materials and build temporary site roads in Flanders.",
+        "blind": true
+      },
+      "notes": "Wording verified against VLAREMA art. 5.3.3.5 (from 8 April 2024; not amended by the decree of 5 June 2026). Four rules combined."
+    },
+    {
+      "propositionId": "lk-b1a0a7ee-8572-47e0-9320-9f0a38a6edbc",
+      "inputSha256": "0c045f4bd79ec6da21861c5d44cfd493efaaf52bf13cb13e761705de0a877a34",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record bundles six separate definitions (11°/1 construction and demolition waste, 6°/1 business residual waste, 12° building material, 29° recycled aggregates, 60°/2 backfilling, 88° shaped building material), each independently amendable and used by different operative rules; five are placed in 'conditions', which they are not. The title also shortens some definitions beyond the text (12° applies 'depending on the application and where available'; 60°/2 also requires the waste to replace non-waste materials and be suitable for the purpose).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into one definition record per term (at least construction and demolition waste, building material, recycled aggregates, backfilling and shaped building material; business residual waste if needed), each quoting the full definition and placing it in the action/definition field.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-486e795730aa885584962b75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a3d93033e508f43fe5eac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b9d4d2c74ca966eba96fb16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c045f4bd79ec6da21861c5d44cfd493efaaf52bf13cb13e761705de0a877a34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "These VLAREMA definitions determine how construction waste and recycled building materials of Flemish contractors are classified.",
+        "blind": true
+      },
+      "notes": "Quotes verified against VLAREMA art. 1.2.1 § 2 (version from 23 July 2026, which added only points 83°/0/1 and 83°/0/2). Six definitions in one record."
+    },
+    {
+      "propositionId": "lk-c1c2a189-2ba2-41ec-b54e-be9d8d61ac17",
+      "inputSha256": "39c6053aeb77e5cfb15375808a5ea8de7fc41ebed480a8b2dcbf82a6595feaf4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 6.1.1.4/1 has two paragraphs with different triggers, objects and addressees: the first concerns contaminated soil materials and proof to the recognised soil management organisations of removal to a permitted processor in the volume-balance check; the second concerns soil materials applied outside the Flemish Region (not qualified as contaminated) and proof of transfer to an installation authorised there, without a named addressee. The title places both under 'contaminated soil materials', which narrows the second paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) proof to recognised soil management organisations that contaminated soil materials from earth, dredging or clearing works went to a permitted processor and (b) proof that soil materials applied outside Flanders went to an installation authorised under the law there; do not restrict (b) to contaminated soil.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-200dcbfc6d5ca47685b49dcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c2d94aa895453ad34893682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f374521b2c31a84e8e6b6ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-vlarebo-2007 title X (soil management, volume balance) archived but not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "39c6053aeb77e5cfb15375808a5ea8de7fc41ebed480a8b2dcbf82a6595feaf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthworks contractors are often the waste producer, collector or carrier of excavated soil in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.1.4/1 (from 1 April 2019) still the only version in the archived consolidation; the decree of 5 June 2026 amends art. 6.1.1.4 but not 6.1.1.4/1."
+    },
+    {
+      "propositionId": "lk-f8ccf5d7-9d58-472e-8940-dbd7f30e531e",
+      "inputSha256": "8f79e5c3dd037e70b6f96266cbea2df99f983e11b8ea516f16e98d710c18c3ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "The rubric 2.1.3 row is cited from the plain-text copy with a mechanical locator, although the readable per-rubric source flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03 is archived; it confirms the cells (1°: class 2, remark O, coordinator N, VLAREBO O; 2°: class 1, O, N, A). The record omits remark O (OVAM gives advice) and should say that N means the installation is exempt from appointing an environmental coordinator (legend of column 5).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite the per-rubric source and add the remark O (OVAM advice) and the meaning of N.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "A classification threshold is not an action of the contractor; the list classifies the installation. Rephrase the action as 'the installation is classified as...' and keep the operator as the party who needs the matching permit status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8f79e5c3dd037e70b6f96266cbea2df99f983e11b8ea516f16e98d710c18c3ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and soil banks temporarily store excavated soil that does not meet the soil-use rules in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 2.1.3 cells and column legend verified; the 'Rubriek 1 tot 2.3.4.1' block (from 3 November 2026) is still current on Codex 13 December 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

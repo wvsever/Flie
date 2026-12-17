@@ -1,0 +1,593 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5b46f680bc1135b919b2bdbb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-9de9-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4d795388e20117b06ffa16db3c106aaeda53d12",
+  "startedAt": "2026-12-16T23:54:23Z",
+  "completedAt": "2026-12-16T23:57:32Z",
+  "assigned": [
+    "lk-359dd7ea-5c94-4291-9e06-8a886c9f6b20",
+    "lk-492b7768-e98f-4664-9e95-bc29906b500c",
+    "lk-570153cb-6230-44ab-94e7-357d9dad9bc7",
+    "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+    "lk-58c5a28a-9e04-4462-aa7a-cd8fd4e5f6a7",
+    "lk-880ccecb-036c-4116-9827-fd5dc3435be2",
+    "lk-8f44c72b-17dd-4575-945c-42a44da4e7d6",
+    "lk-9b1b1971-4719-4f67-be53-4a6bc81729b9",
+    "lk-ad4fad34-af90-46f0-ae74-c08aea3c8d10",
+    "lk-b2150ef6-095a-490c-b026-99323e94eda0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-359dd7ea-5c94-4291-9e06-8a886c9f6b20",
+      "inputSha256": "62fae850808c62749caead56bc05e6357c51839dad53e9ab14aca596b34fabc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fcd4f28435de16d6758d8d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c43397b365091b2799eb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1195e3ec1fcc2961188364a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "62fae850808c62749caead56bc05e6357c51839dad53e9ab14aca596b34fabc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of electricity distribution or local transport network operators towards VEKA; a construction company is not the addressee.",
+        "blind": true
+      },
+      "notes": "Checked Energiebesluit art. 6.4.15 version 1448009 (from 1 July 2022, no future version in the archive; the decree of 29 May 2026 does not amend it). Third paragraph of § 3 correctly stated; actor matches ('elke ... of elke beheerder'); recipient VEKA correctly flagged as inference from 'ook'. Atomic; no other ACTIVE record states this paragraph."
+    },
+    {
+      "propositionId": "lk-492b7768-e98f-4664-9e95-bc29906b500c",
+      "inputSha256": "d9cbeb2779573acadb27266353b388676ce17537ee489b44cafdcc7ed825e7e3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record omits the scope article of title IX, chapter I. Energiebesluit art. 9.1.1, first paragraph (version 1285873, from 23 February 2017, passage p-16488804c1df152158ee3dab, current) limits the whole chapter, including art. 9.1.12/4, to buildings where energy is used to reach a specific indoor temperature, for which a permit application or notification is filed. Under the fifth paragraph of art. 9.1.1, industrial buildings are expressly not always deemed climatised. Under the sixth, a building is deemed climatised if this is not yet known at the notification or permit application. As written, the record applies Annex XII to every new industrial building, including unheated and uncooled warehouses or production halls that fall outside the chapter. The chapter exemptions it lists do not cover this. Art. 9.1.1 also sets which requirements apply on a permit modification or regularisation (second to fourth paragraphs), and the record does not address this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition with evidence from art. 9.1.1, first, fifth and sixth paragraphs (passage p-16488804c1df152158ee3dab, version 1285873). The chapter, and so the Annex XII duty, applies only to an industrial building where energy is used to reach a specific indoor temperature. An industrial building is not automatically deemed climatised, but it is deemed climatised if this is unknown at the notification or permit application. Add an excluded scenario (for example a new unheated storage hall). Note in limitations that the second to fourth paragraphs of art. 9.1.1 govern which requirements apply after permit modifications and regularisations. Adjust the title so it does not suggest that all new industrial buildings are covered.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Individual exemptions (art. 9.1.27) and derogations (art. 9.1.28) must be requested from VEKA by the declarant before works start and no later than nine months after the permit or notification (art. 9.1.30, § 2). The record says only that the procedure is not extracted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Name art. 9.1.30, § 2 (application by the declarant to VEKA before the works start and within nine months after the permit or notification) in the exception text or in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9177b466a33dfa6340995d62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6cd7c0ea2d36f673e89d5a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08476a34aa176a35857a5ab4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577bf33b0b25028b2d020d23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12aec8aba4894187a72b6cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca7961a155f2406f4391bbf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad17608588f98200dec12b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e771738d0b44dd7e21f5c1ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      },
+      "unreadSources": [
+        "flemish-energy-decree-2010 Annex XII (bijlage XII, requirements for technical installations): annex text not in the archived Codex article versions"
+      ],
+      "attestation": {
+        "propositionSha256": "d9cbeb2779573acadb27266353b388676ce17537ee489b44cafdcc7ed825e7e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company builds new industrial buildings in Flanders whose technical installations must meet the EPB Annex XII requirements, although the declarant and not the contractor is the addressee.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.1.12/4 version 1508359 (from 5 July 2024, current, no future version). Also checked arts. 9.1.20, 9.1.21, 9.1.22 (version 1545997 from 20 July 2026), 9.1.27 and 9.1.28, and Energy Decree art. 11.1.9. Exceptions and actor are correctly stated. The chapter scope in art. 9.1.1 (climatised buildings only) is missing. DEPENDS_ON lk-f4973d45 digest recomputed and bound. No duplicate among ACTIVE records."
+    },
+    {
+      "propositionId": "lk-570153cb-6230-44ab-94e7-357d9dad9bc7",
+      "inputSha256": "f06d251ba35e579ba5b42d7875192464eb369fa58d11b93749a250ba1e3847d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "For small non-residential units, Energiebesluit art. 9.2.7/1, § 1 (version 1536416, from 8 January 2026) allows a small non-residential EPC (EPC kleine niet-residentiële gebouwen, drawn up by a type A energy expert) to be drawn up instead of the EPC NR. The record neither mentions this route nor says that whether it meets the art. 9.2.9 duty was not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: for small non-residential units, art. 9.2.7/1 provides for a small non-residential EPC. Whether that certificate meets art. 9.2.9 is not expressly stated and was not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25e85e26cbe9427d4e410880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dcd8987b-16a1-490b-a28e-8b33c3d4e5f6": "4e63c5baed2efd1d9a2edcff2d80fe55a304bababf9e6c868b3c4ec5ce267e1b"
+      },
+      "unreadSources": [
+        "Ministerial determination under Energiebesluit art. 9.2.10/1 of the date per building or unit type from which the EPC NR must be available (not found in the archived ministerial decree of 28 December 2018)"
+      ],
+      "attestation": {
+        "propositionSha256": "f06d251ba35e579ba5b42d7875192464eb369fa58d11b93749a250ba1e3847d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or holds a real right in non-residential premises and lets them in Flanders is the addressee.",
+        "blind": true
+      },
+      "notes": "Checked art. 9.2.9 version 1483085 (from 1 October 2023, current), art. 9.2.10 version 1483087 and art. 9.2.10/1 version 1454294. Also checked the definition in art. 1.1.1, § 2, 103°, b), unchanged in the 2027 version. The derogation and the UNKNOWN ministerial date are stated correctly. Searched the archived ministerial decree text for a date determination and found none. DEPENDS_ON lk-dcd8987b digest recomputed and bound. No duplicate."
+    },
+    {
+      "propositionId": "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+      "inputSha256": "e444820091605352c37a198699e86374b12cabf2c3efac29d88aec4ca8dcb068",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-609e4169c01eeba81c9fb795",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577e1d4283865f6b31f4876b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a102b19557759d714702e491",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2e303788f2ecbb89c7511e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6644f6b45226971b393eb41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dc85c96ccc8a6c72a19d08c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-020248adadf2388664566010",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-624b68c3e54b32e74c07441f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e444820091605352c37a198699e86374b12cabf2c3efac29d88aec4ca8dcb068",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A cost-allocation rule for apartment and multifunctional buildings with a shared central source, applied by the building's cost allocator; not an ordinary construction-company duty.",
+        "blind": true
+      },
+      "notes": "Checked art. 3/1.5.1 version 1407443 (from 7 November 2020, current, no future version). The § 1 scope, the § 3 three-method hierarchy and the impersonal actor are correctly stated. Art. 3/1.4.1 is used as context only. Title III/1, chapter V has no other scope article. No duplicate."
+    },
+    {
+      "propositionId": "lk-58c5a28a-9e04-4462-aa7a-cd8fd4e5f6a7",
+      "inputSha256": "ffe566e6cd4ecaaef3f43014c9f27ae27418689439c995f0f8cbbdc50fe733db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ddf0b9d17197e42a15662d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58c5a28a9e04c462da7acd8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e4b11f079c961864f058007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8872ea437b2e3a1ee71805b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eed60f68041d999976f50be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8d953ecc00d92e328f10f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e9230ee04e8bd89dc10eb54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779ec0b8e3d6de956d654909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2c06016ff5024e194b3bc63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33460f576ff6e66dae59d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9918032022e0ee0390bddea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ffe566e6cd4ecaaef3f43014c9f27ae27418689439c995f0f8cbbdc50fe733db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Only non-commercial institutions and public-law legal persons can be promoters; a commercial construction company is not eligible.",
+        "blind": true
+      },
+      "notes": "Checked arts. 7.2.14 to 7.2.20 (section III, energy-consultant projects; 7.2.16 to 7.2.20 in versions from 1 January 2021, current). The minister is correctly the actor. The minimum score set in the call (art. 7.2.16, 8°), the VEKA ranking and submission to the Government before signature are correct. Whether calls are open is correctly left unknown. No duplicate."
+    },
+    {
+      "propositionId": "lk-880ccecb-036c-4116-9827-fd5dc3435be2",
+      "inputSha256": "fbd06a75773b5909dfbbe89a1a0b2f19e6a8b1bfb3daaaa1e016b374f914fb18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fcd4f28435de16d6758d8d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c43397b365091b2799eb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1195e3ec1fcc2961188364a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ad4fad34-af90-46f0-ae74-c08aea3c8d10": "8e951a9ca063e42c87c6fd4f0172480b4797a95b1e3be1ebea310a38847ba0c7"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fbd06a75773b5909dfbbe89a1a0b2f19e6a8b1bfb3daaaa1e016b374f914fb18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of electricity distribution or local transport network operators towards VEKA; a construction company is not the addressee.",
+        "blind": true
+      },
+      "notes": "Checked art. 6.4.15, § 3, second paragraph (version 1448009). Actor correctly limited to electricity distribution network operators; the category list (6.4.1/1, 6.4.1/1/1, 6.4.1/5, 6.4.1/5/1 plus the Housing Code interventions) matches. DEPENDS_ON lk-ad4fad34 digest recomputed and bound. No duplicate."
+    },
+    {
+      "propositionId": "lk-8f44c72b-17dd-4575-945c-42a44da4e7d6",
+      "inputSha256": "fbca3553a416e98f315778e174491bb2abe623ddbcf7c9264a009b097f1450b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d77421497db415458a5338e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-465c017f19807e1d792be997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb5b5103d5bcc98126da7a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c95b5a7f75386160a1c75497",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a2cc0fe5fadf164bdc9e8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cf5443b862cb2088f8c968b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2150ef6-095a-490c-b026-99323e94eda0": "58f5f8d76b3e47b0cbe7a677480fefa7cde12dc179f91bc0472b49e0ac29302c"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fbca3553a416e98f315778e174491bb2abe623ddbcf7c9264a009b097f1450b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of the distribution network operator about its website; construction companies are not addressed.",
+        "blind": true
+      },
+      "notes": "Checked art. 3.1.53 version 1403952 (from 29 August 2020, current) and art. 3.1.52, § 3 version 1545948 (from 20 July 2026). Both points of the second paragraph and their link to the cost rule are correct. The parallel individual notice under art. 3.1.54 is correctly flagged as separate. DEPENDS_ON lk-b2150ef6 digest recomputed and bound. No duplicate."
+    },
+    {
+      "propositionId": "lk-9b1b1971-4719-4f67-be53-4a6bc81729b9",
+      "inputSha256": "3509726d743eef3f9c016e5b1abf5c13f3119c28e19ba3fc9f689ea92ba1b8a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d77421497db415458a5338e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-465c017f19807e1d792be997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb5b5103d5bcc98126da7a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-152f4671f4746db56f0da591",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96ce467628c187ad2341cc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c95b5a7f75386160a1c75497",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3509726d743eef3f9c016e5b1abf5c13f3119c28e19ba3fc9f689ea92ba1b8a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Rollout milestone binding the distribution network operator only.",
+        "blind": true
+      },
+      "notes": "Checked art. 3.1.53, first sentence (version 1403952, current). The 80% by 31 December 2024 milestone is correctly presented as past. The 1 July 2029 completion date of art. 3.1.52, § 1 (version 1545948) is correctly framed as context. No duplicate."
+    },
+    {
+      "propositionId": "lk-ad4fad34-af90-46f0-ae74-c08aea3c8d10",
+      "inputSha256": "8e951a9ca063e42c87c6fd4f0172480b4797a95b1e3be1ebea310a38847ba0c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fcd4f28435de16d6758d8d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c43397b365091b2799eb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1195e3ec1fcc2961188364a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e951a9ca063e42c87c6fd4f0172480b4797a95b1e3be1ebea310a38847ba0c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of electricity distribution or local transport network operators towards VEKA; a construction company is not the addressee.",
+        "blind": true
+      },
+      "notes": "Checked art. 6.4.15, § 3, first paragraph (version 1448009, current). Category references and 'van de voorgaande maand' correct. Verified the currency note against the decree of 29 May 2026: art. 17 repeals art. 6.4.1/5/2, §§ 1, 2 and 4, art. 69 brings art. 17 into force on 1 January 2027 and art. 66 keeps the old text for applications made before that date. No duplicate."
+    },
+    {
+      "propositionId": "lk-b2150ef6-095a-490c-b026-99323e94eda0",
+      "inputSha256": "58f5f8d76b3e47b0cbe7a677480fefa7cde12dc179f91bc0472b49e0ac29302c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d77421497db415458a5338e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-465c017f19807e1d792be997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb5b5103d5bcc98126da7a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-152f4671f4746db56f0da591",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96ce467628c187ad2341cc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c95b5a7f75386160a1c75497",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "58f5f8d76b3e47b0cbe7a677480fefa7cde12dc179f91bc0472b49e0ac29302c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Website publication duty of the distribution network operator only.",
+        "blind": true
+      },
+      "notes": "Checked art. 3.1.53, first paragraph, second sentence (version 1403952, current). Correctly stated as a continuing duty with plan horizons and no deadline. The unknown lapse after rollout completion is correctly preserved. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

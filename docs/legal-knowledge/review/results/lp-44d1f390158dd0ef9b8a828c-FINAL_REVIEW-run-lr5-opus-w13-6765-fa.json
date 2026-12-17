@@ -1,0 +1,716 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-44d1f390158dd0ef9b8a828c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-6765-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610",
+  "startedAt": "2026-12-16T08:50:24Z",
+  "completedAt": "2026-12-16T08:52:25Z",
+  "assigned": [
+    "lk-1ad38ebb-7120-4138-98c0-64ebd0766974",
+    "lk-20793e53-65af-453b-845d-dddfaaa87cdf",
+    "lk-3ddd556f-e290-4e35-9230-d2db457416bf",
+    "lk-3e2b0f32-dd03-400d-9cc5-bb71e986e2ff",
+    "lk-6e4291a3-e154-4dd6-a2f9-e75051e51b28",
+    "lk-7766aee0-29b2-44b9-a49a-fcfc1db80bda",
+    "lk-8af6b03f-9360-4bf8-bf3e-7304d21d1836",
+    "lk-a1f126e9-79ea-44f1-a16f-e4ea36ab2ff6",
+    "lk-dceb3eb0-80a5-4bb0-9565-7ed6393351a4",
+    "lk-efa9ee88-ac89-4771-b17d-4f1bdea04081"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ad38ebb-7120-4138-98c0-64ebd0766974",
+      "inputSha256": "975a918984414dda36eb0aa7710fd72a2f8deca3dd73abc34464187880cb3538",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Chapter III of title V.4 adds a separate condition for divers: only divers holding a certificate of professional competence and a fitness certificate may dive (art. V.4-24, paragraphs 1 and 3). This is not an exception to the health surveillance duty, but a reader of this record could take the V.4-15 assessment for the only medical precondition for diving work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add a limitation that art. V.4-24 separately requires divers to hold a fitness certificate and a certificate of professional competence, not covered by this record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7b2129d40fa3a9779779aa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84efd6e50f420803939cfa06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eed484c1a635131ebecc732",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1e8c3ca12d197ca7c4ad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f36fc23b1835e765ca1d44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "975a918984414dda36eb0aa7710fd72a2f8deca3dd73abc34464187880cb3538",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Compressed-air caisson work is by definition a temporary or mobile construction site (art. V.4-2, 4°), so a Belgian construction employer can be the actor.",
+        "blind": true
+      },
+      "notes": "V.4-14 and V.4-15 read together: the general surveillance duty and its first element, the pre-work assessment, share actor and subject; the non-split is justified because V.4-15 implements V.4-14, 1°. Periodic content is left to lk-20793e53."
+    },
+    {
+      "propositionId": "lk-20793e53-65af-453b-845d-dddfaaa87cdf",
+      "inputSha256": "067ccca46853c38675a44553794653c794aa48ecf138422446ebca038e73b985",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0eed484c1a635131ebecc732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae1e8c3ca12d197ca7c4ad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f36fc23b1835e765ca1d44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7b2129d40fa3a9779779aa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84efd6e50f420803939cfa06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "067ccca46853c38675a44553794653c794aa48ecf138422446ebca038e73b985",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Compressed-air caisson work is a construction site under art. V.4-2, 4°, so construction employers can have workers within title V.4.",
+        "blind": true
+      },
+      "notes": "V.4-16 verified; the deleted word (KB 14 May 2019) leaves the frequency to annex I.4-5, as the limitation says. The five-yearly repetition attaches to 4° (limb X-ray). Employer as actor is a reasoned reading of V.4-14."
+    },
+    {
+      "propositionId": "lk-3ddd556f-e290-4e35-9230-d2db457416bf",
+      "inputSha256": "6cfb0b191cf21e41a521b88a59c9bd3a49adf83dfced738d0877735e48025ce2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95c447f67e2c230f6329a2d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6cfb0b191cf21e41a521b88a59c9bd3a49adf83dfced738d0877735e48025ce2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers can be exposed to biological agents (for example sewer, demolition or contaminated-soil work), so the physician's duty can arise for a construction employer's workers.",
+        "blind": true
+      },
+      "notes": "VII.1-44, last two paragraphs, verified; modality 'moet zich uitspreken' and 'kunnen, in voorkomend geval' correctly rendered; VII.1-17 and VII.1-18 context accurately stated."
+    },
+    {
+      "propositionId": "lk-3e2b0f32-dd03-400d-9cc5-bb71e986e2ff",
+      "inputSha256": "85339ffa84c5a35ccd3d3a0fb427298245b963f9143ff19efe200b64f4bdc384",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f3e254fba98cf7a5d521d06f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19c4a649fecb531e4f72e8ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f40e9dfdd82da0f12255ee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06fad1d9b98f1f8943e2126a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed3a2f92096baed1c8e8220e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdebd53359d222a75ba26592",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b22f32fe7feb1573585ff89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-358d534f264d2e6bf245f868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95b2f096b9bad2d70f6c0a5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f497cb7b25809e29fedae82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-697c2f04c62733f0f55cd0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56cafdfa486867570ea6d84a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a285b3ee1871242eaedecc3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "85339ffa84c5a35ccd3d3a0fb427298245b963f9143ff19efe200b64f4bdc384",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer that takes trainees and uses the school's external service under art. X.4-6 para. 2 owes this contribution.",
+        "blind": true
+      },
+      "notes": "X.4-9 amount EUR 61.13, trainee count under I.4-5 para. 1, 2 deg., and II.3-20 indexation verified. Chapter III is not covered by the X.4-12 entry-into-force clause, which concerns chapter IV only. No later amendment marker on X.4-9 in the archived consolidation."
+    },
+    {
+      "propositionId": "lk-6e4291a3-e154-4dd6-a2f9-e75051e51b28",
+      "inputSha256": "3e30064d7db96040e6b6be9e5aa84fc3b6635ccea86ca1220418bea000af2a72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9970137737a6eb60099c5dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b740a80c2f1726a78a3e9612",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3e30064d7db96040e6b6be9e5aa84fc3b6635ccea86ca1220418bea000af2a72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers can be exposed to biological agents with a health risk shown by the risk analysis, making the employer's surveillance duty applicable.",
+        "blind": true
+      },
+      "notes": "VII.1-42 and VII.1-43 combined; non-split justified because VII.1-43 specifies the prior assessment of VII.1-42 for the same employer and 'betrokken' workers. VII.1-18 paraphrase lists only arts. VII.1-33 to VII.1-81 of the wider list; not material here."
+    },
+    {
+      "propositionId": "lk-7766aee0-29b2-44b9-a49a-fcfc1db80bda",
+      "inputSha256": "7d25c53e6dc7bb94e9b5a7d9de832f2f58a227dcf63147a11dbf23f98d89c6fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0eed484c1a635131ebecc732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae1e8c3ca12d197ca7c4ad45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f36fc23b1835e765ca1d44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7d25c53e6dc7bb94e9b5a7d9de832f2f58a227dcf63147a11dbf23f98d89c6fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Workers of a construction employer in compressed-air caisson work fall within title V.4, so the physician's proposal concerns that employer.",
+        "blind": true
+      },
+      "notes": "V.4-17 verified, including the 'zodra' trigger and the possible ban under book I, title 4, chapter V; actor (occupational physician) and recipient (employer) correctly distinguished."
+    },
+    {
+      "propositionId": "lk-8af6b03f-9360-4bf8-bf3e-7304d21d1836",
+      "inputSha256": "958dbddbcee73681382495651011f19d56b9a2777272695dbb3d17a9f6613ac3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95c447f67e2c230f6329a2d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "958dbddbcee73681382495651011f19d56b9a2777272695dbb3d17a9f6613ac3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers exposed to biological agents may undergo tuberculin tests within surveillance, so the rule can apply to a construction employer's workers.",
+        "blind": true
+      },
+      "notes": "VII.1-44, fourth paragraph, verified (virage or positive test, yearly chest X-ray for five years). The limitation correctly flags that the text names no actor and the employer reading is an interpretation."
+    },
+    {
+      "propositionId": "lk-a1f126e9-79ea-44f1-a16f-e4ea36ab2ff6",
+      "inputSha256": "c51025dc88fb9a80647ac7215068ab4c8240ea4dc9807c2b6557c756fe50e62a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f40e9dfdd82da0f12255ee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d78495c948fabac909e9874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28a852f03fde3fb452b13e4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19c4a649fecb531e4f72e8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae2f42e3cec8ab8e80a74f71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f497cb7b25809e29fedae82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-697c2f04c62733f0f55cd0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56cafdfa486867570ea6d84a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a285b3ee1871242eaedecc3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c51025dc88fb9a80647ac7215068ab4c8240ea4dc9807c2b6557c756fe50e62a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty lies on the educational institution, not the construction employer, and chapter IV of title X.4 enters into force only on a date set by the King that is not archived.",
+        "blind": true
+      },
+      "notes": "X.4-10 to X.4-12 verified; entry into force correctly stated as unknown rather than in force or absent; the in-force alternative route (X.4-6 para. 2) is correctly pointed to."
+    },
+    {
+      "propositionId": "lk-dceb3eb0-80a5-4bb0-9565-7ed6393351a4",
+      "inputSha256": "fa5ebab2a737c8dc0befdc909f5c71b2bbb086c2136e589d0f47377ddde388ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The source limitation still says force 'on 8 December 2026' was not verified, while the other records of the package use 16 December 2026, and a limitation says the record was 'reviewed by Fable against the saved texts', a workflow note that is not a source limitation and may be read as validation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Align the verification date with the current improvement (16 December 2026) and drop or reword the Fable review note so it does not suggest validation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de614ac3e3da6453c6962abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9404ae8f14ec471f1f1ff68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd79d5a51875c86b04fb62c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4024f7591aff3cd8def4838d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f41e77e2e5a06582e4e4022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6831bb8afe0e423d842ef7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a91659866f99bebd3f26279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cd61d91d4d2b74bb2fc34b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89958b19bb5d7b2057a1a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16aa245a77a55fb5a3580b22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fa5ebab2a737c8dc0befdc909f5c71b2bbb086c2136e589d0f47377ddde388ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers can be outside workers in controlled zones or be exposed in radiography settings, and their employer then bears this duty.",
+        "blind": true
+      },
+      "notes": "V.5-4 (as replaced by KB 28 April 2020, in force 1 December 2020) verified in all six paragraphs; the prior assessment with its repeat triggers and emergency postponement is one rule. Actor narrowed to V.5-3 workers; ARBIS categories correctly left unknown."
+    },
+    {
+      "propositionId": "lk-efa9ee88-ac89-4771-b17d-4f1bdea04081",
+      "inputSha256": "74f845802dd9b51beab2823dc3f30fbbf3af9427d13d574a9b822ffcfdc5efde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation refers to 'lk-000ce0a7', a truncated proposition ID; the full ID is lk-000ce0a7-da59-44f1-bef6-44afa214abb7.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use the full ID lk-000ce0a7-da59-44f1-bef6-44afa214abb7 in the limitation.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f28dd0e0e048183ff003cb7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710d00027eb07645c71d973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95c447f67e2c230f6329a2d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9970137737a6eb60099c5dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b740a80c2f1726a78a3e9612",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e06c189fdf9cfc2e351ba298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work: official consolidation after 3 June 2026 and Belgian Official Gazette amendments up to 16 December 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "74f845802dd9b51beab2823dc3f30fbbf3af9427d13d574a9b822ffcfdc5efde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers can be exposed to biological agents with a health risk shown by the risk analysis, so periodic surveillance applies to their employer.",
+        "blind": true
+      },
+      "notes": "VII.1-44, first to third paragraphs, verified; the 'ofwel' list correctly read as alternatives and 'naar gelang van het geval' preserved."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}
