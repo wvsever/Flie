@@ -12723,6 +12723,39 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '83fd19fd34125cfa5064e183f298b517beefbce692b55480a9a3307f7a89cc02',
   },
+  {
+    id: 'flemish-heritage-subsidy-amendment-2026-04-03',
+    title:
+      'Flemish Government decree of 3 April 2026 on heritage subsidies and premiums, Justel Dutch text, NUMAC 2026003125',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c',
+  },
+  {
+    id: 'flemish-heritage-enforcement-amendment-2025-12-12',
+    title:
+      'Flemish Government decree of 12 December 2025 on heritage enforcement, Justel Dutch text including annex, NUMAC 2026000561',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/12/2026000561/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5537621c31010708299b4f5cfd9116f2908b53b5da8838c0f1da9c711aba0947',
+  },
+  {
+    id: 'flemish-heritage-local-policy-amendment-2022-09-02',
+    title:
+      'Flemish Government decree of 2 September 2022 on local heritage policy, Codex Dutch consolidation applicable 16 December 2026, NUMAC 2022033522',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
