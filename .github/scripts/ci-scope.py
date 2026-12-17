@@ -125,7 +125,10 @@ def classify_ci(paths):
 
 # Full validation and browser validation are independent. Unknown paths fail closed.
 # The Markdown locator is a standalone CLI, not an application input.
-BROWSER_INDEPENDENT_EXACT = {"scripts/doc-sections.mjs"}
+BROWSER_INDEPENDENT_EXACT = {"scripts/doc-sections.mjs", ".github/scripts/run-parallel.sh"}
+# Only this existing, reviewed executable is allowed to retain its executable mode.
+# Additions, deletions, mode changes and unknown executable files remain full CI.
+STABLE_EXECUTABLE_EXACT = {".github/scripts/run-parallel.sh"}
 
 
 def browser_relevant(path):
@@ -238,17 +241,20 @@ def diff_mode(base, changed=None):
     existing = []
     for i in range(0, len(records) - 1, 2):
         fields = records[i].split()
-        # Symlinks, submodules, executable or other unusual modes require full CI.
-        if len(fields) != 5 or fields[0] not in (b":100644", b":000000"):
+        # Existing allowlisted executables with unchanged mode can be classified.
+        # All other unusual modes and actual mode transitions require full CI.
+        path = records[i + 1].decode("utf-8")
+        stable_executable = (len(fields) == 5 and path in STABLE_EXECUTABLE_EXACT
+                             and fields[0] == b":100755" and fields[1] == b"100755" and fields[4] == b"M")
+        if len(fields) != 5 or (not stable_executable and fields[0] not in (b":100644", b":000000")):
             route_reason("UNSUPPORTED_OLD_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
             return "full"
-        if fields[1] not in (b"100644", b"000000"):
+        if not stable_executable and fields[1] not in (b"100644", b"000000"):
             route_reason("UNSUPPORTED_NEW_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
             return "full"
         if fields[4] not in (b"A", b"D", b"M"):
             route_reason("UNSUPPORTED_DIFF_STATUS")
             return "full"
-        path = records[i + 1].decode("utf-8")
         paths.append(path)
         if fields[4] != b"D":
             existing.append(path)
