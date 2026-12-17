@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9402e4bb-624f-46a9-9b67-a39a36f8c101",
+  "sessionId": "chatgpt-lr7-vlarem-agent6-20261217",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 377,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a84b2fcca0f13496538c53fb",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7-vlarem-agent6-20261217"
+      },
+      "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+      "startedAt": "2026-12-17T15:48:00Z",
+      "completedAt": "2026-12-17T15:57:45Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        }
+      ],
+      "assigned": [
+        "lk-19502389-9964-4096-aa79-87a759e5f83c",
+        "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+        "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+          "inputSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The §6 exception omits the mandatory category 3 fitting-out and closure floor and acceptance criteria; non-asbestos-cement materials require the point A assessment procedure. The archived full paragraph expressly differentiates these from asbestos cement.",
+              "evidenceIds": [
+                "e6",
+                "e7"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Waste admission, permit relaxation, operational coverage and post-closure restrictions are separable obligations and permissions.",
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e6",
+                "e9"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "Archive version metadata does not establish legal force on the assessment date.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-51a84a939bb93ef0be6dd53e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3e2f212336cc5af7e07b22e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d19519476fa43ea7b7859d92",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-14f68a05ebbfc4eda9101c12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3242571d3cdc4d56eee8bb10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e69e5ce90cac69c18c5c68d3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6443a96caf29a84e5a5ab3f1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+            "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7 classification only. Bounded archived-text comparison, not approval; full temporal and external instrument context not verified."
+        },
+        {
+          "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+          "inputSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "The record combines separately testable storage, treatment and fibre-prevention duties with a distinct mini-park collection prohibition.",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The mini-park collection ban is a distinct prohibition applying to a different facility subtype, rather than a permission exception to sorting.",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "The archived version marker alone does not establish current legal force.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b196ea6621681caaf187ca23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-370c3425fda3b2439ee83657",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3de5d26e0f3ee3198002b78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f7e135b5e4943923446384af",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e7999b777417aa49f2cd29ca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c0f382fe074ab1453d8aeb7f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a1197ef25655f8e47f7c9317",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be1234e9a5ebb748a76f1e2c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46c429cb0dc53b5e68d82258",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+            "Current classification list rubric 2.2.1.b and applicable permit terms"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7 classification only. Bounded archived-text comparison, not approval; full temporal and external instrument context not verified."
+        },
+        {
+          "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+          "inputSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/evidence",
+              "explanation": "The passage includes the end of an unrelated shooting-noise article and then the explicit Annex 2.5.1 heading. Verify and bind the actual annex independently instead of treating the mixed article locator as legal context.",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "The paragraph after the equivalent-method allowance requires conversion of guide and limit values where appropriate for the measurement and analysis method used; the record does not encode it.",
+              "evidenceIds": [
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "The claimed continuation of Annex 2.5.1 after the air-quality amendment is not independently established by this archived passage.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-19ef6e162d7045f536785570",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4ddf005a2d77a379d1bc69f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dae815db509f94546f92b967",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+            "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "LR7 classification only. Bounded archived-text comparison, not approval; full temporal and external instrument context not verified."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 53ed176683bd4a9ac3e83834e13741994228c9b4",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.1
+        }
+      ],
+      "notes": "Independent LR7 assessment of rejected propositions; no remediation or acceptance. Current legal force remains unknown where evidence is incomplete."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+        "propositionDigest": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-lr7-vlarem-agent6-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+        "resultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The archived text supports the conditional no-test route and containment duties in §5, but the §6 summary does not carry all cumulative category 3 acceptance and fitting-out conditions into the operative exception.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "§6 requires category 3 fitting-out and closure conditions in any case; non-asbestos-cement materials undergo the point A procedure and the category 3 acceptance criteria. These are not stated in the operative exception.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The cited archive supports part of the reading, but legal force and the referenced instruments and conditions remain unverified.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The version labels in the archived text do not independently establish legal force on 2026-12-17.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The archived provision identifies the relevant actor or environmental context; actual classification, permit and current legal force remain unresolved.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+            ],
+            "scenario": {
+              "actor": "Landfill operator",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Flemish landfill accepting bonded asbestos construction material",
+                "Applicable permit, landfill category and waste classification must be established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines waste eligibility, permit relaxation, daily handling and post-closure site restrictions.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the other current corpus records has been performed.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": [
+              "Corpus-wide comparison of equivalent proposition digests"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The two landfill routes and permit derogation cannot be interpreted as interchangeable; the exception omits mandatory cumulative tests for other bonded material.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Construction waste producers need lawful disposal destinations; the provision directly governs the accepting landfill, not a demolition contractor.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Cleaning services may encounter asbestos waste but do not thereby operate a landfill.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONDITIONAL",
+            "rationale": "Maintenance operators may produce bonded asbestos waste; the admission duty is the landfill operator's.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Waste transport workflows need destination acceptance context; the article does not establish carrier duties.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Staffing agencies are not the landfill operator merely by supplying workers.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "An industrial waste business operating a qualifying landfill may be directly subject to the provision; ordinary manufacturing is not.",
+            "reviewedScope": "Archived article 5.2.4.1.9 §§1–6, particularly §§5–6",
+            "evidenceRefs": [
+              "e1",
+              "e4",
+              "e6",
+              "e7",
+              "e8",
+              "e12"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+        "propositionDigest": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-lr7-vlarem-agent6-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+        "resultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The archived text supports separation, sorting-only treatment, fibre prevention and the distinct mini-park collection prohibition; current force and complete classification conditions remain unverified.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Current classification list rubric 2.2.1.b and applicable permit terms"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The mini-park prohibition is a distinct rule, not a permission exception to sorting. The classification list and relevant permit context need independent verification.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Current classification list rubric 2.2.1.b and applicable permit terms"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The cited archive supports part of the reading, but legal force and the referenced instruments and conditions remain unverified.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Current classification list rubric 2.2.1.b and applicable permit terms"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The version labels in the archived text do not independently establish legal force on 2026-12-17.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The archived provision identifies the relevant actor or environmental context; actual classification, permit and current legal force remain unresolved.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Current classification list rubric 2.2.1.b and applicable permit terms"
+            ],
+            "scenario": {
+              "actor": "Recycling park operator",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Flemish classified recycling park under rubric 2.2.1.b",
+                "Collected bonded-asbestos waste; distinguish mini recycling park"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Separate storage, permitted operation, fibre prevention and a distinct mini-park prohibition have different compliance tests.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the other current corpus records has been performed.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Corpus-wide comparison of equivalent proposition digests"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The ordinary recycling park handling requirements and mini-park collection prohibition have distinct conditions and should not be evaluated as a single exception.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": [
+              "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+              "Current classification list rubric 2.2.1.b and applicable permit terms"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Construction contractors need appropriate waste destinations but the handling rule addresses the park operator.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Cleaning services may encounter asbestos-containing materials; no direct park-operator duty solely from cleaning activity.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "INDIRECT",
+            "rationale": "Maintenance contractors may generate bonded asbestos waste; the park rules guide destination research.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "INDIRECT",
+            "rationale": "Waste transport planning may need the mini-park exclusion but the article does not establish carrier duties.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Supplying workers does not make an employment agency the park operator.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "A waste-processing business operating a qualifying park may be within scope; not generic manufacturing.",
+            "reviewedScope": "Archived articles 5.2.2.1.0, 5.2.2.1.3 §3, 5.2.2.1.4 §2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "AMBIGUOUS_LOGIC"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+        "propositionDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-17",
+        "reviewerSession": "chatgpt-lr7-vlarem-agent6-20261217",
+        "resultReference": "docs/legal-knowledge/review/results/lp-a84b2fcca0f13496538c53fb-INITIAL_REVIEW-chatgpt-lr7-vlarem-agent6-20261217.json",
+        "resultSha256": "fbd81989511a97e5f487a4bd1df7742c9fadaa6d6f566fc71231cb6c63b75086",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The numerical values, averaging and equivalent-method allowance match the Annex heading and row in the archive; the extraction has joined an unrelated noise article with the Annex and the record omits the explicit conversion rule for applied methods.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+              "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Annex 2.5.1 is separate from article 5.32.7bis.2.3. Current article 2.5.1.1 and the amendment chain must be checked to determine the actual legal setting and distinguish ambient standards from occupational limits.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+              "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The cited archive supports part of the reading, but legal force and the referenced instruments and conditions remain unverified.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+              "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The version labels in the archived text do not independently establish legal force on 2026-12-17.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The archived provision identifies the relevant actor or environmental context; actual classification, permit and current legal force remain unresolved.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+              "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+            ],
+            "scenario": {
+              "actor": "Environmental authority or ambient-air assessor",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Ambient environmental air in Flanders",
+                "Not a workplace exposure measurement or company compliance assertion"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple independently applicable averaging periods, guide and limit values and a method exception are combined.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the other current corpus records has been performed.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Corpus-wide comparison of equivalent proposition digests"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The reference method, ambient guide/limit values and equivalent-method conversion need separate treatment; the record does not encode the latter conversion condition.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+              "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Ambient asbestos standards inform environmental investigation of construction emissions but are not an occupational exposure limit or direct contractor compliance rule.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "CONTEXTUAL",
+            "rationale": "Ambient quality context is distinct from cleaning workers' exposure.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "maintenance": {
+            "value": "CONTEXTUAL",
+            "rationale": "Ambient environmental assessment may inform maintenance risk research without establishing workplace compliance.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "logistics": {
+            "value": "CONTEXTUAL",
+            "rationale": "Ambient thresholds are not vehicle or carrier limits.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "employment-agencies": {
+            "value": "CONTEXTUAL",
+            "rationale": "Environmental ambient standards are not staffing agency exposure duties.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "manufacturing": {
+            "value": "CONDITIONAL",
+            "rationale": "Industrial installations may have permit or ambient assessment implications, conditional on separate applicable provisions.",
+            "reviewedScope": "Archived Annex 2.5.1 table within mechanically mixed passage p-4ddf005a2d77a379d1bc69f7",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "EXTRACTION_ERROR"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "AMENDMENT_CHAIN_INCOMPLETE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "createdAt": "2026-12-17T15:57:45Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
