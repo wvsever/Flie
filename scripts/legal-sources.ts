@@ -12723,6 +12723,39 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '83fd19fd34125cfa5064e183f298b517beefbce692b55480a9a3307f7a89cc02',
   },
+  {
+    id: 'flemish-heritage-subsidy-amendment-2026-04-03',
+    title:
+      'Flemish Government decree of 3 April 2026 amending heritage subsidy and premium provisions, NUMAC 2026003125, Dutch Justel consolidation retrieved 16 December 2026',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a0d67dc4c966480e011578d1424f35576f3207bdf8c430044507e5888333b194',
+  },
+  {
+    id: 'flemish-heritage-enforcement-amendment-2025-12-12',
+    title:
+      'Flemish Government decree of 12 December 2025 implementing the Flemish enforcement framework for immovable and maritime heritage, NUMAC 2026000561, Dutch Justel consolidation retrieved 16 December 2026',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/12/2026000561/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7331fa4ce25271a16281a0d7b50ed7c0e80d9260d8c866a6d521aeed001a4f22',
+  },
+  {
+    id: 'flemish-heritage-local-policy-amendment-2022-09-02',
+    title:
+      'Flemish Government decree of 2 September 2022 amending the Immovable Heritage Decree for local heritage policy, NUMAC 2022033522, Dutch Codex consolidation dated 16 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '56269e5fc7cb5917733dd51d71c17bb4b9b8b5c6b5f486fd800e9031bcd150b7',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',

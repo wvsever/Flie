@@ -2902,3 +2902,13 @@ Original Dutch Official Journal documents from the Publications Office, hash-pin
 |---|---|---|---|---|---|---|
 | `eu-fgas-implementing-regulation-2024-2174` | [Commission Implementing Regulation (EU) 2024/2174, Dutch Official Journal original](https://publications.europa.eu/resource/cellar/8abd3b9d-698c-11ef-a8ba-01aa75ed71a1.0018.03/DOC_1) | fetch | LEGISLATION | VERIFIED | 44,377 | `082395c40e19c8d013f114793aeb8f3ad8697208d3c7436be928cc33200f425e` |
 | `eu-fgas-label-format-polish-correction-2025-1870` | [Commission Implementing Regulation (EU) 2025/1870, Dutch Official Journal original, Polish-language correction](https://publications.europa.eu/resource/cellar/437bad95-91cc-11f0-97c8-01aa75ed71a1.0018.03/DOC_1) | fetch | LEGISLATION | VERIFIED | 9,199 | `83fd19fd34125cfa5064e183f298b517beefbce692b55480a9a3307f7a89cc02` |
+
+## Reviewed acquisition batch 2026-12-16 (run 49730031034)
+
+Original acquisition: [Actions run 49730031034](https://github.com/wvsever/Flie/actions/runs/49730031034). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `flemish-heritage-subsidy-amendment-2026-04-03` | [Flemish Government decree of 3 April 2026 amending heritage subsidy and premium provisions, NUMAC 2026003125, Dutch Justel consolidation retrieved 16 December 2026](https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel) | browser | LEGISLATION | VERIFIED | 42338 | `a0d67dc4c966480e011578d1424f35576f3207bdf8c430044507e5888333b194` |
+| `flemish-heritage-enforcement-amendment-2025-12-12` | [Flemish Government decree of 12 December 2025 implementing the Flemish enforcement framework for immovable and maritime heritage, NUMAC 2026000561, Dutch Justel consolidation retrieved 16 December 2026](https://www.ejustice.just.fgov.be/eli/besluit/2025/12/12/2026000561/justel) | browser | LEGISLATION | VERIFIED | 68076 | `7331fa4ce25271a16281a0d7b50ed7c0e80d9260d8c866a6d521aeed001a4f22` |
+| `flemish-heritage-local-policy-amendment-2022-09-02` | [Flemish Government decree of 2 September 2022 amending the Immovable Heritage Decree for local heritage policy, NUMAC 2022033522, Dutch Codex consolidation dated 16 December 2026](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457) | browser | LEGISLATION | VERIFIED | 136011 | `56269e5fc7cb5917733dd51d71c17bb4b9b8b5c6b5f486fd800e9031bcd150b7` |
