@@ -1,0 +1,64 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T20:22:23Z",
+  "executorCommit": "4d27d9adcc6d791d4302cfae87693606235461ed",
+  "requestCommit": "9392751876701ea58b5247b8113761a66ea1481e",
+  "runAttempt": "1",
+  "runId": "50148935685",
+  "startedAt": "2026-12-17T20:22:01Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2557,
+   "path": "responses/fr-25ae171d-a50b-443e-9fd8-86f0bd3e5603/review-bundle-index.json",
+   "sha256": "db510825a984117b5d0af071b78af00e0d0be330315d70a0d469e004846816d5"
+  },
+  {
+   "bytes": 21990,
+   "path": "responses/fr-25ae171d-a50b-443e-9fd8-86f0bd3e5603/review-bundle.md",
+   "sha256": "fa36fbf3efd58c8bed0e25db133aeea2bbcabc2798b51e3e91cd805820c71e44"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-25ae171d-a50b-443e-9fd8-86f0bd3e5603",
+ "requestSha256": "e0c480497c7b8020293d0c19aa9b5f0e660379f08fc859d91813facf07c68f38",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 4d27d9adcc6d791d4302cfae87693606235461ed",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 11.5
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 4d27d9adcc6d791d4302cfae87693606235461ed",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 4.6
+   }
+  ],
+  "members": [
+   {
+    "digest": "efe096422064c52ac8d823530c781475963caa39ebd417dc86e9f3f4e49140f8",
+    "id": "lk-8c72efbb-8322-4a04-a1e9-92b77194d04b"
+   },
+   {
+    "digest": "d12bf6367ce16638edaa336e965da3dec074a2a8d452c9e0af5f8d0dab4fceaa",
+    "id": "lk-8dadbdbb-cb05-4d31-8e17-d3d24bed622a"
+   },
+   {
+    "digest": "cc27ed329f4c1a0de71e4909b72ae804d920cf3be9cd2a4882a197b6b9369b0f",
+    "id": "lk-b8ef08a9-f45f-49b2-8078-4ed790be0c86"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-energy-20261217-a4",
+ "status": "OK"
+}
