@@ -632,7 +632,8 @@ class BatchTests(unittest.TestCase):
             if path.startswith("/pulls/"):
                 return prs[int(path.split("/")[-1]) - 1]
             return {"behind_by": 0}
-        q = SimpleNamespace(main_sha=lambda: BASE, api=api, publication_id=lambda ref: ref.startswith("legal-factory/"))
+        q = SimpleNamespace(main_sha=lambda: BASE, api=api, notice=Mock(),
+                            publication_id=lambda ref: ref.startswith("legal-factory/"))
         self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
         self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [1, 2])
         ci.return_value = "success"
