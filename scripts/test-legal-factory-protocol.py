@@ -68,6 +68,11 @@ class Defects(unittest.TestCase):
         targeted["items"][0]["attestation"] = {
             "propositionSha256": D1, "policyVersion": "2.1.0", "evidenceRead": True,
             "contextRead": True, "applicability": "NOT_CHECKED", "blind": True}
+        # Protocol 1.1.0 PASS fixtures require both typed validation checks.
+        for kind in ("EVIDENCE", "GRAPH"):
+            with self.assertRaisesRegex(protocol.ProtocolError, kind):
+                protocol.validate_result(targeted)
+            targeted["checks"].append({"command": f"synthetic {kind.lower()} check", "kind": kind, "result": "PASS"})
         protocol.validate_result(targeted)
         self.assertEqual(protocol.readiness(PID, D1, "P0", [ordinary, targeted])[0],
                          protocol.readiness(PID, D1, "P0", [ordinary])[0])
