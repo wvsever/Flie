@@ -122,9 +122,15 @@ jobs:
           ref: ${{ needs.scope.outputs.format_head }}
       - name: Set up Node.js for reduced checks
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
       - name: Documentation, secret, licence and release-note checks
         run: npm run check:repo
       - name: Check changed reduced-scope files with locked Prettier
@@ -150,9 +156,15 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Install the locked dependency tree
         run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
@@ -233,9 +245,15 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Install the locked dependency tree
         run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
@@ -287,9 +305,15 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Look up trusted frontend validation receipt
         id: frontend_reuse
@@ -359,9 +383,15 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Install the locked dependency tree
         run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
@@ -433,9 +463,15 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Install the locked dependency tree
         run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
@@ -553,9 +589,15 @@ jobs:
           sparse-checkout-cone-mode: false
           filter: blob:none
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
       - name: Install the locked dependency tree
         run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
       - run: python3 .github/scripts/ci-resource.py run frontend-build -- npm run build -w frontend
@@ -566,10 +608,19 @@ jobs:
 
       - name: Restore the Playwright browsers
         if: matrix.suite == 'guide'
+        id: browser-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Report browser cache restore
+        if: matrix.suite == 'guide'
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.browser-cache.outputs.cache-hit }}
+          CACHE_MATCHED: ${{ steps.browser-cache.outputs.cache-matched-key != '' }}
+        run: python3 .github/scripts/ci-resource.py cache playwright "$CACHE_HIT" "$CACHE_MATCHED"
 
       - name: Install Chromium for browser tests
         if: matrix.suite == 'guide'
