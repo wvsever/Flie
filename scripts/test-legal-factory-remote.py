@@ -1445,6 +1445,20 @@ class ReadOperationsTest(Fixture):
         for call in self.tools.calls:
             self.assertTrue(all(isinstance(a, str) for a in call))
 
+    def test_review_defaults_to_lean_and_preserves_explicit_verbose_mode(self):
+        ex = self.runner()
+        for parameters, lean in [({}, True), ({"lean": True}, True), ({"lean": False}, False)]:
+            self.ok(ex, "bundle.review", {"propositionIds": [pid(1)], **parameters})
+            call = [c for c in self.tools.calls if c[0] == "legal-review-package.py"][-1]
+            self.assertEqual("--lean" in call, lean)
+
+    def test_context_defaults_to_targeted_budget_and_allows_expansion(self):
+        ex = self.runner()
+        for parameters, budget in [({}, "24000"), ({"budget": 60000}, "60000")]:
+            self.ok(ex, "bundle.context", {"propositionIds": [pid(1)], **parameters})
+            call = [c for c in self.tools.calls if c[0] == "legal-context.py"][-1]
+            self.assertEqual(call[-2:], ("--budget", budget))
+
     def test_context_batch_uses_one_tool_call_and_keeps_individual_files(self):
         ex = self.runner()
         result = self.ok(ex, "bundle.context", {"propositionIds": [pid(1), pid(2)], "budget": 1000})
