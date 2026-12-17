@@ -15,6 +15,72 @@ def row():
 
 
 class RoutingTests(unittest.TestCase):
+    def test_resolution_throughput_keeps_observations_distinct_from_defects(self):
+        projection = {"baseCommit": "commit", "asOf": "2026-12-17", "evidenceValidationPerformed": True,
+                      "policyVersion": "1", "corpusDigest": "corpus", "sourceRegistryDigest": "sources",
+                      "ledgerProvided": False, "ledgerDigest": None}
+        report = {"baseCommit": "commit", "asOf": "2026-12-17",
+                  "records": [{"propositionId": "p1", "baselineMember": True, "currentlyRejected": True},
+                              {"propositionId": "p2", "baselineMember": False, "currentlyRejected": True}]}
+
+        def att(rid, at, outcome="RESOLVED", fresh=True, disputed=False):
+            return {"resolutionId": rid, "completedAt": at, "outcome": outcome,
+                    "currentEvidenceValid": fresh, "disputed": disputed}
+
+        def obs(oid, pid, closed, history):
+            return {"observationId": oid, "propositionId": pid, "closureVerified": closed,
+                    "state": "INDEPENDENTLY_VERIFIED_RESOLUTION" if closed else "REASSESS_REQUIRED",
+                    "resolutionHistory": history}
+
+        a = att("r1", "2026-12-16T10:00:00Z")
+        ledger = {"baseCommit": "commit", "asOf": "2026-12-17",
+                  "summary": {"verifiedClosures": 3, "closureVerificationStatus": "EXPLICIT"},
+                  "observations": [
+                      obs("o1", "p1", True, [a, a, att("r2", "2026-12-17T09:00:00Z")]),
+                      obs("o2", "p2", True, [att("r3", "2026-12-17T10:00:00Z")]),
+                      obs("o3", "p3", True, [att("r4", None), att("r5", "2026-12-17T09:00:00Z")]),
+                      obs("o4", "p1", False, [att("r6", "2026-12-17T09:30:00Z", fresh=False),
+                                             att("r7", "2026-12-17T09:40:00Z", disputed=True)]),
+                      obs("o5", "p2", False, [att("r8", "2026-12-17T11:00:00Z", outcome="BOUNDED")]),
+                  ]}
+        anchor = "2026-12-17T10:00:00Z"
+        result = mod.resolution_throughput(projection, report, ledger, anchor)
+        whole = result["scopes"]["wholeCorpus"]
+        self.assertEqual(whole["currentlyVerifiedOriginObservations"], 3)
+        self.assertEqual(whole["resolutionAttestationObservations"], 8)
+        self.assertEqual(whole["currentlyVerifiedOriginsWithoutUsableCompletion"], 1)
+        self.assertEqual(whole["resolutionAttestationsWithMissingInvalidOrFutureCompletion"], 2)
+        current, previous = (whole["windows"]["24"][k] for k in ("current", "previous"))
+        self.assertEqual(current["currentlyVerifiedOriginObservationsByReviewCompletion"], 1)
+        self.assertEqual(previous["currentlyVerifiedOriginObservationsByReviewCompletion"], 1)
+        self.assertEqual(current["explicitResolutionAttestationObservations"], 5)
+        self.assertEqual(result["scopes"]["originalLR7DBaseline"]["currentlyVerifiedOriginObservations"], 1)
+        self.assertEqual(result["scopes"]["currentlyRejected"]["currentlyVerifiedOriginObservations"], 2)
+        self.assertIsNone(current["verifiedDistinctLegalDefectsResolvedPerHour"])
+        self.assertIsNone(result["principalOutcome"]["verifiedDistinctLegalDefectsResolvedPerHour"])
+        ledger["observations"][1]["resolutionHistory"].append(a)
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, anchor)
+        ledger["observations"][1]["resolutionHistory"].pop()
+        ledger["asOf"] = "2026-12-16"
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, anchor)
+
+    def test_resolution_throughput_empty_attestation_history_is_not_zero_distinct_defects(self):
+        projection = {"baseCommit": "c", "asOf": "2026-12-17", "evidenceValidationPerformed": True,
+                      "policyVersion": "1", "corpusDigest": "c", "sourceRegistryDigest": "s",
+                      "ledgerProvided": False, "ledgerDigest": None}
+        report = {"baseCommit": "c", "asOf": "2026-12-17", "records": []}
+        ledger = {"baseCommit": "c", "asOf": "2026-12-17", "observations": [],
+                  "summary": {"verifiedClosures": 0, "closureVerificationStatus": "EXPLICIT"}}
+        result = mod.resolution_throughput(projection, report, ledger, "2026-12-17T10:00:00Z")
+        window = result["scopes"]["wholeCorpus"]["windows"]["24"]["current"]
+        self.assertEqual(window["explicitResolutionAttestationObservations"], 0)
+        self.assertIsNone(window["verifiedDistinctLegalDefectsResolved"])
+        projection["evidenceValidationPerformed"] = False
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, "2026-12-17T10:00:00Z")
+
     def test_unknown_never_dispatches(self):
         r = row()
         r["state"] = "PENDING"

@@ -4,9 +4,11 @@ No routing decision is a claim, legal correction, formal review or release.
 """
 import argparse
 import collections
+import datetime
 import importlib.util
 import json
 import pathlib
+import subprocess
 
 from legalfactory import finding_ledger, protocol, quality, queue, rejection_inventory
 
@@ -306,6 +308,102 @@ def acceptance_diagnostics(report, ledger):
             "records": diagnostics}
 
 
+def resolution_throughput(projection, report, ledger, anchor):
+    """Project existing independent resolution attestations, not distinct legal defects.
+
+    The checkout commit time anchors reproducible UTC windows. Result completedAt
+    is reviewer-provided, not merge time or a historical validity transition.
+    """
+    for source in (report, ledger):
+        if any(source[k] != projection[k] for k in ("baseCommit", "asOf")):
+            raise ValueError("resolution throughput snapshot mismatch")
+    if not projection["evidenceValidationPerformed"]:
+        raise ValueError("resolution throughput requires evidence-validated projection")
+    end = protocol._when(anchor, "report anchor").astimezone(datetime.timezone.utc)
+    baseline = {r["propositionId"] for r in report["records"] if r["baselineMember"]}
+    rejected = {r["propositionId"] for r in report["records"] if r["currentlyRejected"]}
+    observations = {}
+    resolution_ids = {}
+    for obs in ledger["observations"]:
+        oid = obs["observationId"]
+        if oid in observations:
+            raise ValueError("duplicate material observation identity")
+        observations[oid] = obs
+        for att in obs["resolutionHistory"]:
+            rid = att["resolutionId"]
+            if rid in resolution_ids and resolution_ids[rid] != (oid, att):
+                raise ValueError("conflicting resolution identity")
+            resolution_ids[rid] = (oid, att)
+    if sum(o["closureVerified"] for o in observations.values()) != ledger["summary"]["verifiedClosures"]:
+        raise ValueError("closure summary mismatch")
+
+    def completion(att):
+        try:
+            value = protocol._when(att.get("completedAt"), "resolution completion")
+            return value.astimezone(datetime.timezone.utc) if value <= end else None
+        except (ValueError, TypeError, OverflowError):
+            return None
+
+    def scope(members):
+        selected = {oid: o for oid, o in observations.items()
+                    if members is None or o["propositionId"] in members}
+        attestations = [(oid, att, completion(att)) for oid, att in resolution_ids.values()
+                        if oid in selected]
+        valid = collections.defaultdict(list)
+        for oid, att, at in attestations:
+            if att["currentEvidenceValid"] and not att["disputed"] and att["outcome"] == "RESOLVED":
+                valid[oid].append(at)
+        closed = {oid for oid, o in selected.items() if o["closureVerified"]}
+        # An origin observation is counted once, at its earliest currently
+        # qualifying review completion. Unknown earlier dates prevent placement.
+        dates = {}
+        for oid in closed:
+            candidates = valid[oid]
+            if candidates and all(at is not None for at in candidates):
+                dates[oid] = min(candidates)
+
+        def window(start, stop, hours):
+            count = sum(start < at <= stop for at in dates.values())
+            events = [att for _, att, at in attestations if at is not None and start < at <= stop]
+            return {"startExclusive": start.isoformat(), "endInclusive": stop.isoformat(),
+                    "explicitResolutionAttestationObservations": len(events),
+                    "attestationOutcomes": dict(sorted(collections.Counter(a["outcome"] for a in events).items())),
+                    "currentlyVerifiedOriginObservationsByReviewCompletion": count,
+                    "currentlyVerifiedOriginObservationsPerHour": round(count / hours, 6),
+                    "verifiedDistinctLegalDefectsResolved": None,
+                    "verifiedDistinctLegalDefectsResolvedPerHour": None}
+
+        windows = {}
+        for hours in (1, 6, 24, 168, 720):
+            mid = end - datetime.timedelta(hours=hours)
+            windows[str(hours)] = {"current": window(mid, end, hours),
+                                   "previous": window(mid - datetime.timedelta(hours=hours), mid, hours)}
+        return {"materialObservationPopulation": len(selected),
+                "currentlyVerifiedOriginObservations": len(closed),
+                "originObservationsWithExplicitResolutionHistory": sum(bool(o["resolutionHistory"]) for o in selected.values()),
+                "resolutionAttestationObservations": len(attestations),
+                "resolutionAttestationsWithMissingInvalidOrFutureCompletion": sum(at is None for _, _, at in attestations),
+                "currentlyVerifiedOriginsWithoutUsableCompletion": len(closed) - len(dates),
+                "states": dict(sorted(collections.Counter(o["state"] for o in selected.values()).items())),
+                "windows": windows}
+
+    return {"schemaVersion": "1.0.0", "baseCommit": projection["baseCommit"],
+            "asOf": projection["asOf"], "anchor": end.isoformat(),
+            "policyVersion": projection["policyVersion"], "corpusDigest": projection["corpusDigest"],
+            "sourceRegistryDigest": projection["sourceRegistryDigest"],
+            "ledgerProvided": projection["ledgerProvided"], "ledgerDigest": projection["ledgerDigest"],
+            "closureVerificationStatus": ledger["summary"]["closureVerificationStatus"],
+            "principalOutcome": {"verifiedDistinctLegalDefectsResolvedPerHour": None,
+                                 "reason": "SEMANTIC_DEFECT_IDENTITY_AND_HISTORICAL_TRANSITIONS_NOT_ESTABLISHED"},
+            "timestampProvenance": {"anchor": "checkout Git committer timestamp",
+                                    "completion": "reviewer-provided result completedAt"},
+            "notice": ("Counts are origin observations and explicit attestation observations in the pinned snapshot, "
+                       "not distinct defects, publication timestamps, historical closure transitions or net flow. "
+                       "Current validity is evaluated at asOf, not reconstructed for earlier windows."),
+            "scopes": {"wholeCorpus": scope(None), "originalLR7DBaseline": scope(baseline),
+                       "currentlyRejected": scope(rejected)}}
+
+
 def markdown(report):
     s = report["summary"]
     lines = ["# LR7-D remediation reconciliation", "", "Read-only; no legal findings, claims, promotions or completion are inferred.",
@@ -335,6 +433,17 @@ def markdown(report):
         lines += [f"| {k} | {v} |" for k,v in a["blockerCounts"].items()]
         lines += ["", "See acceptance-checklist.json for exact review and finding observation references. "
                   "No formal acceptance or retrieval release is attested."]
+    if "resolutionThroughput" in s:
+        throughput = s["resolutionThroughput"]
+        lines += ["", "## Independent material resolution activity (not distinct defects)", "",
+                  "| Scope | Currently verified origin observations | Explicit attestation observations | 24h currently verified origins by review completion |",
+                  "|---|---:|---:|---:|"]
+        for name, metrics in throughput["scopes"].items():
+            lines.append(f"| {name} | {metrics['currentlyVerifiedOriginObservations']} | "
+                         f"{metrics['resolutionAttestationObservations']} | "
+                         f"{metrics['windows']['24']['current']['currentlyVerifiedOriginObservationsByReviewCompletion']} |")
+        lines += ["", "Verified distinct legal defects resolved per hour: UNKNOWN.",
+                  "See resolution-throughput.json for adjacent UTC windows and timestamp limitations."]
     if "sameSnapshotDateFilterComparison" in s:
         lines += ["", "## Same-snapshot temporal selection comparison (diagnostic only)", "",
                   "| Cohort | Population | Legacy exact-date coverage | Current coverage | Existing gate ready |",
@@ -372,6 +481,14 @@ def main():
                                   (root / "docs/texts-to-download.md").read_text(encoding="utf-8"))
     report["summary"]["materialFindingLedger"] = ledger["summary"]
     report["materialFindingLedgerFile"] = "finding-ledger.json"
+    anchor = subprocess.check_output(["git", "show", "-s", "--format=%cI", report["baseCommit"]],
+                                     cwd=root, text=True).strip()
+    throughput = resolution_throughput(projection, report, ledger, anchor)
+    report["summary"]["resolutionThroughput"] = {"principalOutcome": throughput["principalOutcome"],
+        "scopes": {name: {**{k: v for k, v in metrics.items() if k != "windows"},
+                         "windows": {"24": metrics["windows"]["24"]}}
+                   for name, metrics in throughput["scopes"].items()}}
+    report["resolutionThroughputFile"] = "resolution-throughput.json"
     acceptance = acceptance_diagnostics(report, ledger)
     report["summary"]["acceptanceChecklist"] = acceptance["summary"]
     report["acceptanceChecklistFile"] = "acceptance-checklist.json"
@@ -399,6 +516,7 @@ def main():
     (output / "finding-ledger.json").write_text(rejection_inventory.stable(ledger), encoding="utf-8")
     (output / "finding-ledger.md").write_text(finding_ledger.markdown(ledger), encoding="utf-8")
     (output / "acceptance-checklist.json").write_text(rejection_inventory.stable(acceptance), encoding="utf-8")
+    (output / "resolution-throughput.json").write_text(rejection_inventory.stable(throughput), encoding="utf-8")
 
 
 if __name__ == "__main__":
