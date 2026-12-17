@@ -1,0 +1,505 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-90256547ccfa302618f03d4d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-9025-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "92064923ba1cfd0f4478f3f9bff242902a060848",
+  "startedAt": "2026-12-17T00:23:23Z",
+  "completedAt": "2026-12-17T00:26:48Z",
+  "assigned": [
+    "lk-c6f3a082-67e0-4a83-bf10-cd26a419e5b3",
+    "lk-c8c22825-c590-4228-a000-13bbc3d4e5f6",
+    "lk-c91001ba-50d3-4b25-a13f-b06b9f739323",
+    "lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d",
+    "lk-cb76970b-21dc-4f76-a1a4-48bec3d4e5f6",
+    "lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18",
+    "lk-d3b6a51c-72e1-4ad0-9d83-a126c5f8e974",
+    "lk-d431ee80-9e41-4c32-ad9e-abb6d4e5f6a7",
+    "lk-d471f3d7-69c3-4996-a09e-68abc3d4e5f6",
+    "lk-d64b0423-acfd-40ea-831e-8f641577cd55"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c6f3a082-67e0-4a83-bf10-cd26a419e5b3",
+      "inputSha256": "34cdd9da832fee150e16f52646b0b5679f312559d52f12dc65b6a53fc121719c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Energiebesluit art. 6.4.1/1/4, § 1 (version 1536094, from 1 January 2026) excludes applicants of the deep-renovation premium from the voucher of art. 6.4.1/1/3 for the same dwelling, collective residential building or unit, and makes 'no voucher already activated' a condition of that premium. The record states voucher eligibility without this mutual exclusion, so an eligibility check on its fields alone gives a wrong positive result.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. 6.4.1/1/4, § 1, first paragraph (last sentence) and second paragraph, 2°: applicants of the art. 6.4.1/1/4 premium for the dwelling/unit are excluded from the total-renovation voucher, and that premium is not available once a voucher has been activated.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 6.4.1/1/3, second paragraph of the second block (p-819da9767a43ca892f0c21b5): glazing, cavity-wall or external-wall insulation for which a 2017 combined premium was granted does not count as one of the seven investments; one voucher per dwelling/unit (covered by lk-a13d95ef).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention the combined-premium counting exclusion as an exception or in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the regime is historical but not until when activation was possible. Activation requires a premium application for an investment with a final invoice from 1 January 2017; the base premiums of art. 6.4.1/1 in the 2026 version list application windows ending 28 February 2026 for the categories read. State the period rather than only 'do not infer availability'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that activation was tied to premium applications for final invoices from 1 January 2017 and that new activations depend on a still-open base premium application, which the read 2026 version of art. 6.4.1/1 no longer appears to provide after 28 February 2026; keep UNKNOWN where not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edc49953b2738e6c77ed594b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-819da9767a43ca892f0c21b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974d6a22932db77a4e270b25",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "34cdd9da832fee150e16f52646b0b5679f312559d52f12dc65b6a53fc121719c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish residential energy premium supplement; relevant to construction companies only as context for client renovation premiums.",
+        "blind": true
+      },
+      "notes": "Quote and reading of art. 6.4.1/1/3 (version 1447951) correct; no change by the decree of 29 May 2026; no duplicate (lk-a13d95ef covers the one-voucher rule). Blocking: missing mutual exclusion with art. 6.4.1/1/4."
+    },
+    {
+      "propositionId": "lk-c8c22825-c590-4228-a000-13bbc3d4e5f6",
+      "inputSha256": "e20e0e40a6cffde6ab2ce789191258f69565bdfcd52c5b31a129b7a02b05c156",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Investments executed and invoiced 1 January 2021 to 31 December 2024 with a 24-month invoice lookback mean the last applications fall around the end of December 2026; the record says only 'confirm transitional claim deadline'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State that, by the 24-month lookback, applications for the last eligible invoices (31 December 2024) are possible only until about the end of December 2026, and that no new investments qualify.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 6.4.1/6, § 5 (2025 version and 2027 version) also applies: application only after the final invoice, and the premium cannot exceed the invoice amount excluding VAT; § 6 excludes woonmaatschappijen for their social-housing tasks from 6.4.1/1/5.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to art. 6.4.1/6, §§ 5 and 6 for the final-invoice rule, invoice-amount cap and the woonmaatschappij exclusion.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b75e7832d44e4e17136701f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bb395840a5aba82816657dca",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial technical requirements under art. 6.4.1/1/5, last paragraph (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e20e0e40a6cffde6ab2ce789191258f69565bdfcd52c5b31a129b7a02b05c156",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish premium for investors; contractors install devices but are not the beneficiary.",
+        "blind": true
+      },
+      "notes": "All four quotes match art. 6.4.1/1/5 version 1454224; no future version archived and no change in the decree of 29 May 2026. Premium definition bundles amount, cap and lookback of one premium, acceptable. Ministerial technical rules not archived."
+    },
+    {
+      "propositionId": "lk-c91001ba-50d3-4b25-a13f-b06b9f739323",
+      "inputSha256": "b9ccac957bc518dee19a63df38bb5b0f683e49b77e318924dff123b80bfead22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The recovery rule belongs to the demolition-and-reconstruction premium of art. 7.12.1, which since the 2026 version only covers natural persons whose permit was granted by 31 December 2025 (§ 2, 6°, or refused by then and granted on appeal) and who registered within three months (§ 4). The record does not say that no new premium files arise, although the recovery duty remains for existing files.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: applies to premium files under art. 7.12.1 (permit granted by 31 December 2025, registration within three months); recovery continues for those files; the separate E24 recovery ground (§ 6, 5°) is not covered.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b9ccac957bc518dee19a63df38bb5b0f683e49b77e318924dff123b80bfead22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recovery from the natural-person premium recipient; relevant to builders only as client context for EPB compliance.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 7.12.1, § 6 (version 1535852, from 1 January 2026); 7.12.1 not amended by the decree of 29 May 2026. One recovery ground per record; no duplicate found."
+    },
+    {
+      "propositionId": "lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d",
+      "inputSha256": "7f1f2272b062a7b2d453576d0058bee62cb72ee6ac60fe745a48cacadd7f23e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The § 5/1 derogation for art. 6.4.1/1/6 only covers invoices dated 1 July 2022 to 30 June 2024, with applications up to 24 months after the invoice date, so it could no longer be used after 30 June 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the exception: only for invoices dated 1 July 2022 to 30 June 2024, applied for within 24 months of the invoice date (so closed after 30 June 2026).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7f1f2272b062a7b2d453576d0058bee62cb72ee6ac60fe745a48cacadd7f23e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish energy premium procedure for investors; contractors issue the final invoice that triggers eligibility.",
+        "blind": true
+      },
+      "notes": "Version 1527401 (1 July 2025 to 31 December 2026) correctly read; art. 18 of the decree of 29 May 2026 replaces '6.4.1/5/2, § 1,' by '6.4.1/5/1,' from 1 January 2027 (art. 69) and art. 66 keeps this version for art. 6.4.1/5/2 §§ 1, 2, 4 applications made before 1 January 2027, as stated. Successor lk-51506d46 is the 2027 twin, not a duplicate; lk-b1db21a5 and lk-d3df466e state other paragraphs of § 5."
+    },
+    {
+      "propositionId": "lk-cb76970b-21dc-4f76-a1a4-48bec3d4e5f6",
+      "inputSha256": "2c5c4e837e3637500ca40d3d37a739d2ad6e6f10a35ecbe95ab3c141b32d0a74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Zelfopwekkingsinstallatie' is defined in art. 1.1.1, § 2, 109° as an electricity generation installation without heat use producing mainly for own use; which installations and technical data must be reported is set by the minister (art. 10.1.5, last sentence; arts. 10.1.7-10.1.8), which is not archived. Without this the record may be read as covering every site generator.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the definition reference and a limitation that the installations covered, the data format and reporting method depend on unarchived ministerial rules (UNKNOWN).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb76970b21dc5f7671a448be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e6d23f4e92e95f6eab8467f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f2d555721668d4f415991",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules under Energiebesluit arts. 10.1.5, 10.1.7 and 10.1.8 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2c5c4e837e3637500ca40d3d37a739d2ad6e6f10a35ecbe95ab3c141b32d0a74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "May apply to a company operating its own electricity generation installation; scope limited by unarchived ministerial rules.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 10.1.5 (version 1414537, from 1 January 2021); no future version; not amended by the decree of 29 May 2026; no duplicate."
+    },
+    {
+      "propositionId": "lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18",
+      "inputSha256": "955ee05742ceb584dec173b3617972b560d44cc8223e97be4a1e625fb568a0dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Art. 3.1.62, § 1, second and third paragraphs (same passage, version 1454217) lower the threshold of § 1, first paragraph, 1° and 3° from 25 to at least 15 for permit applications from 1 January 2022 and to at least 5 from 1 January 2023. The record states 'at least 25' as the criterion, which is wrong for all current applications.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Quote § 1, second and third paragraphs and state the count threshold by application date: 25 (applications before 1 January 2022), 15 (from 1 January 2022), 5 (from 1 January 2023); the 1 hectare criterion is unchanged.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The definition only serves Energy Decree art. 4.1.16/1 (gas connection limited to collective CHP or renewable main heating for permit applications from 1 January 2021); the action 'classify project' is a definition, not an obligation, and 'Developer or building client' is not addressed by the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe the record as the definition used by Energy Decree art. 4.1.16/1 and link that record (lk-d3d15e59).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78467324d6058a71f30cc091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fbe9d7b1a32c3a4e823810d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7103dcdce6a9dead3f1ac75",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "955ee05742ceb584dec173b3617972b560d44cc8223e97be4a1e625fb568a0dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly relevant to developers and contractors of new subdivisions/group housing in Flanders (gas connection restriction).",
+        "blind": true
+      },
+      "notes": "Art. 3.1.62 not amended by the decree of 29 May 2026; § 2 covered by lk-7f59a4c3 (different paragraph, not a duplicate). Blocking: stale threshold of 25."
+    },
+    {
+      "propositionId": "lk-d3b6a51c-72e1-4ad0-9d83-a126c5f8e974",
+      "inputSha256": "67c99b3f6a6ee3d6c192087cb8e86d30d00c9eed20011e3f89b0dce690384d12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6510ac1d79bfd4a053b6b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-000628d5763d81a744aba026",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-306f98a9b89c289a9f38de43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ministerial decree implementing Energiebesluit art. 9.1.32/1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "67c99b3f6a6ee3d6c192087cb8e86d30d00c9eed20011e3f89b0dce690384d12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Enabling power that may lead to quality requirements for contractors under the EPB calculation method.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 9.1.32/1 (version 1407460); record correctly limited to an enabling power; whether a ministerial decree uses it is unknown (not archived). Not amended by the decree of 29 May 2026. lk-3ef57c36 is the parallel Energy Decree power of the Government, not a duplicate."
+    },
+    {
+      "propositionId": "lk-d431ee80-9e41-4c32-ad9e-abb6d4e5f6a7",
+      "inputSha256": "2f4e433941b47d5cfbe5312dec402302421f0d96be26fbedbea819ca9d4e8a6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d431ee809e41dc32ad9eabb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee1190cb1914db6fa151f219",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ad55610c83ac7cf6e231ea1b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2f4e433941b47d5cfbe5312dec402302421f0d96be26fbedbea819ca9d4e8a6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Network-operator duty; marginal relevance to a construction company as grid user with a dynamic contract.",
+        "blind": true
+      },
+      "notes": "Quote, actor, cumulative conditions and timing match art. 3.1.38/1 (version 1439805); no future version; not amended by the decree of 29 May 2026; no duplicate."
+    },
+    {
+      "propositionId": "lk-d471f3d7-69c3-4996-a09e-68abc3d4e5f6",
+      "inputSha256": "fcfce1240bbbac76a03e79452e96f5dc00b8cbfa2a760e84cfe3ceab3b1873ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d471f3d769c3e996e09e68ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d37f196766325c7af4d5c9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-441e67c1b78a7839e40abc01",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fcfce1240bbbac76a03e79452e96f5dc00b8cbfa2a760e84cfe3ceab3b1873ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Expired household minimum-supply derogation addressed to the distribution system operator; no current effect on a construction company.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 12.3.31 (version 1457682); temporary derogation 1 November 2022 to 30 April 2023, correctly marked expired. Art. 12.3.32 is a separate rule; no duplicate."
+    },
+    {
+      "propositionId": "lk-d64b0423-acfd-40ea-831e-8f641577cd55",
+      "inputSha256": "b2a6d20a6cfecfd147f6093c2d319915e10d723e6271d2af1a0d4ed182492ddb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36820576ea170b3643b8cb3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f87b2d4684429a8584d3ed2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae91113d6c8c4e644e2676bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc13cf36c1570ce8cb21973c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-053bd547a3921d5de2279f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85022e1aee457f8cc294a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae865a4836944f0fe8dd7f0a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-15454022194e012817f8d6a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b2a6d20a6cfecfd147f6093c2d319915e10d723e6271d2af1a0d4ed182492ddb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Only relevant to undertakings in the annex IV/1 sectors; ordinary construction contractors normally excluded, as the record says.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 6.6.1, §§ 1-3 and 6 (version 1482906); no future version; not amended by the decree of 29 May 2026; application procedure in art. 6.6.2 (version from 1 January 2025). Scope limited to listed relocation-risk sectors, stated correctly. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f8ea7060c4260e45087b4658",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-f8ea-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "92064923ba1cfd0f4478f3f9bff242902a060848",
+  "startedAt": "2026-12-17T00:25:53Z",
+  "completedAt": "2026-12-17T00:27:16Z",
+  "assigned": [
+    "lk-d77ad20e-4cca-4e2a-aca1-bf2bc3d4e5f6",
+    "lk-d8333f01-10dd-4800-859e-9ecf77fd8965",
+    "lk-da03dff1-116d-4704-9577-24fbf46cb01f",
+    "lk-db08a38e-2a9a-4d96-a469-5c88109e84f7",
+    "lk-dbb45270-4295-4c49-a47c-c531facf6ab7",
+    "lk-dcd8987b-16a1-490b-a28e-8b33c3d4e5f6",
+    "lk-dda0a144-6e55-4240-a1bd-ce2dd4e5f6a7",
+    "lk-de5a8c21-6ef2-40c1-b3a5-62c0a935ed71",
+    "lk-de92a416-31a8-4f62-89dc-b7e5a0613c2d",
+    "lk-e4a95c32-2f9e-4b31-9c70-4ea6b823fd15"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d77ad20e-4cca-4e2a-aca1-bf2bc3d4e5f6",
+      "inputSha256": "533d0da17f698e08fac6618297c175cf95fdcf75b835bc4347cf0fbecd0b52fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 3.2.7 (version 1162072, in force since 2011-01-01) makes the holder of a supply licence also comply with art. 3.1.14; the record names only the network operator and operating companies. The listed concrete prohibitions in the second paragraph (1-4) are left to other records, which is acceptable for atomicity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that art. 3.2.7 extends the art. 3.1.14 conditions to supply-licence holders, and that the second paragraph lists specific prohibitions not covered here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b18da5a65344d61297f8ac69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d77ad20e4ccade2a5ca1bf2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c60e240aaeceb62eb0756b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "533d0da17f698e08fac6618297c175cf95fdcf75b835bc4347cf0fbecd0b52fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds distribution network operators, their operating companies and (via art. 3.2.7) supply-licence holders, not a construction company as such.",
+        "blind": true
+      },
+      "notes": "Art. 3.1.14 version 1377025 (from 2019-06-21) is current; no future version and not amended by the decree of 29 May 2026. Quote verified. No duplicate ACTIVE record found for this paragraph."
+    },
+    {
+      "propositionId": "lk-d8333f01-10dd-4800-859e-9ecf77fd8965",
+      "inputSha256": "7fc501bbcce77052f0aaee523be3e8afa136c31419eeb0e0d3ee6f9c1c1d6c58",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 9.2.10/0 (version 1483088, from 2023-09-07) expressly disapplies art. 9.2.8/1, par. 1, first paragraph to authentic deeds with declaratory effect and to buildings of legal persons in a split, merger or takeover; art. 9.2.10 (version 1483087) lets an owner who already has a valid EPC at construction covering the whole building or unit use it instead. The record states the duty with empty exceptions and no EXCEPTION_TO links, so it reads as unconditional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both derogations (art. 9.2.10/0 declaratory deeds and split/merger/takeover; art. 9.2.10 EPC-at-construction alternative) as exceptions with evidence, or link the existing exception records via EXCEPTION_TO.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The same paragraph fixes when the EPC must be available (at the first advertisement, otherwise before the private deed or, failing that, before the authentic deed); timing is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the availability timing from art. 9.2.8/1, par. 1, second paragraph, or state it is covered by a linked record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b543eb2f4ecf0c07a452cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7fc501bbcce77052f0aaee523be3e8afa136c31419eeb0e0d3ee6f9c1c1d6c58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns a non-residential building or unit in Flanders and grants or transfers a superficies or emphyteusis over it is the owner bound by this duty.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.8/1 version 1483084 (from 2023-09-07) is current, no future version, not amended by the decree of 29 May 2026. Actor correctly limited to the owner (unlike art. 9.2.3/1 which adds the real-right holder). Art. 9.2.10/1 ministerial date power refers only to arts. 9.2.8 and 9.2.9, not 9.2.8/1. No duplicate found; lk-846bf55e covers par. 2 (deed statement)."
+    },
+    {
+      "propositionId": "lk-da03dff1-116d-4704-9577-24fbf46cb01f",
+      "inputSha256": "5a08ed52913668f003d8542ade309d9d4e97f11acb5b175264ed78b27e38f4fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The action says \"subject to exceptions\" but none is stated. Art. 6.2.10, par. 3, second paragraph, expressly derogates from the first: heat used by an installation that itself delivers a relative primary energy saving as set in annex I is counted as useful heat. The first paragraph also lets VEKA allow a simplified method where only a small part of the useful heat is used for further electricity production. Without these, the baseline definition misclassifies heat.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the par. 3, second-paragraph derogation and the VEKA simplified-method option as exceptions with evidence (add the second-paragraph quote), or remove \"subject to exceptions\" and link a separate exception record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6.2.10, par. 4 (10% uplift for CO2 production) and par. 5 (available-heat baseline) also change the useful-heat accounting; the record does not flag them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to art. 6.2.10, pars. 4 and 5.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73ca267408710f0a56dacc5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fe44605df9777b9b004e153",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74604594f567010374fbb3c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5a08ed52913668f003d8542ade309d9d4e97f11acb5b175264ed78b27e38f4fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A calculation rule for cogeneration certificates for operators of cogeneration installations; not a construction-company duty.",
+        "blind": true
+      },
+      "notes": "Art. 6.2.10 version 1482779 (from 2023-09-07) is current; no future version; not amended by the decree of 29 May 2026. Quote verified. No duplicate."
+    },
+    {
+      "propositionId": "lk-db08a38e-2a9a-4d96-a469-5c88109e84f7",
+      "inputSha256": "9a66da4d51b9d4851b8b7bc405268fd7f8c6d3b99db4e7846a4961cb6fc5f7d4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The action ends \"subject to the fallback\" but the fallback is not stated: art. 7.16.2, par. 4, last sentence, says that if the capacity cannot be shown, the capacity the distribution system operator uses for charging the prosumer tariff applies, capped at 10 kilowatt. The exceptions array is empty, so the evidence rule reads as exhaustive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the fallback as an exception with the quoted last sentence of par. 4 as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The scheme is closed: par. 3 requires registration at the latest six months after the digital meter and no later than 31 December 2025 (the sanering derogation also ends 31 December 2025), and par. 1 limits it to non-photovoltaic installations of at most 10 kVA commissioned 2006-2020. The record says only \"historical\"; it should state the period and that no new applications are possible since 1 January 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the scope (par. 1) and that registration closed on 31 December 2025 at the latest, so no new applications are possible; repayment rules are separate.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d62659d7b6b9d810d1366ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a0cbc707dd890a35e0b56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eced4a9acffa467c4f1cf552",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a66da4d51b9d4851b8b7bc405268fd7f8c6d3b99db4e7846a4961cb6fc5f7d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A closed historical premium for owners of small non-PV production installations; no current duty or opportunity for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 7.16.2 version 1533957 (from 2025-11-21) is current; no future version; not amended by the decree of 29 May 2026. Art. 12.3.24 is a separate late-registration transitional rule. Quote verified. No duplicate."
+    },
+    {
+      "propositionId": "lk-dbb45270-4295-4c49-a47c-c531facf6ab7",
+      "inputSha256": "67671b91522191c184de4e2333935485b49cdb5c6a7547f450dee4a16093a327",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 9.2.5 (version from 2026-01-08) lets an EPC at construction (or, for a residential unit on a site with a non-residential unit, a non-residential EPC) satisfy art. 9.2.3/1, par. 2, and art. 12.3.22 accepts since 1 January 2022 only residential EPCs drawn up from 1 January 2019. These bear on what counts as a \"valid\" EPC in the deed statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation citing arts. 9.2.5 and 12.3.22 for which certificate satisfies the statement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50c960768fc6ef558498d9b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5705be721ee0dc3def9ce6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55e530968d449954cfb67994",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "67671b91522191c184de4e2333935485b49cdb5c6a7547f450dee4a16093a327",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Anyone, including a construction company, who drafts a private deed creating or transferring superficies or emphyteusis on a Flemish residential building or unit must include the statement.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.3/1 version 1483055 (from 2023-09-07) is current; no future version; not amended by the decree of 29 May 2026. The art. 9.2.5/0 exemptions cover par. 1, first paragraph only, not par. 2. Twin non-residential record lk-846bf55e is not a duplicate."
+    },
+    {
+      "propositionId": "lk-dcd8987b-16a1-490b-a28e-8b33c3d4e5f6",
+      "inputSha256": "4e63c5baed2efd1d9a2edcff2d80fe55a304bababf9e6c868b3c4ec5ce267e1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The ministerial decree that sets the dates per building type is not archived (the archived ministerial decree of 28 December 2018 does not contain it), so the actual dates stay unknown; the power covers arts. 9.2.8 and 9.2.9 only, not art. 9.2.8/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the implementing ministerial dates are not archived and unknown, and that art. 9.2.8/1 is outside this power.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree setting the non-residential EPC availability dates per building type under Energiebesluit art. 9.2.10/1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4e63c5baed2efd1d9a2edcff2d80fe55a304bababf9e6c868b3c4ec5ce267e1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provision empowers the minister; it imposes no duty on a construction company by itself.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.10/1 version 1454294 (from 2022-09-10) is current; no future version; not amended by the decree of 29 May 2026. Quote verified. Not a duplicate of lk-570153cb, which uses this passage only as supporting evidence for art. 9.2.9."
+    },
+    {
+      "propositionId": "lk-dda0a144-6e55-4240-a1bd-ce2dd4e5f6a7",
+      "inputSha256": "2008a18d5f826025e04346813b8b34f002d8a5b491ba547fc9efa803f8d6d38c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines two independently amendable requirements with different triggers, thresholds and exceptions: (a) for installations above 200 kW, an accredited inspection report must be submitted with the expertise dossier before green certificates can be granted; (b) installations above 1 MW must submit a new report every two years to keep receiving certificates, unless the network or transmission operator makes all measurements. The exception applies only to (b), but all fields cite e1-e3 together.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) initial inspection report above 200 kW (e1, e2) and (b) biennial renewal above 1 MW with its operator-measurement exception (e3); keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.1.4, par. 3 disapplies par. 1 for solar installations; the record mentions it only in limitations. An existing record (lk-bb1975b0) states it but is not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the successors add an EXCEPTION_TO link to the solar exemption record or state it as an exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is the installation; the bound party is the certificate applicant or owner who submits the expertise dossier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the applicant or owner of the production installation as actor.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00592fa79d8267a66cac2970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dda0a1446e55b24081bdce2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-566b96ba23a365f6fb805b98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2008a18d5f826025e04346813b8b34f002d8a5b491ba547fc9efa803f8d6d38c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if a construction company owns a non-solar renewable electricity installation above 200 kW in Flanders and seeks green certificates.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.4 version 1414436 (from 2021-01-01) is current; no future version; not amended by the decree of 29 May 2026. Quotes verified. No duplicate (lk-19bc6de3 and lk-979efdf8 concern guarantees of origin and CHP certificates)."
+    },
+    {
+      "propositionId": "lk-de5a8c21-6ef2-40c1-b3a5-62c0a935ed71",
+      "inputSha256": "ca474c078f46f1ce02346e65535245ff1f81f8ee6e1efc0f74a58eb2cb71d302",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record joins three separate eligibility rules of art. 7.11.2, par. 1: expenditure and works must postdate the VEKA decision and not start before or during selection (first paragraph); irreversible contractual commitments only after notification of the positive decision (second paragraph); and a complete, admissible environmental permit application must exist and be attached at submission where the installation requires a permit (third paragraph). The permit requirement is a separate submission condition, not a condition of the commitment rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) no start of works or irreversible commitments before the positive decision, with the preparatory-acts clarification, and (b) the permit-application requirement at submission; keep this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The publisher note to version 1404025 says the previous version stays applicable to projects whose applications were filed before 17 May 2021 (decree of 10 July 2020, art. 16). The support is call-based (art. 7.11.1: solar above 25 kW AC and onshore wind 10-300 kWe) and call periods and budgets are set by ministerial decisions that are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the transitional note and state that open calls depend on unarchived ministerial call decisions; non-compliance leads to refusal under art. 7.11.4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb5b5103d5bcc98126da7a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5e4084839dd59001b28478f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d2c7bfe851ca900e587b806",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial call decisions under Energiebesluit art. 7.11.1, par. 2 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca474c078f46f1ce02346e65535245ff1f81f8ee6e1efc0f74a58eb2cb71d302",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company applying in a call for investment support for a solar installation above 25 kW or a small wind turbine in Flanders is the applicant bound by these conditions.",
+        "blind": true
+      },
+      "notes": "Art. 7.11.2 version 1404025 (from 2021-05-17) is current; no future version; not amended by the decree of 29 May 2026. Quotes verified. lk-b7c03a9f cites a different passage; no duplicate found."
+    },
+    {
+      "propositionId": "lk-de92a416-31a8-4f62-89dc-b7e5a0613c2d",
+      "inputSha256": "08e9a5a73c2afbbe9d88cd22112f483bcbcde9f3f54442446b9c5e0bb64577ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de7908203bfcd3cc5d4df1de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08e9a5a73c2afbbe9d88cd22112f483bcbcde9f3f54442446b9c5e0bb64577ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds a type A energy expert, not a construction company as such.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.7/2, third paragraph, version 1454289 (from 2022-09-10) is current; no future version; not amended by the decree of 29 May 2026. Quote verified. Parallel type D rule (art. 9.2.7) and residential rule (art. 9.2.2, par. 2) are distinct records, not duplicates."
+    },
+    {
+      "propositionId": "lk-e4a95c32-2f9e-4b31-9c70-4ea6b823fd15",
+      "inputSha256": "e444462c0141ed9acbe5856f6e376d80259975f7b96681ccfff372ac8e172725",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record says projects must meet the milestones to retain support, but art. 7.6.3, par. 4, second paragraph, qualifies this: the minister may extend the 1° term on reasoned request, and for applications filed from 1 September 2022 late commissioning reduces the support by 1% per month and support is lost entirely only when commissioning is more than three years late. Art. 12.3.19, par. 3 suspended the terms from 20 March to 17 July 2020 for projects due in 2020 or 2021. Applying \"lose support\" to all late commissioning is wrong for post-2022 applications.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add the ministerial extension, the post-1 September 2022 regime (1% monthly reduction, full loss after three years) and the 2020 suspension as exceptions or timing with evidence; state the consequence as loss or reduction of support and recovery of paid support (third paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Biomethane support is call-based (art. 7.6.1); whether calls are open depends on ministerial decisions that are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that call availability is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-759878b865dc8db7c23eb41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab20cb64e178140d6501f0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe5d4c2cb27a1f6bc739f5f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial biomethane call decisions under Energiebesluit art. 7.6.1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e444462c0141ed9acbe5856f6e376d80259975f7b96681ccfff372ac8e172725",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to biomethane production projects with a principle decision, not to a construction company as such.",
+        "blind": true
+      },
+      "notes": "Art. 7.6.3 version 1430278 (from 2021-08-13) is current; no future version; not amended by the decree of 29 May 2026 (which only amends art. 12.3.19, par. 1-4, second and third paragraphs). Quotes verified; e2 reproduces the garbled source wording faithfully. No duplicate (lk-bcf7a134 and lk-12f7db6c cover other paragraphs)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 92064923ba1cfd0f4478f3f9bff242902a060848 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
