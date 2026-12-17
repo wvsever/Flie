@@ -1,0 +1,56 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T16:22:13Z",
+  "executorCommit": "29ef19a219b36e7d0295da97733a12b374e077b9",
+  "requestCommit": "959f5d246468ed445a015aa68df20e0f5e7ac4b7",
+  "runAttempt": "1",
+  "runId": "50099704752",
+  "startedAt": "2026-12-17T16:21:51Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 3591,
+   "path": "responses/fr-73cbb49c-e7ad-44a4-93ca-d899277cc502/review-bundle-index.json",
+   "sha256": "d6f37f2dc743c8d28237f6cefacf8742e32aebe3e151eebcf823ff436be6753a"
+  },
+  {
+   "bytes": 24770,
+   "path": "responses/fr-73cbb49c-e7ad-44a4-93ca-d899277cc502/review-bundle.md",
+   "sha256": "c1ef531fd3406d1154beca7e37c49e8e74d6a64921ea0536789ef491c17dc5ee"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc502",
+ "requestSha256": "066cf0347e26f85442f8844b261243b72756daa0d1f13c78a256964ac7d17c50",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 29ef19a219b36e7d0295da97733a12b374e077b9",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 11.8
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 29ef19a219b36e7d0295da97733a12b374e077b9",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 4.6
+   }
+  ],
+  "members": [
+   {
+    "digest": "c4fa35abf06c3b49f734aed5acf22454d3157e53618b6c40eca58515b03af738",
+    "id": "lk-1c82e5bc-2b53-4b32-ba07-a4ae22eb7fb5"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-20261217-agent14-env",
+ "status": "OK"
+}
