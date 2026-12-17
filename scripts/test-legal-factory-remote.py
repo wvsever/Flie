@@ -2184,6 +2184,48 @@ class PublicationCheckSchedulingTest(unittest.TestCase):
         remote._PUBLICATION_CHECK_SLOT.release()
 
 
+class PublicationEvidenceReceiptTest(unittest.TestCase):
+    def test_publication_checks_enable_authoritative_evidence_cache(self):
+        calls = []
+        def run(ex, worktree, name, script, *args):
+            calls.append((name, script, args))
+            return {"name": name, "exitCode": 0}
+        with mock.patch.object(remote, "run_check", side_effect=run), \
+                mock.patch.object(remote, "assessment_check",
+                                  return_value={"name": "quality assessments", "exitCode": 0}):
+            checks = remote.default_publish_checks(None, None, "base")
+        self.assertEqual(len(checks), 6)
+        evidence = next(row for row in calls if row[0] == "evidence")
+        self.assertEqual(evidence[1:], ("legal-review.py",
+                         ("check", "--blind", "--validation-cache", queue.EVIDENCE_CACHE)))
+
+    def test_parallel_receipt_retention_keeps_distinct_successes(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp) / "main"
+            worktrees = [pathlib.Path(temp) / f"wt-{i}" for i in range(2)]
+            target = root / queue.EVIDENCE_CACHE
+            write_json(target, {pid(1): "a" * 64})
+            for i, wt in enumerate(worktrees):
+                write_json(wt / queue.EVIDENCE_CACHE,
+                           {pid(i + 2): "b" * 64, "invalid": "c" * 64, pid(9): "not-a-key"})
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                list(pool.map(lambda wt: remote.retain_evidence_receipts(root, wt), worktrees))
+            self.assertEqual(json.loads(target.read_bytes()),
+                             {pid(1): "a" * 64, pid(2): "b" * 64, pid(3): "b" * 64})
+            # Bad or absent caches cannot authorize a check or erase good receipts.
+            (worktrees[0] / queue.EVIDENCE_CACHE).write_text("not JSON")
+            remote.retain_evidence_receipts(root, worktrees[0])
+            self.assertEqual(len(json.loads(target.read_bytes())), 3)
+
+    def test_receipt_reuse_across_private_worktrees(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root, wt = pathlib.Path(temp) / "main", pathlib.Path(temp) / "wt"
+            write_json(wt / queue.EVIDENCE_CACHE, {pid(1): "a" * 64})
+            remote.retain_evidence_receipts(root, wt)
+            self.assertEqual(json.loads((root / queue.EVIDENCE_CACHE).read_bytes()), {pid(1): "a" * 64})
+
+
 class ExtractionCacheTest(unittest.TestCase):
     def test_worktree_shares_the_main_checkout_pdftotext_cache(self):
         with tempfile.TemporaryDirectory() as temp:
