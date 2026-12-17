@@ -98,6 +98,39 @@ class Retry(unittest.TestCase):
             self.assertEqual(retry.main(["--bogus", "--", "true"]), 2)
 
 
+class ResourceDiagnostics(unittest.TestCase):
+    def test_numeric_metrics_and_cache_states(self):
+        resource = load("ci_resource", "ci-resource.py")
+        self.assertEqual(resource.parse_metrics("Command exited with non-zero status 7\n1.2 0.3 4096 8 16\n"),
+                         {"userSeconds": 1.2, "systemSeconds": 0.3, "peakRssKiB": 4096,
+                          "fsInputBlocks": 8, "fsOutputBlocks": 16})
+        self.assertIsNone(resource.parse_metrics("not measured"))
+        self.assertEqual(resource.cache_state("true", "true"), "exact")
+        self.assertEqual(resource.cache_state("false", "true"), "partial")
+        self.assertEqual(resource.cache_state("false", "false"), "miss")
+        self.assertEqual(resource.cache_state("", ""), "unknown")
+
+    def test_profile_preserves_failure_and_redacts_command(self):
+        import sys
+        resource = load("ci_resource", "ci-resource.py")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = resource.profile("unit-test", [sys.executable, "-c", "raise SystemExit(7)"])
+        self.assertEqual(code, 7)
+        row = json.loads(out.getvalue().split(": ", 1)[1])
+        self.assertEqual(row["label"], "unit-test")
+        self.assertEqual(row["exitCode"], 7)
+        self.assertGreaterEqual(row["wallSeconds"], 0)
+        self.assertNotIn("SystemExit", out.getvalue())
+
+    def test_parallel_runner_still_fails_if_a_command_fails(self):
+        result = subprocess.run(["bash", str(HERE / "run-parallel.sh"),
+                                 "passing::true", "failing::exit 7"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("CI resource timing v1:", result.stdout)
+        self.assertIn("failing failed (exit 7)", result.stdout)
+
+
 class AptSources(unittest.TestCase):
     def test_ubuntu_only(self):
         self.assertTrue(apt.ubuntu_only("deb mirror+file:/etc/apt/apt-mirrors.txt noble main"))
