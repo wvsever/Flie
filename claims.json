@@ -21590,9 +21590,41 @@
    "session": "chatgpt-lr7d-p0-20261217-a",
    "state": "CLAIMED",
    "ttl": 3600
+  },
+  {
+   "attempt": 1,
+   "baseCommit": "8cdc78d47caf978eef8c59556d99d7deb63a685f",
+   "claimedAt": "2026-12-17T09:24:07Z",
+   "completion": null,
+   "exclusiveSourceRecheck": true,
+   "expiresAt": "2026-12-17T10:24:07Z",
+   "fence": 319,
+   "heartbeatAt": "2026-12-17T09:24:07Z",
+   "history": [
+    {
+     "actor": "chatgpt-20261217-dependency-a",
+     "at": "2026-12-17T09:24:07Z",
+     "baseCommit": "8cdc78d47caf978eef8c59556d99d7deb63a685f",
+     "from": "QUEUED",
+     "reason": "claimed as REVIEWER",
+     "requestId": "fr-36adf2b8-4fb1-41c9-a5b1-65d93d86c69f",
+     "to": "CLAIMED"
+    }
+   ],
+   "members": [
+    {
+     "digest": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+     "id": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2"
+    }
+   ],
+   "packageId": "lp-36e323a520a1281d510ebb6a",
+   "role": "REVIEWER",
+   "session": "chatgpt-20261217-dependency-a",
+   "state": "CLAIMED",
+   "ttl": 3600
   }
  ],
- "fence": 318,
+ "fence": 319,
  "ledgerVersion": "1.0.0",
- "revision": 416
+ "revision": 417
 }
