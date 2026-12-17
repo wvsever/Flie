@@ -82,8 +82,10 @@ class BatchTests(unittest.TestCase):
                  3: "scripts/legal-personal-data.py"}
         changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": paths[pr["number"]]}]
         deferred = []
+        q.in_flight_first = Mock(side_effect=lambda p: p)
         data = batch.choose(q, prs, "owner", BASE, 4, deferred)
         self.assertEqual([m[0] for m in data["members"]], [2, 3])
+        q.in_flight_first.assert_called_once()
         self.assertEqual([p["number"] for p in deferred], [1])
         self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4,
                                        required_first=(1, prs[0]["head"]["sha"])))
@@ -420,6 +422,63 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(len(writes), 1)
         self.assertEqual(q.sleep.call_count, 6)
 
+    def test_optional_source_dispatch_is_nonblocking_and_exact_head_deduplicated(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("missing", [], [])),
+                            sleep=Mock(), notice=Mock(), now=lambda: clock)
+        for pr in (source(1, A), source(2, B, "research/b"), source(1, A)):
+            self.assertEqual(batch.group_ci(q, pr, "ci.yml", nonblocking=True), "busy")
+        self.assertEqual(sum(call.args[0] == "POST" for call in q.api.call_args_list), 2)
+        q.sleep.assert_not_called()
+        clock += datetime.timedelta(seconds=batch.SOURCE_DISPATCH_VISIBILITY_SECONDS)
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "DISPATCH_NOT_VISIBLE"):
+            batch.group_ci(q, source(1, A), "ci.yml", nonblocking=True)
+        self.assertEqual(sum(call.args[0] == "POST" for call in q.api.call_args_list), 2)
+        q.sleep.assert_not_called()
+
+    def test_new_integration_waits_for_original_run_without_dispatch_or_abandonment(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        pr = dict(source(ref=batch.PREFIX + "group"), created_at=clock.isoformat())
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("missing", [], [])),
+                            approve_held_ci=Mock(return_value=True), notice=Mock(), now=lambda: clock)
+        self.assertEqual(batch.combined_validation(q, pr, True), "busy")
+        self.assertEqual(q.ci_approval_state.call_count, 2)
+        q.ci_approval_state.return_value = ("hidden", [], [123])
+        clock += datetime.timedelta(seconds=5)
+        self.assertEqual(batch.combined_validation(q, pr, True), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        q.approve_held_ci.assert_not_called()
+        q.ci_approval_state.return_value = ("held", [{"id": 123}], [])
+        self.assertEqual(batch.group_ci(q, pr, "ci.yml"), "busy")
+        q.approve_held_ci.assert_called_once()
+        clock += datetime.timedelta(seconds=batch.ORIGINAL_RUN_VISIBILITY_SECONDS)
+        q.ci_approval_state.return_value = ("hidden", [], [123])
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "ORIGINAL_PR_RUN_NOT_LISTED"):
+            batch.group_ci(q, pr, "ci.yml")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_hidden_source_visibility_is_nonblocking_and_bounded_by_exact_head(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("hidden", [], [123])),
+                            notice=Mock(), now=lambda: clock)
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml", nonblocking=True), "busy")
+        clock += datetime.timedelta(seconds=batch.ORIGINAL_RUN_VISIBILITY_SECONDS)
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "ORIGINAL_PR_RUN_NOT_LISTED"):
+            batch.group_ci(q, source(), "ci.yml", nonblocking=True)
+        self.assertEqual(batch.group_ci(q, source(head=B), "ci.yml", nonblocking=True), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_abandonment_records_exact_infrastructure_reason(self):
+        q = SimpleNamespace(notice=Mock(), api=Mock())
+        error = batch._recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
+        self.assertEqual(batch.close(q, {"number": 99}, str(error), infrastructure=error), "fallback")
+        record = json.loads(q.notice.call_args.args[0].split("Queue batch diagnostic v1: ")[1])
+        self.assertEqual(record["reason"], "ORIGINAL_PR_RUN_NOT_LISTED")
+        self.assertEqual(record["stage"], "APPROVE_CI")
+
     def test_batch_runner_wait_reservation_is_bounded_without_shortening_active_ci(self):
         now = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
         run = {"created_at": (now - datetime.timedelta(minutes=11)).isoformat(), "status": "queued"}
@@ -573,7 +632,8 @@ class BatchTests(unittest.TestCase):
             if path.startswith("/pulls/"):
                 return prs[int(path.split("/")[-1]) - 1]
             return {"behind_by": 0}
-        q = SimpleNamespace(main_sha=lambda: BASE, api=api, publication_id=lambda ref: ref.startswith("legal-factory/"))
+        q = SimpleNamespace(main_sha=lambda: BASE, api=api, notice=Mock(),
+                            publication_id=lambda ref: ref.startswith("legal-factory/"))
         self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
         self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [1, 2])
         ci.return_value = "success"
@@ -794,6 +854,12 @@ class BatchTests(unittest.TestCase):
     def test_adaptive_preparation_budget_uses_bounded_exact_head_samples(self):
         q = SimpleNamespace()
         self.assertEqual(batch.preparation_budget(q, 600), 220)
+        q._batch_preparation_stale_count = 2
+        self.assertEqual(batch.preparation_budget(q, 600), 445)
+        q._batch_preparation_stale_count = 6
+        self.assertEqual(batch.preparation_budget(q, 600), 600)
+        self.assertEqual(batch.preparation_budget(q, 300), 300)
+        q._batch_preparation_stale_count = 0
         self.assertEqual(batch.preparation_budget(q, 60), 60)
         self.assertEqual(batch.preparation_budget(q, 0), 0)
         run = {"head_sha": A, "status": "completed", "conclusion": "success",
@@ -894,6 +960,38 @@ class LocalGitTests(unittest.TestCase):
         self.assertEqual(profile["operations"]["combined_tree"]["outcomes"]["failure"], 1)
         self.assertIn("command:fetch", profile["operations"])
         self.assertNotIn(self.base, str(profile))
+
+    def test_immutable_object_cache_is_bounded_and_isolated(self):
+        cache = batch._git.ImmutableBytesCache(max_entries=2, max_bytes=5)
+        cache.put("a", b"12")
+        cache.put("b", b"34")
+        self.assertEqual(cache.get("a"), b"12")
+        cache.put("c", b"5")
+        self.assertIsNone(cache.get("b"))
+        self.assertEqual(cache.bytes, 3)
+        cache.put("c", b"3456")
+        self.assertIsNone(cache.get("a"))
+        self.assertEqual(cache.bytes, 4)
+        cache.put("oversize", b"123456")
+        self.assertIsNone(cache.get("oversize"))
+
+        root = self.store.tree(self.base)
+        first = self.store.entries(root)
+        sha = first["original.md"]["sha"]
+        first["original.md"]["sha"] = "0" * 40
+        self.assertEqual(self.store.read_blobs([sha]), {sha: b"original\n"})
+        with patch.object(self.store, "run", wraps=self.store.run) as run:
+            self.assertEqual(self.store.entries(root)["original.md"]["sha"], sha)
+            self.assertEqual(self.store.read_blobs([sha, sha]), {sha: b"original\n"})
+            run.assert_not_called()
+        self.assertEqual(self.store.cache_hits["tree_entries"], 1)
+        self.assertEqual(self.store.cache_hits["blob_bytes"], 1)
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.read_blobs([self.base])
+        self.assertIsNone(self.store.blob_bytes.get(self.base))
+        with patch.object(batch._git, "MAX_OUTPUT", 1):
+            with self.assertRaises(batch._git.GitUnavailable):
+                self.store.read_blobs([sha])
 
     def test_large_comparison_exact_tree_and_warm_cache(self):
         folder = self.repo / "docs" / "legal-knowledge" / "review" / "results"
