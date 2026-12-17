@@ -41,6 +41,7 @@ jobs:
       format_paths: ${{ steps.scope.outputs.format_paths }}
       format_head: ${{ steps.scope.outputs.format_head }}
       tested_head: ${{ steps.scope.outputs.tested_head }}
+      browser_required: ${{ steps.scope.outputs.browser_required }}
     steps:
       # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
       # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
@@ -374,7 +375,7 @@ jobs:
 
   browser:
     needs: scope
-    if: needs.scope.outputs.mode == 'full'
+    if: needs.scope.outputs.browser_required == 'true'
     name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -799,6 +800,7 @@ jobs:
           FRONTEND_RESULT: ${{ needs.frontend.result }}
           OPERATIONS_RESULT: ${{ needs.operations.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
+          BROWSER_REQUIRED: ${{ needs.scope.outputs.browser_required }}
           DEMO_RESULT: ${{ needs.demo-guide.result }}
           LEGAL_INDEX_RESULT: ${{ needs.legal_index.result }}
         run: |
@@ -808,6 +810,8 @@ jobs:
             full|legal|legal-tooling|queue-tooling|markdown) ;;
             *) echo "Invalid CI scope: $MODE"; exit 1 ;;
           esac
+          case "$BROWSER_REQUIRED" in true|false) ;; *) echo "Invalid browser selection"; exit 1 ;; esac
+          if [[ "$MODE" != full && "$BROWSER_REQUIRED" == true ]]; then exit 1; fi
           failed=0
           expected_reduced=skipped
           if [[ "$MODE" == legal || "$MODE" == queue-tooling ]]; then expected_reduced=success; fi
@@ -819,6 +823,10 @@ jobs:
             expected=skipped
             if [[ "$MODE" == full || ( "$MODE" == legal && "$job" == LEGAL_INDEX ) || ( "$MODE" == legal-tooling && ( "$job" == STATIC || "$job" == LEGAL_INDEX ) ) ]]; then
               expected=success
+            fi
+            if [[ "$job" == BROWSER ]]; then
+              expected=skipped
+              if [[ "$BROWSER_REQUIRED" == true ]]; then expected=success; fi
             fi
             printf '%s: %s (expected %s)\n' "$job" "$result" "$expected"
             if [[ "$result" != "$expected" ]]; then

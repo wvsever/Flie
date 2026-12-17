@@ -1361,6 +1361,41 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(before_poll[1] - before_poll[0], 1)
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
 
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_starts_bounded_current_base_ci_without_merging(self):
+        self.gh.add(1)
+        self.pending(1)
+        for number in (2, 3, 4, 5):
+            self.gh.add(number, ci="success")
+        self.gh.main = "m1"
+        self.gh.up_to_date.update({"h1", "h2", "h3", "h4"})
+        pulls = [self.gh.pulls[n] for n in (1, 2, 3, 4, 5)]
+        attempted = set()
+        with patch.object(q, "ci_approval_state", return_value=("missing", [], [])), patch.object(
+                q, "dispatch_branch_ci", return_value=True) as dispatch:
+            q.prewarm_ci(1, pulls, attempted)
+            self.assertEqual(dispatch.call_count, 2)
+            self.assertEqual([call.args[1] for call in dispatch.call_args_list], ["h2", "h3"])
+            q.prewarm_ci(1, pulls, attempted)
+            self.assertEqual(dispatch.call_count, 2)
+        self.assertEqual(self.gh.merges(), [])
+        self.assertEqual(self.gh.updates(), [])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_never_dispatches_stale_blocked_or_failed(self):
+        self.gh.add(1)
+        self.gh.add(2)
+        self.gh.add(3, labels=(q.READY, "queue:blocked"))
+        self.gh.add(4)
+        self.gh.main = "m1"
+        self.gh.up_to_date.update({"h1", "h3", "h4"})
+        with patch.object(q, "ci_approval_state", return_value=("failed", [], [])), patch.object(
+                q, "dispatch_branch_ci") as dispatch:
+            q.prewarm_ci(1, list(self.gh.pulls.values()), set())
+            dispatch.assert_not_called()
+        self.assertEqual(self.gh.merges(), [])
+        self.assertEqual(self.gh.updates(), [])
+
     def test_reserved_green_head_can_join_batch_without_single_merge(self):
         pull = self.gh.add(1)
         callback = Mock(return_value="busy")
