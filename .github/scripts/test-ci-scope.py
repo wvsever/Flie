@@ -195,6 +195,23 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(scope.diff_mode("base"), "legal-tooling")
         self.assertEqual(scope.routing_diagnostic("legal-tooling", "pull_request", "head", "[]")["browserShardsSelected"], 0)
 
+    def test_factory_request_workflow_edit_uses_legal_tooling_on_main_and_pr(self):
+        path = b".github/workflows/legal-factory-requests.yml"
+        raw = b":100644 100644 abc def M\0" + path + b"\0"
+        with patch.object(scope, "git", return_value=raw):
+            mode = scope.diff_mode("base")
+            self.assertEqual(mode, "legal-tooling")
+            self.assertFalse(scope.browser_required(mode, "push"))
+            self.assertFalse(scope.browser_required(mode, "pull_request"))
+        for raw in (b":000000 100644 000 def A\0" + path + b"\0",
+                    b":100644 000000 abc 000 D\0" + path + b"\0",
+                    b":100644 100755 abc def M\0" + path + b"\0"):
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "full")
+        self.assertEqual(scope.classify_ci([path.decode(), "frontend/src/app/app.ts"]), "full")
+        self.assertEqual(scope.classify_ci([".github/workflows/ci.yml"]), "full")
+        scope.ROUTING.clear()
+
     def test_queue_tooling_exact_paths_and_mixed_scope_fail_closed(self):
         for path in scope.QUEUE_TOOLING_EXACT:
             self.assertEqual(scope.classify_ci([path]), "queue-tooling", path)
