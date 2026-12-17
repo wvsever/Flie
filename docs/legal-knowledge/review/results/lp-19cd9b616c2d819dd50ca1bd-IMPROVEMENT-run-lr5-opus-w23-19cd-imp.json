@@ -1,0 +1,724 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-19cd9b616c2d819dd50ca1bd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-19cd-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e9b324ab89cad8bcb3559ea23e373fbc723cd4fe",
+  "startedAt": "2026-12-17T00:30:32Z",
+  "completedAt": "2026-12-17T00:42:22Z",
+  "assigned": [
+    "lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4",
+    "lk-5f2a0d97-e39c-4a18-a572-06df9b4ce381",
+    "lk-6aad5cfe-c328-452b-b01b-45a5b74d7aad",
+    "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "lk-6f1b1d60-3a11-4b09-ad02-823dd4e5f6a7",
+    "lk-73c9c4ea-8fe3-4f3c-a440-fe5dc3d4e5f6"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4",
+      "inputSha256": "16bbda999464298657acd7251160fc724967aeb812e177e68ada13180a87ef67",
+      "outputSha256": "67678da449ccfeb80163bbe6701584cbefa2221ff1edcd8842125b1a6a4086e4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] Art. 6.1.9 § 2, second paragraph, second sentence imposes a separate duty on a different actor: in standard dossiers the network operator of art. 6.1.2 § 4 informs VEKA at least monthly of the meter readings it has validated. The record's actor is the certificate holder, yet its timing claim carries the network operator's duty, so two actors and independently amendable consequences sit in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Keep this record for the certificate holder (measure; in standard dossiers inform the network operator of the measurement data; in expertise dossiers inform VEKA monthly). Create a successor record for the network operator's duty to inform VEKA at least monthly of the validated readings in standard dossiers, and remove that duty from this record's timing.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 6.1.9 § 2: the third sentence (\"In standaarddossiers brengt de beheerder van het net het VEKA minstens maandelijks op de hoogte van die door hem gevalideerde meterstanden.\") binds the network operator, not the certificate holder. Split: lk-8b23f3c7 holds the certificate holder's measurement and reporting duty; lk-6ff34a47 holds the network operator's at-least-monthly report to VEKA, with DEPENDS_ON lk-8b23f3c7. The original is kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-62ba0e626f5e7bac1944ca34", "p-1de5fa48c4eec2ea16d5d680"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The exceptions array is empty although § 3 lets VEKA decide, in derogation from § 2, that no measurement is needed (VEKA then estimates). That derogation is recorded separately as lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6 with EXCEPTION_TO this record; the limitation only says to read § 3.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the § 3 derogation in exceptions or limitations with a pointer to lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6. Also state that no frequency is set for the certificate holder's report to the network operator in standard dossiers, and that exactly 10,000 kWh is covered by neither § 1 ('meer dan') nor § 2 ('minder dan').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors state the art. 6.1.9 § 3 derogation (VEKA may decide no measurement is needed and then estimates) as an exception with a pointer to lk-2daf60f0; lk-8b23f3c7 states that no frequency is set for the certificate holder's report to the network operator in standard dossiers; both state that exactly 10,000 kWh is covered by neither § 1 (\"meer dan\") nor § 2 (\"minder dan\").",
+          "resolutionEvidence": [
+            "p-2daf60f06ffb32349bdc767a",
+            "p-62ba0e626f5e7bac1944ca34",
+            "p-bda6599e6e61399f0d633584"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 6.1.9 § 3 lets VEKA decide, in derogation from § 2, that output of installations below 10,000 kWh/year need not be measured (VEKA then estimates it); the record only mentions § 3 in a limitation. A separate exception record (lk-2daf60f0) states it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: unless VEKA decides under art. 6.1.9 § 3 that no measurement is needed (VEKA estimates output); link lk-2daf60f0. Note that § 4 VEKA measurement rules are not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f2; the unarchived VEKA rules under art. 6.1.9 § 4 are recorded as unknown in both successors.",
+          "resolutionEvidence": ["p-2daf60f06ffb32349bdc767a", "p-f07b3d61f555710b881307f1"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The timing mixes the certificate holder's duty with the network operator's separate duty to pass validated readings to VEKA at least monthly (other actor).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Keep the network operator's monthly transmission as context only, or move it to its own record.",
+          "resolutionNote": "Same as Opus a f1: the network operator's duty moved to its own successor lk-6ff34a47.",
+          "resolutionEvidence": ["p-62ba0e626f5e7bac1944ca34"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f07b3d61f555710b881307f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1de5fa48c4eec2ea16d5d680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bda6599e6e61399f0d633584",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VEKA rules on how measurements are made and communicated under Energiebesluit art. 6.1.9 § 4 (not archived)",
+        "VEKA decisions under art. 6.1.9 § 3 that no measurement is needed (not archived)"
+      ],
+      "notes": "Art. 6.1.9 (version 1414441, from 1 January 2021, no later or future version; not amended by the decree of 29 May 2026) re-read with art. 1.1.1 § 2 definitions (certificaatgerechtigde, standaarddossier, expertisedossier; same wording in the 2027 version) and art. 6.1.2 § 4. Split into two successors; original kept unchanged as history with lifecycle SPLIT. Unassigned lk-2daf60f0 keeps EXCEPTION_TO the split original (graph warning DEPENDENCY_ON_INACTIVE); it should be retargeted to both successors.",
+      "successorIds": [
+        "lk-8b23f3c7-97d6-4ab8-920e-be9453c45ddc",
+        "lk-6ff34a47-6346-4a85-a4d5-6843a94ec165"
+      ]
+    },
+    {
+      "propositionId": "lk-5f2a0d97-e39c-4a18-a572-06df9b4ce381",
+      "inputSha256": "eecb995d7ab0ddb5568f22a672366c72025cbc538575e2762d5b5773e054add2",
+      "outputSha256": "e9b49a23c8612fe7f255f798247a317b20ea1cf1e5f0570d230c843bae2a6c17",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The timing array is empty, and the record only says to 'verify application/installation date windows'. The archived text settles the windows. Art. 6.4.1/6 § 5/1 (version from 1 July 2025, kept in the version from 1 January 2027) says the premium is paid only for invoices dated 1 July 2022 up to and including 30 June 2024, and may be applied for up to 24 months after the invoice date. The last possible application date was therefore 30 June 2026, and no new applications are possible now. The record reads as an open entitlement ('may qualify').",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add timing: invoices dated 1 July 2022 to 30 June 2024 inclusive; application within 24 months of the invoice date (art. 6.4.1/6 § 5/1, cite its passage); closed for new applications since 30 June 2026. Historical, so it only stays relevant for applications already made (and for checks or recovery on them).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now cites art. 6.4.1/6 § 5/1 (\"De premies, vermeld in artikel 6.4.1/1/6, kunnen alleen worden uitbetaald voor facturen die zijn gedateerd in de periode 1 juli 2022 tot en met 30 juni 2024. De premie kan worden aangevraagd tot 24 maanden volgende op de factuurdatum.\"), same wording in the 2027 version, and states that the last possible application date was 30 June 2026, so no new application is possible. Title and action mark the premium as historical.",
+          "resolutionEvidence": ["e18", "p-2a1acc49ff737f3dd350cc60", "p-340f1787b5a6bce02506ad24"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] The record gives no period. Energiebesluit art. 6.4.1/6 § 5/1 (version from 2025-07-01 and the archived future version from 2027-01-01) says the DIY premium of art. 6.4.1/1/6 can only be paid for invoices dated 1 July 2022 to 30 June 2024 and can be applied for up to 24 months after the invoice date. So the last possible application date was 30 June 2026; no new applications are possible now.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: invoices dated 1 July 2022 to 30 June 2024; application within 24 months of invoice date (art. 6.4.1/6 § 5/1); scheme closed for new applications after 30 June 2026. Cite art. 6.4.1/6 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e18", "p-2a1acc49ff737f3dd350cc60", "p-340f1787b5a6bce02506ad24"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f2] The amounts are incomplete. The cited paragraph raises the premium by 50% for protected customers ('Voor beschermde afnemers wordt de premie ... verhoogd met 50%'). Art. 6.4.1/6 § 5/1 caps the premium plus that increase, together with any art. 6.4.1/1/3 premium, at 100% of the invoiced costs excluding VAT. Under § 5/1 the premium may be claimed on a material invoice that shows set data, and the claimable area may never exceed the square metres of insulation bought (6.4.1/1/6, fourth paragraph, 3°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Add the 50% increase for protected customers, the 100%-of-invoice (excl. VAT) cap, and the area cap at the square metres bought, with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quantities now add the 50% increase for protected customers (art. 6.4.1/1/6, third paragraph), the area cap at the square metres of insulation bought (fourth paragraph, 3°) and the cap of premium plus increase, with any art. 6.4.1/1/3 premium, at 100% of the invoiced investment costs excluding VAT (art. 6.4.1/6 § 5/1).",
+          "resolutionEvidence": [
+            "e5",
+            "e8",
+            "e17",
+            "p-630eb0bbb29c84b8435843d6",
+            "p-2a1acc49ff737f3dd350cc60"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f2] The amounts omit the 50% increase for protected customers (art. 6.4.1/1/6, third paragraph) and the cap in art. 6.4.1/6 § 5/1 (premium plus increase, together with the art. 6.4.1/1/3 premium, at most 100% of invoiced material cost excl. VAT; premium never above purchased m²).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: +50% for beschermde afnemers; capped at 100% of invoice amount excl. VAT and at the m² of purchased material.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f2.",
+          "resolutionEvidence": ["e5", "e8", "e17"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f3] The work conditions 1° to 8° are not stated: no counting of existing layers, lambda values per NBN B 62-002/ETA/CE-DOP, only directly or indirectly heated spaces, roof or attic floor but not both in one protected volume, vapour barrier on pitched roofs, application contents. Also missing: the exclusion of woonmaatschappijen (6.4.1/6 § 6), the allocation in co-ownership (6.4.1/2 § 1, 2°), and that the distribution system operator grants the premium (6.4.1 § 1).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Summarise the eligibility conditions or point to them, and name the distribution system operator as the granting body.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions now summarise work conditions 1° to 8° and the invoice data of § 5/1; the housing-company exclusion of art. 6.4.1/6 § 6 is an exception; the co-ownership allocation (art. 6.4.1/2 § 1, 2°, version from 1 January 2026) and the distribution system operator as granting body (art. 6.4.1 § 1) are stated.",
+          "resolutionEvidence": ["e6", "e7", "e9", "e13", "e16", "e19", "e20", "e22"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f3] Material conditions in the same article are omitted: only spaces heated directly or indirectly after insulation; roof or attic floor not both in the same protected volume; vapour barrier for pitched roofs; existing layers not counted. Art. 6.4.1/6 § 6 excludes housing companies (woonmaatschappijen); art. 6.4.1/2 allocates premiums in co-ownership.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Summarise the eligibility conditions and the housing-company exclusion.",
+          "resolutionNote": "Same as Opus a f3.",
+          "resolutionEvidence": ["e9", "e10", "e12", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-630eb0bbb29c84b8435843d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-441e67c1b78a7839e40abc01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cc426031160277f1e31b4eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9325c44f942e1f53ae711a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 6.4.1/1/6 version 1457675 (from 31 October 2022) is the only archived version and is not amended by the decree of 29 May 2026; art. 6.4.1/6 § 5/1 is identical in versions 1527401 and 1545978 (from 1 January 2027; decree art. 18 changes only § 5, first paragraph; transitional art. 66 concerns art. 6.4.1/5/2 applications). DIY premium without a contractor: no construction-company duty."
+    },
+    {
+      "propositionId": "lk-6aad5cfe-c328-452b-b01b-45a5b74d7aad",
+      "inputSha256": "ef03e08e6baeed6cf5f1225d0a0dba20718039a5c72cf9cdd7130d6864e0b216",
+      "outputSha256": "1cf28af36e0605bcf1c10077e7847d039c864b94095bac337f5ab215c1583c5b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The exceptions array is empty, yet art. 9.2.5 (version from 8 January 2026) expressly derogates from 'artikel 9.2.3/1, §1, eerste lid'. First, an owner who already holds a valid EPC at construction (energieprestatiecertificaat bij de bouw) covering the whole building or unit may use it to meet the § 1 second and third paragraphs, §§ 2 and 3. Second, the owner or real-right holder of a residential unit with a valid small non-residential or non-residential EPC covering the whole unit may use it, provided the own site has at least one unit with a non-residential use. The minister decides which parts must be used; that ministerial decree is not archived.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add both art. 9.2.5 alternatives as exceptions with evidence from art. 9.2.5, and note that the ministerial rule is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now state both art. 9.2.5 alternatives (version 1536412, from 8 January 2026), which derogate expressly from art. 9.2.3/1 § 1, first paragraph: a valid EPC at construction covering the whole building or unit, and a valid small non-residential or non-residential EPC covering the whole residential unit with a non-residential unit on the own site; the ministerial parts rule is recorded as not archived.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "p-c62e28dd6bb17c1b256a90fc"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] The timing array is empty, so the record says when the duty arises but not by when the certificate must exist. In the same paragraph, § 1, second paragraph, requires the residential EPC to be available at the latest at the first advertisement if there is publicity, and otherwise before the private deed is signed or, without one, before the authentic deed is executed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two availability moments of § 1, second paragraph, as timing with evidence from the same passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now gives the availability moments of § 1, second paragraph: first advertisement, otherwise before the private deed or, without one, before the authentic deed.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 9.2.5/0 disapplies art. 9.2.3/1 § 1 first paragraph for transfers between co-owners at divorce or end of cohabitation, between existing co-owners where one keeps the main residence, for declaratory authentic deeds, and for splits, mergers or takeovers of legal persons. Art. 9.2.5 allows a valid EPC at construction (or a non-residential EPC in stated cases) to be used instead. Art. 12.3.22: from 1 January 2022 only EPCs made from 1 January 2019 count. None is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions from art. 9.2.5/0 and alternatives from art. 9.2.5, and the art. 12.3.22 validity rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now state art. 9.2.5 (as Opus a f1) and art. 9.2.5/0 (version 1483075): declaratory authentic deeds, splits, mergers and takeovers of legal persons, and the two co-owner cases, which the text frames as notarial transfers of (part of) full ownership; their application to building rights and long leases is recorded as unknown. Conditions state the art. 12.3.22 rule (from 1 January 2022 only EPCs drawn up from 1 January 2019) and the ten-year validity of art. 9.2.1 § 5.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-b6093259f681a8528336ec55",
+            "p-fa106950edd35e135b228501"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Timing is empty, but § 1 second paragraph sets when the EPC must be available: at the latest at the first publicity, or, without publicity, before signing the private deed (or before the authentic deed if there is none). Without it the obligation is not actionable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the availability deadlines of art. 9.2.3/1 § 1 second paragraph (and, if kept in this record, presentation on request and handover).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f2; presentation on request and handover (§ 1, third paragraph) are named in the limitations as separate duties not stated here.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] Article 9.2.5 permits both a valid whole-building/unit EPC at construction and, from the archived 2026 version, valid small/non-residential EPC covering the residential unit on a site with at least one non-residential unit. The proposition states an unconditional residential EPC type requirement.",
+          "proposedCorrection": "Add both alternatives with exact coverage, site and ministerial parts conditions; reconcile related residential rental correction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f1, with the coverage, own-site and ministerial-parts conditions. The related rental record (art. 9.2.4, lk-23aa11d8) already carries the same art. 9.2.5 alternatives.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f2] Article 9.2.5/0 expressly excludes declarative authentic deeds and specified corporate split/merger/takeover cases from article 9.2.3/1 §1 first paragraph; the additional co-owner transfer cases have their own conditions.",
+          "proposedCorrection": "Bind the statutory exemptions to their exact transaction scope; do not equate any transfer of a real right with transfer of full ownership or extend §1 exemption automatically to all deed duties.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 9.2.5/0 exclusions are bound to their stated transaction scope: declaratory authentic deeds and legal-person splits, mergers and takeovers apply as written; the co-owner cases are stated as notarial transfers of full ownership, and the record does not extend them to the creation or transfer of building rights or long leases (unknown) nor to the other deed duties.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f3] Certificate must be available at first advertising or before private deed, or before authentic deed if no private deed. No availability deadline is encoded.",
+          "proposedCorrection": "Add exact alternatives and distinguish presentation and transfer duties from mere availability.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f2; availability is distinguished from presentation and handover, which stay out of scope.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50c960768fc6ef558498d9b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6093259f681a8528336ec55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f15f2546ac59df51dfad05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5705be721ee0dc3def9ce6d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55e530968d449954cfb67994",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861e5094a466b0dcb66f7439",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial rule under Energiebesluit art. 9.2.5 on the parts of the EPC at construction or non-residential EPC to be used (not archived)",
+        "Earlier versions of art. 9.2.5 and art. 9.2.1 § 5 before 8 January 2026 (not archived)"
+      ],
+      "notes": "Art. 9.2.3/1 version 1483055 is current; the decree of 29 May 2026 does not amend arts. 9.2.3/1, 9.2.5, 9.2.5/0, 9.2.1 or 12.3.22 (its art. 42 amends 9.2.11). Prior formal review bound the old digest and is set to null."
+    },
+    {
+      "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+      "inputSha256": "18a9fd4f32bb76c3c6703cd0b82c80ac412180ee6485caac868663b03b3dee73",
+      "outputSha256": "831477292758d4f63b38b8f0cc910a65a86e155185d6cda7323a7633afa2f625",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The actor 'Party responsible for metering in existing qualifying buildings' is undetermined, although the binding text names it. Art. 3/1.1.1 implements Energiedecreet art. 4/1.2.2 § 3, under which the heat or cold network operator, or the manager of a central source serving several buildings or several consumers in one building, ensures that individual meters are installed. Read alone, the record could suggest that the renovating contractor or owner bears the duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the actor to the heat or cold network operator or the manager of the central source (Energiedecreet art. 4/1.2.2 § 3, first paragraph), add that article as evidence, and say that § 5 restores that duty in derogation from the art. 3/1.1.1 §§ 1-4 exemptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor set to the heat or cold network operator or the central-source manager, quoting Energiedecreet art. 4/1.2.2 § 3 (\"zorgt ervoor dat ... individuele verbruiksmeters geïnstalleerd worden\"); the record states that § 5 is worded passively and does not place the duty on the renovating contractor, and that it applies in derogation from §§ 1-4.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-cea414bdd86ab9f6363d5af7",
+            "p-c38c5911ef6dcdbdf8e03cdb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor is left as 'party responsible for metering'. The duty that art. 3/1.1.1 § 5 restores is the one in Energiedecreet art. 4/1.2.2 § 3, which names the heat or cold network operator or the operator of a central source serving several buildings or consumers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: the heat/cold network operator or central-source operator (Energiedecreet art. 4/1.2.2 § 3); cite that article.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e2", "p-cea414bdd86ab9f6363d5af7"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus a f2] There is no link to the base obligation lk-cf33548f-08d9-4c54-9afe-1d3d935cd3f2 (Energiedecreet art. 4/1.2.2 § 3), and the record does not say that § 5 overrides the exemptions in §§ 1-4. Also unstated: new meters must be remotely readable (art. 3/1.2.1 § 1/1).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add DEPENDS_ON lk-cf33548f-08d9-4c54-9afe-1d3d935cd3f2 with its digest, and note the derogation from §§ 1-4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "DEPENDS_ON lk-cf33548f added (digest bound in dependencyDigests) and the derogation from the §§ 1-4 exemptions stated; the § 1/1 remote-readability rule is named in the limitations as a separate rule.",
+          "resolutionEvidence": ["e2", "e3", "p-73c9c4ea8fe3bf3ca440fe5d"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] 'Ingrijpende energetische renovatie' is defined in art. 1.1.1 § 2, 50° (function change with protected volume over 800 m³, or full replacement of the heat generators plus insulation of at least 75% of the outer envelope, not demolition or rebuild); § 5 overrides the exemptions in §§ 1-4. Art. 12.3.14 applies art. 3/1.1.1 to certain new buildings applied for by 31 December 2016.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the definition and state that § 5 overrides the §§ 1-4 exemptions.",
+          "resolutionNote": "Conditions now give the art. 1.1.1 § 2, 50° definition of major energy renovation (same wording in the 2027 version), the override of the §§ 1-4 exemptions and the art. 12.3.14 extension to new buildings applied for by 31 December 2016.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-13a618f326bae84e2b8c23e0",
+            "p-468516ec0598161f706a8331",
+            "p-6f88fd5d654ada81ddcce2a7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42dbbf7df4e00e376d302a89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea414bdd86ab9f6363d5af7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c38c5911ef6dcdbdf8e03cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f88fd5d654ada81ddcce2a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54af540a5563656a1be7475c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d2eca10b64c0d821bc1560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73c9c4ea8fe3bf3ca440fe5d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cf33548f-08d9-4c54-9afe-1d3d935cd3f2": "1511cca86b3f9a7b3a89ee4cda3bddcd19aa2f0cdb606ee4777b73378fb9efd1"
+      },
+      "unreadSources": [
+        "Ministerial rules on lack of space under Energiebesluit art. 3/1.1.1 § 6 (not archived)"
+      ],
+      "notes": "Art. 3/1.1.1 version 1407440 (from 7 November 2020) is current, with no future version, and is not amended by the decree of 29 May 2026."
+    },
+    {
+      "propositionId": "lk-6f1b1d60-3a11-4b09-ad02-823dd4e5f6a7",
+      "inputSha256": "5847c54a861ede0cfa2d39475ed57de05c2e3129004a7a0aabd0e8fcf4f584cc",
+      "outputSha256": "b1b3547e2f40cc8db3b78e8eedc091e879f4b565fbf0433f12d22d1890b5b4ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action gives the last annual accounts filed with the National Bank as the general basis for turnover, balance-sheet total and headcount. The same § 3 sets other bases. For enterprises that need not draw up annual accounts, turnover comes from the last direct-tax return before the application date and headcount from the employees of the last four quarters as RSZ can certify (fourth paragraph). For recently founded enterprises with no accounts or tax return yet, the data come from a financial plan for the first production year (fifth paragraph). For those enterprises the record gives the wrong basis.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the fourth and fifth paragraphs of § 3 as alternative bases (conditions or exceptions) with evidence quotes from the same passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions now give the three bases of § 3: last annual accounts filed with the National Bank; for enterprises not required to draw up accounts, the last direct-tax return (turnover) and the RSZ-attested employees of the last four quarters (headcount), noting that no basis is set for their balance-sheet total; for newly founded enterprises, a financial plan for the first production year.",
+          "resolutionEvidence": ["e2", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record presents the last annual accounts deposited with the National Bank as the only basis. The same § 3 gives other bases: for enterprises without annual accounts, turnover from the last direct tax return and headcount from employees over the last four quarters attested by the RSZ; for newly formed enterprises without accounts or tax return, a financial plan for the first production year.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Make the annual-accounts basis conditional on the enterprise filing accounts and add the two alternative bases from art. 7.6.2 § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["e2", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] § 3 is a determination rule ('wordt ... vastgesteld'): VEKA determines size from the enterprise's declaration on honour and the stated data. The record makes the applicant the one who 'determines' its size. It also leaves out the call-based nature of the scheme, with unarchived calls and unknown open status.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Recast: 'Enterprise size (SME definition) is determined from a declaration on honour and ...'; the applicant supplies the declaration. Add the call-based scope limitation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Recast as a determination rule (\"wordt ... vastgesteld\") from the enterprise's declaration on honour; the actor supplies the declaration and VEKA examines the art. 7.6.2 conditions (art. 7.6.3 § 2). Call-based allocation (art. 7.6.1 § 2) and the unarchived calls are stated.",
+          "resolutionEvidence": ["e1", "e7", "e9"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Support is granted only via ministerial calls (art. 7.6.1 § 2), which are not archived; the SME definition comes from the GBER (Regulation 651/2014), which is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these limitations.",
+          "resolutionNote": "Limitations now state that support follows GBER arts. 1-12 and 41 (art. 7.6.1 § 1), whose SME definition is not archived, and that the ministerial calls are not archived.",
+          "resolutionEvidence": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f1b1d603a117b093d02823d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03ce4666a49d29792e47c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df53b8c1acd97f139a5681ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c1fb54c628cdb674adb4f28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-759878b865dc8db7c23eb41e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5a16e389fe7b594c8ac006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9527490786ed7c1d1e5804b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commission Regulation (EU) No 651/2014 (GBER), SME definition (not archived)",
+        "Ministerial biomethane calls under Energiebesluit art. 7.6.1 § 2 (not archived)"
+      ],
+      "notes": "Arts. 7.6.1 (1404125), 7.6.2 (1430277) and 7.6.3 (1430278) are the only archived versions and are not amended by the decree of 29 May 2026. Size-dependent ceilings 65/55/45% (art. 7.6.3 § 3) added as quantities."
+    },
+    {
+      "propositionId": "lk-73c9c4ea-8fe3-4f3c-a440-fe5dc3d4e5f6",
+      "inputSha256": "e8cf209f3dee5200cbf639c14407b563794af73f588beb64681ca9055122e053",
+      "outputSha256": "6a63d9e309caf165b8bf28b14e4ec713f957e1578118325a0a3015bce264fede",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 3/1.2.2 derogates from art. 3/1.2.1 § 1: in existing buildings where individual meters were placed by 31 December 2016 and met the then-applicable measuring-instrument decrees (RD 13 June 2006 or RD 15 April 2016), they need only be replaced when they no longer meet the required accuracy class, and § 1 then applies to the replacement. The record omits this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 3/1.2.2 transitional exception for meters placed by 31 December 2016.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now state art. 3/1.2.2 (version from 2 February 2017): in existing buildings with individual meters placed by 31 December 2016 that met the Royal Decree of 13 June 2006 or 15 April 2016 when placed, replacement is required only when they no longer meet the required accuracy class, and § 1 then applies to the replacement.",
+          "resolutionEvidence": ["e5", "e6", "p-e771738d0b44dd7e21f5c1ff"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The requirements and the accuracy class depend on the Royal Decree of 15 April 2016 on measuring instruments, which is not archived. Also not stated: remote readability, with existing meters to be made remotely readable or replaced by 1 January 2027 (§ 1/1), a separate rule close at hand that may need its own record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation that the Royal Decree of 15 April 2016 is not archived, and check whether a record covers § 1/1 (remote readability by 1 January 2027).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitations now record that the Royal Decrees of 15 April 2016 and 13 June 2006 are not archived (accuracy-class content unknown) and that the § 1/1 remote-readability rule (new meters; existing meters and allocators by 1 January 2027) is separate; no record for § 1/1 was found.",
+          "resolutionEvidence": ["p-73c9c4ea8fe3bf3ca440fe5d", "p-e771738d0b44dd7e21f5c1ff"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Actor can be named: for § 3 meters, the heat/cold network operator or central-source operator (Energiedecreet art. 4/1.2.2 § 3).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the actor.",
+          "resolutionNote": "Actor now states that art. 3/1.2.1 § 1 names no person, that for the § 3 meters the heat or cold network operator or central-source manager must have them installed (Energiedecreet art. 4/1.2.2 § 3), and that § 1 of that article names no actor.",
+          "resolutionEvidence": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73c9c4ea8fe3bf3ca440fe5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e771738d0b44dd7e21f5c1ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea414bdd86ab9f6363d5af7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d8a27097b5c488699aacb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7e4da46093cc1883d3b01d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d2eca10b64c0d821bc1560",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal Decree of 15 April 2016 on measuring instruments (not archived)",
+        "Royal Decree of 13 June 2006 on measuring instruments (not archived)"
+      ],
+      "notes": "Arts. 3/1.2.1 (1407441) and 3/1.2.2 (1305086) are current, with no future version, and are not amended by the decree of 29 May 2026. Reviewers disagreed (PASS vs CORRECT); the archived art. 3/1.2.2 supports the missing exception, so CORRECT."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8485 propositions; no error; assigned and successor records only ENDS_SOON warnings where a quoted version ends 2026-12-31 (art. 1.1.1 definitions, art. 6.4.1/6 and 6.4.1/2 versions; the 2027 versions keep the same wording)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors; one new warning DEPENDENCY_ON_INACTIVE: unassigned lk-2daf60f0 EXCEPTION_TO the split original lk-5c0d8e29 (retarget to lk-8b23f3c7 and lk-6ff34a47)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w23/stage-imp/run-lr5-opus-w23-19cd-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}
