@@ -4,7 +4,7 @@ branches, against the latest main, and store the responses on the response branc
 
   process --branch legal-factory/requests/<session> [--commit SHA]   answer the branch's unanswered requests
   sweep                                                              process every request branch, expire leases
-  pending [--branch B]                                               count unanswered requests (of --lane)
+  pending [--branch B] [--any]                                       count unanswered requests (of --lane)
   report [--hours H] [--sample-limit N]                               read-only request backlog and response health
   new-request --session S --operation OP [--parameters JSON]         print a request skeleton with a fresh ID
   check-request FILE --session S                                     check a request file locally
@@ -91,11 +91,8 @@ def request_entries(commit):
     return rows
 
 
-def requests_at(commit, answered=frozenset(), entries=None):
-    """Unanswered requests at commit, oldest createdAt first: [(createdAt, path, raw)]. A request whose response
-    exists (answered: request IDs) is skipped before its blob is touched, so a sweep costs one tree read per branch
-    plus one blob per new request, however many requests the branch has accumulated."""
-    rows = []
+def request_rows(commit, answered=frozenset(), entries=None):
+    """Yield unanswered request blobs only; callers that only need existence may stop early."""
     for path, blob in (request_entries(commit) if entries is None else entries):
         if path.rsplit("/", 1)[1][:-5] in answered:
             continue
@@ -113,8 +110,16 @@ def requests_at(commit, answered=frozenset(), entries=None):
             created = str(json.loads(raw).get("createdAt", ""))
         except (ValueError, AttributeError):
             created = ""
-        rows.append((created, path, raw))
-    return sorted(rows)
+        yield created, path, raw
+
+
+def requests_at(commit, answered=frozenset(), entries=None):
+    """Unanswered requests at commit, oldest createdAt first. Answered IDs never fetch their blobs."""
+    return sorted(request_rows(commit, answered, entries))
+
+
+def lane_matches(kind, lane):
+    return lane == "all" or (lane == "core" and kind != "publication") or kind == lane
 
 
 def answered_ids(ex):
@@ -320,6 +325,8 @@ def cmd_sweep(args):
     deferred = set()
     cached_rows = {}
     passes = 0
+    tree_reads = inactive_skips = other_lane_skips = visited = 0
+    inventory_seconds = processing_seconds = 0.0
     for pass_number in range(args.drain_passes):
         if pass_number:
             # Never keep a warm executor working against a known superseded corpus. Check the current
@@ -338,20 +345,34 @@ def cmd_sweep(args):
         # Read each changed tip once; keep only unanswered rows from warm snapshots. This lets a
         # publication depend on an accepted submission on another branch without an early NOT_FOUND.
         active = {}
+        scan_errors = set()
+        inventory_started = time.monotonic()
+        # The fetched commits and their trees are immutable. Overlap only tree reads, not
+        # partial-clone blob retrieval or any state-changing operation. Bound the worker count.
+        new_tips = sorted({sha for sha, _ in heads if sha not in cached_rows})
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as inventory_pool:
+            tree_futures = {sha: inventory_pool.submit(request_entries, sha) for sha in new_tips}
+        tree_reads += len(tree_futures)
         for sha, branch in heads:
             try:
                 if sha not in cached_rows:
-                    cached_rows[sha] = requests_at(sha, answered)
-                active[branch] = [row for row in cached_rows[sha] if row[1].rsplit("/", 1)[1][:-5] not in answered]
+                    cached_rows[sha] = requests_at(sha, answered, tree_futures[sha].result())
+                rows = [row for row in cached_rows[sha] if row[1].rsplit("/", 1)[1][:-5] not in answered]
+                if rows:
+                    active[branch] = rows
             except SystemExit as error:
+                scan_errors.add(branch)
                 skipped += 1
                 print(f"{branch}: skipped: {error}", file=sys.stderr)
             except Exception as error:
+                scan_errors.add(branch)
                 failed += 1
                 print(f"{branch}: request scan failed: {error}", file=sys.stderr)
         global_rows = sorted(row for rows in active.values() for row in rows)
         known_pending = {path.rsplit("/", 1)[1][:-5] for _, path, _ in global_rows}
         _, cycles = dependency_order(global_rows)
+        inventory_seconds += time.monotonic() - inventory_started
+        processing_started = time.monotonic()
         passes += 1
         before = sum(statuses.values())
         deferred = set()
@@ -380,12 +401,18 @@ def cmd_sweep(args):
         parallel, sequential = [], []
         for sha, branch in changed:
             seen[branch] = sha
-            if branch not in active:
+            if branch in scan_errors:
                 continue
+            if branch not in active:
+                inactive_skips += 1
+                continue
+            lane_rows = [raw for _, _, raw in active[branch] if lane_matches(remote.lane_of(raw), args.lane)]
+            if not lane_rows:
+                other_lane_skips += 1
+                continue
+            visited += 1
             if args.lane == "publication":
-                pub_rows = [raw for _, _, raw in active[branch] if remote.lane_of(raw) == "publication"]
-                if not pub_rows:
-                    continue
+                pub_rows = lane_rows
                 # Keep sync operations sequential (shared publication branches), and
                 # preserve each request branch's internal ordering.
                 if args.publication_workers > 1 and all(json.loads(raw).get("operation") == "publish.prepare"
@@ -403,20 +430,26 @@ def cmd_sweep(args):
             ex.store.refresh()
         for sha, branch in sequential:
             collect(visit(ex, sha, branch))
+        processing_seconds += time.monotonic() - processing_started
         # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
         if failed or skipped or sum(statuses.values()) == before:
             break
+    diagnostics = {"requestTreeReads": tree_reads, "inactiveBranchSkips": inactive_skips,
+                   "otherLaneBranchSkips": other_lane_skips, "branchVisits": visited,
+                   "inventorySeconds": round(inventory_seconds, 2),
+                   "processingSeconds": round(processing_seconds, 2)}
+    print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
     if args.lane in ("read-only", "publication"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
         step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
-                                      "failedBranches": failed, "responsesWritten": sum(statuses.values()),
+                                      **diagnostics, "failedBranches": failed, "responsesWritten": sum(statuses.values()),
                                       "responseStatuses": dict(statuses), "seconds": round(time.monotonic() - started, 2)})
         return 1 if failed else 0
     # A long sweep may have seen additional leases expire since its start.
     reap_leases()
     print(f"{len(heads)} request branch(es) swept; {expired} expired lease(s) requeued")
     step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
-                                  "failures": failed, "responsesWritten": sum(statuses.values()),
+                                  **diagnostics, "failures": failed, "responsesWritten": sum(statuses.values()),
                                   "responseStatuses": dict(statuses), "expiredLeases": expired,
                                   "seconds": round(time.monotonic() - started, 2)})
     return 1 if failed else 0
@@ -430,6 +463,18 @@ def cmd_pending(args):
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
     heads = selected_heads(args)
+    if args.any:
+        # A workflow gate only needs existence, not exact counts. A negative result still
+        # requires scanning every head; the writer independently rechecks a fresh snapshot.
+        heads.sort(key=lambda row: (row[1] != args.first, row[1]))
+        found = any(lane_matches(remote.lane_of(raw), args.lane)
+                    for sha, _ in heads for _, _, raw in request_rows(sha, answered))
+        pending = int(found)
+        print(f"Unanswered {args.lane} work present: {bool(pending)}")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                out.write(f"pending={pending}\n")
+        return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     for sha, _ in heads:
         for _, _, raw in requests_at(sha, answered):
@@ -507,9 +552,10 @@ def health_report(args, now=None):
     unanswered = {}
     unknown_age = 0
     for sha, branch in heads:
-        for path, _ in request_entries(sha):
+        entries = request_entries(sha)
+        for path, _ in entries:
             occurrences[path.rsplit("/", 1)[1][:-5]] += 1
-        for created, path, raw in requests_at(sha, answered):
+        for created, path, raw in requests_at(sha, answered, entries):
             request_id = path.rsplit("/", 1)[1][:-5]
             if request_id in unanswered:
                 continue
@@ -681,6 +727,8 @@ def main(argv=None):
     s.set_defaults(fn=cmd_sweep)
     s = sub.add_parser("pending")
     s.add_argument("--branch", help="one request branch (default: all)")
+    s.add_argument("--any", action="store_true", help="existence only: pending=0 or 1, no exact lane counts")
+    s.add_argument("--first", help="prefer this branch for the existence check")
     s.set_defaults(fn=cmd_pending)
     s = sub.add_parser("report")
     s.add_argument("--hours", type=int, default=6)
