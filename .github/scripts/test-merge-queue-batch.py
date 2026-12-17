@@ -65,6 +65,35 @@ class BatchTests(unittest.TestCase):
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
 
     @patch.object(batch, "member_changes")
+    def test_alternate_cohort_preserves_durable_fairness_and_reserved_head(self, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 4)]
+        comments = {}
+        def api(method, path, body=None):
+            number = int(path.split("/")[2])
+            if method == "POST":
+                comments.setdefault(number, []).append({"user": {"login": batch.BOT}, **body})
+                return {}
+            return prs[number - 1]
+        q = SimpleNamespace(labels=lambda p: {l["name"] for l in p.get("labels", [])},
+                            candidates=lambda p: p, in_flight_first=lambda p: p,
+                            notice=Mock(), api=api,
+                            pages=lambda path: comments.get(int(path.split("/")[2]), []))
+        paths = {1: "frontend/src/a.ts", 2: "scripts/legal-index.py",
+                 3: "scripts/legal-personal-data.py"}
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": paths[pr["number"]]}]
+        deferred = []
+        data = batch.choose(q, prs, "owner", BASE, 4, deferred)
+        self.assertEqual([m[0] for m in data["members"]], [2, 3])
+        self.assertEqual([p["number"] for p in deferred], [1])
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4,
+                                       required_first=(1, prs[0]["head"]["sha"])))
+        prs[0]["labels"] = [{"name": "queue:priority"}]
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        prs[0]["labels"] = []
+        self.assertTrue(batch.record_deferrals(q, deferred))
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
+
+    @patch.object(batch, "member_changes")
     def test_reserved_head_is_first_and_cannot_be_overtaken(self, changes):
         prs = [source(2, B), source(1, A)]
         q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
@@ -127,6 +156,13 @@ class BatchTests(unittest.TestCase):
         self.assertTrue(batch.supported_paths(["scripts/legalfactory/quality.py",
                                                "docs/legal-knowledge/review/notes.md"]))
         self.assertTrue(batch.supported_paths(["frontend/src/app/a.spec.ts", "backend/src/tests/a.ts"]))
+        self.assertTrue(batch.supported_paths(["scripts/legal-index.py", "scripts/test-legal-index.py",
+                                               "scripts/legal-personal-data.py",
+                                               "scripts/test-legal-personal-data.py"]))
+        self.assertFalse(batch.supported_paths(["scripts/legal-index.py", "backend/src/a.ts"]))
+        self.assertFalse(batch.supported_paths(["scripts/legal-personal-data.py",
+                                                "docs/legal-knowledge/review/results/x.json"]))
+        self.assertFalse(batch.supported_paths(["scripts/legal-factory.py"]))
         for path in (".github/workflows/ci.yml", ".github/scripts/ci-scope.py",
                      "scripts/legalfactory/remote.py", "scripts/e2e-server.ts",
                      "scripts/legalfactory/policy.py", "package.json",
@@ -754,6 +790,28 @@ class BatchTests(unittest.TestCase):
         self.assertTrue(batch.workload_admits([zero], batch.workload_profile(pr, changes, [run]), 100, 100))
         self.assertEqual(batch.workload_estimate([zero, batch.workload_profile(pr, changes, [run])]),
                          batch.workload_estimate([zero, batch.workload_profile(pr, changes)]))
+
+    def test_adaptive_preparation_budget_uses_bounded_exact_head_samples(self):
+        q = SimpleNamespace()
+        self.assertEqual(batch.preparation_budget(q, 600), 220)
+        self.assertEqual(batch.preparation_budget(q, 60), 60)
+        self.assertEqual(batch.preparation_budget(q, 0), 0)
+        run = {"head_sha": A, "status": "completed", "conclusion": "success",
+               "run_started_at": "2026-12-16T04:00:00Z", "updated_at": "2026-12-16T04:03:00Z"}
+        batch.remember_ci_duration(q, [dict(run, conclusion="failure")], A)
+        batch.remember_ci_duration(q, [run], B)
+        self.assertFalse(hasattr(q, "_batch_ci_samples"))
+        batch.remember_ci_duration(q, [run], A)
+        batch.remember_ci_duration(q, [run], A)
+        self.assertEqual(len(q._batch_ci_samples), 1)
+        batch.remember_ci_duration(q, [dict(run, updated_at="2026-12-16T04:07:00Z", head_sha=B)], B)
+        self.assertEqual(batch.preparation_budget(q, 600), 460)
+        self.assertEqual(batch.preparation_budget(q, 300), 300)
+        for i in range(40):
+            head = format(i, "040x")
+            batch.remember_ci_duration(q, [dict(run, head_sha=head)], head)
+        self.assertEqual(len(q._batch_ci_samples), 32)
+        self.assertEqual(batch.preparation_budget(q, 600), 220)
 
     def test_heterogeneous_batch_compares_equivalent_independent_work(self):
         small = {"paths": ["docs/legal-knowledge/review/runs/small.jsonl"], "mode": "legal",

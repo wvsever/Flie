@@ -58,6 +58,29 @@ class RunReportsTests(unittest.TestCase):
             self.assertEqual(planner.call_args_list[1].args[-2:], (second, "second"))
 
 
+class ReviewResultIndexTests(unittest.TestCase):
+    def test_hash_and_read_once_per_reference_and_exact_digest_lookup(self):
+        from unittest.mock import Mock, patch
+        from legalfactory import improvement
+        first = {"propositionId": "p1", "inputSha256": "a", "marker": "first"}
+        second = {"propositionId": "p2", "inputSha256": "b"}
+        duplicate = dict(first, marker="duplicate")
+        records = {"r1": {"items": [first, second, duplicate]},
+                   "r2": {"items": [dict(first, inputSha256="b")]}}
+        reader = Mock(side_effect=records.__getitem__)
+        index = improvement.ReviewResultIndex(reader)
+        with patch.object(improvement.queue, "sha", wraps=improvement.queue.sha) as digest:
+            self.assertEqual(index.digest("r1"), index.digest("r1"))
+            self.assertIs(index.item("r1", "p1", "a"), first)
+            self.assertIs(index.item("r1", "p2", "b"), second)
+            with self.assertRaises(StopIteration):
+                index.item("r1", "p1", "b")
+            self.assertNotEqual(index.digest("r1"), index.digest("r2"))
+            self.assertEqual(index.item("r2", "p1", "b")["inputSha256"], "b")
+            self.assertEqual(digest.call_count, 2)
+            self.assertEqual(reader.call_count, 2)
+
+
 class ReviewBlockerIndexTests(unittest.TestCase):
     def test_index_preserves_digest_and_recheck_fences(self):
         from legalfactory import improvement

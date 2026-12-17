@@ -7,6 +7,7 @@ propositions only; no network, no model, no corpus reads."""
 import argparse
 import copy
 import datetime
+import hashlib
 import importlib.util
 import json
 import os
@@ -82,6 +83,9 @@ class FakeTools:
         if script == "legal-review-package.py":
             out = pathlib.Path(args[args.index("--output") + 1])
             out.write_text("# bundle\n" + " ".join(args[args.index("--ids") + 1:args.index("--output")]) + "\n")
+            if "--index-output" in args:
+                pathlib.Path(args[args.index("--index-output") + 1]).write_text(json.dumps({
+                    "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), "bytes": len(out.read_bytes())}))
         return {"exitCode": 0, "stdout": f"{script} {' '.join(args)}\n", "stderr": "", "seconds": 0.0}
 
 
@@ -283,6 +287,58 @@ class RequestHealthTest(Fixture):
 
 
 class WarmSweepTest(Fixture):
+    def test_expired_leases_reaped_even_if_request_enumeration_fails(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        _, expired_fence = self.claim(ex, [1], ttl=60)
+        _, live_fence = self.claim(ex, [2], ttl=3600)
+        self.clock.advance(61)
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "request_heads", side_effect=RuntimeError("remote unavailable")):
+            with self.assertRaisesRegex(RuntimeError, "remote unavailable"):
+                cli.main(["--lane", "serialized", "sweep"])
+        ledger = ex.ledger_factory().load()
+        by_fence = {claim["fence"]: claim for claim in ledger["claims"]}
+        self.assertEqual(by_fence[expired_fence]["state"], "QUEUED")
+        self.assertEqual(by_fence[live_fence]["state"], "CLAIMED")
+        self.assertIsNone(by_fence[expired_fence]["expiresAt"])
+
+    def test_read_only_and_publication_sweeps_do_not_reap_claims(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        self.claim(ex, [1], ttl=60)
+        self.clock.advance(61)
+        before = ex.ledger_factory().load()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex):
+            for lane in ("read-only", "publication"):
+                self.assertEqual(cli.main(["--lane", lane, "sweep"]), 0)
+        self.assertEqual(ex.ledger_factory().load(), before)
+
+    def test_failed_or_truncated_request_blob_is_not_invalid_payload(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        body = self.request("claims.status", {})
+        raw = json.dumps(body).encode()
+        entries = [(f"{remote.REQUEST_DIR}/{body['requestId']}.json", "a" * 40)]
+        error = subprocess.CalledProcessError(1, ["git", "cat-file"], stderr=b"transport failed")
+        with mock.patch.object(cli, "git", return_value=str(len(raw))), \
+                mock.patch.object(cli.subprocess, "run", side_effect=error):
+            with self.assertRaises(subprocess.CalledProcessError):
+                cli.requests_at("HEAD", entries=entries)
+        with mock.patch.object(cli, "git", return_value=str(len(raw))), \
+                mock.patch.object(cli.subprocess, "run", return_value=mock.Mock(stdout=raw[:-1])):
+            with self.assertRaisesRegex(claims.LedgerError, "length mismatch"):
+                cli.requests_at("HEAD", entries=entries)
+        with mock.patch.object(cli, "git", return_value=str(len(raw))), \
+                mock.patch.object(cli.subprocess, "run", return_value=mock.Mock(stdout=raw)) as read:
+            self.assertEqual(cli.requests_at("HEAD", entries=entries)[0][2], raw)
+            self.assertTrue(read.call_args.kwargs["check"])
+
     def test_second_pass_answers_arrival_on_changed_branch_without_new_worker(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -1073,6 +1129,40 @@ class AssessmentTest(Fixture):
         repeated = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
         self.assertEqual(ex.stored_json(repeated["requestId"], "temporal-review.json"), manifest)
 
+        from legalfactory import source_dependencies
+        temporal_edge = {"id": "sd-temporal", "from": {"sourceId": "src-a", "sourceSha256": HEX},
+                         "relationship": "COMMENCEMENT", "mentionedDates": ["2026-01-01"]}
+        other_edge = {"id": "sd-other", "from": {"sourceId": "src-a", "sourceSha256": HEX},
+                      "relationship": "ARTICLE_REFERENCE"}
+        report = {"edges": [temporal_edge, other_edge], "diagnostics": [{"edgeId": "sd-other"}],
+                  "propositions": [{"propositionId": pid(1), "candidates": [
+                      {"edgeId": "sd-temporal"}, {"edgeId": "sd-other"}]}],
+                  "processing": {"analysed": 1}}
+        with mock.patch.object(source_dependencies, "discover", return_value=report) as scan:
+            extended = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id], "sourceLeadLimit": 1})
+            scan.assert_called_once_with(ex.root, ["src-a"], [pid(1)])
+        leads = ex.stored_json(extended["requestId"], "temporal-source-leads.json")
+        self.assertEqual(leads["manifestSha256"], manifest["manifestSha256"])
+        self.assertEqual(leads["leadSha256"], queue.sha({
+            k: v for k, v in leads.items() if k != "leadSha256"}))
+        self.assertEqual(leads["report"]["edges"], [temporal_edge])
+        self.assertEqual(leads["report"]["propositions"][0]["candidates"], [{"edgeId": "sd-temporal"}])
+        self.assertNotIn("processing", leads["report"])
+        self.assertEqual(leads["inboundAmendmentCoverage"], "NOT_ESTABLISHED")
+        self.assertFalse(leads["semanticApproval"])
+        with mock.patch.object(source_dependencies, "discover", return_value=report):
+            larger = {**manifest, "sources": {**manifest["sources"],
+                      "src-z": manifest["sources"]["src-a"], "missing": None}}
+            bounded = t.prepare_source_leads(ex.root, larger, 1)
+            self.assertEqual(bounded["skippedSources"], [
+                {"sourceId": "missing", "reason": "SOURCE_DIGEST_MISSING"},
+                {"sourceId": "src-z", "reason": "SOURCE_SCAN_LIMIT"}])
+        with mock.patch.object(source_dependencies, "discover", return_value={
+                **report, "edges": [{**temporal_edge, "from": {
+                    "sourceId": "src-a", "sourceSha256": "0" * 64}}]}):
+            with self.assertRaisesRegex(ValueError, "source lead origin differs"):
+                t.prepare_source_leads(ex.root, manifest, 1)
+
         # Preparation remains diagnostic when a candidate row is unavailable.
         snap = ex.snapshot(False)
         ctx = remote.temporal_context(ex.root, snap)
@@ -1623,6 +1713,9 @@ class ReadOperationsTest(Fixture):
         bundle = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)], "lean": True})
         raw = ex.store.read(remote.response_file(bundle["requestId"], "review-bundle.md")).decode()
         self.assertIn(pid(2), raw)
+        index = json.loads(ex.store.read(remote.response_file(bundle["requestId"], "review-bundle-index.json")))
+        self.assertEqual(index["sha256"], hashlib.sha256(raw.encode()).hexdigest())
+        self.assertEqual(index["bytes"], len(raw.encode()))
         unknown = self.send(ex, self.request("source.context", {"sourceId": "no-such-source",
                                                                 "passageIds": ["p-" + "1" * 24]}))
         self.assertEqual(unknown["status"], "NOT_FOUND")
@@ -1636,6 +1729,43 @@ class ReadOperationsTest(Fixture):
         self.assertEqual(found["result"]["passages"], ["passages/p-" + "1" * 24 + ".txt"])
         for call in self.tools.calls:
             self.assertTrue(all(isinstance(a, str) for a in call))
+
+    def test_review_bundle_navigation_uses_rendered_ranges_not_embedded_headings(self):
+        spec = importlib.util.spec_from_file_location("review_package_navigation_test", HERE / "legal-review-package.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        records = {pid(1): prop(1), pid(2): prop(2)}
+        passage = records[pid(1)]["evidence"][0]["passageId"]
+        records[pid(2)]["evidence"][0]["passageId"] = passage
+        fake = mock.Mock()
+        fake.read.side_effect = records.__getitem__
+        fake.proposition_digest.side_effect = DIGEST
+        fake.Archive.return_value.text.return_value = "Texte légal\n## fake heading\nFin."
+        with mock.patch.object(module.queue, "review_module", return_value=fake), \
+                mock.patch.object(module, "find", side_effect=lambda i: i), \
+                mock.patch.object(module, "passage_order", return_value=[passage]):
+            for lean in (True, False):
+                index = {}
+                data = module.bundle(list(records), lean=lean, checks=[], navigation=index)
+                self.assertEqual(data, module.bundle(list(records), lean=lean, checks=[]))
+                lines = data.split("\n")
+                def section(bounds):
+                    return "\n".join(lines[bounds[0] - 1:bounds[1]])
+                self.assertIn("Checks run", section(index["checksLines"]))
+                self.assertEqual(len(index["members"]), 2)
+                for member in index["members"]:
+                    self.assertTrue(section(member["lines"]).startswith("## " + member["id"]))
+                    self.assertIn(member["inputSha256"], section(member["lines"]))
+                    self.assertEqual(member["passages"], [["src-a", passage]])
+                self.assertEqual(len(index["passages"]), 1 if lean else 2)
+                if lean:
+                    self.assertIn("Each passage once", section(index["sharedHeaderLines"]))
+                else:
+                    self.assertNotIn("sharedHeaderLines", index)
+                for entry in index["passages"]:
+                    self.assertTrue(section(entry["lines"]).startswith("### src-a " + passage))
+                    self.assertIn("## fake heading", section(entry["lines"]))
+                self.assertEqual({i for entry in index["passages"] for i in entry["members"]}, set(records))
 
     def test_review_defaults_to_lean_and_preserves_explicit_verbose_mode(self):
         ex = self.runner()

@@ -104,6 +104,35 @@ def observed_ci_seconds(runs, head):
     return max(durations, default=0)
 
 
+def remember_ci_duration(q, runs, head):
+    """Bounded, exact-head successful CI observations; never a merge authorization."""
+    seconds = observed_ci_seconds(runs, head)
+    if not seconds:
+        return
+    if not hasattr(q, "_batch_ci_samples"):
+        q._batch_ci_samples = OrderedDict()
+    samples = q._batch_ci_samples
+    samples[head] = seconds
+    samples.move_to_end(head)
+    while len(samples) > 32:
+        samples.popitem(last=False)
+
+
+def preparation_budget(q, cap):
+    """Freeze a bounded preparation allowance from observed successful source CI.
+
+    A conservative 180-second cold start avoids abandoning ordinary legal CI
+    before it can finish. Use the upper quartile of recent distinct exact-head
+    observations plus polling/dispatch grace, not pending-run age or retries.
+    An explicit operator cap (including zero) always wins.
+    """
+    if cap <= 0:
+        return 0
+    samples = sorted(getattr(q, "_batch_ci_samples", {}).values())
+    typical = samples[(3 * len(samples) - 1) // 4] if samples else 180
+    return min(cap, max(120, typical + 40))
+
+
 def workload_profile(pr, changes, runs=()):
     paths = [change["path"] for change in changes]
     mode = _scope.classify_ci(paths)
@@ -362,11 +391,20 @@ ACQUISITION_BATCH_CODE = {
 }
 
 
+# These standalone processors have dedicated regression tests in legal CI.
+# Do not generalize to every script in the legal-tooling routing closure:
+# entrypoints, validators of admission policy, schemas and workflows stay out.
+STANDALONE_BATCH_CODE = {
+    "scripts/legal-index.py",
+    "scripts/legal-personal-data.py",
+}
+
+
 def factory_code(path):
     # Ordinary Python modules and regression tests must be in the proven
     # legal-tooling CI closure. Continue excluding policy and entrypoints.
     return _scope.legal_tooling_path(path) and bool(
-        path in ACQUISITION_BATCH_CODE
+        path in ACQUISITION_BATCH_CODE or path in STANDALONE_BATCH_CODE
         or re.fullmatch(r"scripts/legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.py", path)
         and not re.search(r"(?:^|/)(?:remote|cli|__main__|__init__|config|policy|guard|validate|validation)(?:/|\.py$)", path)
         or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
@@ -476,6 +514,7 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
             batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
         require(state == "success", "source CI is not green")
         cache[("workload-ci", head)] = runs
+        remember_ci_duration(q, runs, head)
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
@@ -980,7 +1019,7 @@ def remember_structural(q, base, pr, error):
             cache.popitem(last=False)
 
 
-def scan(q, listed, owner, base, size, preparing=False, required_first=None):
+def scan_once(q, listed, owner, base, size, preparing=False, required_first=None, skip_anchor=None):
     """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
     cache, selected, changes, skipped = {}, [], [], []
@@ -1012,6 +1051,13 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
         if required_first is not None and not selected and (pr["number"], pr["head"]["sha"]) != required_first:
             return [], []
         try:
+            if skip_anchor == (pr["number"], pr["head"]["sha"]):
+                # The alternate cohort may overtake the singleton only through
+                # the same durable fairness gate as every other skipped PR.
+                if "queue:priority" in q.labels(pr) or not may_defer(q, pr, skipped):
+                    break
+                skipped.append(pr)
+                continue
             if reason:
                 batch_diagnostic(q, "cached_structural_rejection", pr=pr["number"],
                                  head=pr["head"]["sha"], base=base, reason=reason)
@@ -1070,6 +1116,28 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
                      deferred=[p["number"] for p in committed_skips], estimatedSeconds=estimate,
                      fileCount=len(changes), pressure=pressure)
     return selected, committed_skips
+
+
+def scan(q, listed, owner, base, size, preparing=False, required_first=None):
+    selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first)
+    # A greedy singleton may have the wrong workload class or overlap with
+    # every other candidate. Try at most one alternate cohort, only if the
+    # singleton can be deferred and there are at least two other candidates.
+    # A reserved exact head and a priority singleton are never displaced.
+    if required_first is not None or len(selected) != 1:
+        return selected, skipped
+    anchor = selected[0]
+    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    if len(queued) < 3 or "queue:priority" in q.labels(anchor) or not may_defer(q, anchor, []):
+        return selected, skipped
+    alternate, deferred = scan_once(q, listed, owner, base, size, preparing,
+                                    skip_anchor=(anchor["number"], anchor["head"]["sha"]))
+    if len(alternate) >= 2 and any(p["number"] == anchor["number"] for p in deferred):
+        batch_diagnostic(q, "alternate_cohort", base=base, preparing=preparing,
+                         anchor=anchor["number"], selected=[p["number"] for p in alternate],
+                         deferred=[p["number"] for p in deferred])
+        return alternate, deferred
+    return selected, skipped
 
 
 def choose(q, listed, owner, base, size, deferred=None, required_first=None):
@@ -1170,6 +1238,8 @@ def group_ci(q, pr, workflow):
     head, ref = pr["head"]["sha"], pr["head"]["ref"]
     runs = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")["workflow_runs"]
     state, runs, hidden = q.ci_approval_state(pr, pr["base"]["sha"], runs, workflow)
+    if workflow == "ci.yml" and state == "success":
+        remember_ci_duration(q, runs, head)
     batch_diagnostic(q, "validation", pr=pr["number"], head=head, workflow=workflow, state=state)
     if state == "hidden":
         batch_diagnostic(q, "hidden_approval", pr=pr["number"], head=head, workflow=workflow, suites=hidden)

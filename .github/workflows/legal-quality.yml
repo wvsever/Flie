@@ -186,14 +186,21 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - name: Known legal source coverage
+      - name: Generate independent LR7 source reports in parallel
         if: steps.scope.outputs.reconcile == 'true'
         run: |
-          mkdir -p "$RUNNER_TEMP/lr7-source-coverage"
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lr7-source-coverage" "$RUNNER_TEMP/lr7-evidence-cache/source-coverage"
           ln -s "$RUNNER_TEMP/lr7-evidence-cache/source-coverage" "$RUNNER_TEMP/lr7-source-coverage/passage-cache"
-          mkdir -p "$RUNNER_TEMP/lr7-evidence-cache/source-coverage"
-          python3 scripts/legal-factory.py source-coverage --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --output "$RUNNER_TEMP/lr7-source-coverage"
+          # Both commands read completed commit-bound projections. Only coverage
+          # writes its passage cache; each command writes disjoint outputs.
+          # Keep the summaries separate until both validations have succeeded.
+          bash .github/scripts/run-parallel.sh \
+            'LR7 source coverage::python3 scripts/legal-factory.py source-coverage --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --output "$RUNNER_TEMP/lr7-source-coverage"' \
+            'LR7 source rechecks::python3 scripts/legal-factory.py source-rechecks --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --output "$RUNNER_TEMP/lr7-source-rechecks" > "$RUNNER_TEMP/lr7-source-recheck-summary.txt"'
+          git diff --exit-code
           cat "$RUNNER_TEMP/lr7-source-coverage/legal-source-coverage.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/lr7-source-recheck-summary.txt" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.scope.outputs.reconcile == 'true'
@@ -202,12 +209,6 @@ jobs:
           path: ${{ runner.temp }}/lr7-source-coverage/legal-source-coverage.*
           retention-days: 30
           if-no-files-found: error
-
-      - name: LR7 source-triggered reassessment discovery
-        if: steps.scope.outputs.reconcile == 'true'
-        run: |
-          python3 scripts/legal-factory.py source-rechecks --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --output "$RUNNER_TEMP/lr7-source-rechecks" >> "$GITHUB_STEP_SUMMARY"
-          git diff --exit-code
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.scope.outputs.reconcile == 'true'

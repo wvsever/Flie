@@ -100,8 +100,15 @@ def requests_at(commit, answered=frozenset(), entries=None):
         if path.rsplit("/", 1)[1][:-5] in answered:
             continue
         size = int(git("cat-file", "-s", blob).strip())
-        raw = (subprocess.run(["git", "cat-file", "blob", blob], cwd=ROOT, capture_output=True, env=git_env()).stdout
-               if size <= remote.MAX_REQUEST_BYTES else b"x" * (remote.MAX_REQUEST_BYTES + 1))
+        if size <= remote.MAX_REQUEST_BYTES:
+            # Partial-clone blob retrieval can fail transiently. Do not turn
+            # missing/truncated bytes into a permanent INVALID response.
+            raw = subprocess.run(["git", "cat-file", "blob", blob], cwd=ROOT, capture_output=True,
+                                 env=git_env(), check=True).stdout
+            if len(raw) != size:
+                raise claims.LedgerError(f"request blob {blob} length mismatch; retry retrieval")
+        else:
+            raw = b"x" * (remote.MAX_REQUEST_BYTES + 1)
         try:
             created = str(json.loads(raw).get("createdAt", ""))
         except (ValueError, AttributeError):
@@ -286,11 +293,27 @@ def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
     run that replaced it. One failing branch does not stop the others; the exit status reports it."""
-    main_ref = fetch_main(args)
     ex = executor(args)
     started = time.monotonic()
-    heads = request_heads(args)
     failed = 0
+    expired = 0
+
+    def reap_leases():
+        nonlocal expired, failed
+        try:
+            led = ex.ledger_factory()
+            led.retrying(led.expire_stale)
+            expired += len(led.last_expired)
+        except Exception as error:
+            failed += 1
+            print(f"lease expiry not finished: {type(error).__name__}: {error}", file=sys.stderr)
+
+    # Reap before fetching the corpus or enumerating requests, which may be
+    # slow or fail. Only the claim-writing lanes may mutate the ledger.
+    if args.lane not in ("read-only", "publication"):
+        reap_leases()
+    main_ref = fetch_main(args)
+    heads = request_heads(args)
     skipped = 0
     statuses = collections.Counter()
     seen = {}
@@ -383,20 +406,14 @@ def cmd_sweep(args):
         # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
         if failed or skipped or sum(statuses.values()) == before:
             break
-    expired = 0
     if args.lane in ("read-only", "publication"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
         step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
                                       "failedBranches": failed, "responsesWritten": sum(statuses.values()),
                                       "responseStatuses": dict(statuses), "seconds": round(time.monotonic() - started, 2)})
         return 1 if failed else 0
-    try:
-        led = ex.ledger_factory()
-        led.retrying(led.expire_stale)
-        expired = len(led.last_expired)
-    except Exception as error:
-        failed += 1
-        print(f"lease expiry not finished: {type(error).__name__}: {error}", file=sys.stderr)
+    # A long sweep may have seen additional leases expire since its start.
+    reap_leases()
     print(f"{len(heads)} request branch(es) swept; {expired} expired lease(s) requeued")
     step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
                                   "failures": failed, "responsesWritten": sum(statuses.values()),
