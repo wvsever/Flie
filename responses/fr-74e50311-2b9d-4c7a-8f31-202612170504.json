@@ -1,0 +1,120 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T21:59:34Z",
+  "executorCommit": "60c612fabdb90150ba0753dd4417eee0e5577a59",
+  "requestCommit": "e3bf972c574b2a8e5029bd4884afe18b6dca2d4e",
+  "runAttempt": "1",
+  "runId": "50167571658",
+  "startedAt": "2026-12-17T21:59:08Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 12178,
+   "path": "responses/fr-74e50311-2b9d-4c7a-8f31-202612170504/review-bundle-index.json",
+   "sha256": "1bfcc92f1c8048b50d380096467bacd4a92cf434992d6f817082cb03bdccc99e"
+  },
+  {
+   "bytes": 91951,
+   "path": "responses/fr-74e50311-2b9d-4c7a-8f31-202612170504/review-bundle.md",
+   "sha256": "0e885c19893c689f6c81bd32d92b2d14402be835ea5b2526ee0e2606be0f8a7c"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-74e50311-2b9d-4c7a-8f31-202612170504",
+ "requestSha256": "3bcede4bd0b38c78fb0988ccfa8b7c5510ba74773d48a19eaa588d96262fcec6",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 13.6
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 60c612fabdb90150ba0753dd4417eee0e5577a59",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 5.3
+   }
+  ],
+  "members": [
+   {
+    "digest": "d7f0371286f51ccd57ead8e14657a08b3bdca6ea439965932e829b4bbdc273d7",
+    "id": "lk-25c16e08-25c5-4941-b1e9-c5ace21dba22"
+   },
+   {
+    "digest": "68a91f5070cc1d8ee4097542473cf9a3372d845d6dcf3772df2126adfe43b547",
+    "id": "lk-7822d125-6e8c-41d8-9ac7-d2c268faef12"
+   },
+   {
+    "digest": "08d0af3862da829f212afa1efbfe3b88bf9468abfc0bb7d26d60e8bebd01fdd1",
+    "id": "lk-83ea9301-6750-4d51-8fab-55ce4064bf47"
+   },
+   {
+    "digest": "4a245faa888f5433aa2fca9a23bf85f34261639e36d632a046f90eba8377758d",
+    "id": "lk-b496190f-8aa1-4b21-9dcf-59cc7e707161"
+   },
+   {
+    "digest": "de3ad2d2226292d43cf0549bbbe1deddb2d6f40c35def2d16781f8dffe0acd3e",
+    "id": "lk-b7e8f20a-1bc4-46da-8d70-000000000010"
+   },
+   {
+    "digest": "6cb2dac3da264135908e9492df87b61de9174983eb4f922fc008f59b5c5049e5",
+    "id": "lk-b7e8f20a-1bc4-46da-8d70-000000000011"
+   },
+   {
+    "digest": "c4df1278241261e09f3ad87b916127e3f4242a1d63e98947157b011df6fedadb",
+    "id": "lk-b7e8f20a-1bc4-46da-8d70-000000000012"
+   },
+   {
+    "digest": "ad4cd032f3b1f201b5fd7dc9f94cb88a1647024a69f09a3e8fd9c8ceaeb7f1c4",
+    "id": "lk-b7e8f20a-1bc4-46da-8d70-000000000013"
+   },
+   {
+    "digest": "c902e57ee13e61a353057c72c976ee2544d58aea59961bf429e91ceca6cee4cf",
+    "id": "lk-b7e8f20a-1bc4-46da-8d70-000000000014"
+   },
+   {
+    "digest": "afe4dafc3e599818f37b980d109eec992bb28056c6895b5e5dcd337d63e9c7bf",
+    "id": "lk-b7e8f20a-1bc4-46da-8d70-000000000015"
+   },
+   {
+    "digest": "db606165c06f9e4b7d8ca47a78bd97ef6d4d4d12d67235ae8fb89513884d26ee",
+    "id": "lk-b7e8f20a-1bc4-46da-8d70-000000000016"
+   },
+   {
+    "digest": "110935afe34b34cf8db41f87a677afd4c8f48dc61105a172d4c050bca662add7",
+    "id": "lk-b7e8f20a-1bc4-46da-8d70-000000000017"
+   },
+   {
+    "digest": "0c30876f386e2d34f8320c6001dc0737da1877bcae18f5a62fba34eca94a877a",
+    "id": "lk-b907ce5f-45bc-4e31-b8ce-000000000013"
+   },
+   {
+    "digest": "c26aec0e261de89f7c3910e39ae526400869a8bcf43fb7203d07adf0fd8c6f66",
+    "id": "lk-b907ce5f-45bc-4e31-b8ce-000000000014"
+   },
+   {
+    "digest": "eeaaad6e660394c669ac95aa4792412436356b67a9e8f3b887fad476c61cdcf5",
+    "id": "lk-b907ce5f-45bc-4e31-b8ce-000000000015"
+   },
+   {
+    "digest": "7305184c857c704a93de9099080628cebd42fd8a6efe466aa6585672b1499ccf",
+    "id": "lk-c0927e70-474e-4bb5-b8be-491757ef268f"
+   },
+   {
+    "digest": "5b0d19c58cb6c2618ee40c29b9cc8277ada1d262847a1f97623b08e295d9d7da",
+    "id": "lk-e2b15a73-5321-4ad0-87f0-3040be45c64a"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-20261217-cpr-p3-a",
+ "status": "OK"
+}
