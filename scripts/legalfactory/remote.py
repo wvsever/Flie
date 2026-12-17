@@ -939,7 +939,8 @@ def op_bundle_review(ex, request, given):
     ids = package_ids(ex, request, p)
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
-        args = ["--ids", *ids, "--output", str(out)]
+        index = pathlib.Path(temp) / "bundle-index.json"
+        args = ["--ids", *ids, "--output", str(out), "--index-output", str(index)]
         if p.get("lean", True):
             args.append("--lean")
         if "withFindingsFrom" in p:
@@ -957,11 +958,12 @@ def op_bundle_review(ex, request, given):
             args += ["--checks", str(pathlib.Path(temp) / "checks.json")]
         tool_output(ex.tools.run("legal-review-package.py", *args), "legal-review-package.py")
         data = out.read_bytes()
+        index_data = index.read_bytes()
     records = ex.snapshot(False)["records"]
     return {"members": [{"id": i, "digest": records[i]["digest"]} for i in ids if i in records],
             "checks": checks, "blind": "withFindingsFrom" not in p,
             "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"}, \
-        {"review-bundle.md": data}
+        {"review-bundle.md": data, "review-bundle-index.json": index_data}
 
 
 PASSAGES = "docs/legal-knowledge/generated/passages"
