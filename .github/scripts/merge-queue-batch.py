@@ -1019,7 +1019,8 @@ def remember_structural(q, base, pr, error):
             cache.popitem(last=False)
 
 
-def scan_once(q, listed, owner, base, size, preparing=False, required_first=None, skip_anchor=None):
+def scan_once(q, listed, owner, base, size, preparing=False, required_first=None, skip_anchor=None,
+              ordering=None):
     """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
     cache, selected, changes, skipped = {}, [], [], []
@@ -1034,7 +1035,15 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
             batch_diagnostic(q, "structural_shortfall", base=base, candidates=len(queued),
                              cachedRejected=sum(structural_key(base, p) in rejected for p in queued))
         return [], []
-    ordered = q.in_flight_first(queued)
+    # The alternate cohort uses the same listing and base; ranking is only
+    # a hint. Reuse it for that immediate alternate scan, never the fresh
+    # member, review or exact CI checks and never across separate polls.
+    if ordering is not None and "ordered" in ordering:
+        ordered = ordering["ordered"]
+    else:
+        ordered = q.in_flight_first(queued)
+        if ordering is not None:
+            ordering["ordered"] = ordered
     if required_first is not None:
         number, head = required_first
         reserved = [p for p in ordered if p["number"] == number and p["head"]["sha"] == head]
@@ -1119,7 +1128,8 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
 
 
 def scan(q, listed, owner, base, size, preparing=False, required_first=None):
-    selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first)
+    ordering = {}
+    selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first, ordering=ordering)
     # A greedy singleton may have the wrong workload class or overlap with
     # every other candidate. Try at most one alternate cohort, only if the
     # singleton can be deferred and there are at least two other candidates.
@@ -1131,7 +1141,7 @@ def scan(q, listed, owner, base, size, preparing=False, required_first=None):
     if len(queued) < 3 or "queue:priority" in q.labels(anchor) or not may_defer(q, anchor, []):
         return selected, skipped
     alternate, deferred = scan_once(q, listed, owner, base, size, preparing,
-                                    skip_anchor=(anchor["number"], anchor["head"]["sha"]))
+                                    skip_anchor=(anchor["number"], anchor["head"]["sha"]), ordering=ordering)
     if len(alternate) >= 2 and any(p["number"] == anchor["number"] for p in deferred):
         batch_diagnostic(q, "alternate_cohort", base=base, preparing=preparing,
                          anchor=anchor["number"], selected=[p["number"] for p in alternate],
