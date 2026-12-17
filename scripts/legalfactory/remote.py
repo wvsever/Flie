@@ -881,12 +881,13 @@ def op_complete(ex, request, given):
 def op_status(ex, request, given):
     p = params(given, optional={"packageId": PACKAGE})
     led = ex.ledger_factory()
-    status = led.status(ex.now())
+    data = led.load()
+    status = led.status(ex.now(), data=data)
     if "packageId" in p:
         status = {k: [r for r in v if r["packageId"] == p["packageId"]] for k, v in status.items()}
     mine = [{k: c.get(k) for k in ("packageId", "role", "state", "fence", "expiresAt", "attempt")}
-            for c in led.load()["claims"] if c["session"] == request["sessionId"]]
-    return {"status": status, "summary": led.summary(), "ownClaims": mine}, {}
+            for c in data["claims"] if c["session"] == request["sessionId"]]
+    return {"status": status, "summary": led.summary(data=data), "ownClaims": mine}, {}
 
 
 def op_expire(ex, request, given):
@@ -1002,14 +1003,18 @@ PASSAGES = "docs/legal-knowledge/generated/passages"
 def passage_sources(root, ids):
     """{passage ID: source ID} for the IDs found in the per-source passage files."""
     wanted, found = set(ids), {}
+    if not wanted:
+        return found
+    candidates = re.compile("|".join(re.escape(pid) for pid in sorted(wanted)))
     for path in sorted((pathlib.Path(root) / PASSAGES).glob("*.jsonl")):
         with open(path, encoding="utf-8") as handle:
             for line in handle:
-                for pid in wanted - set(found):
-                    if pid in line and json.loads(line).get("id") == pid:
+                if candidates.search(line):
+                    pid = json.loads(line).get("id")
+                    if pid in wanted and pid not in found:
                         found[pid] = path.stem
-        if len(found) == len(wanted):
-            break
+                        if len(found) == len(wanted):
+                            return found
     return found
 
 
@@ -1020,11 +1025,23 @@ def op_source_passages(ex, request, given):
     missing = [i for i in p["passageIds"] if i not in sources]
     if missing:
         raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"not in the passage index: {', '.join(missing)}")
+    groups = {}
     for passage in p["passageIds"]:
-        run = ex.tools.run("legal-index.py", "--passage", passage, "--source", sources[passage])
-        if run["exitCode"] != 0:
-            raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"{passage}: {tail(run['stderr'] or run['stdout'], 300)}")
-        files[f"passages/{passage}.txt"] = run["stdout"].encode()
+        groups.setdefault(sources[passage], []).append(passage)
+    for source, ids in groups.items():
+        if len(ids) == 1:
+            passage = ids[0]
+            run = ex.tools.run("legal-index.py", "--passage", passage, "--source", source)
+            if run["exitCode"] != 0:
+                raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"{passage}: {tail(run['stderr'] or run['stdout'], 300)}")
+            files[f"passages/{passage}.txt"] = run["stdout"].encode()
+        else:
+            with tempfile.TemporaryDirectory() as temp:
+                run = ex.tools.run("legal-index.py", "--passages", *ids, "--source", source, "--output-dir", temp)
+                if run["exitCode"] != 0:
+                    raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"{source}: {tail(run['stderr'] or run['stdout'], 300)}")
+                for passage in ids:
+                    files[f"passages/{passage}.txt"] = (pathlib.Path(temp) / (passage + ".txt")).read_bytes()
     return {"passages": sorted(files)}, files
 
 
@@ -2436,6 +2453,17 @@ SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claim
                         "submit.result", "submit.temporal"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
+
+# Only explicitly audited handlers that never need PDF extraction or evidence caches.
+LIGHTWEIGHT_READ_ONLY = frozenset({"packages.define", "claims.status"})
+
+
+def lightweight_read_only(raw):
+    try:
+        operation = json.loads(raw).get("operation") if len(raw) <= MAX_REQUEST_BYTES else None
+    except (ValueError, AttributeError, UnicodeDecodeError):
+        return False
+    return isinstance(operation, str) and operation in LIGHTWEIGHT_READ_ONLY
 
 
 def lane_of(raw):
