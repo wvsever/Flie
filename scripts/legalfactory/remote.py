@@ -296,6 +296,7 @@ class Executor:
         self._snapshots = {}
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
+        self._assessment_context = None
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -320,6 +321,19 @@ class Executor:
             else:
                 self._snapshots[validated] = queue.snapshot(self.root, with_commit=True)
         return self._snapshots[validated]
+
+    def assessment_context(self, snap):
+        """Read-only LR7 inputs for the pinned main snapshot. Never cache claims or staged results."""
+        from . import policy, quality
+        if self._assessment_context is None or self._assessment_context[0] is not snap:
+            schema, domains = quality.load_contract(self.root)
+            policies = policy.load(self.root / quality.REVIEW / "policy")
+            passages = quality.index_passages(self.root)
+            indexed = {f"{queue.RESULTS}/{name}": result for name, result in snap["results"]}
+            digests = {i: r["digest"] for i, r in snap["records"].items()}
+            incoming = quality.dependency_incoming(snap["raw"])
+            self._assessment_context = (snap, (schema, domains, policies, passages, indexed, digests, incoming))
+        return self._assessment_context[1]
 
     def validator(self):
         if self._validator is None:
@@ -1631,12 +1645,15 @@ def op_submit_result(ex, request, given):
     if phase in REVIEW_PHASES:
         if p.get("propositions"):
             raise invalid("a review submits findings only; corrections are an IMPROVEMENT under an IMPROVER claim")
+        # Rebuild from the complete current main + staged result population for each submission.
+        # A cached main-only index would miss a newly staged improvement and weaken independence.
+        writers_index = protocol.writer_index(known)
         own = [i["propositionId"] for i in result["items"]
-               if request["sessionId"] in protocol.writers(known, i["propositionId"], i["inputSha256"])]
+               if request["sessionId"] in protocol.indexed_writers(writers_index, i["propositionId"], i["inputSha256"])]
         if own:
             raise Refusal("CONFLICT", "SELF_REVIEW", "a reviewer may not review a digest it wrote: "
                                                      + ", ".join(sorted(own)))
-        for qa_id, a in check_assessments(ex, snap, result, name, known, p.get("assessments") or []):
+        for qa_id, a in check_assessments(ex, snap, result, name, writers_index, p.get("assessments") or []):
             files[f"/submissions/{request['requestId']}/assessments/{qa_id}.json"] = pretty(a)
     elif p.get("assessments"):
         raise invalid("assessments describe a review; an IMPROVEMENT result carries none")
@@ -1678,22 +1695,19 @@ def assessment_list(value, name):
     return value
 
 
-def check_assessments(ex, snap, result, name, known, assessments):
+def check_assessments(ex, snap, result, name, writers_index, assessments):
     """LR7 quality assessments of the submitted review (quality-assessment.schema.json). Each must name this result
     (resultReference, resultSha256), its reviewer session and a reviewed digest, and be fresh against main: the
     same checks the projection applies. A refusal for a stale binding carries the expected digests."""
     if not assessments:
         return []
-    from . import policy, quality
-    schema, domains = quality.load_contract(ex.root)
+    from . import quality
+    schema, domains, policies, passages, main_results, digests, incoming = ex.assessment_context(snap)
     reference = f"{queue.RESULTS}/{name}"
-    indexed = {f"{queue.RESULTS}/{filename}": previous for filename, previous in snap["results"]}
-    indexed[reference] = result
-    policies = policy.load(ex.root / quality.REVIEW / "policy")
-    registry = queue.read_sources(ex.root)
-    passages = quality.index_passages(ex.root)
+    # Overlay only this result without mutating the shared pinned main context.
+    indexed = {**main_results, reference: result}
+    registry = snap["sources"]
     raw = snap["raw"]
-    digests = {i: r["digest"] for i, r in snap["records"].items()}
     out, seen = [], set()
     for n, a in enumerate(assessments):
         where = f"assessments[{n}]"
@@ -1701,15 +1715,18 @@ def check_assessments(ex, snap, result, name, known, assessments):
             if a.get("resultReference") != reference:
                 raise ValueError(f"resultReference must be {reference}")
             pid = a.get("propositionId")
-            writers = protocol.writers(known, pid, a.get("propositionDigest")) if pid in raw else set()
+            digest = a.get("propositionDigest")
+            writers = (protocol.indexed_writers(writers_index, pid, digest)
+                       if pid in raw and isinstance(digest, str) else set())
             stale = quality.validate_assessment(a, schema, domains, raw, digests, registry, indexed, policies,
-                                                passages, writers=writers)
+                                                passages, writers=writers, incoming=incoming)
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as error:
             raise Refusal("INVALID", "ASSESSMENT_INVALID", f"{where}: {error}"[:1500]) from None
         if stale:
             item = next(i for i in result["items"] if i["propositionId"] == pid)
             expected = quality.dependencies(raw, digests, pid, [x for x in [
-                a["dimensions"].get("uniqueness", {}).get("canonicalId")] if x] + list(item.get("dependencyDigests", {})))
+                a["dimensions"].get("uniqueness", {}).get("canonicalId")] if x] + list(item.get("dependencyDigests", {})),
+                                            incoming=incoming)
             refs = {e for d in list(a["dimensions"].values()) + list(a["productRelevance"].values())
                     for e in d["evidenceRefs"] if e.startswith("p-")}
             sources = (quality.source_binding(raw, registry, {pid, *expected}, result, refs, passages)

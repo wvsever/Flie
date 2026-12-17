@@ -1057,6 +1057,54 @@ class AssessmentTest(Fixture):
                 "dimensions": dims, "productRelevance": {"construction": dim},
                 "findingSubcodes": [{"findingId": "f1", "subcode": "OUTSIDE_PRODUCT_SCOPE"}]}
 
+    def test_pinned_assessment_context_reuses_static_inputs_and_keeps_stale_refusal(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        good = self.assessment(review)
+        with mock.patch.object(quality, "index_passages", wraps=quality.index_passages) as passages, \
+                mock.patch.object(quality, "dependency_incoming", wraps=quality.dependency_incoming) as incoming:
+            for assessment, expected in ((dict(good, sourceDigests={"src-a": "d" * 64}), "STALE"),
+                                         (dict(good, resultSha256="0" * 64), "INVALID"),
+                                         (good, "OK")):
+                response = self.send(ex, self.request("submit.result", {"fence": fence, "result": review,
+                                                                       "assessments": [assessment]}, SESSION_B),
+                                     SESSION_B)
+                self.assertEqual(response["status"], expected, response["errors"])
+            self.assertEqual(passages.call_count, 1)
+            self.assertEqual(incoming.call_count, 1)
+
+    def test_dependency_index_preserves_transitive_and_missing_bindings(self):
+        raw = {"a": {"relationships": [{"type": "DEPENDS_ON", "target": "missing"}]},
+               "b": {"relationships": [{"type": "EXCEPTION_TO", "target": "a"}]},
+               "c": {"relationships": [{"type": "DEFINES", "target": "b"}]}}
+        digests = {"a": "ha", "b": "hb", "c": "hc"}
+        incoming = quality.dependency_incoming(raw)
+        self.assertEqual(quality.dependencies(raw, digests, "a", incoming=incoming),
+                         {"b": "hb", "c": "hc", "missing": None})
+        for pid in raw:
+            self.assertEqual(quality.dependencies(raw, digests, pid, ["unknown"], incoming=incoming),
+                             quality.dependencies(raw, digests, pid, ["unknown"]))
+        self.assertNotIn("unknown", incoming)
+
+    def test_writer_index_matches_independence_oracle_including_successors(self):
+        records = [
+            {"phase": "IMPROVEMENT", "actor": {"sessionId": SESSION_A},
+             "items": [{"propositionId": pid(1), "inputSha256": "old", "outputSha256": "new",
+                        "successorIds": [pid(2)]}]},
+            {"phase": "IMPROVEMENT", "actor": {"sessionId": SESSION_B},
+             "items": [{"propositionId": pid(1), "inputSha256": "same", "outputSha256": "same"},
+                       {"propositionId": pid(2), "inputSha256": "old", "outputSha256": "new"}]},
+            {"phase": "FINAL_REVIEW", "actor": {"sessionId": SESSION_B}, "items": []},
+        ]
+        index = protocol.writer_index(records)
+        for ident in (pid(1), pid(2), pid(3)):
+            for digest in ("old", "new", "same", "unknown"):
+                self.assertEqual(protocol.indexed_writers(index, ident, digest),
+                                 protocol.writers(records, ident, digest))
+        self.assertEqual(protocol.indexed_writers(index, pid(2), "unknown"), {SESSION_A})
+        self.assertEqual(protocol.indexed_writers(index, pid(2), "new"), {SESSION_A, SESSION_B})
+
     def test_assessment_is_checked_staged_and_published(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1], session=SESSION_B)
