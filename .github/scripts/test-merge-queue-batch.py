@@ -82,8 +82,10 @@ class BatchTests(unittest.TestCase):
                  3: "scripts/legal-personal-data.py"}
         changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": paths[pr["number"]]}]
         deferred = []
+        q.in_flight_first = Mock(side_effect=lambda p: p)
         data = batch.choose(q, prs, "owner", BASE, 4, deferred)
         self.assertEqual([m[0] for m in data["members"]], [2, 3])
+        q.in_flight_first.assert_called_once()
         self.assertEqual([p["number"] for p in deferred], [1])
         self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4,
                                        required_first=(1, prs[0]["head"]["sha"])))
