@@ -1,0 +1,112 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T19:58:06Z",
+  "executorCommit": "39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
+  "requestCommit": "6c7436fb478b83fda4673057b220c85bd66aa66f",
+  "runAttempt": "1",
+  "runId": "50143316508",
+  "startedAt": "2026-12-17T19:56:52Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "publications/fr-75a1c9e2-114b-4fa5-9d20-811370ca0083",
+   "sha256": "4b9c328a084d4f66feba0b6c2a6823ef0b17b065b4e13d5ff193d901185b75ac"
+  },
+  {
+   "bytes": 39,
+   "path": "publications/fr-75a1c9e2-114b-4fa5-9d20-811370ca0084",
+   "sha256": "4b9c328a084d4f66feba0b6c2a6823ef0b17b065b4e13d5ff193d901185b75ac"
+  }
+ ],
+ "operation": "publish.prepare",
+ "requestId": "fr-75a1c9e2-114b-4fa5-9d20-811370ca0087",
+ "requestSha256": "0bf9c267bf03afb3c56ccbb7da885ad5c70725011b998db9db0f2833c64a8395",
+ "result": {
+  "baseCommit": "39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
+  "branch": "legal-factory/publish/fr-75a1c9e2-114b-4fa5-9d20-811370ca0087",
+  "changedFiles": [
+   "docs/legal-knowledge/review/assessments/qa-2793158c96c56506d6fd067d1821685a665830d0f9871f5434a2edc5ae2650d7.json",
+   "docs/legal-knowledge/review/assessments/qa-32809b03cdd1f55843de4bcdcdfcca58521bd387cd69e63828407b07e3dbe39d.json",
+   "docs/legal-knowledge/review/assessments/qa-3f29267f2158ed2941292d8dc44c4cdde247a3ff2f83f787a71a2009f606267c.json",
+   "docs/legal-knowledge/review/assessments/qa-427376d7f95c7ca47788518b0617d2e33a84ad690b7aa8c82d2f78d28cf20865.json",
+   "docs/legal-knowledge/review/assessments/qa-4695d831f24b297af27f052e02d7b8b4913413aff294e5356816aae2fe2dedd5.json",
+   "docs/legal-knowledge/review/assessments/qa-46e8cf318a55a50046ec53fe8e5f2d282dac0da2549bdcca601ea9987c3ec10f.json",
+   "docs/legal-knowledge/review/assessments/qa-470e39db97a652a6afb16f400e02c113c0799a117e3d4ec42d59b232e1ecef5b.json",
+   "docs/legal-knowledge/review/assessments/qa-48fbe725248faf022a16ed82ba6d0ea4d464a68277429fa6ed516cd348afe6ae.json",
+   "docs/legal-knowledge/review/assessments/qa-5350b6c8d68bc1ea7a736243adeee81ff51744b01e0c5d81848dbf2a6e2ab18a.json",
+   "docs/legal-knowledge/review/assessments/qa-608f1435a37b1d17ba95c95249c902428de20d5af346a86fc78042a9c14ec1fd.json",
+   "docs/legal-knowledge/review/assessments/qa-7bfe2461fd42195d8015c2e63291dd223e1ab44933e77bffa249834836d38254.json",
+   "docs/legal-knowledge/review/assessments/qa-8d3daae09979c9c5ae3189691860caa901c7fae991b0054c0830a9717cbb4f4c.json",
+   "docs/legal-knowledge/review/assessments/qa-8d747d61372231d7a23b850c779e6af3365742cbf5ae6fc7c98b3cd8c0078f24.json",
+   "docs/legal-knowledge/review/assessments/qa-8f689283955f7dc4583fc9c1ac120c9e7bede8dc90bcfd5588645f9b0c05ad39.json",
+   "docs/legal-knowledge/review/assessments/qa-ae1cc4d6f6d6b0c24f87db7b44877843e9a4fb434f3f05e992b00de324a1b6d3.json",
+   "docs/legal-knowledge/review/assessments/qa-b8c7f7692d2edd80d7b31f0ce86358c18f1aa4c60f82f0429b32769c34b23834.json",
+   "docs/legal-knowledge/review/assessments/qa-b968ea6a4631dff9b7732702a372bc2d7156f45cef67dd1e2bc5ed9eedde56ca.json",
+   "docs/legal-knowledge/review/assessments/qa-d8811228dadb315592ec4d1654f2873b0e9eae6f491796fded0956d974b88e14.json",
+   "docs/legal-knowledge/review/assessments/qa-ee437d435cd2d18a1faa2e086046fa13b21c7f155bdc7a5c6fafd3ef3e80eeec.json",
+   "docs/legal-knowledge/review/assessments/qa-fbb9819266229bf3261631d2227e8760818808d516ce8c6271e88e425859fedd.json",
+   "docs/legal-knowledge/review/results/lp-a069a046a759e2c59da6960f-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+   "docs/legal-knowledge/review/results/lp-e4b515c2e1d73ccec1cdecd5-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+  ],
+  "checks": [
+   {
+    "command": "python3 scripts/legal-factory.py guard --base 39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1 --worktree",
+    "exitCode": 0,
+    "name": "guard",
+    "output": "guard: ok; 22 changed file(s) checked in 0.4s\n",
+    "seconds": 0.5
+   },
+   {
+    "command": "python3 scripts/legal-factory.py validate",
+    "exitCode": 0,
+    "name": "results",
+    "output": "2440 valid result file(s), 0 invalid\n",
+    "seconds": 1.7
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "exitCode": 0,
+    "name": "graph",
+    "output": "warning: lk-0080b41b-efcd-4abf-8aee-7cfc59376363 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-1ba03ece-a18f-4b53-ba04-6ee971a44f32 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-2e2aca63-c412-4f4c-877f-2a95b418d83a UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-69297d33-c7b2-4397-a554-7641c3d4e5f6 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-723b0032-09d7-4e51-87d3-cd60bcdcd217 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-98b0c6b9-5280-4fd7-97dc-b02a1ac01ab1 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-98bdb417-219e-4e16-a98c-53cfbd27000d UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-99b7f10a-841d-49bc-8c25-5127eca62621 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-db446cc7-9391-4144-9873-c8fdbe55272a UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-fb1e71d5-7358-4e5d-b203-776d1cec766f UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461 UNRESOLVED_REFERENCES: 2 unresolved reference(s) are research gaps\n8502 records, 2404 edges: 0 error(s), 19 warning(s), 0 dependency cycle(s), 20 unresolved dependenc(ies); register {'errors': 0, 'warnings': 0}\n",
+    "seconds": 5.2
+   },
+   {
+    "command": "python3 scripts/legal-factory.py navindex --check",
+    "exitCode": 0,
+    "name": "navigation index",
+    "output": "navigation index is current\n",
+    "seconds": 5.0
+   },
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "exitCode": 0,
+    "name": "evidence",
+    "output": "[...]\ninitions (version from 3 November 2026 to 10 December 2026): waste wa\nwarning: lk-d504a903-dbd9-4052-98d0-78575e0a1e94 ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL art. 41 (recognised environmental coordinator, wording from 5 September 2016 to 31 December 2\nwarning: lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0 ENDS_SOON (quoted version 2024-08-01 to 2026-12-31): VLAREMA art. 4.3.2 §§ 1 and 5 (version from 1 August 2024 to 31 December 2026): the producer of busi\nwarning: lk-da941e86-a9af-44d6-a9c1-d05515fed7a7 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Soil Decree art. 12 future version (Codex 1429110, commencement unknown): § 4, which now allows any \nwarning: lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Soil Decree art. 11 future version (Codex 1429109, commencement unknown): the second paragraph keeps\nwarning: lk-e258fab1-61b2-4dd3-997f-cbb327f247f1 ENDS_SOON (quoted version 2025-04-08 to 2026-12-31): VLAREL art. 53/6, 1° to 6° (wording from 8 April 2025 to 31 December 2026; repeated in the version f\nwarning: lk-e42e3712-a434-4791-9bef-c9c32a96ee9d ENDS_SOON (quoted version 2025-01-01 to 2026-12-31): VLAREL art. 40/1, 3° to 6°, and art. 55, §§ 2/3, 3 and 3/0 (art. 40/1 wording from 26 November 2022;\nwarning: lk-e65287e7-ce3b-4225-b490-9e40b8d51c05 ENDED (quoted version 2007-03-16 to 2026-12-10): Archived ambient monitoring point selection and minimum count\nwarning: lk-ee1a482c-c1b6-4391-9932-d61462887b58 ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL arts. 6, 2°, d), 17 and 32, § 2, 4° (art. 17 wording from 26 November 2022; art. 6 wording un\nwarning: lk-effb53c3-be6d-4cf9-8b60-f2adf872e029 ENDS_SOON (quoted version 2024-07-01 to 2026-12-31): VLAREMA art. 5.5.4.4 (version from 1 July 2024 to 31 December 2026): where the result requirements o\nwarning: lk-f22a4af5-4e14-412a-ac37-ae9cd27ad88e ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL art. 6, 2°, a), b), c) and d) (wording from 1 January 2026; unchanged in the versions from 11\nwarning: lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22 NOT_YET_IN_FORCE (quoted version 2027-06-01 to ?): Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 77, § 10 as amende\nwarning: lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c ENDED (quoted version 2025-01-23 to 2026-12-05): VLAREBO: remediation organisation subsidy programme procedure\nwarning: lk-f82ea037-9697-4344-ae9c-89892ed720d8 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Immovable Heritage Decree art. 5.4.4, third paragraph (future version, commencement unknown; publish\nwarning: lk-fe4cb416-2d88-43ce-8909-a44bf828749b ENDS_SOON (quoted version 2024-08-01 to 2026-12-31): VLAREMA art. 4.3.2 § 2 (version from 1 August 2024 to 31 December 2026) and arts. 5.5.2.1 to 5.5.2.4\nwarning: lk-ffd6353d-e799-4525-a826-e03746455450 NOT_YET_IN_FORCE (quoted version 2027-01-01 to ?): Flemish Energiebesluit: Pre-July 2025 invoice reuse restriction (version from 1 January 2027)\n",
+    "seconds": 36.3
+   },
+   {
+    "command": "python3 scripts/legal-factory.py quality-assessment --as-of 2026-12-17 --output /tmp/tmpmc8p230m",
+    "exitCode": 0,
+    "name": "quality assessments",
+    "output": "[...]\n | 8502 |\n| applicability | VERIFIED | 41 | 8502 |\n| atomicity | ATOMIC | 297 | 8502 |\n| atomicity | COMPOUND | 154 | 8502 |\n| atomicity | UNKNOWN | 8051 | 8502 |\n| contextCompleteness | COMPLETE | 57 | 8502 |\n| contextCompleteness | PARTIAL | 394 | 8502 |\n| contextCompleteness | UNKNOWN | 8051 | 8502 |\n| correctness | CORRECT | 85 | 8502 |\n| correctness | PARTIALLY_CORRECT | 114 | 8502 |\n| correctness | UNVERIFIED | 8303 | 8502 |\n| evidenceCompleteness | COMPLETE | 72 | 8502 |\n| evidenceCompleteness | PARTIAL | 379 | 8502 |\n| evidenceCompleteness | UNKNOWN | 8051 | 8502 |\n| legalForce | EXPIRED | 4 | 8502 |\n| legalForce | FUTURE | 48 | 8502 |\n| legalForce | IN_FORCE | 67 | 8502 |\n| legalForce | UNKNOWN | 8383 | 8502 |\n| logicalCompleteness | AMBIGUOUS | 3 | 8502 |\n| logicalCompleteness | COMPLETE | 68 | 8502 |\n| logicalCompleteness | PARTIAL | 355 | 8502 |\n| logicalCompleteness | UNKNOWN | 8076 | 8502 |\n| productRelevance/cleaning | CONDITIONAL | 41 | 8502 |\n| productRelevance/cleaning | CONTEXTUAL | 188 | 8502 |\n| productRelevance/cleaning | INDIRECT | 92 | 8502 |\n| productRelevance/cleaning | IRRELEVANT | 13 | 8502 |\n| productRelevance/cleaning | UNKNOWN | 8168 | 8502 |\n| productRelevance/construction | CONDITIONAL | 108 | 8502 |\n| productRelevance/construction | CONTEXTUAL | 204 | 8502 |\n| productRelevance/construction | DIRECT | 2 | 8502 |\n| productRelevance/construction | INDIRECT | 131 | 8502 |\n| productRelevance/construction | IRRELEVANT | 6 | 8502 |\n| productRelevance/construction | UNKNOWN | 8051 | 8502 |\n| productRelevance/employment-agencies | CONDITIONAL | 13 | 8502 |\n| productRelevance/employment-agencies | CONTEXTUAL | 245 | 8502 |\n| productRelevance/employment-agencies | DIRECT | 2 | 8502 |\n| productRelevance/employment-agencies | INDIRECT | 13 | 8502 |\n| productRelevance/employment-agencies | IRRELEVANT | 12 | 8502 |\n| productRelevance/employment-agencies | UNKNOWN | 8217 | 8502 |\n| productRelevance/logistics | CONDITIONAL | 46 | 8502 |\n| productRelevance/logistics | CONTEXTUAL | 250 | 8502 |\n| productRelevance/logistics | INDIRECT | 85 | 8502 |\n| productRelevance/logistics | IRRELEVANT | 13 | 8502 |\n| productRelevance/logistics | UNKNOWN | 8108 | 8502 |\n| productRelevance/maintenance | CONDITIONAL | 134 | 8502 |\n| productRelevance/maintenance | CONTEXTUAL | 184 | 8502 |\n| productRelevance/maintenance | INDIRECT | 80 | 8502 |\n| productRelevance/maintenance | IRRELEVANT | 12 | 8502 |\n| productRelevance/maintenance | UNKNOWN | 8092 | 8502 |\n| productRelevance/manufacturing | CONDITIONAL | 268 | 8502 |\n| productRelevance/manufacturing | CONTEXTUAL | 117 | 8502 |\n| productRelevance/manufacturing | INDIRECT | 20 | 8502 |\n| productRelevance/manufacturing | IRRELEVANT | 11 | 8502 |\n| productRelevance/manufacturing | UNKNOWN | 8086 | 8502 |\n| reviewStatus | BLOCKED | 4640 | 8502 |\n| reviewStatus | FAILED | 1324 | 8502 |\n| reviewStatus | PENDING | 1920 | 8502 |\n| reviewStatus | STALE | 618 | 8502 |\n| uniqueness | UNKNOWN | 8502 | 8502 |\n\n",
+    "seconds": 12.8
+   }
+  ],
+  "commit": "3705d8c85dabd9c8f08d87fd39b0179f52b6b867",
+  "compareUrl": "https://github.com/wvsever/Flie/compare/main...legal-factory/publish/fr-75a1c9e2-114b-4fa5-9d20-811370ca0087?expand=1",
+  "pullRequest": {
+   "base": "main",
+   "body": "Remote factory publication fr-75a1c9e2-114b-4fa5-9d20-811370ca0087 on main 39b51a047e99.\n\n- `lp-e4b515c2e1d73ccec1cdecd5-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json` (submission fr-75a1c9e2-114b-4fa5-9d20-811370ca0083)\n- `lp-a069a046a759e2c59da6960f-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json` (submission fr-75a1c9e2-114b-4fa5-9d20-811370ca0084)\n\n\nDeterministic checks run by the executor: guard exit 0, results exit 0, graph exit 0, navigation index exit 0, evidence exit 0, quality assessments exit 0.\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.",
+   "head": "legal-factory/publish/fr-75a1c9e2-114b-4fa5-9d20-811370ca0087",
+   "title": "LR7: classify 20 Machinery Regulation supply-chain and maintenance records"
+  },
+  "replayed": false,
+  "steps": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261217-lr7-machinery-10",
+ "status": "OK"
+}
