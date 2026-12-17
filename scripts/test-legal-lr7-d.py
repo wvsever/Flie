@@ -15,6 +15,72 @@ def row():
 
 
 class RoutingTests(unittest.TestCase):
+    def test_resolution_throughput_keeps_observations_distinct_from_defects(self):
+        projection = {"baseCommit": "commit", "asOf": "2026-12-17", "evidenceValidationPerformed": True,
+                      "policyVersion": "1", "corpusDigest": "corpus", "sourceRegistryDigest": "sources",
+                      "ledgerProvided": False, "ledgerDigest": None}
+        report = {"baseCommit": "commit", "asOf": "2026-12-17",
+                  "records": [{"propositionId": "p1", "baselineMember": True, "currentlyRejected": True},
+                              {"propositionId": "p2", "baselineMember": False, "currentlyRejected": True}]}
+
+        def att(rid, at, outcome="RESOLVED", fresh=True, disputed=False):
+            return {"resolutionId": rid, "completedAt": at, "outcome": outcome,
+                    "currentEvidenceValid": fresh, "disputed": disputed}
+
+        def obs(oid, pid, closed, history):
+            return {"observationId": oid, "propositionId": pid, "closureVerified": closed,
+                    "state": "INDEPENDENTLY_VERIFIED_RESOLUTION" if closed else "REASSESS_REQUIRED",
+                    "resolutionHistory": history}
+
+        a = att("r1", "2026-12-16T10:00:00Z")
+        ledger = {"baseCommit": "commit", "asOf": "2026-12-17",
+                  "summary": {"verifiedClosures": 3, "closureVerificationStatus": "EXPLICIT"},
+                  "observations": [
+                      obs("o1", "p1", True, [a, a, att("r2", "2026-12-17T09:00:00Z")]),
+                      obs("o2", "p2", True, [att("r3", "2026-12-17T10:00:00Z")]),
+                      obs("o3", "p3", True, [att("r4", None), att("r5", "2026-12-17T09:00:00Z")]),
+                      obs("o4", "p1", False, [att("r6", "2026-12-17T09:30:00Z", fresh=False),
+                                             att("r7", "2026-12-17T09:40:00Z", disputed=True)]),
+                      obs("o5", "p2", False, [att("r8", "2026-12-17T11:00:00Z", outcome="BOUNDED")]),
+                  ]}
+        anchor = "2026-12-17T10:00:00Z"
+        result = mod.resolution_throughput(projection, report, ledger, anchor)
+        whole = result["scopes"]["wholeCorpus"]
+        self.assertEqual(whole["currentlyVerifiedOriginObservations"], 3)
+        self.assertEqual(whole["resolutionAttestationObservations"], 8)
+        self.assertEqual(whole["currentlyVerifiedOriginsWithoutUsableCompletion"], 1)
+        self.assertEqual(whole["resolutionAttestationsWithMissingInvalidOrFutureCompletion"], 2)
+        current, previous = (whole["windows"]["24"][k] for k in ("current", "previous"))
+        self.assertEqual(current["currentlyVerifiedOriginObservationsByReviewCompletion"], 1)
+        self.assertEqual(previous["currentlyVerifiedOriginObservationsByReviewCompletion"], 1)
+        self.assertEqual(current["explicitResolutionAttestationObservations"], 5)
+        self.assertEqual(result["scopes"]["originalLR7DBaseline"]["currentlyVerifiedOriginObservations"], 1)
+        self.assertEqual(result["scopes"]["currentlyRejected"]["currentlyVerifiedOriginObservations"], 2)
+        self.assertIsNone(current["verifiedDistinctLegalDefectsResolvedPerHour"])
+        self.assertIsNone(result["principalOutcome"]["verifiedDistinctLegalDefectsResolvedPerHour"])
+        ledger["observations"][1]["resolutionHistory"].append(a)
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, anchor)
+        ledger["observations"][1]["resolutionHistory"].pop()
+        ledger["asOf"] = "2026-12-16"
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, anchor)
+
+    def test_resolution_throughput_empty_attestation_history_is_not_zero_distinct_defects(self):
+        projection = {"baseCommit": "c", "asOf": "2026-12-17", "evidenceValidationPerformed": True,
+                      "policyVersion": "1", "corpusDigest": "c", "sourceRegistryDigest": "s",
+                      "ledgerProvided": False, "ledgerDigest": None}
+        report = {"baseCommit": "c", "asOf": "2026-12-17", "records": []}
+        ledger = {"baseCommit": "c", "asOf": "2026-12-17", "observations": [],
+                  "summary": {"verifiedClosures": 0, "closureVerificationStatus": "EXPLICIT"}}
+        result = mod.resolution_throughput(projection, report, ledger, "2026-12-17T10:00:00Z")
+        window = result["scopes"]["wholeCorpus"]["windows"]["24"]["current"]
+        self.assertEqual(window["explicitResolutionAttestationObservations"], 0)
+        self.assertIsNone(window["verifiedDistinctLegalDefectsResolved"])
+        projection["evidenceValidationPerformed"] = False
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, "2026-12-17T10:00:00Z")
+
     def test_unknown_never_dispatches(self):
         r = row()
         r["state"] = "PENDING"
@@ -144,6 +210,16 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result()["status"], "NO_RECORDED_CHECKLIST_BLOCKERS")
         self.assertEqual(result()["formalAcceptance"], "NOT_ATTESTED")
         self.assertFalse(result()["retrievalPromotionAuthorized"])
+        adverse = {**review, "reference":"later-review", "completedAt":"2026-12-15T10:00:00Z",
+                   "item":{**review["item"], "disposition":"NEEDS_HUMAN"}}
+        row["publishedHistory"].append(adverse)
+        self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
+        self.assertEqual(result()["adverseFinalReviewResults"], ["later-review"])
+        adverse["item"]["disposition"] = "PASS"
+        adverse["item"]["unreadSources"] = ["missing-source"]
+        self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
+        adverse["completedAt"] = "2026-12-17T10:00:00Z"
+        self.assertNotIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
         ledger["asOf"] = "2026-12-15"
         with self.assertRaises(ValueError):
             mod.acceptance_diagnostics(report, ledger)
@@ -368,6 +444,8 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         self.assertEqual(all_work["matchedSourceIds"], ["first", "second", "third"])
         self.assertEqual([i["id"] for i in all_work["items"]], ["a", "b"])
         self.assertEqual(all_work["recheckPackages"], plan["recheckPackages"])
+        self.assertEqual(all_work["dispatchablePropositionIds"], ["a"])
+        self.assertEqual(all_work["nonDispatchablePropositionIds"], ["b"])
         one = source_recheck.discovery(plan, ["second"])
         self.assertFalse(one["allIndexedSources"])
         self.assertEqual(one["items"], [items[0]])
@@ -375,6 +453,8 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         blocked = source_recheck.discovery(plan, ["third"])
         self.assertEqual(blocked["items"], [items[1]])
         self.assertEqual(blocked["recheckPackages"], [])
+        self.assertEqual(blocked["dispatchablePropositionIds"], [])
+        self.assertEqual(blocked["nonDispatchablePropositionIds"], ["b"])
         missing = source_recheck.discovery(plan, ["not-indexed"])
         self.assertEqual(missing["items"], [])
         self.assertEqual(missing["recheckPackages"], [])
