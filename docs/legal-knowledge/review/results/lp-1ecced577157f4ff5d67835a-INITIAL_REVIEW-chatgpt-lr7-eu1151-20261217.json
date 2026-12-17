@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ecced577157f4ff5d67835a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-eu1151-20261217"
+  },
+  "baseCommit": "84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+  "startedAt": "2026-12-17T16:47:15Z",
+  "completedAt": "2026-12-17T16:56:56Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c000c",
+    "lk-38fc2d97-61ae-4a2d-b176-3e027b4c000d",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30001",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30002",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30003",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30004",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30005",
+    "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c000c",
+      "inputSha256": "c504a957e2504ac86e1ad8238e52dc085ccddcc51d14fb0bc3ba2fec79ad04d7",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Applicable equipment manufacturer's operating specifications and Annex IIIA Appendix 5 point 6.1; current RDE scope. Verify authentic amendment chain, effective dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Applicable equipment manufacturer's operating specifications and Annex IIIA Appendix 5 point 6.1; current RDE scope. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The obligation concerns the RDE particle-number analyser, not a vehicle or generic environmental sensor. Its manufacturer must document sensitivity to operational influences; obtain the specific instrument operating envelope.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fd06f37d0c512a2598be551",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9abec233979a52d9987d9e0f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Applicable equipment manufacturer's operating specifications and Annex IIIA Appendix 5 point 6.1; current RDE scope. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA Appendix 5 point 6.1 expressly restricts PN analyser use to manufacturer-specified operating parameters. The obligation concerns the RDE particle-number analyser, not a vehicle or generic environmental sensor. Its manufacturer must document sensitivity to operational influences; obtain the specific instrument operating envelope."
+    },
+    {
+      "propositionId": "lk-38fc2d97-61ae-4a2d-b176-3e027b4c000d",
+      "inputSha256": "c7a919fcf8861f5293cd803986fe7820123af2642008231c68146eff11620ef0",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 4 point 3.5 and Appendix 5 point 6.1, applicable sampling setup. Verify authentic amendment chain, effective dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 4 point 3.5 and Appendix 5 point 6.1, applicable sampling setup. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The conditional trigger is no dilution in the exhaust pipe; the line is also subject to Appendix 4 point 3.5 and adjacent anti-condensation requirements. The two thresholds are distinct measurable constraints.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The independently testable numerical requirements are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fd06f37d0c512a2598be551",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9abec233979a52d9987d9e0f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 4 point 3.5 and Appendix 5 point 6.1, applicable sampling setup. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+      ],
+      "notes": "Point 6.1 supports heating the undiluted sampling line to at least 373 K up to first dilution or detection and residence time below three seconds. The conditional trigger is no dilution in the exhaust pipe; the line is also subject to Appendix 4 point 3.5 and adjacent anti-condensation requirements. The two thresholds are distinct measurable constraints."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30001",
+      "inputSha256": "599bd442037cec235504aa2f8de8d2cf77d1be3ac3253a137651658fdf0b07ce",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Applicable equipment specifications and Annex IIIA Appendix 5 point 6.1. Verify authentic amendment chain, effective dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Applicable equipment specifications and Annex IIIA Appendix 5 point 6.1. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The legal requirement is a specification of PN analyser sensors and instrument behaviour, not a duty of equipment as a legal person or a fleet-wide diagnostic alarm. The manufacturer and test operator roles must be distinguished.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9abec233979a52d9987d9e0f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-cf783eca0fc37be9a8ee0521",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Applicable equipment specifications and Annex IIIA Appendix 5 point 6.1. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+      ],
+      "notes": "Point 6.1 supports monitoring correct instrument operation and warning or notification on malfunction. The legal requirement is a specification of PN analyser sensors and instrument behaviour, not a duty of equipment as a legal person or a fleet-wide diagnostic alarm. The manufacturer and test operator roles must be distinguished."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30002",
+      "inputSha256": "e7d7cec60b9be4a9e8e203f25f1e0da09eb5c2b26ca7ed0bee6f0cd2c03bedbb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 point 6.1 and instrument measurement procedure. Verify authentic amendment chain, effective dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 point 6.1 and instrument measurement procedure. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The source requires pressure and/or temperature at the detector inlet to be measured and reported if necessary; the record's 'or' must not be interpreted as excluding both measurements when both are needed. This is concentration normalisation, not a general fleet emissions calculation.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9abec233979a52d9987d9e0f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-cf783eca0fc37be9a8ee0521",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 point 6.1 and instrument measurement procedure. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+      ],
+      "notes": "Point 6.1 supports normalising particle concentration to 273 K and 101.3 kPa. The source requires pressure and/or temperature at the detector inlet to be measured and reported if necessary; the record's 'or' must not be interpreted as excluding both measurements when both are needed. This is concentration normalisation, not a general fleet emissions calculation."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30003",
+      "inputSha256": "c1e09a266b663acb5cba433640f0f268b46e08226174cc364f19cde3143d8f9e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. UN Regulation 154 applicable calibration provisions and Article 3(2); Annex IIIA Appendix 5. Verify authentic amendment chain, effective dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "UN Regulation 154 applicable calibration provisions and Article 3(2); Annex IIIA Appendix 5. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Equivalence is limited to calibration, not all efficiency, operating and sampling requirements. The applicable UN revision and EU level 1A references must be established.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad4d0d636350d943696a64fd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9abec233979a52d9987d9e0f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-cf783eca0fc37be9a8ee0521",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "UN Regulation 154 applicable calibration provisions and Article 3(2); Annex IIIA Appendix 5. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+      ],
+      "notes": "Point 6.1 accepts UN Regulation 154 calibration compliance as satisfying the calibration requirements of this appendix. Equivalence is limited to calibration, not all efficiency, operating and sampling requirements. The applicable UN revision and EU level 1A references must be established."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30004",
+      "inputSha256": "f56d853736947ae8d38e7def633621e7408268c27239e100a0ccd5c9bb534512",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 points 3.2 and 6.3; applicable UN Regulation 154 reference instrument requirements. Verify authentic amendment chain, effective dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 points 3.2 and 6.3; applicable UN Regulation 154 reference instrument requirements. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The same paragraph also requires the highest verified concentration to exceed 90 percent of the nominal measuring range; preceding text specifies particle size above 45 nm, linearity and reference instrument conditions. The proposition is incomplete as a calibration acceptance test.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The independently testable numerical requirements are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9abec233979a52d9987d9e0f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-cf783eca0fc37be9a8ee0521",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-183fbd5d4551f51a4347a54c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 points 3.2 and 6.3; applicable UN Regulation 154 reference instrument requirements. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+      ],
+      "notes": "Point 6.3 supports the 15 percent difference limit at nonzero points and at least five equally spaced points plus zero. The same paragraph also requires the highest verified concentration to exceed 90 percent of the nominal measuring range; preceding text specifies particle size above 45 nm, linearity and reference instrument conditions. The proposition is incomplete as a calibration acceptance test."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc30005",
+      "inputSha256": "d6931cd0f9da93838c061578395b96e55014cfd2c44818acad7506826572fdbe",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 5 points 6.2 and 6.3 and Table A5/3a. Verify authentic amendment chain, effective dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 5 points 6.2 and 6.3 and Table A5/3a. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Point 6.2 separately requires demonstration that combined analyser and sampling line meet Table A5/3a. Detector-only linearity is not unconditional acceptance of separately calibrated components.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9abec233979a52d9987d9e0f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-cf783eca0fc37be9a8ee0521",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-183fbd5d4551f51a4347a54c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 5 points 6.2 and 6.3 and Table A5/3a. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+      ],
+      "notes": "Point 6.3 permits detector-only linearity checks when calibrating in parts, with other component and line efficiencies included in slope calculation. Point 6.2 separately requires demonstration that combined analyser and sampling line meet Table A5/3a. Detector-only linearity is not unconditional acceptance of separately calibrated components."
+    },
+    {
+      "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000c",
+      "inputSha256": "477b2dcfada01ef9419c70f4603c8268e5a7bc78d40088cc192b31e09872b7dc",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA Appendix 7 point 9, Table A7/1 and preceding correction procedures. Verify authentic amendment chain, effective dates and Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA Appendix 7 point 9, Table A7/1 and preceding correction procedures. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The surrounding formula requires time-aligned and corrected concentration and mass flow, compatible units and exhaust density; negative instantaneous values are retained where applicable. This is not a reporting-rounding rule for all fleet data.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6348f3e5f0ab93967437d633",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-6973b495b4c76a2a8a51b3b2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-23344f97db339a9be238e1fb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read the archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA Appendix 7 point 9, Table A7/1 and preceding correction procedures. Verify authentic amendment chain, effective dates and Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA Appendix 7 point 9 expressly requires use of all significant digits from preceding results for instantaneous particle emission calculation. The surrounding formula requires time-aligned and corrected concentration and mass flow, compatible units and exhaust density; negative instantaneous values are retained where applicable. This is not a reporting-rounding rule for all fleet data."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 84cf77dfe8ae100efb9d94d78d69e666cd0df68c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "Independent LR7 classification of PN technical requirements. Current force and corpus uniqueness remain unverified. No remediation or retrieval promotion."
+}
