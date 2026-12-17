@@ -29716,7 +29716,7 @@
    "baseCommit": "29ef19a219b36e7d0295da97733a12b374e077b9",
    "claimedAt": "2026-12-17T16:13:54Z",
    "completion": null,
-   "expiresAt": "2026-12-17T20:13:54Z",
+   "expiresAt": null,
    "fence": 400,
    "heartbeatAt": "2026-12-17T16:13:54Z",
    "history": [
@@ -29729,6 +29729,14 @@
      "requestDigest": "61d4c94bab570ff7d53f27d8305e8e55f685194f00e6737f870f7a0d708d6531",
      "requestId": "fr-73cbb49c-e7ad-44a4-93ca-d899277cc411",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "ledger",
+     "at": "2026-12-17T20:14:30Z",
+     "baseCommit": "29ef19a219b36e7d0295da97733a12b374e077b9",
+     "from": "CLAIMED",
+     "reason": "lease expired",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -29740,7 +29748,7 @@
    "packageId": "lp-7e1260a80298d3c08d5a1269",
    "role": "REVIEWER",
    "session": "gpt62-20261217-agent14-env",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -32055,8 +32063,33 @@
    "attempt": 1,
    "baseCommit": "39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
    "claimedAt": "2026-12-17T19:54:16Z",
-   "completion": null,
-   "expiresAt": "2026-12-17T23:54:16Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-0a91a450-b6e8-47d1-92d3-5112195c3a01",
+     "lk-0a91a450-b6e8-47d1-92d3-5112195c3a02",
+     "lk-0a91a450-b6e8-47d1-92d3-5112195c3a03",
+     "lk-0a91a450-b6e8-47d1-92d3-5112195c3a04",
+     "lk-0a91a450-b6e8-47d1-92d3-5112195c3a05",
+     "lk-0a91a450-b6e8-47d1-92d3-5112195c3a06",
+     "lk-0a91a450-b6e8-47d1-92d3-5112195c3a07",
+     "lk-0d7b10a7-36ed-4988-93a4-9f2215fb7a2c",
+     "lk-155492b5-4a27-443e-aa7f-092a98fc7db2",
+     "lk-1f3a198e-2d97-46ba-939a-42db10af91c8",
+     "lk-2349d5a3-4bed-43b4-8dd3-3503a82ca511",
+     "lk-390d2473-978a-49b9-a981-983772ef4547",
+     "lk-89722657-4cd7-41e7-9e03-3d078b810da7",
+     "lk-8c44e719-9197-4a2d-bfd0-9787256bc4ee",
+     "lk-8e5c4d2a-b671-4af0-9c12-134aa490e102",
+     "lk-b19c3a84-527e-4e31-bf65-1408eac20003",
+     "lk-bb586471-9f62-4f3b-8ab5-074da5df6ac4",
+     "lk-bcd1f6c2-e794-4e39-b35f-8b5a9c8b30af",
+     "lk-bf213273-5c0e-4e42-af44-5f37b0830789",
+     "lk-c6834e3a-61be-4057-a229-c827b17f1b3e",
+     "lk-f557bd19-bad5-4eab-85e9-b83314c77ad2"
+    ]
+   },
+   "expiresAt": null,
    "fence": 420,
    "heartbeatAt": "2026-12-17T19:54:16Z",
    "history": [
@@ -32069,6 +32102,36 @@
      "requestDigest": "112208c3231b86982bf8544ddc20e5cd47f6c77082e0cc2fd6a377d86c43637a",
      "requestId": "fr-2c781151-c710-45c1-8d35-161217000039",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-lr7-eu1151-20261217",
+     "at": "2026-12-17T20:14:30Z",
+     "baseCommit": "39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "82aac34bec0fceb0a865021152265f0c178d64989ac8700d6c73abf4672270b4",
+     "requestId": "fr-2c781151-c710-45c1-8d35-161217000053",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "chatgpt-lr7-eu1151-20261217",
+     "at": "2026-12-17T20:14:30Z",
+     "baseCommit": "39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "82aac34bec0fceb0a865021152265f0c178d64989ac8700d6c73abf4672270b4",
+     "requestId": "fr-2c781151-c710-45c1-8d35-161217000053",
+     "to": "READY"
+    },
+    {
+     "actor": "chatgpt-lr7-eu1151-20261217",
+     "at": "2026-12-17T20:14:30Z",
+     "baseCommit": "39b51a047e99e7ee868ce9ef1e4a9b10374c2ca1",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "82aac34bec0fceb0a865021152265f0c178d64989ac8700d6c73abf4672270b4",
+     "requestId": "fr-2c781151-c710-45c1-8d35-161217000053",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -32160,7 +32223,7 @@
    "packageId": "lp-cf8edb7844073d46698a676e",
    "role": "REVIEWER",
    "session": "chatgpt-lr7-eu1151-20261217",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -33195,5 +33258,5 @@
  },
  "fence": 431,
  "ledgerVersion": "1.0.0",
- "revision": 604
+ "revision": 605
 }
