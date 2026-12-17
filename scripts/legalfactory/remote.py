@@ -1071,13 +1071,32 @@ def op_remediation_plan(ex, request, given):
                                "asOf": date}, optional={"queueRequestId": REQUEST_REF})
     if p["asOf"] > ex.now().date().isoformat():
         raise invalid("asOf cannot lie in the future")
-    package = ex.find_package(request, p)
+    # Discovery input pins are deliberately not visible to find_package or claims.claim.
+    package = None
+    if "queueRequestId" in p:
+        previous = ex.stored_response(p["queueRequestId"])
+        if previous and previous["status"] == "OK" and previous["operation"] == "remediation.discover":
+            data = ex.stored_json(p["queueRequestId"], "plan.json") or {}
+            package = next((k for k in data.get("planningPackages", [])
+                            if k["packageId"] == p["packageId"]), None)
+    if package is not None:
+        if p["asOf"] != package["assessmentAsOf"] or not set(p["selectedIds"]) <= package["findingTargetHashes"].keys():
+            raise invalid("discovery planning requires the pinned assessment date and selected member IDs")
+    else:
+        package = ex.find_package(request, p)
     try:
         plan = improvement.plan_rejected(ex.root, ex.snapshot(True), package, p["selectedIds"],
                                          p["asOf"], ex.ledger(request).load(), ex.now(),
                                          run_reports=ex._remediation_reports)
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+    if "findingTargetHashes" in package:
+        changed = sorted(i["id"] for i in plan["items"]
+                         if i["route"] != "IMPROVE" or queue.sha(improvement.finding_targets([i])) !=
+                         package["findingTargetHashes"][i["id"]])
+        if changed:
+            raise Refusal("CONFLICT", "REMEDIATION_DISCOVERY_CHANGED",
+                          "rediscover candidates before planning changed findings or eligibility", {"changed": changed})
     return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"],
             "recheckPackages": plan["recheckPackages"]}, {"plan.json": dumps(plan)}
 
@@ -1099,6 +1118,8 @@ def op_remediation_discover(ex, request, given):
     if "sourceIds" not in p:
         data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
         extra["remediationCandidateCount"] = len(data["remediationCandidates"])
+        data["planningPackages"] = improvement.discovery_planning_packages(data["remediationCandidates"], p["asOf"])
+        extra["planningPackageCount"] = len(data["planningPackages"])
     return {**extra, "affectedPropositions": len(data["items"]),
             "dispatchablePropositions": len(data["dispatchablePropositionIds"]),
             "nonDispatchablePropositions": len(data["nonDispatchablePropositionIds"]),
