@@ -1213,6 +1213,78 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual([m[0] for m in self.gh.merges()], ["/pulls/2/merge"])
 
+    def test_live_sweep_reads_only_visited_candidate_details(self):
+        for number in range(1, 21):
+            self.gh.add(number)
+        self.pending(1)
+        progress = {}
+        self.gh.calls.clear()
+        q.sweep(OWNER, "app", True, progress)
+        reads = [c[1] for c in self.gh.calls if c[0] == "GET" and
+                 q.re.fullmatch(r"/pulls/\d+", c[1])]
+        self.assertEqual(reads, ["/pulls/1"])
+        self.assertEqual(progress["busy"], 1)
+        self.assertEqual(len(progress["ordered"]), 20)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_live_sweep_reranks_changed_head_before_any_action(self):
+        self.gh.add(1)
+        self.gh.add(2)
+        original = self.gh.api
+        def read(method, path, body=None, token=None):
+            value = original(method, path, body, token)
+            if method == "GET" and path == "/pulls/1":
+                return dict(value, head=dict(value["head"], sha="new-head"))
+            return value
+        progress = {}
+        with patch.object(q, "api", side_effect=read):
+            q.sweep(OWNER, "app", True, progress)
+        self.assertTrue(progress["retry"])
+        self.assertIsNone(progress["busy"])
+        self.assertEqual(self.gh.merges(), [])
+        self.assertEqual(self.gh.updates(), [])
+
+    def test_inventory_ranks_pending_publication_without_individual_reads(self):
+        for number in range(1, 5):
+            self.publication(number)
+        self.gh.main = "m1"
+        pulls = list(self.gh.pulls.values())
+        rids = [q.sync_request_id(q.publication_id(p["head"]["ref"]),
+                                  p["head"]["sha"], self.gh.main) for p in pulls]
+        with patch.object(q, "factory_file_inventory", side_effect=[
+                frozenset((rids[1], rids[2])), frozenset((rids[1],))]) as inventory, \
+                patch.object(q, "pending_sync") as individual:
+            ranked = q.in_flight_first(pulls)
+            self.assertEqual([p["number"] for p in ranked], [3, 1, 2, 4])
+            self.assertEqual(inventory.call_count, 2)
+            individual.assert_not_called()
+        with patch.object(q, "factory_file_inventory", side_effect=ValueError("truncated")), \
+                patch.object(q, "pending_sync", side_effect=[False, False, True, False]) as individual:
+            self.assertEqual([p["number"] for p in q.in_flight_first(pulls)], [3, 1, 2, 4])
+            self.assertEqual(individual.call_count, 4)
+
+    def test_factory_inventory_requires_complete_pinned_regular_tree(self):
+        a, b, c, d = (ch * 40 for ch in "abcd")
+        rid = "fr-01234567-0123-4123-8123-0123456789ab"
+        routes = {
+            f"/git/ref/heads/{q.FACTORY_BRANCH}": {"object": {"type": "commit", "sha": a}},
+            f"/git/commits/{a}": {"sha": a, "tree": {"sha": b}},
+            f"/git/trees/{b}": {"sha": b, "truncated": False, "tree": [
+                {"path": "factory-requests", "type": "tree", "mode": "040000", "sha": c}]},
+            f"/git/trees/{c}": {"sha": c, "truncated": False, "tree": [
+                {"path": rid + ".json", "type": "blob", "mode": "100644", "sha": d}]},
+        }
+        with patch.object(q, "api", side_effect=lambda method, path: routes[path]) as read:
+            self.assertEqual(q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests"), {rid})
+            self.assertEqual(read.call_count, 4)
+            routes[f"/git/trees/{c}"]["truncated"] = True
+            with self.assertRaises(ValueError):
+                q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests")
+            routes[f"/git/trees/{c}"]["truncated"] = False
+            routes[f"/git/trees/{c}"]["tree"][0]["mode"] = "120000"
+            with self.assertRaises(ValueError):
+                q.factory_file_inventory(q.FACTORY_BRANCH, "factory-requests")
+
     def test_pending_factory_sync_reserves_the_merge(self):
         self.publication(1)
         self.gh.main = "m1"
