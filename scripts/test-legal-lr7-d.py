@@ -56,6 +56,39 @@ class ReviewBlockerIndexTests(unittest.TestCase):
                         self.assertEqual(improvement.review_blocker_reasons(index, pid, digest, rechecked), expected)
 
 
+class RemediationCandidateDiscoveryTests(unittest.TestCase):
+    def test_only_eligible_corrections_are_reported_with_stable_identity(self):
+        from legalfactory import improvement
+        finding = {"observationId":"lf-1", "resultReference":"review.json",
+                   "resultSha256":"result", "findingId":"f1", "findingSha256":"finding",
+                   "finding":{"severity":"MAJOR", "resolution":"OPEN"},
+                   "assessmentId":"a1", "subcode":"INCORRECT_MODALITY"}
+
+        def item(pid, route):
+            return {"id":pid, "route":route, "currentDigest":"digest-" + pid,
+                    "constructionRelevance":"DIRECT", "findings":[finding]}
+
+        eligible = item("a", "IMPROVE")
+        eligible["findings"].append(dict(finding, assessmentId="a2"))
+        second = item("b", "IMPROVE")
+        blocked = item("c", "RECHECK")
+        plan = {"items":[second, blocked, eligible], "packages":[]}
+        records = {"a":{"priority":"P0"}, "b":{"priority":"P1"}, "c":{"priority":"P0"}}
+        result = improvement.remediation_candidates(plan, records)
+        self.assertEqual([r["propositionId"] for r in result], ["a", "b"])
+        self.assertEqual(result[0]["findingObservationIds"], ["lf-1"])
+        self.assertEqual(result[0]["propositionDigest"], "digest-a")
+        self.assertEqual(result[0]["findingTargetsSha256"],
+                         improvement.queue.sha(improvement.finding_targets([eligible])))
+        plan["items"].reverse()
+        self.assertEqual(result, improvement.remediation_candidates(plan, records))
+        self.assertEqual(plan["packages"], [])
+        eligible["route"] = "RECHECK"
+        self.assertEqual([r["propositionId"] for r in improvement.remediation_candidates(plan, records)], ["b"])
+        second["route"] = "RECHECK"
+        self.assertEqual(improvement.remediation_candidates(plan, records), [])
+
+
 class RoutingTests(unittest.TestCase):
     def test_resolution_throughput_keeps_observations_distinct_from_defects(self):
         projection = {"baseCommit": "commit", "asOf": "2026-12-17", "evidenceValidationPerformed": True,
@@ -372,6 +405,51 @@ class FindingLedgerTests(unittest.TestCase):
         self.assertFalse(result["closureVerified"])
         del h["item"]["findings"][0]["resolutionEvidence"]
         self.assertEqual(mod.finding_ledger.build(p, rows, history)["observations"][0]["correctionCandidates"],[])
+
+    def test_explicit_correction_mapping_tracks_changed_text_without_closure(self):
+        import copy
+        p, rows, history = self.make()
+        origin = history["lk-test"][0]
+        origin["resultSha256"] = "a" * 64
+        finding = origin["item"]["findings"][0]
+        h = copy.deepcopy(origin)
+        h.update(reference="review/edit.json", phase="IMPROVEMENT",
+                 resultSha256="b" * 64, completedAt="2026-12-13T11:00:00Z",
+                 actor={"role": "IMPROVER", "sessionId": "writer"})
+        h["item"].update(outputSha256="b", changeKind="SUBSTANTIVE")
+        g = h["item"]["findings"][0]
+        g.update(id="f2", explanation="Rewritten duty", resolution="RESOLVED",
+                 resolutionNote="Synthetic correction", resolutionEvidence=["e1"])
+        mapping = {"observationId": "lf-" + mod.queue.sha([origin["reference"], "lk-test", "f1"]),
+                   "originResultReference": origin["reference"],
+                   "originResultSha256": origin["resultSha256"],
+                   "originFindingId": "f1", "originFindingSha256": mod.queue.sha(finding),
+                   "improvementFindingId": "f2"}
+        h["item"]["findingMappings"] = [mapping]
+        history["lk-test"].append(h)
+        p["records"][0]["propositionDigest"] = "b"
+
+        def observation():
+            return mod.finding_ledger.build(p, rows, history)["observations"][0]
+
+        obs = observation()
+        candidate, = obs["correctionCandidates"]
+        self.assertEqual(candidate["mappingBasis"], "EXPLICIT_IMPROVEMENT_MAPPING")
+        self.assertEqual(candidate["findingSha256"], mod.queue.sha(g))
+        self.assertEqual(candidate["resultSha256"], h["resultSha256"])
+        self.assertTrue(candidate["currentDigestMatches"])
+        self.assertFalse(obs["closureVerified"])
+        g["resolution"] = "BOUNDED"
+        self.assertEqual(observation()["state"], "BOUNDED_CORRECTION_UNVERIFIED")
+        g["resolution"] = "OPEN"
+        self.assertEqual(observation()["correctionCandidates"][0]["proposedResolution"], "OPEN")
+        self.assertFalse(observation()["closureVerified"])
+        p["records"][0]["propositionDigest"] = "c"
+        self.assertFalse(observation()["correctionCandidates"][0]["currentDigestMatches"])
+        # An invalid explicit mapping cannot silently fall back to matching text.
+        mapping["originFindingSha256"] = "0" * 64
+        g.update(explanation=finding["explanation"], resolution="RESOLVED")
+        self.assertEqual(observation()["correctionCandidates"], [])
 
     def resolution_fixture(self):
         import copy

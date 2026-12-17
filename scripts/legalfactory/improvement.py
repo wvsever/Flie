@@ -131,6 +131,28 @@ def finding_targets(items):
     return sorted(targets.values(), key=lambda t: (t["propositionId"], t["observationId"]))
 
 
+def remediation_candidates(plan, records):
+    """Expose the existing planner's eligible corrections, not claimable packages.
+
+    The same complete gates decide IMPROVE in explicit and global planning.
+    Consumers must still define a pinned package and run remediation.plan.
+    """
+    candidates = []
+    for item in plan["items"]:
+        if item["route"] != "IMPROVE":
+            continue
+        targets = finding_targets([item])
+        candidates.append({
+            "propositionId": item["id"],
+            "propositionDigest": item["currentDigest"],
+            "priority": records[item["id"]]["priority"],
+            "constructionRelevance": item["constructionRelevance"],
+            "findingTargetsSha256": queue.sha(targets),
+            "findingObservationIds": [t["observationId"] for t in targets],
+        })
+    return sorted(candidates, key=lambda c: (c["priority"], c["propositionId"]))
+
+
 def validate_claim_mapping(result, claim):
     """Account for every authorized observation; a proposed disposition is not closure."""
     if "findingTargets" not in claim:

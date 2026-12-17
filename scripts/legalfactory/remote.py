@@ -716,7 +716,8 @@ def op_claim(ex, request, given):
     if package.get("scope", "").startswith("temporal:"):
         if p["role"] != "REVIEWER":
             raise invalid("temporal packages require an independent REVIEWER claim")
-        checked, _ = op_temporal_define(ex, request, {"assessmentIds": package["assessmentIds"]})
+        checked, _ = op_temporal_define(ex, request, {"assessmentIds": package["assessmentIds"]},
+                                        prepare_evidence=False)
         if checked["package"]["packageId"] != package["packageId"]:
             raise Refusal("STALE", "TEMPORAL_PACKAGE_CHANGED", "redefine the temporal package against current main")
     if package.get("scope", "").startswith("final-review:"):
@@ -859,7 +860,7 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         if pid not in records:
             raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
-    budget = ["--budget", str(p["budget"])] if "budget" in p else []
+    budget = ["--budget", str(p.get("budget", 24000))]
     if len(ids) == 1:
         pid = ids[0]
         out = tool_output(ex.tools.run("legal-context.py", "--proposition", pid, *budget), f"legal-context.py for {pid}")
@@ -885,7 +886,7 @@ def op_bundle_review(ex, request, given):
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
         args = ["--ids", *ids, "--output", str(out)]
-        if p.get("lean"):
+        if p.get("lean", True):
             args.append("--lean")
         if "withFindingsFrom" in p:
             paths = []
@@ -1011,7 +1012,7 @@ def op_remediation_plan(ex, request, given):
 
 
 def op_remediation_discover(ex, request, given):
-    """Find source-bound rechecks after acquisition/indexing, without making claims."""
+    """Find source-bound rechecks and current material correction candidates without making claims."""
     p = params(given, required={"asOf": date}, optional={"sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
     if p["asOf"] > ex.now().date().isoformat():
         raise invalid("asOf cannot lie in the future")
@@ -1021,7 +1022,12 @@ def op_remediation_discover(ex, request, given):
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
-    return {"affectedPropositions": len(data["items"]),
+    # An explicit source filter retains its original source-only contract.
+    extra = {}
+    if "sourceIds" not in p:
+        data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
+        extra["remediationCandidateCount"] = len(data["remediationCandidates"])
+    return {**extra, "affectedPropositions": len(data["items"]),
             "dispatchablePropositions": len(data["dispatchablePropositionIds"]),
             "nonDispatchablePropositions": len(data["nonDispatchablePropositionIds"]),
             "recheckPackages": data["recheckPackages"],
@@ -1651,7 +1657,7 @@ def temporal_original(root, snap, ident, context):
     return a
 
 
-def op_temporal_define(ex, request, given):
+def op_temporal_define(ex, request, given, *, prepare_evidence=True):
     """Pin explicit immutable historical assessments, at most one per proposition and ten per package."""
     p = params(given, required={"assessmentIds": TEMPORAL_ASSESSMENT_IDS})
     snap = ex.snapshot(False)
@@ -1671,7 +1677,18 @@ def op_temporal_define(ex, request, given):
     package = {"scope": scope, "packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
                "protocolVersion": version, "members": members, "size": len(members),
                "baseCommit": snap["baseCommit"], "assessmentIds": sorted(p["assessmentIds"]), "asOf": as_of}
-    return {"package": package}, {"package.json": dumps(package)}
+    result = {"package": package}
+    artifacts = {"package.json": dumps(package)}
+    if prepare_evidence:
+        manifest = temporal_attestation.prepare_review(ex.root, snap, package, selected, ctx)
+        artifacts["temporal-review.json"] = dumps(manifest)
+        result["temporalReview"] = {"artifact": "temporal-review.json",
+                                    "manifestSha256": manifest["manifestSha256"],
+                                    "assessmentCount": len(manifest["assessments"]),
+                                    "preparationBlockerCount": sum(len(a["preparationBlockers"])
+                                                                   for a in manifest["assessments"]),
+                                    "semanticApproval": False}
+    return result, artifacts
 
 
 def temporal_list(value, name):
