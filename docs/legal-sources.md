@@ -2902,3 +2902,11 @@ Original Dutch Official Journal documents from the Publications Office, hash-pin
 |---|---|---|---|---|---|---|
 | `eu-fgas-implementing-regulation-2024-2174` | [Commission Implementing Regulation (EU) 2024/2174, Dutch Official Journal original](https://publications.europa.eu/resource/cellar/8abd3b9d-698c-11ef-a8ba-01aa75ed71a1.0018.03/DOC_1) | fetch | LEGISLATION | VERIFIED | 44,377 | `082395c40e19c8d013f114793aeb8f3ad8697208d3c7436be928cc33200f425e` |
 | `eu-fgas-label-format-polish-correction-2025-1870` | [Commission Implementing Regulation (EU) 2025/1870, Dutch Official Journal original, Polish-language correction](https://publications.europa.eu/resource/cellar/437bad95-91cc-11f0-97c8-01aa75ed71a1.0018.03/DOC_1) | fetch | LEGISLATION | VERIFIED | 9,199 | `83fd19fd34125cfa5064e183f298b517beefbce692b55480a9a3307f7a89cc02` |
+
+## Reviewed acquisition batch 2026-12-16 (run 49749341749)
+
+Original acquisition: [Actions run 49749341749](https://github.com/wvsever/Flie/actions/runs/49749341749). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `child-labour-royal-decree-1993-03-11` | [Royal decree of 11 March 1993 concerning child labour, NUMAC 1993012160, Dutch Justel consolidation through 15 June 1999](https://www.ejustice.just.fgov.be/eli/besluit/1993/03/11/1993012160/justel) | browser | LEGISLATION | VERIFIED | 25533 | `d871906d2a1ba310b6e4d5435ec215d09ec871615a75ddeb1e4473a3f0ea9677` |

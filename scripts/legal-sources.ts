@@ -12723,6 +12723,17 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '83fd19fd34125cfa5064e183f298b517beefbce692b55480a9a3307f7a89cc02',
   },
+  {
+    id: 'child-labour-royal-decree-1993-03-11',
+    title:
+      'Royal decree of 11 March 1993 concerning child labour, NUMAC 1993012160, Dutch Justel consolidation through 15 June 1999',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1993/03/11/1993012160/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd871906d2a1ba310b6e4d5435ec215d09ec871615a75ddeb1e4473a3f0ea9677',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',

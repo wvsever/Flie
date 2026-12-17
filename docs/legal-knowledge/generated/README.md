@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1350. Passage ranges: 165339.
+Sources: 1351. Passage ranges: 165371.
 
 ## Extraction status
 
-- EXTRACTED: 1320
+- EXTRACTED: 1321
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -537,6 +537,7 @@ Sources: 1350. Passage ranges: 165339.
 | [Act of 21 March 2007 regulating the installation and use of surveillance cameras (camera act), Justel consolidated text](sources/camera-act-2007.md) | VERIFIED | EXTRACTED | 40 |
 | [Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or practice on paying wages in cash, Justel](sources/cash-wage-payment-royal-decree-2015-12-26.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile sites](sources/checkinatwork-amendment-royal-decree-2026-09-16.md) | FUTURE_EFFECTIVE | EXTRACTED | 18 |
+| [Royal decree of 11 March 1993 concerning child labour, NUMAC 1993012160, Dutch Justel consolidation through 15 June 1999](sources/child-labour-royal-decree-1993-03-11.md) | VERIFIED | EXTRACTED | 32 |
 | [Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim; arts. 1787-1799 repealed from 1 September 2027 by the Act of 22 July 2026 (art. 45), still applying to contracts concluded before unless the parties chose Book 7 (art. 49), Justel consolidated text](sources/civil-code-1804-contracts-part.md) | VERIFIED | EXTRACTED | 600 |
 | [Old Civil Code, Book III titles XIV to XX (arts. 2011 to 2281), incl. limitation and its interruption (arts. 2219 et seq., 2244, 2262bis), art. 2270 ten-year discharge of architects and contractors and art. 2277ter, Justel consolidated text](sources/civil-code-1804-limitation-part.md) | VERIFIED | EXTRACTED | 185 |
 | [Act of 28 April 2022 introducing Book 1 "General provisions" into the Civil Code, Justel text of the act (art. 3 transitional provisions, art. 5 commencement)](sources/civil-code-book-1-act-2022-04-28.md) | VERIFIED | EXTRACTED | 20 |
