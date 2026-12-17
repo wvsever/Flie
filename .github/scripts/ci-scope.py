@@ -40,6 +40,9 @@ ACQUISITION_MANIFEST = re.compile(
     r"docs/legal-acquisition-(?:(?:retry-)?[0-9]{4}-[0-9]{2}-[0-9]{2}|"
     r"reviewed-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?)\.json"
 )
+# Explicitly inspected candidate manifests with nonstandard descriptive names.
+# Do not generalize to arbitrary dated configuration or schema JSON.
+ACQUISITION_MANIFEST_EXACT = {"docs/legal-acquisition-2026-12-17-child-labour-amendment.json"}
 LEGAL_DOCS = {"docs/legal-sources.md", "docs/regulations.md", "docs/regulations-details.md"}
 
 
@@ -50,7 +53,8 @@ def classify(paths):
     for path in paths:
         if path == "docs/demo-guide.md":
             return "full"
-        if PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path) or ACQUISITION_MANIFEST.fullmatch(path):
+        if (PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path) or ACQUISITION_MANIFEST.fullmatch(path)
+                or path in ACQUISITION_MANIFEST_EXACT):
             mode = "legal"
         elif not (ROOT_MARKDOWN.fullmatch(path) or DOC_MARKDOWN.fullmatch(path)):
             return "full"
