@@ -507,6 +507,8 @@ def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
     the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
     A push router can classify its branch in one scan, before either execution lane is queued."""
+    if args.capabilities and (not args.branch or args.any):
+        raise SystemExit("--capabilities requires --branch and exact counts")
     fetch_main(args)
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
@@ -524,9 +526,13 @@ def cmd_pending(args):
                 out.write(f"pending={pending}\n")
         return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
+    read_only_needs_evidence = False
     for sha, _ in heads:
         for _, _, raw in requests_at(sha, answered):
-            counts[remote.lane_of(raw)] += 1
+            lane = remote.lane_of(raw)
+            counts[lane] += 1
+            if lane == "read-only" and not remote.lightweight_read_only(raw):
+                read_only_needs_evidence = True
     pending = (sum(counts.values()) if args.lane == "all" else
                counts["read-only"] + counts["serialized"] if args.lane == "core" else counts[args.lane])
     print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
@@ -534,6 +540,9 @@ def cmd_pending(args):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
             out.write(f"pending={pending}\nread_only={counts['read-only']}\nserialized={counts['serialized']}\n"
                       f"publication={counts['publication']}\n")
+            if args.capabilities:
+                out.write(f"read_only_needs_evidence={int(read_only_needs_evidence)}\n"
+                          f"request_commit={heads[0][0] if heads else ''}\n")
     return 0
 
 
@@ -776,6 +785,7 @@ def main(argv=None):
     s = sub.add_parser("pending")
     s.add_argument("--branch", help="one request branch (default: all)")
     s.add_argument("--any", action="store_true", help="existence only: pending=0 or 1, no exact lane counts")
+    s.add_argument("--capabilities", action="store_true", help="include setup requirements and pinned branch tip")
     s.add_argument("--first", help="prefer this branch for the existence check")
     s.set_defaults(fn=cmd_pending)
     s = sub.add_parser("report")
