@@ -122,6 +122,17 @@ class LegalContextTests(unittest.TestCase):
         self.assertIn("an empty section does not prove", rendered)
         self.assertIn("### example-royal-decree-2001 · Art. 1 · LEGISLATION", rendered)
 
+    def test_budget_omissions_keep_every_passage_locator(self):
+        target = ARCHIVE["example-act-1990"][2].passages[:1]
+        bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
+        entry = bundle["inbound"][0]
+        entry["passages"] = ["p-" + f"{i:024x}" for i in range(5)]
+        rendered = context.render(bundle, {}, "test", budget=1)
+        self.assertIn("Not shown: budget reached", rendered)
+        for passage in entry["passages"]:
+            self.assertIn(passage, rendered)
+        self.assertIn("retrieve all listed passages with source.passages", rendered)
+
     def test_guidance_target_gets_the_binding_article_it_cites(self):
         target = ARCHIVE["example-guidance"][0].passages
         bundle = context.gather({"example-guidance": target}, SOURCES, load, mentions())
