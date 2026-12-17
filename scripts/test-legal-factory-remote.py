@@ -7,6 +7,7 @@ propositions only; no network, no model, no corpus reads."""
 import argparse
 import copy
 import datetime
+import hashlib
 import importlib.util
 import json
 import os
@@ -82,6 +83,9 @@ class FakeTools:
         if script == "legal-review-package.py":
             out = pathlib.Path(args[args.index("--output") + 1])
             out.write_text("# bundle\n" + " ".join(args[args.index("--ids") + 1:args.index("--output")]) + "\n")
+            if "--index-output" in args:
+                pathlib.Path(args[args.index("--index-output") + 1]).write_text(json.dumps({
+                    "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), "bytes": len(out.read_bytes())}))
         return {"exitCode": 0, "stdout": f"{script} {' '.join(args)}\n", "stderr": "", "seconds": 0.0}
 
 
@@ -1657,6 +1661,9 @@ class ReadOperationsTest(Fixture):
         bundle = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)], "lean": True})
         raw = ex.store.read(remote.response_file(bundle["requestId"], "review-bundle.md")).decode()
         self.assertIn(pid(2), raw)
+        index = json.loads(ex.store.read(remote.response_file(bundle["requestId"], "review-bundle-index.json")))
+        self.assertEqual(index["sha256"], hashlib.sha256(raw.encode()).hexdigest())
+        self.assertEqual(index["bytes"], len(raw.encode()))
         unknown = self.send(ex, self.request("source.context", {"sourceId": "no-such-source",
                                                                 "passageIds": ["p-" + "1" * 24]}))
         self.assertEqual(unknown["status"], "NOT_FOUND")
@@ -1670,6 +1677,43 @@ class ReadOperationsTest(Fixture):
         self.assertEqual(found["result"]["passages"], ["passages/p-" + "1" * 24 + ".txt"])
         for call in self.tools.calls:
             self.assertTrue(all(isinstance(a, str) for a in call))
+
+    def test_review_bundle_navigation_uses_rendered_ranges_not_embedded_headings(self):
+        spec = importlib.util.spec_from_file_location("review_package_navigation_test", HERE / "legal-review-package.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        records = {pid(1): prop(1), pid(2): prop(2)}
+        passage = records[pid(1)]["evidence"][0]["passageId"]
+        records[pid(2)]["evidence"][0]["passageId"] = passage
+        fake = mock.Mock()
+        fake.read.side_effect = records.__getitem__
+        fake.proposition_digest.side_effect = DIGEST
+        fake.Archive.return_value.text.return_value = "Texte légal\n## fake heading\nFin."
+        with mock.patch.object(module.queue, "review_module", return_value=fake), \
+                mock.patch.object(module, "find", side_effect=lambda i: i), \
+                mock.patch.object(module, "passage_order", return_value=[passage]):
+            for lean in (True, False):
+                index = {}
+                data = module.bundle(list(records), lean=lean, checks=[], navigation=index)
+                self.assertEqual(data, module.bundle(list(records), lean=lean, checks=[]))
+                lines = data.split("\n")
+                def section(bounds):
+                    return "\n".join(lines[bounds[0] - 1:bounds[1]])
+                self.assertIn("Checks run", section(index["checksLines"]))
+                self.assertEqual(len(index["members"]), 2)
+                for member in index["members"]:
+                    self.assertTrue(section(member["lines"]).startswith("## " + member["id"]))
+                    self.assertIn(member["inputSha256"], section(member["lines"]))
+                    self.assertEqual(member["passages"], [["src-a", passage]])
+                self.assertEqual(len(index["passages"]), 1 if lean else 2)
+                if lean:
+                    self.assertIn("Each passage once", section(index["sharedHeaderLines"]))
+                else:
+                    self.assertNotIn("sharedHeaderLines", index)
+                for entry in index["passages"]:
+                    self.assertTrue(section(entry["lines"]).startswith("### src-a " + passage))
+                    self.assertIn("## fake heading", section(entry["lines"]))
+                self.assertEqual({i for entry in index["passages"] for i in entry["members"]}, set(records))
 
     def test_review_defaults_to_lean_and_preserves_explicit_verbose_mode(self):
         ex = self.runner()
