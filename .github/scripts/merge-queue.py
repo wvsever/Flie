@@ -108,7 +108,8 @@ def setting(name, default, low, high):
 INFRA_RETRIES = setting("INFRA_RETRIES", 2, 0, 5)
 # workflow_dispatch runs started for one head before the queue stops dispatching and reports instead.
 MAX_DISPATCHES = 3
-# A CI run queued or running longer than this no longer holds the rest of the queue.
+# A run waiting for a runner should not monopolize main. Running CI retains its longer reservation.
+CI_QUEUE_WAIT_MINUTES = setting("CI_QUEUE_WAIT_MINUTES", 10, 1, 120)
 CI_STUCK_MINUTES = setting("CI_STUCK_MINUTES", 120, 30, 1440)
 # An unanswered Factory publish.sync request is given up after this, and no longer holds the queue.
 FACTORY_GIVE_UP_MINUTES = setting("FACTORY_GIVE_UP_MINUTES", 240, 30, 1440)
@@ -141,7 +142,7 @@ SYNC_CI_GRACE_SECONDS = 180
 SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
 BATCH_SIZE = setting("BATCH_SIZE", 1, 1, 8)
 # Optional preparation is not an admitted integration. Do not reserve main indefinitely for it.
-BATCH_PREPARE_RESERVATION_SECONDS = setting("BATCH_PREPARE_RESERVATION_SECONDS", 120, 0, 600)
+BATCH_PREPARE_RESERVATION_SECONDS = setting("BATCH_PREPARE_RESERVATION_SECONDS", 60, 0, 600)
 # Match the batch preparation request's durable expiration; waiting is non-exclusive.
 BATCH_SYNC_WAIT_MINUTES = 10
 RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
@@ -464,7 +465,7 @@ FORMAT_REPAIR_MESSAGE = "style: repair Prettier formatting (merge queue)"
 FORMAT_REPAIR_ATTEMPTED = set()
 FORMAT_JOB_STEPS = {
     "Static and repository checks": "Audit, format, lint, type check, demo quota tests and repository checks",
-    "Legal formatting and repository checks": "Format legal JSON",
+    "Legal formatting and repository checks": "Check changed reduced-scope files with locked Prettier",
 }
 FORMAT_SUFFIXES = {".json", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".scss", ".html"}
 FORMAT_MAX_FILES = 12
@@ -1184,7 +1185,11 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         return "busy"
     if state == "pending":
         age = now() - parse_time(run["created_at"])
-        if age > datetime.timedelta(minutes=CI_STUCK_MINUTES):
+        # Release only the reservation, not the PR or its CI. A later exact-head green run
+        # still needs fresh ancestry, review and required-check validation before merging.
+        waiting_for_runner = run["status"] in {"queued", "requested", "waiting", "pending"}
+        limit = min(CI_QUEUE_WAIT_MINUTES, CI_STUCK_MINUTES) if waiting_for_runner else CI_STUCK_MINUTES
+        if age > datetime.timedelta(minutes=limit):
             mark(pr, "queue:waiting", f"CI run {run['html_url']} has been {run['status']} for "
                  f"{int(age.total_seconds() // 60)} min; no longer holding the queue", enabled)
             return "skip"

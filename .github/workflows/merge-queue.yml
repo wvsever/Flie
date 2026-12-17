@@ -56,6 +56,8 @@ jobs:
           SPECULATIVE_SYNC: ${{ vars.FLIE_MERGE_QUEUE_SPECULATIVE_SYNC }}
           # 1 disables integration batches; 2–8 bounds source PRs per protected merge.
           BATCH_SIZE: ${{ vars.FLIE_MERGE_QUEUE_BATCH_SIZE || '6' }}
+          # Optional preparation must yield to ordinary merges when its reservation expires.
+          BATCH_PREPARE_RESERVATION_SECONDS: ${{ vars.FLIE_MERGE_QUEUE_BATCH_PREPARE_RESERVATION_SECONDS }}
           # Local Git resource bounds; the existing soft admission budget is unchanged.
           QUEUE_GIT_MAX_FILES: ${{ vars.FLIE_MERGE_QUEUE_GIT_MAX_FILES }}
           QUEUE_GIT_TIMEOUT: ${{ vars.FLIE_MERGE_QUEUE_GIT_TIMEOUT }}
@@ -65,6 +67,8 @@ jobs:
           # publish.sync stops holding the queue (default 120 and 240).
           INFRA_RETRIES: ${{ vars.FLIE_MERGE_QUEUE_INFRA_RETRIES }}
           CI_STUCK_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_STUCK_MINUTES }}
+          # A queued runner is not active validation; release its main reservation sooner.
+          CI_QUEUE_WAIT_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_CI_QUEUE_WAIT_MINUTES }}
           FACTORY_GIVE_UP_MINUTES: ${{ vars.FLIE_MERGE_QUEUE_FACTORY_GIVE_UP_MINUTES }}
         run: python3 .github/scripts/merge-queue.py
       - name: Dispatch a follow-up reconcile when the job budget is exhausted
