@@ -313,6 +313,24 @@ class ScopeTests(unittest.TestCase):
         self.assertTrue(scope.browser_required("full", "pull_request"))
         scope.ROUTING.clear()
 
+    def test_stable_executable_is_browser_independent_but_mode_changes_are_not(self):
+        path = b".github/scripts/run-parallel.sh\0"
+        with patch.object(scope, "git", return_value=b":100755 100755 abc def M\0" + path):
+            self.assertEqual(scope.diff_mode("base"), "full")
+            self.assertEqual(scope.ROUTING["reason"], "FULL_PATHS")
+            self.assertFalse(scope.browser_required("full", "pull_request"))
+            self.assertFalse(scope.browser_required("full", "workflow_dispatch"))
+            self.assertTrue(scope.browser_required("full", "push"))
+        for raw in (b":100644 100755 abc def M\0" + path,
+                    b":100755 100644 abc def M\0" + path,
+                    b":000000 100755 000 def A\0" + path,
+                    b":100755 000000 abc 000 D\0" + path,
+                    b":100755 100755 abc def M\0.github/scripts/unknown.sh\0"):
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "full")
+                self.assertTrue(scope.browser_required("full", "pull_request"))
+        scope.ROUTING.clear()
+
     def test_raw_diff(self):
         event = {"pull_request": {"base": {"sha": "base"}, "head": {"sha": "head"}}}
         for raw, expected in (
