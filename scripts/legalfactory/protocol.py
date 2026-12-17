@@ -375,6 +375,28 @@ def writers(results, pid, digest):
     return out
 
 
+def writer_index(results):
+    """Exact independence index for a pinned, validated result population.
+    A successor is attributed to its writer for every digest, like writers()."""
+    by_digest, successors = {}, {}
+    for result in results:
+        if result["phase"] != "IMPROVEMENT":
+            continue
+        actor = result["actor"]["sessionId"]
+        for item in result["items"]:
+            output = item.get("outputSha256")
+            if output is not None and output != item["inputSha256"]:
+                by_digest.setdefault((item["propositionId"], output), set()).add(actor)
+            for successor in item.get("successorIds", []):
+                successors.setdefault(successor, set()).add(actor)
+    return by_digest, successors
+
+
+def indexed_writers(index, pid, digest):
+    by_digest, successors = index
+    return by_digest.get((pid, digest), set()) | successors.get(pid, set())
+
+
 def last_editor(results, pid, digest):
     """Session that last wrote `digest` for `pid` through a recorded improvement, or None if unrecorded."""
     editors = [(_instant(r["completedAt"]), r["actor"]["sessionId"]) for r in results if r["phase"] == "IMPROVEMENT"
