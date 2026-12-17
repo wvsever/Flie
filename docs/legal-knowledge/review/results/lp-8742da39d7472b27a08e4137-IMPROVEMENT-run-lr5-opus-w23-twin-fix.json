@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8742da39d7472b27a08e4137",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-twin-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9791896dc6703a63dc38bd3a814ec5f353e206d4",
+  "startedAt": "2026-12-17T00:44:17Z",
+  "completedAt": "2026-12-17T00:50:18Z",
+  "assigned": [
+    "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+    "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+    "lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2",
+    "lk-b18da5a6-5344-4612-a7f8-ac69c3d4e5f6",
+    "lk-bb1975b0-1d99-4c64-a964-52a9d4e5f6a7"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+      "inputSha256": "161218982f65c936e01c45bac88853535a2a7159733a6bf4102edc9f46bbb608",
+      "outputSha256": "e997d1a2ed29b65ec3c55fa8b77f1ebbc82c3ccdc38d64a3691b5224708db1ab",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] EXCEPTION_TO lk-5c0d8e29, which is now SPLIT into lk-8b23f3c7 (certificate holder's art. 6.1.9 § 2 duty) and lk-6ff34a47 (network operator's monthly reporting to VEKA). Retarget to the successor(s) the § 3 derogation really derogates from and bind dependency digests.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retarget EXCEPTION_TO to the successor(s) that § 3 derogates from; bind their digests.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Confirmed: art. 6.1.9 § 3 ('In afwijking van paragraaf 2 kan het VEKA ... beslissen dat de geproduceerde elektriciteit niet hoeft te worden gemeten. In die gevallen wordt de opgewekte hoeveelheid elektriciteit geschat door het VEKA.') lifts the measurement that § 2, first sentence puts on the certificate holder ('meet de certificaatgerechtigde de in de productie-installatie opgewekte elektriciteit'), held in lk-8b23f3c7. EXCEPTION_TO retargeted to lk-8b23f3c7 and its digest bound. No edge to lk-6ff34a47: § 3 does not say what remains of the network operator's report of 'door hem gevalideerde meterstanden' when VEKA dispenses with measurement; that stays unknown, as lk-6ff34a47 itself states. Dated limitation added.",
+          "resolutionEvidence": ["p-2daf60f06ffb32349bdc767a", "p-62ba0e626f5e7bac1944ca34"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee5bfec3390607e8faf7d0ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c76c767d4ec196f4e06f9fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8b23f3c7-97d6-4ab8-920e-be9453c45ddc": "0cd205017d8f66643cfb05aa2234acb217afb7597e214f872cd65a76c2d5148c"
+      },
+      "unreadSources": ["VEKA decisions under art. 6.1.9 § 3 (not archived)"],
+      "notes": "Art. 6.1.9 version 1414441 (from 1 January 2021, no future version) re-read in full. EXCEPTION_TO retargeted from split lk-5c0d8e29 to lk-8b23f3c7 only; graph shows no DEPENDENCY_ON_INACTIVE."
+    },
+    {
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "inputSha256": "0afabe6984e07d5d0b270d626af41eaf7c611a9f7ab8113c3b4f754df1a48256",
+      "outputSha256": "35ca45b16298b8b6ff2a6347177c371b628f70df184d80e6816fc77abd293ff1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[orchestrator run-lr5-orchestrator] 2027 version of the five-year repeat-premium bar; twin lk-9f291f8a was corrected to say which premiums closed on 28 February 2026 and that art. 6.4.1/2 § 2 still lets associations of co-owners apply for common parts. Apply the same correction to the 2027 version.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the closing dates of the art. 6.4.1/1 and 6.4.1/5 premiums and the continuing art. 6.4.1/2 § 2 route for associations of co-owners.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archived texts: art. 6.4.1/5 (version 1536097 from 1 January 2026) ends 'De premies, vermeld in dit artikel, kunnen uiterlijk tot 28 februari 2026 worden aangevraagd.'; art. 6.4.1/1 (1536065) sets amounts only for applications up to 28 February 2026; art. 6.4.1/2 § 2, third paragraph, 1° (1536095) applies the art. 6.4.1/1 § 2 premiums to applications by associations of co-owners for common parts filed from 1 March 2026. None of these articles has a future version and the decree of 29 May 2026 (arts. 17 and 18) amends only arts. 6.4.1/5/2 and 6.4.1/6 § 5, so the same periods hold for the 2027 version of § 3, which is unchanged. Three timing items added with evidence e4-e6; stale review set to null.",
+          "resolutionEvidence": [
+            "p-d7f10e3f5ed7f7517edec9e2",
+            "p-893a202e173824c08b9cbd68",
+            "p-2a6a4f4d9a382749bbaf7847",
+            "p-ca73309b2420e30882c78401"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 6.4.1/6 version 1545978, arts. 6.4.1/1, 6.4.1/2, 6.4.1/5 (from 1 January 2026, no future version) and arts. 17, 18, 66 and 69 of the decree of 29 May 2026 re-read. Aligned with twin lk-9f291f8a."
+    },
+    {
+      "propositionId": "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+      "inputSha256": "80165f31e689a1090f49a3453458eac85f504ec14d680065ebf9343e55fb4f1b",
+      "outputSha256": "e4811339ece83a617f8e3231a4a31336524c108ff5dd772fe8b3bfb6895fa126",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[orchestrator run-lr5-orchestrator] 2027 version of art. 6.4.1/6 § 5; twin lk-c9514efe was corrected to limit the § 5/1 derogation to invoices dated 1 July 2022 to 30 June 2024, applied for within 24 months. Check whether the 2027 version keeps § 5/1 and apply the same limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "If § 5/1 is kept in the 2027 version, limit the derogation to its invoice period and application window.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: version 1545978 of art. 6.4.1/6 (from 1 January 2027) keeps § 5/1 unchanged, including 'De premies, vermeld in artikel 6.4.1/1/6, kunnen alleen worden uitbetaald voor facturen die zijn gedateerd in de periode 1 juli 2022 tot en met 30 juni 2024. De premie kan worden aangevraagd tot 24 maanden volgende op de factuurdatum.' Quoted as e8 and the exception now states the limit and that the derogation cannot be used for applications after 30 June 2026. Stale review set to null.",
+          "resolutionEvidence": ["p-340f1787b5a6bce02506ad24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 6.4.1/6 version 1545978 re-read in full: § 5/1 unchanged. Aligned with twin lk-c9514efe."
+    },
+    {
+      "propositionId": "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+      "inputSha256": "bf61752151b7210c31e4762aea8539ca34c1b6462bf8150d23a7f06012b2a9be",
+      "outputSha256": "6b93b747a65697947781dcfcbb7ceaa8bb25fe156f17ed56feec38e71ba39543",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[orchestrator run-lr5-orchestrator] 2027 version of art. 6.4.1/6 § 6 (housing-company exclusion); twin lk-886f278a was corrected to name the excluded premiums and their application windows. Apply the same.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the excluded premiums and state their application windows.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: § 6 is unchanged in version 1545978. The premium articles it names have one archived version each with no future version and are not amended by the decree of 29 May 2026: art. 6.4.1/1 sets amounts up to 28 February 2026; art. 6.4.1/1/1 has rows for applications from 1 March 2026 to 31 December 2027; art. 6.4.1/1/4 payment requests run to twelve months after a five-year EPC period; art. 6.4.1/1/5 covers investments invoiced 2021-2024 with a 24-month invoice window; art. 6.4.1/1/6 is limited by § 5/1 of the 2027 version (invoices 1 July 2022-30 June 2024, 24 months). Title, actor, action, condition and four timing items aligned with the twin, with evidence e4-e11; stale review set to null.",
+          "resolutionEvidence": [
+            "p-e750025e269678049f07e8e4",
+            "p-648b5d0470274538d4c83dad",
+            "p-813471889569088b03547deb",
+            "p-4392e24cce9dc9abb9732827",
+            "p-c8c22825c5901228700013bb",
+            "p-340f1787b5a6bce02506ad24"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-813471889569088b03547deb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Flemish Housing Code 2021 art. 4.40 (archived, not bound as evidence)"],
+      "notes": "Art. 6.4.1/6 version 1545978 § 6 and §5/1 and arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/1/4, 6.4.1/1/5 re-read; aligned with twin lk-886f278a. Art. 4.40 Flemish Housing Code not bound."
+    },
+    {
+      "propositionId": "lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2",
+      "inputSha256": "d9cbbae503231587213bd26fe736a26200bb262b9bdda5b8ab5bcf190b9e79ba",
+      "outputSha256": "f19948d883ad774d11892c8081ddd6eb005eb86c9ec17706cf3f21166b4371c8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[orchestrator run-lr5-orchestrator] MODALITY/ACTOR: art. 3.1.62 § 2 is a definition serving the gas-connection restriction of Energy Decree art. 4.1.16/1, not a developer's duty; twins lk-d1b8049e (§ 1) and lk-b2ea670d (§ 3) were recast as definitions. Recast it the same way, with the scope and the current thresholds (not 'historical').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Recast as a definition applied by the gas distribution network operator under art. 4.1.16/1, state the scope and the current 5-unit threshold.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: § 2 reads 'Een nieuw groot appartementsgebouw, vermeld in artikel 4.1.16/1 van het Energiedecreet van 8 mei 2009, is een hoofdzakelijk residentieel gebouw: ...' with thresholds of 25, 15 and 5 building units for permit applications from 1 January 2021, 2022 and 2023; Energy Decree art. 4.1.16/1 (version 1490000 from 1 January 2025) addresses the gas distribution network operator. Art. 3.1.62 has one archived version (1454217, no end date, no future version), so the 5-unit threshold is current. Recast actor, action, title, conditions (scope from art. 4.1.16/1), timing and quantities; removed the limitation calling the thresholds historical; added DEFINES lk-d3d15e59 (schema 1.2.0) with its digest bound.",
+          "resolutionEvidence": ["p-5fbe9d7b1a32c3a4e823810d", "p-2fe9eb14015243bfad0b59f3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fbe9d7b1a32c3a4e823810d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe9eb14015243bfad0b59f3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324": "26a03826e835f10091d4fa3b198df3c504b767b61945bfe6f97309fbd50f3261"
+      },
+      "unreadSources": [],
+      "notes": "Art. 3.1.62 version 1454217 and Energy Decree art. 4.1.16/1 version 1490000 re-read; recast as a definition like twins lk-d1b8049e and lk-b2ea670d."
+    },
+    {
+      "propositionId": "lk-b18da5a6-5344-4612-a7f8-ac69c3d4e5f6",
+      "inputSha256": "e75f776f79e2424ed7e4aa7d554ef1e5cee422451d3f50893c341f01f5074ae6",
+      "outputSha256": "b9bc1f2e245e5e9c7b62c2be067f5ed8e17f86f1df8fe231a45a48b0b7ec8b17",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[orchestrator run-lr5-orchestrator] art. 3.1.12 sits in the same subsection as art. 3.1.14; twin lk-d77ad20e was corrected to add the art. 3.1.9 exclusion (independence rules do not apply to network operators' production and supply activities under the listed instruments). Check whether art. 3.1.9 covers art. 3.1.12 and add it if so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 3.1.9 exclusion if it covers art. 3.1.12.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in part: the archived table of contents places arts. 3.1.9 to 3.1.20 (art. 3.1.12 included) in 'Onderafdeling IV. De voorwaarden betreffende de beheersmatige en juridische onafhankelijkheid van de netbeheerder ...', and art. 3.1.9 excludes 'De voorwaarden die in deze onderafdeling worden opgelegd' for the network operators' production and supply activities under the listed instruments. Added as an exception with evidence e2. Because the exclusion is framed by the operator's activities and art. 3.1.12 caps third parties' capital holdings, the record states that how it limits the 30% ceiling is not settled by the text (unknown).",
+          "resolutionEvidence": ["p-666d452db2a1e0e9299d974d", "p-b18da5a65344d61297f8ac69"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b18da5a65344d61297f8ac69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-666d452db2a1e0e9299d974d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energy Decree arts. 4.1.7 and 4.1.22, Act of 29 April 1999 art. 11 technical regulation and Act of 12 April 1965 art. 15/5undecies code of conduct (not read for the art. 3.1.9 exclusion)"
+      ],
+      "notes": "Arts. 3.1.9 to 3.1.13 and 3.2.7 and the archived table of contents re-read; exclusion added with its uncertain reach stated."
+    },
+    {
+      "propositionId": "lk-bb1975b0-1d99-4c64-a964-52a9d4e5f6a7",
+      "inputSha256": "7030079709908f0c4e060c2e5bfc17d97aa5b68ec294431202e010469735ce6b",
+      "outputSha256": "1354ca6e02496c6728f5b38e8612e71e1cf3d15ae67103e86014de9b8cc933a9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[orchestrator run-lr5-orchestrator] the art. 6.1.4 § 3 solar exemption; art. 6.1.4 was split into lk-59a17a7d and lk-75bef8f9. Add EXCEPTION_TO edges to the successor(s) it actually exempts from, if the text supports it, with dependency digests.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add EXCEPTION_TO to the successors of art. 6.1.4 § 1 that § 3 exempts.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Confirmed: § 3 ('De verplichting, vermeld in § 1, is niet van toepassing voor installaties die elektriciteit opwekken uit zonne-energie.') disapplies § 1 as a whole, which holds both the initial accredited inspection report above 200 kW (lk-59a17a7d) and the new report every two years above 1 MW (lk-75bef8f9). EXCEPTION_TO added to both (schema 1.2.0), digests bound; actor and action now name the exempted duties.",
+          "resolutionEvidence": ["p-bb1975b01d992c64b96452a9", "p-dda0a1446e55b24081bdce2d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-59a17a7d-5a42-47c1-a152-b150c669aa3e": "83b5b3f284676aeb2e89d5e871c19de64d498535d3813e94cc13c6663e1551c1",
+        "lk-75bef8f9-134e-4dc6-9bf8-8c72f549d393": "d03b4d3255a606712029bddca87b1425ea905195d764c35eab72459ff9909101"
+      },
+      "unreadSources": [],
+      "notes": "Art. 6.1.4 version 1414436 (no future version) re-read; EXCEPTION_TO both § 1 successors."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 75.1,
+      "detail": "exit 0; 8500 propositions; no error; assigned records only NOT_YET_IN_FORCE warnings for the 2027 versions (lk-8048817a, lk-51506d46, lk-d33d491d)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 8500 records, 2403 edges, 0 errors, 19 warnings (none DEPENDENCY_ON_INACTIVE, none on assigned records), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w23/stage-fix/run-lr5-opus-w23-twin-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

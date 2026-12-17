@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2",
   "kind": "definition",
-  "title": "Large predominantly residential apartment building permit-date thresholds",
+  "title": "Energiebesluit art. 3.1.62, § 2: definition of a new large apartment building for the gas-connection restriction of Energy Decree art. 4.1.16/1 (predominantly residential building with at least 25, 15 or 5 building units by permit-application date; currently at least 5)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -45,29 +45,62 @@
       "versionStart": "2022-09-10",
       "versionEnd": "",
       "quote": "3° waarvoor de aanvraag tot het verkrijgen van een omgevingsvergunning voor het verkavelen van gronden of voor stedenbouwkundige handelingen wordt ingediend vanaf 1 januari 2023 en dat tenminste vijf gebouweenheden omvat."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-2fe9eb14015243bfad0b59f3",
+      "versionId": "1490000",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 4.1.15 en artikel 4.1.16, kan elke aardgasdistributienetbeheerder bij nieuwe grote verkavelingen, grote groepswoningbouwprojecten of grote appartementsgebouwen, waarvan de omgevingsvergunning voor het verkavelen van gronden of voor stedenbouwkundige handelingen vanaf 1 januari 2021 is aangevraagd, alleen nog voorzien in een aansluiting op het aardgasdistributienet in geval van collectieve verwarming via warmte-krachtkoppeling of in combinatie met een hernieuwbare-energiesysteem als hoofdverwarming."
     }
   ],
   "actor": {
-    "text": "Developer or building client",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Gas distribution network operator applying the connection restriction of Energy Decree art. 4.1.16/1 to apartment-building projects of building clients (bouwheren) and developers; the definition itself imposes no duty on the developer or building client",
+    "evidenceIds": ["e1", "e5"]
   },
   "action": {
-    "text": "Classify predominantly residential new apartment building under the permit-date thresholds",
+    "text": "Treat a new predominantly residential building as a 'large apartment building' for Energy Decree art. 4.1.16/1 when its number of building units reaches the threshold that applies on the date the permit for subdivision or urban-planning works is applied for (definition, not an obligation)",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The building is a new, predominantly residential building (hoofdzakelijk residentieel gebouw) for which an environmental permit for subdivision or urban-planning works is applied for. 'Predominantly residential' is not defined in art. 3.1.62 and stays unknown here.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Scope: Energy Decree art. 4.1.16/1 (version from 1 January 2025) concerns new large subdivisions, group-housing projects and apartment buildings whose permit was applied for from 1 January 2021; for them the gas distribution network operator may connect to the gas network only for collective heating via CHP or combined with a renewable energy system as main heating.",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Art. 4.1.16/1 covers permits applied for from 1 January 2021, so the 25-unit threshold applies only to applications filed in 2021 and the 15-unit threshold to applications filed in 2022; for applications filed from 1 January 2023 the threshold is 5 building units. These thresholds are in force: art. 3.1.62 has one archived version (from 10 September 2022) with no end date and no future version.",
+      "evidenceIds": ["e2", "e3", "e4", "e5"]
+    }
+  ],
   "quantities": [
     {
-      "text": "At least 25 units from 1 January 2021, 15 from 1 January 2022 and 5 from 1 January 2023.",
-      "evidenceIds": ["e1", "e2", "e3", "e4"]
+      "text": "At least 25 building units for permit applications filed from 1 January 2021, at least 15 for applications filed from 1 January 2022 and at least 5 for applications filed from 1 January 2023.",
+      "evidenceIds": ["e2", "e3", "e4"]
     }
   ],
   "limitations": [
     "Archived article 3.1.62., publisher version 1454217; start metadata 2022-09-10T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
     "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
-    "Historical version-specific thresholds, not a standalone current-law construction prohibition."
+    "Definition for Energy Decree art. 4.1.16/1 only (record lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324); not a standalone construction prohibition or a duty to install a particular heating system. Large subdivisions and group-housing projects are defined in § 1 (lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18) and the eligible renewable systems in § 3 (lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32).",
+    "LR5 improvement 2026-12-17: recast, like its twins lk-d1b8049e (§ 1) and lk-b2ea670d (§ 3), from a developer's classification duty to a definition applied by the gas distribution network operator under Energy Decree art. 4.1.16/1 (e5, version 1490000 from 1 January 2025); stated the scope and the current thresholds (5 units from 1 January 2023) instead of calling them historical, removed the old limitation that called them historical, and added a DEFINES edge to lk-d3d15e59 (schema 1.2.0). Art. 3.1.62 is not amended by the decree of 29 May 2026."
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEFINES",
+      "target": "lk-d3d15e59-e5ce-4a2d-b261-cf4a66a79324",
+      "evidenceIds": ["e1", "e5"],
+      "note": "Art. 3.1.62, § 2 defines the 'nieuw groot appartementsgebouw' used in Energy Decree art. 4.1.16/1 ('grote appartementsgebouwen')."
+    }
+  ]
 }
