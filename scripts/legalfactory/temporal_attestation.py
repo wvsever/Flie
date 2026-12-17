@@ -237,6 +237,7 @@ def prepare_review(root, snap, package, selected, context):
                     "authority": source.get("authority"),
                     "status": source.get("status"),
                     "indexedRowSha256": queue.sha(row),
+                    "indexPath": str(path.relative_to(root)),
                 }
                 # Legacy rows can carry source metadata; do not silently
                 # override conflicting declarations with the registry.
@@ -277,10 +278,20 @@ def prepare_review(root, snap, package, selected, context):
                       or binding["versionId"] != e.get("versionId")):
                     blockers.append({"code": "PASSAGE_BINDING_MISMATCH", "propositionId": ident,
                                      "evidenceId": e.get("id"), "passageId": passage_id})
+                elif binding["status"] != "VERIFIED":
+                    blockers.append({"code": "SOURCE_NOT_VERIFIED", "sourceId": binding["sourceId"],
+                                     "passageId": passage_id})
+        review_sources = {s["sourceId"]: s["sourceSha256"] for s in entry["originalResultSourceSnapshot"]}
         for passage in entry["originalReviewedPassages"]:
             passage_id = passage["passageId"]
             if passage_id not in rows:
                 blockers.append({"code": "REVIEW_PASSAGE_MISSING", "passageId": passage_id})
+            else:
+                binding = rows[passage_id]
+                if (not binding["metadataConsistent"] or
+                        review_sources.get(binding["sourceId"]) != binding["sourceSha256"] or
+                        not binding["sourceSha256"]):
+                    blockers.append({"code": "REVIEW_PASSAGE_BINDING_UNVERIFIED", "passageId": passage_id})
         entry["preparationBlockers"] = blockers
         entry["reviewStatus"] = "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED"
 
