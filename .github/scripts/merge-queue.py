@@ -1509,6 +1509,51 @@ def prefile_next(head, ordered, prefiles):
         return
 
 
+POLICY_PATHS = (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
+                ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
+                ".github/scripts/merge-queue-git.py",
+                ".github/workflows/merge-queue.yml",
+                "scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
+                "scripts/legalfactory/priority.py")
+
+
+def policy_tree_matches(sha, paths, root, previous, verified, prefix=""):
+    """Verify only trusted policy paths; reuse directories by immutable Git tree ID."""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        return False
+    if previous.get(prefix) == sha:
+        return True
+    tree = api("GET", f"/git/trees/{sha}")
+    if tree.get("sha") != sha or tree.get("truncated") is not False:
+        return False
+    entries = {}
+    for entry in tree["tree"]:
+        name = entry["path"]
+        if name in entries:
+            return False
+        entries[name] = entry
+    groups = {}
+    for path in paths:
+        name, _, tail = path.partition("/")
+        groups.setdefault(name, []).append(tail)
+    for name, tails in groups.items():
+        entry = entries.get(name, {})
+        child = prefix + name
+        identity = entry.get("sha", "")
+        if tails == [""]:
+            if entry.get("type") != "blob" or entry.get("mode") not in ("100644", "100755"):
+                return False
+            content = (root / child).read_bytes()
+            local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+            if identity != local:
+                return False
+        elif (entry.get("type") != "tree" or entry.get("mode") != "040000" or
+              not policy_tree_matches(identity, tails, root, previous, verified, child + "/")):
+            return False
+    verified[prefix] = sha
+    return True
+
+
 def policy_changed(verified, observed_base=None):
     """Yield to a fresh checkout after trusted queue implementation changes."""
     if os.environ.get("QUEUE_RELOAD") != "true":
@@ -1517,18 +1562,16 @@ def policy_changed(verified, observed_base=None):
     if base == verified.get("base"):
         return False
     root = Path(__file__).resolve().parents[2]
-    for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
-                 ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
-                 ".github/scripts/merge-queue-git.py",
-                 ".github/workflows/merge-queue.yml",
-                 "scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
-                 "scripts/legalfactory/priority.py"):
-        content = (root / name).read_bytes()
-        local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
-        if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
-            notice("Trusted queue policy changed on main; yielding to a fresh worker")
-            return True
-    verified["base"] = base
+    # The commit and nonrecursive tree objects are immutable. On ordinary
+    # legal-data merges, unchanged policy directories need no further reads.
+    commit = api("GET", f"/git/commits/{base}")
+    previous = verified.get("trees", {})
+    next_trees = dict(previous)
+    if (commit.get("sha") != base or
+            not policy_tree_matches(commit["tree"]["sha"], POLICY_PATHS, root, previous, next_trees)):
+        notice("Trusted queue policy changed or could not be verified on main; yielding to a fresh worker")
+        return True
+    verified.update(base=base, trees=next_trees)
     return False
 
 
