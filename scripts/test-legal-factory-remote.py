@@ -1073,6 +1073,40 @@ class AssessmentTest(Fixture):
         repeated = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
         self.assertEqual(ex.stored_json(repeated["requestId"], "temporal-review.json"), manifest)
 
+        from legalfactory import source_dependencies
+        temporal_edge = {"id": "sd-temporal", "from": {"sourceId": "src-a", "sourceSha256": HEX},
+                         "relationship": "COMMENCEMENT", "mentionedDates": ["2026-01-01"]}
+        other_edge = {"id": "sd-other", "from": {"sourceId": "src-a", "sourceSha256": HEX},
+                      "relationship": "ARTICLE_REFERENCE"}
+        report = {"edges": [temporal_edge, other_edge], "diagnostics": [{"edgeId": "sd-other"}],
+                  "propositions": [{"propositionId": pid(1), "candidates": [
+                      {"edgeId": "sd-temporal"}, {"edgeId": "sd-other"}]}],
+                  "processing": {"analysed": 1}}
+        with mock.patch.object(source_dependencies, "discover", return_value=report) as scan:
+            extended = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id], "sourceLeadLimit": 1})
+            scan.assert_called_once_with(ex.root, ["src-a"], [pid(1)])
+        leads = ex.stored_json(extended["requestId"], "temporal-source-leads.json")
+        self.assertEqual(leads["manifestSha256"], manifest["manifestSha256"])
+        self.assertEqual(leads["leadSha256"], queue.sha({
+            k: v for k, v in leads.items() if k != "leadSha256"}))
+        self.assertEqual(leads["report"]["edges"], [temporal_edge])
+        self.assertEqual(leads["report"]["propositions"][0]["candidates"], [{"edgeId": "sd-temporal"}])
+        self.assertNotIn("processing", leads["report"])
+        self.assertEqual(leads["inboundAmendmentCoverage"], "NOT_ESTABLISHED")
+        self.assertFalse(leads["semanticApproval"])
+        with mock.patch.object(source_dependencies, "discover", return_value=report):
+            larger = {**manifest, "sources": {**manifest["sources"],
+                      "src-z": manifest["sources"]["src-a"], "missing": None}}
+            bounded = t.prepare_source_leads(ex.root, larger, 1)
+            self.assertEqual(bounded["skippedSources"], [
+                {"sourceId": "missing", "reason": "SOURCE_DIGEST_MISSING"},
+                {"sourceId": "src-z", "reason": "SOURCE_SCAN_LIMIT"}])
+        with mock.patch.object(source_dependencies, "discover", return_value={
+                **report, "edges": [{**temporal_edge, "from": {
+                    "sourceId": "src-a", "sourceSha256": "0" * 64}}]}):
+            with self.assertRaisesRegex(ValueError, "source lead origin differs"):
+                t.prepare_source_leads(ex.root, manifest, 1)
+
         # Preparation remains diagnostic when a candidate row is unavailable.
         snap = ex.snapshot(False)
         ctx = remote.temporal_context(ex.root, snap)
