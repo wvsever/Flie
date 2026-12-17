@@ -1,0 +1,787 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-044c434a76134aa41133afeb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-044c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "96255bc246421c99e810c6425fcb8932f67a227e",
+  "startedAt": "2026-12-16T23:22:11Z",
+  "completedAt": "2026-12-16T23:32:25Z",
+  "assigned": [
+    "lk-8efb29d3-b4d3-47b7-be05-0a364ab0b16e",
+    "lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb",
+    "lk-be47b4a6-056a-4047-b7de-85332da2b5f4",
+    "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+    "lk-f41505b0-5674-4956-babe-02597df3733a"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error; warnings only DEPENDENCY_ON_INACTIVE for seven unassigned records that DEPENDS_ON the split original lk-97ada61c (retarget to lk-b35272e3)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors; same DEPENDENCY_ON_INACTIVE warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w22/stage-imp/run-lr5-opus-w22-044c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  },
+  "items": [
+    {
+      "propositionId": "lk-8efb29d3-b4d3-47b7-be05-0a364ab0b16e",
+      "inputSha256": "b767c003a691f53c028591e2e18245c47d782486cdf4c71f898be5f3b8dd2611",
+      "outputSha256": "1b5ed534f9753e011989abed38f5968ff718d0c0976426d1e8e3101a34ae480d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The exceptions array is empty, but art. 15.1.6 (version from 30 April 2007, same title, read in the archived text) excludes the whole title, and so these preventive and remedial duties, for damage or threats caused by war, riot or an exceptional, inevitable and irresistible natural phenomenon (§ 1), activities mainly serving national defence (§ 2) or exclusively protection against natural disasters (§ 3), damage from an emission, event or incident before 30 April 2007 or from a specific activity ended before that date, damage where more than thirty years have passed (§ 4), nuclear and oil-convention incidents (§§ 5-6), and diffuse pollution unless a causal link to individual operators can be established (§ 7). The timing claim 'in force from 30 April 2007' without the § 4 temporal exclusion lets a user apply the duties to historical contamination.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add exceptions citing art. 15.1.6 §§ 1-7 (at minimum §§ 1, 4 and 7, quoted from the archived text) and, if useful, the 15.1.5 limitation; keep the definition-based conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors (lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7, lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9) state the art. 15.1.6 exclusions as exceptions: § 1 (war, riot, exceptional natural phenomenon), §§ 2-3 (defence, natural-disaster protection), § 4, 1°-3° (before 30 April 2007, specific activity ended before that date, more than thirty years), §§ 5-6 (nuclear and oil conventions) and § 7 (diffuse pollution only with a causal link), each quoted from the archived article (version from 30 April 2007).",
+          "resolutionEvidence": [
+            "p-3103376ea0b3108c501eeabf",
+            "p-fd7de6f0eb686c0394a477d8",
+            "p-67d38bbbe2cfe71506e24860",
+            "p-0df936122212520ae32b3991",
+            "p-47ddfc217f20cc93e0caa41b",
+            "p-713aefa0769ee03822baa11c",
+            "p-ea9511064bca33ee90bae166"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The record joins two triggers (imminent threat: arts. 15.2.1-15.2.2; damage occurred: art. 15.3.1 with 15.3.3) and five duties. Same actor and authority, so not blocking, but the threat and damage duties are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Consider splitting into a threat record (arts. 15.2.1-15.2.2) and a damage record (arts. 15.3.1 and 15.3.3), or explain the non-split in limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as both reviewers proposed: lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7 holds the imminent-threat duties (arts. 15.2.1-15.2.2), lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9 the duties after damage (arts. 15.3.1 and 15.3.3).",
+          "resolutionEvidence": [
+            "p-0b81c2a4010576ad01c9ee1a",
+            "p-20cc7c1f69aa6668b1f5a6ad",
+            "p-39b6617e7acff04c999b57e9",
+            "p-d199f264b09979554c1f9141"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins two rules with different triggers in different chapters of title XV: chapter II (arts. 15.2.1-15.2.2, triggered by an imminent threat before any damage: preventive measures, then information only if the threat persists) and chapter III (arts. 15.3.1 and 15.3.3, triggered once damage has occurred: notification, containment, remedial measures and submission for approval). Each trigger and consequence is independently amendable and actionable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) arts. 15.2.1-15.2.2 imminent-threat duties and (b) arts. 15.3.1 and 15.3.3 duties after damage, each with the scope conditions of art. 15.1.2 and the exclusions of art. 15.1.6; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7 (chapter II, imminent threat: arts. 15.2.1-15.2.2) and lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9 (chapter III, damage occurred: arts. 15.3.1 and 15.3.3), each with the art. 15.1.2 scope, a DEPENDS_ON edge to the scope record lk-f41505b0 and SPLIT_FROM edges; the original is kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-0b81c2a4010576ad01c9ee1a",
+            "p-20cc7c1f69aa6668b1f5a6ad",
+            "p-39b6617e7acff04c999b57e9",
+            "p-d199f264b09979554c1f9141",
+            "p-24d7f6a257f74bacc19211c6"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Exceptions are empty and no limitation mentions art. 15.1.6 (AFDELING IV UITZONDERINGEN of the same chapter, version from 30 April 2007): title XV does not apply to damage or threats from war, hostilities, civil war or riot or an exceptional, inevitable and irresistible natural phenomenon (para. 1), to national-defence and natural-disaster-protection activities (paras. 2-3), to damage from an emission, event or incident before 30 April 2007, from a specific activity ended before that date, or more than thirty years old (para. 4), to nuclear and oil-convention incidents (paras. 5-6), and covers diffuse pollution only where a causal link to individual operators can be established (para. 7). These are scope exclusions of the duties stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add the art. 15.1.6 exclusions (at least paras. 1, 4 and 7) as exceptions in each successor record, cited to the archived art. 15.1.6 passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors carry the art. 15.1.6 §§ 1-7 exclusions as exceptions quoted from the archived passages, plus art. 15.1.3 (without prejudice to stricter provisions) in the scope condition.",
+          "resolutionEvidence": [
+            "p-3103376ea0b3108c501eeabf",
+            "p-fd7de6f0eb686c0394a477d8",
+            "p-67d38bbbe2cfe71506e24860",
+            "p-0df936122212520ae32b3991",
+            "p-47ddfc217f20cc93e0caa41b",
+            "p-713aefa0769ee03822baa11c",
+            "p-ea9511064bca33ee90bae166",
+            "p-b60c072f2d1c399733f7ec6f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b81c2a4010576ad01c9ee1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20cc7c1f69aa6668b1f5a6ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b6617e7acff04c999b57e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d199f264b09979554c1f9141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60c072f2d1c399733f7ec6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66141f022ed68bda21fc7402",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd7de6f0eb686c0394a477d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713aefa0769ee03822baa11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Arts. 15.2.1, 15.2.2, 15.3.1, 15.3.3 re-read with 15.1.1-15.1.6 and 15.8.1; split into the chapter II and chapter III duties with the art. 15.1.6 exclusions; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-28f60ca7-c8c5-4869-b55e-db02b3cbf9b7",
+        "lk-3b0fde02-f42e-4f99-bccc-a708d5319ed9"
+      ]
+    },
+    {
+      "propositionId": "lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb",
+      "inputSha256": "bd90b3ee3a26861ef98c48629276e9d20727f846723fafffdc1ebac56a328efa",
+      "outputSha256": "434fe72ff9dc0628ac0d76a6ad7d724cb8e9fa172bb1df507bdc18f8f334e57e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title and action say that 'any' intentional or negligent breach of the rules enforced by title XVI is punishable by one month to two years and EUR 100 to 250,000. Section I of chapter VI, in force in the archived text, sets higher special ranges for the offences most relevant to construction: art. 16.6.2 (emissions into water, soil or air: intentional one month to five years and EUR 100 to 500,000; negligent one month to three years and EUR 100 to 350,000, with municipal sanctions for minor nuisance), art. 16.6.3 (abandoning, managing or shipping waste: same ranges), and arts. 16.6.3ter to 16.6.3quinquies (protected species, habitats in special protection zones, forest clearance). Art. 16.6.1 § 1 is the residual range; presenting it as the range for every breach understates the penalty for waste and emission offences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 16.6.1 § 1 is the residual offence range and that arts. 16.6.2, 16.6.3 and 16.6.3ter-16.6.3quinquies set higher ranges for emission, waste, species, habitat and forest offences (cite them), or narrow the title explicitly to breaches not covered by those articles.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-1015fa80-5443-4439-a623-b19af3b2eef6 states art. 16.6.1, § 1 as the general offence and names the heavier ranges of arts. 16.6.2 and 16.6.3 (emissions, waste) and 16.6.3ter-16.6.3quinquies (species, habitats in special protection zones, forest clearance), intentional one month-five years and EUR 100-500,000, negligent one month-three years and EUR 100-350,000, quoted from the archived versions from 12 July 2018, linking the existing records lk-7a0621fc and lk-74e7d3a0. Ranges are the decree's own; no Criminal Code art. 78 conversion is applied.",
+          "resolutionEvidence": [
+            "p-f9072a336390926a0049ebc3",
+            "p-065ee08b19c7a23df7637018",
+            "p-1b6696bfc95224bb78290dae",
+            "p-97417583151a27219344547c",
+            "p-93ad8555336ac0ef889b6e32",
+            "p-204f9c963b228cb7009ace00"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus a f2] One record combines three independently amendable sanction rules with different consequences and deciding bodies: the criminal offence range (art. 16.6.1 § 1 with its exclusions), the alternative administrative fine for offences prosecuted administratively (art. 16.6.5, EUR 50 to 2,000,000) and the separate infringement regime with its eligibility conditions and fine (art. 16.6.6 §§ 1-2, EUR 50 to 400,000). The kind 'prohibition' also does not fit a sanction record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (a) criminal offence range of art. 16.6.1 § 1 with its exclusions, (b) alternative administrative fine of art. 16.6.5, and (c) the infringement list conditions and fine of art. 16.6.6; link them with DEPENDS_ON edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-1015fa80-5443-4439-a623-b19af3b2eef6 (art. 16.6.1, § 1 offence with exclusions) and lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e (art. 16.6.5 alternative administrative fine EUR 50-2,000,000, DEPENDS_ON lk-1015fa80-5443-4439-a623-b19af3b2eef6). The art. 16.6.6 infringement regime (conditions 1°-5° and EUR 50-400,000) is not given a third successor because the active record lk-b35272e3-2f28-42e6-9992-e1d41796d4b3 already states it; both successors refer to it. Kind of the offence record stays 'prohibition' as in the twin records lk-7a0621fc and lk-74e7d3a0; the fine record is 'financial'.",
+          "resolutionEvidence": [
+            "p-f9072a336390926a0049ebc3",
+            "p-398a6f479c714e7d4c575513",
+            "p-e928c9f19b3a897496966bce",
+            "p-77dfa1b9752c21bcd7357a64"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f3] Art. 16.1.3 § 4 (version from 1 April 2026) treats non-compliance with the rules of art. 16.1.1 § 1, 5°/2 (gas distribution installations act 1970) and 20° (Energy Decree art. 4.1.11/8) as an infringement, notwithstanding art. 16.6.6 § 1; not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a short exception or limitation citing art. 16.1.3 § 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-1015fa80-5443-4439-a623-b19af3b2eef6 adds art. 16.1.3, § 4 (version from 1 April 2026): by derogation from art. 16.6.6, § 1, non-compliance with the rules of art. 16.1.1, § 1, 5°/2 (gas distribution safety act of 24 December 1970) and 20° (Energy Decree art. 4.1.11/8) is treated as an infringement, quoted with both points of art. 16.1.1.",
+          "resolutionEvidence": [
+            "p-e741039a1f63c29dcdcc0749",
+            "p-18f7012c02dd98eb36529b3b",
+            "p-1d3376743d25e79b5f130537"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Title and quantities state that any intentional or negligent breach of an environmental rule enforced by title XVI is punishable by one month to two years and EUR 100 to 250,000. Art. 16.6.1 para. 1 is the general offence; the same section I sets heavier specific ranges that remain in force (versions from 12 July 2018): arts. 16.6.2 (emissions into water, soil or air), 16.6.3 (abandoning, managing or transporting waste), 16.6.3ter (protected species), 16.6.3quater (habitats in special protection zones) and 16.6.3quinquies (deforestation) punish intentional breaches with one month to five years and EUR 100 to 500,000 and negligent breaches with one month to three years and EUR 100 to 350,000. For waste and emission breaches, which are the most likely for a construction company, the record understates the penalty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate art. 16.6.1 para. 1 as the general offence for breaches not covered by a specific offence in arts. 16.6.2-16.6.3quinquies, and state (or link records for) the higher ranges of those articles; the alternative administrative fine of art. 16.6.5 covers all offences of section I.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "As for reviewer a f1: lk-1015fa80-5443-4439-a623-b19af3b2eef6 restates art. 16.6.1, § 1 as the general offence, with the special ranges of arts. 16.6.2-16.6.3quinquies as exceptions and quantities; lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e states that art. 16.6.5 covers all offences of the section.",
+          "resolutionEvidence": [
+            "p-f9072a336390926a0049ebc3",
+            "p-065ee08b19c7a23df7637018",
+            "p-1b6696bfc95224bb78290dae",
+            "p-97417583151a27219344547c",
+            "p-93ad8555336ac0ef889b6e32",
+            "p-204f9c963b228cb7009ace00",
+            "p-398a6f479c714e7d4c575513"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 16.1.3 para. 4 (version from 1 April 2026), by derogation from art. 16.6.6 para. 1, deems non-compliance with the rules of art. 16.1.1 para. 1, 5°/2 (gas distribution safety act 1970) and 20° (Energy Decree art. 4.1.11/8) an infringement; this is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add art. 16.1.3 para. 4 to the exceptions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 16.1.3, § 4 added to lk-1015fa80-5443-4439-a623-b19af3b2eef6 as an exception.",
+          "resolutionEvidence": ["p-e741039a1f63c29dcdcc0749"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f3] The record joins three sanction rules (criminal penalty of art. 16.6.1, alternative administrative fine of art. 16.6.5, exclusive administrative fine for listed infringements of art. 16.6.6). They are closely linked, but the infringement regime in section II could stand alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "proposedCorrection": "Consider separate records for the art. 16.6.6 infringement regime and the art. 16.6.5 alternative fine.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-1015fa80-5443-4439-a623-b19af3b2eef6 and lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e; the art. 16.6.6 regime is linked to the existing record lk-b35272e3.",
+          "resolutionEvidence": ["p-398a6f479c714e7d4c575513", "p-77dfa1b9752c21bcd7357a64"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1c660e22ce3d3c3527227e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9072a336390926a0049ebc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e741039a1f63c29dcdcc0749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18f7012c02dd98eb36529b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3376743d25e79b5f130537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204f9c963b228cb7009ace00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-102d255d77c45089769cc6e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023 (not archived in this package)",
+        "Flemish Government list of infringements under DABM art. 16.6.6 (not archived)"
+      ],
+      "notes": "Arts. 16.6.1-16.6.6 and 16.1.1-16.1.3 re-read; split into the general offence (with special ranges and art. 16.1.3, § 4) and the art. 16.6.5 alternative fine; art. 16.6.6 already recorded in lk-b35272e3. Sanctions read under the DABM itself; no Criminal Code art. 78 conversion applied. Seven unassigned records (lk-0a9adbbc, lk-742de5f8, lk-7e571632, lk-c60c9d99, lk-da63e59a, lk-dfacdd51, lk-f24dde27) DEPENDS_ON this split original for the art. 16.6.6 fine range; their natural new target is lk-b35272e3 (not edited: unassigned).",
+      "successorIds": [
+        "lk-1015fa80-5443-4439-a623-b19af3b2eef6",
+        "lk-22013a5e-dc94-46c1-9dc4-3b3a3be4705e"
+      ]
+    },
+    {
+      "propositionId": "lk-be47b4a6-056a-4047-b7de-85332da2b5f4",
+      "inputSha256": "b0835caa511cc3f28fb212e6f8cb3fe4bc5f3225b9cf405f8199542d20e703cd",
+      "outputSha256": "e7a70aeb94d9e87c293de4da4594f96d5829b235d2a7eb91e08be1a98b221ed1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus a f1] The record joins an operator cost duty (art. 15.4.1), joint and several liability of several causers (art. 15.4.2), the authority's recovery power (art. 15.8.12), enforcement by writ and the 30-day opposition (art. 15.8.13), a general privilege and legal mortgage (art. 15.8.14) and a five-year time bar on the authority (art. 15.8.16). These have different actors (operator, several causers, competent authority, Flemish Region), triggers and consequences and are independently amendable (art. 15.8.14 already has a 2024 version, the others date from 2007).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: operator cost duty with joint and several liability (arts. 15.4.1-15.4.2); authority cost recovery with writ, opposition, privilege and mortgage (arts. 15.8.12-15.8.14); recovery time bar (art. 15.8.16). Link them to each other and to the title XV scope record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-654558d4-edb0-4cee-9d54-bb744c272519 (arts. 15.4.1-15.4.2: operator's cost duty and joint and several liability, same actor) and lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c (arts. 15.8.12-15.8.14 and 15.8.16: the authority's recovery with Minafonds, writ, 30-day opposition, privilege, mortgage and five-year term, plus the art. 15.8.15 waiver), with SPLIT_FROM and DEPENDS_ON edges. The proposed separate record for the art. 15.8.16 time bar is not made: it is the limitation period of the same recovery claim by the same authority (the text: 'de procedure in te leiden voor het verhalen van de kosten'), so it stays as the timing of lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c.",
+          "resolutionEvidence": [
+            "p-63eff049856dae7327812cce",
+            "p-6c84a2676f0a9e39de9162b3",
+            "p-8043a0713a358615e88360d5",
+            "p-aef0a2fc8be6070b3ea5f655",
+            "p-d7f402bc1b7dd061ccf85644",
+            "p-2e46b762ef853fcedab33aa6",
+            "p-310b6b5506feeefdaa265982"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The exception points to the defences of arts. 15.5.1-15.5.6 without noting that art. 15.5.2 makes that chapter inapplicable to soil damage, nor the title-wide exclusions of art. 15.1.6 (pre-30 April 2007 events, thirty-year limit, force majeure, diffuse pollution).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add that the cost defences do not apply to soil damage (art. 15.5.2) and refer to the title XV scope exclusions of art. 15.1.6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-654558d4-edb0-4cee-9d54-bb744c272519 states that the defences chapter does not apply to soil damage (art. 15.5.2) and carries the art. 15.1.6 exclusions; lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c repeats the soil limit on the defences.",
+          "resolutionEvidence": [
+            "p-1643808945070f14d1a93f48",
+            "p-3103376ea0b3108c501eeabf",
+            "p-fd7de6f0eb686c0394a477d8",
+            "p-67d38bbbe2cfe71506e24860",
+            "p-0df936122212520ae32b3991",
+            "p-47ddfc217f20cc93e0caa41b",
+            "p-713aefa0769ee03822baa11c",
+            "p-ea9511064bca33ee90bae166"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The exception says only 'subject to the defences and reimbursement procedure of arts. 15.5.1 to 15.5.6'. It omits that chapter V does not apply to soil damage at all (art. 15.5.2), so for soil damage (the likeliest damage on a construction site) no cost defence is available under title XV; and that an operator who relies on a defence must send a reasoned claim for reimbursement by registered letter within ninety days after completing the measures, on pain of forfeiture (art. 15.5.1 para. 1). The content of the defences (third party despite appropriate safety measures and compulsory public order, art. 15.5.3-15.5.4; for remedial costs, no fault plus a permitted emission or state-of-the-art knowledge, arts. 15.5.5-15.5.6) is also not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "State that the chapter V defences do not apply to soil damage (art. 15.5.2), add the 90-day forfeiture deadline of art. 15.5.1 para. 1 to timing, and summarise or link the defences of arts. 15.5.3-15.5.6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-654558d4-edb0-4cee-9d54-bb744c272519 adds the soil-damage exclusion of art. 15.5.2, the reasoned registered-letter claim within ninety days on pain of forfeiture (art. 15.5.1, § 1) as exception, timing and quantity, and summarises the defences of arts. 15.5.3-15.5.6 with a link to the existing defences record lk-814dee65.",
+          "resolutionEvidence": [
+            "p-1643808945070f14d1a93f48",
+            "p-064f25c6cef279d54dd0aae8",
+            "p-dd44dcca16973d502c7c6472",
+            "p-59bb6696e5096f51df3497eb",
+            "p-9079e25b415a787c174b1592",
+            "p-ea4cd6ded2ea994efaff6efb"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Title XV scope exclusions of art. 15.1.6 (for example events before 30 April 2007 or more than thirty years old) also limit cost liability and are not referenced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reference art. 15.1.6 or the scope record in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-654558d4-edb0-4cee-9d54-bb744c272519 carries the art. 15.1.6 exclusions as exceptions; lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c refers to them in limitations.",
+          "resolutionEvidence": [
+            "p-3103376ea0b3108c501eeabf",
+            "p-fd7de6f0eb686c0394a477d8",
+            "p-67d38bbbe2cfe71506e24860",
+            "p-0df936122212520ae32b3991",
+            "p-47ddfc217f20cc93e0caa41b",
+            "p-713aefa0769ee03822baa11c",
+            "p-ea9511064bca33ee90bae166"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63eff049856dae7327812cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c84a2676f0a9e39de9162b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b92c6d0a0a391cd1fa09e75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4cd6ded2ea994efaff6efb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8043a0713a358615e88360d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef0a2fc8be6070b3ea5f655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f402bc1b7dd061ccf85644",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e46b762ef853fcedab33aa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-310b6b5506feeefdaa265982",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded415877b7255fbe9e1c9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd7de6f0eb686c0394a477d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67d38bbbe2cfe71506e24860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ddfc217f20cc93e0caa41b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713aefa0769ee03822baa11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Arts. 15.4.1-15.4.2, 15.5.1-15.5.6 and 15.8.12-15.8.17 re-read; split into the operator's cost duty (with the defences, 90-day claim, soil exclusion and art. 15.1.6) and the authority's recovery procedure; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-654558d4-edb0-4cee-9d54-bb744c272519",
+        "lk-0a232fe4-28ff-4dce-aa12-a914f6ffed8c"
+      ]
+    },
+    {
+      "propositionId": "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+      "inputSha256": "08a5d28d2ef7912edb3004ba4ec6eebb8738eeb30dc327d2613d7f6a3e1de198",
+      "outputSha256": "61318dd12f194f9513f6303d692a91fb5b8c8a13718195e935fd8145dab16ac9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The exceptions array is empty, but art. 4.3.3 (version from 6 April 2026 to 31 December 2099), the article the record cites, excludes from the title the mere renewal of a permit (art. 70 of the environmental permit decree), conversion under art. 390 of that decree and certain projects under EU-specific rules in chapter 10/1, section 2 of that decree (with counter-exceptions) in § 2, and lets the Government exempt a specific project in exceptional cases in § 5. These are exclusions from the very assessment and screening duty stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add exceptions quoting art. 4.3.3 § 2 (1° to 3° with counter-exceptions a) to c)) and § 5; optionally note § 3 (voluntary assessment).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now quote art. 4.3.3, § 2, 1°-3° with counter-exceptions a)-c) and § 5 (Government exemption in exceptional cases), version from 6 April 2026 to 31 December 2099; § 3 (voluntary assessment) added as a condition. A limitation notes that the listed version from 1 January 2100 is not current law.",
+          "resolutionEvidence": [
+            "p-467f1ded04ae9e7f17312c8e",
+            "p-b8f7eb71abf47de634b01e0a",
+            "p-1fce686caa8ab9688db4b83b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Combines the permit-stage assessment requirement (art. 4.3.3 § 1), the initiator's screening duty (art. 4.3.6 § 1) and the authority's 90-day decision (art. 4.3.6 § 2), which have different actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Consider moving the authority's decision period into its own record or explain the non-split.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split, with the reason recorded in a limitation: the authority's 90-day decision (art. 4.3.6, § 2) is the time limit of the same screening procedure and is held as timing, not as a separate duty of the record's actor. The reviewer marked this MINOR and 'consider'; reviewer b did not raise it.",
+          "resolutionEvidence": ["p-4d24fcfaa16c1da41bc0ba84", "p-75f08e83912105689ac9646d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Exceptions are empty, but art. 4.3.3 para. 2 (same version from 6 April 2026, archived next to the cited para. 1) removes from title IV the mere renewal of a permit (art. 70 environmental permit decree), the conversion under art. 390 of that decree, and projects under the specific EU rules of chapter 10/1, section 2 of that decree (with counter-exceptions a-c); para. 5 lets the Government exempt a specific project in exceptional cases. These scope exclusions bear directly on whether an assessment or screening is needed before the permit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 4.3.3 para. 2 (exclusions with their counter-exceptions) and para. 5 (Government exemption) as exceptions, cited to the archived passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As for reviewer a f1: art. 4.3.3, § 2 exclusions with counter-exceptions and § 5 exemption added as exceptions, quoted from the archived passages.",
+          "resolutionEvidence": ["p-467f1ded04ae9e7f17312c8e", "p-b8f7eb71abf47de634b01e0a"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Art. 4.3.6 para. 3 states the consequence: if the screening or the authority's decision shows possible significant effects, the initiator must subject the project to an environmental assessment under chapter 4. Art. 4.3.3 para. 3 also lets the initiator always opt for an assessment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the consequence of art. 4.3.6 para. 3 to the action.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action now includes the consequence of art. 4.3.6, § 3 (assessment under chapter 4 when the screening or decision shows possible significant effects); art. 4.3.3, § 3 is a new condition.",
+          "resolutionEvidence": ["p-5175327560d713f95d8266a6", "p-1fce686caa8ab9688db4b83b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68782345536359bb2f246f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5725a1881333b08c14e3583f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-467f1ded04ae9e7f17312c8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fce686caa8ab9688db4b83b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f7eb71abf47de634b01e0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae73666066995d1fc672ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d24fcfaa16c1da41bc0ba84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75f08e83912105689ac9646d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5175327560d713f95d8266a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575ea860e4cdf895a5a35dbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c50f021eedd780678b0a01",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of the Flemish Government of 24 October 2025 designating project categories (not archived)"
+      ],
+      "notes": "Art. 4.3.3 (version from 6 April 2026 to 31 December 2099) and art. 4.3.6 (from 20 August 2026) re-read; exclusions of § 2, exemption of § 5, voluntary assessment of § 3 and the art. 4.3.6, § 3 consequence added; review set to null."
+    },
+    {
+      "propositionId": "lk-f41505b0-5674-4956-babe-02597df3733a",
+      "inputSha256": "e8ccf483debae45da33f4abb751aecc6b3f8aad172032f5410fd7ac0e7d9e2d8",
+      "outputSha256": "102eba25780cf276b640b2c1e47fb5171afb60a5917e43d2355b6448a1baa02b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title reads annex IV item 7 as covering 'use and storage of dangerous substances on the company's premises', and the condition places 'on the company's premises' after the whole list. The archived item reads 'De fabricage, het gebruik, de opslag, de verwerking, de storting, de emissie in het milieu en het vervoer op het terrein van de onderneming van'; 'op het terrein van de onderneming' attaches at least as naturally to 'het vervoer' only (on-site transport), which matches the structure of item 8 for off-site transport. The narrower reading would wrongly suggest that a contractor's use or storage of dangerous substances (fuel, chemicals) on a client's site or in public works is outside annex IV, which is exactly the construction case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e13"],
+          "proposedCorrection": "Rephrase item 7 as 'the manufacture, use, storage, processing, filling, release into the environment and on-site transport of dangerous substances, dangerous preparations, plant protection products and biocides', without limiting use and storage to the company's own premises; if the reading is kept open, state the ambiguity rather than the narrow reading.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in the archived annex IV (version from 29 January 2017): item 7 reads 'De fabricage, het gebruik, de opslag, de verwerking, de storting, de emissie in het milieu en het vervoer op het terrein van de onderneming van', and item 8 separately covers transport by road, rail, water or air. The title and condition now state manufacture, use, storage, processing, filling, release and on-site transport of dangerous substances, preparations, plant protection products and biocides, and say expressly that use and storage are not limited to the operator's premises. The Directive that annex IV transposes was not archived; the limitation says so.",
+          "resolutionEvidence": ["p-eeba5e6163e10c7008a7ec7c"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f2] Art. 15.1.6 § 4, 2° (damage after 30 April 2007 from a specific activity that ended before that date) and § 7 (diffuse pollution only with a causal link to individual operators) are relevant to construction sites and could be named explicitly rather than covered by 'further exclusions not restated'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add art. 15.1.6 § 4, 2° and § 7 to the exception text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 15.1.6, § 4, 2° and § 7 added as quoted exceptions; §§ 2-3 and 5-6 are referred to the successor lk-28f60ca7 that states them.",
+          "resolutionEvidence": ["p-0df936122212520ae32b3991", "p-ea9511064bca33ee90bae166"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title calls rubric 53.2 'dewatering', while the limitations say that reading of the old VLAREM I rubric was not verified; annex IV item 6 only cites the rubric number and requires prior authorisation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Phrase the title as 'water abstraction subject to prior authorisation (old VLAREM rubric 53.2 and others)' without asserting the dewatering reading, or mark it as unverified.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The title now says 'water abstraction and impoundment subject to prior authorisation under the listed old VLAREM rubrics such as 53.2' without the dewatering reading; the limitation keeps the dewatering reading as unverified.",
+          "resolutionEvidence": ["p-eeba5e6163e10c7008a7ec7c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba5e6163e10c7008a7ec7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c5b43377ccbfbb8879a13bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Directive 2004/35/EC (Environmental Liability Directive), annex III (not archived)"
+      ],
+      "notes": "Annex IV (version from 29 January 2017) and art. 15.1.6 re-read; item 7 restated without the premises limit on use and storage; title no longer asserts the dewatering reading; art. 15.1.6, § 4, 2° and § 7 added; review set to null."
+    }
+  ]
+}
