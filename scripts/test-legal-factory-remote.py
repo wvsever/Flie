@@ -1603,6 +1603,10 @@ class ReadOperationsTest(Fixture):
                     self.assertIn(member["inputSha256"], section(member["lines"]))
                     self.assertEqual(member["passages"], [["src-a", passage]])
                 self.assertEqual(len(index["passages"]), 1 if lean else 2)
+                if lean:
+                    self.assertIn("Each passage once", section(index["sharedHeaderLines"]))
+                else:
+                    self.assertNotIn("sharedHeaderLines", index)
                 for entry in index["passages"]:
                     self.assertTrue(section(entry["lines"]).startswith("### src-a " + passage))
                     self.assertIn("## fake heading", section(entry["lines"]))
