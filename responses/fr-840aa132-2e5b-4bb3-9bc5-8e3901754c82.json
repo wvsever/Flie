@@ -1,0 +1,156 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T10:09:24Z",
+  "executorCommit": "2a8359fc0f3f13e73a78a376bf0b4323b331d507",
+  "requestCommit": "08c6c50ddcc6562fc9c427f156a3954dceceb635",
+  "runAttempt": "1",
+  "runId": "50027982754",
+  "startedAt": "2026-12-17T10:08:56Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2837692,
+   "path": "responses/fr-840aa132-2e5b-4bb3-9bc5-8e3901754c82/legal-source-coverage.json",
+   "sha256": "5d06cb775ce20ea7063262b3e97ee8246efd91cc624cbc360e795cd1888a697c"
+  },
+  {
+   "bytes": 7778,
+   "path": "responses/fr-840aa132-2e5b-4bb3-9bc5-8e3901754c82/legal-source-coverage.md",
+   "sha256": "ef2d44de829206f329e2badaa9d3c9d4396e1fcc3514657b2edcae2c1137e110"
+  }
+ ],
+ "operation": "source.coverage",
+ "requestId": "fr-840aa132-2e5b-4bb3-9bc5-8e3901754c82",
+ "requestSha256": "332299c73b008b83cdbaf41ffef9667eaee2a3d68321678d5c3558f721db1dd4",
+ "result": {
+  "baseCommit": "2a8359fc0f3f13e73a78a376bf0b4323b331d507",
+  "confirmedCompleteness": "UNKNOWN",
+  "metrics": {
+   "crossDateTemporalValidity": {
+    "count": 0,
+    "denominator": 8502,
+    "denominatorDefinition": "Propositions in this cohort",
+    "notCovered": 0,
+    "percentage": 0.0,
+    "unknown": 8502
+   },
+   "downloaded": {
+    "count": 1344,
+    "denominator": 1350,
+    "denominatorDefinition": "Registered source rows",
+    "notCovered": 6,
+    "percentage": 99.56,
+    "unknown": 0
+   },
+   "fullyReviewedSources": {
+    "count": 7,
+    "denominator": 1350,
+    "denominatorDefinition": "Registered source rows",
+    "notCovered": 1313,
+    "percentage": 0.52,
+    "unknown": 30
+   },
+   "indexed": {
+    "count": 1336,
+    "denominator": 1350,
+    "denominatorDefinition": "Registered source rows",
+    "notCovered": 14,
+    "percentage": 98.96,
+    "unknown": 0
+   },
+   "indexedOfDownloaded": {
+    "count": 1336,
+    "denominator": 1344,
+    "denominatorDefinition": "Downloaded source rows",
+    "notCovered": 8,
+    "percentage": 99.4,
+    "unknown": 0
+   },
+   "knownAmendmentLinks": {
+    "count": 3,
+    "denominator": 3,
+    "denominatorDefinition": "Recorded proposition relationship pairs plus explicit unresolved references; not undiscovered instruments",
+    "notCovered": 0,
+    "percentage": 100.0,
+    "unknown": 0
+   },
+   "knownImplementingLinks": {
+    "count": 5,
+    "denominator": 7,
+    "denominatorDefinition": "Recorded proposition relationship pairs plus explicit unresolved references; not undiscovered instruments",
+    "notCovered": 2,
+    "percentage": 71.43,
+    "unknown": 0
+   },
+   "missingSourceBindings": {
+    "count": 0,
+    "denominator": 12196,
+    "denominatorDefinition": "Distinct proposition/source/version evidence bindings",
+    "notCovered": 12196,
+    "percentage": 0.0,
+    "unknown": 0
+   },
+   "passageReview": {
+    "count": 1313,
+    "denominator": 165339,
+    "denominatorDefinition": "Indexed passages with matching source digest",
+    "notCovered": 164026,
+    "percentage": 0.79,
+    "unknown": 0
+   },
+   "primaryEvidence": {
+    "count": 0,
+    "denominator": 8502,
+    "denominatorDefinition": "Propositions in this cohort",
+    "notCovered": 0,
+    "percentage": 0.0,
+    "unknown": 8502
+   },
+   "propositionDependencies": {
+    "count": 631,
+    "denominator": 650,
+    "denominatorDefinition": "Recorded proposition relationship pairs plus explicit unresolved references; not undiscovered instruments",
+    "notCovered": 19,
+    "percentage": 97.08,
+    "unknown": 0
+   },
+   "sourceBlockedPropositions": {
+    "count": 3373,
+    "denominator": 8502,
+    "denominatorDefinition": "All recorded propositions; absence of a blocker is not verified",
+    "notCovered": 0,
+    "percentage": 39.67,
+    "unknown": 5129
+   },
+   "sourceConflictPropositions": {
+    "count": 0,
+    "denominator": 8502,
+    "denominatorDefinition": "All recorded propositions; absence of a conflict is not verified",
+    "notCovered": 0,
+    "percentage": 0.0,
+    "unknown": 8502
+   },
+   "sourceDependencyBindings": {
+    "count": 12196,
+    "denominator": 12196,
+    "denominatorDefinition": "Distinct proposition/source/version evidence bindings",
+    "notCovered": 0,
+    "percentage": 100.0,
+    "unknown": 0
+   },
+   "verifiedLegalForce": {
+    "count": 0,
+    "denominator": 8502,
+    "denominatorDefinition": "Propositions in this cohort",
+    "notCovered": 0,
+    "percentage": 0.0,
+    "unknown": 8502
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7-acq-impact-20261217",
+ "status": "OK"
+}
