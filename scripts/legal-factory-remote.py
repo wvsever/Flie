@@ -15,6 +15,7 @@ import argparse
 import collections
 import concurrent.futures
 import datetime
+import heapq
 import json
 import os
 import pathlib
@@ -142,21 +143,34 @@ def request_dependencies(raw):
 
 
 def dependency_order(rows):
-    """Stable topological ordering for dependencies submitted together. Cycles retain the normal refusal
-    behaviour rather than creating a permanently deferred request."""
-    ids = {path.rsplit("/", 1)[1][:-5] for _, path, _ in rows}
-    remaining = list(rows)
-    completed = set()
+    """Stable topological ordering with one dependency parse per row.
+    Preserve the original first-ready-row ordering and cycle/refusal semantics,
+    including duplicate IDs that can occur across request branches."""
+    keys = [path.rsplit("/", 1)[1][:-5] for _, path, _ in rows]
+    ids = set(keys)
+    dependencies = [request_dependencies(raw) & ids for _, _, raw in rows]
+    waiting = collections.defaultdict(list)
+    for i, deps in enumerate(dependencies):
+        for dep in deps:
+            waiting[dep].append(i)
+    outstanding = [len(deps) for deps in dependencies]
+    ready = [i for i, count in enumerate(outstanding) if not count]
+    heapq.heapify(ready)
+    completed, emitted = set(), set()
     ordered = []
-    while remaining:
-        for i, row in enumerate(remaining):
-            if (request_dependencies(row[2]) & ids) <= completed:
-                ordered.append(remaining.pop(i))
-                completed.add(row[1].rsplit("/", 1)[1][:-5])
-                break
-        else:
-            return ordered + remaining, {row[1].rsplit("/", 1)[1][:-5] for row in remaining}
-    return ordered, set()
+    while ready:
+        i = heapq.heappop(ready)
+        emitted.add(i)
+        ordered.append(rows[i])
+        rid = keys[i]
+        if rid not in completed:
+            completed.add(rid)
+            for dependent in waiting.pop(rid, ()):
+                outstanding[dependent] -= 1
+                if not outstanding[dependent]:
+                    heapq.heappush(ready, dependent)
+    remaining = [row for i, row in enumerate(rows) if i not in emitted]
+    return ordered + remaining, {keys[i] for i in range(len(rows)) if i not in emitted}
 
 
 
@@ -227,8 +241,15 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
             ex.store.refresh()
         dependencies = request_dependencies(raw) & pending_ids
         if name[:-5] not in cycles and not problem and dependencies:
-            ex.store.refresh()
-            if any(not ex.store.exists(remote.response_path(rid)) for rid in dependencies):
+            paths = {remote.response_path(rid) for rid in dependencies}
+            # Responses are immutable. An already observed complete dependency
+            # set needs no additional fetch; a missing response gets one fresh
+            # check before deferral. Publication already refreshed above.
+            present = ex.store.existing_paths(paths)
+            if present != paths and kind != "publication":
+                ex.store.refresh()
+                present = ex.store.existing_paths(paths)
+            if present != paths:
                 print(f"{name[:-5]}: deferred until its pending request dependencies are answered")
                 if deferred is not None:
                     deferred.add(branch)
@@ -262,20 +283,28 @@ def request_heads(args):
             for sha, ref in (row.split(" ", 1) for row in rows) if ref.startswith(prefix)]
 
 
+def fetch_request_tip(args, branch):
+    """Fetch one exact branch in one remote round trip. A genuinely absent ref
+    is empty; transport/permission failures must never masquerade as no work."""
+    if not branch.startswith(remote.REQUEST_PREFIX) or not remote.SESSION.fullmatch(branch[len(remote.REQUEST_PREFIX):]):
+        raise SystemExit("bad request branch")
+    ref = f"refs/heads/{branch}"
+    tracking = f"refs/remotes/{args.remote}/{branch}"
+    done = subprocess.run(["git", "fetch", "--quiet", "--no-tags", "--no-write-fetch-head",
+                           args.remote, f"+{ref}:{tracking}"], cwd=ROOT, capture_output=True, env=git_env())
+    if done.returncode:
+        err = done.stderr.decode(errors="replace")
+        if f"couldn't find remote ref {ref}" in err:
+            return None
+        raise claims.LedgerError(f"request branch fetch failed: {err.strip()[:300]}")
+    return git("rev-parse", tracking).strip()
+
+
 def selected_heads(args):
     if not args.branch:
         return request_heads(args)
-    branch = args.branch
-    if not branch.startswith(remote.REQUEST_PREFIX) or not remote.SESSION.fullmatch(branch[len(remote.REQUEST_PREFIX):]):
-        raise SystemExit("bad request branch")
-    # Keep branch-local routing cheap and preserve the empty result if a branch has disappeared.
-    ref = f"refs/heads/{branch}"
-    heads = git("ls-remote", "--heads", args.remote, ref).splitlines()
-    if not heads:
-        return []
-    tracking = f"refs/remotes/{args.remote}/{branch}"
-    git("fetch", "--quiet", "--no-tags", args.remote, f"+{ref}:{tracking}")
-    return [(git("rev-parse", tracking).strip(), branch)]
+    tip = fetch_request_tip(args, args.branch)
+    return [(tip, args.branch)] if tip else []
 
 
 def step_summary(title, report):
@@ -287,10 +316,37 @@ def step_summary(title, report):
 
 
 def cmd_process(args):
+    # Only the fully prepared read-only worker may admit later branch tips.
+    # A lightweight route must remain pinned to its classified commit.
+    if args.drain_passes > 1 and (args.commit or args.lane != "read-only"):
+        raise SystemExit("process --drain-passes requires read-only lane and no pinned commit")
     main_ref = fetch_main(args)
-    git("fetch", "--quiet", "--no-tags", args.remote, f"+refs/heads/{args.branch}:refs/remotes/{args.remote}/{args.branch}")
-    commit = args.commit or git("rev-parse", f"{args.remote}/{args.branch}").strip()
-    process_branch(executor(args), args.branch, commit, main_ref, args.lane)
+    tip = fetch_request_tip(args, args.branch)
+    if tip is None:
+        return 0
+    commit = args.commit or tip
+    ex = executor(args)
+    started = time.monotonic()
+    count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+    passes, responses = 1, count
+    for _ in range(1, args.drain_passes):
+        if not count or time.monotonic() - started >= 120:
+            break
+        # The checked-out corpus stays immutable. Stop before admitting any
+        # new request on a superseded main; later workflows recover it.
+        if git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip():
+            break
+        tip = fetch_request_tip(args, args.branch)
+        if tip is None or tip == commit:
+            break
+        commit = tip
+        ex.store.refresh()
+        count = process_branch(ex, args.branch, commit, main_ref, args.lane)
+        passes += 1
+        responses += count
+    if args.drain_passes > 1:
+        step_summary("Read-only branch drain", {"passes": passes, "responsesWritten": responses,
+                                                "seconds": round(time.monotonic() - started, 2)})
     return 0
 
 
@@ -509,7 +565,8 @@ def cmd_pending(args):
     A push router can classify its branch in one scan, before either execution lane is queued."""
     if args.capabilities and (not args.branch or args.any):
         raise SystemExit("--capabilities requires --branch and exact counts")
-    fetch_main(args)
+    # Classification uses request and response refs only. The actual executor
+    # independently fetches main and checks branch cleanliness before execution.
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
     heads = selected_heads(args)
@@ -774,6 +831,8 @@ def main(argv=None):
     s = sub.add_parser("process")
     s.add_argument("--branch", required=True)
     s.add_argument("--commit", help="request commit (default: the branch tip)")
+    s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
+                   help="fully prepared read-only worker: admit changed branch tips while main is unchanged")
     s.set_defaults(fn=cmd_process)
     s = sub.add_parser("sweep")
     s.add_argument("--first", help="request branch to answer before the others (the branch that was pushed)")
