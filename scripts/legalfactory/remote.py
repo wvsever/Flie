@@ -294,6 +294,7 @@ class Executor:
         self.ledger_factory, self.store = ledger_factory, store
         self._snapshot_fn = snapshot
         self._snapshots = {}
+        self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
@@ -312,7 +313,7 @@ class Executor:
             if self._snapshot_fn:
                 self._snapshots[validated] = self._snapshot_fn(validated)
             elif validated:
-                snap = queue.snapshot(self.root, with_commit=True)
+                snap = self.snapshot(False)
                 graph_ok, _ = queue.validate_graph(snap["raw"])
                 evidence_ok = queue.validate_evidence(self.root, snap["raw"], snap["sources"], snap["digestFn"])
                 self._snapshots[validated] = queue.revalidate(snap, graph_ok, evidence_ok)
@@ -504,6 +505,8 @@ class Executor:
                     and claims._parse(claim["expiresAt"]) > now):
                 view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
                                                   "attempt", "members")}
+                if "adversarialBinding" in claim:
+                    view["adversarialBinding"] = claim["adversarialBinding"]
                 if "findingTargets" in claim:
                     view["findingTargets"] = claim["findingTargets"]
                     view["findingTargetsSha256"] = queue.sha(claim["findingTargets"])
@@ -602,7 +605,8 @@ def op_packages_find(ex, request, given):
                                                                                   "priorities", high=5),
                                 "researchBatch": pattern(BATCH, "a research batch such as p1-002"),
                                 "withOpenFindings": boolean, "pendingFinalReview": boolean,
-                                "adversarialCandidates": boolean, "limit": integer(1, 200)})
+                                "adversarialCandidates": boolean, "adversarialPackages": boolean,
+                                "limit": integer(1, 200)})
     snap = ex.snapshot(True)
     records = snap["records"]
     wanted = set(records)
@@ -617,6 +621,13 @@ def op_packages_find(ex, request, given):
     findings = open_findings(snap)
     if p.get("withOpenFindings"):
         wanted &= set(findings)
+    if p.get("adversarialPackages"):
+        if (p.get("adversarialCandidates") or p.get("pendingFinalReview") or p.get("withOpenFindings")
+                or "queueRequestId" in p):
+            raise invalid("adversarialPackages cannot include historical finding filters or other discovery modes")
+        packages = adversarial_work(ex, request, wanted, ex.ledger(request).load(), min(p.get("limit", 10), 50))
+        return ({"packages": packages, "hint": "claim as REVIEWER; use bundle.review without prior findings"},
+                {"queue.json": dumps({"packages": packages})})
     if p.get("adversarialCandidates"):
         if p.get("pendingFinalReview") or "queueRequestId" in p:
             raise invalid("adversarialCandidates discovers current work; omit pendingFinalReview and queueRequestId")
@@ -687,6 +698,32 @@ def replayed(ex, led, request):
             "at": entry["at"]}
 
 
+def adversarial_work(ex, request, wanted, ledger, limit):
+    from . import policy, quality
+    now = ex.now()
+    as_of = now.date().isoformat()
+    report = quality.build(ex.root, as_of, ledger, now.isoformat(), evidence_cache=_quality_cache(ex))
+    if report["invalidAssessments"] or report["invalidResults"]:
+        raise Refusal("FAILED", "ADVERSARIAL_DISCOVERY_REFUSED", "invalid published assessments or results")
+    snap = ex.snapshot(False)
+    current = policy.current(policy.load(ex.root / quality.REVIEW / "policy"))
+    known = results_mod.plain(snap["results"]) + [r for _, r in ex.staged_results()]
+    return quality.adversarial_packages(
+        [row for row in report["adversarialDiscovery"] if row["propositionId"] in wanted],
+        snap, current, as_of, request["sessionId"], limit, known)
+
+
+def verify_adversarial_binding(ex, snap, binding):
+    from . import policy, quality
+    try:
+        current = policy.current(policy.load(ex.root / quality.REVIEW / "policy"))
+        expected = quality.adversarial_binding(snap, binding["propositionId"], current, binding["asOf"])
+    except (ValueError, KeyError) as error:
+        raise Refusal("STALE", "ADVERSARIAL_BINDING_CHANGED", str(error)) from None
+    if expected != binding:
+        raise Refusal("STALE", "ADVERSARIAL_BINDING_CHANGED", "proposition, dependency, source or policy changed")
+
+
 def op_claim(ex, request, given):
     p = params(given, required={"packageId": PACKAGE, "role": claims.ROLES},
                optional={"ttl": integer(60, claims.MAX_TTL), "queueRequestId": REQUEST_REF})
@@ -700,6 +737,12 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if package.get("scope", "").startswith("adversarial:"):
+        if p["role"] != "REVIEWER":
+            raise invalid("adversarial packages require independent REVIEWER claims")
+        work = adversarial_work(ex, request, {m["id"] for m in package["members"]}, led.load(), 10)
+        if not any(k["packageId"] == package["packageId"] and k == package for k in work):
+            raise Refusal("CONFLICT", "ADVERSARIAL_PACKAGE_CHANGED", "rediscover adversarial review work")
     if package.get("scope", "").startswith("temporal:"):
         if p["role"] != "REVIEWER":
             raise invalid("temporal packages require an independent REVIEWER claim")
@@ -720,7 +763,8 @@ def op_claim(ex, request, given):
         try:
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
-                                                package["assessmentAsOf"], led.load(), ex.now())
+                                                package["assessmentAsOf"], led.load(), ex.now(),
+                                                run_reports=ex._remediation_reports)
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if not any(k["packageId"] == package["packageId"] for k in recheck["recheckPackages"]):
@@ -733,7 +777,8 @@ def op_claim(ex, request, given):
             claim_now = ex.now()
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
-                                                claim_now.date().isoformat(), led.load(), claim_now)
+                                                claim_now.date().isoformat(), led.load(), claim_now,
+                                                run_reports=ex._remediation_reports)
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if (recheck["counts"]["RECHECK"] or
@@ -866,7 +911,16 @@ def op_bundle_context(ex, request, given):
 def op_bundle_review(ex, request, given):
     p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
                                 "lean": boolean, "withFindingsFrom": id_list(RESULT_FILE, "result file names", high=10),
-                                "includeChecks": boolean})
+                                "includeChecks": boolean, "fence": FENCE})
+    if "packageId" in p:
+        package = ex.find_package(request, p)
+        if package.get("scope", "").startswith("adversarial:"):
+            if "propositionIds" in p or "withFindingsFrom" in p or p.get("includeChecks") or "fence" not in p:
+                raise invalid("adversarial bundle requires a live fence and no prior conclusions or alternate IDs")
+            claim = ex.require_live_claim(request, package["packageId"], p["fence"], "REVIEWER")
+            if claim.get("adversarialBinding") != package["adversarialBinding"]:
+                raise invalid("adversarial bundle must match the claimed binding")
+            verify_adversarial_binding(ex, ex.snapshot(False), claim["adversarialBinding"])
     ids = package_ids(ex, request, p)
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
@@ -989,7 +1043,8 @@ def op_remediation_plan(ex, request, given):
     package = ex.find_package(request, p)
     try:
         plan = improvement.plan_rejected(ex.root, ex.snapshot(True), package, p["selectedIds"],
-                                         p["asOf"], ex.ledger(request).load(), ex.now())
+                                         p["asOf"], ex.ledger(request).load(), ex.now(),
+                                         run_reports=ex._remediation_reports)
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"],
@@ -997,17 +1052,23 @@ def op_remediation_plan(ex, request, given):
 
 
 def op_remediation_discover(ex, request, given):
-    """Find source-bound rechecks after acquisition/indexing, without making claims."""
+    """Find source-bound rechecks and current material correction candidates without making claims."""
     p = params(given, required={"asOf": date}, optional={"sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
     if p["asOf"] > ex.now().date().isoformat():
         raise invalid("asOf cannot lie in the future")
     snap = ex.snapshot(True)
     try:
-        plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now())
+        plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now(),
+                                         run_reports=ex._remediation_reports)
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
     data = improvement.source_recheck.discovery(plan, p.get("sourceIds"))
-    return {"affectedPropositions": len(data["items"]),
+    # An explicit source filter retains its original source-only contract.
+    extra = {}
+    if "sourceIds" not in p:
+        data["remediationCandidates"] = improvement.remediation_candidates(plan, snap["records"])
+        extra["remediationCandidateCount"] = len(data["remediationCandidates"])
+    return {**extra, "affectedPropositions": len(data["items"]),
             "dispatchablePropositions": len(data["dispatchablePropositionIds"]),
             "nonDispatchablePropositions": len(data["nonDispatchablePropositionIds"]),
             "recheckPackages": data["recheckPackages"],
@@ -1469,6 +1530,23 @@ def op_submit_result(ex, request, given):
     claim = ex.require_live_claim(request, result["packageId"], p["fence"], role)
     if claim.get("exclusiveTemporal"):
         raise invalid("temporal claims submit only temporal attestations, never semantic review results")
+    adversarial = claim.get("adversarialBinding")
+    if bool(adversarial) != (result.get("reviewPurpose") == "ADVERSARIAL"):
+        raise invalid("adversarial result purpose must match the live claim")
+    if adversarial:
+        from . import quality
+        verify_adversarial_binding(ex, ex.snapshot(False), adversarial)
+        if (result["policyVersion"] != adversarial["policyVersion"]
+                or result["actor"]["family"] not in adversarial["eligibleFamilies"]):
+            raise invalid("adversarial result reviewer family or policy does not match the assignment")
+        for item in result["items"]:
+            attestation = item.get("attestation", {})
+            if "blind" not in attestation or (adversarial["requiresBlind"] and not attestation["blind"]):
+                raise invalid("adversarial result requires explicit blindness attestation under the assigned policy")
+        try:
+            quality.require_adversarial_sidecars(result, p.get("assessments") or [])
+        except ValueError as error:
+            raise invalid(str(error)) from None
     members = {m["id"]: m["digest"] for m in claim["members"]}
     if sorted(result["assigned"]) != sorted(members):
         raise Refusal("INVALID", "ASSIGNMENT_MISMATCH", "assigned must list exactly the claimed package's members")

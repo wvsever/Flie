@@ -90,6 +90,15 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(old["historicalAdversarialAssessments"], 1)
         self.assertEqual(old["currentAdversarialAssessments"], 0)
 
+    def test_targeted_review_requires_exact_sidecar_coverage(self):
+        review = {"items": [{"propositionId": PID}], "blocked": [{"propositionId": DEP}]}
+        sidecar = {"propositionId": PID, "adversarialReview": self.adversarial_fixture()}
+        q.require_adversarial_sidecars(review, [sidecar])
+        for bad in ([], [sidecar, sidecar], [{"propositionId": PID}],
+                    [dict(sidecar, propositionId=DEP)]):
+            with self.assertRaises(ValueError):
+                q.require_adversarial_sidecars(review, bad)
+
     def test_adversarial_checklist_is_complete_and_evidence_bound(self):
         self.a["adversarialReview"] = self.adversarial_fixture()
         self.assertEqual(self.validate(), [])

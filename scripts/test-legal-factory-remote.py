@@ -582,6 +582,20 @@ class RequestValidationTest(Fixture):
         response = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/response.schema.json").read_text())
         self.assertEqual(response["properties"]["status"]["enum"], list(remote.STATUSES))
 
+    def test_adversarial_request_parameters_are_documented(self):
+        schema = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/request.schema.json").read_text())
+        contracts = {rule["if"]["properties"]["operation"]["const"]:
+                     rule["then"]["properties"]["parameters"] for rule in schema["allOf"]}
+        discovery = contracts["packages.find"]
+        self.assertFalse(discovery["additionalProperties"])
+        for flag in ("adversarialCandidates", "adversarialPackages", "pendingFinalReview"):
+            self.assertEqual(discovery["properties"][flag], {"type": "boolean"})
+            self.assertNotIn(flag, discovery["required"])
+        bundle = contracts["bundle.review"]
+        self.assertFalse(bundle["additionalProperties"])
+        self.assertEqual(bundle["properties"]["fence"], {"type": "integer", "minimum": 1})
+        self.assertNotIn("fence", bundle["required"])  # ordinary bundles remain claim-free
+
     def test_request_schema_index_is_exact_and_current(self):
         folder = HERE.parent / "docs/legal-knowledge/review/remote"
         schema = json.loads((folder / "request.schema.json").read_text(encoding="utf-8"))
@@ -1540,9 +1554,15 @@ class ReadOperationsTest(Fixture):
 
     def test_remediation_discover_recovers_without_source_ids(self):
         ex = self.runner()
-        item = {"id": pid(1), "recheckTargets": [{"sources": [{"sourceId": "src-a"}]}]}
+        item = {"id": pid(1), "route": "RECHECK", "recheckTargets": [{"sources": [{"sourceId": "src-a"}]}]}
+        correction = {"id": pid(2), "route": "IMPROVE", "recheckTargets": [],
+                      "currentDigest": self.digest(2), "constructionRelevance": "DIRECT",
+                      "findings": [{"observationId": "lf-1", "resultReference": "review.json",
+                                    "resultSha256": "result", "findingId": "f1", "findingSha256": "finding",
+                                    "finding": {"severity": "MAJOR", "resolution": "OPEN"},
+                                    "assessmentId": "a1", "subcode": "INCORRECT_MODALITY"}]}
         plan = {"baseCommit": ex.snapshot(False)["baseCommit"], "asOf": "2026-12-12",
-                "items": [item], "recheckPackages": [{"packageId": "stable", "members": [{"id": pid(1)}]}]}
+                "items": [item, correction], "recheckPackages": [{"packageId": "stable", "members": [{"id": pid(1)}]}]}
         with mock.patch.object(remote.improvement, "plan_rejected", return_value=plan):
             discovered = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12"})
             explicit = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12", "sourceIds": ["src-a"]})
@@ -1555,6 +1575,11 @@ class ReadOperationsTest(Fixture):
         self.assertEqual(missing["result"]["dispatchablePropositions"], 0)
         data = ex.stored_json(discovered["requestId"], "plan.json")
         self.assertEqual(data["matchedSourceIds"], ["src-a"])
+        self.assertEqual(discovered["result"]["remediationCandidateCount"], 1)
+        self.assertEqual([r["propositionId"] for r in data["remediationCandidates"]], [pid(2)])
+        self.assertEqual(data["remediationCandidates"][0]["propositionDigest"], self.digest(2))
+        self.assertNotIn("remediationCandidates", ex.stored_json(explicit["requestId"], "plan.json"))
+        self.assertNotIn("remediationCandidateCount", explicit["result"])
         self.assertEqual(data["packages"], [])
         self.assertEqual(ex.ledger_factory().load()["claims"], [])
 
