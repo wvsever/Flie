@@ -519,6 +519,46 @@ class FindingLedgerTests(unittest.TestCase):
 
 
 class SourceIdentityRecheckTests(unittest.TestCase):
+    def test_candidate_index_matches_reference_scan_and_preserves_boundaries(self):
+        import re
+        from legalfactory import source_recheck, protocol
+        sources = {
+            "act-2025": {"sha256": "a" * 64, "instrumentId": "EU:CELEX:32024R2865",
+                         "registeredUrl": "https://example.invalid/act"},
+            "act": {"sha256": "b" * 64},
+            "act.v2": {"sha256": "c" * 64},
+            "unindexed": {"sha256": "d" * 64},
+            "invalid": {"sha256": "wrong"},
+            "other": {"sha256": "e" * 64, "instrumentId": "EU:CELEX:32024R2865"},
+        }
+        indexed = {sid: "f" * 64 for sid in sources if sid != "unindexed"}
+        def reference(labels, bindings):
+            instruments = source_recheck.instrument_labels(labels)
+            urls = {m.rstrip(".,;:)]") for label in labels
+                    for m in re.findall(r'https://[^\s<>"\']+', label)}
+            out = []
+            for sid in sorted(indexed):
+                source = sources[sid]
+                digest = source["sha256"]
+                if not protocol.SHA.fullmatch(digest):
+                    continue
+                if (source.get("instrumentId") in instruments or source.get("registeredUrl") in urls
+                        or sid in bindings and bindings[sid] != digest or any(
+                        re.search(r"(?<![A-Za-z0-9_-])" + re.escape(sid) + r"(?![A-Za-z0-9_-])", label)
+                        for label in labels)):
+                    out.append({"sourceId": sid, "sourceSha256": digest, "indexSha256": indexed[sid]})
+            return out
+        lookup = source_recheck.CandidateIndex(sources, indexed)
+        for labels in ([], ["act-2025"], ["prefix-act-2025", "ACT"], ["(act.v2)"],
+                       ["https://example.invalid/act."], ["CELEX 32024R2865"],
+                       ["éacté", "invalid unindexed"], ["act_1", "act-2025-x"]):
+            for bindings in ({}, {"other": "a" * 64}, {"act": "b" * 64, "unindexed": "x"}):
+                with self.subTest(labels=labels, bindings=bindings):
+                    self.assertEqual(lookup.candidates(labels, bindings), reference(labels, bindings))
+        found = lookup.candidates(["act-2025"], {})
+        found[0]["sourceSha256"] = "changed"
+        self.assertEqual(lookup.candidates(["act-2025"], {}), reference(["act-2025"], {}))
+
     def test_all_indexed_discovery_recovers_missed_batches_without_regrouping(self):
         from legalfactory import source_recheck
         items = [{"id":"a", "recheckTargets":[{"sources":[{"sourceId":"first"}, {"sourceId":"second"}]}]},
