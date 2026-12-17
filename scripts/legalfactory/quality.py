@@ -114,21 +114,29 @@ def index_passages(root, snapshot_bindings=None):
     return out
 
 
-def dependencies(raw, digests, pid, extra=()):
-    """Conservative transitive graph binding, including incoming exceptions/definitions.
-    Missing targets carry null. No inference of legal applicability from graph edges.
-    """
+def dependency_incoming(raw):
+    """Reverse dependency edges for one immutable proposition snapshot."""
     incoming = collections.defaultdict(set)
     for ident, p in raw.items():
         for edge in p.get("relationships", []):
             if edge["type"] in ("EXCEPTION_TO", "DEFINES", "AMENDS", "IMPLEMENTS"):
                 incoming[edge["target"]].add(ident)
+    return incoming
+
+
+def dependencies(raw, digests, pid, extra=(), *, incoming=None):
+    """Conservative transitive graph binding, including incoming exceptions/definitions.
+    Missing targets carry null. No inference of legal applicability from graph edges.
+    Callers may reuse the reverse index only for the exact same raw snapshot.
+    """
+    if incoming is None:
+        incoming = dependency_incoming(raw)
     seen, todo = {pid}, list(extra) + [pid]
     found = set(extra) - {pid}
     while todo:
         ident = todo.pop()
         targets = {e["target"] for e in raw.get(ident, {}).get("relationships", []) if e["type"] in graph.DEPENDENCY}
-        targets |= incoming[ident]
+        targets.update(incoming.get(ident, ()))
         for target in targets - seen:
             seen.add(target)
             found.add(target)
@@ -353,7 +361,8 @@ def assessment_current(entry, as_of):
     return a["asOf"] == as_of
 
 
-def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages, writers=None):
+def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages,
+                        writers=None, *, incoming=None):
     """Return freshness reasons. Invalid records raise; stale history remains readable.
     A linked result establishes provenance, not truth. Positive dimensions need their own evidence and scope.
     """
@@ -373,8 +382,8 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
     relevant = [i for i in result["items"] if i["propositionId"] == pid and i["inputSha256"] == digest]
     require(len(relevant) == 1, "result does not review this proposition digest")
     item = relevant[0]
-    all_results = list(indexed_results.values())
-    require(actor["sessionId"] not in (writers if writers is not None else protocol.writers(all_results, pid, digest)),
+    require(actor["sessionId"] not in (writers if writers is not None else
+                                       protocol.writers(indexed_results.values(), pid, digest)),
             "self-review cannot establish semantic assessment")
     require(day(a["asOf"]) <= protocol._instant(result["completedAt"]).date(), "assessment date after review")
     require(set(a["productRelevance"]) <= domains.keys(), "unregistered domain")
@@ -475,7 +484,8 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
     if a["policyVersion"] != policy.current(policies)["policyVersion"]:
         stale.append("POLICY_CHANGED")
     extra = [a["dimensions"].get("uniqueness", {}).get("canonicalId")]
-    expected = dependencies(raw, digests, pid, [x for x in extra if x] + list(item.get("dependencyDigests", {})))
+    expected = dependencies(raw, digests, pid, [x for x in extra if x] + list(item.get("dependencyDigests", {})),
+                            incoming=incoming)
     if a["dependencyDigests"] != expected:
         stale.append("DEPENDENCY_DIGEST_CHANGED_OR_MISSING")
     if fresh_prop:
@@ -760,11 +770,18 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                     snapshot_passages[e["passageId"]] = None
     passages = index_passages(root, snapshot_passages) if paths or attestation_rows else {}
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
+    incoming = dependency_incoming(raw) if paths else None
+    writers_index = protocol.writer_index(indexed.values()) if paths else None
     for path in paths:
         try:
             a = json.loads(path.read_bytes())
             require(path.stem == assessment_id(a), "filename must be content-addressed assessment ID")
-            reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies, passages)
+            pid = a.get("propositionId") if isinstance(a, dict) else None
+            digest = a.get("propositionDigest") if isinstance(a, dict) else None
+            writers = (protocol.indexed_writers(writers_index, pid, digest)
+                       if isinstance(pid, str) and isinstance(digest, str) else None)
+            reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies,
+                                          passages, writers=writers, incoming=incoming)
             temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
                                          interval_cache, snapshot_passages)
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
