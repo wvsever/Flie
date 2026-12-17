@@ -12725,7 +12725,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-heritage-subsidy-amendment-2026-04-03',
-    title: 'Flemish Government decree of 3 April 2026 on heritage subsidies and premiums, Justel Dutch text, NUMAC 2026003125',
+    title:
+      'Flemish Government decree of 3 April 2026 on heritage subsidies and premiums, Justel Dutch text, NUMAC 2026003125',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12735,7 +12736,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-heritage-enforcement-amendment-2025-12-12',
-    title: 'Flemish Government decree of 12 December 2025 on heritage enforcement, Justel Dutch text including annex, NUMAC 2026000561',
+    title:
+      'Flemish Government decree of 12 December 2025 on heritage enforcement, Justel Dutch text including annex, NUMAC 2026000561',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/12/2026000561/justel',
     how: 'browser',
     authority: 'LEGISLATION',
@@ -12745,7 +12747,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'flemish-heritage-local-policy-amendment-2022-09-02',
-    title: 'Flemish Government decree of 2 September 2022 on local heritage policy, Codex Dutch consolidation applicable 16 December 2026, NUMAC 2022033522',
+    title:
+      'Flemish Government decree of 2 September 2022 on local heritage policy, Codex Dutch consolidation applicable 16 December 2026, NUMAC 2022033522',
     url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457',
     how: 'browser',
     authority: 'LEGISLATION',
