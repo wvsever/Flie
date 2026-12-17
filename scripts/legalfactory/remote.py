@@ -839,10 +839,20 @@ def op_bundle_context(ex, request, given):
     for pid in ids:
         if pid not in records:
             raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
-        args = ["--proposition", pid] + (["--budget", str(p["budget"])] if "budget" in p else [])
-        out = tool_output(ex.tools.run("legal-context.py", *args), f"legal-context.py for {pid}")
+    budget = ["--budget", str(p["budget"])] if "budget" in p else []
+    if len(ids) == 1:
+        pid = ids[0]
+        out = tool_output(ex.tools.run("legal-context.py", "--proposition", pid, *budget), f"legal-context.py for {pid}")
         files[f"context/{pid}.md"] = out.encode()
-        index.append({"id": pid, "digest": records[pid]["digest"], "file": f"context/{pid}.md", "bytes": len(out)})
+    elif ids:
+        with tempfile.TemporaryDirectory() as temp:
+            tool_output(ex.tools.run("legal-context.py", "--propositions", *ids, "--output-dir", temp, *budget),
+                        "legal-context.py for batch")
+            for pid in ids:
+                files[f"context/{pid}.md"] = (pathlib.Path(temp) / (pid + ".md")).read_bytes()
+    for pid in ids:
+        path = f"context/{pid}.md"
+        index.append({"id": pid, "digest": records[pid]["digest"], "file": path, "bytes": len(files[path])})
     return {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
                                       "section never proves that no exception, amendment or derogation exists"}, files
 

@@ -1,5 +1,8 @@
 """Synthetic tests for the legal context bundle (ADR 0059). No archive, network or legal assumptions."""
+import contextlib
 import importlib.util
+import io
+import json
 import pathlib
 import sys
 import tempfile
@@ -156,6 +159,32 @@ class LegalContextTests(unittest.TestCase):
                                 {**SOURCES, "absent": {"id": "absent", "title": "Absent"}}, load, mentions())
         self.assertEqual(len(bundle["missing"]), 2)
         self.assertIn("None found mechanically.", context.render(bundle, {}, "test"))
+
+    def test_batch_context_preserves_separate_bundles_and_reuses_inputs(self):
+        ids = ["lk-11111111-1111-4111-8111-111111111111", "lk-22222222-2222-4222-8222-222222222222"]
+        sid = "example-act-1990"
+        with tempfile.TemporaryDirectory() as temp:
+            folder = pathlib.Path(temp)
+            out = folder / "out"
+            out.mkdir()
+            (folder / "mentions.json").write_text(json.dumps(mentions()))
+            for pid, unit in zip(ids, ARCHIVE[sid][1:3]):
+                (folder / (pid + ".json")).write_text(json.dumps({"evidence": [
+                    {"sourceId": sid, "passageId": unit.passages[0]}]}))
+            with mock.patch.object(context, "PROPOSITIONS", folder), \
+                    mock.patch.object(context.legal_index, "manifest", return_value=list(SOURCES.values())), \
+                    mock.patch.object(context, "build_cache", return_value=folder) as cache, \
+                    mock.patch.object(context, "load_units", side_effect=lambda _, sid: load(sid)) as units, \
+                    mock.patch.object(context, "records_by_passage", return_value={}) as records:
+                context.main(["--propositions", *ids, "--output-dir", str(out), "--budget", "1000"])
+                self.assertEqual(cache.call_count, 1)
+                self.assertEqual(records.call_count, 1)
+                self.assertEqual(units.call_args_list.count(mock.call(folder, sid)), 1)
+                for pid in ids:
+                    stdout = io.StringIO()
+                    with contextlib.redirect_stdout(stdout):
+                        context.main(["--proposition", pid, "--budget", "1000"])
+                    self.assertEqual((out / (pid + ".md")).read_bytes(), stdout.getvalue().encode("utf-8"))
 
     def test_package_targets_reads_research_page(self):
         with tempfile.TemporaryDirectory() as temp:
