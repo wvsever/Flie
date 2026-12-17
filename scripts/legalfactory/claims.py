@@ -276,6 +276,21 @@ class Ledger:
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
             exclusive_recheck = package.get("scope", "").startswith("source-recheck:")
             exclusive_temporal = package.get("scope", "").startswith("temporal:")
+            adversarial = package.get("scope", "").startswith("adversarial:")
+            overlap = lambda c: bool(ids & {m["id"] for m in c["members"]})
+            if any(c.get("adversarialBinding") and overlap(c) for c in live):
+                raise ConflictError("overlapping adversarial review claim is active")
+            if adversarial:
+                if role != "REVIEWER" or not package.get("adversarialBinding") or not 1 <= len(ids) <= 10:
+                    raise ConflictError("adversarial review requires a bound REVIEWER package of at most ten")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("adversarial review overlaps an active claim")
+                member_digests = {(m["id"], m["digest"]) for m in package["members"]}
+                if any(c["state"] == "BLOCKED" and member_digests &
+                       {(m["id"], m["digest"]) for m in c["members"]} for c in data["claims"]):
+                    raise ConflictError("adversarial review overlaps a blocked current revision")
+                if any(c["packageId"] == package["packageId"] and c["state"] == "COMPLETE" for c in data["claims"]):
+                    raise ConflictError("adversarial review package already completed")
             if any(c.get("exclusiveTemporal") and ids & {m["id"] for m in c["members"]} for c in live):
                 raise ConflictError("overlapping temporal verification claim is active")
             if exclusive_temporal:
@@ -310,6 +325,8 @@ class Ledger:
                      "claimedAt": _stamp(now), "heartbeatAt": _stamp(now),
                      "expiresAt": _stamp(now + datetime.timedelta(seconds=ttl)), "attempt": attempt,
                      "baseCommit": base_commit, "history": [], "completion": None, "fence": fence}
+            if adversarial:
+                claim["adversarialBinding"] = package["adversarialBinding"]
             if exclusive_recheck:
                 claim["exclusiveSourceRecheck"] = True
             if exclusive_temporal:

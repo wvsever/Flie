@@ -314,6 +314,10 @@
               },
               "includeChecks": {
                 "type": "boolean"
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1
               }
             },
             "required": []
@@ -786,6 +790,15 @@
                 "pattern": "^p[0-9]-[0-9]{3}$"
               },
               "withOpenFindings": {
+                "type": "boolean"
+              },
+              "pendingFinalReview": {
+                "type": "boolean"
+              },
+              "adversarialCandidates": {
+                "type": "boolean"
+              },
+              "adversarialPackages": {
                 "type": "boolean"
               },
               "limit": {
