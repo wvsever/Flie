@@ -153,12 +153,13 @@ jobs:
           fetch-depth: 0 # the branch check needs the merge base; blob-less to keep the clone small
           filter: blob:none
 
-      - name: Count unanswered state-changing requests
+      - name: Check for unanswered state-changing requests
         id: pending
         if: github.event_name == 'push' || inputs.mode == 'serialized'
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
-        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized pending
+          REQUEST_BRANCH: ${{ github.ref_name }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized pending --any --first "$REQUEST_BRANCH"
 
       - name: Ensure PDF text extractor is available
         if: (github.event_name != 'push' && inputs.mode != 'serialized') || steps.pending.outputs.pending != '0'
@@ -257,11 +258,12 @@ jobs:
           fetch-depth: 0 # the branch check needs the merge base; blob-less to keep the clone small
           filter: blob:none
 
-      - name: Count unanswered publication requests
+      - name: Check for unanswered publication requests
         id: pending
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
-        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication pending
+          REQUEST_BRANCH: ${{ github.ref_name }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication pending --any --first "$REQUEST_BRANCH"
 
       - name: Set up Node.js for the JSON formatter
         if: steps.pending.outputs.pending != '0'
