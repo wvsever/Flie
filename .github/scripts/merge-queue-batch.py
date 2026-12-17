@@ -29,6 +29,8 @@ MAX_FILES = 300
 SOFT_FILES = 120
 # Preparation is deliberately bounded more tightly than ordinary Factory recovery.
 PREPARE_MINUTES = 10
+# Batch recovery must fit inside the preparation timeout, unlike ordinary sync.
+SYNC_WAKE_GRACE_SECONDS = 120
 # One durable bypass per skipped PR, at most three skipped PRs and twelve inspected per batch.
 LOOKAHEAD = 12
 MAX_DEFERRED = 3
@@ -1362,11 +1364,12 @@ def prepare_syncs(q, stale, base):
             return "fallback"
         filed = q.read_file(path, q.FACTORY_BRANCH)
         if filed is not None:
-            age = q.now() - q.parse_time(json.loads(filed)["createdAt"])
+            created_at = q.parse_time(json.loads(filed)["createdAt"])
+            age = q.now() - created_at
             if age.total_seconds() >= PREPARE_MINUTES * 60:
                 q.notice(f"#{pr['number']}: batch sync timed out; use ordinary queue")
                 return "fallback"
-            pending.append(rid)
+            pending.append(created_at)
             continue
         created = q.now().strftime("%Y-%m-%dT%H:%M:%SZ")
         request = q.sync_request(publication, rid, base, created)
@@ -1389,9 +1392,34 @@ def prepare_syncs(q, stale, base):
             q.api("PUT", f"/contents/{path}", {
                 "message": f"Merge group: publish.sync {request['requestId']}",
                 "content": q.base64.b64encode(raw).decode(), "branch": q.FACTORY_BRANCH})
+        q._batch_sync_wake_attempt = (base, q.now())
         q.api("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
               {"ref": "main", "inputs": {"mode": "serialized"}})
         q.notice(f"Filed {len(new)} exact-base Factory sync request(s) in one sweep on {base[:12]}")
+    elif pending:
+        # A previous worker may have committed every request and lost the
+        # dispatch (or its response). Recover without rewriting requests or
+        # extending the existing preparation deadline.
+        grace = datetime.timedelta(seconds=SYNC_WAKE_GRACE_SECONDS)
+        last_attempt = getattr(q, "_batch_sync_wake_attempt", None)
+        if q.now() - max(pending) < grace or (
+                last_attempt is not None and last_attempt[0] == base
+                and q.now() - last_attempt[1] < grace):
+            return "busy"
+        runs = q.api("GET", f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?per_page=1")["workflow_runs"]
+        if runs and (runs[0]["status"] in _recovery.PENDING | {"in_progress"}
+                     or q.now() - q.parse_time(runs[0]["created_at"]) < grace):
+            return "busy"
+        if q.factory_busy():
+            return "busy"
+        if q.main_sha() != base:
+            return "fallback"
+        # Throttle even an ambiguous POST within this worker. A subsequent
+        # worker also consults GitHub's recent/active runs before dispatching.
+        q._batch_sync_wake_attempt = (base, q.now())
+        q.notice(f"Recovering pending batch Factory sync wake-up on {base[:12]}")
+        q.api("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
+              {"ref": "main", "inputs": {"mode": "serialized"}})
     return "busy" if new or pending else "fallback"
 
 
