@@ -1790,6 +1790,33 @@ class ReadOperationsTest(Fixture):
         self.assertNotIn("remediationCandidateCount", explicit["result"])
         self.assertEqual(data["packages"], [])
         self.assertEqual(ex.ledger_factory().load()["claims"], [])
+        self.assertEqual(discovered["result"]["planningPackageCount"], 1)
+        pin = data["planningPackages"][0]
+        self.assertEqual(pin["members"], [{"id": pid(2), "digest": self.digest(2)}])
+        self.assertNotIn("planningPackages", ex.stored_json(explicit["requestId"], "plan.json"))
+        args = {"packageId": pin["packageId"], "queueRequestId": discovered["requestId"],
+                "selectedIds": [pid(2)], "asOf": "2026-12-12"}
+        planned = {"items": [correction], "counts": {"IMPROVE": 1, "RECHECK": 0},
+                   "packages": [], "recheckPackages": []}
+        with mock.patch.object(remote.improvement, "plan_rejected", return_value=planned) as planner:
+            self.ok(ex, "remediation.plan", args)
+            self.assertEqual(planner.call_args.args[2], pin)
+            self.assertEqual(planner.call_args.args[3], [pid(2)])
+            changed = dict(correction, findings=[dict(correction["findings"][0], assessmentId="changed")])
+            planner.return_value = dict(planned, items=[changed])
+            refused = self.send(ex, self.request("remediation.plan", args))
+            self.assertEqual(refused["status"], "CONFLICT")
+            planner.return_value = dict(planned, items=[dict(correction, route="RECHECK")])
+            self.assertEqual(self.send(ex, self.request("remediation.plan", args))["status"], "CONFLICT")
+        wrong_date = dict(args, asOf="2026-12-11")
+        self.assertEqual(self.send(ex, self.request("remediation.plan", wrong_date))["status"], "INVALID")
+        wrong_member = dict(args, selectedIds=[pid(1)])
+        self.assertEqual(self.send(ex, self.request("remediation.plan", wrong_member))["status"], "INVALID")
+        for role in ("IMPROVER", "REVIEWER"):
+            refused = self.send(ex, self.request("claims.claim", {
+                "packageId": pin["packageId"], "queueRequestId": discovered["requestId"], "role": role}))
+            self.assertEqual(refused["status"], "NOT_FOUND")
+        self.assertEqual(ex.ledger_factory().load()["claims"], [])
 
     def test_validation_operations(self):
         ex = self.runner()
