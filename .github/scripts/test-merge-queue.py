@@ -94,43 +94,62 @@ gh() {
 class PolicyReload(unittest.TestCase):
     def test_reloads_only_when_trusted_policy_changes(self):
         root = pathlib.Path(q.__file__).resolve().parents[2]
-        def api(method, path):
-            name = path.removeprefix("/contents/").split("?")[0]
-            raw = (root / name).read_bytes()
-            return {"sha": q.hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()}
+        objects = {}
+        def tree(entries):
+            sha = q.hashlib.sha1(json.dumps(entries, sort_keys=True).encode()).hexdigest()
+            objects[f"/git/trees/{sha}"] = {"sha": sha, "truncated": False, "tree": entries}
+            return sha
+
+        def build(paths, prefix="", changed=None, mode=None):
+            groups = {}
+            for path in paths:
+                name, _, tail = path.partition("/")
+                groups.setdefault(name, []).append(tail)
+            entries = []
+            for name, tails in sorted(groups.items()):
+                child = prefix + name
+                if tails == [""]:
+                    raw = (root / child).read_bytes()
+                    sha = q.hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+                    entries.append({"path": name, "type": "blob",
+                                    "mode": mode if child == changed and mode else "100644",
+                                    "sha": "f" * 40 if child == changed and not mode else sha})
+                else:
+                    entries.append({"path": name, "type": "tree", "mode": "040000",
+                                    "sha": build(tails, child + "/", changed, mode)})
+            return tree(entries)
+
+        initial = build(q.POLICY_PATHS)
+        # A legal-data commit changes the root but not either policy subtree.
+        next_root = tree(objects[f"/git/trees/{initial}"]["tree"] + [
+            {"path": "docs", "type": "tree", "mode": "040000", "sha": "d" * 40}])
+        a, b, c, d, e = (ch * 40 for ch in "abcde")
+        policy = ".github/scripts/merge-queue-git.py"
+        changed = build(q.POLICY_PATHS, changed=policy)
+        symlink = build(q.POLICY_PATHS, changed=policy, mode="120000")
+        incomplete = tree([])
+        objects[f"/git/trees/{incomplete}"]["truncated"] = True
+        for commit, root_sha in ((a, initial), (b, next_root), (c, changed),
+                                 (d, symlink), (e, incomplete)):
+            objects[f"/git/commits/{commit}"] = {"sha": commit, "tree": {"sha": root_sha}}
+
         verified = {}
         with patch.dict(os.environ, {"QUEUE_RELOAD": "true"}), \
-                patch.object(q, "main_sha", return_value="a"), patch.object(q, "api", side_effect=api) as read:
+                patch.object(q, "main_sha", return_value=a), \
+                patch.object(q, "api", side_effect=lambda method, path: objects[path]) as read:
             self.assertFalse(q.policy_changed(verified))
-            expected = {
-                ".github/scripts/merge-queue.py",
-                ".github/scripts/merge-queue-batch.py",
-                ".github/scripts/merge-queue-git.py",
-                ".github/scripts/merge-queue-recovery.py",
-                ".github/scripts/ci-scope.py",
-                ".github/workflows/merge-queue.yml",
-                "scripts/legalfactory/__init__.py",
-                "scripts/legalfactory/navindex.py",
-                "scripts/legalfactory/priority.py",
-            }
-            self.assertCountEqual(
-                [call.args[1] for call in read.call_args_list],
-                [f"/contents/{name}?ref=a" for name in expected],
-            )
+            self.assertEqual(read.call_count, 7)  # commit and six directories
+            read.reset_mock()
             self.assertFalse(q.policy_changed(verified))
-            self.assertEqual(read.call_count, len(expected))
+            read.assert_not_called()
             with patch.object(q, "main_sha") as main_read:
-                self.assertFalse(q.policy_changed(verified, observed_base="a"))
+                self.assertFalse(q.policy_changed(verified, observed_base=b))
                 main_read.assert_not_called()
-            self.assertEqual(read.call_count, len(expected))
-
-            def changed_git_policy(method, path):
-                if path == "/contents/.github/scripts/merge-queue-git.py?ref=b":
-                    return {"sha": "changed"}
-                return api(method, path)
-
-            with patch.object(q, "main_sha", return_value="b"), patch.object(q, "api", side_effect=changed_git_policy):
-                self.assertTrue(q.policy_changed(verified))
+            self.assertEqual([call.args[1] for call in read.call_args_list],
+                             [f"/git/commits/{b}", f"/git/trees/{next_root}"])
+            for unsafe in (c, d, e):
+                self.assertTrue(q.policy_changed(verified, observed_base=unsafe))
+                self.assertEqual(verified["base"], b)  # failed verification never advances cache
 
 
 class DispatchDeduplication(unittest.TestCase):
