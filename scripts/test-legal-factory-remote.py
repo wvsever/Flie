@@ -582,6 +582,20 @@ class RequestValidationTest(Fixture):
         response = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/response.schema.json").read_text())
         self.assertEqual(response["properties"]["status"]["enum"], list(remote.STATUSES))
 
+    def test_adversarial_request_parameters_are_documented(self):
+        schema = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/request.schema.json").read_text())
+        contracts = {rule["if"]["properties"]["operation"]["const"]:
+                     rule["then"]["properties"]["parameters"] for rule in schema["allOf"]}
+        discovery = contracts["packages.find"]
+        self.assertFalse(discovery["additionalProperties"])
+        for flag in ("adversarialCandidates", "adversarialPackages", "pendingFinalReview"):
+            self.assertEqual(discovery["properties"][flag], {"type": "boolean"})
+            self.assertNotIn(flag, discovery["required"])
+        bundle = contracts["bundle.review"]
+        self.assertFalse(bundle["additionalProperties"])
+        self.assertEqual(bundle["properties"]["fence"], {"type": "integer", "minimum": 1})
+        self.assertNotIn("fence", bundle["required"])  # ordinary bundles remain claim-free
+
     def test_request_schema_index_is_exact_and_current(self):
         folder = HERE.parent / "docs/legal-knowledge/review/remote"
         schema = json.loads((folder / "request.schema.json").read_text(encoding="utf-8"))
@@ -750,7 +764,48 @@ class ClaimTest(Fixture):
         self.assertEqual(response["status"], "OK")
         self.assertTrue(response["result"]["replayed"])
         self.assertEqual(response["result"]["fence"], lost["result"]["fence"])
+        self.assertEqual(response["result"]["claim"], lost["result"]["claim"])
+        self.assertTrue(response["result"]["leaseUsable"])
         self.assertEqual(len(ex.ledger_factory().load()["claims"]), 1)
+
+    def test_interrupted_claim_replay_cannot_return_reclaimed_fence(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        body = self.request("claims.claim", {"packageId": package["packageId"], "role": "REVIEWER",
+                                             "queueRequestId": qid, "ttl": 60})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        old_fence = lost["result"]["fence"]
+        self.clock.advance(61)
+        _, new_fence = self.claim(self.runner(), [1])
+        self.assertGreater(new_fence, old_fence)
+        before = ex.ledger_factory().load()
+        replay = self.send(self.runner(), body)
+        self.assertEqual((replay["status"], replay["errors"][0]["code"]),
+                         ("CONFLICT", "REPLAY_LEASE_INACTIVE"))
+        self.assertEqual(replay["result"]["fence"], old_fence)
+        self.assertEqual(replay["result"]["currentState"], "QUEUED")
+        self.assertFalse(replay["result"]["leaseUsable"])
+        self.assertIsNone(replay["result"]["claim"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+        self.assertIsNone(ex.claim_view(ex.ledger_factory(), package["packageId"], SESSION_A, old_fence))
+        self.assertEqual(ex.claim_view(ex.ledger_factory(), package["packageId"], SESSION_A,
+                                       new_fence)["fence"], new_fence)
+
+    def test_interrupted_renewal_replay_after_expiration_without_reap(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        body = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence, "ttl": 60})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        self.clock.advance(61)
+        replay = self.send(self.runner(), body)
+        self.assertEqual((replay["status"], replay["errors"][0]["code"]),
+                         ("CONFLICT", "REPLAY_LEASE_INACTIVE"))
+        self.assertEqual(replay["result"]["fence"], fence)
+        self.assertIsNone(replay["result"]["claim"])
+        self.assertEqual(ex.ledger_factory().load(), before)
 
     def test_interrupted_renewal_does_not_extend_lease_twice(self):
         ex = self.runner()
@@ -763,6 +818,8 @@ class ClaimTest(Fixture):
         recovered = self.send(self.runner(), body)
         self.assertEqual(recovered["status"], "OK", recovered["errors"])
         self.assertTrue(recovered["result"]["replayed"])
+        self.assertTrue(recovered["result"]["leaseUsable"])
+        self.assertEqual(recovered["result"]["claim"], lost["result"]["claim"])
         self.assertEqual(ex.ledger_factory().load(), before)
         claim, event = ex.ledger_factory().find_request(body["requestId"])
         self.assertEqual(event["from"], event["to"])
