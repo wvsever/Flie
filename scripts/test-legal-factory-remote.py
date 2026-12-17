@@ -407,6 +407,68 @@ class WarmSweepTest(Fixture):
 
 
 class PendingLaneRoutingTest(Fixture):
+    def test_existence_gate_prioritizes_trigger_and_preserves_exact_pending(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        first = self.request("metrics.report", {}, SESSION_A)
+        mutation = self.request("claims.claim", {}, SESSION_B)
+        branches = [(SESSION_A, first), (SESSION_B, mutation)]
+        for session, body in branches:
+            branch = remote.REQUEST_PREFIX + session
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        output = self.base / "output"
+        preferred = remote.REQUEST_PREFIX + SESSION_B
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}), \
+                mock.patch.object(cli, "request_entries", wraps=cli.request_entries) as scans:
+            self.assertEqual(cli.main(["--lane", "serialized", "pending", "--any", "--first", preferred]), 0)
+            self.assertEqual(output.read_text(), "pending=1\n")
+            self.assertEqual(scans.call_count, 1)
+            scans.reset_mock()
+            output.write_text("")
+            self.assertEqual(cli.main(["--lane", "publication", "pending", "--any", "--first", preferred]), 0)
+            self.assertEqual(output.read_text(), "pending=0\n")
+            self.assertEqual(scans.call_count, 2)
+            output.write_text("")
+            self.assertEqual(cli.main(["pending"]), 0)
+            self.assertEqual(output.read_text(), "pending=2\nread_only=1\nserialized=1\npublication=0\n")
+
+    def test_sweep_visits_only_branches_with_work_for_lane(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = self.runner()
+        answered = self.request("unknown.operation", {}, SESSION_A)
+        self.send(ex, answered)
+        mutation = self.request("claims.claim", {}, SESSION_B)
+        unrelated_session = "unrelated-session"
+        read = self.request("metrics.report", {}, unrelated_session)
+        for session, body in ((SESSION_A, answered), (SESSION_B, mutation), (unrelated_session, read)):
+            branch = remote.REQUEST_PREFIX + session
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", wraps=cli.process_branch) as visits, \
+                mock.patch.object(cli, "step_summary") as summary:
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep"]), 0)
+            self.assertEqual(visits.call_count, 1)
+            self.assertEqual(visits.call_args.args[1], remote.REQUEST_PREFIX + SESSION_B)
+            report = summary.call_args.args[1]
+            self.assertEqual(report["inactiveBranchSkips"], 1)
+            self.assertEqual(report["otherLaneBranchSkips"], 1)
+            self.assertEqual(report["branchVisits"], 1)
+            self.assertEqual(report["responsesWritten"], 1)
+        self.assertTrue(ex.store.exists(remote.response_path(mutation["requestId"])))
+        self.assertFalse(ex.store.exists(remote.response_path(read["requestId"])))
+
     def test_coalesced_worker_reads_latest_tip_and_preserves_earlier_request_ids(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
