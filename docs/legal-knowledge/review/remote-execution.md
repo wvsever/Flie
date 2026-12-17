@@ -46,8 +46,8 @@ Remote sessions may read the view first for bulk discovery, validation or report
 | `claims.renew` / `claims.release` | **`packageId`**, **`fence`**, `ttl` / `reason` | Ledger revision |
 | `claims.complete` | **`packageId`**, **`fence`**, `blocked` | Advances to READY and completes in one transaction; STALE if a digest changed other than by this improver's own recorded correction |
 | `claims.status` / `claims.expire` | `packageId` / none | Live, expired and stale claims, own claims, summary / requeued leases |
-| `bundle.context` | `propositionIds` or `packageId` (+ `queueRequestId`), `budget` | `context/<id>.md` from `legal-context.py --proposition` |
-| `bundle.review` | `propositionIds` or `packageId`, `lean`, `withFindingsFrom`, `includeChecks` | `review-bundle.md` from `legal-review-package.py` (blind unless `withFindingsFrom`) |
+| `bundle.context` | `propositionIds` or `packageId` (+ `queueRequestId`), `budget` | `context/<id>.md` from `legal-context.py --proposition` (24,000-character default approximate budget per proposition; explicit budget overrides) |
+| `bundle.review` | `propositionIds` or `packageId`, `lean`, `withFindingsFrom`, `includeChecks` | `review-bundle.md` from `legal-review-package.py` (lean by default; `lean: false` restores verbose layout; blind unless `withFindingsFrom`) |
 | `source.passages` | **`passageIds`** (up to 50) | `passages/<id>.txt` from `legal-index.py --passage --source` |
 | `source.context` | **`sourceId`**, **`passageIds`**, `budget` | `source-context.md`: surrounding provisions, definitions, amendments, cross-references |
 | `source.dependencies` | **`sourceIds`** (1–10), `propositionIds` (1–25) | `dependencies.json`: scoped mechanical source dependencies and proposition candidates; see [discovery contract](source-dependencies.md) |

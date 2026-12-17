@@ -80,8 +80,15 @@ def _passage_window(review, archive, orders, prop, context, any_cited=False):
     out, seen = [], set()
     for ev in prop.get("evidence", []):
         sid, cited = ev["sourceId"], ev["passageId"]
-        order = orders.setdefault(sid, passage_order(sid))
-        at = order.index(cited) if cited in order else -1
+        # setdefault eagerly evaluates its default, even on a cache hit.
+        if sid not in orders:
+            order = passage_order(sid)
+            positions = {}
+            for at, passage_id in enumerate(order):
+                positions.setdefault(passage_id, at)
+            orders[sid] = (order, positions)
+        order, positions = orders[sid]
+        at = positions.get(cited, -1)
         window = order[max(0, at - context):at + context + 1] if at >= 0 else [cited]
         for pas in window:
             if (sid, pas) not in seen:
@@ -169,7 +176,7 @@ def bundle(ids, context=1, lean=False, checks=None):
         window = _passage_window(review, archive, orders, prop, context, any_cited=lean)
         quotes = _quotes(prop)
         if lean:
-            out += ["- passages: " + ", ".join(f"{pas} ({'cited' if c else 'context'})" for _, pas, c in window),
+            out += ["- passages: " + ", ".join(f"{sid}/{pas} ({'cited' if c else 'context'})" for sid, pas, c in window),
                     "", "```json", json.dumps(lean_value(shown), ensure_ascii=False, separators=(",", ":")), "```", ""]
             for sid, pas, cited in window:
                 entry = shared.setdefault((sid, pas), {"cited": False, "by": [], "quotes": []})
@@ -182,7 +189,7 @@ def bundle(ids, context=1, lean=False, checks=None):
             text, cut = _passage_text(archive, sid, pas, quotes.get((sid, pas), []))
             mark = "cited" if cited else "context"
             if cut:
-                mark += f", excerpt; full text: grep docs/legal-knowledge/generated/sources/{sid}.md"
+                mark += "; excerpt; retrieve the complete passage with source.passages"
             out += [f"### {sid} {pas} ({mark})", "", "```text", text.strip(), "```", ""]
     if lean and shared:
         out += ["## Passages", "",
@@ -190,9 +197,9 @@ def bundle(ids, context=1, lean=False, checks=None):
                 "`legal-review.py check` verifies the hashes.", ""]
         for (sid, pas), entry in shared.items():
             text, cut = _passage_text(archive, sid, pas, entry["quotes"])
-            mark = ("cited" if entry["cited"] else "context") + " by " + ", ".join(i[:11] for i in entry["by"])
+            mark = ("cited" if entry["cited"] else "context") + " by " + ", ".join(entry["by"])
             if cut:
-                mark += f"; excerpt, full text: grep docs/legal-knowledge/generated/sources/{sid}.md"
+                mark += "; excerpt; retrieve the complete passage with source.passages"
             out += [f"### {sid} {pas} ({mark})", "", "```text", text.strip(), "```", ""]
     return "\n".join(out) + "\n"
 

@@ -1,6 +1,7 @@
 """Reconcile Flie's durable, opt-in PR queue using only trusted main code."""
 import base64
 from collections import OrderedDict
+from contextlib import contextmanager
 import datetime
 import decimal
 import hashlib
@@ -50,7 +51,9 @@ IMMUTABLE_CACHE_MISSES = 0
 TELEMETRY_API_CALLS = 0
 TELEMETRY_RATE_LIMIT_FAILURES = 0
 TELEMETRY_API_FAMILIES = {}
+TELEMETRY_API_TIMINGS = {}
 RECONCILE_PHASES = {}
+GIT_TIMING_SNAPSHOT = None
 
 
 def api_family(request):
@@ -80,19 +83,45 @@ def api_family(request):
     return method + ":" + family
 
 
+@contextmanager
 def telemetry_urlopen(request, timeout):
-    """Count physical queue API requests without changing their outcome."""
+    """Measure physical API attempts through response consumption, excluding retry sleeps."""
     global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
     TELEMETRY_API_CALLS += 1
     family = api_family(request)
     TELEMETRY_API_FAMILIES[family] = TELEMETRY_API_FAMILIES.get(family, 0) + 1
+    data = TELEMETRY_API_TIMINGS.setdefault(family, {"calls": 0, "seconds": 0.0, "maxSeconds": 0.0,
+                                                     "outcomes": {}})
+    started = time.perf_counter()
+    outcome = "success"
     try:
-        return urllib.request.urlopen(request, timeout=timeout)
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            yield response
     except urllib.error.HTTPError as error:
+        outcome = "http_" + str(error.code) if 100 <= error.code <= 599 else "http_other"
         if error.code == 429 or (error.code == 403 and error.headers and
                 (error.headers.get("X-RateLimit-Remaining") == "0" or error.headers.get("Retry-After"))):
             TELEMETRY_RATE_LIMIT_FAILURES += 1
         raise
+    except (TimeoutError, urllib.error.URLError, ConnectionError):
+        outcome = "transport_error"
+        raise
+    except Exception:
+        outcome = "response_error"
+        raise
+    finally:
+        elapsed = max(0, time.perf_counter() - started)
+        data["calls"] += 1
+        data["seconds"] += elapsed
+        data["maxSeconds"] = max(data["maxSeconds"], elapsed)
+        data["outcomes"][outcome] = data["outcomes"].get(outcome, 0) + 1
+
+
+def api_timing_snapshot():
+    return {name: {"calls": data["calls"], "seconds": round(data["seconds"], 3),
+                   "maxSeconds": round(data["maxSeconds"], 3),
+                   "outcomes": dict(sorted(data["outcomes"].items()))}
+            for name, data in sorted(TELEMETRY_API_TIMINGS.items())}
 
 
 def setting(name, default, low, high):
@@ -133,6 +162,9 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+# Bounded lookahead starts source CI without moving main or updating branches.
+CI_LOOKAHEAD = setting("CI_LOOKAHEAD", 2, 0, 4)
+CI_LOOKAHEAD_SECONDS = 60
 CLOSED_LABEL_SCAN_SECONDS = 120
 # Never repeatedly invalidate a recent CI run merely to update its base.
 # Bound the grace so stale work cannot starve the queue.
@@ -1309,6 +1341,8 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
 def main(continuous=False):
     global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
     TELEMETRY_API_CALLS = TELEMETRY_RATE_LIMIT_FAILURES = 0
+    TELEMETRY_API_FAMILIES.clear()
+    TELEMETRY_API_TIMINGS.clear()
     DECISIONS.clear()
     RECONCILE_PHASES.clear()
     reset_immutable_cache()
@@ -1345,6 +1379,8 @@ def summary(enabled):
     notice("Queue telemetry v1: " + json.dumps({"apiCalls": TELEMETRY_API_CALLS,
         "rateLimitFailures": TELEMETRY_RATE_LIMIT_FAILURES, "batchSize": BATCH_SIZE,
         "apiFamilies": dict(sorted(TELEMETRY_API_FAMILIES.items())),
+        "apiTimings": api_timing_snapshot(),
+        "gitTimings": GIT_TIMING_SNAPSHOT() if GIT_TIMING_SNAPSHOT is not None else None,
         "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES,
         "reconcilePhases": {name: {"calls": data["calls"], "seconds": round(data["seconds"], 3),
                                    "maxSeconds": round(data["maxSeconds"], 3)}
@@ -1355,6 +1391,14 @@ def summary(enabled):
     lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", "",
              f"Immutable API reads: {IMMUTABLE_CACHE_HITS} cache hit(s), {IMMUTABLE_CACHE_MISSES} miss(es).",
              "Live head, checks, rules and reviews are never cached.", ""]
+    if TELEMETRY_API_TIMINGS:
+        lines += ["### API attempt timings (including response consumption)", "",
+                  "| Endpoint family | Calls | Total seconds | Max seconds | Non-success attempts |",
+                  "| --- | ---: | ---: | ---: | ---: |"]
+        lines += [f"| {name} | {data['calls']} | {data['seconds']:.3f} | {data['maxSeconds']:.3f} | "
+                  f"{data['calls'] - data['outcomes'].get('success', 0)} |"
+                  for name, data in sorted(TELEMETRY_API_TIMINGS.items())]
+        lines.append("")
     if RECONCILE_PHASES:
         lines += ["### Reconciliation phase timings", "", "| Phase | Calls | Total seconds | Max seconds |",
                   "| --- | ---: | ---: | ---: |"]
@@ -1473,6 +1517,55 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocke
     return 1 if failures else 0
 
 
+def prewarm_ci(reserved, ordered, attempted):
+    """Start independent current-base validation, never merge or update a branch.
+
+    The reserved head retains final-merge priority. Later PRs must still pass
+    fresh ancestry and required-check gates or exact group validation.
+    """
+    if not CI_LOOKAHEAD:
+        return
+    base = main_sha()
+    occupied = 0
+    for item in ordered:
+        if occupied >= CI_LOOKAHEAD:
+            break
+        if item["number"] == reserved:
+            continue
+        try:
+            pr = api("GET", f"/pulls/{item['number']}")
+            if (not candidates([pr]) or not same_repo(pr) or "queue:blocked" in labels(pr)
+                    or pr["mergeable"] is not True):
+                continue
+            head, branch = pr["head"]["sha"], pr["head"]["ref"]
+            if api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0:
+                continue
+            state, runs, _ = ci_approval_state(pr, base, ci_runs(head))
+            key = (pr["number"], head, base)
+            if state == "pending" or (key in attempted and state in ("held", "missing")):
+                occupied += 1
+                continue
+            if state not in ("held", "missing"):
+                continue
+            if state == "missing" and len([r for r in relevant_runs(runs, head, branch)
+                                            if r["event"] == "workflow_dispatch"]) >= MAX_DISPATCHES:
+                continue
+            fresh = api("GET", f"/pulls/{pr['number']}")
+            if (not candidates([fresh]) or not same_repo(fresh) or "queue:blocked" in labels(fresh)
+                    or fresh["head"]["sha"] != head or fresh["head"]["ref"] != branch
+                    or main_sha() != base):
+                continue
+            attempted.add(key)
+            occupied += 1
+            if state == "held":
+                approve_held_ci(fresh, runs)
+            else:
+                dispatch_branch_ci(branch, head)
+            notice(f"#{pr['number']}: overlapping {state} source CI with reserved #{reserved} on {base[:12]}")
+        except Exception as error:  # noqa: BLE001 - optional preparation cannot block reserved work
+            notice(f"#{item['number']}: CI lookahead deferred: {type(error).__name__}")
+
+
 def prefile_next(head, ordered, prefiles):
     """Overlap one next Factory publication's sync with the current head's CI.
 
@@ -1509,6 +1602,51 @@ def prefile_next(head, ordered, prefiles):
         return
 
 
+POLICY_PATHS = (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
+                ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
+                ".github/scripts/merge-queue-git.py",
+                ".github/workflows/merge-queue.yml",
+                "scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
+                "scripts/legalfactory/priority.py")
+
+
+def policy_tree_matches(sha, paths, root, previous, verified, prefix=""):
+    """Verify only trusted policy paths; reuse directories by immutable Git tree ID."""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        return False
+    if previous.get(prefix) == sha:
+        return True
+    tree = api("GET", f"/git/trees/{sha}")
+    if tree.get("sha") != sha or tree.get("truncated") is not False:
+        return False
+    entries = {}
+    for entry in tree["tree"]:
+        name = entry["path"]
+        if name in entries:
+            return False
+        entries[name] = entry
+    groups = {}
+    for path in paths:
+        name, _, tail = path.partition("/")
+        groups.setdefault(name, []).append(tail)
+    for name, tails in groups.items():
+        entry = entries.get(name, {})
+        child = prefix + name
+        identity = entry.get("sha", "")
+        if tails == [""]:
+            if entry.get("type") != "blob" or entry.get("mode") not in ("100644", "100755"):
+                return False
+            content = (root / child).read_bytes()
+            local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+            if identity != local:
+                return False
+        elif (entry.get("type") != "tree" or entry.get("mode") != "040000" or
+              not policy_tree_matches(identity, tails, root, previous, verified, child + "/")):
+            return False
+    verified[prefix] = sha
+    return True
+
+
 def policy_changed(verified, observed_base=None):
     """Yield to a fresh checkout after trusted queue implementation changes."""
     if os.environ.get("QUEUE_RELOAD") != "true":
@@ -1517,18 +1655,16 @@ def policy_changed(verified, observed_base=None):
     if base == verified.get("base"):
         return False
     root = Path(__file__).resolve().parents[2]
-    for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
-                 ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
-                 ".github/scripts/merge-queue-git.py",
-                 ".github/workflows/merge-queue.yml",
-                 "scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
-                 "scripts/legalfactory/priority.py"):
-        content = (root / name).read_bytes()
-        local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
-        if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
-            notice("Trusted queue policy changed on main; yielding to a fresh worker")
-            return True
-    verified["base"] = base
+    # The commit and nonrecursive tree objects are immutable. On ordinary
+    # legal-data merges, unchanged policy directories need no further reads.
+    commit = api("GET", f"/git/commits/{base}")
+    previous = verified.get("trees", {})
+    next_trees = dict(previous)
+    if (commit.get("sha") != base or
+            not policy_tree_matches(commit["tree"]["sha"], POLICY_PATHS, root, previous, next_trees)):
+        notice("Trusted queue policy changed or could not be verified on main; yielding to a fresh worker")
+        return True
+    verified.update(base=base, trees=next_trees)
     return False
 
 
@@ -1546,6 +1682,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     failures = 0
     verified_policy = {}
     preparation_started = None
+    ci_lookahead_attempted = set()
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
         spec = importlib.util.spec_from_file_location(
@@ -1603,11 +1740,21 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         # Reserve this head until it merges, fails, is withdrawn or stops holding
         # the queue. Do not let a speculative sync overtake it within this run.
         attempted = set()
+        next_lookahead = float("-inf")
         while monotonic() < deadline:
             try:
                 if SPECULATIVE_SYNC and phase_call("policy_reload", policy_changed, verified_policy):
                     request_followup(True)
                     return failures
+                if CI_LOOKAHEAD and monotonic() >= next_lookahead:
+                    try:
+                        ordered = (progress["ordered"] if next_lookahead == float("-inf")
+                                   else candidates(list(pages("/pulls?state=open&base=main"))))
+                        if any(p["number"] != number for p in ordered):
+                            phase_call("ci_lookahead", prewarm_ci, number, ordered, ci_lookahead_attempted)
+                    except Exception as error:  # noqa: BLE001 - optional preparation only
+                        notice(f"CI lookahead scan deferred: {type(error).__name__}")
+                    next_lookahead = monotonic() + CI_LOOKAHEAD_SECONDS
                 # Without speculation, the only authoritative PR read needed
                 # is the fresh one after sleeping. Do not fetch a snapshot
                 # that will be discarded before any decision is made.

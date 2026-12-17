@@ -765,6 +765,18 @@ class LocalGitTests(unittest.TestCase):
         self.git("commit", "-m", message)
         return self.git("rev-parse", "HEAD")
 
+    def test_git_profile_counts_cache_and_failure_without_paths(self):
+        comparison = self.store.compare(self.base, self.base)
+        self.assertEqual(self.store.compare(self.base, self.base), comparison)
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.combined_tree("invalid", [])
+        profile = self.store.timing_snapshot()
+        self.assertEqual(profile["cacheHits"]["compare"], 1)
+        self.assertEqual(profile["operations"]["compare"]["calls"], 2)
+        self.assertEqual(profile["operations"]["combined_tree"]["outcomes"]["failure"], 1)
+        self.assertIn("command:fetch", profile["operations"])
+        self.assertNotIn(self.base, str(profile))
+
     def test_large_comparison_exact_tree_and_warm_cache(self):
         folder = self.repo / "docs" / "legal-knowledge" / "review" / "results"
         folder.mkdir(parents=True)

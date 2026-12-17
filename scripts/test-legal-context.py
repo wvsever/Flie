@@ -1,9 +1,13 @@
 """Synthetic tests for the legal context bundle (ADR 0059). No archive, network or legal assumptions."""
+import contextlib
 import importlib.util
+import io
+import json
 import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 path = pathlib.Path(__file__).with_name("legal-context.py")
 spec = importlib.util.spec_from_file_location("legal_context", path)
@@ -118,6 +122,17 @@ class LegalContextTests(unittest.TestCase):
         self.assertIn("an empty section does not prove", rendered)
         self.assertIn("### example-royal-decree-2001 · Art. 1 · LEGISLATION", rendered)
 
+    def test_budget_omissions_keep_every_passage_locator(self):
+        target = ARCHIVE["example-act-1990"][2].passages[:1]
+        bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
+        entry = bundle["inbound"][0]
+        entry["passages"] = ["p-" + f"{i:024x}" for i in range(5)]
+        rendered = context.render(bundle, {}, "test", budget=1)
+        self.assertIn("Not shown: budget reached", rendered)
+        for passage in entry["passages"]:
+            self.assertIn(passage, rendered)
+        self.assertIn("retrieve all listed passages with source.passages", rendered)
+
     def test_guidance_target_gets_the_binding_article_it_cites(self):
         target = ARCHIVE["example-guidance"][0].passages
         bundle = context.gather({"example-guidance": target}, SOURCES, load, mentions())
@@ -156,6 +171,32 @@ class LegalContextTests(unittest.TestCase):
         self.assertEqual(len(bundle["missing"]), 2)
         self.assertIn("None found mechanically.", context.render(bundle, {}, "test"))
 
+    def test_batch_context_preserves_separate_bundles_and_reuses_inputs(self):
+        ids = ["lk-11111111-1111-4111-8111-111111111111", "lk-22222222-2222-4222-8222-222222222222"]
+        sid = "example-act-1990"
+        with tempfile.TemporaryDirectory() as temp:
+            folder = pathlib.Path(temp)
+            out = folder / "out"
+            out.mkdir()
+            (folder / "mentions.json").write_text(json.dumps(mentions()))
+            for pid, unit in zip(ids, ARCHIVE[sid][1:3]):
+                (folder / (pid + ".json")).write_text(json.dumps({"evidence": [
+                    {"sourceId": sid, "passageId": unit.passages[0]}]}))
+            with mock.patch.object(context, "PROPOSITIONS", folder), \
+                    mock.patch.object(context.legal_index, "manifest", return_value=list(SOURCES.values())), \
+                    mock.patch.object(context, "build_cache", return_value=folder) as cache, \
+                    mock.patch.object(context, "load_units", side_effect=lambda _, sid: load(sid)) as units, \
+                    mock.patch.object(context, "records_by_passage", return_value={}) as records:
+                context.main(["--propositions", *ids, "--output-dir", str(out), "--budget", "1000"])
+                self.assertEqual(cache.call_count, 1)
+                self.assertEqual(records.call_count, 1)
+                self.assertEqual(units.call_args_list.count(mock.call(folder, sid)), 1)
+                for pid in ids:
+                    stdout = io.StringIO()
+                    with contextlib.redirect_stdout(stdout):
+                        context.main(["--proposition", pid, "--budget", "1000"])
+                    self.assertEqual((out / (pid + ".md")).read_bytes(), stdout.getvalue().encode("utf-8"))
+
     def test_package_targets_reads_research_page(self):
         with tempfile.TemporaryDirectory() as temp:
             page = pathlib.Path(temp) / "legal-research-p1-001.md"
@@ -166,6 +207,23 @@ class LegalContextTests(unittest.TestCase):
                              {"example-act-1990": ["p-" + "1" * 24, "p-" + "2" * 24]})
             with self.assertRaises(ValueError):
                 context.package_targets("rq-" + "c" * 32, temp)
+
+
+class ReviewPackageInputTests(unittest.TestCase):
+    def test_shared_source_order_loaded_once_without_changing_windows(self):
+        spec = importlib.util.spec_from_file_location(
+            "review_package", pathlib.Path(__file__).with_name("legal-review-package.py"))
+        package = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(package)
+        orders = {}
+        prop = {"evidence": [{"sourceId": "s", "passageId": p}
+                             for p in ("b", "c", "missing")]}
+        with mock.patch.object(package, "passage_order", return_value=["a", "b", "c", "d"]) as load:
+            expected = [("s", "a", False), ("s", "b", True), ("s", "c", True),
+                        ("s", "d", False), ("s", "missing", True)]
+            self.assertEqual(package._passage_window(None, None, orders, prop, 1, any_cited=True), expected)
+            self.assertEqual(package._passage_window(None, None, orders, prop, 1, any_cited=True), expected)
+            load.assert_called_once_with("s")
 
 
 if __name__ == "__main__":

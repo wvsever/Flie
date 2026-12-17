@@ -74,6 +74,11 @@ class FakeTools:
         self.calls.append((script,) + args)
         if script in self.fail:
             return {"exitCode": 1, "stdout": "", "stderr": f"{script} failed", "seconds": 0.0}
+        if script == "legal-context.py" and "--propositions" in args:
+            end = args.index("--output-dir")
+            out = pathlib.Path(args[end + 1])
+            for pid in args[args.index("--propositions") + 1:end]:
+                (out / (pid + ".md")).write_text(f"# Legal context: {pid}\n", encoding="utf-8")
         if script == "legal-review-package.py":
             out = pathlib.Path(args[args.index("--output") + 1])
             out.write_text("# bundle\n" + " ".join(args[args.index("--ids") + 1:args.index("--output")]) + "\n")
@@ -187,6 +192,33 @@ class Fixture(unittest.TestCase):
 
 
 class RequestHealthTest(Fixture):
+    def test_answer_timing_keeps_status_and_propagates_errors(self):
+        import contextlib
+        import io
+        import os
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        ex = mock.Mock()
+        ex.answer.side_effect = [{"operation": "claims.claim", "status": "OK",
+                                  "execution": {"startedAt": "2026-12-17T09:00:00Z",
+                                                "completedAt": "2026-12-17T09:00:02Z"}},
+                                 OSError("private"), None]
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), contextlib.redirect_stdout(out):
+            self.assertEqual(cli.profiled_answer(ex, b"secret", "private.json", "session", None, None,
+                                                 "serialized")["status"], "OK")
+            with self.assertRaises(OSError):
+                cli.profiled_answer(ex, b"secret", "private.json", "session", None, None, "serialized")
+            self.assertIsNone(cli.profiled_answer(ex, b"secret", "private.json", "session", None, None,
+                                                  "serialized"))
+        rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()]
+        self.assertEqual([row["outcome"] for row in rows],
+                         ["answered", "interrupted", "already_answered_or_skipped"])
+        self.assertEqual(rows[0]["executorSeconds"], 2)
+        self.assertNotIn("secret", out.getvalue())
+        self.assertNotIn("private", out.getvalue())
+
     def test_adjacent_windows_and_latency_statistics(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
@@ -239,6 +271,8 @@ class RequestHealthTest(Fixture):
             self.assertEqual(report["executorErrorRate"], 0)
             self.assertEqual(report["nonOkResponseRate"], 1)
             self.assertEqual(report["responseSeconds"]["samples"], 1)
+            self.assertEqual(report["queueDelaySecondsByOperation"]["unknown"]["samples"], 1)
+            self.assertEqual(report["responsePersistenceDelaySecondsByOperation"]["unknown"]["samples"], 1)
             self.assertEqual(report["sampleBindingMismatches"], 0)
             self.assertEqual(report["previousWindow"]["recentResponses"], 0)
             self.assertEqual(report["responseCountDelta"], 1)
@@ -671,6 +705,41 @@ class ClaimTest(Fixture):
         renewed = self.send(ex, self.request("claims.renew", {"packageId": package["packageId"], "fence": fence}))
         self.assertEqual(renewed["status"], "CONFLICT")
 
+    def test_claim_view_never_returns_a_successor_or_expired_attempt(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        package_id = package["packageId"]
+        led = ex.ledger_factory()
+        self.assertEqual(ex.claim_view(led, package_id, SESSION_A, fence)["fence"], fence)
+        self.clock.advance(61)
+        self.assertIsNone(ex.claim_view(led, package_id, SESSION_A, fence))
+        _, successor = self.claim(ex, [1])
+        self.assertGreater(successor, fence)
+        self.assertIsNone(ex.claim_view(led, package_id, SESSION_A, fence))
+        self.assertEqual(ex.claim_view(led, package_id, SESSION_A, successor)["fence"], successor)
+
+    def test_renew_response_does_not_expose_reacquired_claim(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        package_id = package["packageId"]
+        original_view = ex.claim_view
+
+        def replaced_before_read(led, ident, session, expected_fence):
+            self.clock.advance(121)
+            _, successor = self.claim(self.runner(), [1])
+            self.assertGreater(successor, fence)
+            self.assertEqual(expected_fence, fence)
+            return original_view(led, ident, session, expected_fence)
+
+        body = self.request("claims.renew", {"packageId": package_id, "fence": fence, "ttl": 120})
+        with mock.patch.object(ex, "claim_view", side_effect=replaced_before_read):
+            response = self.send(ex, body)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        self.assertIsNone(response["result"]["claim"])
+        live = ex.ledger_factory().live()
+        self.assertEqual(len(live), 1)
+        self.assertGreater(live[0]["fence"], fence)
+
     def test_interrupted_run_is_replayed_without_a_second_claim(self):
         ex = self.runner()
         qid, package = self.define(ex, [1])
@@ -682,6 +751,68 @@ class ClaimTest(Fixture):
         self.assertTrue(response["result"]["replayed"])
         self.assertEqual(response["result"]["fence"], lost["result"]["fence"])
         self.assertEqual(len(ex.ledger_factory().load()["claims"]), 1)
+
+    def test_interrupted_renewal_does_not_extend_lease_twice(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        body = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence, "ttl": 120})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        self.clock.advance(30)
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+        self.assertTrue(recovered["result"]["replayed"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+        claim, event = ex.ledger_factory().find_request(body["requestId"])
+        self.assertEqual(event["from"], event["to"])
+        self.assertEqual(event["reason"], "lease renewed")
+        self.assertEqual(claim["fence"], fence)
+
+    def test_same_request_race_replays_after_preflight_miss(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        body = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        real_replayed = remote.replayed
+        calls = []
+
+        def missed_once(*args):
+            calls.append(1)
+            return real_replayed(*args) if len(calls) > 1 else None
+
+        with mock.patch.object(remote, "replayed", side_effect=missed_once):
+            recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
+        self.assertTrue(recovered["result"]["replayed"])
+        self.assertEqual(ex.ledger_factory().load(), before)
+
+    def test_reused_request_id_with_changed_payload_is_refused(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        body = self.request("claims.renew", {"packageId": package["packageId"], "fence": fence, "ttl": 120})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        before = ex.ledger_factory().load()
+        changed = {**body, "parameters": {**body["parameters"], "ttl": 600}}
+        recovered = self.send(self.runner(), changed)
+        self.assertEqual((recovered["status"], recovered["errors"][0]["code"]),
+                         ("CONFLICT", "REQUEST_ID_REUSED"))
+        self.assertEqual(ex.ledger_factory().load(), before)
+
+    def test_exhausted_claim_contention_leaves_original_request_retryable(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        body = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence})
+        raw = json.dumps(body).encode()
+        with mock.patch.object(claims.Ledger, "retrying", side_effect=claims.PushRejected("contention")):
+            with self.assertRaises(claims.LedgerError):
+                ex.answer(raw, body["requestId"] + ".json", SESSION_A)
+        self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+        recovered = self.send(self.runner(), body)
+        self.assertEqual(recovered["status"], "OK", recovered["errors"])
 
     def test_claim_of_a_changed_package_is_stale(self):
         ex = self.runner()
@@ -811,6 +942,37 @@ class AssessmentTest(Fixture):
         self.assertEqual(queue.read_sources(ex.root)["src-a"]["status"], "VERIFIED")
         defined = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
         package = defined["result"]["package"]
+        manifest = ex.stored_json(defined["requestId"], "temporal-review.json")
+        self.assertEqual(manifest["purpose"], "EVIDENCE_LEADS_ONLY")
+        self.assertFalse(manifest["semanticApproval"])
+        self.assertEqual(manifest["packageId"], package["packageId"])
+        self.assertEqual(manifest["baseCommit"], package["baseCommit"])
+        self.assertEqual(manifest["manifestSha256"], queue.sha({
+            k: v for k, v in manifest.items() if k != "manifestSha256"}))
+        self.assertEqual(defined["result"]["temporalReview"]["manifestSha256"], manifest["manifestSha256"])
+        entry = manifest["assessments"][0]
+        self.assertEqual(entry["assessmentId"], qa_id)
+        self.assertEqual(entry["assessmentSha256"], queue.sha(assessment))
+        self.assertEqual(entry["originalResultSha256"], queue.sha(original))
+        self.assertEqual(entry["reviewStatus"], "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED")
+        self.assertEqual(entry["dimensionDigests"]["productRelevance/construction"],
+                         queue.sha(assessment["productRelevance"]["construction"]))
+        passage_id = "p-" + f"{1:024x}"
+        binding = manifest["passages"][passage_id]
+        self.assertEqual(binding["sourceSha256"], HEX)
+        self.assertEqual(binding["versionId"], "")
+        self.assertTrue(binding["authoritativeVerifiedCandidate"])
+        repeated = self.ok(ex, "temporal.define", {"assessmentIds": [qa_id]})
+        self.assertEqual(ex.stored_json(repeated["requestId"], "temporal-review.json"), manifest)
+
+        # Preparation remains diagnostic when a candidate row is unavailable.
+        snap = ex.snapshot(False)
+        ctx = remote.temporal_context(ex.root, snap)
+        missing_lookup = (*ctx[:-1], {})
+        missing = t.prepare_review(ex.root, snap, package, [assessment], missing_lookup)
+        self.assertIsNone(missing["passages"][passage_id])
+        self.assertFalse(missing["semanticApproval"])
+        self.assertIn("PASSAGE_MISSING", {b["code"] for b in missing["assessments"][0]["preparationBlockers"]})
         claim = self.ok(ex, "claims.claim", {"packageId": package["packageId"], "role": "REVIEWER",
                                              "queueRequestId": defined["requestId"]})
         fence = claim["result"]["fence"]
@@ -1019,6 +1181,26 @@ class SubmissionTest(Fixture):
         replay = self.send(self.runner(), body)
         self.assertTrue(replay["result"]["replayed"])
         self.assertEqual(replay["result"]["commit"], lost["result"]["commit"])
+        self.assertEqual(replay["result"]["pullRequest"]["head"], lost["result"]["branch"])
+        self.assertEqual(replay["result"]["pullRequest"]["base"], "main")
+        self.assertEqual(ex.ledger_factory().load()["claims"][0]["fence"], fence)
+
+    def test_orphan_publication_does_not_replay_for_different_submission(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        body = self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        lost, _ = ex.process(json.dumps(body).encode(), body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        git(ex.root, "push", "origin", f"{lost['result']['commit']}:refs/heads/{lost['result']['branch']}")
+        other_id = f"fr-{uuid.uuid4()}"
+        changed = {**body, "parameters": {"submissionRequestIds": [other_id]}}
+        rejected = self.send(self.runner(), changed)
+        self.assertEqual((rejected["status"], rejected["errors"][0]["code"]), ("CONFLICT", "BRANCH_EXISTS"))
+        store = self.runner().store
+        self.assertFalse(store.exists("publications/" + other_id))
+        self.assertFalse(store.exists("publications/" + review["requestId"]))
 
     def test_atomic_prepare_crash_before_commit_leaves_no_publication(self):
         ex = self.runner()
@@ -1201,6 +1383,32 @@ class SubmissionTest(Fixture):
         refused = self.send(self.runner(), body)
         self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "SYNC_HEAD_CHANGED"))
 
+    def test_noop_sync_refuses_main_advance_during_checks(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.review(ex, package, fence, n=2)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        branch = published["result"]["branch"]
+        head = git(self.origin, "rev-parse", branch)
+        base = git(self.origin, "rev-parse", "main")
+        body = self.request("publish.sync", {"publicationRequestId": published["requestId"],
+                                             "expectedBase": base, "expectedHead": head}, baseCommit=base)
+        tip = remote.remote_branch_tip
+        reads = []
+
+        def racing_tip(executor, name):
+            value = tip(executor, name)
+            if name == executor.main_ref:
+                reads.append(value)
+                if len(reads) > 1:
+                    return "a" * 40
+            return value
+
+        with mock.patch.object(remote, "remote_branch_tip", side_effect=racing_tip):
+            refused = self.send(self.runner(), body)
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]), ("STALE", "SYNC_BASE_CHANGED"))
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
+
     def test_sync_failed_checks_leave_head_unchanged(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
@@ -1303,11 +1511,44 @@ class ReadOperationsTest(Fixture):
         for call in self.tools.calls:
             self.assertTrue(all(isinstance(a, str) for a in call))
 
+    def test_review_defaults_to_lean_and_preserves_explicit_verbose_mode(self):
+        ex = self.runner()
+        for parameters, lean in [({}, True), ({"lean": True}, True), ({"lean": False}, False)]:
+            self.ok(ex, "bundle.review", {"propositionIds": [pid(1)], **parameters})
+            call = [c for c in self.tools.calls if c[0] == "legal-review-package.py"][-1]
+            self.assertEqual("--lean" in call, lean)
+
+    def test_context_defaults_to_targeted_budget_and_allows_expansion(self):
+        ex = self.runner()
+        for parameters, budget in [({}, "24000"), ({"budget": 60000}, "60000")]:
+            self.ok(ex, "bundle.context", {"propositionIds": [pid(1)], **parameters})
+            call = [c for c in self.tools.calls if c[0] == "legal-context.py"][-1]
+            self.assertEqual(call[-2:], ("--budget", budget))
+
+    def test_context_batch_uses_one_tool_call_and_keeps_individual_files(self):
+        ex = self.runner()
+        result = self.ok(ex, "bundle.context", {"propositionIds": [pid(1), pid(2)], "budget": 1000})
+        calls = [call for call in self.tools.calls if call[0] == "legal-context.py"]
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][:4], ("legal-context.py", "--propositions", pid(1), pid(2)))
+        self.assertEqual(calls[0][-2:], ("--budget", "1000"))
+        for bundle in result["result"]["bundles"]:
+            raw = ex.store.read(remote.response_file(result["requestId"], bundle["file"]))
+            self.assertEqual(raw, f"# Legal context: {bundle['id']}\n".encode())
+            self.assertEqual(bundle["bytes"], len(raw))
+            self.assertEqual(bundle["digest"], ex.snapshot(False)["records"][bundle["id"]]["digest"])
+
     def test_remediation_discover_recovers_without_source_ids(self):
         ex = self.runner()
-        item = {"id": pid(1), "recheckTargets": [{"sources": [{"sourceId": "src-a"}]}]}
+        item = {"id": pid(1), "route": "RECHECK", "recheckTargets": [{"sources": [{"sourceId": "src-a"}]}]}
+        correction = {"id": pid(2), "route": "IMPROVE", "recheckTargets": [],
+                      "currentDigest": self.digest(2), "constructionRelevance": "DIRECT",
+                      "findings": [{"observationId": "lf-1", "resultReference": "review.json",
+                                    "resultSha256": "result", "findingId": "f1", "findingSha256": "finding",
+                                    "finding": {"severity": "MAJOR", "resolution": "OPEN"},
+                                    "assessmentId": "a1", "subcode": "INCORRECT_MODALITY"}]}
         plan = {"baseCommit": ex.snapshot(False)["baseCommit"], "asOf": "2026-12-12",
-                "items": [item], "recheckPackages": [{"packageId": "stable", "members": [{"id": pid(1)}]}]}
+                "items": [item, correction], "recheckPackages": [{"packageId": "stable", "members": [{"id": pid(1)}]}]}
         with mock.patch.object(remote.improvement, "plan_rejected", return_value=plan):
             discovered = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12"})
             explicit = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12", "sourceIds": ["src-a"]})
@@ -1315,8 +1556,16 @@ class ReadOperationsTest(Fixture):
         self.assertTrue(discovered["result"]["allIndexedSources"])
         self.assertEqual(discovered["result"]["recheckPackages"], explicit["result"]["recheckPackages"])
         self.assertEqual(missing["result"]["affectedPropositions"], 0)
+        self.assertEqual(discovered["result"]["dispatchablePropositions"], 1)
+        self.assertEqual(discovered["result"]["nonDispatchablePropositions"], 0)
+        self.assertEqual(missing["result"]["dispatchablePropositions"], 0)
         data = ex.stored_json(discovered["requestId"], "plan.json")
         self.assertEqual(data["matchedSourceIds"], ["src-a"])
+        self.assertEqual(discovered["result"]["remediationCandidateCount"], 1)
+        self.assertEqual([r["propositionId"] for r in data["remediationCandidates"]], [pid(2)])
+        self.assertEqual(data["remediationCandidates"][0]["propositionDigest"], self.digest(2))
+        self.assertNotIn("remediationCandidates", ex.stored_json(explicit["requestId"], "plan.json"))
+        self.assertNotIn("remediationCandidateCount", explicit["result"])
         self.assertEqual(data["packages"], [])
         self.assertEqual(ex.ledger_factory().load()["claims"], [])
 

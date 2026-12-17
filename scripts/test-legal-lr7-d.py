@@ -14,7 +14,148 @@ def row():
             "structuredFindingLinks":[], "unknownDimensions":[]}
 
 
+class ReviewBlockerIndexTests(unittest.TestCase):
+    def test_index_preserves_digest_and_recheck_fences(self):
+        from legalfactory import improvement
+        entries = [
+            ("current.json", {"phase":"INITIAL_REVIEW",
+                              "blocked":[{"propositionId":"a","inputSha256":"new"}],
+                              "items":[{"propositionId":"a","inputSha256":"new","disposition":"CONFLICT"},
+                                       {"propositionId":"b","inputSha256":"new","disposition":"PASS"},
+                                       {"propositionId":"outside","inputSha256":"new","disposition":"REJECT"}]}),
+            ("legacy.json", {"phase":"FINAL_REVIEW",
+                             "blocked":[{"propositionId":"a"}, {"propositionId":"b","inputSha256":"old"}],
+                             "items":[{"propositionId":"b","inputSha256":"old","disposition":"NEEDS_HUMAN"}]}),
+            ("improvement.json", {"phase":"IMPROVEMENT",
+                                  "blocked":[{"propositionId":"b"}], "items":[]}),
+            ("final.json", {"phase":"FINAL_REVIEW", "blocked":[],
+                            "items":[{"propositionId":"c","inputSha256":"new","disposition":"INCOMPLETE"},
+                                     {"propositionId":"d","inputSha256":"new","disposition":"REJECT"}]}),
+        ]
+        index = improvement.index_review_blockers(iter(entries), ["a", "b", "c", "d"])
+        self.assertNotIn("outside", index)
+        self.assertNotIn("absent", index)
+        # Compare against the previous exhaustive algorithm, including stale
+        # and digest-less blockers, independent rechecks, and other phases.
+        for pid in ("a", "b", "c", "d", "absent"):
+            for digest in ("new", "old", "unseen"):
+                for rechecked in (set(), {improvement.source_recheck.result_ref("current.json")},
+                                  {improvement.source_recheck.result_ref("legacy.json")}):
+                    expected = set()
+                    for name, result in entries:
+                        if result["phase"] == "IMPROVEMENT" or improvement.source_recheck.result_ref(name) in rechecked:
+                            continue
+                        if any(b["propositionId"] == pid and b.get("inputSha256", digest) == digest
+                               for b in result["blocked"]):
+                            expected.add("BLOCKED_REVIEW")
+                        if any(i["propositionId"] == pid and i["inputSha256"] == digest
+                               and i["disposition"] in ("CONFLICT", "NEEDS_HUMAN", "INCOMPLETE", "REJECT")
+                               for i in result["items"]):
+                            expected.add("UNRESOLVED_REVIEW_DISPOSITION")
+                    with self.subTest(pid=pid, digest=digest, rechecked=rechecked):
+                        self.assertEqual(improvement.review_blocker_reasons(index, pid, digest, rechecked), expected)
+
+
+class RemediationCandidateDiscoveryTests(unittest.TestCase):
+    def test_only_eligible_corrections_are_reported_with_stable_identity(self):
+        from legalfactory import improvement
+        finding = {"observationId":"lf-1", "resultReference":"review.json",
+                   "resultSha256":"result", "findingId":"f1", "findingSha256":"finding",
+                   "finding":{"severity":"MAJOR", "resolution":"OPEN"},
+                   "assessmentId":"a1", "subcode":"INCORRECT_MODALITY"}
+
+        def item(pid, route):
+            return {"id":pid, "route":route, "currentDigest":"digest-" + pid,
+                    "constructionRelevance":"DIRECT", "findings":[finding]}
+
+        eligible = item("a", "IMPROVE")
+        eligible["findings"].append(dict(finding, assessmentId="a2"))
+        second = item("b", "IMPROVE")
+        blocked = item("c", "RECHECK")
+        plan = {"items":[second, blocked, eligible], "packages":[]}
+        records = {"a":{"priority":"P0"}, "b":{"priority":"P1"}, "c":{"priority":"P0"}}
+        result = improvement.remediation_candidates(plan, records)
+        self.assertEqual([r["propositionId"] for r in result], ["a", "b"])
+        self.assertEqual(result[0]["findingObservationIds"], ["lf-1"])
+        self.assertEqual(result[0]["propositionDigest"], "digest-a")
+        self.assertEqual(result[0]["findingTargetsSha256"],
+                         improvement.queue.sha(improvement.finding_targets([eligible])))
+        plan["items"].reverse()
+        self.assertEqual(result, improvement.remediation_candidates(plan, records))
+        self.assertEqual(plan["packages"], [])
+        eligible["route"] = "RECHECK"
+        self.assertEqual([r["propositionId"] for r in improvement.remediation_candidates(plan, records)], ["b"])
+        second["route"] = "RECHECK"
+        self.assertEqual(improvement.remediation_candidates(plan, records), [])
+
+
 class RoutingTests(unittest.TestCase):
+    def test_resolution_throughput_keeps_observations_distinct_from_defects(self):
+        projection = {"baseCommit": "commit", "asOf": "2026-12-17", "evidenceValidationPerformed": True,
+                      "policyVersion": "1", "corpusDigest": "corpus", "sourceRegistryDigest": "sources",
+                      "ledgerProvided": False, "ledgerDigest": None}
+        report = {"baseCommit": "commit", "asOf": "2026-12-17",
+                  "records": [{"propositionId": "p1", "baselineMember": True, "currentlyRejected": True},
+                              {"propositionId": "p2", "baselineMember": False, "currentlyRejected": True}]}
+
+        def att(rid, at, outcome="RESOLVED", fresh=True, disputed=False):
+            return {"resolutionId": rid, "completedAt": at, "outcome": outcome,
+                    "currentEvidenceValid": fresh, "disputed": disputed}
+
+        def obs(oid, pid, closed, history):
+            return {"observationId": oid, "propositionId": pid, "closureVerified": closed,
+                    "state": "INDEPENDENTLY_VERIFIED_RESOLUTION" if closed else "REASSESS_REQUIRED",
+                    "resolutionHistory": history}
+
+        a = att("r1", "2026-12-16T10:00:00Z")
+        ledger = {"baseCommit": "commit", "asOf": "2026-12-17",
+                  "summary": {"verifiedClosures": 3, "closureVerificationStatus": "EXPLICIT"},
+                  "observations": [
+                      obs("o1", "p1", True, [a, a, att("r2", "2026-12-17T09:00:00Z")]),
+                      obs("o2", "p2", True, [att("r3", "2026-12-17T10:00:00Z")]),
+                      obs("o3", "p3", True, [att("r4", None), att("r5", "2026-12-17T09:00:00Z")]),
+                      obs("o4", "p1", False, [att("r6", "2026-12-17T09:30:00Z", fresh=False),
+                                             att("r7", "2026-12-17T09:40:00Z", disputed=True)]),
+                      obs("o5", "p2", False, [att("r8", "2026-12-17T11:00:00Z", outcome="BOUNDED")]),
+                  ]}
+        anchor = "2026-12-17T10:00:00Z"
+        result = mod.resolution_throughput(projection, report, ledger, anchor)
+        whole = result["scopes"]["wholeCorpus"]
+        self.assertEqual(whole["currentlyVerifiedOriginObservations"], 3)
+        self.assertEqual(whole["resolutionAttestationObservations"], 8)
+        self.assertEqual(whole["currentlyVerifiedOriginsWithoutUsableCompletion"], 1)
+        self.assertEqual(whole["resolutionAttestationsWithMissingInvalidOrFutureCompletion"], 2)
+        current, previous = (whole["windows"]["24"][k] for k in ("current", "previous"))
+        self.assertEqual(current["currentlyVerifiedOriginObservationsByReviewCompletion"], 1)
+        self.assertEqual(previous["currentlyVerifiedOriginObservationsByReviewCompletion"], 1)
+        self.assertEqual(current["explicitResolutionAttestationObservations"], 5)
+        self.assertEqual(result["scopes"]["originalLR7DBaseline"]["currentlyVerifiedOriginObservations"], 1)
+        self.assertEqual(result["scopes"]["currentlyRejected"]["currentlyVerifiedOriginObservations"], 2)
+        self.assertIsNone(current["verifiedDistinctLegalDefectsResolvedPerHour"])
+        self.assertIsNone(result["principalOutcome"]["verifiedDistinctLegalDefectsResolvedPerHour"])
+        ledger["observations"][1]["resolutionHistory"].append(a)
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, anchor)
+        ledger["observations"][1]["resolutionHistory"].pop()
+        ledger["asOf"] = "2026-12-16"
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, anchor)
+
+    def test_resolution_throughput_empty_attestation_history_is_not_zero_distinct_defects(self):
+        projection = {"baseCommit": "c", "asOf": "2026-12-17", "evidenceValidationPerformed": True,
+                      "policyVersion": "1", "corpusDigest": "c", "sourceRegistryDigest": "s",
+                      "ledgerProvided": False, "ledgerDigest": None}
+        report = {"baseCommit": "c", "asOf": "2026-12-17", "records": []}
+        ledger = {"baseCommit": "c", "asOf": "2026-12-17", "observations": [],
+                  "summary": {"verifiedClosures": 0, "closureVerificationStatus": "EXPLICIT"}}
+        result = mod.resolution_throughput(projection, report, ledger, "2026-12-17T10:00:00Z")
+        window = result["scopes"]["wholeCorpus"]["windows"]["24"]["current"]
+        self.assertEqual(window["explicitResolutionAttestationObservations"], 0)
+        self.assertIsNone(window["verifiedDistinctLegalDefectsResolved"])
+        projection["evidenceValidationPerformed"] = False
+        with self.assertRaises(ValueError):
+            mod.resolution_throughput(projection, report, ledger, "2026-12-17T10:00:00Z")
+
     def test_unknown_never_dispatches(self):
         r = row()
         r["state"] = "PENDING"
@@ -144,6 +285,16 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result()["status"], "NO_RECORDED_CHECKLIST_BLOCKERS")
         self.assertEqual(result()["formalAcceptance"], "NOT_ATTESTED")
         self.assertFalse(result()["retrievalPromotionAuthorized"])
+        adverse = {**review, "reference":"later-review", "completedAt":"2026-12-15T10:00:00Z",
+                   "item":{**review["item"], "disposition":"NEEDS_HUMAN"}}
+        row["publishedHistory"].append(adverse)
+        self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
+        self.assertEqual(result()["adverseFinalReviewResults"], ["later-review"])
+        adverse["item"]["disposition"] = "PASS"
+        adverse["item"]["unreadSources"] = ["missing-source"]
+        self.assertIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
+        adverse["completedAt"] = "2026-12-17T10:00:00Z"
+        self.assertNotIn("UNRESOLVED_ADVERSE_FINAL_REVIEW", result()["blockers"])
         ledger["asOf"] = "2026-12-15"
         with self.assertRaises(ValueError):
             mod.acceptance_diagnostics(report, ledger)
@@ -254,6 +405,51 @@ class FindingLedgerTests(unittest.TestCase):
         self.assertFalse(result["closureVerified"])
         del h["item"]["findings"][0]["resolutionEvidence"]
         self.assertEqual(mod.finding_ledger.build(p, rows, history)["observations"][0]["correctionCandidates"],[])
+
+    def test_explicit_correction_mapping_tracks_changed_text_without_closure(self):
+        import copy
+        p, rows, history = self.make()
+        origin = history["lk-test"][0]
+        origin["resultSha256"] = "a" * 64
+        finding = origin["item"]["findings"][0]
+        h = copy.deepcopy(origin)
+        h.update(reference="review/edit.json", phase="IMPROVEMENT",
+                 resultSha256="b" * 64, completedAt="2026-12-13T11:00:00Z",
+                 actor={"role": "IMPROVER", "sessionId": "writer"})
+        h["item"].update(outputSha256="b", changeKind="SUBSTANTIVE")
+        g = h["item"]["findings"][0]
+        g.update(id="f2", explanation="Rewritten duty", resolution="RESOLVED",
+                 resolutionNote="Synthetic correction", resolutionEvidence=["e1"])
+        mapping = {"observationId": "lf-" + mod.queue.sha([origin["reference"], "lk-test", "f1"]),
+                   "originResultReference": origin["reference"],
+                   "originResultSha256": origin["resultSha256"],
+                   "originFindingId": "f1", "originFindingSha256": mod.queue.sha(finding),
+                   "improvementFindingId": "f2"}
+        h["item"]["findingMappings"] = [mapping]
+        history["lk-test"].append(h)
+        p["records"][0]["propositionDigest"] = "b"
+
+        def observation():
+            return mod.finding_ledger.build(p, rows, history)["observations"][0]
+
+        obs = observation()
+        candidate, = obs["correctionCandidates"]
+        self.assertEqual(candidate["mappingBasis"], "EXPLICIT_IMPROVEMENT_MAPPING")
+        self.assertEqual(candidate["findingSha256"], mod.queue.sha(g))
+        self.assertEqual(candidate["resultSha256"], h["resultSha256"])
+        self.assertTrue(candidate["currentDigestMatches"])
+        self.assertFalse(obs["closureVerified"])
+        g["resolution"] = "BOUNDED"
+        self.assertEqual(observation()["state"], "BOUNDED_CORRECTION_UNVERIFIED")
+        g["resolution"] = "OPEN"
+        self.assertEqual(observation()["correctionCandidates"][0]["proposedResolution"], "OPEN")
+        self.assertFalse(observation()["closureVerified"])
+        p["records"][0]["propositionDigest"] = "c"
+        self.assertFalse(observation()["correctionCandidates"][0]["currentDigestMatches"])
+        # An invalid explicit mapping cannot silently fall back to matching text.
+        mapping["originFindingSha256"] = "0" * 64
+        g.update(explanation=finding["explanation"], resolution="RESOLVED")
+        self.assertEqual(observation()["correctionCandidates"], [])
 
     def resolution_fixture(self):
         import copy
@@ -368,6 +564,8 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         self.assertEqual(all_work["matchedSourceIds"], ["first", "second", "third"])
         self.assertEqual([i["id"] for i in all_work["items"]], ["a", "b"])
         self.assertEqual(all_work["recheckPackages"], plan["recheckPackages"])
+        self.assertEqual(all_work["dispatchablePropositionIds"], ["a"])
+        self.assertEqual(all_work["nonDispatchablePropositionIds"], ["b"])
         one = source_recheck.discovery(plan, ["second"])
         self.assertFalse(one["allIndexedSources"])
         self.assertEqual(one["items"], [items[0]])
@@ -375,6 +573,8 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         blocked = source_recheck.discovery(plan, ["third"])
         self.assertEqual(blocked["items"], [items[1]])
         self.assertEqual(blocked["recheckPackages"], [])
+        self.assertEqual(blocked["dispatchablePropositionIds"], [])
+        self.assertEqual(blocked["nonDispatchablePropositionIds"], ["b"])
         missing = source_recheck.discovery(plan, ["not-indexed"])
         self.assertEqual(missing["items"], [])
         self.assertEqual(missing["recheckPackages"], [])

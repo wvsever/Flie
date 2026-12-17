@@ -14,6 +14,7 @@ Usage:
   python3 scripts/legal-context.py --package rq-...            bundle for a research package
   python3 scripts/legal-context.py --source ID --passage p-... bundle for one or more passages (repeat --passage)
   python3 scripts/legal-context.py --proposition lk-...        bundle for the passages an existing record cites
+  python3 scripts/legal-context.py --propositions lk-... lk-... --output-dir DIR   separate bundles, shared inputs
   python3 scripts/legal-context.py --build-cache                build the cross-source citation cache only
 
 The first run extracts every archived source (about two minutes) and caches the result under .cache/legal-context/,
@@ -21,6 +22,7 @@ keyed by the source manifest, so later bundles take seconds."""
 import argparse
 import concurrent.futures
 import dataclasses
+import functools
 import gzip
 import hashlib
 import importlib.util
@@ -484,10 +486,12 @@ def render(bundle, records, title, budget=60000):
              "Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part "
              "that is not listed may still exist: an empty section does not prove that no exception, amendment or "
              "derogation exists. Quote only from the original versions, and record what you could not read in "
-             "limitations.", ""]
+             "limitations. Retrieve full passages with source.passages; use source.context or source.search for "
+             "additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, "
+             "not permission to skip material evidence.", ""]
     sizes = {"target": 12000, "neighbours": 3000, "scope": 2500, "inbound": 2000, "outbound": 2500, "external": 1600,
              "cited": 4000, "versions": 4000}
-    headings = {"target": "Target articles (whole article)",
+    headings = {"target": "Target articles (whole article or marked excerpt)",
                 "inbound": "Same instrument: articles that refer to the target",
                 "external": "Other archived texts that cite the target article",
                 "outbound": "Same instrument: articles the target cites",
@@ -504,8 +508,8 @@ def render(bundle, records, title, budget=60000):
         for entry in entries:
             size = sizes[section]
             if section != "target" and used > budget:
-                lines.append(f"- {entry['source']} {entry['article'] or ''} ({', '.join(entry['passages'][:3])}): "
-                             f"{entry['why']}. Not shown: budget reached.")
+                lines.append(f"- {entry['source']} {entry['article'] or ''} ({', '.join(entry['passages'])}): "
+                             f"{entry['why']}. Not shown: budget reached; retrieve all listed passages with source.passages.")
                 continue
             text = (excerpt(entry["text"], entry["offset"], size) if entry.get("offset") is not None
                     else clip(entry["text"], size))
@@ -575,43 +579,66 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--package")
     mode.add_argument("--proposition")
+    mode.add_argument("--propositions", nargs="+", help="generate separate Markdown bundles with shared inputs")
     mode.add_argument("--source")
     mode.add_argument("--build-cache", action="store_true")
     parser.add_argument("--passage", action="append", default=[])
     parser.add_argument("--budget", type=int, default=60000, help="approximate character budget of the bundle")
     parser.add_argument("--json", action="store_true", help="print the sections as JSON instead of Markdown")
+    parser.add_argument("--output-dir", type=pathlib.Path, help="existing output directory for --propositions")
     args = parser.parse_args(argv)
+    if args.propositions:
+        if args.json or not args.output_dir or not args.output_dir.is_dir():
+            parser.error("--propositions requires an existing --output-dir and Markdown output")
+        if (len(set(args.propositions)) != len(args.propositions) or
+                any(not re.fullmatch(r"lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}", pid) for pid in args.propositions)):
+            parser.error("--propositions requires distinct full proposition IDs")
+    elif args.output_dir:
+        parser.error("--output-dir requires --propositions")
     manifest = legal_index.manifest(ROOT)
     sources = {s["id"]: s for s in manifest}
     folder = build_cache(manifest)
     if args.build_cache:
         print(folder)
         return 0
-    if args.package:
-        targets, title = package_targets(args.package), args.package
+
+    def targets_for(pid):
+        prop = json.loads((PROPOSITIONS / (pid + ".json")).read_text(encoding="utf-8"))
+        return proposition_targets(prop)
+
+    if args.propositions:
+        jobs = [(targets_for(pid), pid) for pid in args.propositions]
+    elif args.package:
+        jobs = [(package_targets(args.package), args.package)]
     elif args.proposition:
-        prop = json.loads((PROPOSITIONS / (args.proposition + ".json")).read_text(encoding="utf-8"))
-        targets, title = proposition_targets(prop), args.proposition
+        jobs = [(targets_for(args.proposition), args.proposition)]
     else:
         if not args.passage:
             parser.error("--source requires at least one --passage")
-        targets, title = {args.source: args.passage}, args.source
-    unknown = [s for s in targets if s not in sources]
+        jobs = [({args.source: args.passage}, args.source)]
+    unknown = sorted({sid for targets, _ in jobs for sid in targets if sid not in sources})
     if unknown:
         raise ValueError("unknown source ID: " + ", ".join(unknown))
     mentions = json.loads((folder / "mentions.json").read_text())
-    loaded = {}
+    # Bound memory across the batch; no cache is reused across CLI invocations.
 
+    @functools.lru_cache(maxsize=32 if args.propositions else None)
     def load(sid):
-        if sid not in loaded:
-            loaded[sid] = load_units(folder, sid)
-        return loaded[sid]
+        return load_units(folder, sid)
 
-    bundle = gather(targets, sources, load, mentions)
-    if args.json:
-        print(json.dumps(bundle, ensure_ascii=False, indent=1))
-    else:
-        sys.stdout.write(render(bundle, records_by_passage(), title, args.budget))
+    records = None
+    for targets, title in jobs:
+        bundle = gather(targets, sources, load, mentions)
+        if args.json:
+            print(json.dumps(bundle, ensure_ascii=False, indent=1))
+            continue
+        if records is None:
+            records = records_by_passage()
+        output = render(bundle, records, title, args.budget)
+        if args.propositions:
+            (args.output_dir / (title + ".md")).write_bytes(output.encode("utf-8"))
+        else:
+            sys.stdout.write(output)
     return 0
 
 
