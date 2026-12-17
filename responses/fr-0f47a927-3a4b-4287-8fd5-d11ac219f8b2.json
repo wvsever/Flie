@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-17T10:57:00Z",
+  "executorCommit": "dfa5b61e340940f9407a174b7ed768d89724cd0c",
+  "requestCommit": "0453561d3144e8f00b99d0acbafdd67c41f1f469",
+  "runAttempt": "1",
+  "runId": "50036534126",
+  "startedAt": "2026-12-17T10:56:41Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 127092,
+   "path": "responses/fr-0f47a927-3a4b-4287-8fd5-d11ac219f8b2/review-bundle.md",
+   "sha256": "4f55887f9377f9b95c7ae91daee2858ced6ac232a59aa0dfa3cd3db68aeb4f05"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-0f47a927-3a4b-4287-8fd5-d11ac219f8b2",
+ "requestSha256": "6e0a1dd45c3150159667dcfd25825733a697cfceaa28d193b2f9f5e2c32f3182",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at dfa5b61e340940f9407a174b7ed768d89724cd0c",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 10.5
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at dfa5b61e340940f9407a174b7ed768d89724cd0c",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 4.0
+   }
+  ],
+  "members": [
+   {
+    "digest": "1b861c22c22afbf5060d1f534c8c7ecea2e57a7fad63b43dff4074301d175717",
+    "id": "lk-6c92090c-6c28-48df-b379-c858c73b7630"
+   },
+   {
+    "digest": "23845137d35871f6f27d13679e080b773b46076f8703fd0514a8f83f35f412e3",
+    "id": "lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8"
+   },
+   {
+    "digest": "1b363c9aed31c117be5c4c3b1dd55cfc2816086c4b3ae82b33d2fe3a8cb28912",
+    "id": "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c"
+   },
+   {
+    "digest": "b807ff7923ff5a1e3e7eec1e3ff22afe33871e3db1cb4db24b7af041e151283b",
+    "id": "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-lr7g-actionable-20261217-a",
+ "status": "OK"
+}
