@@ -637,6 +637,101 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
     }
 
 
+
+def action_timing_sample(runs, lo, hi, load_jobs, limit=24, per_workflow=4):
+    """Bounded, round-robin metadata sample; never read job output or environments."""
+    grouped = collections.defaultdict(list)
+    for run in unique_runs(runs):
+        at = attempt_start(run)
+        if run.get("status") == "completed" and at and lo <= at < hi:
+            grouped[run.get("name") or "(unnamed)"].append(run)
+    for rows in grouped.values():
+        rows.sort(key=lambda r: (attempt_start(r), r["id"], r.get("run_attempt") or 1), reverse=True)
+    chosen = []
+    for index in range(per_workflow):
+        for name in sorted(grouped):
+            if len(chosen) >= limit:
+                break
+            if index < len(grouped[name]):
+                chosen.append(grouped[name][index])
+    records, missing = [], []
+    for run in chosen:
+        attempt = run.get("run_attempt") or 1
+        jobs = load_jobs(run["id"], attempt)
+        if jobs is None:
+            missing.append({"runId": run["id"], "attempt": attempt, "workflow": run.get("name")})
+            continue
+        rows = []
+        seen_jobs = set()
+        for job in jobs:
+            if job.get("id") in seen_jobs:
+                continue
+            seen_jobs.add(job.get("id"))
+            steps = []
+            for step in job.get("steps") or []:
+                steps.append({"number": step.get("number"), "name": step.get("name"),
+                              "conclusion": step.get("conclusion"),
+                              "seconds": seconds(step.get("started_at"), step.get("completed_at"))
+                              if step.get("conclusion") != "skipped" else None})
+            rows.append({"jobId": job.get("id"), "name": job.get("name"),
+                         "conclusion": job.get("conclusion"),
+                         "seconds": seconds(job.get("started_at"), job.get("completed_at"))
+                         if job.get("conclusion") != "skipped" else None, "steps": steps})
+        records.append({"runId": run["id"], "attempt": attempt, "workflow": run.get("name"),
+                        "event": run.get("event"), "headSha": run.get("head_sha"),
+                        "conclusion": run.get("conclusion"), "jobs": rows})
+    buckets = collections.defaultdict(list)
+    unknown = collections.Counter()
+    for run in records:
+        for job in run["jobs"]:
+            for kind, name, value, conclusion in [
+                    ("job", job["name"], job["seconds"], job["conclusion"])] + [
+                    ("step", step["name"], step["seconds"], step["conclusion"]) for step in job["steps"]]:
+                key = (run["workflow"] or "(unnamed)", job["name"] or "(unnamed)",
+                       kind, name or "(unnamed)")
+                if conclusion == "skipped":
+                    continue
+                if value is None:
+                    unknown[key] += 1
+                else:
+                    buckets[key].append(value)
+    aggregates = [{"workflow": key[0], "job": key[1], "kind": key[2], "name": key[3],
+                   "totalObservedSeconds": round(sum(buckets[key]), 2),
+                   "duration": distribution(buckets[key]), "unknownTimings": unknown[key]}
+                  for key in sorted(set(buckets) | set(unknown))]
+    aggregates.sort(key=lambda row: (-row["totalObservedSeconds"], row["workflow"], row["job"],
+                                     row["kind"], row["name"]))
+    return {"schemaVersion": 1, "eligibleObservedAttempts": sum(map(len, grouped.values())),
+            "selectedAttempts": len(chosen), "sampledAttempts": len(records),
+            "eligibleByWorkflow": {name: len(rows) for name, rows in sorted(grouped.items())},
+            "sampledByWorkflow": dict(collections.Counter(r["workflow"] or "(unnamed)" for r in records)),
+            "unavailableAttempts": missing, "attempts": records, "aggregates": aggregates}
+
+
+def action_timing_markdown(current, previous):
+    def safe(value):
+        # Names are metadata from workflows, not trusted Markdown/HTML.
+        return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace(
+            "|", "&#124;").replace("\r", " ").replace("\n", " ")[:160]
+
+    lines = ["", "### Actions job and step timing (sampled)", "",
+             "Elapsed seconds, not billed runner minutes or critical-path attribution. "
+             "Skipped steps are excluded; absent or invalid timestamps are unknown.", ""]
+    for label, sample in (("Current", current), ("Previous", previous)):
+        lines += [f"**{label}:** {sample['sampledAttempts']} sampled / "
+                  f"{sample['selectedAttempts']} selected / {sample['eligibleObservedAttempts']} observed completed attempts.",
+                  "", "| Workflow | Job | Step | Samples | P50 (s) | P95 (s) | Total (s) |",
+                  "| --- | --- | --- | ---: | ---: | ---: | ---: |"]
+        steps = [row for row in sample["aggregates"] if row["kind"] == "step"
+                 and row["duration"]["samples"]][:15]
+        for row in steps:
+            d = row["duration"]
+            lines.append(f"| {safe(row['workflow'])} | {safe(row['job'])} | {safe(row['name'])} | "
+                         f"{d['samples']} | {d['p50']} | {d['p95']} | {row['totalObservedSeconds']} |")
+        lines.append("")
+    return lines
+
+
 class Collector:
     def __init__(self, api):
         self.api = api
@@ -644,6 +739,7 @@ class Collector:
         self.calls = 0
         self.deadline = time.monotonic() + 14 * 60
         self.rate_limited = False
+        self.timing_job_cache = {}
 
     def get(self, path):
         if self.rate_limited or time.monotonic() >= self.deadline:
@@ -667,6 +763,8 @@ class Collector:
                 batch = response[key] if key else response
                 rows.extend(batch)
                 if len(batch) < 100 or (stop and batch and stop(batch[-1])):
+                    if key == "jobs" and "/attempts/" in path:
+                        self.timing_job_cache[path] = rows
                     return rows, True
             except (OSError, ValueError, KeyError, TypeError):
                 self.gaps.append(path.split("?")[0])
@@ -861,6 +959,25 @@ class Collector:
             # Compare only observed component fingerprints, not presumed equivalent trees.
             window["ciDiagnosticSamples"] = samples
             window["validationCacheReuseRate"] = window["ciDiagnostics"]["reuseRate"]
+        # Reuse completed job metadata already fetched by the collector. Limit additional
+        # requests to a single page per selected attempt; incomplete pages are not measured.
+        def load_timing_jobs(run_id, attempt):
+            path = f"/actions/runs/{run_id}/attempts/{attempt}/jobs"
+            if path in self.timing_job_cache:
+                return self.timing_job_cache[path]
+            try:
+                response = self.get(path + "?per_page=100&page=1")
+                jobs = response["jobs"]
+                if not isinstance(jobs, list) or response.get("total_count", 101) != len(jobs):
+                    self.gaps.append("action-timing-job-page-incomplete")
+                    return None
+                return jobs
+            except (OSError, ValueError, KeyError, TypeError):
+                self.gaps.append("action-timing-job-metadata-unavailable")
+                return None
+
+        for window, lo, hi in [(current, start, now), (previous, before, start)]:
+            window["actionTiming"] = action_timing_sample(runs, lo, hi, load_timing_jobs)
         return {"schemaVersion": 1, "units": "seconds unless otherwise stated",
                 "current": current, "previous": previous,
                 "coverage": {"closedPRInventoryComplete": closed_complete, "openPRInventoryComplete": open_complete,
@@ -949,6 +1066,8 @@ def markdown(report):
         lines += [f"- {label} unique admission rejections: " + json.dumps(window.get("uniqueBatchRejections", {}), sort_keys=True),
                   f"- {label} batch lifecycle events: " + json.dumps(window.get("batchDiagnosticEvents", {}), sort_keys=True),
                   f"- {label} CI routing and reuse: " + json.dumps(window.get("ciDiagnostics", {}), sort_keys=True)]
+    if "actionTiming" in a and "actionTiming" in b:
+        lines += action_timing_markdown(a["actionTiming"], b["actionTiming"])
     lines += ["", "### Coverage and interpretation", "",
               f"Configured current batch size: {fmt(report['configuredCapacity']['currentBatchSize'])}; theoretical throughput: unknown.",
               "", "Coverage: " + json.dumps(report["coverage"], sort_keys=True), ""]

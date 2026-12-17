@@ -217,5 +217,56 @@ class PerformanceTest(unittest.TestCase):
                                                dict(run(1), run_attempt=2), dict(run(1), run_attempt=2)])), 2)
 
 
+
+class ActionTimingTest(unittest.TestCase):
+    def test_attempt_binding_missing_skipped_and_aggregate(self):
+        import queue_performance as perf
+        runs = [dict(run(1, conclusion="success"), run_attempt=1),
+                dict(run(1, conclusion="success"), run_attempt=2, run_started_at="2026-12-15T12:03:00Z"),
+                run(2, name="Legal Factory requests"), run(3, name="Other")]
+        job = {"id": 5, "name": "checks", "conclusion": "success",
+               "started_at": "2026-12-15T12:00:00Z", "completed_at": "2026-12-15T12:01:00Z",
+               "steps": [
+                   {"number": 1, "name": "install", "conclusion": "success",
+                    "started_at": "2026-12-15T12:00:00Z", "completed_at": "2026-12-15T12:00:10Z"},
+                   {"number": 2, "name": "skipped", "conclusion": "skipped",
+                    "started_at": "2026-12-15T12:00:10Z", "completed_at": "2026-12-15T12:00:10Z"},
+                   {"number": 3, "name": "unfinished", "conclusion": "cancelled"},
+                   {"number": 4, "name": "reversed", "conclusion": "failure",
+                    "started_at": "2026-12-15T12:00:30Z", "completed_at": "2026-12-15T12:00:20Z"}]}
+        calls = []
+
+        def load(run_id, attempt):
+            calls.append((run_id, attempt))
+            return [job, job] if run_id == 1 else None if run_id == 2 else []
+
+        sample = perf.action_timing_sample(runs + [runs[0]], perf.instant("2026-12-15T00:00:00Z"),
+                                           perf.instant("2026-12-16T00:00:00Z"), load)
+        self.assertEqual(len(set(calls)), 4)
+        self.assertEqual(sample["eligibleObservedAttempts"], 4)
+        self.assertEqual(sample["sampledAttempts"], 3)
+        self.assertEqual(sample["unavailableAttempts"][0]["runId"], 2)
+        by_name = {r["name"]: r for r in sample["aggregates"]}
+        self.assertEqual(by_name["checks"]["totalObservedSeconds"], 120)
+        self.assertEqual(by_name["install"]["duration"]["samples"], 2)
+        self.assertEqual(by_name["install"]["duration"]["p95"], 10)
+        self.assertEqual(by_name["unfinished"]["unknownTimings"], 2)
+        self.assertIsNone(by_name["reversed"]["duration"]["p50"])
+        self.assertNotIn("skipped", by_name)
+        self.assertTrue(any("install" in row for row in perf.action_timing_markdown(sample, sample)))
+
+    def test_round_robin_and_window_limit(self):
+        import queue_performance as perf
+        runs = [run(i, name="CI") for i in range(1, 15)] + [run(15, name="Factory"),
+                run(16, name="Old", created="2026-12-14T12:00:00Z"),
+                dict(run(17, name="Pending"), status="in_progress")]
+        sample = perf.action_timing_sample(runs, perf.instant("2026-12-15T00:00:00Z"),
+                                           perf.instant("2026-12-16T00:00:00Z"), lambda *_: [],
+                                           limit=3, per_workflow=2)
+        self.assertEqual(sample["selectedAttempts"], 3)
+        self.assertEqual(sample["sampledByWorkflow"], {"CI": 2, "Factory": 1})
+        self.assertEqual(sample["eligibleObservedAttempts"], 15)
+
+
 if __name__ == "__main__":
     unittest.main()

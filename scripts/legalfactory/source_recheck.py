@@ -209,7 +209,10 @@ def discovery(plan, source_ids=None):
             matched.update(hits)
     affected = {i["id"] for i in items}
     packages = [p for p in plan["recheckPackages"] if any(m["id"] in affected for m in p["members"])]
-    return {"baseCommit": plan["baseCommit"], "asOf": plan["asOf"],
+    dispatchable = affected & {m["id"] for p in packages for m in p["members"]}
+    return {"dispatchablePropositionIds": sorted(dispatchable),
+            "nonDispatchablePropositionIds": sorted(affected - dispatchable),
+            "baseCommit": plan["baseCommit"], "asOf": plan["asOf"],
             "sourceIds": sorted(matched if selected is None else selected),
             "matchedSourceIds": sorted(matched), "allIndexedSources": selected is None,
             "items": items, "packages": [], "recheckPackages": packages}
