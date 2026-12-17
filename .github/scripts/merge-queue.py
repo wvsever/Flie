@@ -162,6 +162,9 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+# Bounded lookahead starts source CI without moving main or updating branches.
+CI_LOOKAHEAD = setting("CI_LOOKAHEAD", 2, 0, 4)
+CI_LOOKAHEAD_SECONDS = 60
 CLOSED_LABEL_SCAN_SECONDS = 120
 # Never repeatedly invalidate a recent CI run merely to update its base.
 # Bound the grace so stale work cannot starve the queue.
@@ -1514,6 +1517,55 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocke
     return 1 if failures else 0
 
 
+def prewarm_ci(reserved, ordered, attempted):
+    """Start independent current-base validation, never merge or update a branch.
+
+    The reserved head retains final-merge priority. Later PRs must still pass
+    fresh ancestry and required-check gates or exact group validation.
+    """
+    if not CI_LOOKAHEAD:
+        return
+    base = main_sha()
+    occupied = 0
+    for item in ordered:
+        if occupied >= CI_LOOKAHEAD:
+            break
+        if item["number"] == reserved:
+            continue
+        try:
+            pr = api("GET", f"/pulls/{item['number']}")
+            if (not candidates([pr]) or not same_repo(pr) or "queue:blocked" in labels(pr)
+                    or pr["mergeable"] is not True):
+                continue
+            head, branch = pr["head"]["sha"], pr["head"]["ref"]
+            if api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0:
+                continue
+            state, runs, _ = ci_approval_state(pr, base, ci_runs(head))
+            key = (pr["number"], head, base)
+            if state == "pending" or (key in attempted and state in ("held", "missing")):
+                occupied += 1
+                continue
+            if state not in ("held", "missing"):
+                continue
+            if state == "missing" and len([r for r in relevant_runs(runs, head, branch)
+                                            if r["event"] == "workflow_dispatch"]) >= MAX_DISPATCHES:
+                continue
+            fresh = api("GET", f"/pulls/{pr['number']}")
+            if (not candidates([fresh]) or not same_repo(fresh) or "queue:blocked" in labels(fresh)
+                    or fresh["head"]["sha"] != head or fresh["head"]["ref"] != branch
+                    or main_sha() != base):
+                continue
+            attempted.add(key)
+            occupied += 1
+            if state == "held":
+                approve_held_ci(fresh, runs)
+            else:
+                dispatch_branch_ci(branch, head)
+            notice(f"#{pr['number']}: overlapping {state} source CI with reserved #{reserved} on {base[:12]}")
+        except Exception as error:  # noqa: BLE001 - optional preparation cannot block reserved work
+            notice(f"#{item['number']}: CI lookahead deferred: {type(error).__name__}")
+
+
 def prefile_next(head, ordered, prefiles):
     """Overlap one next Factory publication's sync with the current head's CI.
 
@@ -1630,6 +1682,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     failures = 0
     verified_policy = {}
     preparation_started = None
+    ci_lookahead_attempted = set()
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
         spec = importlib.util.spec_from_file_location(
@@ -1687,11 +1740,21 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         # Reserve this head until it merges, fails, is withdrawn or stops holding
         # the queue. Do not let a speculative sync overtake it within this run.
         attempted = set()
+        next_lookahead = float("-inf")
         while monotonic() < deadline:
             try:
                 if SPECULATIVE_SYNC and phase_call("policy_reload", policy_changed, verified_policy):
                     request_followup(True)
                     return failures
+                if CI_LOOKAHEAD and monotonic() >= next_lookahead:
+                    try:
+                        ordered = (progress["ordered"] if next_lookahead == float("-inf")
+                                   else candidates(list(pages("/pulls?state=open&base=main"))))
+                        if any(p["number"] != number for p in ordered):
+                            phase_call("ci_lookahead", prewarm_ci, number, ordered, ci_lookahead_attempted)
+                    except Exception as error:  # noqa: BLE001 - optional preparation only
+                        notice(f"CI lookahead scan deferred: {type(error).__name__}")
+                    next_lookahead = monotonic() + CI_LOOKAHEAD_SECONDS
                 # Without speculation, the only authoritative PR read needed
                 # is the fresh one after sleeping. Do not fetch a snapshot
                 # that will be discarded before any decision is made.

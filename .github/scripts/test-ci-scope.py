@@ -233,7 +233,7 @@ class ScopeTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / "workflows/ci.yml").read_text()
         block = workflow.split("- name: Require every selected job to succeed", 1)[1]
         script = "\n".join(line[10:] for line in block.split("        run: |\n", 1)[1].splitlines())
-        env = dict(os.environ, SCOPE_RESULT="success", MODE="queue-tooling",
+        env = dict(os.environ, SCOPE_RESULT="success", MODE="queue-tooling", BROWSER_REQUIRED="false",
                    REDUCED_LEGAL_RESULT="success", **{k + "_RESULT": "skipped" for k in
                        ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "BROWSER", "DEMO", "LEGAL_INDEX")})
         def run(**changes):
@@ -244,6 +244,13 @@ class ScopeTests(unittest.TestCase):
         self.assertNotEqual(run(SCOPE_RESULT="failure"), 0)
         self.assertNotEqual(run(BROWSER_RESULT="failure"), 0)
         self.assertNotEqual(run(MODE="unknown"), 0)
+        full = {k + "_RESULT": "success" for k in
+                ("STATIC", "BACKEND", "FRONTEND", "OPERATIONS", "DEMO", "LEGAL_INDEX")}
+        full.update(MODE="full", REDUCED_LEGAL_RESULT="skipped")
+        self.assertEqual(run(**full), 0)
+        self.assertNotEqual(run(**full, BROWSER_REQUIRED="true"), 0)
+        self.assertEqual(run(**full, BROWSER_REQUIRED="true", BROWSER_RESULT="success"), 0)
+        self.assertNotEqual(run(**full, BROWSER_REQUIRED=""), 0)
 
     def test_lr7_contract_routing_is_not_application_or_content_only(self):
         # Actual full-CI fallback on PR #536; #535 changed the temporal contract.
@@ -280,6 +287,30 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(data["changedCount"], 2)
         self.assertEqual(data["browserShardsSelected"], 6)
         self.assertEqual(data["comparisonBase"], "base")
+        scope.ROUTING.clear()
+
+    def test_browser_selection_is_independent_and_fails_closed(self):
+        for path, expected in (
+                ("scripts/doc-sections.mjs", False),
+                ("frontend/src/app/app.ts", True),
+                ("package-lock.json", True),
+                (".github/workflows/ci.yml", True),
+                ("scripts/unknown.mjs", True),
+                ("docs/demo-guide.md", True)):
+            with self.subTest(path=path):
+                scope.ROUTING.clear()
+                raw = b":100644 100644 abc def M\0" + path.encode() + b"\0"
+                with patch.object(scope, "git", return_value=raw):
+                    mode = scope.diff_mode("base")
+                self.assertEqual(mode, "full")
+                self.assertEqual(scope.browser_required(mode, "pull_request"), expected)
+                self.assertEqual(scope.browser_required(mode, "workflow_dispatch"), expected)
+                self.assertTrue(scope.browser_required(mode, "push"))
+        scope.ROUTING.clear()
+        scope.route_reason("EXPLICIT_FULL", browserRelevant=False)
+        self.assertTrue(scope.browser_required("full", "workflow_dispatch"))
+        scope.route_reason("MALFORMED_DIFF")
+        self.assertTrue(scope.browser_required("full", "pull_request"))
         scope.ROUTING.clear()
 
     def test_raw_diff(self):
