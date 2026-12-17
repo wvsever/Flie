@@ -30,6 +30,16 @@ class ReportTest(unittest.TestCase):
 
 
 class PerformanceTest(unittest.TestCase):
+    def test_git_timing_aggregates_only_fixed_operations(self):
+        import queue_performance as perf
+        row = {"calls": 2, "seconds": 3, "maxSeconds": 2, "outcomes": {"success": 1, "failure": 1}}
+        result = perf.worker_timing_totals([{"gitTimings": {"operations": {
+            "command:fetch": row, "combined_tree": row, "command:private": row}}}, {}], "gitTimings")
+        self.assertEqual(result["workerSamples"], 1)
+        self.assertEqual(set(result["families"]), {"command:fetch", "combined_tree"})
+        self.assertEqual(result["families"]["command:fetch"]["meanSeconds"], 1.5)
+        self.assertEqual(result["families"]["combined_tree"]["outcomes"]["failure"], 1)
+
     def test_worker_timing_aggregation_is_weighted_and_validated(self):
         import queue_performance as perf
         first = {"apiTimings": {"GET:pr_detail": {"calls": 2, "seconds": 8, "maxSeconds": 6,
